@@ -44,42 +44,62 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Ambient iOS Mesh Background */
+    /* Ambient iOS Liquid Glass Mesh Background */
     .ambient-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      background: radial-gradient(circle at 18% 12%, var(--accent-glow), transparent 44%),
-                  radial-gradient(circle at 86% 24%, rgba(99, 102, 241, 0.16), transparent 46%),
-                  radial-gradient(circle at 50% 92%, rgba(15, 23, 42, 0.9), transparent 58%),
-                  #060810;
+      background:
+        radial-gradient(circle at 14% 12%, var(--accent-glow), transparent 42%),
+        radial-gradient(circle at 88% 20%, rgba(99, 102, 241, 0.24), transparent 45%),
+        radial-gradient(circle at 22% 76%, rgba(14, 165, 233, 0.18), transparent 46%),
+        radial-gradient(circle at 82% 86%, rgba(168, 85, 247, 0.18), transparent 44%),
+        #050811;
       transition: background 0.55s ease;
     }
 
     .glass-surface {
-      background: var(--glass-bg);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      background: rgba(24, 29, 44, 0.62);
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 12px 34px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.04);
     }
 
     .glass-header {
-      background: rgba(8, 11, 20, 0.72);
-      backdrop-filter: blur(26px) saturate(190%);
-      -webkit-backdrop-filter: blur(26px) saturate(190%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(16, 20, 32, 0.44);
+      backdrop-filter: blur(28px) saturate(210%);
+      -webkit-backdrop-filter: blur(28px) saturate(210%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 8px 28px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06);
       padding-top: calc(var(--safe-top) + 12px);
     }
 
+    .glass-search {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
     .glass-tabbar {
-      background: rgba(12, 16, 28, 0.82);
-      backdrop-filter: blur(28px) saturate(200%);
-      -webkit-backdrop-filter: blur(28px) saturate(200%);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      background: rgba(16, 20, 32, 0.44);
+      backdrop-filter: blur(28px) saturate(210%);
+      -webkit-backdrop-filter: blur(28px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 18px 44px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.05);
     }
 
     .glass-sheet {
@@ -167,35 +187,110 @@
       padding-bottom: max(12px, calc(var(--safe-bottom) - 10px));
     }
 
-    /* Refined iOS Light Theme */
+    /* Pull-to-Refresh iOS Glass Indicator */
+    .ptr-container {
+      position: fixed;
+      top: calc(var(--safe-top) + 10px);
+      left: 50%;
+      z-index: 45;
+      transform: translate(-50%, -90px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    .ptr-container.dragging {
+      transition: none;
+    }
+    .ptr-container.visible {
+      opacity: 1;
+    }
+    .ptr-container.refreshing {
+      transform: translate(-50%, 6px) !important;
+      opacity: 1;
+    }
+    .ptr-arrow {
+      transition: transform 0.2s ease;
+    }
+    .ptr-container.ready .ptr-arrow {
+      transform: rotate(180deg);
+    }
+
+    /* Refined Apple iOS Liquid Glass Light Theme */
     html[data-theme="light"],
     html[data-theme="light"] body {
-      background-color: #f2f4f8;
+      background-color: #edf1f8;
       color: #0f172a;
     }
 
     html[data-theme="light"] .ambient-bg {
-      background: radial-gradient(circle at 18% 10%, var(--accent-glow-light, rgba(14, 165, 233, 0.16)), transparent 46%),
-                  radial-gradient(circle at 88% 20%, rgba(99, 102, 241, 0.11), transparent 46%),
-                  radial-gradient(circle at 50% 92%, rgba(226, 232, 240, 0.75), transparent 60%),
-                  #f2f4f8;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.28), transparent 42%),
+        radial-gradient(circle at 88% 16%, rgba(129, 140, 248, 0.22), transparent 44%),
+        radial-gradient(circle at 78% 68%, rgba(251, 191, 36, 0.18), transparent 45%),
+        radial-gradient(circle at 18% 82%, rgba(45, 212, 191, 0.18), transparent 44%),
+        linear-gradient(160deg, #f5f7fc 0%, #e9eef7 52%, #f4f1f8 100%);
     }
 
     html[data-theme="light"] .glass-surface {
-      background: rgba(255, 255, 255, 0.82);
-      border-color: rgba(15, 23, 42, 0.08);
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        0 10px 30px rgba(15, 23, 42, 0.07),
+        0 2px 6px rgba(15, 23, 42, 0.03),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.04);
     }
 
     html[data-theme="light"] .glass-header {
-      background: rgba(246, 248, 252, 0.82);
-      border-bottom-color: rgba(15, 23, 42, 0.08);
+      background: rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(28px) saturate(210%);
+      -webkit-backdrop-filter: blur(28px) saturate(210%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.60);
+      box-shadow:
+        0 8px 24px rgba(15, 23, 42, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.04);
+    }
+
+    html[data-theme="light"] .glass-search {
+      background: rgba(255, 255, 255, 0.50);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.88);
     }
 
     html[data-theme="light"] .glass-tabbar {
-      background: rgba(255, 255, 255, 0.88);
-      border-color: rgba(15, 23, 42, 0.10);
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(28px) saturate(210%);
+      -webkit-backdrop-filter: blur(28px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.60);
+      box-shadow:
+        0 14px 36px rgba(15, 23, 42, 0.13),
+        inset 0 1px 0 rgba(255, 255, 255, 0.88),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.05);
+    }
+
+    /* Refined translucent glass sentiment pills in light mode */
+    html[data-theme="light"] .sentiment-bullish {
+      background: rgba(16, 185, 129, 0.14) !important;
+      border-color: rgba(16, 185, 129, 0.28) !important;
+      color: #047857 !important;
+    }
+    html[data-theme="light"] .sentiment-bearish {
+      background: rgba(244, 63, 94, 0.13) !important;
+      border-color: rgba(244, 63, 94, 0.26) !important;
+      color: #be123c !important;
+    }
+    html[data-theme="light"] .sentiment-neutral {
+      background: rgba(245, 158, 11, 0.14) !important;
+      border-color: rgba(245, 158, 11, 0.28) !important;
+      color: #b45309 !important;
+    }
+    html[data-theme="light"] .sentiment-important {
+      background: rgba(14, 165, 233, 0.14) !important;
+      border-color: rgba(14, 165, 233, 0.28) !important;
+      color: #0369a1 !important;
     }
 
     html[data-theme="light"] .glass-sheet {
@@ -285,6 +380,17 @@
     <span id="toastText" class="truncate">انجام شد</span>
   </div>
 
+  <!-- iOS Pull-to-Refresh Indicator -->
+  <div id="ptrIndicator" aria-live="polite" class="ptr-container">
+    <div class="glass-surface px-4 py-2 rounded-full border border-white/15 shadow-xl flex items-center gap-2 text-xs font-bold text-white whitespace-nowrap">
+      <svg id="ptrArrow" class="ptr-arrow w-4 h-4 text-sky-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+      </svg>
+      <span id="ptrSpinner" class="hidden w-4 h-4 border-2 border-sky-400/30 border-t-sky-400 rounded-full animate-spin shrink-0"></span>
+      <span id="ptrText">برای بروزرسانی به پایین بکشید...</span>
+    </div>
+  </div>
+
   <!-- Main App Shell -->
   <div class="relative z-10 min-h-screen flex flex-col max-w-xl mx-auto">
 
@@ -341,32 +447,23 @@
         <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
-        <input id="searchInput" type="search" placeholder="جستجو در تیتر، تحلیلگر، نماد (BTC، ETH) یا منبع..." class="w-full h-10 pr-10 pl-9 rounded-2xl bg-white/[0.06] border border-white/10 text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-sky-400/50 focus:bg-white/[0.09] transition-colors" />
+        <input id="searchInput" type="search" placeholder="جستجو در تیتر، تحلیلگر، نماد (BTC، ETH) یا منبع..." class="glass-search w-full h-10 pr-10 pl-9 rounded-2xl text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-sky-400/60 transition-colors" />
         <button id="clearSearchBtn" type="button" aria-label="پاک کردن جستجو" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/10 text-slate-300 items-center justify-center text-xs hover:bg-white/20">✕</button>
       </div>
 
-      <!-- Quick Filter Pills -->
-      <div id="quickFilterRow" class="mt-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
-    </header>
-
-    <!-- Active Category Hero Strip -->
-    <section class="px-4 pt-3.5 pb-1">
-      <div id="categoryBanner" class="glass-surface rounded-3xl p-3.5 flex items-center justify-between gap-3">
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span id="catDot" class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.8)]"></span>
-            <h2 id="catTitle" class="text-sm sm:text-base font-bold text-white truncate">تحلیلگران (Analysts)</h2>
-          </div>
-          <p id="catDesc" class="text-[11px] sm:text-xs text-slate-300/85 mt-1 leading-relaxed">تحلیل‌های کلان و تکنیکال معتبر از <span class="ltr-inline font-semibold text-sky-300">@AltstreetBet</span>، <span class="ltr-inline font-semibold text-sky-300">@intocryptoverse</span>، <span class="ltr-inline font-semibold text-sky-300">@rektcapital</span> و <span class="ltr-inline font-semibold text-sky-300">@CryptoDonAlt</span></p>
-        </div>
-        <button id="expandAllBtn" type="button" class="ios-press shrink-0 px-3 py-1.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/10 text-[11px] font-semibold text-slate-200">
-          باز کردن همه
+      <!-- Quick Filter Pills + Compact Expand/Refresh Controls -->
+      <div class="mt-2.5 flex items-center gap-1.5">
+        <div id="quickFilterRow" class="flex-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
+        <button id="manualRefreshBtn" type="button" aria-label="بروزرسانی فیدهای زنده" title="بروزرسانی فیدهای زنده" class="ios-press w-7 h-7 rounded-full glass-surface flex items-center justify-center text-sky-300 shrink-0">
+          <svg id="manualRefreshIcon" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
         </button>
       </div>
-    </section>
+    </header>
 
-    <!-- News Feed List -->
-    <main id="feedContainer" class="px-4 py-3 space-y-3.5 flex-1"></main>
+    <!-- News Feed List (starts immediately below filter chips) -->
+    <main id="feedContainer" class="px-4 pt-3.5 pb-3 space-y-3.5 flex-1"></main>
 
     <!-- Spacer for floating bottom tab bar -->
     <div class="bottom-nav-spacer"></div>
@@ -524,7 +621,7 @@
         <!-- Sheet Tab 2: Live RSS Feed Fetch -->
         <div id="sheetTabRss" class="hidden space-y-3.5">
           <div class="p-3.5 rounded-2xl bg-sky-500/10 border border-sky-400/20 text-[11px] text-sky-100/90 leading-relaxed">
-            فیدهای عمومی <span class="ltr-inline font-semibold">RSS</span> از طریق <span class="ltr-inline font-mono text-sky-300">rss2json</span> مستقیم روی آیفون دریافت شده و به‌صورت خودکار به فارسی ترجمه می‌شوند.
+            با پایین کشیدن صفحه اصلی، فیدهای کریپتو، فاندامنتال و هوش مصنوعی به‌صورت زنده بروزرسانی و ترجمه می‌شوند. پست‌های تحلیلگران X را می‌توانید از تب اول (دستی/JSON) یا با آدرس RSS دلخواه اضافه کنید.
           </div>
 
           <!-- Free Auto-Translate Toggle & Optional Gemini API Key -->
@@ -670,7 +767,7 @@
 
       const CATEGORY_META = {
         analysts: {
-          title: 'تحلیلگران (Analysts) — کلان، تکنیکال و On-Chain',
+          title: 'تحلیلگران (Analysts)',
           desc: 'تحلیل‌های معتبر از @AltstreetBet، @intocryptoverse، @rektcapital، @CryptoDonAlt، @woonomic، @_Checkmatey_، @BobLoukas، @Pentosh1 و @CredibleCrypto',
           accentGlow: 'rgba(56, 189, 248, 0.24)',
           dotClass: 'bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.85)]',
@@ -704,10 +801,10 @@
       };
 
       const SENTIMENT_META = {
-        bullish: { label: 'صعودی', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/25' },
-        bearish: { label: 'هشدار / اصلاحی', cls: 'bg-rose-500/15 text-rose-300 border-rose-400/25' },
-        neutral: { label: 'نوسانی / خنثی', cls: 'bg-slate-400/15 text-slate-300 border-slate-400/25' },
-        important: { label: 'مهم و فوری', cls: 'bg-sky-500/15 text-sky-300 border-sky-400/25' }
+        bullish: { label: 'صعودی', cls: 'sentiment-bullish bg-emerald-500/15 text-emerald-300 border-emerald-400/30' },
+        bearish: { label: 'هشدار / اصلاحی', cls: 'sentiment-bearish bg-rose-500/15 text-rose-300 border-rose-400/30' },
+        neutral: { label: 'نوسانی / خنثی', cls: 'sentiment-neutral bg-amber-500/15 text-amber-300 border-amber-400/30' },
+        important: { label: 'مهم و فوری', cls: 'sentiment-important bg-sky-500/15 text-sky-300 border-sky-400/30' }
       };
 
       const DEFAULT_ITEMS = [
@@ -1240,10 +1337,7 @@
       const searchInput = document.getElementById('searchInput');
       const clearSearchBtn = document.getElementById('clearSearchBtn');
       const quickFilterRow = document.getElementById('quickFilterRow');
-      const catDot = document.getElementById('catDot');
-      const catTitle = document.getElementById('catTitle');
-      const catDesc = document.getElementById('catDesc');
-      const expandAllBtn = document.getElementById('expandAllBtn');
+
       const feedContainer = document.getElementById('feedContainer');
       const tabButtons = document.querySelectorAll('.tab-btn');
 
@@ -1375,15 +1469,9 @@
         if (state.onlyBookmarks) {
           bookmarkFilterBtn.classList.add('border-amber-400/50', 'bg-amber-500/20', 'text-amber-200');
           bookmarkFilterIcon.setAttribute('fill', 'currentColor');
-          catDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(245,158,11,0.85)]';
-          catTitle.textContent = 'آرشیو نشان‌شده‌ها';
-          catDesc.textContent = 'تمام تحلیل‌ها و خبرهایی که در حافظه آیفون ذخیره کرده‌اید در یکجا';
         } else {
           bookmarkFilterBtn.classList.remove('border-amber-400/50', 'bg-amber-500/20', 'text-amber-200');
           bookmarkFilterIcon.setAttribute('fill', 'none');
-          catDot.className = 'w-2.5 h-2.5 rounded-full ' + meta.dotClass;
-          catTitle.textContent = meta.title;
-          catDesc.innerHTML = formatBidi(meta.desc);
         }
 
         bookmarkCountBadge.textContent = toPersianDigits(state.bookmarks.size);
@@ -1409,12 +1497,50 @@
         }).join('');
       }
 
+      function getSourceAvatar(sourceName) {
+        const src = String(sourceName || 'MF');
+        const presets = [
+          { match: 'AltstreetBet', initials: 'AB', grad: 'from-sky-500 to-indigo-600' },
+          { match: 'intocryptoverse', initials: 'BC', grad: 'from-blue-500 to-cyan-500' },
+          { match: 'rektcapital', initials: 'RC', grad: 'from-violet-500 to-purple-600' },
+          { match: 'CryptoDonAlt', initials: 'DA', grad: 'from-amber-500 to-orange-600' },
+          { match: 'woonomic', initials: 'WW', grad: 'from-emerald-500 to-teal-600' },
+          { match: '_Checkmatey_', initials: 'JC', grad: 'from-cyan-500 to-blue-600' },
+          { match: 'BobLoukas', initials: 'BL', grad: 'from-indigo-500 to-violet-600' },
+          { match: 'Pentosh1', initials: 'P1', grad: 'from-rose-500 to-pink-600' },
+          { match: 'CredibleCrypto', initials: 'CC', grad: 'from-teal-500 to-emerald-600' },
+          { match: 'Watcher', initials: 'WG', grad: 'from-amber-400 to-orange-500' },
+          { match: 'CoinDesk', initials: 'CD', grad: 'from-yellow-500 to-amber-600' },
+          { match: 'Cointelegraph', initials: 'CT', grad: 'from-orange-500 to-amber-500' },
+          { match: 'MarketWatch', initials: 'MW', grad: 'from-emerald-500 to-green-600' },
+          { match: 'TechCrunch', initials: 'TC', grad: 'from-green-500 to-emerald-600' }
+        ];
+        const hit = presets.find(p => src.toLowerCase().includes(p.match.toLowerCase()));
+        if (hit) return hit;
+
+        const palettes = [
+          'from-sky-500 to-blue-600',
+          'from-violet-500 to-indigo-600',
+          'from-emerald-500 to-teal-600',
+          'from-amber-500 to-orange-600',
+          'from-rose-500 to-fuchsia-600'
+        ];
+        let hash = 0;
+        for (let i = 0; i < src.length; i++) hash = ((hash << 5) - hash) + src.charCodeAt(i);
+        const grad = palettes[Math.abs(hash) % palettes.length];
+        const cleanWords = src.replace(/[@()]/g, '').trim().split(/\s+/).filter(Boolean);
+        let initials = 'MF';
+        if (cleanWords.length >= 2) {
+          initials = (cleanWords[0][0] + cleanWords[1][0]).toUpperCase();
+        } else if (cleanWords.length === 1) {
+          initials = cleanWords[0].slice(0, 2).toUpperCase();
+        }
+        return { initials, grad };
+      }
+
       function renderFeed() {
         const list = getFilteredItems();
-        const allExpanded = list.length > 0 && list.every(item => state.expandedIds.has(item.id));
-        expandAllBtn.textContent = allExpanded ? 'بستن همه' : 'باز کردن همه';
-        expandAllBtn.disabled = list.length === 0;
-        expandAllBtn.classList.toggle('opacity-40', list.length === 0);
+
 
         if (list.length === 0) {
           feedContainer.innerHTML = `
@@ -1453,20 +1579,30 @@
           const hasPoints = Array.isArray(item.keyPoints) && item.keyPoints.length > 0;
           const catLabelMap = { analysts: 'تحلیلگران', crypto: 'کریپتو', fundamental: 'فاندامنتال', ai: 'هوش مصنوعی' };
 
+          const avatar = getSourceAvatar(item.source);
+
           return `
-            <article class="glass-surface rounded-[26px] p-4 transition-all hover:border-white/15" data-card-id="${escapeHtml(item.id)}">
-              <!-- Top Meta Row -->
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/[0.08] text-sky-200 border border-white/10">${formatBidi(item.tag || catLabelMap[item.category] || 'خبر')}</span>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border ${sentiment.cls}">${sentiment.label}</span>
-                  ${state.onlyBookmarks ? `<span class="px-2 py-0.5 rounded-full text-[10px] bg-white/[0.05] text-slate-300 border border-white/10">${catLabelMap[item.category] || ''}</span>` : ''}
+            <article class="glass-surface rounded-[28px] p-4 transition-all" data-card-id="${escapeHtml(item.id)}">
+              <!-- Editorial Author / Source Header -->
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-8 h-8 rounded-full bg-gradient-to-br ${avatar.grad} text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 shadow-sm border border-white/30 ltr-inline" style="color:#ffffff !important;">
+                    ${escapeHtml(avatar.initials)}
+                  </div>
+                  <div class="min-w-0 leading-tight">
+                    <div class="text-xs font-bold text-slate-200 truncate">${formatBidi(item.source || 'فید شخصی')}</div>
+                    <div class="text-[10px] text-slate-400 mt-0.5">${escapeHtml(item.time || 'هم‌اکنون')}</div>
+                  </div>
                 </div>
-                <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
-                  <span class="font-medium text-slate-300/90">${formatBidi(item.source || 'فید شخصی')}</span>
-                  <span>•</span>
-                  <span>${escapeHtml(item.time || 'هم‌اکنون')}</span>
+                <div class="flex items-center gap-1.5 shrink-0 flex-wrap justify-end">
+                  <span class="px-2.5 py-1 rounded-full text-[10px] font-bold border ${sentiment.cls}">${sentiment.label}</span>
                 </div>
+              </div>
+
+              <!-- Topic / Ticker Tag Strip -->
+              <div class="mt-2.5 flex items-center gap-1.5 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/[0.08] text-sky-200 border border-white/10">${formatBidi(item.tag || catLabelMap[item.category] || 'خبر')}</span>
+                ${state.onlyBookmarks ? `<span class="px-2 py-0.5 rounded-full text-[10px] bg-white/[0.05] text-slate-300 border border-white/10">${catLabelMap[item.category] || ''}</span>` : ''}
               </div>
 
               <!-- Headline & Summary -->
@@ -1657,17 +1793,7 @@
         renderFeed();
       });
 
-      expandAllBtn.addEventListener('click', () => {
-        const list = getFilteredItems();
-        if (!list.length) return;
-        const allOpen = list.every(i => state.expandedIds.has(i.id));
-        if (allOpen) {
-          list.forEach(i => state.expandedIds.delete(i.id));
-        } else {
-          list.forEach(i => state.expandedIds.add(i.id));
-        }
-        renderFeed();
-      });
+
 
       // Delegated Feed Actions
       feedContainer.addEventListener('click', (e) => {
@@ -2169,6 +2295,244 @@
       fetchRssBtn.addEventListener('click', () => {
         fetchLiveRss(rssUrlInput.value.trim(), rssTargetCategory.value, '');
       });
+
+      // --- Pull-to-Refresh & Built-in Live RSS Sync ---
+      const BUILTIN_LIVE_FEEDS = [
+        { url: 'https://watcher.guru/news/feed', category: 'crypto', label: 'Watcher.Guru' },
+        { url: 'https://www.coindesk.com/arc/outboundfeeds/rss/', category: 'crypto', label: 'CoinDesk' },
+        { url: 'https://cointelegraph.com/rss', category: 'crypto', label: 'Cointelegraph' },
+        { url: 'https://feeds.content.dowjones.io/public/rss/mw_topstories', category: 'fundamental', label: 'MarketWatch' },
+        { url: 'https://techcrunch.com/category/artificial-intelligence/feed/', category: 'ai', label: 'TechCrunch AI' }
+      ];
+
+      const ptrIndicator = document.getElementById('ptrIndicator');
+      const ptrArrow = document.getElementById('ptrArrow');
+      const ptrSpinner = document.getElementById('ptrSpinner');
+      const ptrText = document.getElementById('ptrText');
+      const manualRefreshBtn = document.getElementById('manualRefreshBtn');
+      const manualRefreshIcon = document.getElementById('manualRefreshIcon');
+
+      let isRefreshingFeeds = false;
+
+      function normalizeDedupKey(str) {
+        return String(str || '').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g, ' ').trim();
+      }
+
+      function buildExistingKeySet() {
+        const set = new Set();
+        state.items.forEach(item => {
+          if (item.link) set.add('url:' + String(item.link).trim().toLowerCase());
+          if (item.originalTitle) set.add('t:' + normalizeDedupKey(item.originalTitle));
+          if (item.title) set.add('t:' + normalizeDedupKey(item.title));
+        });
+        return set;
+      }
+
+      async function refreshAllLiveFeeds() {
+        if (isRefreshingFeeds) return;
+        isRefreshingFeeds = true;
+
+        ptrIndicator.classList.remove('dragging', 'ready');
+        ptrIndicator.classList.add('visible', 'refreshing');
+        ptrArrow.classList.add('hidden');
+        ptrSpinner.classList.remove('hidden');
+        ptrText.textContent = 'در حال دریافت جدیدترین اخبار...';
+        manualRefreshBtn.disabled = true;
+        manualRefreshIcon.classList.add('animate-spin');
+
+        const shouldTranslate = rssAutoTranslateToggle.checked;
+        const geminiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
+        const useGemini = shouldTranslate && geminiKey.length > 8;
+        const existingKeys = buildExistingKeySet();
+
+        let succeededFeeds = 0;
+        const newCards = [];
+
+        try {
+          const results = await Promise.allSettled(
+            BUILTIN_LIVE_FEEDS.map(async (feed) => {
+              const endpoint = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(feed.url);
+              const res = await fetch(endpoint);
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              const data = await res.json();
+              if (data.status !== 'ok' || !Array.isArray(data.items)) {
+                throw new Error('Invalid feed response');
+              }
+              return { feed, items: data.items.slice(0, 2) };
+            })
+          );
+
+          const candidates = [];
+          results.forEach(r => {
+            if (r.status !== 'fulfilled') return;
+            succeededFeeds++;
+            const { feed, items } = r.value;
+            items.forEach(entry => {
+              const rawTitle = stripHtmlTags(entry.title || '');
+              const link = String(entry.link || '').trim();
+              if (!rawTitle) return;
+              const urlKey = link ? 'url:' + link.toLowerCase() : '';
+              const titleKey = 't:' + normalizeDedupKey(rawTitle);
+              if ((urlKey && existingKeys.has(urlKey)) || existingKeys.has(titleKey)) {
+                return;
+              }
+              if (urlKey) existingKeys.add(urlKey);
+              existingKeys.add(titleKey);
+              candidates.push({ feed, entry, rawTitle, link });
+            });
+          });
+
+          const limitedCandidates = candidates.slice(0, 6);
+          for (let i = 0; i < limitedCandidates.length; i++) {
+            const { feed, entry, rawTitle, link } = limitedCandidates[i];
+            const cleanDesc = stripHtmlTags(entry.description || entry.content || '');
+            const rawSummary = cleanDesc.length > 220 ? cleanDesc.slice(0, 217) + '...' : (cleanDesc || 'برای مطالعه جزئیات کامل، لینک منبع اصلی را باز کنید.');
+            const pubDate = entry.pubDate ? entry.pubDate.split(' ')[0] : 'لحظاتی پیش';
+            const prefixTag = feed.label === 'Watcher.Guru' ? '@WatcherGuru' : 'RSS';
+
+            let finalTitle = rawTitle;
+            let finalSummary = rawSummary;
+            let finalAnalysis = cleanDesc || rawSummary;
+            let finalPoints = [];
+            let wasTranslated = false;
+            let tagLabel = `${prefixTag} • انگلیسی`;
+
+            if (useGemini) {
+              try {
+                const aiResult = await enrichWithGeminiApi(geminiKey, rawTitle, cleanDesc || rawTitle, feed.label);
+                if (aiResult && aiResult.title) {
+                  finalTitle = String(aiResult.title).trim();
+                  finalSummary = String(aiResult.summary || finalTitle).trim();
+                  finalAnalysis = String(aiResult.analysis || finalSummary).trim();
+                  finalPoints = Array.isArray(aiResult.keyPoints) ? aiResult.keyPoints.map(String) : [];
+                  tagLabel = `${prefixTag} • تحلیل AI`;
+                  wasTranslated = true;
+                }
+              } catch (aiErr) {
+                const [tTitle, tSum] = await Promise.all([
+                  freeTranslateToPersian(rawTitle),
+                  freeTranslateToPersian(rawSummary)
+                ]);
+                if (tTitle.translated || tSum.translated) {
+                  wasTranslated = true;
+                  tagLabel = `${prefixTag} • ترجمه سریع`;
+                }
+                finalTitle = tTitle.text;
+                finalSummary = tSum.text;
+                finalAnalysis = tSum.text;
+              }
+            } else if (shouldTranslate) {
+              const [tTitle, tSum] = await Promise.all([
+                freeTranslateToPersian(rawTitle),
+                freeTranslateToPersian(rawSummary)
+              ]);
+              if (tTitle.translated || tSum.translated) {
+                wasTranslated = true;
+                tagLabel = `${prefixTag} • ترجمه سریع`;
+              }
+              finalTitle = tTitle.text;
+              finalSummary = tSum.text;
+              finalAnalysis = tSum.text;
+            }
+
+            newCards.push({
+              id: 'ptr-' + Date.now() + '-' + i,
+              category: feed.category,
+              tag: tagLabel,
+              sentiment: 'important',
+              source: feed.label,
+              time: pubDate,
+              title: finalTitle,
+              summary: finalSummary,
+              analysis: finalAnalysis,
+              keyPoints: finalPoints,
+              originalTitle: wasTranslated ? rawTitle : '',
+              originalSummary: wasTranslated ? rawSummary : '',
+              link,
+              isCustom: true
+            });
+          }
+
+          if (newCards.length > 0) {
+            newCards.reverse().forEach(c => state.items.unshift(c));
+            persistItems();
+            renderAll();
+            showToast(`${toPersianDigits(newCards.length)} خبر جدید اضافه شد`, 'success');
+          } else if (succeededFeeds > 0) {
+            showToast('اخبار شما به‌روز است', 'info');
+          } else {
+            showToast('اتصال به فیدهای زنده ممکن نشد؛ بعداً تلاش کنید', 'error');
+          }
+        } catch (err) {
+          showToast('خطا در بروزرسانی فیدهای زنده', 'error');
+        } finally {
+          isRefreshingFeeds = false;
+          manualRefreshBtn.disabled = false;
+          manualRefreshIcon.classList.remove('animate-spin');
+          ptrIndicator.classList.remove('refreshing', 'visible', 'ready');
+          ptrIndicator.style.transform = '';
+          ptrArrow.classList.remove('hidden');
+          ptrSpinner.classList.add('hidden');
+          ptrText.textContent = 'برای بروزرسانی به پایین بکشید...';
+        }
+      }
+
+      manualRefreshBtn.addEventListener('click', () => {
+        refreshAllLiveFeeds();
+      });
+
+      // Touch Pull-to-Refresh gesture when at top of page
+      let ptrStartY = 0;
+      let ptrPullDist = 0;
+      let ptrActive = false;
+      const PTR_THRESHOLD = 66;
+
+      document.addEventListener('touchstart', (e) => {
+        if (isRefreshingFeeds || manageModal.classList.contains('open')) return;
+        if ((window.scrollY || document.documentElement.scrollTop || 0) <= 0 && e.touches.length === 1) {
+          ptrStartY = e.touches[0].clientY;
+          ptrPullDist = 0;
+          ptrActive = true;
+        } else {
+          ptrActive = false;
+        }
+      }, { passive: true });
+
+      document.addEventListener('touchmove', (e) => {
+        if (!ptrActive || isRefreshingFeeds || manageModal.classList.contains('open')) return;
+        if ((window.scrollY || document.documentElement.scrollTop || 0) > 0) {
+          ptrActive = false;
+          ptrIndicator.classList.remove('visible', 'ready', 'dragging');
+          ptrIndicator.style.transform = '';
+          return;
+        }
+        const delta = e.touches[0].clientY - ptrStartY;
+        if (delta > 10) {
+          ptrPullDist = Math.min(110, delta * 0.52);
+          ptrIndicator.classList.add('visible', 'dragging');
+          ptrIndicator.style.transform = `translate(-50%, ${Math.round(ptrPullDist - 52)}px)`;
+          if (ptrPullDist >= PTR_THRESHOLD) {
+            ptrIndicator.classList.add('ready');
+            ptrText.textContent = 'برای بروزرسانی رها کنید...';
+          } else {
+            ptrIndicator.classList.remove('ready');
+            ptrText.textContent = 'برای بروزرسانی به پایین بکشید...';
+          }
+        }
+      }, { passive: true });
+
+      document.addEventListener('touchend', () => {
+        if (!ptrActive) return;
+        ptrActive = false;
+        ptrIndicator.classList.remove('dragging');
+        if (ptrPullDist >= PTR_THRESHOLD && !isRefreshingFeeds) {
+          refreshAllLiveFeeds();
+        } else {
+          ptrIndicator.classList.remove('visible', 'ready');
+          ptrIndicator.style.transform = '';
+        }
+        ptrPullDist = 0;
+      }, { passive: true });
 
       // Reset Default Data (in-page confirm)
       resetDataTriggerBtn.addEventListener('click', () => {
