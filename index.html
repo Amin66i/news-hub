@@ -7,7 +7,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="هاب خبر" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#060810" />
+  <meta id="themeColorMeta" name="theme-color" content="#060810" />
+  <link rel="apple-touch-icon" href="icon.jpg" />
+  <link rel="icon" type="image/jpeg" href="icon.jpg" />
   <title>هاب خبر | تحلیلگران، کریپتو، فاندامنتال و هوش مصنوعی</title>
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" />
@@ -164,6 +166,114 @@
     .bottom-nav-wrap {
       padding-bottom: calc(12px + var(--safe-bottom));
     }
+
+    /* Refined iOS Light Theme */
+    html[data-theme="light"],
+    html[data-theme="light"] body {
+      background-color: #f2f4f8;
+      color: #0f172a;
+    }
+
+    html[data-theme="light"] .ambient-bg {
+      background: radial-gradient(circle at 18% 10%, var(--accent-glow-light, rgba(14, 165, 233, 0.16)), transparent 46%),
+                  radial-gradient(circle at 88% 20%, rgba(99, 102, 241, 0.11), transparent 46%),
+                  radial-gradient(circle at 50% 92%, rgba(226, 232, 240, 0.75), transparent 60%),
+                  #f2f4f8;
+    }
+
+    html[data-theme="light"] .glass-surface {
+      background: rgba(255, 255, 255, 0.82);
+      border-color: rgba(15, 23, 42, 0.08);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    html[data-theme="light"] .glass-header {
+      background: rgba(246, 248, 252, 0.82);
+      border-bottom-color: rgba(15, 23, 42, 0.08);
+    }
+
+    html[data-theme="light"] .glass-tabbar {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: rgba(15, 23, 42, 0.10);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    html[data-theme="light"] .glass-sheet {
+      background: rgba(248, 250, 252, 0.96);
+      border-top-color: rgba(15, 23, 42, 0.10);
+      box-shadow: 0 -16px 48px rgba(15, 23, 42, 0.16);
+    }
+
+    html[data-theme="light"] .text-white { color: #0f172a !important; }
+    html[data-theme="light"] .text-slate-100 { color: #0f172a !important; }
+    html[data-theme="light"] .text-slate-200 { color: #1e293b !important; }
+    html[data-theme="light"] .text-slate-200\/95 { color: #1e293b !important; }
+    html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
+    html[data-theme="light"] .text-slate-300\/90,
+    html[data-theme="light"] .text-slate-300\/85 { color: #475569 !important; }
+    html[data-theme="light"] .text-slate-400 { color: #64748b !important; }
+
+    /* Keep white text on solid gradient/accent buttons & brand badge */
+    html[data-theme="light"] #brandBadge svg,
+    html[data-theme="light"] button[type="submit"],
+    html[data-theme="light"] #importJsonBtn,
+    html[data-theme="light"] #fetchRssBtn,
+    html[data-theme="light"] #confirmResetBtn {
+      color: #ffffff !important;
+    }
+
+    html[data-theme="light"] .text-sky-100,
+    html[data-theme="light"] .text-sky-100\/90,
+    html[data-theme="light"] .text-sky-200,
+    html[data-theme="light"] .text-sky-300 { color: #0369a1 !important; }
+    html[data-theme="light"] .text-amber-200,
+    html[data-theme="light"] .text-amber-200\/95,
+    html[data-theme="light"] .text-amber-300 { color: #b45309 !important; }
+    html[data-theme="light"] .text-emerald-200,
+    html[data-theme="light"] .text-emerald-300 { color: #047857 !important; }
+    html[data-theme="light"] .text-rose-200,
+    html[data-theme="light"] .text-rose-300 { color: #be123c !important; }
+    html[data-theme="light"] .text-violet-300 { color: #6d28d9 !important; }
+
+    html[data-theme="light"] .bg-white\/\[0\.04\],
+    html[data-theme="light"] .bg-white\/\[0\.05\],
+    html[data-theme="light"] .bg-white\/\[0\.06\],
+    html[data-theme="light"] .bg-white\/\[0\.07\],
+    html[data-theme="light"] .bg-white\/\[0\.08\],
+    html[data-theme="light"] .bg-white\/10 {
+      background-color: rgba(15, 23, 42, 0.05) !important;
+    }
+
+    html[data-theme="light"] .bg-black\/25,
+    html[data-theme="light"] .bg-black\/40 {
+      background-color: rgba(241, 245, 249, 0.92) !important;
+    }
+
+    html[data-theme="light"] .bg-slate-900\/90 {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+    }
+
+    html[data-theme="light"] .border-white\/\[0\.07\],
+    html[data-theme="light"] .border-white\/\[0\.08\],
+    html[data-theme="light"] .border-white\/10,
+    html[data-theme="light"] .border-white\/15 {
+      border-color: rgba(15, 23, 42, 0.10) !important;
+    }
+
+    html[data-theme="light"] .filter-pill.bg-white,
+    html[data-theme="light"] .sheet-tab-btn.bg-white {
+      background-color: #0f172a !important;
+      color: #ffffff !important;
+    }
+
+    html[data-theme="light"] #toast {
+      background: rgba(15, 23, 42, 0.92) !important;
+      border-color: rgba(255, 255, 255, 0.12) !important;
+    }
+    html[data-theme="light"] #toast #toastText {
+      color: #ffffff !important;
+    }
   </style>
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
@@ -197,6 +307,16 @@
         </div>
 
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Dark / Light Theme Toggle -->
+          <button id="themeToggleBtn" type="button" aria-label="تغییر تم روشن و تاریک" title="تغییر تم روشن و تاریک" class="ios-press h-9 w-9 sm:h-10 sm:w-10 rounded-2xl glass-surface flex items-center justify-center text-slate-200 hover:border-white/20 shrink-0">
+            <svg id="themeSunIcon" class="w-4 h-4 text-amber-400 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364l-1.414-1.414M7.05 7.05L5.636 5.636m12.728 0l-1.414 1.414M7.05 16.95l-1.414 1.414M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="themeMoonIcon" class="w-4 h-4 text-sky-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
           <!-- Bookmarks Toggle -->
           <button id="bookmarkFilterBtn" type="button" aria-label="نشان‌شده‌ها" class="ios-press relative h-9 sm:h-10 px-2.5 sm:px-3 rounded-2xl glass-surface flex items-center gap-1 text-xs font-semibold text-slate-200 hover:border-white/20">
             <svg id="bookmarkFilterIcon" class="w-4 h-4 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -511,6 +631,7 @@
     (function () {
       const STORAGE_KEY_ITEMS = 'persian_news_hub_items_v2';
       const STORAGE_KEY_BOOKMARKS = 'persian_news_hub_bookmarks_v1';
+      const STORAGE_KEY_THEME = 'persian_news_hub_theme_v1';
 
       const CATEGORY_META = {
         analysts: {
@@ -939,10 +1060,15 @@
         activeFilter: 'همه',
         expandedIds: new Set(),
         sheetTab: 'add',
-        addMode: 'manual'
+        addMode: 'manual',
+        theme: safeGetStorage(STORAGE_KEY_THEME, 'dark') === 'light' ? 'light' : 'dark'
       };
 
       // --- DOM Refs ---
+      const themeColorMeta = document.getElementById('themeColorMeta');
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeSunIcon = document.getElementById('themeSunIcon');
+      const themeMoonIcon = document.getElementById('themeMoonIcon');
       const ambientBg = document.getElementById('ambientBg');
       const liveCountBadge = document.getElementById('liveCountBadge');
       const bookmarkFilterBtn = document.getElementById('bookmarkFilterBtn');
@@ -1110,7 +1236,7 @@
           const cls = active
             ? 'bg-white text-slate-950 font-bold shadow-sm'
             : 'bg-white/[0.06] text-slate-300 border border-white/10 hover:bg-white/[0.11] font-medium';
-          const isLtr = /^[$A-Za-z]/.test(f);
+          const isLtr = /^[@$A-Za-z]/.test(f);
           return `<button type="button" data-filter="${escapeHtml(f)}" class="filter-pill ios-press shrink-0 px-3 py-1.5 rounded-full text-[11px] transition-all ${cls} ${isLtr ? 'ltr-inline' : ''}">${escapeHtml(f)}</button>`;
         }).join('');
       }
@@ -1689,7 +1815,29 @@
         showToast('داده‌های نمونه با موفقیت بازنشانی شدند', 'info');
       });
 
+      function applyTheme(theme, announce = false) {
+        state.theme = theme === 'light' ? 'light' : 'dark';
+        const isLight = state.theme === 'light';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        if (themeColorMeta) {
+          themeColorMeta.setAttribute('content', isLight ? '#f2f4f8' : '#060810');
+        }
+        themeSunIcon.classList.toggle('hidden', !isLight);
+        themeMoonIcon.classList.toggle('hidden', isLight);
+        themeToggleBtn.setAttribute('aria-pressed', String(isLight));
+        themeToggleBtn.setAttribute('aria-label', isLight ? 'تغییر به حالت تاریک' : 'تغییر به حالت روشن');
+        safeSetStorage(STORAGE_KEY_THEME, state.theme);
+        if (announce) {
+          showToast(isLight ? 'حالت روشن فعال شد' : 'حالت تاریک فعال شد', 'info');
+        }
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        applyTheme(state.theme === 'light' ? 'dark' : 'light', true);
+      });
+
       // Initial Render
+      applyTheme(state.theme, false);
       renderAll();
     })();
   </script>
