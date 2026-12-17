@@ -2279,6 +2279,7 @@
           keyPoints: Array.isArray(row.key_points) ? row.key_points.map(String) : [],
           invalidation: row.invalidation ? String(row.invalidation) : '',
           image: sanitizeImageUrl(row.image_url || row.image || ''),
+          sourceAvatar: sanitizeImageUrl(row.source_avatar || row.sourceAvatar || ''),
           sourceUrl: cleanWeb,
           link: cleanWeb,
           tweetUrl: cleanTweet,
@@ -2624,6 +2625,62 @@
         return { initials, grad };
       }
 
+      const KNOWN_SOURCE_DOMAINS = [
+        { re: /watcher\.?\s*guru/i, domain: 'watcher.guru' },
+        { re: /coindesk/i, domain: 'coindesk.com' },
+        { re: /cointelegraph/i, domain: 'cointelegraph.com' },
+        { re: /marketwatch/i, domain: 'marketwatch.com' },
+        { re: /techcrunch/i, domain: 'techcrunch.com' },
+        { re: /tradingview/i, domain: 'tradingview.com' },
+        { re: /bloomberg/i, domain: 'bloomberg.com' },
+        { re: /reuters/i, domain: 'reuters.com' },
+        { re: /decrypt/i, domain: 'decrypt.co' },
+        { re: /the\s*block/i, domain: 'theblock.co' }
+      ];
+
+      function extractCleanDomain(url) {
+        const raw = String(url || '').trim();
+        if (!raw) return '';
+        try {
+          const u = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw);
+          return u.hostname.toLowerCase().replace(/^www\./, '');
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function resolveCardSourceAvatar(item) {
+        if (!item || typeof item !== 'object') return '';
+        const explicit = sanitizeImageUrl(item.sourceAvatar || item.source_avatar || '');
+        if (explicit) return explicit;
+
+        const sourceText = String(item.source || '');
+        const urls = [item.sourceUrl, item.link, item.url].filter(Boolean);
+        let fallbackDomain = '';
+
+        for (let i = 0; i < urls.length; i++) {
+          const host = extractCleanDomain(urls[i]);
+          if (!host) continue;
+          if (/^(news\.google\.com|rss\.app|fetchrss\.com|feedburner\.com|x\.com|twitter\.com|t\.me)$/i.test(host)) {
+            continue;
+          }
+          fallbackDomain = host;
+          break;
+        }
+
+        if (!fallbackDomain) {
+          for (let i = 0; i < KNOWN_SOURCE_DOMAINS.length; i++) {
+            if (KNOWN_SOURCE_DOMAINS[i].re.test(sourceText)) {
+              fallbackDomain = KNOWN_SOURCE_DOMAINS[i].domain;
+              break;
+            }
+          }
+        }
+
+        if (!fallbackDomain) return '';
+        return 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(fallbackDomain) + '&sz=128';
+      }
+
       function renderFeed() {
         const list = getFilteredItems();
 
@@ -2666,14 +2723,16 @@
           const catLabelMap = { analysts: 'تحلیلگران', crypto: 'کریپتو', fundamental: 'فاندامنتال', ai: 'هوش مصنوعی' };
 
           const avatar = getSourceAvatar(item.source);
+          const sourceAvatarUrl = resolveCardSourceAvatar(item);
 
           return `
             <article class="glass-surface rounded-[28px] p-4 transition-all" data-card-id="${escapeHtml(item.id)}">
               <!-- Editorial Author / Source Header -->
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
-                  <div class="w-8 h-8 rounded-full bg-gradient-to-br ${avatar.grad} text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 shadow-sm border border-white/30 ltr-inline" style="color:#ffffff !important;">
-                    ${escapeHtml(avatar.initials)}
+                  <div class="relative w-8 h-8 rounded-full bg-gradient-to-br ${avatar.grad} text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 shadow-sm border border-white/30 overflow-hidden ltr-inline" style="color:#ffffff !important;">
+                    <span>${escapeHtml(avatar.initials)}</span>
+                    ${sourceAvatarUrl ? `<img src="${escapeHtml(sourceAvatarUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-cover rounded-full bg-white/90" onerror="this.remove()" />` : ''}
                   </div>
                   <div class="min-w-0 leading-tight">
                     <div class="text-xs font-bold text-slate-200 truncate">${formatBidi(item.source || 'فید شخصی')}</div>
@@ -3465,6 +3524,7 @@
               link: sanitizeWebUrl(obj.sourceUrl || obj.url || obj.link || ''),
               sourceUrl: sanitizeWebUrl(obj.sourceUrl || obj.url || obj.link || ''),
               image: sanitizeImageUrl(obj.image || ''),
+              sourceAvatar: sanitizeImageUrl(obj.sourceAvatar || obj.source_avatar || ''),
               tweetUrl: sanitizeTweetUrl(obj.tweetUrl || obj.sourceUrl || obj.url || obj.link || ''),
               isCustom: true
             });
@@ -3542,6 +3602,23 @@
         if (doc.querySelector('parsererror')) return null;
 
         const channelTitle = stripHtmlTags((doc.querySelector('channel > title, feed > title') || {}).textContent || '');
+        const channelLinkEl = doc.querySelector('channel > link, feed > link[href]');
+        const channelLink = channelLinkEl ? (channelLinkEl.getAttribute('href') || channelLinkEl.textContent || '').trim() : '';
+        let feedImage = '';
+        const imgUrlEl = doc.querySelector('channel > image > url, feed > icon, feed > logo, image > url');
+        if (imgUrlEl && imgUrlEl.textContent) {
+          feedImage = sanitizeImageUrl(imgUrlEl.textContent.trim());
+        }
+        if (!feedImage) {
+          const allEls = doc.getElementsByTagName('*');
+          for (let i = 0; i < Math.min(allEls.length, 40); i++) {
+            const tn = (allEls[i].tagName || '').toLowerCase();
+            if (tn.endsWith(':image') && allEls[i].getAttribute('href')) {
+              feedImage = sanitizeImageUrl(allEls[i].getAttribute('href'));
+              if (feedImage) break;
+            }
+          }
+        }
         const nodes = Array.from(doc.querySelectorAll('item, entry'));
         if (!nodes.length) return null;
 
@@ -3581,7 +3658,7 @@
           };
         }).filter(it => it.title);
 
-        return items.length ? { feed: { title: channelTitle }, items } : null;
+        return items.length ? { feed: { title: channelTitle, image: feedImage, link: channelLink }, items } : null;
       }
 
       async function fetchSingleRssUrl(url) {
@@ -4115,6 +4192,7 @@
           }
 
           const feedTitle = sourceLabel || (data.feed && data.feed.title) || 'فید زنده RSS';
+          const feedAvatar = sanitizeImageUrl((data.feed && data.feed.image) || '');
           const incoming = data.items.slice(0, 4);
           let aiCount = 0;
           let translatedCount = 0;
@@ -4205,6 +4283,8 @@
               originalTitle: wasTranslated ? rawTitle : '',
               originalSummary: wasTranslated ? rawSummary : '',
               image: extractRssImage(entry),
+              sourceAvatar: feedAvatar,
+              sourceUrl: sanitizeWebUrl(entry.link || ''),
               link: entry.link || '',
               isCustom: true
             });
@@ -4448,7 +4528,7 @@
               if (!data || !Array.isArray(data.items) || !data.items.length) {
                 throw new Error('Invalid feed response');
               }
-              return { feed, items: data.items.slice(0, 2) };
+              return { feed, feedAvatar: sanitizeImageUrl((data.feed && data.feed.image) || ''), items: data.items.slice(0, 2) };
             })
           );
 
@@ -4456,7 +4536,7 @@
           results.forEach(r => {
             if (r.status !== 'fulfilled') return;
             succeededFeeds++;
-            const { feed, items } = r.value;
+            const { feed, feedAvatar, items } = r.value;
             items.forEach(entry => {
               const rawTitle = cleanRssTitle(entry.title || '', feed.label);
               const link = String(entry.link || '').trim();
@@ -4469,13 +4549,13 @@
               }
               if (urlKey) existingKeys.add(urlKey);
               existingKeys.add(titleKey);
-              candidates.push({ feed, entry, rawTitle, link });
+              candidates.push({ feed, feedAvatar: feedAvatar || '', entry, rawTitle, link });
             });
           });
 
           const limitedCandidates = candidates.slice(0, 6);
           for (let i = 0; i < limitedCandidates.length; i++) {
-            const { feed, entry, rawTitle, link } = limitedCandidates[i];
+            const { feed, feedAvatar, entry, rawTitle, link } = limitedCandidates[i];
             const cleanDesc = cleanRssDescription(entry.description || entry.content || '', rawTitle);
             const rawSummary = cleanDesc.length > 220 ? cleanDesc.slice(0, 217) + '...' : (cleanDesc || 'برای مطالعه جزئیات کامل، لینک منبع اصلی را باز کنید.');
             const pubIso = parseSafeDateIso(entry.pubDate);
@@ -4544,6 +4624,8 @@
               originalTitle: wasTranslated ? rawTitle : '',
               originalSummary: wasTranslated ? rawSummary : '',
               image: extractRssImage(entry),
+              sourceAvatar: feedAvatar || '',
+              sourceUrl: sanitizeWebUrl(link),
               link,
               isCustom: true
             });
