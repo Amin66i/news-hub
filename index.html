@@ -174,7 +174,7 @@
     }
 
     /* LTR helpers for tickers, URLs, and Latin phrases inside Persian RTL */
-    /* 2x6 Crypto Watchlist (Dark & Light Liquid Glass) */
+    /* 2x8 Crypto Watchlist (Dark & Light Liquid Glass) */
     .watchlist-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -934,7 +934,7 @@
       const STORAGE_KEY_ADMIN_SESSION = 'persian_news_hub_sb_admin_v1';
       const STORAGE_KEY_VIEWED = 'persian_news_hub_sb_viewed_v1';
       const STORAGE_KEY_LIKED = 'persian_news_hub_sb_liked_v1';
-      const STORAGE_KEY_WATCHLIST = 'persian_news_hub_watchlist_v2';
+      const STORAGE_KEY_WATCHLIST = 'persian_news_hub_watchlist_v3';
 
       const CATEGORY_META = {
         crypto: {
@@ -2236,7 +2236,7 @@
           .trim();
       }
 
-      // --- Dedicated 5th-Tab 2x6 Crypto Watchlist (CoinGecko + localStorage cache) ---
+      // --- Dedicated 5th-Tab 2x8 Crypto Watchlist (CoinGecko + localStorage cache) ---
       const WATCHLIST_COINS = [
         { id: 'bitcoin', symbol: 'BTC', fallbackBg: 'bg-amber-500 text-white', fallbackPrice: 45536, fallbackChange: 3.8, fallbackSpark: [43900,43400,43200,44100,44400,44900,45100,45000,45536] },
         { id: 'ethereum', symbol: 'ETH', fallbackBg: 'bg-indigo-500 text-white', fallbackPrice: 1439, fallbackChange: 5.0, fallbackSpark: [1375,1340,1360,1370,1395,1415,1418,1425,1439] },
@@ -2249,7 +2249,11 @@
         { id: 'polkadot', symbol: 'DOT', fallbackBg: 'bg-pink-600 text-white', fallbackPrice: 4.150, fallbackChange: 2.4, fallbackSpark: [4.05,4.02,4.04,4.08,4.07,4.10,4.12,4.13,4.15] },
         { id: 'gram', symbol: 'GRAM', fallbackBg: 'bg-sky-500 text-white', fallbackPrice: 0.00280, fallbackChange: 4.2, fallbackSpark: [0.00268,0.00265,0.00270,0.00271,0.00274,0.00276,0.00277,0.00279,0.00280] },
         { id: 'algorand', symbol: 'ALGO', fallbackBg: 'bg-slate-900 text-teal-400 border border-white/15', fallbackPrice: 0.0996, fallbackChange: 7.6, fallbackSpark: [0.0925,0.0918,0.0932,0.0948,0.0961,0.0972,0.0980,0.0991,0.0996] },
-        { id: 'binancecoin', symbol: 'BNB', fallbackBg: 'bg-amber-400 text-slate-950', fallbackPrice: 615.00, fallbackChange: 1.9, fallbackSpark: [603,601,605,607,609,611,612,614,615] }
+        { id: 'binancecoin', symbol: 'BNB', fallbackBg: 'bg-amber-400 text-slate-950', fallbackPrice: 615.00, fallbackChange: 1.9, fallbackSpark: [603,601,605,607,609,611,612,614,615] },
+        { id: 'just', symbol: 'JST', fallbackBg: 'bg-red-600 text-white', fallbackPrice: 0.0315, fallbackChange: 2.1, fallbackSpark: [0.0308,0.0305,0.0309,0.0310,0.0312,0.0311,0.0313,0.0314,0.0315] },
+        { id: 'avalanche-2', symbol: 'AVAX', fallbackBg: 'bg-rose-600 text-white', fallbackPrice: 24.80, fallbackChange: 3.4, fallbackSpark: [23.9,23.6,24.0,24.1,24.3,24.4,24.5,24.7,24.8] },
+        { id: 'litecoin', symbol: 'LTC', fallbackBg: 'bg-slate-500 text-white', fallbackPrice: 84.50, fallbackChange: 2.6, fallbackSpark: [82.3,81.9,82.5,82.8,83.2,83.6,83.9,84.2,84.5] },
+        { id: 'the-graph', symbol: 'GRT', fallbackBg: 'bg-violet-600 text-white', fallbackPrice: 0.1420, fallbackChange: 5.2, fallbackSpark: [0.135,0.134,0.136,0.137,0.138,0.139,0.140,0.141,0.142] }
       ];
       const WATCHLIST_CACHE_TTL_MS = 3 * 60 * 1000;
       let watchlistLoading = false;
