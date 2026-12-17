@@ -827,7 +827,7 @@
       const SUPABASE_URL = 'https://izhrdqfbfgzjrtvweufs.supabase.co';
       const SUPABASE_KEY = 'sb_publishable_7BkakYehiA9g-2ynvMgJMw_gx3X_7w_';
 
-      const STORAGE_KEY_ITEMS = 'persian_news_hub_items_v4';
+      const STORAGE_KEY_ITEMS = 'persian_news_hub_items_v6';
       const STORAGE_KEY_BOOKMARKS = 'persian_news_hub_bookmarks_v1';
       const STORAGE_KEY_THEME = 'persian_news_hub_theme_v1';
       const STORAGE_KEY_RSS_TRANSLATE = 'persian_news_hub_rss_translate_v1';
@@ -840,19 +840,26 @@
       const CATEGORY_META = {
         analysts: {
           title: 'تحلیلگران (Analysts)',
-          desc: 'تحلیل‌های معتبر از @AltstreetBet، @intocryptoverse، @rektcapital، @CryptoDonAlt، @woonomic، @_Checkmatey_، @BobLoukas، @Pentosh1 و @CredibleCrypto',
+          desc: '۲۲ تحلیلگر معتبر در حوزه‌های On-Chain، تکنیکال (TA) و اقتصاد کلان',
           accentGlow: 'rgba(56, 189, 248, 0.24)',
           dotClass: 'bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.85)]',
           activeTabClass: 'bg-sky-500/20 text-sky-300 border border-sky-400/30',
-          quickFilters: ['همه', '@AltstreetBet', '@intocryptoverse', '@rektcapital', '@CryptoDonAlt', '@woonomic', '@_Checkmatey_', '@BobLoukas', '@Pentosh1', '@CredibleCrypto', '$BTC', '$ETH']
+          quickFilters: [
+            'همه',
+            '@AltstreetBet', '@intocryptoverse', '@rektcapital', '@CryptoDonAlt',
+            '@woonomic', '@_Checkmatey_', '@BobLoukas', '@Pentosh1', '@CredibleCrypto',
+            '@glassnode', '@cryptoquant_com', '@lookonchain', '@ali_charts',
+            '@CryptoMichNL', '@WClementeIII', '@LynAldenContact', '@BittelJulien',
+            '@nic__carter', '@hasufl', '@cobie', '@HsakaTrades', '@scottmelker'
+          ]
         },
         crypto: {
           title: 'کریپتو — نبض بازار',
-          desc: 'اخبار فوری @WatcherGuru، جریان نقدینگی ETFها، داده‌های On-Chain و مهم‌ترین تحولات رمزارزها',
+          desc: 'اخبار فوری @WatcherGuru، زیرساخت تمام شبکه‌های L1/L2 (Bitcoin/Lightning، Ethereum، Solana، Arbitrum، Base، Sui، Cardano، Sei، Avalanche، Chainlink و...)، ETFها و On-Chain',
           accentGlow: 'rgba(245, 158, 11, 0.21)',
           dotClass: 'bg-amber-400 shadow-[0_0_10px_rgba(245,158,11,0.85)]',
           activeTabClass: 'bg-amber-500/20 text-amber-300 border border-amber-400/30',
-          quickFilters: ['همه', '@WatcherGuru', 'ETF', 'On-Chain', 'آلت‌کوین‌ها', 'استیبل‌کوین']
+          quickFilters: ['همه', 'زیرساخت و شبکه‌ها (L1/L2)', 'On-Chain', 'فوری', '@WatcherGuru', 'ETF', 'آلت‌کوین‌ها', 'استیبل‌کوین']
         },
         fundamental: {
           title: 'فاندامنتال — اقتصاد کلان جهانی',
@@ -1080,11 +1087,254 @@
               <text x="16" y="52" fill="#6ee7b7" font-family="system-ui,sans-serif" font-size="20" font-weight="800">2.0x Speed</text>
             </g>
           </svg>
+        `),
+        ewyChart: svgToDataUri(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340">
+            <defs>
+              <linearGradient id="bgEwy" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0b1526"/>
+                <stop offset="100%" stop-color="#17233a"/>
+              </linearGradient>
+              <linearGradient id="areaEwy" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#34d399" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="340" fill="url(#bgEwy)"/>
+            <g stroke="#ffffff" stroke-opacity="0.07" stroke-width="1">
+              <line x1="40" y1="80" x2="600" y2="80"/>
+              <line x1="40" y1="150" x2="600" y2="150"/>
+              <line x1="40" y1="220" x2="600" y2="220"/>
+              <line x1="40" y1="285" x2="600" y2="285"/>
+            </g>
+            <rect x="330" y="194" width="210" height="26" rx="6" fill="#10b981" fill-opacity="0.2" stroke="#34d399" stroke-opacity="0.45"/>
+            <text x="530" y="211" text-anchor="end" fill="#6ee7b7" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Wave (4) Retest Zone</text>
+            <path d="M40 272 L120 264 L190 236 L260 256 L320 245 L365 186 L405 138 L445 204 L480 182 L535 92 L585 68 L585 300 L40 300 Z" fill="url(#areaEwy)"/>
+            <path d="M40 272 L120 264 L190 236 L260 256 L320 245 L365 186 L405 138 L445 204 L480 182" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M480 182 L535 92 L585 68" fill="none" stroke="#34d399" stroke-width="3.2" stroke-dasharray="6 5" stroke-linecap="round"/>
+            <circle cx="480" cy="182" r="5.5" fill="#38bdf8" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="585" cy="68" r="5.5" fill="#34d399" stroke="#ffffff" stroke-width="2"/>
+            <rect x="28" y="22" width="246" height="32" rx="16" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.2"/>
+            <text x="44" y="42" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="13" font-weight="700">$EWY South Korea ETF • 2W</text>
+            <text x="598" y="42" text-anchor="end" fill="#6ee7b7" font-family="system-ui,sans-serif" font-size="12" font-weight="700">2027 ATH Target</text>
+          </svg>
+        `),
+        infraL1: svgToDataUri(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340">
+            <defs>
+              <linearGradient id="bgInf" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#091326"/>
+                <stop offset="55%" stop-color="#111d3a"/>
+                <stop offset="100%" stop-color="#0b1f29"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="340" fill="url(#bgInf)"/>
+            <rect x="30" y="28" width="276" height="30" rx="15" fill="#38bdf8" fill-opacity="0.2" stroke="#7dd3fc" stroke-opacity="0.45"/>
+            <text x="46" y="48" fill="#e0f2fe" font-family="system-ui,sans-serif" font-size="12" font-weight="800">MULTI-NETWORK L1 &amp; L2 INFRASTRUCTURE</text>
+            <g transform="translate(30,86)">
+              <rect width="180" height="212" rx="20" fill="#ffffff" fill-opacity="0.07" stroke="#f59e0b" stroke-opacity="0.38"/>
+              <text x="20" y="38" fill="#fcd34d" font-family="system-ui,sans-serif" font-size="13" font-weight="800">BTC • ETH • L2s</text>
+              <text x="20" y="72" fill="#ffffff" font-family="system-ui,sans-serif" font-size="20" font-weight="800">Core Scaling</text>
+              <text x="20" y="102" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="11.5">Lightning, Pectra, Blobs</text>
+              <text x="20" y="122" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11">Arbitrum • Base • OP • POL</text>
+              <rect x="20" y="154" width="140" height="34" rx="10" fill="#f59e0b" fill-opacity="0.2"/>
+              <text x="90" y="176" text-anchor="middle" fill="#fde68a" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700">Rollups &amp; Finality ↑</text>
+            </g>
+            <g transform="translate(230,86)">
+              <rect width="180" height="212" rx="20" fill="#ffffff" fill-opacity="0.07" stroke="#34d399" stroke-opacity="0.38"/>
+              <text x="20" y="38" fill="#6ee7b7" font-family="system-ui,sans-serif" font-size="13" font-weight="800">SOL • SUI • SEI • APT</text>
+              <text x="20" y="72" fill="#ffffff" font-family="system-ui,sans-serif" font-size="20" font-weight="800">High-TPS L1s</text>
+              <text x="20" y="102" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="11.5">Parallel Execution</text>
+              <text x="20" y="122" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11">NEAR • TON • KAS • ADA</text>
+              <rect x="20" y="154" width="140" height="34" rx="10" fill="#10b981" fill-opacity="0.2"/>
+              <text x="90" y="176" text-anchor="middle" fill="#a7f3d0" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700">Sub-Second TPS</text>
+            </g>
+            <g transform="translate(430,86)">
+              <rect width="180" height="212" rx="20" fill="#ffffff" fill-opacity="0.07" stroke="#818cf8" stroke-opacity="0.38"/>
+              <text x="20" y="38" fill="#a5b4fc" font-family="system-ui,sans-serif" font-size="13" font-weight="800">LINK • AVAX • XRPL</text>
+              <text x="20" y="72" fill="#ffffff" font-family="system-ui,sans-serif" font-size="20" font-weight="800">Interoperability</text>
+              <text x="20" y="102" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="11.5">CCIP, Subnets, Bridges</text>
+              <text x="20" y="122" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11">Polkadot • Cosmos IBC</text>
+              <rect x="20" y="154" width="140" height="34" rx="10" fill="#6366f1" fill-opacity="0.22"/>
+              <text x="90" y="176" text-anchor="middle" fill="#c7d2fe" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700">Cross-Chain Rails</text>
+            </g>
+          </svg>
         `)
+      };
+
+      const ANALYST_GROUPS = {
+        all: {
+          label: 'همه (۲۲)',
+          handles: CATEGORY_META.analysts.quickFilters.slice(1)
+        },
+        onchain: {
+          label: 'On-Chain',
+          handles: ['@glassnode', '@cryptoquant_com', '@lookonchain', '@woonomic', '@_Checkmatey_', '@WClementeIII', '@nic__carter']
+        },
+        ta: {
+          label: 'تکنیکال (TA)',
+          handles: ['@AltstreetBet', '@rektcapital', '@CryptoDonAlt', '@CredibleCrypto', '@ali_charts', '@CryptoMichNL', '@HsakaTrades', '@scottmelker', '@Pentosh1']
+        },
+        macro: {
+          label: 'کلان (Macro)',
+          handles: ['@intocryptoverse', '@BobLoukas', '@LynAldenContact', '@BittelJulien', '@hasufl', '@cobie']
+        }
       };
 
       const DEFAULT_ITEMS = [
         // --- Analysts ---
+        {
+          id: 'an-0',
+          category: 'analysts',
+          image: SAMPLE_CHARTS.ewyChart,
+          tag: '$EWY • ETF کلان',
+          sentiment: 'bullish',
+          source: 'ALTSTREET BETS (@AltstreetBet)',
+          time: '۱ ساعت پیش',
+          publishedAt: '2026-12-17T02:30:00Z',
+          isPinned: false,
+          title: 'کره‌جنوبی ($EWY) یکی از قوی‌ترین چارت‌ها را در میان تمام ETFهای کشوری دارد؛ هدف سقف تاریخی جدید در ۲۰۲۷',
+          summary: 'پست تازه @AltstreetBet نشان می‌دهد صندوق سهام کره‌جنوبی ($EWY) پس از شکست چندساله و تکمیل پولبک موج (۴) روی ناحیه حمایتی کلیدی، آماده ثبت سقف تاریخی جدید (ATH) در سال ۲۰۲۷ است.',
+          metrics: [
+            { label: 'نماد کلان', value: '$EWY (2W)' },
+            { label: 'ساختار موجی', value: 'تکمیل موج ۴' },
+            { label: 'افق هدف', value: 'ATH جدید ۲۰۲۷' }
+          ],
+          analysis: 'بر اساس نمودار دوهفته‌ای منتشرشده توسط @AltstreetBet، شاخص ETF کره‌جنوبی ($EWY) از مقاومت چندساله خود خارج شده و در اصلاح اخیر دقیقاً روی سقف محدوده قبلی (ناحیه حمایت سبز) واکنش مثبت نشان داده است. حفظ این حمایت کلان، ساختار ایمپالس موج (۵) را به سمت سقف تاریخی تازه در سال ۲۰۲۷ معتبر نگه می‌دارد و نشانه قدرت چرخش نقدینگی در بازارهای آسیایی است.',
+          keyPoints: [
+            'تایم‌فریم دوهفته‌ای (2W) نویز کوتاه‌مدت را حذف کرده و روند کلان سرمایه‌گذاری را شفاف نشان می‌دهد.',
+            'واکنش دقیق قیمت به ناحیه ریتست موج (۴) نسبت ریسک به ریوارد جذابی ایجاد کرده است.'
+          ],
+          invalidation: 'بسته شدن کندل دوهفته‌ای زیر کف ناحیه حمایتی سبز ساختار شکست صعودی را به تعویق می‌اندازد.'
+        },
+        {
+          id: 'an-10',
+          category: 'analysts',
+          tag: '$BTC • On-Chain هولدرها',
+          sentiment: 'bullish',
+          source: 'Glassnode (@glassnode)',
+          time: '۲ ساعت پیش',
+          publishedAt: '2026-12-17T01:40:00Z',
+          isPinned: false,
+          title: 'گزارش On-Chain گلس‌نود: عرضه غیرنقدشونده بیت‌کوین در رکورد تاریخی و کاهش شتاب برداشت سود',
+          summary: 'داده‌های تازه @glassnode نشان می‌دهد نسبت سود/زیان تحقق‌یافته هولدرهای بلندمدت متعادل شده و بخش بزرگی از کوین‌ها همچنان خارج از صرافی‌ها نگهداری می‌شوند.',
+          metrics: [
+            { label: 'عرضه غیرنقد', value: 'سقف تاریخی' },
+            { label: 'فشار فروش LTH', value: 'در حال کاهش' }
+          ],
+          analysis: 'گزارش هفتگی Glassnode حاکی از آن است که با وجود نوسانات کوتاه‌مدت قیمتی، رفتار هولدرهای بلندمدت بیشتر شبیه فاز نگهداری میان‌چرخه‌ای است تا توزیع نهایی سقف بازار. هم‌زمان، جریان ورود سرمایه تحقق‌یافته (Realized Cap) همچنان شیب مثبت خود را حفظ کرده است.',
+          keyPoints: [
+            'کاهش موجودی صرافی‌ها به معنای حساسیت بیشتر قیمت نسبت به تقاضای اسپات تازه است.',
+            'نسبت MVRV هنوز وارد محدوده‌های داغ تاریخی سقف چرخه نشده است.'
+          ],
+          invalidation: 'افزایش ناگهانی و پایدار واریز هولدرهای بلندمدت به صرافی‌ها هشدار تغییر فاز خواهد بود.'
+        },
+        {
+          id: 'an-11',
+          category: 'analysts',
+          tag: 'On-Chain • جریان صرافی‌ها',
+          sentiment: 'important',
+          source: 'CryptoQuant (@cryptoquant_com)',
+          time: '۳ ساعت پیش',
+          publishedAt: '2026-12-17T00:50:00Z',
+          isPinned: false,
+          title: 'خروج خالص بیت‌کوین از صرافی‌های اسپات هم‌زمان با رشد ذخایر استیبل‌کوین در کوین‌بیس و بایننس',
+          summary: 'تحلیل داده‌های @cryptoquant_com از تقویت نسبت قدرت خرید استیبل‌کوین‌ها (SSR) و کاهش فشار فروش فوری در دفتر سفارشات صرافی‌های بزرگ خبر می‌دهد.',
+          metrics: [
+            { label: 'جریان خالص BTC', value: 'خروج از صرافی' },
+            { label: 'ذخیره استیبل‌کوین', value: 'رو به رشد' }
+          ],
+          analysis: 'کریپتوکوانت نشان می‌دهد ترکیب خروج پیوسته بیت‌کوین از صرافی‌ها و انباشت استیبل‌کوین‌ها در کیف‌پول‌های معاملاتی معمولاً به‌عنوان سوخت نقدینگی برای حرکات جهت‌دار بعدی عمل می‌کند. همچنین شاخص Coinbase Premium در محدوده مثبت ملایم باقی مانده است.',
+          keyPoints: [
+            'مثبت ماندن پریمیوم کوین‌بیس نشان‌دهنده استمرار تقاضای اسپات در بازار آمریکاست.',
+            'کاهش نسبت اهرم تخمینی (Estimated Leverage Ratio) ریسک ریزش‌های آبشاری را کم کرده است.'
+          ],
+          invalidation: 'چرخش پریمیوم کوین‌بیس به منفی عمیق همراه با واریز سنگین نهنگ‌ها به صرافی.'
+        },
+        {
+          id: 'an-12',
+          category: 'analysts',
+          tag: 'On-Chain • نهنگ‌ها و پول هوشمند',
+          sentiment: 'bullish',
+          source: 'LookOnChain (@lookonchain)',
+          time: '۴ ساعت پیش',
+          publishedAt: '2026-12-16T23:45:00Z',
+          isPinned: false,
+          title: 'رصد پول هوشمند: برداشت بیش از ۱۸,۵۰۰ واحد $ETH توسط سه کیف‌پول تازه از صرافی‌ها در ۲۴ ساعت',
+          summary: 'گزارش لحظه‌ای @lookonchain نشان می‌دهد کیف‌پول‌های نهنگ با سابقه خرید در کف‌های قبلی، دوباره انباشت $ETH و توکن‌های زیرساختی دیفای را از سر گرفته‌اند.',
+          metrics: [
+            { label: 'انباشت رصدشده', value: '18,500 $ETH' },
+            { label: 'نوع حرکت', value: 'برداشت به کیف‌پول سرد' }
+          ],
+          analysis: 'ردیابی تراکنش‌های بزرگ توسط LookOnChain نشان می‌دهد این آدرس‌ها بلافاصله پس از برداشت از صرافی، بخش عمده دارایی را به قراردادهای استیکینگ منتقل کرده‌اند که نشان‌دهنده افق نگهداری میان‌مدت به جای نوسان‌گیری کوتاه‌مدت است.',
+          keyPoints: [
+            'تمرکز هم‌زمان نهنگ‌ها روی $ETH و استیبل‌کوین‌ها نشانه آمادگی برای چرخش تدریجی در آلت‌کوین‌های بزرگ است.'
+          ],
+          invalidation: 'بازگشت سریع همین کیف‌پول‌ها به آدرس‌های واریز صرافی‌ها نشانه تغییر برنامه خواهد بود.'
+        },
+        {
+          id: 'an-13',
+          category: 'analysts',
+          tag: 'Macro • نقدینگی جهانی',
+          sentiment: 'bullish',
+          source: 'Lyn Alden (@LynAldenContact)',
+          time: '۵ ساعت پیش',
+          publishedAt: '2026-12-16T22:30:00Z',
+          isPinned: false,
+          title: 'تسلط مالی دولت‌ها و همبستگی ۸۳ درصدی بیت‌کوین با جهت نقدینگی جهانی (Global Liquidity)',
+          summary: 'تحلیل کلان @LynAldenContact توضیح می‌دهد که در عصر کسری بودجه‌های ساختاری، مسیر بلندمدت دارایی‌های کمیاب بیش از هر خبر روزمره‌ای تابع انبساط نقدینگی جهانی است.',
+          metrics: [
+            { label: 'همبستگی M2', value: '~83%' },
+            { label: 'محرک کلان', value: 'Fiscal Dominance' }
+          ],
+          analysis: 'لین آلدن تأکید می‌کند که نیاز مداوم دولت‌ها به تمدید بدهی‌ها، بانک‌های مرکزی را در بلندمدت ناچار به حفظ شرایط نقدینگی حمایتی می‌کند. از این منظر، نوسانات کوتاه‌مدت نرخ بهره تنها وقفه‌های موقتی در مسیر بلندمدت کاهش قدرت خرید ارزهای فیات و رشد دارایی‌های کمیاب هستند.',
+          keyPoints: [
+            'پایش ترازنامه بانک‌های مرکزی بزرگ و شاخص نقدینگی جهانی تصویر شفاف‌تری از روند ۶ تا ۱۲ ماهه می‌دهد.'
+          ],
+          invalidation: 'انقباض هماهنگ و طولانی‌مدت نقدینگی جهانی در پی یک شوک رکودی شدید.'
+        },
+        {
+          id: 'an-14',
+          category: 'analysts',
+          tag: 'Macro • چرخه تجاری ISM',
+          sentiment: 'important',
+          source: 'Julien Bittel (@BittelJulien)',
+          time: '۶ ساعت پیش',
+          publishedAt: '2026-12-16T21:15:00Z',
+          isPinned: false,
+          title: 'هم‌راستایی چرخه تجاری ISM با فاز انبساط نقدینگی؛ نقشه راه سه‌ماهه آینده بازارهای ریسکی',
+          summary: 'مدل‌های چرخه‌ای @BittelJulien نشان می‌دهد با عبور تدریجی شاخص ISM به بالای ۵۰، اشتهای ریسک سرمایه‌گذاران نهادی وارد مرحله پویاتری می‌شود.',
+          metrics: [
+            { label: 'شاخص کلیدی', value: 'ISM > 50' },
+            { label: 'فاز چرخه', value: 'انبساط تدریجی' }
+          ],
+          analysis: 'جولین بیتل با مقایسه شرایط مالی آمریکا (نرخ بهره، دلار و قیمت نفت) و تأخیر زمانی اثر آن‌ها بر اقتصاد واقعی توضیح می‌دهد که تسهیل شرایط مالی در ماه‌های گذشته اکنون به‌تدریج در داده‌های چرخه تجاری منعکس می‌شود و تاریخاً این فاز بهترین عملکرد را برای سهام رشدی و کریپتو رقم زده است.',
+          keyPoints: [
+            'افت هم‌زمان شاخص دلار (DXY) و نوسان اوراق قرضه، باد موافق اصلی این مدل چرخه‌ای است.'
+          ],
+          invalidation: 'جهش شدید بازده اوراق خزانه و تقویت پایدار دلار می‌تواند فاز انبساط را به تأخیر بیندازد.'
+        },
+        {
+          id: 'an-15',
+          category: 'analysts',
+          tag: '$BTC • سطوح تکنیکال و On-Chain',
+          sentiment: 'neutral',
+          source: 'Ali Martinez (@ali_charts)',
+          time: '۷ ساعت پیش',
+          publishedAt: '2026-12-16T20:10:00Z',
+          isPinned: false,
+          title: 'خوشه حمایتی سنگین بیت‌کوین در محدوده ۹۰ هزار دلار؛ جایی که بیش از ۱.۲ میلیون آدرس خرید کرده‌اند',
+          summary: 'بررسی داده‌های UTXO و سطوح تکنیکال در @ali_charts نشان می‌دهد دیواره تقاضای بسیار متراکمی درست زیر قیمت فعلی شکل گرفته است.',
+          metrics: [
+            { label: 'دیواره حمایت', value: '$89.5K – $91.2K' },
+            { label: 'مقاومت بعدی', value: '$99.8K' }
+          ],
+          analysis: 'علی مارتینز با ترکیب الگوی کانال‌های قیمتی و توزیع قیمت خرید آدرس‌ها (IOMAP) نشان می‌دهد حفظ محدوده ۹۰ هزار دلار فشار فروش را به حداقل می‌رساند و شکست مقاومت ۹۹.۸ هزار دلار مسیر را برای تست سقف‌های جدید باز می‌کند.',
+          keyPoints: [
+            'کمبود خوشه‌های مقاومتی متراکم بالای ۱۰۰ هزار دلار می‌تواند حرکت پس از شکست را پرشتاب کند.'
+          ],
+          invalidation: 'از دست رفتن دیواره حمایتی $89.5K ریسک بازگشت به حمایت بعدی در $84K را فعال می‌کند.'
+        },
         {
           id: 'an-1',
           category: 'analysts',
@@ -1092,7 +1342,9 @@
           tag: '$ETH / $BTC • Macro TA',
           sentiment: 'important',
           source: 'ALTSTREET BETS (@AltstreetBet)',
-          time: '۱۵ دقیقه پیش',
+          time: '۸ دسامبر (پین‌شده)',
+          publishedAt: '2026-12-08T12:00:00Z',
+          isPinned: true,
           title: 'ساختار کلان $ETH مشابه چرخه قبلی $BTC از سقف ۲۰۲۱؛ فاز فشردگی پیش از حرکت ماکرو',
           summary: 'رویکرد «Rug proof TA · Macro first» در @AltstreetBet نشان می‌دهد نمودار بلندمدت اتریوم پس از سقف ۲۰۲۱ الگویی بسیار شبیه به ساختار چندساله بیت‌کوین ساخته و واکنش به حمایت کلان تعیین‌کننده فاز بعدی است.',
           metrics: [
@@ -1301,6 +1553,134 @@
             'واکنش کندل ۱۵ دقیقه‌ای اول معمولاً پرنوسان است؛ تأیید اصلی در کلوز ساعتی و روزانه مشخص می‌شود.'
           ],
           invalidation: 'تکذیب رسمی یا به تعویق افتادن اجرای طرح می‌تواند هیجان کوتاه‌مدت را به‌سرعت تخلیه کند.'
+        },
+        {
+          id: 'cr-inf-btc',
+          category: 'crypto',
+          image: SAMPLE_CHARTS.infraL1,
+          tag: 'زیرساخت و شبکه‌ها • Bitcoin / Lightning',
+          sentiment: 'bullish',
+          source: 'پایش زیرساخت L1/L2',
+          time: '۲۰ دقیقه پیش',
+          publishedAt: '2026-12-17T03:20:00Z',
+          title: 'رشد ظرفیت شبکه Bitcoin Lightning و شتاب‌گیری ارتقاهای لایه ۲ و پرداخت‌های آنی BTC',
+          summary: 'ظرفیت کانال‌های Lightning Network و پذیرش تسویه آنی بیت‌کوین در کیف‌پول‌ها و صرافی‌های بزرگ به سقف تازه رسیده و فشار ترافیک لایه پایه را کاهش داده است.',
+          metrics: [
+            { label: 'شبکه', value: 'Bitcoin / Lightning' },
+            { label: 'تمرکز', value: 'L2 Payments & Nodes' }
+          ],
+          analysis: 'توسعه لایه دوم روی شبکه Bitcoin—به‌ویژه Lightning Network و پروتکل‌های مقیاس‌پذیری بومی—مسیر تبدیل بیت‌کوین از صرفاً ذخیره ارزش به لایه تسویه پرسرعت جهانی را هموار کرده است. رشد تعداد نودهای فعال و کارایی مسیریابی کانال‌ها، کارمزد پرداخت‌های خرد را نزدیک به صفر نگه می‌دارد.',
+          keyPoints: [
+            'یکپارچه‌سازی مستقیم صرافی‌ها با Lightning زمان و هزینه انتقال $BTC را به‌شدت کاهش داده است.',
+            'افزایش نقدینگی کانال‌ها به پایداری پرداخت‌های سازمانی کمک می‌کند.'
+          ],
+          invalidation: 'نوسان شدید کارمزد لایه پایه هنگام اوج ترافیک می‌تواند باز و بسته کردن کانال‌های جدید را پرهزینه‌تر کند.'
+        },
+        {
+          id: 'cr-inf-sol',
+          category: 'crypto',
+          tag: 'زیرساخت و شبکه‌ها • Solana & High-TPS L1s',
+          sentiment: 'important',
+          source: 'پایش زیرساخت L1/L2',
+          time: '۴۵ دقیقه پیش',
+          publishedAt: '2026-12-17T02:45:00Z',
+          title: 'رقابت زیرساختی شبکه‌های پرسرعت: پیشرفت کلاینت Firedancer در Solana هم‌زمان با رشد Sui، Aptos و Kaspa',
+          summary: 'به‌روزرسانی اعتبارسنج‌های Solana برای تنوع کلاینت و بهبود پایداری TPS، رقابت میان اکوسیستم‌های پرسرعت لایه ۱ از جمله Sui، Aptos، Sei، NEAR و TON را وارد فاز تازه‌ای کرده است.',
+          metrics: [
+            { label: 'اکوسیستم‌ها', value: 'SOL • SUI • APT • KAS' },
+            { label: 'شاخص فنی', value: 'Validator & TPS' }
+          ],
+          analysis: 'کاهش ریسک تک‌کلاینتی در Solana و بهینه‌سازی اجرای موازی در شبکه‌های Move-based مانند Sui و Aptos نشان می‌دهد رقابت جدید لایه اول‌ها دیگر صرفاً تبلیغاتی نیست، بلکه بر پایداری بدون قطعی (Uptime)، سرعت نهایی‌سازی و تجربه کاربری واقعی متمرکز شده است.',
+          keyPoints: [
+            'تنوع کلاینت اعتبارسنج‌ها در Solana ریسک قطعی شبکه (Outage) را به‌طور محسوسی کاهش می‌دهد.',
+            'رشد شبکه‌های TON و NEAR در جذب کاربران خرد، سهم تراکنش‌های غیرمالی وب۳ را بالا برده است.'
+          ],
+          invalidation: 'هرگونه افت پایداری یا اختلال اجماع در زمان اوج تقاضا می‌تواند سریعاً جریان توسعه‌دهندگان را به شبکه‌های رقیب منتقل کند.'
+        },
+        {
+          id: 'cr-inf-cross',
+          category: 'crypto',
+          tag: 'زیرساخت و شبکه‌ها • Chainlink CCIP & Multi-Chain',
+          sentiment: 'bullish',
+          source: 'پایش زیرساخت L1/L2',
+          time: '۱ ساعت پیش',
+          publishedAt: '2026-12-17T01:40:00Z',
+          title: 'گسترش استاندارد میان‌زنجیره‌ای Chainlink CCIP در شبکه‌های Avalanche، Polygon، XRPL، Polkadot و Cosmos',
+          summary: 'اتصال نقدینگی و پیام‌رسانی امن میان شبکه‌های مستقل با استانداردهای CCIP، IBC و پل‌های جدید، پراکندگی نقدینگی بین اکوسیستم‌های L1 و L2 را به حداقل رسانده است.',
+          metrics: [
+            { label: 'شبکه‌ها', value: 'LINK • AVAX • POL • XRPL' },
+            { label: 'فناوری', value: 'CCIP & Bridges' }
+          ],
+          analysis: 'زیرساخت ارتباط میان‌زنجیره‌ای به ستون فقرات فاز جدید پذیرش نهادی تبدیل شده است. از ساب‌نت‌های سازمانی Avalanche و اکوسیستم AggLayer در Polygon گرفته تا تسویه نهادی روی XRP Ledger و ارتباط میان‌زنجیره‌ای Polkadot و Cosmos، تمام شبکه‌های معتبر به سمت تعامل‌پذیری یکپارچه حرکت می‌کنند.',
+          keyPoints: [
+            'کاهش ریسک پل‌های سنتی (Bridges) مهم‌ترین شرط ورود بانک‌ها و مؤسسات مالی به فضای آن‌چین است.',
+            'استانداردسازی پیام‌رسانی میان‌زنجیره‌ای تجربه کاربری را از پیچیدگی جابه‌جایی شبکه بی‌نیاز می‌کند.'
+          ],
+          invalidation: 'کندی پذیرش استانداردهای مشترک توسط پروتکل‌های بزرگ می‌تواند پراکندگی نقدینگی را طولانی‌تر کند.'
+        },
+        {
+          id: 'cr-inf-1',
+          category: 'crypto',
+          tag: 'زیرساخت و شبکه‌ها • Ethereum & L2s',
+          sentiment: 'bullish',
+          source: 'گزارش زیرساخت اتریوم',
+          time: '۳۰ دقیقه پیش',
+          publishedAt: '2026-12-17T03:00:00Z',
+          title: 'ارتقای ظرفیت Blob در شبکه Ethereum و کاهش بیشتر کارمزد رول‌آپ‌های لایه ۲ (Base و Arbitrum)',
+          summary: 'توسعه‌دهندگان هسته اتریوم بر سر افزایش ظرفیت داده‌های Blob و بهینه‌سازی لایه اجرا به توافق رسیدند تا کارمزد تراکنش‌ها در شبکه‌های لایه ۲ حتی در اوج ترافیک پایین بماند.',
+          metrics: [
+            { label: 'شبکه', value: 'Ethereum + L2' },
+            { label: 'تمرکز ارتقا', value: 'Blob Throughput' }
+          ],
+          analysis: 'گسترش ظرفیت Blob در شبکه اصلی Ethereum مستقیماً هزینه انتشار داده برای رول‌آپ‌هایی مانند Arbitrum، Base و Optimism را کاهش می‌دهد. این بهبود زیرساختی به اپلیکیشن‌های دیفای و پرداخت‌های خرد اجازه می‌دهد با امنیت لایه اول اتریوم و کارمزدی زیر یک سنت فعالیت کنند.',
+          keyPoints: [
+            'کاهش کارمزد لایه ۲ به رشد مستمر آدرس‌های فعال روزانه و حجم معاملات صرافی‌های غیرمتمرکز کمک کرده است.',
+            'بهینه‌سازی هم‌زمان نودها، تمرکززدایی اعتبارسنج‌ها را حفظ می‌کند.'
+          ],
+          invalidation: 'تأخیر در تست‌نت‌های نهایی می‌تواند زمان فعال‌سازی روی مین‌نت را چند هفته جابه‌جا کند.'
+        },
+        {
+          id: 'cr-inf-2',
+          category: 'crypto',
+          tag: 'زیرساخت و شبکه‌ها • Cardano',
+          sentiment: 'important',
+          source: 'نبض شبکه Cardano',
+          time: '۱ ساعت پیش',
+          publishedAt: '2026-12-17T02:10:00Z',
+          title: 'گسترش حاکمیت غیرمتمرکز Cardano (دوران Voltaire) و پیشرفت تست‌های مقیاس‌پذیری Hydra',
+          summary: 'شبکه Cardano با افزایش مشارکت نمایندگان DRep در رأی‌گیری‌های On-Chain و ارتقای نودهای اجرایی، گام تازه‌ای به سوی حاکمیت تمام‌غیرمتمرکز و توان پردازش بالاتر برداشت.',
+          metrics: [
+            { label: 'شبکه', value: 'Cardano ($ADA)' },
+            { label: 'فاز توسعه', value: 'Voltaire & Hydra' }
+          ],
+          analysis: 'انتقال کنترل خزانه و پارامترهای پروتکل به جامعه کاربران از طریق مدل DRep، کاردانو را به یکی از ساختارمندترین شبکه‌های حاکمیتی در دنیای بلاک‌چین تبدیل کرده است. در کنار آن، بهبودهای Hydra و همکاری روی پل‌های میان‌زنجیره‌ای، نقدینگی اکوسیستم دیفای آن را تقویت می‌کند.',
+          keyPoints: [
+            'پایداری طولانی‌مدت شبکه بدون قطعی (Uptime) همچنان از نقاط قوت فنی Cardano است.',
+            'ارتقای کارایی قراردادهای هوشمند Plutus تجربه توسعه‌دهندگان را ساده‌تر کرده است.'
+          ],
+          invalidation: 'سرعت کندتر جذب نقدینگی دیفای نسبت به رقبای EVM همچنان چالش اصلی اکوسیستم است.'
+        },
+        {
+          id: 'cr-inf-3',
+          category: 'crypto',
+          tag: 'زیرساخت و شبکه‌ها • Sei',
+          sentiment: 'bullish',
+          source: 'پایش شبکه‌های پرسرعت',
+          time: '۲ ساعت پیش',
+          publishedAt: '2026-12-17T01:15:00Z',
+          title: 'عملکرد چشمگیر Parallel EVM در شبکه Sei؛ رکورد سرعت نهایی‌سازی زیر نیم ثانیه و رشد TVL',
+          summary: 'معماری اجرای موازی تراکنش‌ها (Parallel EVM) در شبکه Sei توانسته زمان نهایی‌سازی را زیر ۴۰۰ میلی‌ثانیه نگه دارد و موج جدیدی از پروتکل‌های معاملاتی را جذب کند.',
+          metrics: [
+            { label: 'شبکه', value: 'Sei ($SEI)' },
+            { label: 'نهایی‌سازی', value: '< 400ms' },
+            { label: 'معماری', value: 'Parallel EVM' }
+          ],
+          analysis: 'شبکه Sei با ترکیب سازگاری کامل با ابزارهای اتریوم (EVM) و اجرای هم‌زمان تراکنش‌های مستقل، گلوگاه سرعت سنتی شبکه‌های تک‌رشته‌ای را برطرف کرده است. این ویژگی به‌طور خاص برای صرافی‌های غیرمتمرکز پرپچوال، بازارسازهای آن‌چین و بازی‌های وب۳ اهمیت حیاتی دارد.',
+          keyPoints: [
+            'مهاجرت آسان قراردادهای Solidity به Sei هزینه ورود توسعه‌دهندگان را به حداقل رسانده است.',
+            'رقابت میان شبکه‌های پرسرعت مانند Solana، Sei و Sui کیفیت زیرساخت کل صنعت را بالا برده است.'
+          ],
+          invalidation: 'حفظ پایداری شبکه در زمان اوج شدید معاملات (Stress Tests) معیار اصلی ارزیابی بلندمدت خواهد بود.'
         },
         {
           id: 'cr-1',
@@ -1609,6 +1989,7 @@
         onlyBookmarks: false,
         searchQuery: '',
         activeFilter: 'همه',
+        analystGroup: 'all',
         expandedIds: new Set(),
         showOriginalIds: new Set(),
         sheetTab: 'add',
@@ -1792,6 +2173,8 @@
           sentiment: ['bullish', 'bearish', 'neutral', 'important'].includes(row.sentiment) ? row.sentiment : 'important',
           source: sourceDisplay,
           time: formatPersianRelativeTime(row.created_at),
+          publishedAt: row.created_at || new Date().toISOString(),
+          isPinned: Boolean(row.is_pinned || row.isPinned || detectPinnedMarker(row.tag || row.title)),
           title: String(row.title || 'خبر جدید'),
           summary: String(row.summary || row.title || ''),
           analysis: String(row.analysis || row.summary || row.title || ''),
@@ -1944,27 +2327,72 @@
         } catch (e) {}
       }
 
+      function detectPinnedMarker(text) {
+        return /(^|\s)(pinned|پین‌شده|پین شده)(\s|:|$)/i.test(String(text || ''));
+      }
+
+      function detectCryptoInfraKeyword(text) {
+        const s = String(text || '');
+        const enRegex = /\b(bitcoin|btc|lightning|ethereum|eth|pectra|erc(?:-?\d+)?|solana|sol|firedancer|cardano|ada|hydra|sei|sui|aptos|apt|avalanche|avax|polkadot|dot|cosmos|atom|ibc|arbitrum|arb|optimism|op|base|polygon|pol|matic|xrp|xrpl|ripple|chainlink|link|ccip|toncoin|ton|near|kaspa|kas|zksync|starknet|mainnet|testnet|hard\s?fork|upgrade|validator|tps|bridge|outage|consensus|rollup|zk|l1|l2|layer\s?1|layer\s?2|node|blob|parallel\s?evm)\b/i;
+        const faRegex = /(زیرساخت|لایه\s?۱|لایه\s?۲|رول‌آپ|تست‌نت|مین‌نت|هاردفورک|ارتقای\s?شبکه|اعتبارسنج|لایتنینگ|میان‌زنجیره)/i;
+        return enRegex.test(s) || faRegex.test(s);
+      }
+
+      function getItemSortTimestamp(item, fallbackIdx) {
+        if (item.publishedAt) {
+          const ts = Date.parse(item.publishedAt);
+          if (!Number.isNaN(ts)) return ts;
+        }
+        return 1797400000000 - (fallbackIdx * 60000);
+      }
+
       function getFilteredItems() {
         const q = state.searchQuery.trim().toLowerCase();
-        return state.items.filter(item => {
-          if (state.onlyBookmarks) {
-            if (!state.bookmarks.has(item.id)) return false;
-          } else {
-            if (item.category !== state.activeTab) return false;
-          }
+        const filtered = state.items
+          .map((item, idx) => ({ item, idx }))
+          .filter(({ item }) => {
+            if (state.onlyBookmarks) {
+              if (!state.bookmarks.has(item.id)) return false;
+            } else {
+              if (item.category !== state.activeTab) return false;
+            }
 
-          if (state.activeFilter && state.activeFilter !== 'همه') {
-            const hay = `${item.tag} ${item.title} ${item.summary} ${item.analysis || ''}`.toLowerCase();
-            if (!hay.includes(state.activeFilter.toLowerCase())) return false;
-          }
+            if (!state.onlyBookmarks && state.activeTab === 'analysts' && state.analystGroup !== 'all') {
+              const groupHandles = (ANALYST_GROUPS[state.analystGroup] && ANALYST_GROUPS[state.analystGroup].handles) || [];
+              if (state.activeFilter === 'همه') {
+                const srcHay = `${item.source || ''} ${item.tag || ''}`.toLowerCase();
+                const inGroup = groupHandles.some(h => srcHay.includes(h.toLowerCase()));
+                if (!inGroup) return false;
+              }
+            }
 
-          if (q) {
-            const full = `${item.title} ${item.summary} ${item.analysis || ''} ${item.tag} ${item.source} ${(item.keyPoints || []).join(' ')}`.toLowerCase();
-            if (!full.includes(q)) return false;
-          }
+            if (state.activeFilter && state.activeFilter !== 'همه') {
+              const hay = `${item.tag} ${item.source} ${item.title} ${item.summary} ${item.analysis || ''}`.toLowerCase();
+              if (state.activeFilter.startsWith('زیرساخت و شبکه‌ها')) {
+                const isInfraCard = hay.includes('زیرساخت و شبکه‌ها') || (item.category === 'crypto' && detectCryptoInfraKeyword(hay));
+                if (!isInfraCard) return false;
+              } else if (!hay.includes(state.activeFilter.toLowerCase())) {
+                return false;
+              }
+            }
 
-          return true;
+            if (q) {
+              const full = `${item.title} ${item.summary} ${item.analysis || ''} ${item.tag} ${item.source} ${(item.keyPoints || []).join(' ')}`.toLowerCase();
+              if (!full.includes(q)) return false;
+            }
+
+            return true;
+          });
+
+        // Strict chronological sort: never let older pinned posts block newer non-pinned posts
+        filtered.sort((a, b) => {
+          const pinA = Boolean(a.item.isPinned);
+          const pinB = Boolean(b.item.isPinned);
+          if (pinA !== pinB) return pinA ? 1 : -1;
+          return getItemSortTimestamp(b.item, b.idx) - getItemSortTimestamp(a.item, a.idx);
         });
+
+        return filtered.map(x => x.item);
       }
 
       function renderTabs() {
@@ -1994,8 +2422,41 @@
       }
 
       function renderQuickFilters() {
+        if (!state.onlyBookmarks && state.activeTab === 'analysts') {
+          const groupKeys = ['all', 'onchain', 'ta', 'macro'];
+          const groupHandles = (ANALYST_GROUPS[state.analystGroup] && ANALYST_GROUPS[state.analystGroup].handles) || [];
+          if (state.activeFilter !== 'همه' && !groupHandles.includes(state.activeFilter)) {
+            state.activeFilter = 'همه';
+          }
+
+          const groupHtml = groupKeys.map(gk => {
+            const isSelectedGroup = state.analystGroup === gk;
+            const isDirectlyActive = isSelectedGroup && state.activeFilter === 'همه';
+            const cls = isDirectlyActive
+              ? 'bg-sky-500/25 text-sky-300 border border-sky-400/50 font-extrabold shadow-sm'
+              : isSelectedGroup
+                ? 'bg-sky-500/12 text-sky-300/90 border border-sky-400/30 font-bold'
+                : 'bg-white/[0.06] text-slate-300 border border-white/10 hover:bg-white/[0.11] font-semibold';
+            return `<button type="button" data-analyst-group="${gk}" class="analyst-group-pill ios-press shrink-0 px-3 py-1.5 rounded-full text-[11px] transition-all ${cls}">${escapeHtml(ANALYST_GROUPS[gk].label)}</button>`;
+          }).join('');
+
+          const divider = `<span class="w-1 h-1 rounded-full bg-slate-400/55 shrink-0 mx-1" aria-hidden="true"></span>`;
+
+          const handlesHtml = groupHandles.map(f => {
+            const active = state.activeFilter === f;
+            const cls = active
+              ? 'bg-white text-slate-950 font-bold shadow-sm'
+              : 'bg-white/[0.06] text-slate-300 border border-white/10 hover:bg-white/[0.11] font-medium';
+            const isLtr = /^[@$A-Za-z]/.test(f);
+            return `<button type="button" data-filter="${escapeHtml(f)}" class="filter-pill ios-press shrink-0 px-3 py-1.5 rounded-full text-[11px] transition-all ${cls} ${isLtr ? 'ltr-inline' : ''}">${escapeHtml(f)}</button>`;
+          }).join('');
+
+          quickFilterRow.innerHTML = groupHtml + divider + handlesHtml;
+          return;
+        }
+
         const filters = state.onlyBookmarks
-          ? ['همه', '@AltstreetBet', '@intocryptoverse', '$BTC', '$ETH', 'ETF', 'فدرال رزرو']
+          ? ['همه', '@AltstreetBet', '@glassnode', '@WatcherGuru', 'زیرساخت و شبکه‌ها (L1/L2)', '$BTC', '$ETH', 'فدرال رزرو']
           : CATEGORY_META[state.activeTab].quickFilters;
 
         if (!filters.includes(state.activeFilter)) {
@@ -2024,6 +2485,19 @@
           { match: 'BobLoukas', initials: 'BL', grad: 'from-indigo-500 to-violet-600' },
           { match: 'Pentosh1', initials: 'P1', grad: 'from-rose-500 to-pink-600' },
           { match: 'CredibleCrypto', initials: 'CC', grad: 'from-teal-500 to-emerald-600' },
+          { match: 'glassnode', initials: 'GN', grad: 'from-sky-600 to-blue-700' },
+          { match: 'cryptoquant', initials: 'CQ', grad: 'from-cyan-500 to-teal-600' },
+          { match: 'lookonchain', initials: 'LO', grad: 'from-indigo-500 to-blue-600' },
+          { match: 'ali_charts', initials: 'AM', grad: 'from-orange-500 to-rose-500' },
+          { match: 'CryptoMichNL', initials: 'MP', grad: 'from-blue-500 to-indigo-600' },
+          { match: 'WClementeIII', initials: 'WC', grad: 'from-emerald-500 to-cyan-600' },
+          { match: 'LynAlden', initials: 'LA', grad: 'from-amber-500 to-yellow-600' },
+          { match: 'BittelJulien', initials: 'JB', grad: 'from-violet-500 to-fuchsia-600' },
+          { match: 'nic__carter', initials: 'NC', grad: 'from-slate-600 to-slate-800' },
+          { match: 'hasufl', initials: 'HS', grad: 'from-purple-500 to-indigo-600' },
+          { match: 'cobie', initials: 'CB', grad: 'from-pink-500 to-rose-600' },
+          { match: 'HsakaTrades', initials: 'HT', grad: 'from-red-500 to-orange-600' },
+          { match: 'scottmelker', initials: 'SM', grad: 'from-sky-500 to-teal-600' },
           { match: 'Watcher', initials: 'WG', grad: 'from-amber-400 to-orange-500' },
           { match: 'CoinDesk', initials: 'CD', grad: 'from-yellow-500 to-amber-600' },
           { match: 'Cointelegraph', initials: 'CT', grad: 'from-orange-500 to-amber-500' },
@@ -2118,6 +2592,7 @@
               <div class="mt-2.5 flex items-center gap-1.5 flex-wrap">
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/[0.08] text-sky-200 border border-white/10">${formatBidi(item.tag || catLabelMap[item.category] || 'خبر')}</span>
                 ${(item.isSupabase || isUuid(item.id)) ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/25 inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>زنده</span>` : ''}
+                ${item.isPinned ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/25 inline-flex items-center gap-1">📌 پین‌شده</span>` : ''}
                 ${state.onlyBookmarks ? `<span class="px-2 py-0.5 rounded-full text-[10px] bg-white/[0.05] text-slate-300 border border-white/10">${catLabelMap[item.category] || ''}</span>` : ''}
               </div>
 
@@ -2399,9 +2874,22 @@
       });
 
       quickFilterRow.addEventListener('click', (e) => {
+        const groupPill = e.target.closest('.analyst-group-pill');
+        if (groupPill) {
+          state.analystGroup = groupPill.dataset.analystGroup || 'all';
+          state.activeFilter = 'همه';
+          renderQuickFilters();
+          renderFeed();
+          return;
+        }
         const pill = e.target.closest('.filter-pill');
         if (!pill) return;
-        state.activeFilter = pill.dataset.filter;
+        const nextFilter = pill.dataset.filter;
+        if (!state.onlyBookmarks && state.activeTab === 'analysts' && state.activeFilter === nextFilter) {
+          state.activeFilter = 'همه';
+        } else {
+          state.activeFilter = nextFilter;
+        }
         renderQuickFilters();
         renderFeed();
       });
@@ -2583,6 +3071,8 @@
           sentiment,
           source,
           time: 'هم‌اکنون',
+          publishedAt: new Date().toISOString(),
+          isPinned: false,
           title,
           summary,
           analysis,
@@ -2867,6 +3357,8 @@
               sentiment: ['bullish', 'bearish', 'neutral', 'important'].includes(obj.sentiment) ? obj.sentiment : 'important',
               source: obj.source || 'فید JSON',
               time: obj.time || 'هم‌اکنون',
+              publishedAt: obj.publishedAt || obj.created_at || new Date().toISOString(),
+              isPinned: Boolean(obj.isPinned || obj.is_pinned || detectPinnedMarker(obj.tag || obj.title)),
               title: String(obj.title),
               summary: String(obj.summary || obj.title),
               analysis: String(obj.analysis || obj.summary || obj.title),
@@ -3416,7 +3908,8 @@
             let finalAnalysis = cleanDesc || rawSummary;
             let finalPoints = [];
             let wasTranslated = false;
-            const prefixTag = feedTitle === 'Watcher.Guru' ? '@WatcherGuru' : 'RSS';
+            const isInfra = targetCat === 'crypto' && detectCryptoInfraKeyword(`${rawTitle} ${cleanDesc}`);
+            const prefixTag = isInfra ? 'زیرساخت و شبکه‌ها' : (feedTitle === 'Watcher.Guru' ? '@WatcherGuru' : 'RSS');
             let tagLabel = `${prefixTag} • انگلیسی`;
 
             if (useGemini) {
@@ -3467,6 +3960,8 @@
               sentiment: 'important',
               source: feedTitle,
               time: pubDate,
+              publishedAt: entry.pubDate ? new Date(entry.pubDate.replace(' ', 'T') + 'Z').toISOString() : new Date().toISOString(),
+              isPinned: detectPinnedMarker(rawTitle),
               title: finalTitle,
               summary: finalSummary,
               analysis: finalAnalysis,
@@ -3592,6 +4087,8 @@
               sentiment: ['bullish', 'bearish', 'neutral', 'important'].includes(obj.sentiment) ? obj.sentiment : 'important',
               source: obj.source || 'My Feed',
               time: obj.time || (obj.publishedAt ? String(obj.publishedAt).split('T')[0] : 'تازه منتشرشده'),
+              publishedAt: obj.publishedAt || obj.created_at || new Date().toISOString(),
+              isPinned: Boolean(obj.isPinned || obj.is_pinned || detectPinnedMarker(obj.tag || obj.title)),
               title: titleStr,
               summary: String(obj.summary || titleStr),
               analysis: String(obj.analysis || obj.summary || titleStr),
@@ -3684,7 +4181,8 @@
             const cleanDesc = stripHtmlTags(entry.description || entry.content || '');
             const rawSummary = cleanDesc.length > 220 ? cleanDesc.slice(0, 217) + '...' : (cleanDesc || 'برای مطالعه جزئیات کامل، لینک منبع اصلی را باز کنید.');
             const pubDate = entry.pubDate ? entry.pubDate.split(' ')[0] : 'لحظاتی پیش';
-            const prefixTag = feed.label === 'Watcher.Guru' ? '@WatcherGuru' : 'RSS';
+            const isInfra = feed.category === 'crypto' && detectCryptoInfraKeyword(`${rawTitle} ${cleanDesc}`);
+            const prefixTag = isInfra ? 'زیرساخت و شبکه‌ها' : (feed.label === 'Watcher.Guru' ? '@WatcherGuru' : 'RSS');
 
             let finalTitle = rawTitle;
             let finalSummary = rawSummary;
@@ -3738,6 +4236,8 @@
               sentiment: 'important',
               source: feed.label,
               time: pubDate,
+              publishedAt: entry.pubDate ? new Date(entry.pubDate.replace(' ', 'T') + 'Z').toISOString() : new Date().toISOString(),
+              isPinned: detectPinnedMarker(rawTitle),
               title: finalTitle,
               summary: finalSummary,
               analysis: finalAnalysis,
