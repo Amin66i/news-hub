@@ -178,11 +178,13 @@
       direction: ltr;
       unicode-bidi: isolate;
       display: inline-block;
+      font-feature-settings: "locl" 0;
     }
     .ltr-phrase {
       direction: ltr;
       unicode-bidi: isolate;
       display: inline;
+      font-feature-settings: "locl" 0;
     }
 
     .bottom-nav-spacer {
@@ -416,9 +418,9 @@
     <header class="glass-header sticky top-0 z-30 px-4 pb-3">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0 shrink-0">
-          <div id="brandBadge" class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-sky-400/90 to-indigo-600/90 flex items-center justify-center shadow-lg shadow-sky-500/20 border border-white/20 shrink-0">
+          <div id="brandBadge" class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-amber-400/95 to-orange-500/95 flex items-center justify-center shadow-lg shadow-amber-500/25 border border-white/25 shrink-0 transition-all">
             <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 15l4-4 4 4 6-7 4 4" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
           </div>
           <div class="leading-tight">
@@ -426,7 +428,7 @@
               <h1 class="text-[15px] sm:text-lg font-extrabold tracking-tight text-white whitespace-nowrap ltr-inline">My Feed</h1>
               <span id="liveCountBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-white/10 text-slate-200 border border-white/10 whitespace-nowrap">۱۶ خبر</span>
             </div>
-            <p id="headerSubtitle" class="text-[10px] sm:text-[11px] text-slate-400 whitespace-nowrap mt-0.5">تحلیلگران، کریپتو، کلان و AI</p>
+            <p id="headerSubtitle" class="text-[10px] sm:text-[11px] text-slate-400 whitespace-nowrap mt-0.5">کریپتو، تحلیلگران، کلان و AI</p>
           </div>
         </div>
 
@@ -491,20 +493,20 @@
   <nav aria-label="دسته‌بندی اخبار" class="bottom-nav-wrap fixed bottom-0 inset-x-0 z-30 px-3 pt-2 pointer-events-none">
     <div class="max-w-xl mx-auto pointer-events-auto">
       <div id="bottomTabBar" class="glass-tabbar rounded-[26px] p-1.5 grid grid-cols-4 gap-1">
-        <button type="button" data-tab="analysts" class="tab-btn ios-press flex flex-col items-center justify-center py-2 px-1 rounded-[20px] transition-all">
-          <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l5-5 4 4 9-9M15 7h6v6" />
-          </svg>
-          <span class="text-[11px] font-bold leading-tight">تحلیلگران</span>
-          <span class="text-[9px] opacity-75 leading-tight mt-0.5 ltr-inline">Analysts</span>
-        </button>
-
         <button type="button" data-tab="crypto" class="tab-btn ios-press flex flex-col items-center justify-center py-2 px-1 rounded-[20px] transition-all">
           <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
           <span class="text-[11px] font-bold leading-tight">کریپتو</span>
           <span class="text-[9px] opacity-75 leading-tight mt-0.5">نبض بازار</span>
+        </button>
+
+        <button type="button" data-tab="analysts" class="tab-btn ios-press flex flex-col items-center justify-center py-2 px-1 rounded-[20px] transition-all">
+          <svg class="w-5 h-5 mb-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l5-5 4 4 9-9M15 7h6v6" />
+          </svg>
+          <span class="text-[11px] font-bold leading-tight">تحلیلگران</span>
+          <span class="text-[9px] opacity-75 leading-tight mt-0.5 ltr-inline">Analysts</span>
         </button>
 
         <button type="button" data-tab="fundamental" class="tab-btn ios-press flex flex-col items-center justify-center py-2 px-1 rounded-[20px] transition-all">
@@ -1560,7 +1562,7 @@
           image: SAMPLE_CHARTS.infraL1,
           tag: 'زیرساخت و شبکه‌ها • Bitcoin / Lightning',
           sentiment: 'bullish',
-          source: 'پایش زیرساخت L1/L2',
+          source: 'L1/L2 Radar',
           time: '۲۰ دقیقه پیش',
           publishedAt: '2026-12-17T03:20:00Z',
           title: 'رشد ظرفیت شبکه Bitcoin Lightning و شتاب‌گیری ارتقاهای لایه ۲ و پرداخت‌های آنی BTC',
@@ -1581,7 +1583,7 @@
           category: 'crypto',
           tag: 'زیرساخت و شبکه‌ها • Solana & High-TPS L1s',
           sentiment: 'important',
-          source: 'پایش زیرساخت L1/L2',
+          source: 'L1/L2 Radar',
           time: '۴۵ دقیقه پیش',
           publishedAt: '2026-12-17T02:45:00Z',
           title: 'رقابت زیرساختی شبکه‌های پرسرعت: پیشرفت کلاینت Firedancer در Solana هم‌زمان با رشد Sui، Aptos و Kaspa',
@@ -1602,7 +1604,7 @@
           category: 'crypto',
           tag: 'زیرساخت و شبکه‌ها • Chainlink CCIP & Multi-Chain',
           sentiment: 'bullish',
-          source: 'پایش زیرساخت L1/L2',
+          source: 'Chainlink CCIP',
           time: '۱ ساعت پیش',
           publishedAt: '2026-12-17T01:40:00Z',
           title: 'گسترش استاندارد میان‌زنجیره‌ای Chainlink CCIP در شبکه‌های Avalanche، Polygon، XRPL، Polkadot و Cosmos',
@@ -1623,7 +1625,7 @@
           category: 'crypto',
           tag: 'زیرساخت و شبکه‌ها • Ethereum & L2s',
           sentiment: 'bullish',
-          source: 'گزارش زیرساخت اتریوم',
+          source: 'ETH Network',
           time: '۳۰ دقیقه پیش',
           publishedAt: '2026-12-17T03:00:00Z',
           title: 'ارتقای ظرفیت Blob در شبکه Ethereum و کاهش بیشتر کارمزد رول‌آپ‌های لایه ۲ (Base و Arbitrum)',
@@ -1644,7 +1646,7 @@
           category: 'crypto',
           tag: 'زیرساخت و شبکه‌ها • Cardano',
           sentiment: 'important',
-          source: 'نبض شبکه Cardano',
+          source: 'Cardano Pulse',
           time: '۱ ساعت پیش',
           publishedAt: '2026-12-17T02:10:00Z',
           title: 'گسترش حاکمیت غیرمتمرکز Cardano (دوران Voltaire) و پیشرفت تست‌های مقیاس‌پذیری Hydra',
@@ -1665,7 +1667,7 @@
           category: 'crypto',
           tag: 'زیرساخت و شبکه‌ها • Sei',
           sentiment: 'bullish',
-          source: 'پایش شبکه‌های پرسرعت',
+          source: 'Sei Network',
           time: '۲ ساعت پیش',
           publishedAt: '2026-12-17T01:15:00Z',
           title: 'عملکرد چشمگیر Parallel EVM در شبکه Sei؛ رکورد سرعت نهایی‌سازی زیر نیم ثانیه و رشد TVL',
@@ -1688,7 +1690,7 @@
           image: SAMPLE_CHARTS.etfFlows,
           tag: 'ETF • جریان نقدینگی',
           sentiment: 'bullish',
-          source: 'گزارش جریان ETF',
+          source: 'CoinDesk',
           time: '۲۵ دقیقه پیش',
           title: 'ورود خالص ۶۸۰ میلیون دلاری به ETFهای اسپات بیت‌کوین در یک روز معاملاتی',
           summary: 'صندوق‌های نهادی وال‌استریت برای پنجمین روز متوالی با ورود سرمایه مثبت بسته شدند و تقاضای اسپات بیش از چهار برابر عرضه روزانه ماینرها ثبت شد.',
@@ -1709,7 +1711,7 @@
           category: 'crypto',
           tag: 'On-Chain • استیبل‌کوین',
           sentiment: 'bullish',
-          source: 'پایش On-Chain',
+          source: 'On-Chain Desk',
           time: '۲ ساعت پیش',
           title: 'ضرب ۲ میلیارد دلار تتر جدید و ثبت رکورد تاریخی مارکت‌کپ استیبل‌کوین‌ها',
           summary: 'افزایش سریع عرضه USDT و USDC در شبکه‌های اتریوم و سولانا نشان می‌دهد نقدینگی تازه در حاشیه بازار برای ورود به دارایی‌های پرریسک آماده شده است.',
@@ -1730,7 +1732,7 @@
           category: 'crypto',
           tag: 'آلت‌کوین‌ها • وایرال',
           sentiment: 'important',
-          source: 'نبض کریپتو',
+          source: 'Cointelegraph',
           time: '۴ ساعت پیش',
           title: 'جهش حجم معاملات توکن‌های RWA هم‌زمان با تست توکنیزه‌سازی اوراق دولتی روی بلاک‌چین',
           summary: 'دو بانک بین‌المللی از فاز آزمایشی تسویه ۲۴ ساعته اوراق خزانه توکنیزه‌شده رونمایی کردند که موجی از توجه کاربران و سرمایه‌گذاران را به بخش RWA برانگیخت.',
@@ -1750,7 +1752,7 @@
           category: 'crypto',
           tag: 'On-Chain • لیکوییدیشن',
           sentiment: 'bearish',
-          source: 'دیتای مشتقات',
+          source: 'Derivatives Desk',
           time: '۷ ساعت پیش',
           title: 'انباشت سنگین پوزیشن‌های لانگ اهرمی؛ هشدار نوسان تند پیش از کلوز هفتگی',
           summary: 'شاخص Open Interest در معاملات پرپچوال به سقف فصلی نزدیک شده و نقشه لیکوییدیشن‌ها از تمرکز نقدینگی جذاب در حدود ۴٪ پایین‌تر از قیمت فعلی خبر می‌دهد.',
@@ -1773,7 +1775,7 @@
           image: SAMPLE_CHARTS.macroFed,
           tag: 'فدرال رزرو • نرخ بهره',
           sentiment: 'important',
-          source: 'گزارش اقتصاد کلان',
+          source: 'Fed Watch',
           time: '۳۵ دقیقه پیش',
           title: 'پیام محتاطانه اعضای فدرال رزرو: مسیر کاهش نرخ بهره وابسته به تداوم افت تورم خدمات است',
           summary: 'سخنرانی دو عضو رأی‌دهنده FOMC نشان داد بانک مرکزی آمریکا با وجود نشانه‌های تعدیل در بازار کار، عجله‌ای برای کاهش تهاجمی نرخ بهره بدون تأیید داده‌های بعدی ندارد.',
@@ -1793,7 +1795,7 @@
           category: 'fundamental',
           tag: 'تورم CPI • آمریکا',
           sentiment: 'bullish',
-          source: 'داده اقتصادی',
+          source: 'Bloomberg Macro',
           time: '۲ ساعت پیش',
           title: 'تورم هسته مصرف‌کننده مطابق انتظار بازار منتشر شد؛ کاهش فشار بر دارایی‌های ریسکی',
           summary: 'گزارش تازه CPI نشان داد روند نزولی تورم کالاها ادامه دارد و سرعت رشد هزینه اجاره مسکن نیز به آرامی در حال تعدیل است.',
@@ -1813,7 +1815,7 @@
           category: 'fundamental',
           tag: 'نقدینگی جهانی • M2',
           sentiment: 'bullish',
-          source: 'پایش کلان',
+          source: 'MarketWatch',
           time: '۵ ساعت پیش',
           title: 'چرخش صعودی شاخص نقدینگی جهانی (Global M2) هم‌زمان با بسته‌های حمایتی آسیا و اروپا',
           summary: 'تزریق نقدینگی بانک مرکزی چین و کاهش نرخ بهره در منطقه یورو، عرضه پول جهانی را به مسیر رشد بازگردانده است.',
@@ -1833,7 +1835,7 @@
           category: 'fundamental',
           tag: 'دلار و طلا • پناهگاه امن',
           sentiment: 'neutral',
-          source: 'بازار کالاها',
+          source: 'Macro Desk',
           time: '۸ ساعت پیش',
           title: 'ادامه خرید طلا توسط بانک‌های مرکزی در کنار تنوع‌بخشی ذخایر ارزی کشورها',
           summary: 'گزارش فصلی شورای جهانی طلا نشان می‌دهد تقاضای حاکمیتی همچنان کف محکمی زیر قیمت اونس ایجاد کرده و حساسیت طلا به رشد نرخ بهره واقعی کاهش یافته است.',
@@ -1855,7 +1857,7 @@
           image: SAMPLE_CHARTS.aiModels,
           tag: 'مدل‌های زبانی • استدلال',
           sentiment: 'important',
-          source: 'رادار هوش مصنوعی',
+          source: 'AI Research',
           time: '۱۵ دقیقه پیش',
           title: 'نسل جدید مدل‌های استدلالی با هزینه توکن ۵۰٪ کمتر و سرعت پاسخ‌دهی دو برابر عرضه شد',
           summary: 'بهینه‌سازی معماری استنتاج در زمان تست باعث شده مدل‌های پیشرفته با تأخیر بسیار کمتر روی موبایل و سرورهای ابری اجرا شوند و دقت کدنویسی و تحلیل داده به رکورد جدیدی برسد.',
@@ -1875,7 +1877,7 @@
           category: 'ai',
           tag: 'ایجنت‌ها • اتوماسیون',
           sentiment: 'bullish',
-          source: 'تکنولوژی امروز',
+          source: 'TechCrunch AI',
           time: '۱ ساعت پیش',
           title: 'رشد انفجاری ایجنت‌های هوش مصنوعی شخصی؛ از پایش خودکار خبر تا اجرای وظایف روزانه',
           summary: 'پلتفرم‌های جدید به کاربران اجازه می‌دهند بدون کدنویسی، ایجنت‌هایی بسازند که فیدهای خبری، ایمیل‌ها و تقویم را به‌صورت زمان‌بندی‌شده خلاصه و اولویت‌بندی کنند.',
@@ -1895,7 +1897,7 @@
           category: 'ai',
           tag: 'آیفون و iOS • پردازش محلی',
           sentiment: 'bullish',
-          source: 'اخبار اکوسیستم اپل',
+          source: 'Apple AI',
           time: '۳ ساعت پیش',
           title: 'ارتقای مدل‌های هوش مصنوعی روی دستگاه (On-Device) در آیفون با تمرکز بر حریم خصوصی',
           summary: 'به‌روزرسانی‌های جدید موتور عصبی و فشرده‌سازی مدل‌های کوچک (SLM) اجازه می‌دهد خلاصه‌سازی اعلان‌ها و پردازش متن با سرعت بالاتر و مصرف باتری کمتر مستقیماً روی آیفون انجام شود.',
@@ -1915,7 +1917,7 @@
           category: 'ai',
           tag: 'تراشه و سخت‌افزار • دیتاسنتر',
           sentiment: 'important',
-          source: 'تحلیل نیمه‌هادی',
+          source: 'Chip Radar',
           time: '۶ ساعت پیش',
           title: 'رقابت غول‌های ابری بر سر تراشه‌های اختصاصی استنتاج و تأمین انرژی پاک دیتاسنترها',
           summary: 'سرمایه‌گذاری زیرساختی شرکت‌های بزرگ فناوری در ساخت شتاب‌دهنده‌های اختصاصی AI به رکورد تازه‌ای رسید تا وابستگی به یک تأمین‌کننده و هزینه برق هر پرسش کاهش یابد.',
@@ -2065,13 +2067,23 @@
 
       function formatBidi(str) {
         const decoded = decodeHtmlEntities(str);
-        let out = escapeHtml(decoded);
-        // Isolate Latin words/phrases (including apostrophes like Meta's / Meta’s, S&P 500, tickers $BTC, @handles) cleanly inside Persian RTL
-        out = out.replace(
-          /(@[A-Za-z0-9_]+|\$[A-Za-z0-9.,/-]+|[A-Za-z](?:[A-Za-z0-9._/+-]|&#39;|&amp;|’|‘)*(?:\s+[A-Za-z0-9](?:[A-Za-z0-9._/+-]|&#39;|&amp;|’|‘)*)*)/g,
-          '<span class="ltr-phrase" dir="ltr">$1</span>'
-        );
-        return out;
+        // Match Latin words/phrases (including &, +, /, apostrophes like Meta's, tickers $BTC, @handles, L1/L2, Web3, EIP-4844)
+        // on decoded text BEFORE escapeHtml so HTML entities like &amp; or &#39; are never split or double-escaped.
+        const ltrRe = /(@[A-Za-z0-9_]+|\$[A-Za-z0-9.,/-]+|[A-Za-z][A-Za-z0-9._/'’‘+-]*(?:(?:\s*(?:&|\+|\/)\s*|\s+)[A-Za-z0-9][A-Za-z0-9._/'’‘+-]*)*)/g;
+        let result = '';
+        let lastIndex = 0;
+        let match;
+        while ((match = ltrRe.exec(decoded)) !== null) {
+          if (match.index > lastIndex) {
+            result += escapeHtml(decoded.slice(lastIndex, match.index));
+          }
+          result += `<span class="ltr-phrase" dir="ltr" lang="en">${escapeHtml(match[0])}</span>`;
+          lastIndex = ltrRe.lastIndex;
+        }
+        if (lastIndex < decoded.length) {
+          result += escapeHtml(decoded.slice(lastIndex));
+        }
+        return result;
       }
 
       // --- App State ---
@@ -2082,7 +2094,7 @@
         viewedPosts: new Set(safeGetStorage(STORAGE_KEY_VIEWED, [])),
         likedPosts: new Set(safeGetStorage(STORAGE_KEY_LIKED, [])),
         adminSession: safeGetStorage(STORAGE_KEY_ADMIN_SESSION, null),
-        activeTab: 'analysts',
+        activeTab: 'crypto',
         onlyBookmarks: false,
         searchQuery: '',
         activeFilter: 'همه',
@@ -2493,9 +2505,36 @@
         return filtered.map(x => x.item);
       }
 
+      const TAB_BADGE_STYLES = {
+        crypto: {
+          grad: 'from-amber-400/95 to-orange-500/95 shadow-amber-500/25',
+          path: 'M13 10V3L4 14h7v7l9-11h-7z'
+        },
+        analysts: {
+          grad: 'from-sky-400/90 to-indigo-600/90 shadow-sky-500/20',
+          path: 'M3 17l5-5 4 4 9-9M15 7h6v6'
+        },
+        fundamental: {
+          grad: 'from-emerald-400/95 to-teal-600/95 shadow-emerald-500/20',
+          path: 'M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z'
+        },
+        ai: {
+          grad: 'from-violet-400/95 to-fuchsia-600/95 shadow-violet-500/20',
+          path: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z'
+        }
+      };
+
       function renderTabs() {
         const meta = CATEGORY_META[state.activeTab];
         document.documentElement.style.setProperty('--accent-glow', state.onlyBookmarks ? 'rgba(245, 158, 11, 0.20)' : meta.accentGlow);
+
+        const brandBadgeEl = document.getElementById('brandBadge');
+        if (brandBadgeEl) {
+          const styleKey = state.onlyBookmarks ? 'crypto' : state.activeTab;
+          const bStyle = TAB_BADGE_STYLES[styleKey] || TAB_BADGE_STYLES.crypto;
+          brandBadgeEl.className = `w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br ${bStyle.grad} flex items-center justify-center shadow-lg border border-white/25 shrink-0 transition-all`;
+          brandBadgeEl.innerHTML = `<svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="${bStyle.path}" /></svg>`;
+        }
 
         tabButtons.forEach(btn => {
           const tab = btn.dataset.tab;
@@ -2546,7 +2585,7 @@
               ? 'bg-white text-slate-950 font-bold shadow-sm'
               : 'bg-white/[0.06] text-slate-300 border border-white/10 hover:bg-white/[0.11] font-medium';
             const isLtr = /^[@$A-Za-z]/.test(f);
-            return `<button type="button" data-filter="${escapeHtml(f)}" class="filter-pill ios-press shrink-0 px-3 py-1.5 rounded-full text-[11px] transition-all ${cls} ${isLtr ? 'ltr-inline' : ''}">${escapeHtml(f)}</button>`;
+            return `<button type="button" data-filter="${escapeHtml(f)}" class="filter-pill ios-press shrink-0 px-3 py-1.5 rounded-full text-[11px] transition-all ${cls} ${isLtr ? 'ltr-inline' : ''}" ${isLtr ? 'lang="en"' : ''}>${isLtr ? escapeHtml(f) : formatBidi(f)}</button>`;
           }).join('');
 
           quickFilterRow.innerHTML = groupHtml + divider + handlesHtml;
@@ -2567,7 +2606,7 @@
             ? 'bg-white text-slate-950 font-bold shadow-sm'
             : 'bg-white/[0.06] text-slate-300 border border-white/10 hover:bg-white/[0.11] font-medium';
           const isLtr = /^[@$A-Za-z]/.test(f);
-          return `<button type="button" data-filter="${escapeHtml(f)}" class="filter-pill ios-press shrink-0 px-3 py-1.5 rounded-full text-[11px] transition-all ${cls} ${isLtr ? 'ltr-inline' : ''}">${escapeHtml(f)}</button>`;
+          return `<button type="button" data-filter="${escapeHtml(f)}" class="filter-pill ios-press shrink-0 px-3 py-1.5 rounded-full text-[11px] transition-all ${cls} ${isLtr ? 'ltr-inline' : ''}" ${isLtr ? 'lang="en"' : ''}>${isLtr ? escapeHtml(f) : formatBidi(f)}</button>`;
         }).join('');
       }
 
@@ -2600,7 +2639,20 @@
           { match: 'CoinDesk', initials: 'CD', grad: 'from-yellow-500 to-amber-600' },
           { match: 'Cointelegraph', initials: 'CT', grad: 'from-orange-500 to-amber-500' },
           { match: 'MarketWatch', initials: 'MW', grad: 'from-emerald-500 to-green-600' },
-          { match: 'TechCrunch', initials: 'TC', grad: 'from-green-500 to-emerald-600' }
+          { match: 'TechCrunch', initials: 'TC', grad: 'from-green-500 to-emerald-600' },
+          { match: 'ETH Network', initials: 'EN', grad: 'from-indigo-500 to-blue-600' },
+          { match: 'L1/L2 Radar', initials: 'L2', grad: 'from-sky-500 to-indigo-600' },
+          { match: 'Cardano', initials: 'CP', grad: 'from-blue-600 to-cyan-500' },
+          { match: 'Sei Network', initials: 'SN', grad: 'from-rose-500 to-red-600' },
+          { match: 'Chainlink', initials: 'CC', grad: 'from-blue-500 to-indigo-600' },
+          { match: 'On-Chain Desk', initials: 'OC', grad: 'from-emerald-500 to-teal-600' },
+          { match: 'Derivatives Desk', initials: 'DD', grad: 'from-violet-500 to-purple-600' },
+          { match: 'Fed Watch', initials: 'FW', grad: 'from-emerald-600 to-green-700' },
+          { match: 'Bloomberg', initials: 'BM', grad: 'from-slate-700 to-slate-900' },
+          { match: 'Macro Desk', initials: 'MD', grad: 'from-teal-500 to-emerald-600' },
+          { match: 'AI Research', initials: 'AR', grad: 'from-fuchsia-500 to-purple-600' },
+          { match: 'Apple AI', initials: 'AA', grad: 'from-slate-600 to-zinc-800' },
+          { match: 'Chip Radar', initials: 'CR', grad: 'from-purple-500 to-indigo-600' }
         ];
         const hit = presets.find(p => src.toLowerCase().includes(p.match.toLowerCase()));
         if (hit) return hit;
@@ -2627,10 +2679,15 @@
 
       const KNOWN_SOURCE_DOMAINS = [
         { re: /watcher\.?\s*guru/i, domain: 'watcher.guru' },
+        { re: /eth\s*network/i, domain: 'ethereum.org' },
+        { re: /cardano/i, domain: 'cardano.org' },
+        { re: /sei\s*network/i, domain: 'sei.io' },
+        { re: /chainlink/i, domain: 'chain.link' },
         { re: /coindesk/i, domain: 'coindesk.com' },
         { re: /cointelegraph/i, domain: 'cointelegraph.com' },
         { re: /marketwatch/i, domain: 'marketwatch.com' },
         { re: /techcrunch/i, domain: 'techcrunch.com' },
+        { re: /apple\s*ai/i, domain: 'apple.com' },
         { re: /tradingview/i, domain: 'tradingview.com' },
         { re: /bloomberg/i, domain: 'bloomberg.com' },
         { re: /reuters/i, domain: 'reuters.com' },
@@ -2754,10 +2811,10 @@
 
               <!-- Headline & Summary -->
               <h3 class="mt-3 text-[15px] sm:text-base font-extrabold text-white leading-snug ${showingOriginal ? 'text-left' : ''}" dir="${showingOriginal ? 'ltr' : 'rtl'}" style="unicode-bidi: isolate;">
-                ${showingOriginal ? escapeHtml(displayTitle) : formatBidi(displayTitle)}
+                ${showingOriginal ? `<span lang="en">${escapeHtml(decodeHtmlEntities(displayTitle))}</span>` : formatBidi(displayTitle)}
               </h3>
               <p class="mt-2 text-xs sm:text-[13px] text-slate-300/90 leading-relaxed ${showingOriginal ? 'text-left' : ''}" ${showingOriginal ? 'dir="ltr"' : ''}>
-                ${showingOriginal ? escapeHtml(displaySummary) : formatBidi(displaySummary)}
+                ${showingOriginal ? `<span lang="en">${escapeHtml(decodeHtmlEntities(displaySummary))}</span>` : formatBidi(displaySummary)}
               </p>
 
               <!-- Editorial News / Chart Image Preview -->
@@ -2841,7 +2898,7 @@
                   ${item.metrics.slice(0, 3).map(m => `
                     <div class="rounded-2xl bg-black/25 border border-white/[0.07] px-2.5 py-2 text-center">
                       <div class="text-[10px] text-slate-400 truncate">${escapeHtml(m.label)}</div>
-                      <div class="text-[11px] sm:text-xs font-bold text-slate-100 mt-0.5 ltr-inline">${escapeHtml(m.value)}</div>
+                      <div class="text-[11px] sm:text-xs font-bold text-slate-100 mt-0.5 ltr-inline" ${/[A-Za-z]/.test(String(m.value || '')) ? 'lang="en"' : ''}>${escapeHtml(decodeHtmlEntities(m.value))}</div>
                     </div>
                   `).join('')}
                 </div>
@@ -4376,6 +4433,29 @@
         });
         if (Array.isArray(clean.keyPoints)) {
           clean.keyPoints = clean.keyPoints.map(p => decodeHtmlEntities(String(p || '')));
+        }
+        const LEGACY_SOURCE_MAP = {
+          'گزارش زیرساخت اتریوم': 'ETH Network',
+          'پایش زیرساخت L1/L2': 'L1/L2 Radar',
+          'نبض شبکه Cardano': 'Cardano Pulse',
+          'پایش شبکه‌های پرسرعت': 'Sei Network',
+          'گزارش جریان ETF': 'CoinDesk',
+          'پایش On-Chain': 'On-Chain Desk',
+          'نبض کریپتو': 'Cointelegraph',
+          'دیتای مشتقات': 'Derivatives Desk',
+          'گزارش اقتصاد کلان': 'Fed Watch',
+          'داده اقتصادی': 'Bloomberg Macro',
+          'پایش کلان': 'MarketWatch',
+          'بازار کالاها': 'Macro Desk',
+          'رادار هوش مصنوعی': 'AI Research',
+          'تکنولوژی امروز': 'TechCrunch AI',
+          'اخبار اکوسیستم اپل': 'Apple AI',
+          'تحلیل نیمه‌هادی': 'Chip Radar'
+        };
+        if (clean.id === 'cr-inf-cross' && clean.source === 'پایش زیرساخت L1/L2') {
+          clean.source = 'Chainlink CCIP';
+        } else if (clean.source && LEGACY_SOURCE_MAP[clean.source]) {
+          clean.source = LEGACY_SOURCE_MAP[clean.source];
         }
         if (clean.publishedAt) {
           clean.publishedAt = parseSafeDateIso(clean.publishedAt);
