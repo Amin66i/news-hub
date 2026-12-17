@@ -18,10 +18,10 @@
   <style>
     :root {
       --bg-base: #060810;
-      --glass-bg: rgba(20, 25, 40, 0.62);
-      --glass-bg-strong: rgba(15, 20, 34, 0.84);
-      --glass-border: rgba(255, 255, 255, 0.09);
-      --glass-highlight: rgba(255, 255, 255, 0.14);
+      --glass-bg: rgba(20, 25, 40, 0.50);
+      --glass-bg-strong: rgba(15, 20, 34, 0.76);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-highlight: rgba(255, 255, 255, 0.18);
       --accent-glow: rgba(56, 189, 248, 0.22);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -61,53 +61,53 @@
     }
 
     .glass-surface {
-      background: rgba(24, 29, 44, 0.62);
-      backdrop-filter: blur(24px) saturate(185%);
-      -webkit-backdrop-filter: blur(24px) saturate(185%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(24, 29, 44, 0.46);
+      backdrop-filter: blur(32px) saturate(210%);
+      -webkit-backdrop-filter: blur(32px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow:
-        0 12px 34px rgba(0, 0, 0, 0.42),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+        0 12px 34px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.20),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.05);
     }
 
     .glass-header {
-      background: rgba(16, 20, 32, 0.44);
-      backdrop-filter: blur(28px) saturate(210%);
-      -webkit-backdrop-filter: blur(28px) saturate(210%);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(16, 20, 32, 0.36);
+      backdrop-filter: blur(34px) saturate(220%);
+      -webkit-backdrop-filter: blur(34px) saturate(220%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow:
-        0 8px 28px rgba(0, 0, 0, 0.28),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 8px 28px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
         inset 0 -1px 0 rgba(255, 255, 255, 0.06);
       padding-top: calc(var(--safe-top) + 12px);
     }
 
     .glass-search {
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(26px) saturate(200%);
+      -webkit-backdrop-filter: blur(26px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.17);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
     .glass-tabbar {
-      background: rgba(16, 20, 32, 0.44);
-      backdrop-filter: blur(28px) saturate(210%);
-      -webkit-backdrop-filter: blur(28px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(16, 20, 32, 0.34);
+      backdrop-filter: blur(34px) saturate(220%);
+      -webkit-backdrop-filter: blur(34px) saturate(220%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow:
-        0 18px 44px rgba(0, 0, 0, 0.52),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+        0 18px 44px rgba(0, 0, 0, 0.46),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06);
     }
 
     .glass-sheet {
-      background: rgba(14, 18, 30, 0.94);
-      backdrop-filter: blur(32px) saturate(190%);
-      -webkit-backdrop-filter: blur(32px) saturate(190%);
-      border-top: 1px solid rgba(255, 255, 255, 0.13);
-      box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.65);
+      background: rgba(14, 18, 30, 0.88);
+      backdrop-filter: blur(36px) saturate(210%);
+      -webkit-backdrop-filter: blur(36px) saturate(210%);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.62);
     }
 
     /* Hide scrollbars cleanly */
@@ -182,13 +182,13 @@
       direction: ltr;
     }
     .watchlist-card {
-      background: linear-gradient(150deg, rgba(36, 40, 48, 0.80), rgba(23, 26, 33, 0.74));
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: linear-gradient(150deg, rgba(36, 42, 56, 0.54), rgba(22, 26, 38, 0.46));
+      backdrop-filter: blur(32px) saturate(210%);
+      -webkit-backdrop-filter: blur(32px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 15px;
       padding: 8px 10px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
       font-feature-settings: "locl" 0;
       transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
     }
@@ -214,19 +214,19 @@
 
     /* Daily Macro Briefing Card (Dark & Light Liquid Glass) */
     .briefing-card {
-      background: linear-gradient(155deg, rgba(16, 42, 54, 0.78), rgba(15, 23, 42, 0.72));
-      backdrop-filter: blur(26px) saturate(185%);
-      -webkit-backdrop-filter: blur(26px) saturate(185%);
-      border: 1px solid rgba(52, 211, 153, 0.24);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      background: linear-gradient(155deg, rgba(20, 44, 58, 0.52), rgba(18, 24, 40, 0.46));
+      backdrop-filter: blur(32px) saturate(210%);
+      -webkit-backdrop-filter: blur(32px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.20);
     }
     .briefing-metric {
       background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.11);
     }
     .briefing-section-box {
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.10);
     }
     .briefing-impact-box {
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.10));
@@ -2515,6 +2515,8 @@
       const DEFAULT_MACRO_BRIEFINGS = [
         {
           id: 'briefing-2026-12-17',
+          dateKey: '2026-12-17',
+          isDefaultArchive: true,
           dateLabel: 'پنج‌شنبه ۲۶ آذر ۱۴۰۵ • ۱۷ دسامبر ۲۰۲۶',
           title: 'شوک انقباضی ECB، تثبیت غافلگیرکننده BoE و داده‌های داغ آمریکا پیش از نشست BoJ',
           highlights: [
@@ -2592,6 +2594,220 @@
 
       function persistMacroBriefings() {
         safeSetStorage(STORAGE_KEY_BRIEFINGS, state.briefings);
+      }
+
+      let briefingGenerating = false;
+      let briefingStatusMsg = '';
+      let briefingAutoAttemptedDate = '';
+
+      function getTodayDateKey() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function getTodayPersianDateLabel() {
+        const now = new Date();
+        let faStr = '';
+        let enStr = '';
+        try {
+          faStr = new Intl.DateTimeFormat('fa-IR', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          }).format(now);
+        } catch (e) {
+          faStr = getTodayDateKey();
+        }
+        try {
+          enStr = new Intl.DateTimeFormat('fa-IR-u-ca-gregory', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          }).format(now);
+        } catch (e) {
+          enStr = now.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+        return `${faStr} • ${enStr}`;
+      }
+
+      function extractJsonObjectFromText(rawText) {
+        const s = String(rawText || '').trim();
+        if (!s) throw new Error('Empty AI text');
+        const cleaned = s.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+        try {
+          return JSON.parse(cleaned);
+        } catch (e) {
+          const start = cleaned.indexOf('{');
+          const end = cleaned.lastIndexOf('}');
+          if (start !== -1 && end > start) {
+            return JSON.parse(cleaned.slice(start, end + 1));
+          }
+          throw e;
+        }
+      }
+
+      async function callGeminiMacroBriefing(apiKey, useSearchGrounding, contextHeadlines) {
+        const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
+        const todayLabel = getTodayPersianDateLabel();
+        const todayIso = getTodayDateKey();
+
+        const schemaInstruction = `Return ONLY valid JSON (no markdown fences, no commentary) with this exact structure:
+{
+  "title": "یک تیتر جامع و ژورنالیستی فارسی برای تحولات مهم اقتصاد کلان امروز",
+  "highlights": [
+    { "label": "نام کوتاه انگلیسی مثل Fed یا ECB یا CPI یا Brent", "value": "عدد یا وضعیت کوتاه فارسی", "tone": "hawkish|dovish|neutral|risk" }
+  ],
+  "sections": [
+    {
+      "title": "عنوان بخش (مثلاً بانک‌های مرکزی و نرخ بهره، داده‌های اقتصاد آمریکا، انرژی و ژئوپلیتیک)",
+      "stance": "جهت‌گیری کوتاه فاندامنتال (مثلاً انقباضی / ریسک‌گریز / حمایتی)",
+      "stanceTone": "hawkish|dovish|neutral|risk",
+      "summary": "تحلیل روان و حرفه‌ای ۲ تا ۳ جمله‌ای به فارسی استاندارد مالی",
+      "metrics": [
+        { "name": "نام شاخص", "actual": "نتیجه واقعی", "forecast": "پیش‌بینی یا مقدار قبلی", "note": "توضیح کوتاه تکمیلی" }
+      ],
+      "sourceLabel": "نام منبع (اختیاری)",
+      "sourceUrl": "لینک معتبر https:// (اختیاری، فقط اگر واقعی است)"
+    }
+  ],
+  "marketImpact": [
+    { "market": "ارزها (FX)", "detail": "تأثیر دقیق روی DXY، یورو، پوند و ین" },
+    { "market": "سهام و اوراق", "detail": "تأثیر روی شاخص‌های سهام و بازده اوراق خزانه" },
+    { "market": "طلا و انرژی", "detail": "تأثیر روی طلا و نفت برنت" },
+    { "market": "کریپتو", "detail": "تأثیر مستقیم بر بیت‌کوین و نقدینگی بازار رمزارز" }
+  ]
+}`;
+
+        const promptText = useSearchGrounding
+          ? `You are a senior Persian macroeconomic & financial markets strategist. Using live web search for today (${todayIso} / ${todayLabel}), prepare a comprehensive, accurate daily Persian Macroeconomic Briefing covering major central banks (Fed, ECB, BoE, BoJ), today's key economic data releases (actual vs forecast: CPI, jobs, PMI, yields), energy/geopolitics, and concrete market impact across FX, Equities, Bonds, Gold, and Crypto. Write natural, fluent Persian financial prose (keep tickers like DXY, EUR/USD, BTC, CPI, ECB, BoE, BoJ in English). ${schemaInstruction}`
+          : `You are a senior Persian macroeconomic & financial markets strategist. Based on the latest live financial & macro news headlines below for today (${todayIso} / ${todayLabel}), synthesize a comprehensive, categorized daily Persian Macroeconomic Briefing with indicator cards (actual vs forecast where available and fundamental stance) and market impact across FX, Equities, Bonds, Gold, and Crypto. Never invent exact numbers not supported by the headlines; mark unavailable forecasts cleanly as "نامشخص". ${schemaInstruction}\n\nLatest Live Economic Headlines:\n${contextHeadlines}`;
+
+        const payload = {
+          contents: [{ parts: [{ text: promptText }] }],
+          generationConfig: { temperature: 0.25 }
+        };
+        if (useSearchGrounding) {
+          payload.tools = [{ google_search: {} }];
+        } else {
+          payload.generationConfig.responseMimeType = 'application/json';
+        }
+
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('Gemini Briefing HTTP ' + res.status);
+        const data = await res.json();
+        const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+        const textOut = parts.map(p => p.text || '').join('').trim();
+        const parsed = extractJsonObjectFromText(textOut);
+        if (!parsed || !parsed.title || !Array.isArray(parsed.sections) || parsed.sections.length === 0) {
+          throw new Error('Incomplete briefing JSON');
+        }
+        return parsed;
+      }
+
+      async function collectLiveMacroHeadlinesForBriefing() {
+        const lines = [];
+        try {
+          const mwFeed = BUILTIN_LIVE_FEEDS.find(f => f.key === 'marketwatch');
+          if (mwFeed) {
+            const data = await fetchRssFeedData(mwFeed.url, mwFeed.fallbackUrl || '');
+            if (data && Array.isArray(data.items)) {
+              data.items.slice(0, 10).forEach(it => {
+                const t = cleanRssTitle(it.title || '', 'MarketWatch');
+                const d = cleanRssDescription(it.description || it.content || '', t).slice(0, 180);
+                if (t) lines.push(`- [MarketWatch] ${t}${d ? ' — ' + d : ''}`);
+              });
+            }
+          }
+        } catch (e) {}
+
+        const localMacro = state.items
+          .filter(it => it.category === 'fundamental' || (it.category === 'crypto' && /macro|fed|cpi|rate|ecb|boe|boj|bond|yield|inflation|dxy|gold|oil/i.test(`${it.title} ${it.summary}`)))
+          .slice(0, 10);
+        localMacro.forEach(it => {
+          const t = it.originalTitle || it.title || '';
+          const s = (it.originalSummary || it.summary || '').slice(0, 160);
+          if (t) lines.push(`- [${it.source || 'Macro'}] ${t}${s ? ' — ' + s : ''}`);
+        });
+        return lines.slice(0, 16).join('\n') || 'Global macro markets update: central banks, Treasury yields, DXY, gold, oil, and Bitcoin.';
+      }
+
+      async function generateDailyMacroBriefing({ force = false, silent = false } = {}) {
+        if (briefingGenerating) return false;
+        const geminiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
+        const todayKey = getTodayDateKey();
+
+        if (!geminiKey || geminiKey.length <= 8) {
+          if (!silent) {
+            briefingStatusMsg = 'کلید رایگان Gemini API هنوز ذخیره نشده است؛ برای تولید خودکار بریفینگ، کلید خود را در بخش «مدیریت و فید → فید زنده RSS» وارد کنید.';
+            renderMacroBriefing();
+            showToast('ابتدا کلید رایگان Gemini API را در بخش فید زنده ذخیره کنید', 'info');
+          }
+          return false;
+        }
+
+        if (!force) {
+          const hasTodayAuto = state.briefings.some(b => b && b.dateKey === todayKey && (b.isAutoGenerated || b.isCustom));
+          if (hasTodayAuto || briefingAutoAttemptedDate === todayKey) return true;
+        }
+
+        briefingAutoAttemptedDate = todayKey;
+        briefingGenerating = true;
+        briefingStatusMsg = 'در حال تحلیل فیدها و داده‌های زنده اقتصاد کلان با Gemini...';
+        renderMacroBriefing();
+
+        try {
+          let parsed = null;
+          let usedSearch = false;
+          // 1) Try Gemini 2.5 Flash with Google Search Grounding
+          try {
+            parsed = await callGeminiMacroBriefing(geminiKey, true, '');
+            usedSearch = true;
+          } catch (searchErr) {
+            // 2) Fallback: synthesize from live economic RSS & fundamental feed headlines
+            briefingStatusMsg = 'در حال تجمیع فیدهای زنده اقتصادی و تولید بریفینگ فارسی...';
+            renderMacroBriefing();
+            const headlines = await collectLiveMacroHeadlinesForBriefing();
+            parsed = await callGeminiMacroBriefing(geminiKey, false, headlines);
+          }
+
+          const newBriefing = {
+            id: 'briefing-auto-' + todayKey,
+            dateKey: todayKey,
+            dateLabel: getTodayPersianDateLabel(),
+            title: parsed.title,
+            highlights: Array.isArray(parsed.highlights) ? parsed.highlights.slice(0, 5) : [],
+            sections: Array.isArray(parsed.sections) ? parsed.sections : [],
+            marketImpact: Array.isArray(parsed.marketImpact) ? parsed.marketImpact : [],
+            isAutoGenerated: true,
+            usedSearchGrounding: usedSearch,
+            generatedAt: new Date().toISOString()
+          };
+
+          state.briefings = state.briefings.filter(b => b.id !== newBriefing.id);
+          state.briefings.unshift(newBriefing);
+          persistMacroBriefings();
+          state.activeBriefingId = newBriefing.id;
+          briefingStatusMsg = '';
+          if (!silent || force) {
+            showToast('بریفینگ جامع اقتصاد کلان امروز آماده شد', 'success');
+          }
+          return true;
+        } catch (err) {
+          briefingStatusMsg = 'تولید خودکار بریفینگ امروز به محدودیت موقت Gemini برخورد کرد؛ می‌توانید بعداً روی «تولید مجدد» بزنید.';
+          if (!silent) showToast('خطا یا محدودیت موقت در تولید بریفینگ با Gemini', 'error');
+          return false;
+        } finally {
+          briefingGenerating = false;
+          renderMacroBriefing();
+        }
       }
 
       // --- App State ---
@@ -3136,7 +3352,7 @@
           const isActive = !state.onlyBookmarks && tab === state.activeTab;
           btn.className = 'tab-btn ios-press min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-[18px] transition-all ' + (
             isActive
-              ? CATEGORY_META[tab].activeTabClass
+              ? ('is-tab-active ' + CATEGORY_META[tab].activeTabClass)
               : 'text-slate-400 hover:text-slate-200 border border-transparent'
           );
         });
@@ -3436,12 +3652,29 @@
           `;
         }
 
+        const hasGeminiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim().length > 8;
+        const autoBadgeHtml = current.isAutoGenerated
+          ? `<span class="px-1.5 py-0.5 rounded-full text-[9.5px] font-bold bg-sky-500/15 text-sky-300 border border-sky-400/30">${current.usedSearchGrounding ? 'تولید خودکار • جستجوی زنده' : 'تولید خودکار • فیدهای زنده'}</span>`
+          : '';
+        const statusBannerHtml = briefingStatusMsg
+          ? `<div class="mt-2.5 px-2.5 py-2 rounded-xl bg-sky-500/10 border border-sky-400/25 text-[10.5px] text-sky-200 flex items-center gap-2">
+               ${briefingGenerating ? '<span class="w-3 h-3 border-2 border-sky-300/30 border-t-sky-300 rounded-full animate-spin shrink-0"></span>' : ''}
+               <span class="leading-snug">${escapeHtml(briefingStatusMsg)}</span>
+             </div>`
+          : (!hasGeminiKey
+            ? `<div class="mt-2.5 px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-[10px] text-slate-400 flex items-center justify-between gap-2">
+                 <span class="leading-snug">برای تولید خودکار روزانه، کلید رایگان Gemini API را ثبت کنید.</span>
+                 <button type="button" id="openGeminiKeyFromBriefingBtn" class="ios-press shrink-0 px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/35 text-sky-300 font-bold">تنظیم کلید</button>
+               </div>`
+            : '');
+
         macroBriefingSection.innerHTML = `
           <article class="briefing-card rounded-[24px] p-3.5 transition-all">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35">بریفینگ جامع اقتصاد کلان</span>
+                  ${autoBadgeHtml}
                   ${state.briefings.length > 1
                     ? `<select id="briefingDateSelect" aria-label="انتخاب تاریخ بریفینگ" class="briefing-select h-6 px-2 rounded-full bg-slate-900/75 border border-white/15 text-[10px] font-bold text-slate-200 focus:outline-none">${optionsHtml}</select>`
                     : `<span class="text-[10px] font-semibold text-slate-400">${escapeHtml(current.dateLabel || '')}</span>`
@@ -3449,18 +3682,35 @@
                 </div>
                 <h3 class="text-xs sm:text-sm font-extrabold text-white mt-2 leading-snug">${formatBidi(current.title)}</h3>
               </div>
-              <button type="button" id="toggleMacroBriefingBtn" aria-expanded="${state.briefingExpanded}" class="ios-press shrink-0 h-8 px-2.5 rounded-full bg-white/[0.08] border border-white/15 text-[11px] font-bold text-emerald-300 inline-flex items-center gap-1">
-                <span>${state.briefingExpanded ? 'بستن' : 'گزارش کامل'}</span>
-                <svg class="w-3.5 h-3.5 transition-transform ${state.briefingExpanded ? 'rotate-180' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" id="regenBriefingBtn" ${briefingGenerating ? 'disabled' : ''} title="تولید مجدد / بروزرسانی بریفینگ امروز" class="ios-press h-8 px-2 rounded-full bg-sky-500/15 border border-sky-400/30 text-[10.5px] font-bold text-sky-300 inline-flex items-center gap-1">
+                  <svg class="w-3 h-3 ${briefingGenerating ? 'animate-spin' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                  <span class="hidden sm:inline">${briefingGenerating ? 'در حال تولید...' : 'تولید مجدد'}</span>
+                </button>
+                <button type="button" id="toggleMacroBriefingBtn" aria-expanded="${state.briefingExpanded}" class="ios-press h-8 px-2.5 rounded-full bg-white/[0.08] border border-white/15 text-[11px] font-bold text-emerald-300 inline-flex items-center gap-1">
+                  <span>${state.briefingExpanded ? 'بستن' : 'گزارش کامل'}</span>
+                  <svg class="w-3.5 h-3.5 transition-transform ${state.briefingExpanded ? 'rotate-180' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+              </div>
             </div>
+            ${statusBannerHtml}
             ${highlightsHtml}
             ${expandedHtml}
           </article>
         `;
 
+        const regenBtn = document.getElementById('regenBriefingBtn');
+        if (regenBtn) {
+          regenBtn.addEventListener('click', () => generateDailyMacroBriefing({ force: true, silent: false }));
+        }
+        const openKeyBtn = document.getElementById('openGeminiKeyFromBriefingBtn');
+        if (openKeyBtn) {
+          openKeyBtn.addEventListener('click', () => openManageModal('rss'));
+        }
         const toggleBtn = document.getElementById('toggleMacroBriefingBtn');
         if (toggleBtn) {
           toggleBtn.addEventListener('click', () => {
@@ -3988,6 +4238,8 @@
           renderAll();
           if (state.activeTab === 'watchlist') {
             fetchCryptoWatchlist(false);
+          } else if (state.activeTab === 'fundamental') {
+            generateDailyMacroBriefing({ force: false, silent: true });
           }
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
