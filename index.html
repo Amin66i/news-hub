@@ -1967,12 +1967,109 @@
           .replace(/'/g, '&#39;');
       }
 
+      let _entityDecoderEl = null;
+      function decodeHtmlEntities(str) {
+        let s = String(str == null ? '' : str);
+        if (!s || !/[&]|&#/.test(s)) return s;
+        if (!_entityDecoderEl && typeof document !== 'undefined') {
+          _entityDecoderEl = document.createElement('textarea');
+        }
+        // Loop up to 3 passes to cleanly decode double-encoded entities like &amp;#39; -> &#39; -> '
+        for (let pass = 0; pass < 3; pass++) {
+          const prev = s;
+          if (_entityDecoderEl) {
+            _entityDecoderEl.innerHTML = s;
+            s = _entityDecoderEl.value;
+          }
+          s = s
+            .replace(/&amp;/gi, '&')
+            .replace(/&#0*39;|&apos;/gi, "'")
+            .replace(/&quot;|&#0*34;/gi, '"')
+            .replace(/&nbsp;|&#0*160;/gi, ' ')
+            .replace(/&#8217;|&rsquo;/gi, '’')
+            .replace(/&#8216;|&lsquo;/gi, '‘')
+            .replace(/&#8220;|&ldquo;/gi, '“')
+            .replace(/&#8221;|&rdquo;/gi, '”')
+            .replace(/&#8211;|&ndash;/gi, '–')
+            .replace(/&#8212;|&mdash;/gi, '—')
+            .replace(/&#8230;|&hellip;/gi, '...');
+          if (s === prev) break;
+        }
+        return s.replace(/\u00a0/g, ' ');
+      }
+
+      function parseSafeDateIso(val) {
+        if (!val) return new Date().toISOString();
+        const raw = String(val).trim();
+        if (!raw) return new Date().toISOString();
+        // Handle rss2json "YYYY-MM-DD HH:MM:SS" as UTC
+        let candidate = raw;
+        if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(:\d{2})?$/.test(raw)) {
+          candidate = raw.replace(' ', 'T') + 'Z';
+        }
+        let d = new Date(candidate);
+        if (Number.isNaN(d.getTime())) {
+          d = new Date(raw);
+        }
+        return Number.isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
+      }
+
+      function formatFullPersianDateTime(dateInput) {
+        if (!dateInput) return '';
+        const iso = parseSafeDateIso(dateInput);
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return '';
+        try {
+          const fmt = new Intl.DateTimeFormat('fa-IR', {
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          });
+          const parts = fmt.formatToParts(d);
+          const get = (type) => (parts.find(p => p.type === type) || {}).value || '';
+          const y = get('year'), m = get('month'), day = get('day');
+          const hr = get('hour'), min = get('minute');
+          if (y && m && day && hr && min) {
+            return `${y}/${m}/${day} • ${hr}:${min}`;
+          }
+          return fmt.format(d);
+        } catch (e) {
+          const pad = n => String(n).padStart(2, '0');
+          return toPersianDigits(`${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} • ${pad(d.getHours())}:${pad(d.getMinutes())}`);
+        }
+      }
+
+      function canonicalizeUrl(url) {
+        const raw = String(url || '').trim();
+        if (!raw) return '';
+        try {
+          const u = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw);
+          const host = u.hostname.toLowerCase().replace(/^www\./, '');
+          const path = u.pathname.replace(/\/+$/, '') || '';
+          const keptParams = [];
+          u.searchParams.forEach((v, k) => {
+            if (!/^(utm_|ref$|fbclid$|gclid$|mc_cid$|mc_eid$|igshid$|s$|t$)/i.test(k)) {
+              keptParams.push([k.toLowerCase(), v]);
+            }
+          });
+          keptParams.sort((a, b) => a[0].localeCompare(b[0]));
+          const qs = keptParams.length ? '?' + keptParams.map(([k, v]) => `${k}=${v}`).join('&') : '';
+          return `${host}${path.toLowerCase()}${qs}`;
+        } catch (e) {
+          return raw.toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/[?#].*$/, '').replace(/\/+$/, '');
+        }
+      }
+
       function formatBidi(str) {
-        let out = escapeHtml(str);
-        // Isolate Latin words/phrases, tickers ($BTC), @handles, and hyphenated terms cleanly inside Persian RTL
+        const decoded = decodeHtmlEntities(str);
+        let out = escapeHtml(decoded);
+        // Isolate Latin words/phrases (including apostrophes like Meta's / Meta’s, S&P 500, tickers $BTC, @handles) cleanly inside Persian RTL
         out = out.replace(
-          /(@[A-Za-z0-9_]+|\$[A-Za-z0-9.,/-]+|[A-Za-z][A-Za-z0-9._/+&-]{1,}(?:\s+[A-Za-z0-9._/+&-]+)*)/g,
-          '<span class="ltr-phrase">$1</span>'
+          /(@[A-Za-z0-9_]+|\$[A-Za-z0-9.,/-]+|[A-Za-z](?:[A-Za-z0-9._/+-]|&#39;|&amp;|’|‘)*(?:\s+[A-Za-z0-9](?:[A-Za-z0-9._/+-]|&#39;|&amp;|’|‘)*)*)/g,
+          '<span class="ltr-phrase" dir="ltr">$1</span>'
         );
         return out;
       }
@@ -2172,7 +2269,7 @@
           tag: row.tag || 'انتشار زنده',
           sentiment: ['bullish', 'bearish', 'neutral', 'important'].includes(row.sentiment) ? row.sentiment : 'important',
           source: sourceDisplay,
-          time: formatPersianRelativeTime(row.created_at),
+          time: formatFullPersianDateTime(row.created_at) || 'هم‌اکنون',
           publishedAt: row.created_at || new Date().toISOString(),
           isPinned: Boolean(row.is_pinned || row.isPinned || detectPinnedMarker(row.tag || row.title)),
           title: String(row.title || 'خبر جدید'),
@@ -2580,7 +2677,7 @@
                   </div>
                   <div class="min-w-0 leading-tight">
                     <div class="text-xs font-bold text-slate-200 truncate">${formatBidi(item.source || 'فید شخصی')}</div>
-                    <div class="text-[10px] text-slate-400 mt-0.5">${escapeHtml(item.time || 'هم‌اکنون')}</div>
+                    <div class="text-[10px] text-slate-400 mt-0.5" dir="rtl">${escapeHtml((item.publishedAt ? formatFullPersianDateTime(item.publishedAt) : '') || item.time || 'هم‌اکنون')}</div>
                   </div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0 flex-wrap justify-end">
@@ -3407,8 +3504,8 @@
 
       function stripHtmlTags(html) {
         const div = document.createElement('div');
-        div.innerHTML = html || '';
-        return (div.textContent || div.innerText || '')
+        div.innerHTML = decodeHtmlEntities(html || '');
+        return decodeHtmlEntities(div.textContent || div.innerText || '')
           .replace(/\u00a0/g, ' ')
           .replace(/The post .*? appeared first on .*?\.$/i, '')
           .replace(/\[\u2026\]|\[\.\.\.\]/g, '...')
@@ -3895,13 +3992,25 @@
           let aiCount = 0;
           let translatedCount = 0;
 
+          const existingKeys = buildExistingKeySet();
           const processed = [];
           for (let idx = 0; idx < incoming.length; idx++) {
             const entry = incoming[idx];
             const rawTitle = stripHtmlTags(entry.title || 'خبر جدید از فید');
+            const linkStr = String(entry.link || '').trim();
+            const canonUrl = canonicalizeUrl(linkStr);
+            const urlKey = canonUrl ? 'url:' + canonUrl : '';
+            const titleKey = 't:' + normalizeDedupKey(rawTitle);
+            if ((urlKey && existingKeys.has(urlKey)) || (titleKey !== 't:' && existingKeys.has(titleKey))) {
+              continue;
+            }
+            if (urlKey) existingKeys.add(urlKey);
+            if (titleKey !== 't:') existingKeys.add(titleKey);
+
             const cleanDesc = stripHtmlTags(entry.description || entry.content || '');
             const rawSummary = cleanDesc.length > 220 ? cleanDesc.slice(0, 217) + '...' : (cleanDesc || 'برای مطالعه جزئیات کامل، لینک منبع اصلی را باز کنید.');
-            const pubDate = entry.pubDate ? entry.pubDate.split(' ')[0] : 'فید زنده';
+            const pubIso = parseSafeDateIso(entry.pubDate);
+            const pubDate = formatFullPersianDateTime(pubIso) || 'فید زنده';
 
             let finalTitle = rawTitle;
             let finalSummary = rawSummary;
@@ -3960,7 +4069,7 @@
               sentiment: 'important',
               source: feedTitle,
               time: pubDate,
-              publishedAt: entry.pubDate ? new Date(entry.pubDate.replace(' ', 'T') + 'Z').toISOString() : new Date().toISOString(),
+              publishedAt: pubIso,
               isPinned: detectPinnedMarker(rawTitle),
               title: finalTitle,
               summary: finalSummary,
@@ -3975,6 +4084,7 @@
           }
 
           processed.reverse().forEach(card => state.items.unshift(card));
+          state.items = deduplicateItems(state.items);
           persistItems();
           state.onlyBookmarks = false;
           state.activeTab = targetCat;
@@ -4033,16 +4143,78 @@
       let isRefreshingFeeds = false;
 
       function normalizeDedupKey(str) {
-        return String(str || '').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g, ' ').trim();
+        return decodeHtmlEntities(str || '')
+          .toLowerCase()
+          .replace(/[’'‘"“”`]/g, '')
+          .replace(/[^a-z0-9\u0600-\u06ff]+/g, ' ')
+          .trim();
+      }
+
+      function getItemCanonicalUrls(item) {
+        const urls = [];
+        [item.link, item.sourceUrl, item.tweetUrl].forEach(u => {
+          const c = canonicalizeUrl(u);
+          if (c && !urls.includes(c)) urls.push(c);
+        });
+        return urls;
+      }
+
+      function sanitizeStoredItem(item) {
+        if (!item || typeof item !== 'object') return item;
+        const clean = { ...item };
+        ['title', 'summary', 'analysis', 'originalTitle', 'originalSummary', 'source', 'tag', 'invalidation'].forEach(k => {
+          if (typeof clean[k] === 'string' && clean[k]) {
+            clean[k] = decodeHtmlEntities(clean[k]);
+          }
+        });
+        if (Array.isArray(clean.keyPoints)) {
+          clean.keyPoints = clean.keyPoints.map(p => decodeHtmlEntities(String(p || '')));
+        }
+        if (clean.publishedAt) {
+          clean.publishedAt = parseSafeDateIso(clean.publishedAt);
+          clean.time = formatFullPersianDateTime(clean.publishedAt) || clean.time;
+        }
+        return clean;
+      }
+
+      function deduplicateItems(items) {
+        if (!Array.isArray(items)) return [];
+        const seen = new Set();
+        const result = [];
+        items.forEach(raw => {
+          if (!raw || typeof raw !== 'object') return;
+          const item = sanitizeStoredItem(raw);
+          const idKey = item.id ? 'id:' + String(item.id).trim() : '';
+          const urlKeys = getItemCanonicalUrls(item).map(u => 'url:' + u);
+          const titleKeys = [];
+          const nt = normalizeDedupKey(item.title);
+          const no = normalizeDedupKey(item.originalTitle);
+          if (nt) titleKeys.push('t:' + nt);
+          if (no && no !== nt) titleKeys.push('t:' + no);
+
+          const isDup =
+            (idKey && seen.has(idKey)) ||
+            urlKeys.some(k => seen.has(k)) ||
+            titleKeys.some(k => seen.has(k));
+          if (isDup) return;
+
+          if (idKey) seen.add(idKey);
+          urlKeys.forEach(k => seen.add(k));
+          titleKeys.forEach(k => seen.add(k));
+          result.push(item);
+        });
+        return result;
       }
 
       function buildExistingKeySet() {
         const set = new Set();
         state.items.forEach(item => {
           if (item.id) set.add('id:' + String(item.id).trim());
-          if (item.link) set.add('url:' + String(item.link).trim().toLowerCase());
-          if (item.originalTitle) set.add('t:' + normalizeDedupKey(item.originalTitle));
-          if (item.title) set.add('t:' + normalizeDedupKey(item.title));
+          getItemCanonicalUrls(item).forEach(u => set.add('url:' + u));
+          const no = normalizeDedupKey(item.originalTitle);
+          const nt = normalizeDedupKey(item.title);
+          if (no) set.add('t:' + no);
+          if (nt) set.add('t:' + nt);
         });
         return set;
       }
@@ -4070,7 +4242,8 @@
             const titleStr = String(obj.title).trim();
 
             const idKey = idStr ? 'id:' + idStr : '';
-            const urlKey = linkStr ? 'url:' + linkStr.toLowerCase() : '';
+            const canonSharedUrl = canonicalizeUrl(obj.sourceUrl || obj.url || linkStr);
+            const urlKey = canonSharedUrl ? 'url:' + canonSharedUrl : '';
             const titleKey = 't:' + normalizeDedupKey(titleStr);
 
             if ((idStr && state.hiddenIds.has(idStr)) || (idKey && existingKeys.has(idKey)) || (urlKey && existingKeys.has(urlKey)) || existingKeys.has(titleKey)) {
@@ -4086,8 +4259,8 @@
               tag: obj.tag || 'فید عمومی',
               sentiment: ['bullish', 'bearish', 'neutral', 'important'].includes(obj.sentiment) ? obj.sentiment : 'important',
               source: obj.source || 'My Feed',
-              time: obj.time || (obj.publishedAt ? String(obj.publishedAt).split('T')[0] : 'تازه منتشرشده'),
-              publishedAt: obj.publishedAt || obj.created_at || new Date().toISOString(),
+              time: formatFullPersianDateTime(obj.publishedAt || obj.created_at) || obj.time || 'تازه منتشرشده',
+              publishedAt: parseSafeDateIso(obj.publishedAt || obj.created_at),
               isPinned: Boolean(obj.isPinned || obj.is_pinned || detectPinnedMarker(obj.tag || obj.title)),
               title: titleStr,
               summary: String(obj.summary || titleStr),
@@ -4164,9 +4337,10 @@
               const rawTitle = stripHtmlTags(entry.title || '');
               const link = String(entry.link || '').trim();
               if (!rawTitle) return;
-              const urlKey = link ? 'url:' + link.toLowerCase() : '';
+              const canonUrl = canonicalizeUrl(link);
+              const urlKey = canonUrl ? 'url:' + canonUrl : '';
               const titleKey = 't:' + normalizeDedupKey(rawTitle);
-              if ((urlKey && existingKeys.has(urlKey)) || existingKeys.has(titleKey)) {
+              if ((urlKey && existingKeys.has(urlKey)) || (titleKey !== 't:' && existingKeys.has(titleKey))) {
                 return;
               }
               if (urlKey) existingKeys.add(urlKey);
@@ -4180,7 +4354,8 @@
             const { feed, entry, rawTitle, link } = limitedCandidates[i];
             const cleanDesc = stripHtmlTags(entry.description || entry.content || '');
             const rawSummary = cleanDesc.length > 220 ? cleanDesc.slice(0, 217) + '...' : (cleanDesc || 'برای مطالعه جزئیات کامل، لینک منبع اصلی را باز کنید.');
-            const pubDate = entry.pubDate ? entry.pubDate.split(' ')[0] : 'لحظاتی پیش';
+            const pubIso = parseSafeDateIso(entry.pubDate);
+            const pubDate = formatFullPersianDateTime(pubIso) || 'لحظاتی پیش';
             const isInfra = feed.category === 'crypto' && detectCryptoInfraKeyword(`${rawTitle} ${cleanDesc}`);
             const prefixTag = isInfra ? 'زیرساخت و شبکه‌ها' : (feed.label === 'Watcher.Guru' ? '@WatcherGuru' : 'RSS');
 
@@ -4236,7 +4411,7 @@
               sentiment: 'important',
               source: feed.label,
               time: pubDate,
-              publishedAt: entry.pubDate ? new Date(entry.pubDate.replace(' ', 'T') + 'Z').toISOString() : new Date().toISOString(),
+              publishedAt: pubIso,
               isPinned: detectPinnedMarker(rawTitle),
               title: finalTitle,
               summary: finalSummary,
@@ -4383,6 +4558,9 @@
 
       // Initial Render
       applyTheme(state.theme, false);
+      // Clean up HTML entities, refresh full date+time labels, and remove any cached duplicates on load
+      state.items = deduplicateItems(state.items);
+      persistItems();
       renderAll();
       fetchSupabasePosts();
       fetchSharedNewsJson();
