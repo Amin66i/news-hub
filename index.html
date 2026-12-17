@@ -554,7 +554,7 @@
 
       <!-- Quick Filter Pills + Compact Expand/Refresh Controls -->
       <div class="mt-2.5 flex items-center gap-1.5">
-        <div id="quickFilterRow" class="flex-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
+        <div id="quickFilterRow" class="flex-1 min-w-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
         <button id="manualRefreshBtn" type="button" aria-label="بروزرسانی فیدهای زنده" title="بروزرسانی فیدهای زنده" class="ios-press w-7 h-7 rounded-full glass-surface flex items-center justify-center text-sky-300 shrink-0">
           <svg id="manualRefreshIcon" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -562,15 +562,18 @@
         </button>
       </div>
 
-      <!-- News Website Source Filter Row + Per-Source Instant Refresh -->
-      <div id="sourceFilterRowWrap" class="hidden mt-1.5 flex items-center gap-1.5">
-        <div id="sourceFilterRow" class="flex-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
-        <button id="refreshSourceBtn" type="button" class="hidden ios-press h-7 px-2.5 rounded-full bg-sky-500/20 border border-sky-400/35 text-sky-300 text-[10.5px] font-bold inline-flex items-center gap-1 shrink-0 whitespace-nowrap">
-          <svg id="refreshSourceIcon" class="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
-          <span id="refreshSourceLabel">رفرش منبع</span>
-        </button>
+      <!-- News Website Source Filter Row (Full-Width Scroll) + Separate Action Bar -->
+      <div id="sourceFilterRowWrap" class="hidden mt-1.5 space-y-1.5">
+        <div id="sourceFilterRow" class="w-full min-w-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
+        <div id="sourceActionBar" class="hidden flex items-center justify-between gap-2 px-0.5">
+          <span id="sourceStatusBadge" class="text-[10.5px] font-semibold text-slate-400 truncate"></span>
+          <button id="refreshSourceBtn" type="button" class="ios-press h-7 px-2.5 rounded-full bg-sky-500/20 border border-sky-400/35 text-sky-300 text-[10.5px] font-bold inline-flex items-center gap-1 shrink-0 whitespace-nowrap">
+            <svg id="refreshSourceIcon" class="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span id="refreshSourceLabel">رفرش منبع</span>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -2865,6 +2868,8 @@
       // Source Filter & Briefing Refs
       const sourceFilterRowWrap = document.getElementById('sourceFilterRowWrap');
       const sourceFilterRow = document.getElementById('sourceFilterRow');
+      const sourceActionBar = document.getElementById('sourceActionBar');
+      const sourceStatusBadge = document.getElementById('sourceStatusBadge');
       const refreshSourceBtn = document.getElementById('refreshSourceBtn');
       const refreshSourceIcon = document.getElementById('refreshSourceIcon');
       const refreshSourceLabel = document.getElementById('refreshSourceLabel');
@@ -3472,6 +3477,13 @@
       }
 
       let refreshingSingleSource = false;
+      let singleSourceStatusMap = {};
+
+      function setSingleSourceStatus(sourceName, text, tone = 'neutral') {
+        if (!sourceName) return;
+        singleSourceStatusMap[sourceName.toLowerCase()] = { text, tone };
+        renderSourceFilters();
+      }
 
       function renderSourceFilters() {
         if (!sourceFilterRowWrap || !sourceFilterRow) return;
@@ -3534,14 +3546,29 @@
         sourceFilterRow.innerHTML = pillsHtml;
 
         const matchingFeed = state.activeSource !== 'all' ? findBuiltinFeedForSource(state.activeSource, state.activeTab) : null;
-        if (refreshSourceBtn) {
+        if (sourceActionBar) {
           if (matchingFeed) {
-            refreshSourceBtn.classList.remove('hidden');
-            refreshSourceBtn.disabled = refreshingSingleSource;
+            sourceActionBar.classList.remove('hidden');
+            if (refreshSourceBtn) {
+              refreshSourceBtn.disabled = refreshingSingleSource;
+            }
             if (refreshSourceIcon) refreshSourceIcon.classList.toggle('animate-spin', refreshingSingleSource);
             if (refreshSourceLabel) refreshSourceLabel.textContent = refreshingSingleSource ? 'در حال دریافت...' : `رفرش ${matchingFeed.shortName || state.activeSource}`;
+            if (sourceStatusBadge) {
+              const st = singleSourceStatusMap[state.activeSource.toLowerCase()];
+              const labelText = st && st.text ? st.text : `نمایش خبرهای ${matchingFeed.shortName || state.activeSource}`;
+              const toneCls = st && st.tone === 'error'
+                ? 'text-rose-400'
+                : st && st.tone === 'success'
+                  ? 'text-emerald-400'
+                  : st && st.tone === 'info'
+                    ? 'text-sky-300'
+                    : 'text-slate-400';
+              sourceStatusBadge.className = `text-[10.5px] font-semibold truncate ${toneCls}`;
+              sourceStatusBadge.textContent = labelText;
+            }
           } else {
-            refreshSourceBtn.classList.add('hidden');
+            sourceActionBar.classList.add('hidden');
           }
         }
       }
@@ -4551,11 +4578,14 @@
           refreshingSingleSource = true;
           renderSourceFilters();
           showToast(`در حال دریافت تازه‌ترین خبرهای ${feed.shortName || state.activeSource}...`, 'info');
+          setSingleSourceStatus(state.activeSource, `در حال دریافت تازه‌ترین خبرهای ${feed.shortName || state.activeSource}...`, 'info');
           try {
             await fetchLiveRss(feed.url, feed.category, feed.label, {
               fallbackUrl: feed.fallbackUrl || '',
+              extraUrls: feed.extraUrls || [],
               keepSourceFilter: state.activeSource,
-              maxItems: 20
+              maxItems: 20,
+              instantRender: true
             });
           } finally {
             refreshingSingleSource = false;
@@ -4949,6 +4979,9 @@
         if (/cryptoquant/i.test(String(feedLabel || '')) || /\s[-–—|]\s*CryptoQuant\s*$/i.test(t)) {
           t = t.replace(/\s*[-–—|]\s*CryptoQuant\s*$/i, '').trim();
         }
+        if (/cryptoslate/i.test(String(feedLabel || '')) || /\s[-–—|]\s*CryptoSlate\s*$/i.test(t)) {
+          t = t.replace(/\s*[-–—|]\s*CryptoSlate\s*$/i, '').trim();
+        }
         return t;
       }
 
@@ -5014,11 +5047,16 @@
               }
             }
           }
-          const contentEl = Array.from(node.children || []).find(ch => /encoded|content/i.test(ch.tagName || ''));
+          const childrenArr = Array.from(node.children || []);
+          const contentEl = childrenArr.find(ch => {
+            const tn = (ch.tagName || '').toLowerCase();
+            return tn === 'content:encoded' || tn.endsWith(':encoded') || tn === 'content';
+          });
+          const dcDateEl = childrenArr.find(ch => (ch.tagName || '').toLowerCase().endsWith(':date'));
           return {
             title: getText('title'),
             link,
-            pubDate: getText('pubDate') || getText('published') || getText('updated'),
+            pubDate: getText('pubDate') || getText('published') || getText('updated') || (dcDateEl ? (dcDateEl.textContent || '').trim() : ''),
             description: getText('description') || getText('summary'),
             content: contentEl ? (contentEl.textContent || '') : '',
             thumbnail
@@ -5032,15 +5070,16 @@
         const clean = String(rawUrl || '').trim();
         if (!clean) return clean;
         const sep = clean.includes('?') ? '&' : '?';
-        return `${clean}${sep}_t=${Date.now()}`;
+        return `${clean}${sep}_cb=${Date.now()}`;
       }
 
       async function fetchSingleRssUrl(url) {
+        const ts = Date.now();
         const bustedUrl = appendCacheBuster(url);
 
-        // 1) Primary: Fresh direct XML via AllOrigins (cache-busted) + DOMParser
+        // 1) Primary: Fresh direct XML via AllOrigins (double cache-busted) + DOMParser
         try {
-          const rawEndpoint = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(bustedUrl) + '&_cb=' + Date.now();
+          const rawEndpoint = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(bustedUrl) + '&_cb=' + ts;
           const res = await fetch(rawEndpoint, { cache: 'no-store' });
           if (res.ok) {
             const xmlText = await res.text();
@@ -5053,10 +5092,42 @@
           // Fall through to secondary CORS XML proxy
         }
 
-        // 2) Secondary: Direct XML via corsproxy.io (cache-busted) + DOMParser
+        // 2) Secondary: AllOrigins JSON wrapper (bypasses raw CDN cache when needed)
         try {
-          const corsEndpoint = 'https://corsproxy.io/?url=' + encodeURIComponent(bustedUrl);
+          const jsonEndpoint = 'https://api.allorigins.win/get?url=' + encodeURIComponent(bustedUrl) + '&_cb=' + ts;
+          const res = await fetch(jsonEndpoint, { cache: 'no-store' });
+          if (res.ok) {
+            const wrapper = await res.json();
+            if (wrapper && typeof wrapper.contents === 'string' && wrapper.contents.includes('<')) {
+              const parsed = parseXmlRssItems(wrapper.contents);
+              if (parsed && parsed.items.length > 0) {
+                return parsed;
+              }
+            }
+          }
+        } catch (e) {
+          // Fall through to corsproxy.io
+        }
+
+        // 3) Tertiary: Direct XML via corsproxy.io (double cache-busted) + DOMParser
+        try {
+          const corsEndpoint = 'https://corsproxy.io/?url=' + encodeURIComponent(bustedUrl) + '&_cb=' + ts;
           const res = await fetch(corsEndpoint, { cache: 'no-store' });
+          if (res.ok) {
+            const xmlText = await res.text();
+            const parsed = parseXmlRssItems(xmlText);
+            if (parsed && parsed.items.length > 0) {
+              return parsed;
+            }
+          }
+        } catch (e) {
+          // Fall through to codetabs
+        }
+
+        // 4) Quaternary: Direct XML via codetabs proxy + DOMParser
+        try {
+          const ctEndpoint = 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(bustedUrl);
+          const res = await fetch(ctEndpoint, { cache: 'no-store' });
           if (res.ok) {
             const xmlText = await res.text();
             const parsed = parseXmlRssItems(xmlText);
@@ -5068,9 +5139,9 @@
           // Fall through to rss2json last-resort fallback
         }
 
-        // 3) Last-resort fallback: rss2json
+        // 3) Last-resort fallback: rss2json (also cache-busted)
         try {
-          const endpoint = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(url);
+          const endpoint = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(bustedUrl);
           const res = await fetch(endpoint, { cache: 'no-store' });
           if (res.ok) {
             const data = await res.json();
@@ -5085,7 +5156,40 @@
         return null;
       }
 
-      async function fetchRssFeedData(primaryUrl, fallbackUrl = '') {
+      function mergeAndSortRssResults(results) {
+        const mergedFeed = { title: '', image: '', link: '' };
+        const seen = new Set();
+        const combined = [];
+
+        results.forEach(res => {
+          if (!res || !Array.isArray(res.items)) return;
+          if (!mergedFeed.title && res.feed && res.feed.title) mergedFeed.title = res.feed.title;
+          if (!mergedFeed.image && res.feed && res.feed.image) mergedFeed.image = res.feed.image;
+          if (!mergedFeed.link && res.feed && res.feed.link) mergedFeed.link = res.feed.link;
+
+          res.items.forEach(entry => {
+            const titleStr = stripHtmlTags(entry.title || '').trim();
+            if (!titleStr) return;
+            const linkStr = String(entry.link || '').trim();
+            const canonUrl = canonicalizeUrl(linkStr);
+            const urlKey = canonUrl ? 'u:' + canonUrl : '';
+            const normTitle = normalizeDedupKey(titleStr.replace(/\s*[-–—|]\s*(CryptoSlate|Watcher\.?\s*Guru|CryptoQuant)\s*$/i, ''));
+            const titleKey = normTitle ? 't:' + normTitle : '';
+            if ((urlKey && seen.has(urlKey)) || (titleKey && seen.has(titleKey))) return;
+            if (urlKey) seen.add(urlKey);
+            if (titleKey) seen.add(titleKey);
+
+            const parsedIso = parseSafeDateIso(entry.pubDate);
+            const ts = parsedIso ? Date.parse(parsedIso) : 0;
+            combined.push({ entry, ts: Number.isFinite(ts) ? ts : 0 });
+          });
+        });
+
+        combined.sort((a, b) => b.ts - a.ts);
+        return combined.length ? { feed: mergedFeed, items: combined.map(x => x.entry) } : null;
+      }
+
+      async function fetchRssFeedData(primaryUrl, fallbackUrl = '', extraUrls = []) {
         const candidates = [];
         const addUrl = (u) => {
           const clean = String(u || '').trim();
@@ -5096,16 +5200,28 @@
           addUrl(primaryUrl);
         } else {
           addUrl(primaryUrl);
+          if (Array.isArray(extraUrls)) extraUrls.forEach(addUrl);
           if (fallbackUrl) addUrl(fallbackUrl);
           if (/site:watcher\.guru/i.test(String(primaryUrl || ''))) {
             addUrl(WATCHER_GURU_DIRECT_URL);
           }
         }
 
+        // If extraUrls are configured (e.g., CryptoSlate primary + /news/feed + Google News), fetch in parallel and merge newest-first!
+        if (Array.isArray(extraUrls) && extraUrls.length > 0 && candidates.length > 1) {
+          const settled = await Promise.allSettled(candidates.map(u => fetchSingleRssUrl(u)));
+          const okResults = settled
+            .filter(s => s.status === 'fulfilled' && s.value && Array.isArray(s.value.items) && s.value.items.length > 0)
+            .map(s => s.value);
+          const merged = mergeAndSortRssResults(okResults);
+          if (merged && merged.items.length > 0) return merged;
+          return null;
+        }
+
         for (let i = 0; i < candidates.length; i++) {
           const result = await fetchSingleRssUrl(candidates[i]);
           if (result && result.items && result.items.length > 0) {
-            return result;
+            return mergeAndSortRssResults([result]) || result;
           }
         }
         return null;
@@ -5696,7 +5812,7 @@
         );
 
         try {
-          const data = await fetchRssFeedData(feedUrl, opts.fallbackUrl || '');
+          const data = await fetchRssFeedData(feedUrl, opts.fallbackUrl || '', opts.extraUrls || []);
           if (!data || !Array.isArray(data.items) || data.items.length === 0) {
             throw new Error('فید خالی است یا توسط سرویس پشتیبانی نشد.');
           }
@@ -5705,11 +5821,11 @@
           const feedAvatar = sanitizeImageUrl((data.feed && data.feed.image) || '');
           const maxItems = Number(opts.maxItems) > 0 ? Number(opts.maxItems) : 20;
           const incoming = data.items.slice(0, maxItems);
-          let aiCount = 0;
-          let translatedCount = 0;
 
           const existingKeys = buildExistingKeySet();
-          const processed = [];
+          const freshEntries = [];
+          const baseTs = Date.now();
+
           for (let idx = 0; idx < incoming.length; idx++) {
             const entry = incoming[idx];
             const rawTitle = cleanRssTitle(entry.title || 'خبر جدید از فید', feedTitle);
@@ -5727,47 +5843,35 @@
             const rawSummary = cleanDesc.length > 220 ? cleanDesc.slice(0, 217) + '...' : (cleanDesc || 'برای مطالعه جزئیات کامل، لینک منبع اصلی را باز کنید.');
             const pubIso = parseSafeDateIso(entry.pubDate);
             const pubDate = formatFullPersianDateTime(pubIso) || 'فید زنده';
-
             const prefixTag = detectSubTopicTag(targetCat, `${rawTitle} ${cleanDesc}`, feedTitle);
-            if (idx > 0 && shouldTranslate) await sleep(350);
-            const tr = await translateItemSequentially({
-              rawTitle,
-              rawSummary,
-              cleanDesc,
-              sourceLabel: feedTitle,
-              useGemini,
-              geminiKey,
-              shouldTranslate,
-              prefixTag
-            });
-            const { finalTitle, finalSummary, finalAnalysis, finalPoints, wasTranslated, usedAi, tagLabel } = tr;
-            if (usedAi) aiCount++;
-            else if (wasTranslated) translatedCount++;
+            const cardId = 'rss-' + baseTs + '-' + idx;
 
-            processed.push({
-              id: 'rss-' + Date.now() + '-' + idx,
+            const card = {
+              id: cardId,
               category: targetCat,
-              tag: tagLabel,
+              tag: `${prefixTag} • انگلیسی`,
               sentiment: 'important',
               source: feedTitle,
               time: pubDate,
               publishedAt: pubIso,
               isPinned: detectPinnedMarker(rawTitle),
-              title: finalTitle,
-              summary: finalSummary,
-              analysis: finalAnalysis,
-              keyPoints: finalPoints,
-              originalTitle: wasTranslated ? rawTitle : '',
-              originalSummary: wasTranslated ? rawSummary : '',
+              title: rawTitle,
+              summary: rawSummary,
+              analysis: cleanDesc || rawSummary,
+              keyPoints: [],
+              originalTitle: '',
+              originalSummary: '',
               image: extractRssImage(entry),
               sourceAvatar: feedAvatar,
               sourceUrl: sanitizeWebUrl(entry.link || ''),
               link: entry.link || '',
               isCustom: true
-            });
+            };
+            freshEntries.push({ card, rawTitle, rawSummary, cleanDesc, prefixTag });
           }
 
-          processed.reverse().forEach(card => state.items.unshift(card));
+          // Insert newest-first and render IMMEDIATELY without waiting for translation!
+          freshEntries.slice().reverse().forEach(({ card }) => state.items.unshift(card));
           state.items = deduplicateItems(state.items);
           persistItems();
           state.onlyBookmarks = false;
@@ -5778,17 +5882,67 @@
           }
           renderAll();
 
-          const modeMsg = aiCount > 0
-            ? `با تحلیل فارسی Gemini AI (${toPersianDigits(aiCount)} مورد)`
-            : translatedCount > 0
-              ? 'با ترجمه خودکار رایگان به فارسی'
-              : 'به زبان اصلی منبع';
+          const statusKey = opts.keepSourceFilter || feedTitle;
+          if (freshEntries.length === 0) {
+            const nowHm = new Intl.DateTimeFormat('fa-IR', { hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+            setSingleSourceStatus(statusKey, `${feedTitle} به‌روز است (بررسی ${nowHm})`, 'success');
+            setRssStatus(`فید ${feedTitle} بررسی شد و همه خبرهای اخیر قبلاً در فید شما هستند.`, 'info');
+            showToast(`خبرهای ${feedTitle} به‌روز است`, 'info');
+          } else {
+            setSingleSourceStatus(
+              statusKey,
+              shouldTranslate
+                ? `${toPersianDigits(freshEntries.length)} خبر تازه دریافت شد • در حال ترجمه...`
+                : `${toPersianDigits(freshEntries.length)} خبر تازه از ${feedTitle} دریافت شد`,
+              shouldTranslate ? 'info' : 'success'
+            );
+            setRssStatus(`${toPersianDigits(freshEntries.length)} خبر تازه از ${feedTitle} بلافاصله نمایش داده شد${shouldTranslate ? ' (ترجمه پس‌زمینه فعال است).' : '.'}`, 'success');
+            showToast(`${toPersianDigits(freshEntries.length)} خبر تازه از ${feedTitle} دریافت شد`, 'success');
 
-          setRssStatus(`${toPersianDigits(processed.length)} خبر زنده از ${feedTitle} ${modeMsg} دریافت و به فید اضافه شد.`, 'success');
-          showToast(`${toPersianDigits(processed.length)} خبر زنده دریافت شد`, 'success');
+            // Non-blocking background sequential translation so fresh articles are visible immediately
+            if (shouldTranslate) {
+              (async () => {
+                let doneCount = 0;
+                for (let i = 0; i < freshEntries.length; i++) {
+                  const { card, rawTitle, rawSummary, cleanDesc, prefixTag } = freshEntries[i];
+                  if (i > 0) await sleep(350);
+                  try {
+                    const tr = await translateItemSequentially({
+                      rawTitle,
+                      rawSummary,
+                      cleanDesc,
+                      sourceLabel: feedTitle,
+                      useGemini,
+                      geminiKey,
+                      shouldTranslate: true,
+                      prefixTag
+                    });
+                    const target = state.items.find(it => it.id === card.id);
+                    if (target && tr.wasTranslated) {
+                      target.title = tr.finalTitle;
+                      target.summary = tr.finalSummary;
+                      target.analysis = tr.finalAnalysis;
+                      target.keyPoints = tr.finalPoints;
+                      target.tag = tr.tagLabel;
+                      target.originalTitle = rawTitle;
+                      target.originalSummary = rawSummary;
+                      doneCount++;
+                      persistItems();
+                      renderFeed();
+                    }
+                  } catch (e) {}
+                }
+                setSingleSourceStatus(statusKey, `بروزرسانی شد (${toPersianDigits(freshEntries.length)} خبر تازه • ${toPersianDigits(doneCount)} ترجمه)`, 'success');
+              })();
+            }
+          }
         } catch (err) {
+          const statusKey = opts.keepSourceFilter || sourceLabel || '';
+          if (statusKey) {
+            setSingleSourceStatus(statusKey, `خطا در دریافت زنده ${statusKey} — نمایش کش قبلی`, 'error');
+          }
           setRssStatus('دریافت مستقیم این فید در حال حاضر ممکن نشد (ممکن است محدودیت شبکه یا سقف درخواست سرویس عمومی باشد). می‌توانید متن یا JSON را از تب اول اضافه کنید.', 'error');
-          showToast('خطا در دریافت فید RSS', 'error');
+          showToast('خطا در دریافت زنده فید RSS — نمایش کش قبلی', 'error');
         } finally {
           fetchRssBtn.disabled = false;
           fetchRssSpinner.classList.add('hidden');
@@ -5803,7 +5957,12 @@
           const label = btn.dataset.rssLabel;
           rssUrlInput.value = url;
           rssTargetCategory.value = cat;
-          fetchLiveRss(url, cat, label);
+          const matched = BUILTIN_LIVE_FEEDS.find(f => f.url === url || (label && f.label === label));
+          fetchLiveRss(url, cat, label, {
+            fallbackUrl: matched ? (matched.fallbackUrl || '') : '',
+            extraUrls: matched ? (matched.extraUrls || []) : [],
+            maxItems: 20
+          });
         });
       });
 
@@ -5817,7 +5976,7 @@
         { key: 'coindesk', shortName: 'CoinDesk', url: 'https://www.coindesk.com/arc/outboundfeeds/rss/', category: 'crypto', label: 'CoinDesk' },
         { key: 'cointelegraph', shortName: 'Cointelegraph', url: 'https://cointelegraph.com/rss', category: 'crypto', label: 'Cointelegraph' },
         { key: 'theblock', shortName: 'The Block', url: 'https://www.theblock.co/rss.xml', category: 'crypto', label: 'The Block' },
-        { key: 'cryptoslate', shortName: 'CryptoSlate', url: 'https://cryptoslate.com/feed/', category: 'crypto', label: 'CryptoSlate' },
+        { key: 'cryptoslate', shortName: 'CryptoSlate', url: 'https://cryptoslate.com/feed/', extraUrls: ['https://cryptoslate.com/news/feed/', 'https://news.google.com/rss/search?q=site:cryptoslate.com+when:1d&hl=en-US&gl=US&ceid=US:en'], category: 'crypto', label: 'CryptoSlate' },
         { key: 'glassnode', shortName: 'Glassnode', url: 'https://insights.glassnode.com/rss/', category: 'analysts', label: 'Glassnode (@glassnode)', defaultTopic: 'On-Chain' },
         { key: 'cryptoquant', shortName: 'CryptoQuant', url: 'https://news.google.com/rss/search?q=site:cryptoquant.com+quicktake&hl=en-US&gl=US&ceid=US:en', category: 'analysts', label: 'CryptoQuant (@cryptoquant_com)', defaultTopic: 'On-Chain' },
         { key: 'xforce', shortName: '@XForceGlobal', url: 'https://fxtwitter.com/XForceGlobal/feed.xml', category: 'analysts', label: 'XForceGlobal (@XForceGlobal)', defaultTopic: 'TA', silent: true, skipPinned: true },
@@ -6064,12 +6223,12 @@
             setSourcePillStatus(feed.key, 'loading');
             updateProgressUi(`در حال دریافت ${feed.shortName || feed.label}... (${toPersianDigits(fIdx + 1)}/${toPersianDigits(totalFeeds)})`, 10 + ((fIdx + 1) / totalFeeds) * 45);
             try {
-              const data = await fetchRssFeedData(feed.url, feed.fallbackUrl || '');
+              const data = await fetchRssFeedData(feed.url, feed.fallbackUrl || '', feed.extraUrls || []);
               if (data && Array.isArray(data.items) && data.items.length > 0) {
                 succeededFeeds++;
                 setSourcePillStatus(feed.key, 'ok');
                 const feedAvatar = sanitizeImageUrl((data.feed && data.feed.image) || '');
-                data.items.slice(0, 8).forEach(entry => {
+                data.items.slice(0, 15).forEach(entry => {
                   const rawTitle = cleanRssTitle(entry.title || '', feed.label);
                   const link = String(entry.link || '').trim();
                   if (!rawTitle) return;
@@ -6082,7 +6241,9 @@
                   }
                   if (urlKey) existingKeys.add(urlKey);
                   existingKeys.add(titleKey);
-                  candidates.push({ feed, feedAvatar, entry, rawTitle, link });
+                  const pubIso = parseSafeDateIso(entry.pubDate);
+                  const ts = pubIso ? Date.parse(pubIso) : 0;
+                  candidates.push({ feed, feedAvatar, entry, rawTitle, link, pubIso, ts: Number.isFinite(ts) ? ts : 0 });
                 });
               } else {
                 setSourcePillStatus(feed.key, 'warn');
@@ -6092,59 +6253,83 @@
             }
           }
 
-          const limitedCandidates = candidates.slice(0, 24);
-          for (let i = 0; i < limitedCandidates.length; i++) {
-            const { feed, feedAvatar, entry, rawTitle, link } = limitedCandidates[i];
+          // Sort ALL candidates across ALL feeds newest-first — NEVER drop any feed's articles!
+          candidates.sort((a, b) => b.ts - a.ts);
+          const ptrBaseTs = Date.now();
+          const createdEntries = [];
+
+          for (let i = 0; i < candidates.length; i++) {
+            const { feed, feedAvatar, entry, rawTitle, link, pubIso } = candidates[i];
             const cleanDesc = cleanRssDescription(entry.description || entry.content || '', rawTitle);
             const rawSummary = cleanDesc.length > 220 ? cleanDesc.slice(0, 217) + '...' : (cleanDesc || 'برای مطالعه جزئیات کامل، لینک منبع اصلی را باز کنید.');
-            const pubIso = parseSafeDateIso(entry.pubDate);
             const pubDate = formatFullPersianDateTime(pubIso) || 'لحظاتی پیش';
             const prefixTag = feed.defaultTopic || detectSubTopicTag(feed.category, `${rawTitle} ${cleanDesc}`, feed.label);
+            const cardId = 'ptr-' + ptrBaseTs + '-' + i;
 
-            if (shouldTranslate) {
-              updateProgressUi(`در حال ترجمه (${toPersianDigits(i + 1)}/${toPersianDigits(limitedCandidates.length)}) • ${feed.shortName || feed.label}`, 55 + ((i + 1) / Math.max(1, limitedCandidates.length)) * 42);
-              if (i > 0) await sleep(350);
-            }
-            const tr = await translateItemSequentially({
-              rawTitle,
-              rawSummary,
-              cleanDesc,
-              sourceLabel: feed.label,
-              useGemini,
-              geminiKey,
-              shouldTranslate,
-              prefixTag
-            });
-            const { finalTitle, finalSummary, finalAnalysis, finalPoints, wasTranslated, tagLabel } = tr;
-            if (wasTranslated) translatedCount++;
-
-            newCards.push({
-              id: 'ptr-' + Date.now() + '-' + i,
+            const card = {
+              id: cardId,
               category: feed.category,
-              tag: tagLabel,
+              tag: `${prefixTag} • انگلیسی`,
               sentiment: 'important',
               source: feed.label,
               time: pubDate,
               publishedAt: pubIso,
               isPinned: detectPinnedMarker(rawTitle),
-              title: finalTitle,
-              summary: finalSummary,
-              analysis: finalAnalysis,
-              keyPoints: finalPoints,
-              originalTitle: wasTranslated ? rawTitle : '',
-              originalSummary: wasTranslated ? rawSummary : '',
+              title: rawTitle,
+              summary: rawSummary,
+              analysis: cleanDesc || rawSummary,
+              keyPoints: [],
+              originalTitle: '',
+              originalSummary: '',
               image: extractRssImage(entry),
               sourceAvatar: feedAvatar || '',
               sourceUrl: sanitizeWebUrl(link),
               link,
               isCustom: true
-            });
+            };
+            newCards.push(card);
+            createdEntries.push({ card, feed, rawTitle, rawSummary, cleanDesc, prefixTag });
           }
 
+          // Insert and render ALL fresh articles immediately before sequential translation
           if (newCards.length > 0) {
-            newCards.reverse().forEach(c => state.items.unshift(c));
+            newCards.slice().reverse().forEach(c => state.items.unshift(c));
+            state.items = deduplicateItems(state.items);
             persistItems();
             renderAll();
+          }
+
+          // Sequentially translate up to 24 newest articles without blocking initial display
+          if (shouldTranslate && createdEntries.length > 0) {
+            const toTranslate = createdEntries.slice(0, 24);
+            for (let i = 0; i < toTranslate.length; i++) {
+              const { card, feed, rawTitle, rawSummary, cleanDesc, prefixTag } = toTranslate[i];
+              updateProgressUi(`در حال ترجمه (${toPersianDigits(i + 1)}/${toPersianDigits(toTranslate.length)}) • ${feed.shortName || feed.label}`, 55 + ((i + 1) / Math.max(1, toTranslate.length)) * 42);
+              if (i > 0) await sleep(350);
+              const tr = await translateItemSequentially({
+                rawTitle,
+                rawSummary,
+                cleanDesc,
+                sourceLabel: feed.label,
+                useGemini,
+                geminiKey,
+                shouldTranslate: true,
+                prefixTag
+              });
+              const target = state.items.find(it => it.id === card.id);
+              if (target && tr.wasTranslated) {
+                target.title = tr.finalTitle;
+                target.summary = tr.finalSummary;
+                target.analysis = tr.finalAnalysis;
+                target.keyPoints = tr.finalPoints;
+                target.tag = tr.tagLabel;
+                target.originalTitle = rawTitle;
+                target.originalSummary = rawSummary;
+                translatedCount++;
+                persistItems();
+                renderFeed();
+              }
+            }
           }
           const totalAdded = newCards.length + sharedAdded;
           if (totalAdded > 0) {
