@@ -718,7 +718,7 @@
           <div>
             <p class="text-[11px] font-bold text-slate-300 mb-2">فیدهای آماده یک‌کلیکه:</p>
             <div class="grid grid-cols-2 gap-2">
-              <button type="button" data-rss-url="https://watcher.guru/news/feed" data-rss-cat="crypto" data-rss-label="Watcher.Guru" class="rss-preset-btn ios-press col-span-2 p-2.5 rounded-2xl bg-amber-500/10 hover:bg-amber-500/15 border border-amber-400/25 text-right flex items-center justify-between gap-2">
+              <button type="button" data-rss-url="https://news.google.com/rss/search?q=site:watcher.guru/news&hl=en-US&gl=US&ceid=US:en" data-rss-cat="crypto" data-rss-label="Watcher.Guru" class="rss-preset-btn ios-press col-span-2 p-2.5 rounded-2xl bg-amber-500/10 hover:bg-amber-500/15 border border-amber-400/25 text-right flex items-center justify-between gap-2">
                 <div>
                   <div class="text-xs font-extrabold text-amber-300 ltr-inline">Watcher.Guru (@WatcherGuru)</div>
                   <div class="text-[10px] text-slate-400 mt-0.5">اخبار فوری کریپتو و اقتصاد کلان جهانی</div>
@@ -3513,6 +3513,136 @@
           .trim();
       }
 
+      const WATCHER_GURU_GNEWS_URL = 'https://news.google.com/rss/search?q=site:watcher.guru/news&hl=en-US&gl=US&ceid=US:en';
+      const WATCHER_GURU_DIRECT_URL = 'https://watcher.guru/news/feed';
+
+      function cleanRssTitle(raw, feedLabel) {
+        let t = stripHtmlTags(raw || '');
+        if (!t) return '';
+        if (/watcher\.?\s*guru/i.test(String(feedLabel || '')) || /\s[-–—|]\s*Watcher\.?\s*Guru\s*$/i.test(t)) {
+          t = t.replace(/\s*[-–—|]\s*Watcher\.?\s*Guru\s*$/i, '').trim();
+        }
+        return t;
+      }
+
+      function cleanRssDescription(rawDesc, titleText) {
+        let desc = stripHtmlTags(rawDesc || '');
+        desc = desc.replace(/\s*Watcher\.?\s*Guru\s*$/i, '').trim();
+        const normDesc = normalizeDedupKey(desc);
+        const normTitle = normalizeDedupKey(titleText);
+        if (!desc || (normTitle && (normDesc === normTitle || normDesc.startsWith(normTitle)))) {
+          return '';
+        }
+        return desc;
+      }
+
+      function parseXmlRssItems(xmlText) {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(String(xmlText || ''), 'text/xml');
+        if (doc.querySelector('parsererror')) return null;
+
+        const channelTitle = stripHtmlTags((doc.querySelector('channel > title, feed > title') || {}).textContent || '');
+        const nodes = Array.from(doc.querySelectorAll('item, entry'));
+        if (!nodes.length) return null;
+
+        const items = nodes.map(node => {
+          const getText = (sel) => {
+            const el = node.querySelector(sel);
+            return el ? (el.textContent || '').trim() : '';
+          };
+          let link = getText('link');
+          if (!link) {
+            const linkEl = node.querySelector('link[href]');
+            if (linkEl) link = (linkEl.getAttribute('href') || '').trim();
+          }
+          let thumbnail = '';
+          const enc = node.querySelector('enclosure[url]');
+          if (enc && /^image\//i.test(enc.getAttribute('type') || 'image/')) {
+            thumbnail = enc.getAttribute('url') || '';
+          }
+          if (!thumbnail) {
+            const mediaEls = node.getElementsByTagName('*');
+            for (let i = 0; i < mediaEls.length; i++) {
+              const tag = (mediaEls[i].tagName || '').toLowerCase();
+              if ((tag.endsWith('content') || tag.endsWith('thumbnail')) && mediaEls[i].getAttribute('url')) {
+                thumbnail = mediaEls[i].getAttribute('url');
+                break;
+              }
+            }
+          }
+          const contentEl = Array.from(node.children || []).find(ch => /encoded|content/i.test(ch.tagName || ''));
+          return {
+            title: getText('title'),
+            link,
+            pubDate: getText('pubDate') || getText('published') || getText('updated'),
+            description: getText('description') || getText('summary'),
+            content: contentEl ? (contentEl.textContent || '') : '',
+            thumbnail
+          };
+        }).filter(it => it.title);
+
+        return items.length ? { feed: { title: channelTitle }, items } : null;
+      }
+
+      async function fetchSingleRssUrl(url) {
+        // 1) Primary proxy: rss2json
+        try {
+          const endpoint = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(url);
+          const res = await fetch(endpoint);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
+              return { feed: data.feed || {}, items: data.items };
+            }
+          }
+        } catch (e) {
+          // Fall through to raw XML proxy
+        }
+
+        // 2) Secondary proxy: AllOrigins raw XML + client-side DOMParser
+        try {
+          const rawEndpoint = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url);
+          const res = await fetch(rawEndpoint);
+          if (res.ok) {
+            const xmlText = await res.text();
+            const parsed = parseXmlRssItems(xmlText);
+            if (parsed && parsed.items.length > 0) {
+              return parsed;
+            }
+          }
+        } catch (e) {
+          // Exhausted proxies for this URL
+        }
+
+        return null;
+      }
+
+      async function fetchRssFeedData(primaryUrl, fallbackUrl = '') {
+        const candidates = [];
+        const addUrl = (u) => {
+          const clean = String(u || '').trim();
+          if (clean && !candidates.includes(clean)) candidates.push(clean);
+        };
+        if (/watcher\.guru\/news\/feed/i.test(String(primaryUrl || ''))) {
+          addUrl(WATCHER_GURU_GNEWS_URL);
+          addUrl(primaryUrl);
+        } else {
+          addUrl(primaryUrl);
+          if (fallbackUrl) addUrl(fallbackUrl);
+          if (/site:watcher\.guru/i.test(String(primaryUrl || ''))) {
+            addUrl(WATCHER_GURU_DIRECT_URL);
+          }
+        }
+
+        for (let i = 0; i < candidates.length; i++) {
+          const result = await fetchSingleRssUrl(candidates[i]);
+          if (result && result.items && result.items.length > 0) {
+            return result;
+          }
+        }
+        return null;
+      }
+
       function sanitizeImageUrl(url) {
         const raw = String(url || '').trim();
         if (!raw) return '';
@@ -3979,11 +4109,8 @@
         );
 
         try {
-          const endpoint = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(feedUrl);
-          const res = await fetch(endpoint);
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const data = await res.json();
-          if (data.status !== 'ok' || !Array.isArray(data.items) || data.items.length === 0) {
+          const data = await fetchRssFeedData(feedUrl);
+          if (!data || !Array.isArray(data.items) || data.items.length === 0) {
             throw new Error('فید خالی است یا توسط سرویس پشتیبانی نشد.');
           }
 
@@ -3996,7 +4123,7 @@
           const processed = [];
           for (let idx = 0; idx < incoming.length; idx++) {
             const entry = incoming[idx];
-            const rawTitle = stripHtmlTags(entry.title || 'خبر جدید از فید');
+            const rawTitle = cleanRssTitle(entry.title || 'خبر جدید از فید', feedTitle);
             const linkStr = String(entry.link || '').trim();
             const canonUrl = canonicalizeUrl(linkStr);
             const urlKey = canonUrl ? 'url:' + canonUrl : '';
@@ -4007,7 +4134,7 @@
             if (urlKey) existingKeys.add(urlKey);
             if (titleKey !== 't:') existingKeys.add(titleKey);
 
-            const cleanDesc = stripHtmlTags(entry.description || entry.content || '');
+            const cleanDesc = cleanRssDescription(entry.description || entry.content || '', rawTitle);
             const rawSummary = cleanDesc.length > 220 ? cleanDesc.slice(0, 217) + '...' : (cleanDesc || 'برای مطالعه جزئیات کامل، لینک منبع اصلی را باز کنید.');
             const pubIso = parseSafeDateIso(entry.pubDate);
             const pubDate = formatFullPersianDateTime(pubIso) || 'فید زنده';
@@ -4126,7 +4253,7 @@
 
       // --- Pull-to-Refresh & Built-in Live RSS Sync ---
       const BUILTIN_LIVE_FEEDS = [
-        { url: 'https://watcher.guru/news/feed', category: 'crypto', label: 'Watcher.Guru' },
+        { url: 'https://news.google.com/rss/search?q=site:watcher.guru/news&hl=en-US&gl=US&ceid=US:en', fallbackUrl: 'https://watcher.guru/news/feed', category: 'crypto', label: 'Watcher.Guru' },
         { url: 'https://www.coindesk.com/arc/outboundfeeds/rss/', category: 'crypto', label: 'CoinDesk' },
         { url: 'https://cointelegraph.com/rss', category: 'crypto', label: 'Cointelegraph' },
         { url: 'https://feeds.content.dowjones.io/public/rss/mw_topstories', category: 'fundamental', label: 'MarketWatch' },
@@ -4317,11 +4444,8 @@
           if (sharedAdded > 0) succeededFeeds++;
           const results = await Promise.allSettled(
             BUILTIN_LIVE_FEEDS.map(async (feed) => {
-              const endpoint = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(feed.url);
-              const res = await fetch(endpoint);
-              if (!res.ok) throw new Error('HTTP ' + res.status);
-              const data = await res.json();
-              if (data.status !== 'ok' || !Array.isArray(data.items)) {
+              const data = await fetchRssFeedData(feed.url, feed.fallbackUrl || '');
+              if (!data || !Array.isArray(data.items) || !data.items.length) {
                 throw new Error('Invalid feed response');
               }
               return { feed, items: data.items.slice(0, 2) };
@@ -4334,7 +4458,7 @@
             succeededFeeds++;
             const { feed, items } = r.value;
             items.forEach(entry => {
-              const rawTitle = stripHtmlTags(entry.title || '');
+              const rawTitle = cleanRssTitle(entry.title || '', feed.label);
               const link = String(entry.link || '').trim();
               if (!rawTitle) return;
               const canonUrl = canonicalizeUrl(link);
@@ -4352,7 +4476,7 @@
           const limitedCandidates = candidates.slice(0, 6);
           for (let i = 0; i < limitedCandidates.length; i++) {
             const { feed, entry, rawTitle, link } = limitedCandidates[i];
-            const cleanDesc = stripHtmlTags(entry.description || entry.content || '');
+            const cleanDesc = cleanRssDescription(entry.description || entry.content || '', rawTitle);
             const rawSummary = cleanDesc.length > 220 ? cleanDesc.slice(0, 217) + '...' : (cleanDesc || 'برای مطالعه جزئیات کامل، لینک منبع اصلی را باز کنید.');
             const pubIso = parseSafeDateIso(entry.pubDate);
             const pubDate = formatFullPersianDateTime(pubIso) || 'لحظاتی پیش';
