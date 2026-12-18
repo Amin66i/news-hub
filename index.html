@@ -276,13 +276,13 @@
       padding-bottom: max(12px, calc(var(--safe-bottom) - 10px));
     }
 
-    /* Pull-to-Refresh iOS Glass Indicator */
+    /* Pull-to-Refresh iOS Glass Indicator (Bottom Floating — Never Covers Header/Source Pills) */
     .ptr-container {
       position: fixed;
-      top: calc(var(--safe-top) + 10px);
+      bottom: calc(var(--safe-bottom) + 86px);
       left: 50%;
       z-index: 45;
-      transform: translate(-50%, -90px);
+      transform: translate(-50%, 40px);
       opacity: 0;
       pointer-events: none;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
@@ -294,7 +294,7 @@
       opacity: 1;
     }
     .ptr-container.refreshing {
-      transform: translate(-50%, 6px) !important;
+      transform: translate(-50%, 0) !important;
       opacity: 1;
     }
     .ptr-arrow {
@@ -580,6 +580,7 @@
     <!-- News Feed List (starts immediately below filter chips) -->
     <section id="cryptoWatchlistSection" aria-label="واچ‌لیست قیمت زنده کریپتو" class="hidden px-4 pt-3.5 pb-4 flex-1"></section>
     <section id="macroBriefingSection" aria-label="بریفینگ جامع اقتصاد کلان" class="hidden px-4 pt-3.5"></section>
+    <section id="onchainMetricsSection" aria-label="شاخص‌های آنچین" class="hidden px-4 pt-3.5"></section>
     <main id="feedContainer" class="px-4 pt-3.5 pb-3 space-y-3.5 flex-1"></main>
 
     <!-- Spacer for floating bottom tab bar -->
@@ -878,14 +879,11 @@
                 <span class="ltr-inline" lang="en">CryptoQuant</span>
                 <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
               </button>
-              <button type="button" data-feed-key="xforce" data-rss-url="https://fxtwitter.com/XForceGlobal/feed.xml" data-rss-cat="analysts" data-rss-label="XForceGlobal (@XForceGlobal)" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                <img src="https://www.google.com/s2/favicons?domain=x.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
-                <span class="ltr-inline" lang="en">@XForceGlobal</span>
-                <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
-              </button>
-              <button type="button" data-feed-key="altstreet" data-rss-url="https://fxtwitter.com/AltstreetBet/feed.xml" data-rss-cat="analysts" data-rss-label="ALTSTREET BETS (@AltstreetBet)" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                <img src="https://www.google.com/s2/favicons?domain=x.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
-                <span class="ltr-inline" lang="en">@AltstreetBet</span>
+              <button type="button" id="fetchTwitterAnalystsBtn" data-feed-key="twitter_all" class="ios-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-[11px] font-extrabold text-sky-200">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+                <span id="fetchTwitterAnalystsLabel">توییتر (۲۳ تحلیلگر)</span>
                 <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
               </button>
               <button type="button" data-feed-key="marketwatch" data-rss-url="https://feeds.content.dowjones.io/public/rss/mw_topstories" data-rss-cat="fundamental" data-rss-label="MarketWatch" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
@@ -901,25 +899,32 @@
             </div>
           </div>
 
-          <!-- Compact Auto-Translate & Optional Gemini API Key -->
+          <!-- Compact Gemini-Only AI Translation & Connection Test -->
           <div class="p-3 rounded-2xl bg-white/[0.05] border border-white/10 space-y-2.5">
             <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
               <div>
-                <div class="text-xs font-bold text-slate-200">ترجمه خودکار رایگان به فارسی</div>
-                <div class="text-[10px] text-slate-400 mt-0.5">صف‌بندی‌شده (تک‌به‌تک) با فال‌بک هوشمند</div>
+                <div class="text-xs font-bold text-slate-200">ترجمه حرفه‌ای خودکار با Gemini AI</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">فقط با کلید Gemini شما • بدون ترجمه ماشینی</div>
               </div>
               <input id="rssAutoTranslateToggle" type="checkbox" checked class="w-4 h-4 accent-sky-500 rounded cursor-pointer shrink-0" />
             </label>
 
-            <div class="pt-2 border-t border-white/10 space-y-1.5">
+            <div class="pt-2 border-t border-white/10 space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <label for="geminiApiKeyInput" class="text-[11px] font-bold text-slate-300">کلید رایگان Gemini API (اختیاری)</label>
+                <label for="geminiApiKeyInput" class="text-[11px] font-bold text-slate-300">کلید رایگان Gemini API</label>
                 <span id="geminiKeyStatusBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-slate-400">غیرفعال</span>
               </div>
               <div class="flex items-center gap-1.5">
-                <input id="geminiApiKeyInput" type="password" dir="ltr" autocomplete="off" placeholder="AIzaSy..." class="flex-1 h-9 px-2.5 rounded-xl bg-white/[0.06] border border-white/15 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400" />
+                <input id="geminiApiKeyInput" type="password" dir="ltr" autocomplete="off" placeholder="AIzaSy..." class="flex-1 min-w-0 h-9 px-2.5 rounded-xl bg-white/[0.06] border border-white/15 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400" />
                 <button id="saveGeminiKeyBtn" type="button" class="ios-press h-9 px-3 rounded-xl bg-sky-500/20 border border-sky-400/35 text-sky-200 text-[11px] font-bold shrink-0">ذخیره</button>
                 <button id="clearGeminiKeyBtn" type="button" class="ios-press h-9 px-2.5 rounded-xl bg-rose-500/15 border border-rose-400/25 text-rose-300 text-[11px] font-bold shrink-0">حذف</button>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <button id="testGeminiKeyBtn" type="button" class="ios-press h-8 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-300 text-[11px] font-bold inline-flex items-center gap-1.5 shrink-0">
+                  <span id="testGeminiSpinner" class="hidden w-3 h-3 border-2 border-emerald-300/30 border-t-emerald-300 rounded-full animate-spin"></span>
+                  <span>تست اتصال Gemini</span>
+                </button>
+                <span id="geminiTestResult" class="text-[10px] text-slate-400 truncate"></span>
               </div>
             </div>
           </div>
@@ -1018,6 +1023,9 @@
       const STORAGE_KEY_LIKED = 'persian_news_hub_sb_liked_v1';
       const STORAGE_KEY_WATCHLIST = 'persian_news_hub_watchlist_v4';
       const STORAGE_KEY_BRIEFINGS = 'persian_news_hub_briefings_v1';
+      const STORAGE_KEY_ONCHAIN = 'persian_news_hub_onchain_v1';
+      const STORAGE_KEY_DEEP_ANALYSIS = 'persian_news_hub_deep_analysis_v1';
+      const GEMINI_MODEL_CHAIN = ['gemini-2.5-flash', 'gemini-2.0-flash'];
 
       const CATEGORY_META = {
         crypto: {
@@ -2699,13 +2707,7 @@
           payload.generationConfig.responseMimeType = 'application/json';
         }
 
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error('Gemini Briefing HTTP ' + res.status);
-        const data = await res.json();
+        const { data } = await callGeminiModelChain(apiKey, () => payload);
         const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
         const textOut = parts.map(p => p.text || '').join('').trim();
         const parsed = extractJsonObjectFromText(textOut);
@@ -2830,6 +2832,10 @@
         searchQuery: '',
         activeFilter: 'All',
         activeSource: 'all',
+        activeOnchainMetric: 'all',
+        onchainExpanded: true,
+        analyzingIds: new Set(),
+        analysisErrors: new Map(),
         analystGroup: 'all',
         expandedIds: new Set(),
         showOriginalIds: new Set(),
@@ -2874,6 +2880,12 @@
       const refreshSourceIcon = document.getElementById('refreshSourceIcon');
       const refreshSourceLabel = document.getElementById('refreshSourceLabel');
       const macroBriefingSection = document.getElementById('macroBriefingSection');
+      const onchainMetricsSection = document.getElementById('onchainMetricsSection');
+      const testGeminiKeyBtn = document.getElementById('testGeminiKeyBtn');
+      const testGeminiSpinner = document.getElementById('testGeminiSpinner');
+      const geminiTestResult = document.getElementById('geminiTestResult');
+      const fetchTwitterAnalystsBtn = document.getElementById('fetchTwitterAnalystsBtn');
+      const fetchTwitterAnalystsLabel = document.getElementById('fetchTwitterAnalystsLabel');
 
       // Add Form, JSON & Daily Briefing Refs
       const modeManualBtn = document.getElementById('modeManualBtn');
@@ -3035,7 +3047,7 @@
           isPinned: Boolean(row.is_pinned || row.isPinned || detectPinnedMarker(row.tag || row.title)),
           title: String(row.title || 'خبر جدید'),
           summary: String(row.summary || row.title || ''),
-          analysis: String(row.analysis || row.summary || row.title || ''),
+          analysis: String(row.analysis || ''),
           metrics: Array.isArray(row.metrics) ? row.metrics : [],
           keyPoints: Array.isArray(row.key_points) ? row.key_points.map(String) : [],
           invalidation: row.invalidation ? String(row.invalidation) : '',
@@ -3281,6 +3293,14 @@
 
             if (!state.onlyBookmarks && state.activeSource && state.activeSource !== 'all') {
               if (!matchesSelectedSource(item, state.activeSource)) return false;
+            }
+
+            if (!state.onlyBookmarks && state.activeTab === 'analysts' && state.activeOnchainMetric && state.activeOnchainMetric !== 'all') {
+              const ocMeta = ONCHAIN_INDICATORS.find(m => m.key === state.activeOnchainMetric);
+              if (ocMeta) {
+                const ocHay = `${item.title || ''} ${item.originalTitle || ''} ${item.summary || ''} ${item.originalSummary || ''} ${item.tag || ''} ${item.source || ''}`;
+                if (!ocMeta.regex.test(ocHay)) return false;
+              }
             }
 
             if (state.activeFilter && state.activeFilter !== 'All') {
@@ -4088,47 +4108,106 @@
                 </div>
               ` : ''}
 
-              <!-- Expandable تحلیل جامع -->
+              <!-- Expandable تحلیل جامع (On-Demand Gemini Deep Analysis — Never Copies Summary) -->
               <div class="analysis-panel ${isExpanded ? 'open' : ''}">
                 <div class="analysis-inner">
-                  <div class="mt-3.5 pt-3.5 border-t border-white/10 space-y-3">
-                    <div class="flex items-center gap-1.5 text-xs font-extrabold text-sky-300">
-                      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                      </svg>
-                      <span>تحلیل جامع</span>
-                    </div>
+                  ${(() => {
+                    const deep = getCachedDeepAnalysis(item);
+                    const isGeneratingDeep = state.analyzingIds.has(item.id);
+                    const deepErr = state.analysisErrors.get(item.id) || '';
+                    return `
+                      <div class="mt-3.5 pt-3.5 border-t border-white/10 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                          <div class="flex items-center gap-1.5 text-xs font-extrabold text-sky-300">
+                            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            <span>تحلیل جامع</span>
+                            ${deep && deep.isStructured ? `<span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300">${deep.grounded ? 'Gemini + Search' : 'Gemini AI'}</span>` : ''}
+                          </div>
+                          ${!isGeneratingDeep ? `
+                            <button type="button" data-action="retry-analysis" data-id="${escapeHtml(item.id)}" class="ios-press text-[10.5px] font-bold text-slate-400 hover:text-sky-300 inline-flex items-center gap-1">
+                              <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                              </svg>
+                              <span>${deep ? 'بروزرسانی تحلیل' : 'تولید تحلیل'}</span>
+                            </button>
+                          ` : ''}
+                        </div>
 
-                    <p class="text-xs sm:text-[13px] text-slate-200/95 leading-7">
-                      ${formatBidi(item.analysis || item.summary)}
-                    </p>
+                        ${isGeneratingDeep ? `
+                          <div class="rounded-2xl bg-sky-500/10 border border-sky-400/25 p-3.5 flex items-center gap-2.5 text-xs text-sky-200 font-bold">
+                            <span class="w-4 h-4 border-2 border-sky-300/30 border-t-sky-300 rounded-full animate-spin shrink-0"></span>
+                            <span>در حال نگارش تحلیل جامع...</span>
+                          </div>
+                        ` : deepErr ? `
+                          <div class="rounded-2xl bg-rose-500/10 border border-rose-400/25 p-3 space-y-2">
+                            <div class="text-xs font-bold text-rose-300 leading-relaxed">${escapeHtml(deepErr)}</div>
+                            <button type="button" data-action="retry-analysis" data-id="${escapeHtml(item.id)}" class="ios-press px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/35 text-[11px] font-bold text-rose-200">
+                              تلاش مجدد
+                            </button>
+                          </div>
+                        ` : deep && deep.isStructured ? `
+                          <div class="space-y-2.5">
+                            ${deep.background ? `
+                              <div class="rounded-2xl bg-white/[0.04] border border-white/[0.08] p-3 space-y-1">
+                                <div class="text-[11px] font-extrabold text-sky-300">۱. ماجرا و پیش‌زمینه</div>
+                                <p class="text-xs sm:text-[13px] text-slate-200/95 leading-7">${formatBidi(deep.background)}</p>
+                              </div>
+                            ` : ''}
+                            ${deep.marketImpact ? `
+                              <div class="rounded-2xl bg-white/[0.04] border border-white/[0.08] p-3 space-y-1">
+                                <div class="text-[11px] font-extrabold text-emerald-300">۲. پیامد و اثرگذاری بر بازار</div>
+                                <p class="text-xs sm:text-[13px] text-slate-200/95 leading-7">${formatBidi(deep.marketImpact)}</p>
+                              </div>
+                            ` : ''}
+                            ${Array.isArray(deep.keyRisks) && deep.keyRisks.length > 0 ? `
+                              <div class="rounded-2xl bg-amber-500/10 border border-amber-400/20 p-3 space-y-1.5">
+                                <div class="text-[11px] font-extrabold text-amber-300">۳. نکات و ریسک‌های کلیدی</div>
+                                <ul class="space-y-1.5 text-[11px] sm:text-xs text-slate-200 leading-relaxed list-disc pr-4">
+                                  ${deep.keyRisks.map(p => `<li>${formatBidi(p)}</li>`).join('')}
+                                </ul>
+                              </div>
+                            ` : ''}
+                          </div>
+                        ` : deep && deep.legacyText ? `
+                          <p class="text-xs sm:text-[13px] text-slate-200/95 leading-7">
+                            ${formatBidi(deep.legacyText)}
+                          </p>
+                          ${hasPoints ? `
+                            <div class="rounded-2xl bg-white/[0.04] border border-white/[0.08] p-3 space-y-1.5">
+                              <div class="text-[11px] font-bold text-slate-200">نکات کلیدی و سناریوها:</div>
+                              <ul class="space-y-1.5 text-[11px] sm:text-xs text-slate-300 leading-relaxed list-disc pr-4">
+                                ${item.keyPoints.map(p => `<li>${formatBidi(p)}</li>`).join('')}
+                              </ul>
+                            </div>
+                          ` : ''}
+                        ` : `
+                          <div class="rounded-2xl bg-white/[0.04] border border-white/[0.08] p-3 flex items-center justify-between gap-2">
+                            <span class="text-xs text-slate-300">تحلیل جامع تخصصی هنوز برای این خبر تولید نشده است.</span>
+                            <button type="button" data-action="retry-analysis" data-id="${escapeHtml(item.id)}" class="ios-press shrink-0 px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/35 text-[11px] font-bold text-sky-200">تولید با Gemini</button>
+                          </div>
+                        `}
 
-                    ${hasPoints ? `
-                      <div class="rounded-2xl bg-white/[0.04] border border-white/[0.08] p-3 space-y-1.5">
-                        <div class="text-[11px] font-bold text-slate-200">نکات کلیدی و سناریوها:</div>
-                        <ul class="space-y-1.5 text-[11px] sm:text-xs text-slate-300 leading-relaxed list-disc pr-4">
-                          ${item.keyPoints.map(p => `<li>${formatBidi(p)}</li>`).join('')}
-                        </ul>
+                        ${item.invalidation ? `
+                          <div class="rounded-2xl bg-amber-500/10 border border-amber-400/20 px-3 py-2 text-[11px] text-amber-200/95 leading-relaxed">
+                            <strong class="font-bold text-amber-300">نقطه ابطال / ریسک:</strong> ${formatBidi(item.invalidation)}
+                          </div>
+                        ` : ''}
+
+                        ${item.link ? `
+                          <div class="pt-0.5">
+                            <a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-300 hover:text-sky-200">
+                              <span>مشاهده منبع اصلی</span>
+                              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                              </svg>
+                            </a>
+                          </div>
+                        ` : ''}
                       </div>
-                    ` : ''}
-
-                    ${item.invalidation ? `
-                      <div class="rounded-2xl bg-amber-500/10 border border-amber-400/20 px-3 py-2 text-[11px] text-amber-200/95 leading-relaxed">
-                        <strong class="font-bold text-amber-300">نقطه ابطال / ریسک:</strong> ${formatBidi(item.invalidation)}
-                      </div>
-                    ` : ''}
-
-                    ${item.link ? `
-                      <div class="pt-0.5">
-                        <a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-300 hover:text-sky-200">
-                          <span>مشاهده منبع اصلی</span>
-                          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                          </svg>
-                        </a>
-                      </div>
-                    ` : ''}
-                  </div>
+                    `;
+                  })()}
                 </div>
               </div>
 
@@ -4157,15 +4236,16 @@
                       <span>${toPersianDigits(Number(item.likes || 0))}</span>
                     </button>
                   ` : ''}
+                  ${(needsTranslation || /ترجمه سریع/.test(String(item.tag || ''))) ? `
+                    <button type="button" data-action="translate-card" data-id="${escapeHtml(item.id)}" ${isTranslatingNow ? 'disabled' : ''} class="ios-press h-9 px-2.5 rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/35 text-[10px] font-bold text-sky-200 whitespace-nowrap inline-flex items-center gap-1.5">
+                      ${isTranslatingNow ? '<span class="w-3 h-3 border-2 border-sky-200/30 border-t-sky-200 rounded-full animate-spin"></span><span>در حال ترجمه...</span>' : '<span>ترجمه با هوش مصنوعی</span>'}
+                    </button>
+                  ` : ''}
                   ${hasOriginal ? `
                     <button type="button" data-action="toggle-original" data-id="${escapeHtml(item.id)}" class="ios-press h-9 px-2.5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[10px] font-bold text-slate-300 whitespace-nowrap">
                       ${showingOriginal ? 'متن فارسی' : 'متن انگلیسی'}
                     </button>
-                  ` : (needsTranslation ? `
-                    <button type="button" data-action="translate-card" data-id="${escapeHtml(item.id)}" ${isTranslatingNow ? 'disabled' : ''} class="ios-press h-9 px-2.5 rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/35 text-[10px] font-bold text-sky-200 whitespace-nowrap inline-flex items-center gap-1.5">
-                      ${isTranslatingNow ? '<span class="w-3 h-3 border-2 border-sky-200/30 border-t-sky-200 rounded-full animate-spin"></span><span>در حال ترجمه...</span>' : '<span>ترجمه به فارسی</span>'}
-                    </button>
-                  ` : '')}
+                  ` : ''}
                   <button type="button" data-action="copy" data-id="${escapeHtml(item.id)}" aria-label="کپی متن" class="ios-press w-9 h-9 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 flex items-center justify-center text-slate-300">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
@@ -4229,12 +4309,258 @@
         if (briefingAddPanel) briefingAddPanel.classList.toggle('hidden', !isBriefing);
       }
 
+      const ONCHAIN_INDICATORS = [
+        { key: 'mvrv', label: 'MVRV', regex: /\b(mvrv|realized\s*value|market\s*value\s*to\s*realized)\b/i },
+        { key: 'nupl', label: 'NUPL', regex: /\b(nupl|unrealized\s*profit|unrealized\s*loss|in\s*profit)\b/i },
+        { key: 'sopr', label: 'SOPR', regex: /\b(sopr|spent\s*output|profit\s*ratio|at\s*a\s*loss|realized\s*profit|realized\s*loss)\b/i },
+        { key: 'netflow', label: 'Exchange Netflow', regex: /\b(netflow|exchange\s*reserve|exchange\s*outflow|exchange\s*inflow|left\s*exchanges|deposits\s*on|reserve)\b/i },
+        { key: 'sthlth', label: 'STH / LTH Supply', regex: /\b(sth|lth|short-term\s*holder|long-term\s*holder|supply\s*in\s*profit|realized\s*price|on-chain)\b/i }
+      ];
+      const ONCHAIN_CACHE_TTL_MS = 10 * 60 * 1000;
+      let onchainLoading = false;
+
+      function normalizeAnalysisCompare(str) {
+        return String(str || '').replace(/\s+/g, ' ').replace(/[.،؛,!؟…]+$/g, '').trim().toLowerCase();
+      }
+
+      function getDeepAnalysisCacheKey(item) {
+        if (!item) return '';
+        const canon = canonicalizeUrl(item.link || item.sourceUrl || '');
+        if (canon) return 'u:' + canon;
+        return 'id:' + String(item.id || '');
+      }
+
+      function getDeepAnalysisStore() {
+        const store = safeGetStorage(STORAGE_KEY_DEEP_ANALYSIS, {});
+        return (store && typeof store === 'object' && !Array.isArray(store)) ? store : {};
+      }
+
+      function saveDeepAnalysisEntry(item, entry) {
+        const key = getDeepAnalysisCacheKey(item);
+        if (!key) return;
+        const store = getDeepAnalysisStore();
+        store[key] = entry;
+        const keys = Object.keys(store);
+        if (keys.length > 150) {
+          keys.sort((a, b) => (store[a].createdAt || 0) - (store[b].createdAt || 0));
+          keys.slice(0, keys.length - 150).forEach(k => delete store[k]);
+        }
+        safeSetStorage(STORAGE_KEY_DEEP_ANALYSIS, store);
+      }
+
+      function getCachedDeepAnalysis(item) {
+        if (!item) return null;
+        const store = getDeepAnalysisStore();
+        const key = getDeepAnalysisCacheKey(item);
+        const cached = key ? store[key] : null;
+        if (cached && (cached.background || cached.marketImpact)) {
+          return { ...cached, isStructured: true };
+        }
+        // Only treat pre-authored item.analysis as real analysis if it is genuinely distinct from summary (never a copy!)
+        const rawA = String(item.analysis || '').trim();
+        const rawS = String(item.summary || '').trim();
+        const rawOrigS = String(item.originalSummary || '').trim();
+        if (rawA && rawA.length >= 60) {
+          const nA = normalizeAnalysisCompare(rawA);
+          const nS = normalizeAnalysisCompare(rawS);
+          const nOS = normalizeAnalysisCompare(rawOrigS);
+          const isCopyOfSummary = (nS && (nA === nS || nA.startsWith(nS.slice(0, 60)) || nS.startsWith(nA.slice(0, 60)))) ||
+                                  (nOS && (nA === nOS || nA.startsWith(nOS.slice(0, 60)) || nOS.startsWith(nA.slice(0, 60))));
+          if (!isCopyOfSummary) {
+            return {
+              isStructured: false,
+              legacyText: rawA,
+              keyRisks: Array.isArray(item.keyPoints) ? item.keyPoints : []
+            };
+          }
+        }
+        return null;
+      }
+
+      function fngPersianLabel(cls) {
+        const c = String(cls || '').toLowerCase();
+        if (c.includes('extreme fear')) return 'ترس شدید';
+        if (c.includes('fear')) return 'ترس';
+        if (c.includes('extreme greed')) return 'طمع شدید';
+        if (c.includes('greed')) return 'طمع';
+        return 'خنثی';
+      }
+
+      async function fetchLiveOnchainStats(force = false) {
+        if (onchainLoading) return;
+        const cached = safeGetStorage(STORAGE_KEY_ONCHAIN, null);
+        if (!force && cached && cached.fetchedAt && (Date.now() - cached.fetchedAt) < ONCHAIN_CACHE_TTL_MS) {
+          renderOnchainMetrics();
+          return;
+        }
+        onchainLoading = true;
+        renderOnchainMetrics();
+        const result = {
+          fetchedAt: Date.now(),
+          fng: (cached && cached.fng) || null,
+          fees: (cached && cached.fees) || null
+        };
+        try {
+          const [fngRes, feeRes] = await Promise.allSettled([
+            fetch('https://api.alternative.me/fng/?limit=1', { cache: 'no-store' }),
+            fetch('https://mempool.space/api/v1/fees/recommended', { cache: 'no-store' })
+          ]);
+          if (fngRes.status === 'fulfilled' && fngRes.value.ok) {
+            const j = await fngRes.value.json();
+            if (j && Array.isArray(j.data) && j.data[0]) {
+              result.fng = {
+                value: Number(j.data[0].value),
+                classification: j.data[0].value_classification || 'Neutral'
+              };
+            }
+          }
+          if (feeRes.status === 'fulfilled' && feeRes.value.ok) {
+            const fj = await feeRes.value.json();
+            if (fj && Number.isFinite(Number(fj.fastestFee))) {
+              result.fees = {
+                fastest: Number(fj.fastestFee),
+                halfHour: Number(fj.halfHourFee),
+                economy: Number(fj.economyFee)
+              };
+            }
+          }
+          safeSetStorage(STORAGE_KEY_ONCHAIN, result);
+        } catch (e) {} finally {
+          onchainLoading = false;
+          renderOnchainMetrics();
+        }
+      }
+
+      function renderOnchainMetrics() {
+        if (!onchainMetricsSection) return;
+        const show = !state.onlyBookmarks && state.activeTab === 'analysts';
+        onchainMetricsSection.classList.toggle('hidden', !show);
+        if (!show) return;
+
+        const cached = safeGetStorage(STORAGE_KEY_ONCHAIN, null);
+        const fng = cached && cached.fng;
+        const fees = cached && cached.fees;
+
+        const fngTone = !fng ? 'text-slate-300' : (fng.value >= 60 ? 'text-emerald-300' : fng.value <= 40 ? 'text-rose-300' : 'text-amber-300');
+        const fngValHtml = fng
+          ? `<span class="text-sm font-black ltr-inline ${fngTone}">${escapeHtml(String(fng.value))}/100</span> <span class="text-[10px] font-bold ${fngTone}">(${fngPersianLabel(fng.classification)})</span>`
+          : `<span class="text-[10.5px] text-slate-400">${onchainLoading ? 'در حال دریافت...' : 'در دسترس نیست'}</span>`;
+
+        const feesValHtml = fees
+          ? `<span class="text-xs font-extrabold text-sky-300 ltr-inline">${escapeHtml(String(fees.fastest))} sat/vB</span> <span class="text-[10px] text-slate-400 ltr-inline">(۳۰m: ${escapeHtml(String(fees.halfHour))})</span>`
+          : `<span class="text-[10.5px] text-slate-400">${onchainLoading ? 'در حال دریافت...' : 'نامشخص'}</span>`;
+
+        const onchainItems = state.items.filter(it =>
+          it.category === 'analysts' ||
+          /glassnode|cryptoquant/i.test(`${it.source || ''} ${it.tag || ''}`)
+        );
+
+        const indicatorCards = ONCHAIN_INDICATORS.map(ind => {
+          const matched = onchainItems.filter(it => {
+            const hay = `${it.title || ''} ${it.originalTitle || ''} ${it.summary || ''} ${it.originalSummary || ''} ${it.tag || ''}`;
+            return ind.regex.test(hay);
+          });
+          const active = state.activeOnchainMetric === ind.key;
+          const chipCls = active
+            ? 'bg-sky-500/25 border-sky-400/55 text-white font-extrabold shadow-xs'
+            : 'bg-white/[0.05] border-white/10 text-slate-300 hover:bg-white/[0.10] font-bold';
+          return {
+            ind,
+            matched,
+            chipHtml: `<button type="button" data-onchain-key="${ind.key}" class="onchain-ind-pill ios-press shrink-0 px-2.5 py-1 rounded-full border text-[10.5px] inline-flex items-center gap-1.5 transition-all ${chipCls}"><span class="ltr-inline" lang="en">${escapeHtml(ind.label)}</span><span class="px-1.5 py-0.2 rounded-full bg-white/10 text-[9.5px]">${toPersianDigits(matched.length)}</span></button>`
+          };
+        });
+
+        const selectedEntry = state.activeOnchainMetric !== 'all'
+          ? indicatorCards.find(c => c.ind.key === state.activeOnchainMetric)
+          : null;
+
+        const activeReportsHtml = selectedEntry && state.onchainExpanded
+          ? (selectedEntry.matched.length > 0
+            ? `<div class="mt-2 pt-2 border-t border-white/10 space-y-1.5">
+                 <div class="flex items-center justify-between text-[10.5px]">
+                   <span class="font-bold text-sky-300">گزارش‌های واقعی مرتبط با <span class="ltr-inline" lang="en">${escapeHtml(selectedEntry.ind.label)}</span> (Glassnode / CryptoQuant):</span>
+                   <button type="button" id="clearOnchainMetricBtn" class="ios-press text-slate-400 hover:text-white font-bold">همه تحلیلگران ✕</button>
+                 </div>
+                 ${selectedEntry.matched.slice(0, 3).map(m => `
+                   <div class="rounded-xl bg-white/[0.04] border border-white/[0.08] px-2.5 py-2 flex items-center justify-between gap-2">
+                     <div class="min-w-0">
+                       <div class="text-[11px] font-bold text-white truncate">${formatBidi(m.title)}</div>
+                       <div class="text-[10px] text-slate-400 truncate mt-0.5">${escapeHtml(m.source || '')} • ${escapeHtml(m.time || '')}</div>
+                     </div>
+                     ${m.link ? `<a href="${escapeHtml(sanitizeWebUrl(m.link))}" target="_blank" rel="noopener noreferrer" class="shrink-0 text-[10px] font-bold text-sky-300">منبع ↗</a>` : ''}
+                   </div>
+                 `).join('')}
+               </div>`
+            : `<div class="mt-2 pt-2 border-t border-white/10 flex items-center justify-between gap-2 text-[10.5px] text-slate-400">
+                 <span>هنوز گزارش تازه‌ای از Glassnode/CryptoQuant با کلیدواژه <span class="ltr-inline font-bold text-slate-200" lang="en">${escapeHtml(selectedEntry.ind.label)}</span> دریافت نشده است.</span>
+                 <button type="button" id="clearOnchainMetricBtn" class="ios-press shrink-0 text-sky-300 font-bold">پاک کردن فیلتر</button>
+               </div>`)
+          : '';
+
+        onchainMetricsSection.innerHTML = `
+          <div class="glass-surface rounded-[22px] p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-500/20 text-sky-300 border border-sky-400/35 shrink-0">شاخص‌های آنچین (On-Chain)</span>
+                <span class="text-[10px] text-slate-400 truncate ltr-inline" lang="en">Glassnode & CryptoQuant</span>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" id="refreshOnchainBtn" ${onchainLoading ? 'disabled' : ''} title="بروزرسانی شاخص‌های زنده" class="ios-press w-7 h-7 rounded-full bg-white/[0.06] border border-white/10 text-sky-300 inline-flex items-center justify-center">
+                  <svg class="w-3.5 h-3.5 ${onchainLoading ? 'animate-spin' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                </button>
+                <button type="button" id="toggleOnchainPanelBtn" class="ios-press h-7 px-2 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-bold text-slate-300">
+                  ${state.onchainExpanded ? 'جمع‌کردن' : 'نمایش'}
+                </button>
+              </div>
+            </div>
+
+            ${state.onchainExpanded ? `
+              <div class="grid grid-cols-2 gap-2">
+                <div class="rounded-2xl bg-white/[0.04] border border-white/[0.08] px-2.5 py-2">
+                  <div class="text-[10px] text-slate-400 font-semibold">شاخص ترس و طمع (زنده)</div>
+                  <div class="mt-1 flex items-baseline gap-1 flex-wrap">${fngValHtml}</div>
+                </div>
+                <div class="rounded-2xl bg-white/[0.04] border border-white/[0.08] px-2.5 py-2">
+                  <div class="text-[10px] text-slate-400 font-semibold">کارمزد شبکه بیت‌کوین (Mempool)</div>
+                  <div class="mt-1 flex items-baseline gap-1 flex-wrap">${feesValHtml}</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+                <button type="button" data-onchain-key="all" class="onchain-ind-pill ios-press shrink-0 px-2.5 py-1 rounded-full border text-[10.5px] transition-all ${state.activeOnchainMetric === 'all' ? 'bg-sky-500/25 border-sky-400/55 text-white font-extrabold' : 'bg-white/[0.05] border-white/10 text-slate-300 font-semibold'}">همه شاخص‌ها</button>
+                ${indicatorCards.map(c => c.chipHtml).join('')}
+              </div>
+              ${activeReportsHtml}
+            ` : ''}
+          </div>
+        `;
+
+        const refBtn = document.getElementById('refreshOnchainBtn');
+        if (refBtn) refBtn.addEventListener('click', () => fetchLiveOnchainStats(true));
+        const togBtn = document.getElementById('toggleOnchainPanelBtn');
+        if (togBtn) togBtn.addEventListener('click', () => { state.onchainExpanded = !state.onchainExpanded; renderOnchainMetrics(); });
+        const clrBtn = document.getElementById('clearOnchainMetricBtn');
+        if (clrBtn) clrBtn.addEventListener('click', () => { state.activeOnchainMetric = 'all'; renderOnchainMetrics(); renderFeed(); });
+        onchainMetricsSection.querySelectorAll('.onchain-ind-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const k = btn.dataset.onchainKey || 'all';
+            state.activeOnchainMetric = (state.activeOnchainMetric === k && k !== 'all') ? 'all' : k;
+            renderOnchainMetrics();
+            renderFeed();
+          });
+        });
+      }
+
       function renderAll() {
         renderTabs();
         renderQuickFilters();
         renderSourceFilters();
         renderCryptoWatchlist();
         renderMacroBriefing();
+        renderOnchainMetrics();
         if (state.onlyBookmarks || state.activeTab !== 'watchlist') {
           renderFeed();
         }
@@ -4263,10 +4589,13 @@
           state.activeFilter = 'All';
           state.activeSource = 'all';
           renderAll();
+          state.activeOnchainMetric = 'all';
           if (state.activeTab === 'watchlist') {
             fetchCryptoWatchlist(false);
           } else if (state.activeTab === 'fundamental') {
             generateDailyMacroBriefing({ force: false, silent: true });
+          } else if (state.activeTab === 'analysts') {
+            fetchLiveOnchainStats(false);
           }
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
@@ -4353,11 +4682,19 @@
         if (action === 'toggle-analysis') {
           if (state.expandedIds.has(id)) {
             state.expandedIds.delete(id);
+            renderFeed();
           } else {
             state.expandedIds.add(id);
             incrementSupabaseView(id);
+            const targetItem = state.items.find(it => it.id === id);
+            renderFeed();
+            if (targetItem && !getCachedDeepAnalysis(targetItem) && !state.analyzingIds.has(id)) {
+              generateDeepAnalysisOnDemand(id, { force: false });
+            }
           }
-          renderFeed();
+        } else if (action === 'retry-analysis') {
+          state.expandedIds.add(id);
+          generateDeepAnalysisOnDemand(id, { force: true });
         } else if (action === 'like') {
           handleSupabaseLike(id);
         } else if (action === 'translate-card') {
@@ -4381,7 +4718,13 @@
           renderTabs();
           renderFeed();
         } else if (action === 'copy') {
-          const textToCopy = `${item.title}\n\n${item.summary}\n\nتحلیل جامع:\n${item.analysis || ''}\n(${item.source || 'My Feed'})`;
+          const deepCopy = getCachedDeepAnalysis(item);
+          const deepCopyBlock = deepCopy
+            ? (deepCopy.isStructured
+              ? `\n\nتحلیل جامع:\n${deepCopy.background || ''}\n${deepCopy.marketImpact || ''}`
+              : `\n\nتحلیل جامع:\n${deepCopy.legacyText || ''}`)
+            : '';
+          const textToCopy = `${item.title}\n\n${item.summary}${deepCopyBlock}\n(${item.source || 'My Feed'})`;
           copyTextToClipboard(textToCopy).then(() => {
             showToast('متن خبر و تحلیل کپی شد', 'success');
           });
@@ -5590,145 +5933,271 @@
 
       syncGeminiKeyUI();
 
-      function protectTokensForTranslation(text) {
-        const tokens = [];
-        const pattern = /(@[A-Za-z0-9_]+|\$[A-Za-z0-9.,]+|\b(?:BTC|ETH|XRP|SOL|USDT|USDC|ETF|ETFs|On-Chain|Fed|FOMC|CPI|PCE|SEC|DeFi|RWA|AI|LLM|CEO|IPO|GDP|DXY|M2|S&P\s?500)\b|\b\d+(?:[.,]\d+)*(?:%|K|M|B|T)?\b)/g;
-        const masked = text.replace(pattern, (match) => {
-          const idx = tokens.length;
-          tokens.push(match);
-          return `ZTK${idx}Z`;
-        });
-        return { masked, tokens };
-      }
-
-      function restoreProtectedTokens(text, tokens) {
-        let out = String(text || '');
-        tokens.forEach((tok, idx) => {
-          const re = new RegExp(`Z\s*T\s*K\s*${idx}\s*Z`, 'gi');
-          out = out.replace(re, tok);
-        });
-        return out
-          .replace(/\s+([،؛.!؟:])/g, '$1')
-          .replace(/\s{2,}/g, ' ')
-          .trim();
-      }
-
-      async function freeTranslateToPersian(text) {
-        const clean = stripHtmlTags(text);
-        if (!clean || /[\u0600-\u06FF]/.test(clean)) return { text: clean, translated: false };
-        const clipped = clean.length > 480 ? clean.slice(0, 477) + '...' : clean;
-        const { masked, tokens } = protectTokensForTranslation(clipped);
-
-        // 1. Free public Google Translate endpoint (client=gtx)
-        try {
-          const gUrl = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=fa&dt=t&q=' + encodeURIComponent(masked);
-          const gRes = await fetch(gUrl);
-          if (gRes.ok) {
-            const gData = await gRes.json();
-            if (Array.isArray(gData) && Array.isArray(gData[0])) {
-              const rawTranslated = gData[0].map(part => (Array.isArray(part) ? part[0] : '')).join('').trim();
-              if (rawTranslated) {
-                return { text: restoreProtectedTokens(rawTranslated, tokens), translated: true };
-              }
+      async function callGeminiModelChain(apiKey, payloadBuilder) {
+        let lastErr = new Error('Gemini API unavailable');
+        for (let i = 0; i < GEMINI_MODEL_CHAIN.length; i++) {
+          const model = GEMINI_MODEL_CHAIN[i];
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+          try {
+            const res = await fetch(endpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payloadBuilder(model))
+            });
+            if (res.ok) {
+              const data = await res.json();
+              return { data, model };
+            }
+            const errBody = await res.text().catch(() => '');
+            lastErr = new Error(`HTTP ${res.status} (${model})${errBody ? ': ' + errBody.slice(0, 120) : ''}`);
+            if (res.status === 400 || res.status === 401 || res.status === 403) {
+              throw lastErr;
+            }
+          } catch (err) {
+            lastErr = err;
+            if (/HTTP (400|401|403)/.test(String((err && err.message) || ''))) {
+              throw err;
             }
           }
-        } catch (e) {}
-
-        // 2. Fallback: Free MyMemory public translation API
-        try {
-          const mUrl = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(masked.slice(0, 400)) + '&langpair=en|fa';
-          const mRes = await fetch(mUrl);
-          if (mRes.ok) {
-            const mData = await mRes.json();
-            if (mData && mData.responseData && mData.responseData.translatedText) {
-              const rawTranslated = String(mData.responseData.translatedText).trim();
-              if (rawTranslated && !rawTranslated.toUpperCase().includes('MYMEMORY WARNING')) {
-                return { text: restoreProtectedTokens(rawTranslated, tokens), translated: true };
-              }
-            }
-          }
-        } catch (e) {}
-
-        return { text: clean, translated: false };
+        }
+        throw lastErr;
       }
 
       async function enrichWithGeminiApi(apiKey, rawTitle, rawDesc, sourceName) {
-        const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
-        const promptText = `You are a senior Persian financial, crypto, and tech journalist. Rewrite and analyze this English RSS article from ${sourceName} in natural, fluent, idiomatic Persian (strictly avoid robotic or literal word-for-word machine translation). Keep crypto tickers ($BTC, $ETH, $XRP, $SOL), standard market/tech terms (ETF, On-Chain, Fed, FOMC, CPI, SEC, DeFi, RWA, AI), and @handles intact in English. Return strict JSON with keys: "title" (crisp journalistic Persian headline), "summary" (2 smooth, natural Persian sentences), "analysis" (1 insightful Persian paragraph for تحلیل جامع explaining the real market/macro/tech impact), and "keyPoints" (array of 2 concise Persian takeaways).\n\nTitle: ${rawTitle}\nContent: ${rawDesc.slice(0, 1400)}`;
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: promptText }] }],
-            generationConfig: { responseMimeType: 'application/json', temperature: 0.3 }
-          })
-        });
-        if (!res.ok) throw new Error('Gemini HTTP ' + res.status);
-        const data = await res.json();
-        const textOut = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+        const promptText = `You are a senior Persian financial, crypto, and tech journalist at a top-tier newsroom.
+Translate and rewrite this English news item from ${sourceName} into natural, idiomatic, journalistic Persian. NEVER produce robotic or word-for-word machine translation.
+
+Strict Terminology & Style Glossary:
+- "Block" or "Jack Dorsey's Block" (the fintech company) -> «شرکت بلاک» or «شرکت بلاک جک دورسی» (NEVER «بلوک»!)
+- "The Block" (the media outlet) -> keep as "The Block"
+- "CryptoSlate" -> «کریپتواسلیت»
+- "DOJ" -> «وزارت دادگستری آمریکا»
+- "CEO" -> «مدیرعامل» (NEVER leave raw "CEO" in Persian prose)
+- Dollar/currency amounts like "$964 million" or "$50 trillion" -> natural Persian «۹۶۴ میلیون دلار» / «۵۰ تریلیون دلار» (NEVER «میلیون $964»!)
+- Keep crypto tickers ($BTC, $ETH, $SOL, stETH, wstETH), standard acronyms (ETF, DeFi, RWA, AI, CPI, FOMC, SEC, ECB, BoE, BoJ), and @handles clean in English.
+
+Return ONLY valid JSON with keys:
+- "title": crisp, engaging journalistic Persian headline
+- "summary": 2 smooth, accurate Persian sentences summarizing the core news
+
+Title: ${rawTitle}
+Content: ${String(rawDesc || '').slice(0, 1400)}`;
+
+        const { data } = await callGeminiModelChain(apiKey, () => ({
+          contents: [{ parts: [{ text: promptText }] }],
+          generationConfig: { responseMimeType: 'application/json', temperature: 0.25 }
+        }));
+        const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+        const textOut = parts.map(p => p.text || '').join('').trim();
         if (!textOut) throw new Error('Empty Gemini output');
-        return JSON.parse(textOut);
+        return extractJsonObjectFromText(textOut);
+      }
+
+      async function generateDeepAnalysisOnDemand(cardId, { force = false } = {}) {
+        const item = state.items.find(it => it.id === cardId);
+        if (!item || state.analyzingIds.has(cardId)) return;
+
+        if (!force && getCachedDeepAnalysis(item)) {
+          renderFeed();
+          return;
+        }
+
+        const apiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
+        if (apiKey.length <= 8) {
+          state.analysisErrors.set(cardId, 'کلید رایگان Gemini API ثبت نشده است. از بخش «مدیریت و فید ← فید زنده RSS» کلید خود را وارد کنید.');
+          renderFeed();
+          return;
+        }
+
+        state.analyzingIds.add(cardId);
+        state.analysisErrors.delete(cardId);
+        renderFeed();
+
+        const srcTitle = item.originalTitle || item.title || '';
+        const srcSummary = item.originalSummary || item.summary || '';
+        const srcName = item.source || 'News Source';
+        const srcLink = item.link || item.sourceUrl || '';
+        const srcCategory = item.category || 'crypto';
+
+        const deepPrompt = `You are a senior institutional crypto, macroeconomics, and technology research analyst writing in fluent, authoritative Persian.
+Write a REAL, DEEP, ORIGINAL analysis of the following news item — NEVER repeat or copy the short summary. Provide substantive context, mechanisms, and market implications.
+
+Strict Persian Terminology:
+- "Block" / "Jack Dorsey's Block" -> «شرکت بلاک» (never «بلوک»)
+- "The Block" -> "The Block", "CryptoSlate" -> «کریپتواسلیت», "DOJ" -> «وزارت دادگستری آمریکا», "CEO" -> «مدیرعامل»
+- Currency amounts like "$964 million" -> «۹۶۴ میلیون دلار». Keep tickers ($BTC, $ETH, $SOL, stETH) and acronyms (ETF, DeFi, FOMC, CPI, SEC, ECB) clean in English.
+
+Return ONLY valid JSON with these exact keys:
+- "background": (Persian string, 3 to 4 rich sentences) «ماجرا و پیش‌زمینه»: توضیح کامل رویداد، دلیل اهمیت و کانتکست فنی، حقوقی یا اقتصاد کلان آن
+- "marketImpact": (Persian string, 2 to 3 insightful sentences) «پیامد و اثرگذاری بر بازار»: بررسی دقیق تأثیر روی $BTC، $ETH، آلت‌کوین‌ها، جریان نقدینگی و سنتیمنت بازار
+- "keyRisks": (array of 2 to 3 concise, actionable Persian bullet strings) «نکات و ریسک‌های کلیدی»
+
+News Context:
+Category: ${srcCategory}
+Source: ${srcName}
+URL: ${srcLink}
+Title: ${srcTitle}
+Summary: ${srcSummary}`;
+
+        try {
+          let parsed = null;
+          let grounded = false;
+          let usedModel = GEMINI_MODEL_CHAIN[0];
+
+          // Attempt 1: With Google Search Grounding (for deeper live context)
+          try {
+            const resGrounded = await callGeminiModelChain(apiKey, () => ({
+              contents: [{ parts: [{ text: deepPrompt }] }],
+              tools: [{ google_search: {} }],
+              generationConfig: { temperature: 0.35 }
+            }));
+            usedModel = resGrounded.model;
+            const gParts = (resGrounded.data && resGrounded.data.candidates && resGrounded.data.candidates[0] && resGrounded.data.candidates[0].content && resGrounded.data.candidates[0].content.parts) || [];
+            const gText = gParts.map(p => p.text || '').join('').trim();
+            if (gText) {
+              const obj = extractJsonObjectFromText(gText);
+              if (obj && (obj.background || obj.marketImpact)) {
+                parsed = obj;
+                grounded = true;
+              }
+            }
+          } catch (gErr) {
+            // If 400/401/403 invalid key, bubble up immediately; otherwise fall back to non-grounded Gemini
+            if (/HTTP (401|403)/.test(String((gErr && gErr.message) || ''))) {
+              throw gErr;
+            }
+          }
+
+          // Attempt 2: Standard JSON Gemini generation using the news context
+          if (!parsed) {
+            const resStd = await callGeminiModelChain(apiKey, () => ({
+              contents: [{ parts: [{ text: deepPrompt }] }],
+              generationConfig: { responseMimeType: 'application/json', temperature: 0.35 }
+            }));
+            usedModel = resStd.model;
+            const sParts = (resStd.data && resStd.data.candidates && resStd.data.candidates[0] && resStd.data.candidates[0].content && resStd.data.candidates[0].content.parts) || [];
+            const sText = sParts.map(p => p.text || '').join('').trim();
+            if (!sText) throw new Error('پاسخ خالی از Gemini دریافت شد');
+            parsed = extractJsonObjectFromText(sText);
+          }
+
+          if (!parsed || (!parsed.background && !parsed.marketImpact)) {
+            throw new Error('ساختار تحلیل جامع از Gemini نامعتبر بود');
+          }
+
+          const entry = {
+            background: String(parsed.background || '').trim(),
+            marketImpact: String(parsed.marketImpact || '').trim(),
+            keyRisks: Array.isArray(parsed.keyRisks) ? parsed.keyRisks.map(x => String(x || '').trim()).filter(Boolean).slice(0, 4) : [],
+            grounded,
+            model: usedModel,
+            createdAt: Date.now()
+          };
+          saveDeepAnalysisEntry(item, entry);
+          state.analysisErrors.delete(cardId);
+        } catch (err) {
+          const msg = String((err && err.message) || 'خطای ناشناخته در ارتباط با Gemini');
+          state.analysisErrors.set(cardId, `خطا در تولید تحلیل جامع با Gemini: ${msg.slice(0, 140)}`);
+        } finally {
+          state.analyzingIds.delete(cardId);
+          renderFeed();
+        }
       }
 
       let _geminiBackoffUntil = 0;
+      let _lastGeminiErrorMsg = '';
 
       async function translateItemSequentially({ rawTitle, rawSummary, cleanDesc, sourceLabel, useGemini, geminiKey, shouldTranslate, prefixTag }) {
         let finalTitle = rawTitle;
         let finalSummary = rawSummary;
-        let finalAnalysis = cleanDesc || rawSummary;
-        let finalPoints = [];
         let wasTranslated = false;
         let usedAi = false;
         let tagLabel = `${prefixTag} • انگلیسی`;
+        let errorReason = '';
 
         if (!shouldTranslate) {
-          return { finalTitle, finalSummary, finalAnalysis, finalPoints, wasTranslated, usedAi, tagLabel };
+          return { finalTitle, finalSummary, finalAnalysis: '', finalPoints: [], wasTranslated, usedAi, tagLabel, errorReason };
         }
 
-        const canTryGemini = useGemini && geminiKey && geminiKey.length > 8 && Date.now() >= _geminiBackoffUntil;
-        if (canTryGemini) {
-          try {
-            const aiResult = await enrichWithGeminiApi(geminiKey, rawTitle, cleanDesc || rawTitle, sourceLabel);
-            if (aiResult && aiResult.title) {
-              return {
-                finalTitle: String(aiResult.title).trim(),
-                finalSummary: String(aiResult.summary || aiResult.title).trim(),
-                finalAnalysis: String(aiResult.analysis || aiResult.summary || aiResult.title).trim(),
-                finalPoints: Array.isArray(aiResult.keyPoints) ? aiResult.keyPoints.map(String) : [],
-                wasTranslated: true,
-                usedAi: true,
-                tagLabel: `${prefixTag} • تحلیل AI`
-              };
-            }
-          } catch (aiErr) {
-            if (/429|quota|rate/i.test(String(aiErr && aiErr.message || ''))) {
-              _geminiBackoffUntil = Date.now() + 60000;
-            }
-            await sleep(300);
-          }
+        const key = String(geminiKey || '').trim();
+        if (!useGemini || key.length <= 8) {
+          errorReason = 'کلید Gemini API ثبت نشده است';
+          return { finalTitle, finalSummary, finalAnalysis: '', finalPoints: [], wasTranslated, usedAi, tagLabel, errorReason };
         }
 
-        // Sequential free fallback (Google Translate -> MyMemory) with short spacing to avoid HTTP 429
+        if (Date.now() < _geminiBackoffUntil) {
+          errorReason = 'محدودیت موقت نرخ درخواست Gemini (۴۲۹)؛ کمی بعد تلاش کنید';
+          return { finalTitle, finalSummary, finalAnalysis: '', finalPoints: [], wasTranslated, usedAi, tagLabel, errorReason };
+        }
+
         try {
-          const tTitle = await freeTranslateToPersian(rawTitle);
-          let tSum = { text: rawSummary, translated: false };
-          const hasRealSummary = rawSummary && rawSummary !== 'برای مطالعه جزئیات کامل، لینک منبع اصلی را باز کنید.' && isMostlyEnglishText(rawSummary);
-          if (hasRealSummary) {
-            await sleep(280);
-            tSum = await freeTranslateToPersian(rawSummary);
+          const aiResult = await enrichWithGeminiApi(key, rawTitle, cleanDesc || rawSummary || rawTitle, sourceLabel);
+          if (aiResult && aiResult.title) {
+            _lastGeminiErrorMsg = '';
+            return {
+              finalTitle: String(aiResult.title).trim(),
+              finalSummary: String(aiResult.summary || aiResult.title).trim(),
+              finalAnalysis: '',
+              finalPoints: [],
+              wasTranslated: true,
+              usedAi: true,
+              tagLabel: `${prefixTag} • ترجمه AI`,
+              errorReason: ''
+            };
           }
-          if (tTitle.translated || tSum.translated) {
-            wasTranslated = true;
-            tagLabel = `${prefixTag} • ترجمه سریع`;
+        } catch (aiErr) {
+          const msg = String((aiErr && aiErr.message) || 'خطای ناشناخته Gemini');
+          _lastGeminiErrorMsg = msg;
+          errorReason = msg;
+          if (/429|quota|rate/i.test(msg)) {
+            _geminiBackoffUntil = Date.now() + 45000;
           }
-          finalTitle = tTitle.text || rawTitle;
-          finalSummary = tSum.text || rawSummary;
-          finalAnalysis = finalSummary;
-        } catch (e) {
-          // Keep clean original English on network error
         }
 
-        return { finalTitle, finalSummary, finalAnalysis, finalPoints, wasTranslated, usedAi, tagLabel };
+        // NO free machine translation fallback — keep clean original English with dir="ltr"
+        return { finalTitle, finalSummary, finalAnalysis: '', finalPoints: [], wasTranslated, usedAi, tagLabel, errorReason };
+      }
+
+      if (testGeminiKeyBtn) {
+        testGeminiKeyBtn.addEventListener('click', async () => {
+          const inputVal = (geminiApiKeyInput && geminiApiKeyInput.value.trim()) || String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
+          if (!inputVal || inputVal.length <= 8) {
+            if (geminiTestResult) {
+              geminiTestResult.className = 'text-[10px] text-rose-400 truncate';
+              geminiTestResult.textContent = 'ابتدا کلید Gemini را وارد کنید';
+            }
+            return;
+          }
+          testGeminiKeyBtn.disabled = true;
+          if (testGeminiSpinner) testGeminiSpinner.classList.remove('hidden');
+          if (geminiTestResult) {
+            geminiTestResult.className = 'text-[10px] text-sky-300 truncate';
+            geminiTestResult.textContent = 'در حال تست اتصال...';
+          }
+          try {
+            const { model } = await callGeminiModelChain(inputVal, () => ({
+              contents: [{ parts: [{ text: 'Reply with OK' }] }],
+              generationConfig: { maxOutputTokens: 8, temperature: 0 }
+            }));
+            safeSetStorage(STORAGE_KEY_GEMINI_KEY, inputVal);
+            syncGeminiKeyUI();
+            if (geminiTestResult) {
+              geminiTestResult.className = 'text-[10px] text-emerald-400 font-bold truncate';
+              geminiTestResult.textContent = `متصل شد (${model})`;
+            }
+            showToast(`اتصال Gemini با موفقیت تایید شد (${model})`, 'success');
+          } catch (err) {
+            const msg = String((err && err.message) || 'خطای اتصال');
+            if (geminiTestResult) {
+              geminiTestResult.className = 'text-[10px] text-rose-400 font-bold truncate';
+              geminiTestResult.textContent = msg.slice(0, 60);
+            }
+            showToast(`خطای اتصال Gemini: ${msg.slice(0, 70)}`, 'error');
+          } finally {
+            testGeminiKeyBtn.disabled = false;
+            if (testGeminiSpinner) testGeminiSpinner.classList.add('hidden');
+          }
+        });
       }
 
       async function translateSingleCardOnDemand(cardId) {
@@ -5743,7 +6212,7 @@
           const rawTitle = decodeHtmlEntities(item.originalTitle || item.title || '');
           const rawSummary = stripRssBoilerplate(item.originalSummary || item.summary || '');
           const rawDesc = stripRssBoilerplate(item.analysis || rawSummary);
-          const prefixTag = String(item.tag || '').replace(/\s*•\s*(انگلیسی|ترجمه سریع|تحلیل AI)\s*$/i, '').trim() || detectSubTopicTag(item.category, `${rawTitle} ${rawSummary}`, item.source);
+          const prefixTag = String(item.tag || '').replace(/\s*•\s*(انگلیسی|ترجمه سریع|تحلیل AI|ترجمه AI)\s*$/i, '').trim() || detectSubTopicTag(item.category, `${rawTitle} ${rawSummary}`, item.source);
 
           const res = await translateItemSequentially({
             rawTitle,
@@ -5761,13 +6230,12 @@
             item.originalSummary = rawSummary;
             item.title = res.finalTitle;
             item.summary = res.finalSummary;
-            item.analysis = res.finalAnalysis;
-            if (res.finalPoints.length) item.keyPoints = res.finalPoints;
             item.tag = res.tagLabel;
             persistItems();
-            showToast(res.usedAi ? 'با هوش مصنوعی به فارسی ترجمه شد' : 'به فارسی ترجمه شد', 'success');
+            showToast('با هوش مصنوعی Gemini به فارسی ترجمه شد', 'success');
           } else {
-            showToast('سرویس ترجمه موقتاً در دسترس نبود؛ چند لحظه بعد دوباره امتحان کنید', 'error');
+            const reason = res.errorReason ? ` (${res.errorReason.slice(0, 65)})` : '';
+            showToast(`ترجمه با Gemini انجام نشد${reason}`, 'error');
           }
         } finally {
           state.translatingIds.delete(cardId);
@@ -5857,7 +6325,7 @@
               isPinned: detectPinnedMarker(rawTitle),
               title: rawTitle,
               summary: rawSummary,
-              analysis: cleanDesc || rawSummary,
+              analysis: '',
               keyPoints: [],
               originalTitle: '',
               originalSummary: '',
@@ -5921,7 +6389,6 @@
                     if (target && tr.wasTranslated) {
                       target.title = tr.finalTitle;
                       target.summary = tr.finalSummary;
-                      target.analysis = tr.finalAnalysis;
                       target.keyPoints = tr.finalPoints;
                       target.tag = tr.tagLabel;
                       target.originalTitle = rawTitle;
@@ -5979,7 +6446,7 @@
         { key: 'cryptoslate', shortName: 'CryptoSlate', url: 'https://cryptoslate.com/feed/', extraUrls: ['https://cryptoslate.com/news/feed/', 'https://news.google.com/rss/search?q=site:cryptoslate.com+when:1d&hl=en-US&gl=US&ceid=US:en'], category: 'crypto', label: 'CryptoSlate' },
         { key: 'glassnode', shortName: 'Glassnode', url: 'https://insights.glassnode.com/rss/', category: 'analysts', label: 'Glassnode (@glassnode)', defaultTopic: 'On-Chain' },
         { key: 'cryptoquant', shortName: 'CryptoQuant', url: 'https://news.google.com/rss/search?q=site:cryptoquant.com+quicktake&hl=en-US&gl=US&ceid=US:en', category: 'analysts', label: 'CryptoQuant (@cryptoquant_com)', defaultTopic: 'On-Chain' },
-        { key: 'xforce', shortName: '@XForceGlobal', url: 'https://fxtwitter.com/XForceGlobal/feed.xml', category: 'analysts', label: 'XForceGlobal (@XForceGlobal)', defaultTopic: 'TA', silent: true, skipPinned: true },
+
         { key: 'marketwatch', shortName: 'MarketWatch', url: 'https://feeds.content.dowjones.io/public/rss/mw_topstories', category: 'fundamental', label: 'MarketWatch' },
         { key: 'techcrunch', shortName: 'TechCrunch AI', url: 'https://techcrunch.com/category/artificial-intelligence/feed/', category: 'ai', label: 'TechCrunch AI' }
       ];
@@ -5992,6 +6459,168 @@
       const manualRefreshIcon = document.getElementById('manualRefreshIcon');
 
       let isRefreshingFeeds = false;
+      let isRefreshingTwitter = false;
+
+      const TWITTER_ANALYSTS_23 = [
+        { handle: 'AltstreetBet', label: 'ALTSTREET BETS (@AltstreetBet)', topic: 'Macro' },
+        { handle: 'intocryptoverse', label: 'Benjamin Cowen (@intocryptoverse)', topic: 'Macro' },
+        { handle: 'rektcapital', label: 'Rekt Capital (@rektcapital)', topic: 'TA' },
+        { handle: 'CryptoDonAlt', label: 'DonAlt (@CryptoDonAlt)', topic: 'TA' },
+        { handle: 'woonomic', label: 'Willy Woo (@woonomic)', topic: 'On-Chain' },
+        { handle: '_Checkmatey_', label: 'James Check (@_Checkmatey_)', topic: 'On-Chain' },
+        { handle: 'BobLoukas', label: 'Bob Loukas (@BobLoukas)', topic: 'Macro' },
+        { handle: 'Pentosh1', label: 'Pentoshi (@Pentosh1)', topic: 'TA' },
+        { handle: 'CredibleCrypto', label: 'Credible Crypto (@CredibleCrypto)', topic: 'TA' },
+        { handle: 'glassnode', label: 'Glassnode (@glassnode)', topic: 'On-Chain' },
+        { handle: 'cryptoquant_com', label: 'CryptoQuant (@cryptoquant_com)', topic: 'On-Chain' },
+        { handle: 'lookonchain', label: 'Lookonchain (@lookonchain)', topic: 'On-Chain' },
+        { handle: 'ali_charts', label: 'Ali Martinez (@ali_charts)', topic: 'On-Chain' },
+        { handle: 'CryptoMichNL', label: 'Michaël van de Poppe (@CryptoMichNL)', topic: 'TA' },
+        { handle: 'WClementeIII', label: 'Will Clemente (@WClementeIII)', topic: 'On-Chain' },
+        { handle: 'LynAldenContact', label: 'Lyn Alden (@LynAldenContact)', topic: 'Macro' },
+        { handle: 'BittelJulien', label: 'Julien Bittel (@BittelJulien)', topic: 'Macro' },
+        { handle: 'nic__carter', label: 'Nic Carter (@nic__carter)', topic: 'Macro' },
+        { handle: 'hasufl', label: 'Hasu (@hasufl)', topic: 'Macro' },
+        { handle: 'cobie', label: 'Cobie (@cobie)', topic: 'Macro' },
+        { handle: 'HsakaTrades', label: 'Hsaka (@HsakaTrades)', topic: 'TA' },
+        { handle: 'scottmelker', label: 'Scott Melker (@scottmelker)', topic: 'TA' },
+        { handle: 'XForceGlobal', label: 'XForceGlobal (@XForceGlobal)', topic: 'TA' }
+      ];
+
+      async function fetchAllTwitterAnalysts({ onProgress = null, silent = false } = {}) {
+        if (isRefreshingTwitter) return { added: 0, failed: 0 };
+        isRefreshingTwitter = true;
+        setSourcePillStatus('twitter_all', 'loading');
+        if (fetchTwitterAnalystsBtn) fetchTwitterAnalystsBtn.disabled = true;
+
+        const shouldTranslate = rssAutoTranslateToggle.checked;
+        const geminiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
+        const useGemini = shouldTranslate && geminiKey.length > 8;
+        const existingKeys = buildExistingKeySet();
+
+        let addedEntries = [];
+        let failedCount = 0;
+        const total = TWITTER_ANALYSTS_23.length;
+
+        try {
+          for (let i = 0; i < total; i++) {
+            const acc = TWITTER_ANALYSTS_23[i];
+            const progressLabel = `توییتر: ${toPersianDigits(i + 1)} از ${toPersianDigits(total)} (@${acc.handle})...`;
+            if (fetchTwitterAnalystsLabel) fetchTwitterAnalystsLabel.textContent = `توییتر: ${toPersianDigits(i + 1)}/${toPersianDigits(total)}`;
+            if (typeof onProgress === 'function') onProgress(progressLabel, i + 1, total, addedEntries.length);
+            else if (!silent) setRssStatus(progressLabel, 'info');
+
+            if (i > 0) await sleep(220);
+            try {
+              const feedUrl = `https://fxtwitter.com/${acc.handle}/feed.xml`;
+              const data = await fetchSingleRssUrl(feedUrl);
+              if (!data || !Array.isArray(data.items) || data.items.length === 0) {
+                failedCount++;
+                continue;
+              }
+              const feedAvatar = sanitizeImageUrl((data.feed && data.feed.image) || '');
+              const baseTs = Date.now();
+              data.items.slice(0, 3).forEach((entry, idx) => {
+                const rawTitle = cleanRssTitle(entry.title || '', acc.label);
+                const link = String(entry.link || '').trim();
+                if (!rawTitle || detectPinnedMarker(rawTitle)) return;
+                const canonUrl = canonicalizeUrl(link);
+                const urlKey = canonUrl ? 'url:' + canonUrl : '';
+                const titleKey = 't:' + normalizeDedupKey(rawTitle);
+                if ((urlKey && existingKeys.has(urlKey)) || (titleKey !== 't:' && existingKeys.has(titleKey))) return;
+                if (urlKey) existingKeys.add(urlKey);
+                if (titleKey !== 't:') existingKeys.add(titleKey);
+
+                const cleanDesc = cleanRssDescription(entry.description || entry.content || '', rawTitle);
+                const rawSummary = cleanDesc.length > 220 ? cleanDesc.slice(0, 217) + '...' : (cleanDesc || rawTitle);
+                const pubIso = parseSafeDateIso(entry.pubDate);
+                const pubDate = formatFullPersianDateTime(pubIso) || 'لحظاتی پیش';
+                const cardId = `tw-${baseTs}-${i}-${idx}`;
+                const card = {
+                  id: cardId,
+                  category: 'analysts',
+                  tag: `${acc.topic} • انگلیسی`,
+                  sentiment: 'important',
+                  source: acc.label,
+                  time: pubDate,
+                  publishedAt: pubIso,
+                  isPinned: false,
+                  title: rawTitle,
+                  summary: rawSummary,
+                  analysis: '',
+                  keyPoints: [],
+                  originalTitle: '',
+                  originalSummary: '',
+                  image: extractRssImage(entry),
+                  sourceAvatar: feedAvatar,
+                  tweetUrl: sanitizeTweetUrl(link),
+                  sourceUrl: sanitizeWebUrl(link),
+                  link,
+                  isCustom: true
+                };
+                addedEntries.push({ card, acc, rawTitle, rawSummary, cleanDesc });
+              });
+            } catch (e) {
+              failedCount++;
+            }
+          }
+
+          if (addedEntries.length > 0) {
+            addedEntries.slice().reverse().forEach(({ card }) => state.items.unshift(card));
+            state.items = deduplicateItems(state.items);
+            persistItems();
+            renderAll();
+
+            // Background sequential Gemini translation if key is set
+            if (useGemini) {
+              (async () => {
+                for (let k = 0; k < Math.min(addedEntries.length, 15); k++) {
+                  const { card, acc, rawTitle, rawSummary, cleanDesc } = addedEntries[k];
+                  if (k > 0) await sleep(350);
+                  const tr = await translateItemSequentially({
+                    rawTitle,
+                    rawSummary,
+                    cleanDesc,
+                    sourceLabel: acc.label,
+                    useGemini: true,
+                    geminiKey,
+                    shouldTranslate: true,
+                    prefixTag: acc.topic
+                  });
+                  const target = state.items.find(it => it.id === card.id);
+                  if (target && tr.wasTranslated) {
+                    target.title = tr.finalTitle;
+                    target.summary = tr.finalSummary;
+                    target.tag = tr.tagLabel;
+                    target.originalTitle = rawTitle;
+                    target.originalSummary = rawSummary;
+                    persistItems();
+                    renderFeed();
+                  }
+                }
+              })();
+            }
+          }
+
+          setSourcePillStatus('twitter_all', addedEntries.length > 0 || failedCount < total ? 'ok' : 'warn');
+          const summaryMsg = `${toPersianDigits(addedEntries.length)} پست تازه از توییتر • ${toPersianDigits(failedCount)} اکانت در دسترس نبود`;
+          if (!silent) {
+            setRssStatus(summaryMsg, addedEntries.length > 0 ? 'success' : 'info');
+            showToast(summaryMsg, addedEntries.length > 0 ? 'success' : 'info');
+          }
+          return { added: addedEntries.length, failed: failedCount };
+        } finally {
+          isRefreshingTwitter = false;
+          if (fetchTwitterAnalystsBtn) fetchTwitterAnalystsBtn.disabled = false;
+          if (fetchTwitterAnalystsLabel) fetchTwitterAnalystsLabel.textContent = 'توییتر (۲۳ تحلیلگر)';
+        }
+      }
+
+      if (fetchTwitterAnalystsBtn) {
+        fetchTwitterAnalystsBtn.addEventListener('click', () => {
+          fetchAllTwitterAnalysts({ silent: false });
+        });
+      }
 
       function normalizeDedupKey(str) {
         return decodeHtmlEntities(str || '')
@@ -6253,6 +6882,18 @@
             }
           }
 
+          // Also update all 23 Twitter analysts sequentially with live progress
+          const twOutcome = await fetchAllTwitterAnalysts({
+            silent: true,
+            onProgress: (label, done, tot) => {
+              updateProgressUi(label, 52 + (done / Math.max(1, tot)) * 12);
+            }
+          });
+          if (twOutcome && twOutcome.added > 0) {
+            sharedAdded += twOutcome.added;
+            succeededFeeds++;
+          }
+
           // Sort ALL candidates across ALL feeds newest-first — NEVER drop any feed's articles!
           candidates.sort((a, b) => b.ts - a.ts);
           const ptrBaseTs = Date.now();
@@ -6277,7 +6918,7 @@
               isPinned: detectPinnedMarker(rawTitle),
               title: rawTitle,
               summary: rawSummary,
-              analysis: cleanDesc || rawSummary,
+              analysis: '',
               keyPoints: [],
               originalTitle: '',
               originalSummary: '',
@@ -6320,7 +6961,6 @@
               if (target && tr.wasTranslated) {
                 target.title = tr.finalTitle;
                 target.summary = tr.finalSummary;
-                target.analysis = tr.finalAnalysis;
                 target.keyPoints = tr.finalPoints;
                 target.tag = tr.tagLabel;
                 target.originalTitle = rawTitle;
