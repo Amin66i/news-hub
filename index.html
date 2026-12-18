@@ -4075,22 +4075,52 @@
         return (cryptoMetaCache && cryptoMetaCache.map && cryptoMetaCache.map[String(sym).toLowerCase()]) || null;
       }
 
+      const TOKENIZED_STOCK_LOGOS = {
+        ANTB: 'anthropic.com',
+        NVDAB: 'nvidia.com',
+        CRCLB: 'circle.com',
+        NBISB: 'nebius.com',
+        TSLAB: 'tesla.com',
+        AAPLB: 'apple.com',
+        MSFTB: 'microsoft.com',
+        AMZNB: 'amazon.com',
+        GOOGLB: 'google.com',
+        GOOGB: 'google.com',
+        METAB: 'meta.com',
+        COINB: 'coinbase.com',
+        MSTRB: 'strategy.com',
+        PLTRB: 'palantir.com',
+        AMDB: 'amd.com',
+        HOODB: 'robinhood.com',
+        NFLXB: 'netflix.com',
+        ORCLB: 'oracle.com'
+      };
+
       function buildSmartLogoImgHtml(coin, extraCls = '') {
         const symUpper = String(coin.spotSymbol || coin.symbol || '').toUpperCase();
         const capSym = (symUpper === 'GRAM' ? 'ton' : symUpper).toLowerCase();
         const meta = getCoinMetaBySymbol(symUpper === 'GRAM' ? 'ton' : symUpper);
+        const stockDomain = TOKENIZED_STOCK_LOGOS[symUpper] || '';
         const urls = [];
         const pushUrl = u => { if (u && !urls.includes(u)) urls.push(u); };
-        if (meta && meta.image) pushUrl(meta.image);
-        if (coin.image) pushUrl(coin.image);
-        if (symUpper) pushUrl(`https://bin.bnbstatic.com/static/assets/logos/${encodeURIComponent(symUpper)}.png`);
-        if (capSym) pushUrl(`https://assets.coincap.io/assets/icons/${encodeURIComponent(capSym)}@2x.png`);
+        if (stockDomain) {
+          // Clean company logo only (no Binance gold ring / watermark)
+          pushUrl(`https://www.google.com/s2/favicons?domain=${encodeURIComponent(stockDomain)}&sz=128`);
+          if (capSym) pushUrl(`https://assets.coincap.io/assets/icons/${encodeURIComponent(capSym)}@2x.png`);
+          if (symUpper) pushUrl(`https://bin.bnbstatic.com/static/assets/logos/${encodeURIComponent(symUpper)}.png`);
+        } else {
+          if (meta && meta.image) pushUrl(meta.image);
+          if (coin.image) pushUrl(coin.image);
+          if (symUpper) pushUrl(`https://bin.bnbstatic.com/static/assets/logos/${encodeURIComponent(symUpper)}.png`);
+          if (capSym) pushUrl(`https://assets.coincap.io/assets/icons/${encodeURIComponent(capSym)}@2x.png`);
+        }
         const firstUrl = urls[0] || '';
         const restJson = escapeHtml(JSON.stringify(urls.slice(1)));
         const letter = symUpper === 'LIT' ? 'L' : symUpper.slice(0, 2);
         const bgCls = coin.fallbackBg || 'bg-sky-500/80';
+        const stockPadCls = stockDomain ? 'bg-white p-[3px] shadow-sm' : '';
         const onErr = "const q=JSON.parse(this.dataset.fallbacks||'[]');if(q.length){this.src=q.shift();this.dataset.fallbacks=JSON.stringify(q);}else{this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.classList.remove('hidden');}";
-        return `<img src="${escapeHtml(firstUrl)}" alt="${escapeHtml(coin.symbol)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-contain rounded-full ${extraCls}" data-fallbacks="${restJson}" onerror="${escapeHtml(onErr)}" /><span class="hidden w-full h-full ${bgCls} flex items-center justify-center rounded-full text-white">${escapeHtml(letter)}</span>`;
+        return `<img src="${escapeHtml(firstUrl)}" alt="${escapeHtml(coin.symbol)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-contain rounded-full ${stockPadCls} ${extraCls}" data-fallbacks="${restJson}" onerror="${escapeHtml(onErr)}" /><span class="hidden w-full h-full ${bgCls} flex items-center justify-center rounded-full text-white">${escapeHtml(letter)}</span>`;
       }
 
       async function ensureCryptoMetaCache(force = false) {
