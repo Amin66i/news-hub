@@ -3891,11 +3891,7 @@
         if (wlChartName) wlChartName.textContent = coin.name || coin.symbol;
         if (wlChartPair) wlChartPair.textContent = `${coin.symbol}`;
         if (wlChartLogo) {
-          const fallbackLetter = coin.symbol === 'LIT' ? 'L' : coin.symbol.slice(0, 2);
-          const capSym = (coin.symbol === 'GRAM' ? 'ton' : coin.symbol).toLowerCase();
-          const capFallback = `https://assets.coincap.io/assets/icons/${capSym}@2x.png`;
-          const primaryImg = coin.image || capFallback;
-          wlChartLogo.innerHTML = `<img src="${escapeHtml(primaryImg)}" alt="${escapeHtml(coin.symbol)}" referrerpolicy="no-referrer" class="w-full h-full object-contain rounded-full" data-fb="${escapeHtml(capFallback)}" onerror="if(!this.dataset.triedFb){this.dataset.triedFb='1';this.src=this.dataset.fb;}else{this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.classList.remove('hidden');}" /><span class="hidden w-full h-full ${coin.fallbackBg} flex items-center justify-center rounded-full">${escapeHtml(fallbackLetter)}</span>`;
+          wlChartLogo.innerHTML = buildSmartLogoImgHtml(coin);
         }
         resetWlHeaderDeltaForLoading();
         if (wlChartPrice) wlChartPrice.textContent = formatChartPricePrecise(coin.price);
@@ -4065,6 +4061,90 @@
       let radarSourceName = '';
       let radarCache = { ts: 0, coins: [] };
       const RADAR_CACHE_TTL_MS = 60 * 1000;
+      const STORAGE_KEY_CRYPTO_META = 'myfeed_crypto_meta_v1';
+      const CRYPTO_META_TTL_MS = 15 * 60 * 1000;
+      let cryptoMetaLoading = false;
+      let cryptoMetaCache = (() => {
+        const saved = safeGetStorage(STORAGE_KEY_CRYPTO_META, null);
+        if (saved && saved.ts && saved.map && typeof saved.map === 'object') return saved;
+        return { ts: 0, map: {} };
+      })();
+
+      function getCoinMetaBySymbol(sym) {
+        if (!sym) return null;
+        return (cryptoMetaCache && cryptoMetaCache.map && cryptoMetaCache.map[String(sym).toLowerCase()]) || null;
+      }
+
+      function buildSmartLogoImgHtml(coin, extraCls = '') {
+        const symUpper = String(coin.spotSymbol || coin.symbol || '').toUpperCase();
+        const capSym = (symUpper === 'GRAM' ? 'ton' : symUpper).toLowerCase();
+        const meta = getCoinMetaBySymbol(symUpper === 'GRAM' ? 'ton' : symUpper);
+        const urls = [];
+        const pushUrl = u => { if (u && !urls.includes(u)) urls.push(u); };
+        if (meta && meta.image) pushUrl(meta.image);
+        if (coin.image) pushUrl(coin.image);
+        if (symUpper) pushUrl(`https://bin.bnbstatic.com/static/assets/logos/${encodeURIComponent(symUpper)}.png`);
+        if (capSym) pushUrl(`https://assets.coincap.io/assets/icons/${encodeURIComponent(capSym)}@2x.png`);
+        const firstUrl = urls[0] || '';
+        const restJson = escapeHtml(JSON.stringify(urls.slice(1)));
+        const letter = symUpper === 'LIT' ? 'L' : symUpper.slice(0, 2);
+        const bgCls = coin.fallbackBg || 'bg-sky-500/80';
+        const onErr = "const q=JSON.parse(this.dataset.fallbacks||'[]');if(q.length){this.src=q.shift();this.dataset.fallbacks=JSON.stringify(q);}else{this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.classList.remove('hidden');}";
+        return `<img src="${escapeHtml(firstUrl)}" alt="${escapeHtml(coin.symbol)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-contain rounded-full ${extraCls}" data-fallbacks="${restJson}" onerror="${escapeHtml(onErr)}" /><span class="hidden w-full h-full ${bgCls} flex items-center justify-center rounded-full text-white">${escapeHtml(letter)}</span>`;
+      }
+
+      async function ensureCryptoMetaCache(force = false) {
+        if (cryptoMetaLoading) return false;
+        if (!force && cryptoMetaCache.ts && (Date.now() - cryptoMetaCache.ts) < CRYPTO_META_TTL_MS && Object.keys(cryptoMetaCache.map || {}).length > 100) {
+          return true;
+        }
+        cryptoMetaLoading = true;
+        try {
+          const map = Object.assign({}, cryptoMetaCache.map || {});
+          const fetchPage = async (page) => {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 9000);
+            const res = await fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=250&page=${page}`, { signal: ctrl.signal });
+            clearTimeout(timer);
+            if (!res.ok) return null;
+            const json = await res.json();
+            return Array.isArray(json) ? json : null;
+          };
+          const p1 = await fetchPage(1);
+          const p2 = p1 ? await fetchPage(2).catch(() => null) : null;
+          const allRows = [...(p1 || []), ...(p2 || [])];
+          if (allRows.length > 0) {
+            allRows.forEach(item => {
+              if (!item || !item.symbol) return;
+              const key = String(item.symbol).toLowerCase();
+              const mc = Number(item.market_cap) || 0;
+              const prev = map[key];
+              // Always keep the record with the highest market_cap to avoid small-token symbol collisions
+              if (!prev || mc > (prev.market_cap || 0)) {
+                map[key] = {
+                  market_cap: mc,
+                  image: item.image || (prev ? prev.image : ''),
+                  name: item.name || (prev ? prev.name : ''),
+                  id: item.id || (prev ? prev.id : '')
+                };
+              }
+            });
+            cryptoMetaCache = { ts: Date.now(), map };
+            safeSetStorage(STORAGE_KEY_CRYPTO_META, cryptoMetaCache);
+            // Refresh Market Radar view in place if visible
+            const host = document.getElementById('cryptoWatchlistSection');
+            if (host && watchlistSubView === 'radar' && !state.onlyBookmarks && state.activeTab === 'watchlist') {
+              host.dataset.wlSig = '';
+              renderCryptoWatchlist();
+            }
+            return true;
+          }
+        } catch (_e) {
+        } finally {
+          cryptoMetaLoading = false;
+        }
+        return false;
+      }
       const RADAR_STABLES = new Set(['USDC','FDUSD','TUSD','USDP','DAI','EUR','BUSD','USDE','RLUSD','XUSD','USDT','WBTC','PAXG','AEUR','USTC','USDD','PYUSD','BFUSD','USD1','USDS']);
       const RADAR_LEVERAGED_RE = /^(BTC|ETH|BNB|ADA|SOL|XRP|DOT|LINK|LTC|EOS|TRX|BCH|UNI|AAVE|SUSHI|SXP|1INCH|FIL|XTZ|DOGE|MATIC|AVAX|NEAR|ATOM)(UP|DOWN|BULL|BEAR)$/;
       const RADAR_FILTER_META = [
@@ -4115,6 +4195,7 @@
         radarLoading = true;
         radarError = '';
         renderCryptoWatchlist();
+        ensureCryptoMetaCache(force);
 
         const binanceEndpoints = [
           'https://data-api.binance.vision/api/v3/ticker/24hr',
@@ -4192,6 +4273,7 @@
                   price: Number(item.current_price) || 0,
                   change24h: Number(item.price_change_percentage_24h) || 0,
                   quoteVolume: Number(item.total_volume) || 0,
+                  marketCap: Number(item.market_cap) || 0,
                   tradeCount: 0,
                   image: item.image || `https://assets.coincap.io/assets/icons/${base.toLowerCase()}@2x.png`,
                   fallbackBg: RADAR_BG_COLORS[(base.charCodeAt(0) || 0) % RADAR_BG_COLORS.length]
@@ -4316,8 +4398,10 @@
                     const isPos = c.change24h >= 0;
                     const pctText = `${isPos ? '+' : ''}${c.change24h.toFixed(2)}%`;
                     const pctCls = isPos ? 'wl-pos' : 'wl-neg';
-                    const letter = c.symbol.slice(0, 2);
-                    const iconHtml = `<img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.symbol)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-contain rounded-full" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.classList.remove('hidden');" /><span class="hidden w-full h-full ${c.fallbackBg} flex items-center justify-center rounded-full text-white">${escapeHtml(letter)}</span>`;
+                    const meta = getCoinMetaBySymbol(c.symbol);
+                    const mcapVal = (meta && meta.market_cap > 0) ? meta.market_cap : (c.marketCap > 0 ? c.marketCap : 0);
+                    const mcapText = mcapVal > 0 ? formatRadarVolume(mcapVal) : '—';
+                    const iconHtml = buildSmartLogoImgHtml(c);
                     return `
                       <div class="radar-card flex items-center justify-between gap-2.5" role="button" tabindex="0" data-radar-id="${escapeHtml(c.id)}" dir="ltr" lang="en">
                         <div class="flex items-center gap-2.5 min-w-0">
@@ -4326,7 +4410,7 @@
                           </div>
                           <div class="min-w-0">
                             <div class="wl-symbol truncate">${escapeHtml(c.symbol)}</div>
-                            <div class="text-[10px] font-semibold text-slate-400 tabular-nums mt-0.5">Vol ${escapeHtml(formatRadarVolume(c.quoteVolume))}</div>
+                            <div class="text-[10px] font-semibold text-slate-400 tabular-nums mt-0.5 whitespace-nowrap" dir="ltr">MCap ${escapeHtml(mcapText)} • Vol ${escapeHtml(formatRadarVolume(c.quoteVolume))}</div>
                           </div>
                         </div>
                         <div class="flex flex-col items-end shrink-0">
