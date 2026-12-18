@@ -1455,7 +1455,7 @@
       <div id="wlChartLoading" class="hidden absolute inset-0 flex items-center justify-center bg-transparent pointer-events-none">
         <span class="w-6 h-6 border-2 border-sky-400/30 border-t-sky-400 rounded-full animate-spin"></span>
       </div>
-      <div id="wlChartNotice" class="hidden absolute bottom-2 left-4 right-4 text-center text-[10.5px] font-semibold text-slate-400 pointer-events-none"></div>
+      <div id="wlChartNotice" dir="rtl" class="hidden absolute bottom-2 left-4 right-4 text-center text-[10.5px] font-semibold text-slate-400 pointer-events-none"></div>
     </div>
 
     <!-- Mode Toggle Row (Candlestick <-> Line/Area) -->
@@ -3162,6 +3162,174 @@
         }
       }
 
+      const WL_SPOT_SYMBOL_MAP = {
+        'bitcoin': 'BTC',
+        'ethereum': 'ETH',
+        'solana': 'SOL',
+        'polygon-ecosystem-token': 'POL',
+        'cardano': 'ADA',
+        'near': 'NEAR',
+        'sei-network': 'SEI',
+        'polkadot': 'DOT',
+        'the-open-network': 'TON', // GRAM -> TONUSDT
+        'algorand': 'ALGO',
+        'binancecoin': 'BNB',
+        'just': 'JST',
+        'avalanche-2': 'AVAX',
+        'litecoin': 'LTC',
+        'the-graph': 'GRT'
+      };
+      const WL_BINANCE_CFG = {
+        '1D':  { interval: '15m', limit: 96 },
+        '1W':  { interval: '2h',  limit: 84 },
+        '1M':  { interval: '8h',  limit: 90 },
+        '3M':  { interval: '1d',  limit: 90 },
+        '1Y':  { interval: '3d',  limit: 122 },
+        'All': { interval: '1M',  limit: 120 }
+      };
+      const WL_OKX_CFG = {
+        '1D':  { bar: '15m', limit: 96 },
+        '1W':  { bar: '2H',  limit: 84 },
+        '1M':  { bar: '1D',  limit: 30 },
+        '3M':  { bar: '1D',  limit: 90 },
+        '1Y':  { bar: '1W',  limit: 52 },
+        'All': { bar: '1M',  limit: 120 }
+      };
+      function getWlChartCacheTtl(tf) {
+        if (tf === '1D') return 2 * 60 * 1000;
+        if (tf === '1W' || tf === '1M') return 10 * 60 * 1000;
+        return 60 * 60 * 1000; // 3M, 1Y, All
+      }
+      function setWlNotice(msgHtml) {
+        if (!wlChartNotice) return;
+        wlChartNotice.setAttribute('dir', 'rtl');
+        if (!msgHtml) {
+          wlChartNotice.classList.add('hidden');
+          wlChartNotice.innerHTML = '';
+        } else {
+          wlChartNotice.innerHTML = msgHtml;
+          wlChartNotice.classList.remove('hidden');
+        }
+      }
+      function resetWlHeaderDeltaForLoading() {
+        if (wlChartDelta) {
+          wlChartDelta.className = 'text-[13px] font-bold tabular-nums text-slate-400';
+          wlChartDelta.textContent = '--';
+        }
+        if (wlChartScrubInfo) wlChartScrubInfo.textContent = '';
+      }
+
+      async function fetchWlFromBinance(spotSym, tf, signal) {
+        const cfg = WL_BINANCE_CFG[tf] || WL_BINANCE_CFG['1D'];
+        const pair = `${spotSym}USDT`;
+        const qs = `symbol=${encodeURIComponent(pair)}&interval=${cfg.interval}&limit=${cfg.limit}`;
+        const urls = [
+          `https://data-api.binance.vision/api/v3/klines?${qs}`,
+          `https://api.binance.com/api/v3/klines?${qs}`
+        ];
+        for (const url of urls) {
+          try {
+            const r = await fetch(url, { signal });
+            if (!r.ok) continue;
+            const rows = await r.json();
+            if (Array.isArray(rows) && rows.length >= 4) {
+              const series = rows.map(k => [Number(k[0]), Number(k[1]), Number(k[2]), Number(k[3]), Number(k[4])])
+                .filter(p => Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[4]));
+              if (series.length >= 4) return { series, isCandle: true, sourceLabel: 'Binance • OHLC' };
+            }
+          } catch (_e) {
+            if (signal && signal.aborted) throw _e;
+          }
+        }
+        return null;
+      }
+
+      async function fetchWlFromOkx(spotSym, tf, signal) {
+        const cfg = WL_OKX_CFG[tf] || WL_OKX_CFG['1D'];
+        const instId = `${spotSym}-USDT`;
+        const url = `https://www.okx.com/api/v5/market/candles?instId=${encodeURIComponent(instId)}&bar=${cfg.bar}&limit=${cfg.limit}`;
+        try {
+          const r = await fetch(url, { signal });
+          if (!r.ok) return null;
+          const json = await r.json();
+          const rows = json && Array.isArray(json.data) ? json.data : [];
+          if (rows.length >= 4) {
+            // OKX returns newest-first -> reverse to ascending chronological order
+            const series = rows.slice().reverse()
+              .map(k => [Number(k[0]), Number(k[1]), Number(k[2]), Number(k[3]), Number(k[4])])
+              .filter(p => Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[4]));
+            if (series.length >= 4) return { series, isCandle: true, sourceLabel: 'OKX • OHLC' };
+          }
+        } catch (_e) {
+          if (signal && signal.aborted) throw _e;
+        }
+        return null;
+      }
+
+      async function fetchWlFromCryptoCompare(spotSym, tf, signal) {
+        let url = '';
+        if (tf === '1D') {
+          url = `https://min-api.cryptocompare.com/data/v2/histominute?fsym=${encodeURIComponent(spotSym)}&tsym=USD&limit=96&aggregate=15`;
+        } else if (tf === '1W') {
+          url = `https://min-api.cryptocompare.com/data/v2/histohour?fsym=${encodeURIComponent(spotSym)}&tsym=USD&limit=84&aggregate=2`;
+        } else if (tf === '1M') {
+          url = `https://min-api.cryptocompare.com/data/v2/histoday?fsym=${encodeURIComponent(spotSym)}&tsym=USD&limit=30`;
+        } else if (tf === '3M') {
+          url = `https://min-api.cryptocompare.com/data/v2/histoday?fsym=${encodeURIComponent(spotSym)}&tsym=USD&limit=90`;
+        } else if (tf === '1Y') {
+          url = `https://min-api.cryptocompare.com/data/v2/histoday?fsym=${encodeURIComponent(spotSym)}&tsym=USD&limit=122&aggregate=3`;
+        } else {
+          url = `https://min-api.cryptocompare.com/data/v2/histoday?fsym=${encodeURIComponent(spotSym)}&tsym=USD&allData=true`;
+        }
+        try {
+          const r = await fetch(url, { signal });
+          if (!r.ok) return null;
+          const json = await r.json();
+          const raw = json && json.Data && Array.isArray(json.Data.Data) ? json.Data.Data : [];
+          const valid = raw.filter(d => d && Number(d.close) > 0 && Number(d.open) > 0);
+          if (valid.length >= 4) {
+            let trimmed = valid;
+            if (tf === 'All' && valid.length > 120) {
+              const stride = Math.max(1, Math.floor(valid.length / 110));
+              trimmed = valid.filter((_, i) => i % stride === 0 || i === valid.length - 1);
+            }
+            const series = trimmed.map(d => [Number(d.time) * 1000, Number(d.open), Number(d.high), Number(d.low), Number(d.close)]);
+            return { series, isCandle: true, sourceLabel: 'CryptoCompare • OHLC' };
+          }
+        } catch (_e) {
+          if (signal && signal.aborted) throw _e;
+        }
+        return null;
+      }
+
+      async function fetchWlFromCoinGecko(coinId, tf, mode, signal) {
+        const reqDays = WL_TF_DAYS[tf] || '1';
+        const cgDays = reqDays === 'max' ? '365' : reqDays;
+        if (mode === 'candle') {
+          try {
+            const r = await fetch(`https://api.coingecko.com/api/v3/coins/${encodeURIComponent(coinId)}/ohlc?vs_currency=usd&days=${cgDays}`, { signal });
+            if (r.ok) {
+              const json = await r.json();
+              if (Array.isArray(json) && json.length >= 4) {
+                return { series: json, isCandle: true, sourceLabel: 'CoinGecko • OHLC' };
+              }
+            }
+          } catch (_e) {
+            if (signal && signal.aborted) throw _e;
+          }
+        }
+        const r2 = await fetch(`https://api.coingecko.com/api/v3/coins/${encodeURIComponent(coinId)}/market_chart?vs_currency=usd&days=${cgDays}`, { signal });
+        if (!r2.ok) return null;
+        const json2 = await r2.json();
+        if (Array.isArray(json2.prices) && json2.prices.length >= 2) {
+          const raw = json2.prices;
+          const stride = Math.max(1, Math.floor(raw.length / 110));
+          const series = raw.filter((_, idx) => idx % stride === 0 || idx === raw.length - 1);
+          return { series, isCandle: false, sourceLabel: 'CoinGecko' };
+        }
+        return null;
+      }
+
       async function loadWatchlistChartData(coinId, tf) {
         if (wlChartAbortCtrl) {
           try { wlChartAbortCtrl.abort(); } catch (_e) {}
@@ -3170,15 +3338,16 @@
         const reqId = ++wlChartReqCounter;
         wlChartState.activeReqId = reqId;
         wlChartState.series = [];
-        clearWlChartCanvas();
         wlChartState.scrubIndex = -1;
         clearWlChartCanvas();
+        resetWlHeaderDeltaForLoading();
+        setWlNotice('');
 
         const mode = wlChartState.mode;
-        const reqDays = WL_TF_DAYS[tf] || '1';
         const cacheKey = `${coinId}:${tf}:${mode}`;
         const cached = readWlChartCache(cacheKey);
         const tfLabel = tf === '1D' ? '' : tf;
+        const ttlMs = getWlChartCacheTtl(tf);
 
         if (cached && cached.coinId === coinId && Array.isArray(cached.series) && cached.series.length) {
           wlChartState.series = cached.series;
@@ -3186,72 +3355,63 @@
           const refP = cached.series[0][1];
           const lastP = wlChartState.isCandleData ? cached.series[cached.series.length - 1][4] : cached.series[cached.series.length - 1][1];
           updateWlHeaderDelta(wlChartState.basePrice || lastP, refP, tfLabel);
-          if (wlChartSourceHint) wlChartSourceHint.textContent = wlChartState.isCandleData ? 'CoinGecko OHLC' : 'CoinGecko Market Chart';
+          if (wlChartSourceHint) wlChartSourceHint.textContent = cached.sourceLabel || (wlChartState.isCandleData ? 'Binance • OHLC' : 'Chart');
           drawWlChart();
           if (wlChartLoading) wlChartLoading.classList.add('hidden');
-          if (Date.now() - (cached.ts || 0) < WL_CHART_CACHE_TTL_MS) return;
+          if (Date.now() - (cached.ts || 0) < ttlMs) return;
         }
 
         if (wlChartLoading) wlChartLoading.classList.remove('hidden');
         const ctrl = new AbortController();
         wlChartAbortCtrl = ctrl;
-        const timer = setTimeout(() => { try { ctrl.abort(); } catch (_e) {} }, 8000);
+        const timer = setTimeout(() => { try { ctrl.abort(); } catch (_e) {} }, 12000);
 
         try {
-          let series = [];
-          let isCandle = false;
-          if (mode === 'candle') {
-            const ohlcDays = reqDays === 'max' ? '365' : reqDays;
-            try {
-              const r = await fetch(`https://api.coingecko.com/api/v3/coins/${encodeURIComponent(coinId)}/ohlc?vs_currency=usd&days=${ohlcDays}`, { signal: ctrl.signal });
-              if (r.ok) {
-                const json = await r.json();
-                if (Array.isArray(json) && json.length >= 4) {
-                  series = json;
-                  isCandle = true;
-                }
-              }
-            } catch (_e) {}
-          }
-
-          if (reqId !== wlChartState.activeReqId || wlChartState.coinId !== coinId) return;
-
-          if (!series.length) {
-            const mcDays = reqDays === 'max' ? '365' : reqDays;
-            const r2 = await fetch(`https://api.coingecko.com/api/v3/coins/${encodeURIComponent(coinId)}/market_chart?vs_currency=usd&days=${mcDays}`, { signal: ctrl.signal });
-            if (!r2.ok) throw new Error(`HTTP ${r2.status}`);
-            const json2 = await r2.json();
-            if (Array.isArray(json2.prices) && json2.prices.length >= 2) {
-              const raw = json2.prices;
-              const stride = Math.max(1, Math.floor(raw.length / 110));
-              series = raw.filter((_, idx) => idx % stride === 0 || idx === raw.length - 1);
-              isCandle = false;
+          const spotSym = WL_SPOT_SYMBOL_MAP[coinId] || '';
+          let res = null;
+          if (spotSym) {
+            res = await fetchWlFromBinance(spotSym, tf, ctrl.signal);
+            if (!res && reqId === wlChartState.activeReqId) {
+              res = await fetchWlFromOkx(spotSym, tf, ctrl.signal);
+            }
+            if (!res && reqId === wlChartState.activeReqId) {
+              res = await fetchWlFromCryptoCompare(spotSym, tf, ctrl.signal);
             }
           }
-
-          if (!series.length) throw new Error('داده‌ای دریافت نشد');
-          if (reqId !== wlChartState.activeReqId || wlChartState.coinId !== coinId || wlChartState.tf !== tf) return;
-
-          wlChartState.series = series;
-          wlChartState.isCandleData = isCandle;
-          wlChartState.scrubIndex = -1;
-          writeWlChartCache(cacheKey, { ts: Date.now(), coinId, series, isCandleData: isCandle });
-          const refP = series[0][1];
-          const lastP = isCandle ? series[series.length - 1][4] : series[series.length - 1][1];
-          updateWlHeaderDelta(wlChartState.basePrice || lastP, refP, tfLabel);
-          if (wlChartSourceHint) {
-            wlChartSourceHint.textContent = isCandle ? 'CoinGecko OHLC' : 'CoinGecko Market Chart';
+          if (!res && reqId === wlChartState.activeReqId) {
+            res = await fetchWlFromCoinGecko(coinId, tf, mode, ctrl.signal);
           }
-          if (wlChartNotice && mode === 'candle' && !isCandle) {
-            wlChartNotice.textContent = 'نمودار کندلی برای این بازه در دسترس نبود؛ حالت خطی نمایش داده شد.';
-            wlChartNotice.classList.remove('hidden');
+
+          if (reqId !== wlChartState.activeReqId || wlChartState.coinId !== coinId || wlChartState.tf !== tf) return;
+          if (!res || !Array.isArray(res.series) || !res.series.length) {
+            throw new Error('no_data');
+          }
+
+          wlChartState.series = res.series;
+          wlChartState.isCandleData = !!res.isCandle;
+          wlChartState.scrubIndex = -1;
+          writeWlChartCache(cacheKey, {
+            ts: Date.now(),
+            coinId,
+            series: res.series,
+            isCandleData: !!res.isCandle,
+            sourceLabel: res.sourceLabel
+          });
+          const refP = res.series[0][1];
+          const lastP = res.isCandle ? res.series[res.series.length - 1][4] : res.series[res.series.length - 1][1];
+          updateWlHeaderDelta(wlChartState.basePrice || lastP, refP, tfLabel);
+          if (wlChartSourceHint) wlChartSourceHint.textContent = res.sourceLabel;
+          if (mode === 'candle' && !res.isCandle) {
+            setWlNotice('نمودار کندلی برای این بازه در دسترس نبود؛ حالت خطی نمایش داده شد.');
+          } else {
+            setWlNotice('');
           }
           drawWlChart();
         } catch (_err) {
           if (reqId !== wlChartState.activeReqId || wlChartState.coinId !== coinId) return;
-          if (!wlChartState.series.length && wlChartNotice) {
-            wlChartNotice.textContent = 'محدودیت موقت CoinGecko؛ کمی بعد دوباره تلاش کنید.';
-            wlChartNotice.classList.remove('hidden');
+          if (!wlChartState.series.length) {
+            resetWlHeaderDeltaForLoading();
+            setWlNotice('دریافت داده نمودار ممکن نشد؛ کمی بعد دوباره تلاش کنید.');
           }
         } finally {
           clearTimeout(timer);
@@ -3283,8 +3443,8 @@
           const primaryImg = coin.image || capFallback;
           wlChartLogo.innerHTML = `<img src="${escapeHtml(primaryImg)}" alt="${escapeHtml(coin.symbol)}" referrerpolicy="no-referrer" class="w-full h-full object-contain rounded-full" data-fb="${escapeHtml(capFallback)}" onerror="if(!this.dataset.triedFb){this.dataset.triedFb='1';this.src=this.dataset.fb;}else{this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.classList.remove('hidden');}" /><span class="hidden w-full h-full ${coin.fallbackBg} flex items-center justify-center rounded-full">${escapeHtml(fallbackLetter)}</span>`;
         }
-        const approxRef = coin.price / (1 + (coin.change24h || 0) / 100);
-        updateWlHeaderDelta(coin.price, approxRef, '');
+        resetWlHeaderDeltaForLoading();
+        if (wlChartPrice) wlChartPrice.textContent = formatChartPricePrecise(coin.price);
         if (wlChartScrubInfo) wlChartScrubInfo.textContent = '';
 
         if (wlTimeframeRow) {
