@@ -259,13 +259,25 @@
       direction: ltr;
       unicode-bidi: isolate;
       display: inline-block;
-      font-feature-settings: "locl" 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Vazirmatn', sans-serif;
+      font-feature-settings: "ss01" 0, "locl" 0 !important;
+      font-variant-numeric: lining-nums tabular-nums;
     }
     .ltr-phrase {
       direction: ltr;
       unicode-bidi: isolate;
       display: inline;
-      font-feature-settings: "locl" 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Vazirmatn', sans-serif;
+      font-feature-settings: "ss01" 0, "locl" 0 !important;
+      font-variant-numeric: lining-nums;
+    }
+    [dir="ltr"],
+    [lang="en"],
+    h3[dir="ltr"],
+    p[dir="ltr"] {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Vazirmatn', sans-serif;
+      font-feature-settings: "ss01" 0, "locl" 0 !important;
+      font-variant-numeric: lining-nums;
     }
 
     .bottom-nav-spacer {
@@ -6203,6 +6215,182 @@ Summary: ${srcSummary}`;
         }
       }
 
+      let _isBatchTranslating = false;
+      let _lastBatchErrorBanner = '';
+
+      function isCardUntranslatedEnglish(item) {
+        if (!item) return false;
+        const tag = String(item.tag || '');
+        if (/ترجمه AI|تحلیل AI/.test(tag)) return false;
+        if (item.originalTitle && !isMostlyEnglishText(item.title || '')) return false;
+        if (/انگلیسی|ترجمه سریع/.test(tag)) return true;
+        return isMostlyEnglishText(item.title || '') || isMostlyEnglishText(item.summary || '');
+      }
+
+      async function callGeminiBatchTranslate(apiKey, batchItems) {
+        const compactPayload = batchItems.map((it, idx) => ({
+          id: String(idx),
+          source: String(it.source || 'News'),
+          title: String(it.originalTitle || it.title || '').slice(0, 260),
+          summary: String(it.originalSummary || it.summary || '').slice(0, 420)
+        }));
+
+        const promptText = `You are a senior Persian financial, crypto, and tech journalist at a top-tier newsroom.
+Translate ALL ${compactPayload.length} English news items in the JSON array below into natural, idiomatic, journalistic Persian. NEVER produce robotic or word-for-word machine translation.
+
+Strict Terminology & Style Glossary:
+- "Block" or "Jack Dorsey's Block" (the fintech company) -> «شرکت بلاک» or «شرکت بلاک جک دورسی» (NEVER «بلوک»!)
+- "The Block" (the media outlet) -> keep as "The Block"
+- "CryptoSlate" -> «کریپتواسلیت»
+- "DOJ" -> «وزارت دادگستری آمریکا»
+- "CEO" -> «مدیرعامل» (NEVER leave raw "CEO" in Persian prose)
+- Dollar/currency amounts like "$964 million" or "$8 billion" -> natural Persian «۹۶۴ میلیون دلار» / «۸ میلیارد دلار» (NEVER «میلیون $964»!)
+- Keep crypto tickers ($BTC, $ETH, $SOL, stETH, wstETH), standard acronyms (ETF, DeFi, RWA, AI, CPI, FOMC, SEC, ECB, BoE, BoJ, EU, FBI), and @handles clean in English.
+
+Return ONLY a valid JSON array with EXACTLY the same length (${compactPayload.length}), where each element has:
+- "id": exact matching string id from the input
+- "title": crisp, engaging journalistic Persian headline
+- "summary": 2 smooth, accurate Persian sentences summarizing the core news
+
+Input JSON Array:
+${JSON.stringify(compactPayload)}`;
+
+        const { data, model } = await callGeminiModelChain(apiKey, () => ({
+          contents: [{ parts: [{ text: promptText }] }],
+          generationConfig: { responseMimeType: 'application/json', temperature: 0.2 }
+        }));
+
+        const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+        const rawText = parts.map(p => p.text || '').join('').trim();
+        if (!rawText) throw new Error('پاسخ خالی از Gemini');
+
+        // Parse JSON array robustly (strip code fences if present)
+        let cleaned = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+        let parsed = null;
+        try {
+          parsed = JSON.parse(cleaned);
+        } catch (e) {
+          const arrMatch = cleaned.match(/\[[\s\S]*\]/);
+          if (arrMatch) parsed = JSON.parse(arrMatch[0]);
+        }
+        if (parsed && !Array.isArray(parsed) && Array.isArray(parsed.items)) {
+          parsed = parsed.items;
+        }
+        if (!Array.isArray(parsed)) {
+          throw new Error('ساختار خروجی آرایه JSON نامعتبر بود');
+        }
+        return { rows: parsed, model };
+      }
+
+      async function batchTranslateCards(targetCards, { batchSize = 9, maxItems = 36, silentErrors = false } = {}) {
+        if (_isBatchTranslating) return { translated: 0, error: '' };
+        const shouldTranslate = !rssAutoTranslateToggle || rssAutoTranslateToggle.checked;
+        const apiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
+        if (!shouldTranslate || apiKey.length <= 8) {
+          return { translated: 0, error: apiKey.length <= 8 ? 'کلید Gemini API ثبت نشده است' : '' };
+        }
+        if (Date.now() < _geminiBackoffUntil) {
+          return { translated: 0, error: 'محدودیت موقت نرخ Gemini (۴۲۹)؛ کمی بعد تلاش کنید' };
+        }
+
+        // Deduplicate & sort strictly newest-first by publishedAt
+        const seenIds = new Set();
+        const queue = targetCards
+          .filter(it => {
+            if (!it || !it.id || seenIds.has(it.id)) return false;
+            if (!isCardUntranslatedEnglish(it)) return false;
+            seenIds.add(it.id);
+            return true;
+          })
+          .sort((a, b) => {
+            const ta = Date.parse(a.publishedAt || '') || 0;
+            const tb = Date.parse(b.publishedAt || '') || 0;
+            return tb - ta;
+          })
+          .slice(0, maxItems);
+
+        if (queue.length === 0) return { translated: 0, error: '' };
+
+        _isBatchTranslating = true;
+        let totalTranslated = 0;
+        let lastErr = '';
+
+        try {
+          for (let start = 0; start < queue.length; start += batchSize) {
+            const chunk = queue.slice(start, start + batchSize);
+            if (start > 0) await sleep(3500);
+
+            let result = null;
+            for (let attempt = 0; attempt < 2; attempt++) {
+              try {
+                result = await callGeminiBatchTranslate(apiKey, chunk);
+                break;
+              } catch (err) {
+                const msg = String((err && err.message) || 'خطای ناشناخته Gemini');
+                lastErr = msg;
+                if (/429|quota|rate/i.test(msg)) {
+                  if (attempt === 0) {
+                    // Smart single retry after 12s on HTTP 429
+                    await sleep(12000);
+                    continue;
+                  }
+                  _geminiBackoffUntil = Date.now() + 45000;
+                }
+                break;
+              }
+            }
+
+            if (!result || !Array.isArray(result.rows)) {
+              if (!silentErrors && lastErr) {
+                _lastBatchErrorBanner = lastErr;
+                showToast(`خطا در ترجمه دسته‌ای Gemini: ${lastErr.slice(0, 65)}`, 'error');
+              }
+              break;
+            }
+
+            let chunkUpdated = 0;
+            result.rows.forEach((row, rIdx) => {
+              if (!row || !row.title) return;
+              const idx = (row.id !== undefined && /^\d+$/.test(String(row.id))) ? Number(row.id) : rIdx;
+              const origCard = chunk[idx];
+              if (!origCard) return;
+              const liveCard = state.items.find(it => it.id === origCard.id);
+              if (!liveCard) return;
+
+              const rawTitle = liveCard.originalTitle || liveCard.title || '';
+              const rawSummary = liveCard.originalSummary || liveCard.summary || '';
+              const prefixTag = String(liveCard.tag || '').replace(/\s*•\s*(انگلیسی|ترجمه سریع|تحلیل AI|ترجمه AI)\s*$/i, '').trim() || detectSubTopicTag(liveCard.category, `${rawTitle} ${rawSummary}`, liveCard.source);
+
+              liveCard.originalTitle = rawTitle;
+              liveCard.originalSummary = rawSummary;
+              liveCard.title = String(row.title).trim();
+              if (row.summary && String(row.summary).trim()) {
+                liveCard.summary = String(row.summary).trim();
+              }
+              liveCard.tag = `${prefixTag} • ترجمه AI`;
+              chunkUpdated++;
+              totalTranslated++;
+            });
+
+            if (chunkUpdated > 0) {
+              _lastBatchErrorBanner = '';
+              persistItems();
+              renderFeed();
+            }
+          }
+          return { translated: totalTranslated, error: lastErr };
+        } finally {
+          _isBatchTranslating = false;
+        }
+      }
+
+      function scheduleAutoBatchTranslateCache() {
+        const untranslated = state.items.filter(it => isCardUntranslatedEnglish(it));
+        if (untranslated.length > 0) {
+          batchTranslateCards(untranslated, { batchSize: 9, maxItems: 27, silentErrors: true });
+        }
+      }
+
       let _geminiBackoffUntil = 0;
       let _lastGeminiErrorMsg = '';
 
@@ -6731,34 +6919,9 @@ Summary: ${srcSummary}`;
             }
           }
 
-          // Background sequential Gemini translation (never blocks completion)
+          // Background BATCH Gemini translation (never blocks completion)
           if (addedEntries.length > 0 && useGemini && !silent) {
-            (async () => {
-              for (let k = 0; k < Math.min(addedEntries.length, 15); k++) {
-                const { card, acc, rawTitle, rawSummary, cleanDesc } = addedEntries[k];
-                if (k > 0) await sleep(350);
-                const tr = await translateItemSequentially({
-                  rawTitle,
-                  rawSummary,
-                  cleanDesc,
-                  sourceLabel: acc.label,
-                  useGemini: true,
-                  geminiKey,
-                  shouldTranslate: true,
-                  prefixTag: acc.topic
-                });
-                const target = state.items.find(it => it.id === card.id);
-                if (target && tr.wasTranslated) {
-                  target.title = tr.finalTitle;
-                  target.summary = tr.finalSummary;
-                  target.tag = tr.tagLabel;
-                  target.originalTitle = rawTitle;
-                  target.originalSummary = rawSummary;
-                  persistItems();
-                  renderFeed();
-                }
-              }
-            })();
+            batchTranslateCards(addedEntries.map(e => e.card), { batchSize: 9, maxItems: 27, silentErrors: false });
           }
 
           setSourcePillStatus('twitter_all', addedEntries.length > 0 || failedCount < total ? 'ok' : 'warn');
@@ -7116,48 +7279,23 @@ Summary: ${srcSummary}`;
             showToast('اتصال به فیدهای زنده ممکن نشد؛ بعداً تلاش کنید', 'error');
           }
 
-          // 4) Non-blocking background Gemini translation queue (articles are ALREADY visible!)
+          // 4) Non-blocking background BATCH Gemini translation (8-10 items per single API call, newest-first)
           if (useGemini) {
-            const twEntries = (twOutcomeResult && Array.isArray(twOutcomeResult.addedEntries))
-              ? twOutcomeResult.addedEntries.map(e => ({
-                  card: e.card,
-                  sourceLabel: e.acc.label,
-                  rawTitle: e.rawTitle,
-                  rawSummary: e.rawSummary,
-                  cleanDesc: e.cleanDesc,
-                  prefixTag: e.acc.topic
-                }))
+            const twCards = (twOutcomeResult && Array.isArray(twOutcomeResult.addedEntries))
+              ? twOutcomeResult.addedEntries.map(e => e.card)
               : [];
-            const toTranslate = [...createdEntries.slice(0, 18), ...twEntries.slice(0, 10)];
-            if (toTranslate.length > 0) {
-              (async () => {
-                for (let i = 0; i < toTranslate.length; i++) {
-                  const { card, sourceLabel, rawTitle, rawSummary, cleanDesc, prefixTag } = toTranslate[i];
-                  if (i > 0) await sleep(350);
-                  const tr = await translateItemSequentially({
-                    rawTitle,
-                    rawSummary,
-                    cleanDesc,
-                    sourceLabel,
-                    useGemini: true,
-                    geminiKey,
-                    shouldTranslate: true,
-                    prefixTag
-                  });
-                  const target = state.items.find(it => it.id === card.id);
-                  if (target && tr.wasTranslated) {
-                    target.title = tr.finalTitle;
-                    target.summary = tr.finalSummary;
-                    target.tag = tr.tagLabel;
-                    target.originalTitle = rawTitle;
-                    target.originalSummary = rawSummary;
-                    translatedCount++;
-                    persistItems();
-                    renderFeed();
-                  }
+            const freshAndCachedUntranslated = [
+              ...newCards,
+              ...twCards,
+              ...state.items.filter(it => isCardUntranslatedEnglish(it))
+            ];
+            batchTranslateCards(freshAndCachedUntranslated, { batchSize: 9, maxItems: 36, silentErrors: false })
+              .then(res => {
+                if (res && res.translated > 0) {
+                  translatedCount += res.translated;
+                  if (statsText) statsText.textContent = `${toPersianDigits(newCards.length)} جدید • ${toPersianDigits(translatedCount)} ترجمه`;
                 }
-              })();
-            }
+              });
           }
         } catch (err) {
           showToast('خطا در بروزرسانی فیدهای زنده', 'error');
@@ -7297,6 +7435,7 @@ Summary: ${srcSummary}`;
       fetchCryptoWatchlist(false);
       fetchSupabasePosts();
       fetchSharedNewsJson();
+      setTimeout(() => { scheduleAutoBatchTranslateCache(); }, 1200);
     })();
   </script>
 </body>
