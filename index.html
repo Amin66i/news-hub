@@ -288,6 +288,62 @@
       padding-bottom: max(12px, calc(var(--safe-bottom) - 10px));
     }
 
+    /* On-Chain Glossary Liquid Glass Bottom Sheet */
+    .glossary-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(2, 6, 23, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .glossary-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .glossary-sheet {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      width: 100%;
+      max-width: 560px;
+      max-height: 84vh;
+      z-index: 95;
+      transform: translate(-50%, 104%);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      border-top-left-radius: 30px;
+      border-top-right-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-bottom: none;
+      background: rgba(15, 23, 42, 0.80);
+      backdrop-filter: blur(36px) saturate(210%);
+      -webkit-backdrop-filter: blur(36px) saturate(210%);
+      box-shadow: 0 -20px 55px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(var(--safe-bottom) + 18px);
+    }
+    .glossary-sheet.open {
+      transform: translate(-50%, 0);
+    }
+    body.theme-light .glossary-backdrop {
+      background: rgba(15, 23, 42, 0.28);
+    }
+    body.theme-light .glossary-sheet {
+      background: rgba(255, 255, 255, 0.84);
+      border-color: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 -18px 46px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    }
+    .onchain-term-link {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-decoration-color: rgba(56, 189, 248, 0.65);
+      text-underline-offset: 3px;
+    }
+
     /* Search-bar embedded refresh indicator (zero overlap with cards or links) */
     #searchInput.has-refresh-overlay::placeholder {
       color: transparent !important;
@@ -2850,6 +2906,8 @@
         onchainExpanded: true,
         analyzingIds: new Set(),
         analysisErrors: new Map(),
+        deepeningIds: new Set(),
+        deepenErrors: new Map(),
         analystGroup: 'all',
         expandedIds: new Set(),
         showOriginalIds: new Set(),
@@ -4022,6 +4080,7 @@
               <!-- Topic / Ticker Tag Strip -->
               <div class="mt-2.5 flex items-center gap-1.5 flex-wrap">
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/[0.08] text-sky-200 border border-white/10">${formatBidi(item.tag || catLabelMap[item.category] || 'خبر')}</span>
+                ${detectOnchainChipsForItem(item, 2).map(oc => `<button type="button" data-action="open-glossary" data-glossary-key="${oc.key}" class="ios-press px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 border border-sky-400/25 inline-flex items-center gap-1"><span class="ltr-inline onchain-term-link" lang="en">${escapeHtml(oc.chipLabel)}</span></button>`).join('')}
                 ${(item.isSupabase || isUuid(item.id)) ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/25 inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>زنده</span>` : ''}
                 ${item.isPinned ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/25 inline-flex items-center gap-1">📌 پین‌شده</span>` : ''}
                 ${state.onlyBookmarks ? `<span class="px-2 py-0.5 rounded-full text-[10px] bg-white/[0.05] text-slate-300 border border-white/10">${catLabelMap[item.category] || ''}</span>` : ''}
@@ -4129,6 +4188,8 @@
                     const deep = getCachedDeepAnalysis(item);
                     const isGeneratingDeep = state.analyzingIds.has(item.id);
                     const deepErr = state.analysisErrors.get(item.id) || '';
+                    const isDeepeningWeb = state.deepeningIds.has(item.id);
+                    const deepenErr = state.deepenErrors.get(item.id) || '';
                     return `
                       <div class="mt-3.5 pt-3.5 border-t border-white/10 space-y-3">
                         <div class="flex items-center justify-between gap-2">
@@ -4137,7 +4198,7 @@
                               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                             </svg>
                             <span>تحلیل جامع</span>
-                            ${deep && deep.isStructured ? `<span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300">${deep.grounded ? 'Gemini + Search' : 'Gemini AI'}</span>` : ''}
+                            ${deep && deep.isStructured ? (deep.grounded ? `<span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300">غنی‌شده با وب</span>` : `<span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300">Gemini AI</span>`) : ''}
                           </div>
                           ${!isGeneratingDeep ? `
                             <button type="button" data-action="retry-analysis" data-id="${escapeHtml(item.id)}" class="ios-press text-[10.5px] font-bold text-slate-400 hover:text-sky-300 inline-flex items-center gap-1">
@@ -4209,16 +4270,26 @@
                           </div>
                         ` : ''}
 
-                        ${item.link ? `
-                          <div class="pt-0.5">
-                            <a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-300 hover:text-sky-200">
+                        <div class="pt-1 flex items-center justify-between gap-2 flex-wrap">
+                          ${item.link ? `
+                            <a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-300 hover:text-sky-200 shrink-0">
                               <span>مشاهده منبع اصلی</span>
                               <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                               </svg>
                             </a>
+                          ` : '<span></span>'}
+                          <div class="flex items-center gap-2 min-w-0 justify-end">
+                            ${deepenErr ? `<span class="text-[10px] font-semibold text-amber-300 truncate max-w-[165px]" title="${escapeHtml(deepenErr)}">${escapeHtml(deepenErr)}</span>` : ''}
+                            ${(!isGeneratingDeep && deep && !deepErr) ? `
+                              <button type="button" data-action="deepen-web" data-id="${escapeHtml(item.id)}" ${isDeepeningWeb ? 'disabled' : ''} class="ios-press h-7 px-2.5 rounded-full bg-white/[0.06] hover:bg-emerald-500/15 border border-white/15 hover:border-emerald-400/35 text-[10.5px] font-bold ${deep.grounded ? 'text-emerald-300' : 'text-slate-300 hover:text-emerald-300'} inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap transition-colors">
+                                ${isDeepeningWeb
+                                  ? '<span class="w-3 h-3 border-2 border-emerald-300/30 border-t-emerald-300 rounded-full animate-spin"></span><span>در حال جست‌وجو...</span>'
+                                  : `<svg class="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" /></svg><span>${deep.grounded ? 'بروزرسانی با وب' : 'تعمیق با وب'}</span>`}
+                              </button>
+                            ` : ''}
                           </div>
-                        ` : ''}
+                        </div>
                       </div>
                     `;
                   })()}
@@ -4323,13 +4394,269 @@
         if (briefingAddPanel) briefingAddPanel.classList.toggle('hidden', !isBriefing);
       }
 
-      const ONCHAIN_INDICATORS = [
-        { key: 'mvrv', label: 'MVRV', regex: /\b(mvrv|realized\s*value|market\s*value\s*to\s*realized)\b/i },
-        { key: 'nupl', label: 'NUPL', regex: /\b(nupl|unrealized\s*profit|unrealized\s*loss|in\s*profit)\b/i },
-        { key: 'sopr', label: 'SOPR', regex: /\b(sopr|spent\s*output|profit\s*ratio|at\s*a\s*loss|realized\s*profit|realized\s*loss)\b/i },
-        { key: 'netflow', label: 'Exchange Netflow', regex: /\b(netflow|exchange\s*reserve|exchange\s*outflow|exchange\s*inflow|left\s*exchanges|deposits\s*on|reserve)\b/i },
-        { key: 'sthlth', label: 'STH / LTH Supply', regex: /\b(sth|lth|short-term\s*holder|long-term\s*holder|supply\s*in\s*profit|realized\s*price|on-chain)\b/i }
-      ];
+      const ONCHAIN_GLOSSARY = {
+        mvrv: {
+          key: 'mvrv',
+          label: 'MVRV',
+          chipLabel: 'MVRV',
+          subtitle: 'نسبت ارزش بازار به ارزش تحقق‌یافته (Market Value to Realized Value)',
+          showInTopStrip: true,
+          filterable: true,
+          regex: /\b(mvrv|market\s*value\s*to\s*realized)\b/i,
+          behavior: 'این شاخص می‌سنجد که دارندگان بیت‌کوین به‌طور میانگین روی چه میزان سود یا زیانِ تحقق‌نیافته (روی کاغذ) نشسته‌اند. فلسفه اصلی‌اش این است که بفهمیم قیمت فعلی بازار چقدر از میانگین قیمت خرید واقعی همه سکه‌ها روی شبکه فاصله گرفته و آیا انگیزه فروش و سیو سود در حال داغ‌شدن است یا بازار به نقطه تسلیم و کف ارزش‌گذاری نزدیک شده است.',
+          formula: 'MVRV حاصل تقسیم Market Cap (تعداد کل سکه‌ها × قیمت لحظه‌ای بازار) بر Realized Cap (مجموع ارزش هر سکه بر اساس قیمتی که آخرین‌بار در شبکه جابه‌جا شده) است. پس اگر MVRV برابر ۲.۰ باشد، یعنی ارزش بازار دقیقاً دو برابر بهای تمام‌شده میانگین شبکه است.',
+          zones: 'زیر ۱.۰ (ناحیه تسلیم و کف تاریخی): میانگین کل شبکه در ضرر است و معمولاً بهترین نواحی انباشت میان‌مدت/بلندمدت را می‌سازد. بین ۱.۰ تا ۲.۴ (متعادل/سالم): رشد طبیعی در چرخه صعودی بدون حباب شدید. بالای ۳.۰ تا ۳.۵ (ناحیه داغ): سودهای کاغذی بسیار بزرگ شده‌اند و احتمال توزیع سنگین توسط هولدرهای قدیمی بالا می‌رود.',
+          example: 'فرض کنید میانگین قیمت خرید کل سکه‌های در گردش (Realized Price) برابر ۴۰,۰۰۰ دلار باشد. اگر قیمت بیت‌کوین به ۱۰۰,۰۰۰ دلار برسد، MVRV برابر ۲.۵ است (۱۰۰ تقسیم بر ۴۰)؛ یعنی میانگین شبکه حدود ۱۵۰٪ در سود است. اگر قیمت به ۳۶,۰۰۰ دلار سقوط کند، MVRV به ۰.۹ می‌رسد (۱۰٪ ضرر میانگین شبکه).',
+          pitfalls: 'دام رایج این است که چون سکه‌های گم‌شده یا قفل‌شده در قیمت‌های بسیار پایین قدیمی ثبت شده‌اند، کف‌های MVRV در چرخه‌های جدیدتر همیشه به اندازه گذشته پایین نمی‌آید و سقف‌هایش هم ممکن است با بلوغ بازار ملایم‌تر شود. برای خوانش دقیق‌تر، همیشه آن را کنار MVRV-Z Score یا NUPL و STH-MVRV (مخصوص خریداران کوتاه‌مدت) بررسی کنید.'
+        },
+        nupl: {
+          key: 'nupl',
+          label: 'NUPL',
+          chipLabel: 'NUPL',
+          subtitle: 'سود/زیان خالص تحقق‌نیافته شبکه (Net Unrealized Profit/Loss)',
+          showInTopStrip: true,
+          filterable: true,
+          regex: /\b(nupl|net\s*unrealized\s*profit|unrealized\s*profit|unrealized\s*loss)\b/i,
+          behavior: 'NUPL دماسنج روان‌شناسی جمعی کل بازار است؛ نشان می‌دهد اگر همین الان همه سکه‌های شبکه فروخته می‌شدند، چه درصدی از ارزش بازار سود خالص و چه درصدی ضرر خالص بود. این شاخص کمک می‌کند فازهای احساسی چرخه (از تسلیم و ترس تا خوش‌بینی و طمع شدید) را از روی داده واقعی بلاک‌چین ببینید.',
+          formula: 'فرمول ساده آن (Market Cap − Realized Cap) ÷ Market Cap است. یعنی ابتدا سود یا زیان دلاری کل شبکه را حساب می‌کند و سپس نسبت به کل ارزش بازار نرمال‌سازی می‌کند تا عددی بین منفی بی‌نهایت (معمولاً تا حدود ۰.۴-) و مثبت ۱.۰ بدهد.',
+          zones: 'زیر ۰ (تسلیم / Capitulation): اکثریت بازار در ضرر هستند. ۰ تا ۰.۲۵ (امید/ترس): شروع بهبود از کف. ۰.۲۵ تا ۰.۵ (خوش‌بینی/اضطراب): فاز میانی روند صعودی. ۰.۵ تا ۰.۷۵ (باور/انکار): قدرت روند بالاست. بالای ۰.۷۵ (طمع شدید / Euphoria): تاریخی‌ترین ناحیه هشدار برای سقف چرخه.',
+          example: 'اگر ارزش بازار بیت‌کوین ۲ تریلیون دلار و Realized Cap برابر ۱ تریلیون دلار باشد، سود تحقق‌نیافته کل شبکه ۱ تریلیون دلار است. تقسیم ۱ بر ۲ عدد ۰.۵۰ را می‌دهد؛ یعنی دقیقاً ۵۰٪ از ارزش کل بازار را سودِ کاغذی تشکیل می‌دهد.',
+          pitfalls: 'ماندن NUPL بالای ۰.۵ به معنای ریزش فوری فردا نیست؛ در بازارهای گاوی قدرتمند، این شاخص ممکن است ماه‌ها در محدوده باور و طمع بماند در حالی که قیمت همچنان سقف‌های جدید می‌سازد. بهترین شاخص مکمل آن SOPR و جریان خالص صرافی‌ها (Exchange Netflow) است تا ببینید آیا این سودهای کاغذی واقعاً دارند نقد می‌شوند یا نه.'
+        },
+        sopr: {
+          key: 'sopr',
+          label: 'SOPR',
+          chipLabel: 'SOPR',
+          subtitle: 'نسبت سود خروجی‌های خرج‌شده (Spent Output Profit Ratio)',
+          showInTopStrip: true,
+          filterable: true,
+          regex: /\b(sopr|spent\s*output\s*profit\s*ratio|realized\s*profit|realized\s*loss)\b/i,
+          behavior: 'برخلاف MVRV و NUPL که سود روی کاغذ را می‌سنجند، SOPR رفتار واقعیِ «فروش» را رصد می‌کند: یعنی سکه‌هایی که همین امروز در شبکه جابه‌جا شده‌اند، نسبت به زمانی که قبلاً دریافت شده بودند با سود خرج شده‌اند یا با ضرر؟',
+          formula: 'ارزش دلاری سکه در لحظه خرج‌شدن (فروش یا انتقال جدید) تقسیم بر ارزش دلاری همان سکه در لحظه دریافت قبلی. خط ۱.۰ مرز سر‌به‌سر (Break-even) است.',
+          zones: 'بالای ۱.۰: فروشندگان در حال نقد کردن سود هستند. زیر ۱.۰: سکه‌ها با ضرر جابه‌جا می‌شوند. در بازار صعودی، سطح ۱.۰ مثل «حمایت» عمل می‌کند (مردم در سر‌به‌سر نمی‌فروشند و دوباره می‌خرند). در بازار نزولی، سطح ۱.۰ مثل «مقاومت» است (هر بار قیمت به سر‌به‌سر می‌رسد، گرفتارهای قبلی می‌فروشند تا از ضرر خارج شوند).',
+          example: 'اگر کاربری ۱ بیت‌کوین را در قیمت ۶۰,۰۰۰ دلار خریده باشد و امروز در قیمت ۶۹,۰۰۰ دلار جابه‌جا کند، SOPR آن تراکنش ۱.۱۵ است (۱۵٪ سود محقق‌شده). اگر همان سکه را در ۵۴,۰۰۰ دلار بفروشد، SOPR برابر ۰.۹۰ می‌شود (۱۰٪ ضرر محقق‌شده).',
+          pitfalls: 'خطای بزرگ این است که جابه‌جایی‌های داخلی کیف‌پول‌های صرافی یا تراکنش‌های کمتر از ۱ ساعت را با فروش واقعی اشتباه بگیرید؛ به همین دلیل تحلیلگران معمولاً از aSOPR (تعدیل‌شده) و STH-SOPR استفاده می‌کنند. همیشه SOPR را در کنار حجم معاملات اسپات و Exchange Netflow بخوانید.'
+        },
+        netflow: {
+          key: 'netflow',
+          label: 'Exchange Netflow',
+          chipLabel: 'Netflow',
+          subtitle: 'جریان خالص ورود و خروج کوین به صرافی‌ها (Exchange Netflow)',
+          showInTopStrip: true,
+          filterable: true,
+          regex: /\b(netflow|exchange\s*netflow|exchange\s*outflow|exchange\s*inflow|left\s*exchanges|deposits\s*on)\b/i,
+          behavior: 'Netflow نشان می‌دهد آیا فشار عرضه قابل فروش در صرافی‌ها در حال افزایش است یا کاهش. ورود سکه به صرافی معمولاً نیت فروش (یا تأمین وثیقه معاملات مشتقه) را نشان می‌دهد و خروج سکه به کیف‌پول شخصی نشان‌دهنده انباشت و نگهداری میان‌مدت است.',
+          formula: 'مجموع ورودی سکه‌ها به کیف‌پول‌های شناخته‌شده صرافی‌ها (Inflow) منهای مجموع خروجی سکه‌ها از صرافی‌ها (Outflow). عدد مثبت یعنی ورود خالص به صرافی؛ عدد منفی یعنی خروج خالص از صرافی.',
+          zones: 'Netflow منفی پیوسته (ستون‌های قرمز/خروجی): کاهش عرضه در دسترس بازار و نشانه انباشت (حمایتی برای قیمت). جهش‌های مثبت شدید (ستون‌های سبز/ورودی سنگین): هشدار احتمال فشار فروش کوتاه‌مدت یا نوسان شدید.',
+          example: 'اگر در یک روز ۱۲,۰۰۰ بیت‌کوین وارد صرافی‌ها شود و ۱۸,۰۰۰ بیت‌کوین خارج شود، Netflow برابر ۶,۰۰۰- بیت‌کوین است؛ یعنی عرضه نقد روی صرافی‌ها ۶ هزار واحد کم‌تر شده است.',
+          pitfalls: 'گاهی ورود سنگین سکه به صرافی نه برای فروش اسپات، بلکه برای باز کردن پوزیشن‌های مارجین یا تغییر کیف‌پول سرد (Cold Wallet) خودِ صرافی است. برای تشخیص درست، همیشه آن را کنار Exchange Reserve، Stablecoin Netflow و Open Interest بررسی کنید.'
+        },
+        sthlth: {
+          key: 'sthlth',
+          label: 'STH / LTH Supply',
+          chipLabel: 'STH/LTH',
+          subtitle: 'عرضه هولدرهای کوتاه‌مدت و بلندمدت (Short/Long-Term Holder Supply)',
+          showInTopStrip: true,
+          filterable: true,
+          regex: /\b(sth|lth|short-term\s*holder|long-term\s*holder|supply\s*in\s*profit|realized\s*price|on-chain)\b/i,
+          behavior: 'این شاخص بازار را به دو گروه کاملاً متفاوت تقسیم می‌کند: «دست‌های قوی» (LTH: سکه‌هایی که بیش از ۱۵۵ روز تکان نخورده‌اند) و «معامله‌گران حساس به نوسان» (STH: سکه‌های کمتر از ۱۵۵ روز). بررسی چرخش سکه بین این دو گروه، نبض اصلی چرخه توزیع و انباشت است.',
+          formula: 'با محاسبه عمر هر UTXO (مدت‌زمان جابه‌جا نشدن هر سکه)، اگر از مرز ۱۵۵ روز عبور کرده باشد در سبد LTH و در غیر این صورت در سبد STH قرار می‌گیرد. میانگین قیمت خرید هر گروه نیز STH Cost Basis و LTH Cost Basis را می‌سازد.',
+          zones: 'در کف بازار نزولی: عرضه LTH اوج می‌گیرد (قدیمی‌ها جمع می‌کنند) و STH کاهش می‌یابد. در اوج بازار گاوی: LTHها شروع به توزیع و فروش می‌کنند و سکه‌ها به دست STHهای جدید می‌رسد. در روند صعودی، خط STH Realized Price معمولاً مهم‌ترین حمایت داینامیک چرخه است.',
+          example: 'اگر در یک رالی ۲ ماهه، موجودی LTHها حدود ۳۰۰ هزار بیت‌کوین کم شود و هم‌زمان موجودی STHها ۳۰۰ هزار واحد بالا برود، یعنی قدیمی‌ها در حال فروختن سود خود به خریداران جدید هستند و بازار وارد فاز انتقال مالکیت شده است.',
+          pitfalls: 'افزایش عرضه LTH در اوایل ریزش همیشه نشانه خرید هوشمند نیست؛ گاهی صرفاً نتیجه «حبس شدن» خریداران قبلی در ضرر و گذشتن ۱۵۵ روز از خرید آن‌هاست! همیشه این شاخص را در کنار STH-SOPR و جریان ETFهای اسپات بخوانید.'
+        },
+        realized_cap: {
+          key: 'realized_cap',
+          label: 'Realized Cap',
+          chipLabel: 'Realized Cap',
+          subtitle: 'ارزش بازار تحقق‌یافته (بهای تمام‌شده کل شبکه)',
+          showInTopStrip: false,
+          filterable: false,
+          regex: /\b(realized\s*cap|realized\s*value)\b/i,
+          behavior: 'Realized Cap واقعی‌ترین تخمین از «میزان پول واقعی که تاکنون به شبکه سرازیر و در آن ذخیره شده» است. برخلاف Market Cap که با یک معامله کوچک در سقف می‌تواند میلیاردها دلار جهش کند، Realized Cap فقط وقتی تغییر می‌کند که سکه‌ها واقعاً با قیمت جدید دست‌به‌دست شوند.',
+          formula: 'هر سکه به‌جای ضرب در قیمت لحظه‌ای، در قیمتی ضرب می‌شود که آخرین‌بار در بلاک‌چین منتقل شده و در نهایت همه با هم جمع می‌شوند.',
+          zones: 'رشد پیوسته Realized Cap نشانه ورود سرمایه واقعی و جدید به شبکه است. کاهش یا تخت‌شدن آن نشانه خروج سرمایه و فاز تسلیم در بازار نزولی است. تغییر ناگهانی صعودی معمولاً در فاز کشف قیمت رخ می‌دهد.',
+          example: 'اگر ۱ بیت‌کوین سال ۲۰۱۷ در ۵,۰۰۰ دلار جابه‌جا شده و تکان نخورده باشد، فقط ۵,۰۰۰ دلار به Realized Cap اضافه می‌کند (نه قیمت امروز!)؛ همین باعث می‌شود اثر سکه‌های گم‌شده حذف شود.',
+          pitfalls: 'در کوتاه‌مدت کند است و سیگنال نقطه ورود دقیق تایم‌فریم ساعتی نمی‌دهد. بهترین کاربردش وقتی است که با Market Cap ترکیب شود (شاخص MVRV) یا تغییرات ۳۰ روزه آن برای سنجش سرعت ورود سرمایه دیده شود.'
+        },
+        exchange_reserve: {
+          key: 'exchange_reserve',
+          label: 'Exchange Reserve',
+          chipLabel: 'Reserve',
+          subtitle: 'موجودی کل صرافی‌ها (Exchange Reserve)',
+          showInTopStrip: false,
+          filterable: false,
+          regex: /\b(exchange\s*reserve|reserves?\s*on\s*exchanges|exchange\s*balances?)\b/i,
+          behavior: 'کل حجم سکه‌هایی را نشان می‌دهد که در کیف‌پول‌های گرم و سرد صرافی‌های متمرکز نگهداری می‌شوند. این شاخص یک تصویر کلان از «مقدار نقدینگی آماده فروش در بازار» می‌دهد.',
+          formula: 'مجموع موجودی تمام آدرس‌های برچسب‌گذاری‌شده متعلق به صرافی‌های متمرکز (مثل Binance، Coinbase و غیره) در یک لحظه.',
+          zones: 'روند نزولی بلندمدت Reserve (خروج مداوم به کیف‌پول‌های سرد و ETFها) ساختار عرضه را محدود می‌کند و زمینه‌ساز شوک عرضه در تقاضای بالا می‌شود. رشد مداوم Reserve نشانه افزایش فشار فروش بالقوه است.',
+          example: 'اگر موجودی بیت‌کوین صرافی‌ها ظرف یک سال از ۳.۰ میلیون به ۲.۳ میلیون برسد، ۷۰۰ هزار بیت‌کوین از بازار نقدی صرافی‌ها خارج شده است.',
+          pitfalls: 'داده‌های برچسب‌گذاری صرافی‌ها همیشه ۱۰۰٪ کامل نیست و گاهی جابه‌جایی دارایی‌های صندوق‌های ETF یا کیف‌پول‌های کاستودی را اشتباه نمایش می‌دهد. حتماً کنار Exchange Netflow و Coinbase Premium بررسی شود.'
+        },
+        funding_rate: {
+          key: 'funding_rate',
+          label: 'Funding Rate',
+          chipLabel: 'Funding',
+          subtitle: 'نرخ تأمین مالی قراردادهای پرپچوال (Funding Rate)',
+          showInTopStrip: false,
+          filterable: false,
+          regex: /\b(funding\s*rate|funding\s*rates|perpetual\s*funding)\b/i,
+          behavior: 'میزان اهرم و هیجان خریداران یا فروشندگان در بازار فیوچرز دائمی (Perpetual) را می‌سنجد. این نرخ سازوکاری است تا قیمت قرارداد فیوچرز را به قیمت واقعی اسپات نزدیک نگه دارد.',
+          formula: 'معمولاً هر ۸ ساعت یک‌بار بر اساس اختلاف قیمت Perpetual و Spot محاسبه می‌شود. وقتی مثبت است، لانگ‌ها به شورت‌ها کارمزد می‌دهند؛ وقتی منفی است، شورت‌ها به لانگ‌ها می‌پردازند.',
+          zones: 'مثبت بسیار بالا (مثلاً بالای ۰.۰۵٪ تا ۰.۱٪): اهرم لانگ بیش از حد شلوغ شده و خطر ریزش تصفیه‌ای (Long Squeeze) بالاست. منفی شدید: بازار بیش از حد شورت گرفته و آماده جهش غافلگیرکننده (Short Squeeze) است. حوالی ۰.۰۱٪: وضعیت خنثی و سالم.',
+          example: 'اگر نرخ فاندینگ ۰.۰۵٪ مثبت باشد و پوزیشن لانگ ۱۰,۰۰۰ دلاری داشته باشید، در هر بازه ۸ ساعته باید ۵ دلار به دارندگان پوزیشن شورت بپردازید.',
+          pitfalls: 'فاندینگ بالا به‌تنهایی به معنای ریزش آنی نیست و در اوج هیجان ممکن است چند روز دوام بیاورد. همیشه آن را کنار Open Interest و حجم معاملات اسپات (Spot CVD) بخوانید.'
+        },
+        open_interest: {
+          key: 'open_interest',
+          label: 'Open Interest',
+          chipLabel: 'OI',
+          subtitle: 'ارزش قراردادهای باز در بازار مشتقات (Open Interest)',
+          showInTopStrip: false,
+          filterable: false,
+          regex: /\b(open\s*interest)\b/i,
+          behavior: 'مجموع تمام قراردادهای فعال فیوچرز و آپشن را نشان می‌دهد که هنوز بسته نشده‌اند. به زبان ساده می‌سنجد که چقدر «پول اهرمی و سوخت نوسان» در حال حاضر داخل بازار مشتقات پارک شده است.',
+          formula: 'هر زمان یک خریدار و یک فروشنده قرارداد جدیدی باز کنند، ۱ واحد به OI اضافه می‌شود؛ هر زمان هر دو موقعیت را ببندند، ۱ واحد کم می‌شود.',
+          zones: 'رشد قیمت + رشد سریع OI: حرکت اهرمی و داغ (احتمال نوسان ناگهانی). رشد قیمت + کاهش OI: بسته شدن شورت‌ها (Short Squeeze). ریزش قیمت + ریزش تند OI: تخلیه اهرم‌ها (Flush) که اغلب بازار را برای حرکت سالم بعدی سبک می‌کند.',
+          example: 'اگر Open Interest بیت‌کوین در یک روز از ۳۰ میلیارد دلار به ۳۵ میلیارد دلار جهش کند اما حجم اسپات ثابت بماند، سوخت لازم برای یک حرکت ناگهانی جاروی نقدینگی بالا رفته است.',
+          pitfalls: 'OI جهت حرکت (بالا یا پایین) را مشخص نمی‌کند؛ فقط انرژی پتانسیل و ریسک نوسان شدید را نشان می‌دهد. حتماً آن را کنار Funding Rate و جهت قیمت بسنجید.'
+        },
+        cdd: {
+          key: 'cdd',
+          label: 'CDD',
+          chipLabel: 'CDD',
+          subtitle: 'روز-سکه‌های نابودشده (Coin Days Destroyed)',
+          showInTopStrip: false,
+          filterable: false,
+          regex: /\b(cdd|coin\s*days?\s*destroyed)\b/i,
+          behavior: 'نشان می‌دهد آیا سکه‌های «بسیار قدیمی و باتجربه» دوباره بیدار شده و در حال جابه‌جایی هستند یا فقط معامله‌گران کوتاه‌مدت در حال خریدوفروش‌اند. وزن واقعی را به دست‌های قدیمی می‌دهد.',
+          formula: 'مقدار سکه جابه‌جاشده × تعداد روزهایی که آن سکه بی‌حرکت مانده بود. وقتی سکه قدیمی منتقل می‌شود، روزهای ذخیره‌شده‌اش «نابود» و شمارنده‌اش صفر می‌شود.',
+          zones: 'پایین و آرام: هولدرهای قدیمی دست به فروش نمی‌زنند. اسپایک‌های ناگهانی بسیار بلند: هشدار توزیع توسط نهنگ‌های قدیمی (اگر در سقف رخ دهد) یا تسلیم تاریخی/جابه‌جایی نهادی.',
+          example: 'انتقال ۱ بیت‌کوین که ۱۰ روز خوابیده بوده ۱۰ روز-سکه می‌سوزاند؛ اما انتقال ۱ بیت‌کوین که ۱۰۰۰ روز تکان نخورده بوده ۱۰۰۰ روز-سکه نابود می‌کند (وزن ۱۰۰ برابر!).',
+          pitfalls: 'اسپایک CDD ممکن است صرفاً به‌خاطر انتقال داخلی کیف‌پول سرد یک صرافی یا ارتقای امنیت آدرس‌ها باشد، نه فروش. برای اطمینان همیشه کنار Exchange Inflow بررسی کنید.'
+        },
+        puell: {
+          key: 'puell',
+          label: 'Puell Multiple',
+          chipLabel: 'Puell',
+          subtitle: 'ضریب پوئل — اقتصاد ماینرها (Puell Multiple)',
+          showInTopStrip: false,
+          filterable: false,
+          regex: /\b(puell\s*multiple|puell)\b/i,
+          behavior: 'این شاخص سلامت اقتصادی و انگیزه فروش ماینرهای بیت‌کوین را می‌سنجد: یعنی درآمد روزانه امروزِ ماینرها نسبت به میانگین یک سال اخیرشان چقدر سودآور یا تحت فشار است.',
+          formula: 'ارزش دلاری سکه‌های تازه استخراج‌شده امروز تقسیم بر میانگین متحرک ۳۶۵ روزه ارزش دلاری سکه‌های استخراج‌شده روزانه.',
+          zones: 'زیر ۰.۵ (منطقه سبز): درآمد ماینرها به‌شدت افت کرده و بسیاری خاموش/تسلیم می‌شوند؛ از نظر تاریخی بهترین ناحیه انباشت بلندمدت بوده است. بالای ۲.۵ تا ۴.۰ (منطقه قرمز): درآمد ماینرها بسیار بالاست و انگیزه فروش برای تثبیت سود افزایش می‌یابد.',
+          example: 'اگر ارزش بیت‌کوین‌های استخراج‌شده امروز ۳۰ میلیون دلار و میانگین یک سال گذشته ۴۵ میلیون دلار باشد، Puell برابر ۰.۶۶ است (درآمد یک‌سوم پایین‌تر از نرمال سالانه).',
+          pitfalls: 'پس از هر هاوینگ (Halving) چون تعداد سکه‌های روزانه نصف می‌شود، Puell به‌صورت مکانیکی سقوط می‌کند که همیشه به معنای کف قیمتی جدید نیست. بهتر است کنار Hash Ribbon و MVRV خوانده شود.'
+        },
+        fear_greed: {
+          key: 'fear_greed',
+          label: 'Fear & Greed Index',
+          chipLabel: 'Fear & Greed',
+          subtitle: 'شاخص ترس و طمع بازار کریپتو (۰ تا ۱۰۰)',
+          showInTopStrip: false,
+          filterable: false,
+          regex: /\b(fear\s*(?:&|and)\s*greed|extreme\s*fear|extreme\s*greed)\b/i,
+          behavior: 'یک دماسنج ترکیبی از احساسات و روان‌شناسی کوتاه‌مدت بازار است که نشان می‌دهد آیا معامله‌گران دچار ترس هیجانی و فروش دسته‌جمعی شده‌اند یا طمع و FOMO بر بازار مسلط است.',
+          formula: 'میانگین وزنی چند عامل زنده است: نوسان‌پذیری (Volatility)، مومنتوم و حجم معاملات، احساسات شبکه‌های اجتماعی، دامیننس بیت‌کوین و روند جست‌وجوها در گوگل.',
+          zones: '۰ تا ۲۵ (ترس شدید): فشار احساسی بالاست؛ فرصت‌های پله‌ای میان‌مدت معمولاً این‌جا شکل می‌گیرند. ۲۵ تا ۴۵ (ترس). ۴۵ تا ۵۵ (خنثی). ۵۵ تا ۷۵ (طمع). ۷۵ تا ۱۰۰ (طمع شدید): هشدار داغ‌شدن هیجانات و احتمال اصلاح کوتاه‌مدت.',
+          example: 'اگر شاخص روی ۱۸ باشد، یعنی بازار در فاز «ترس شدید» است و بیشتر مردم به دلیل زیان یا اخبار منفی دست از خرید کشیده‌اند. اگر روی ۸۴ باشد، یعنی موج هیجان خرید بسیار شدید است.',
+          pitfalls: 'این شاخص به دلیل وزن بالای قیمت و مومنتوم، اغلب «پس‌نگر» است و در یک روند قوی می‌تواند هفته‌ها بالای ۸۰ یا زیر ۲۵ باقی بماند. هرگز به‌تنهایی سیگنال ورود/خروج نیست؛ همیشه کنار داده‌های واقعی آنچین (مثل MVRV و Netflow) بخوانید.'
+        }
+      };
+
+      const ONCHAIN_INDICATORS = Object.values(ONCHAIN_GLOSSARY).filter(x => x.showInTopStrip);
+
+      function detectOnchainChipsForItem(item, maxChips = 2) {
+        if (!item) return [];
+        const hay = `${item.originalTitle || ''} ${item.title || ''} ${item.originalSummary || ''} ${item.summary || ''} ${item.tag || ''} ${item.source || ''}`;
+        const isOnchainContext = item.category === 'analysts' || /glassnode|cryptoquant|on-chain|mvrv|nupl|sopr|netflow|funding|open\s*interest|puell|cdd/i.test(hay);
+        if (!isOnchainContext) return [];
+        const hits = [];
+        for (const meta of Object.values(ONCHAIN_GLOSSARY)) {
+          if (meta.regex && meta.regex.test(hay)) {
+            hits.push(meta);
+            if (hits.length >= maxChips) break;
+          }
+        }
+        return hits;
+      }
+
+      const glossaryBackdrop = document.getElementById('onchainGlossaryBackdrop');
+      const glossarySheet = document.getElementById('onchainGlossarySheet');
+      const glossarySheetTitle = document.getElementById('glossarySheetTitle');
+      const glossarySheetSubtitle = document.getElementById('glossarySheetSubtitle');
+      const glossarySheetBody = document.getElementById('glossarySheetBody');
+      const glossaryFilterFeedBtn = document.getElementById('glossaryFilterFeedBtn');
+      const closeGlossarySheetBtn = document.getElementById('closeGlossarySheetBtn');
+      const glossaryDoneBtn = document.getElementById('glossaryDoneBtn');
+      let _activeGlossaryKey = '';
+
+      function closeOnchainGlossary() {
+        if (glossaryBackdrop) glossaryBackdrop.classList.remove('open');
+        if (glossarySheet) glossarySheet.classList.remove('open');
+        if (glossaryBackdrop) glossaryBackdrop.setAttribute('aria-hidden', 'true');
+        if (glossarySheet) glossarySheet.setAttribute('aria-hidden', 'true');
+        _activeGlossaryKey = '';
+      }
+
+      function openOnchainGlossary(key) {
+        const meta = ONCHAIN_GLOSSARY[key];
+        if (!meta || !glossarySheet || !glossarySheetBody) return;
+        _activeGlossaryKey = meta.key;
+
+        if (glossarySheetTitle) glossarySheetTitle.textContent = meta.label;
+        if (glossarySheetSubtitle) glossarySheetSubtitle.textContent = meta.subtitle;
+
+        const sections = [
+          { num: '۱', title: 'این شاخص دقیقاً چه رفتاری را می‌سنجد؟', text: meta.behavior, cls: 'text-sky-300', box: 'bg-white/[0.04] border-white/[0.09]' },
+          { num: '۲', title: 'منطق محاسبه به زبان ساده', text: meta.formula, cls: 'text-indigo-300', box: 'bg-white/[0.04] border-white/[0.09]' },
+          { num: '۳', title: 'چطور عددها را بخوانیم؟ (نواحی کلیدی)', text: meta.zones, cls: 'text-emerald-300', box: 'bg-emerald-500/[0.07] border-emerald-400/20' },
+          { num: '۴', title: 'مثال عددی ساده و لمس‌پذیر', text: meta.example, cls: 'text-cyan-300', box: 'bg-sky-500/[0.07] border-sky-400/20' },
+          { num: '۵', title: 'دام‌های رایج در تفسیر و شاخص مکمل', text: meta.pitfalls, cls: 'text-amber-300', box: 'bg-amber-500/[0.08] border-amber-400/25' }
+        ];
+
+        glossarySheetBody.innerHTML = sections.map(s => `
+          <div class="rounded-2xl border p-3 space-y-1.5 ${s.box}">
+            <div class="text-xs font-extrabold ${s.cls}">${s.num}. ${s.title}</div>
+            <p class="text-xs sm:text-[13px] text-slate-200/95 leading-7">${formatBidi(s.text)}</p>
+          </div>
+        `).join('');
+
+        if (glossaryFilterFeedBtn) {
+          glossaryFilterFeedBtn.classList.toggle('hidden', !meta.filterable);
+          glossaryFilterFeedBtn.innerHTML = `<span>فیلتر خبرهای مرتبط با <span class="ltr-inline" lang="en">${escapeHtml(meta.chipLabel)}</span></span>`;
+        }
+
+        if (glossaryBackdrop) {
+          glossaryBackdrop.classList.add('open');
+          glossaryBackdrop.setAttribute('aria-hidden', 'false');
+        }
+        glossarySheet.classList.add('open');
+        glossarySheet.setAttribute('aria-hidden', 'false');
+        glossarySheetBody.scrollTop = 0;
+      }
+
+      if (glossaryBackdrop) glossaryBackdrop.addEventListener('click', closeOnchainGlossary);
+      if (closeGlossarySheetBtn) closeGlossarySheetBtn.addEventListener('click', closeOnchainGlossary);
+      if (glossaryDoneBtn) glossaryDoneBtn.addEventListener('click', closeOnchainGlossary);
+      if (glossaryFilterFeedBtn) {
+        glossaryFilterFeedBtn.addEventListener('click', () => {
+          const k = _activeGlossaryKey;
+          closeOnchainGlossary();
+          if (k && ONCHAIN_GLOSSARY[k] && ONCHAIN_GLOSSARY[k].filterable) {
+            state.activeTab = 'analysts';
+            state.onlyBookmarks = false;
+            state.activeOnchainMetric = k;
+            renderAll();
+          }
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && glossarySheet && glossarySheet.classList.contains('open')) {
+          closeOnchainGlossary();
+        }
+      });
       const ONCHAIN_CACHE_TTL_MS = 10 * 60 * 1000;
       let onchainLoading = false;
 
@@ -4481,7 +4808,7 @@
           return {
             ind,
             matched,
-            chipHtml: `<button type="button" data-onchain-key="${ind.key}" class="onchain-ind-pill ios-press shrink-0 px-2.5 py-1 rounded-full border text-[10.5px] inline-flex items-center gap-1.5 transition-all ${chipCls}"><span class="ltr-inline" lang="en">${escapeHtml(ind.label)}</span><span class="px-1.5 py-0.2 rounded-full bg-white/10 text-[9.5px]">${toPersianDigits(matched.length)}</span></button>`
+            chipHtml: `<button type="button" data-onchain-key="${ind.key}" class="onchain-ind-pill ios-press shrink-0 px-2.5 py-1 rounded-full border text-[10.5px] inline-flex items-center gap-1.5 transition-all ${chipCls}"><span class="ltr-inline onchain-term-link" lang="en">${escapeHtml(ind.label)}</span><span class="px-1.5 py-0.2 rounded-full bg-white/10 text-[9.5px]">${toPersianDigits(matched.length)}</span></button>`
           };
         });
 
@@ -4534,7 +4861,7 @@
             ${state.onchainExpanded ? `
               <div class="grid grid-cols-2 gap-2">
                 <div class="rounded-2xl bg-white/[0.04] border border-white/[0.08] px-2.5 py-2">
-                  <div class="text-[10px] text-slate-400 font-semibold">شاخص ترس و طمع (زنده)</div>
+                  <button type="button" data-open-glossary="fear_greed" class="onchain-glossary-trigger text-[10px] text-slate-400 hover:text-sky-300 font-semibold onchain-term-link text-right inline-flex items-center gap-1"><span>شاخص ترس و طمع (زنده)</span></button>
                   <div class="mt-1 flex items-baseline gap-1 flex-wrap">${fngValHtml}</div>
                 </div>
                 <div class="rounded-2xl bg-white/[0.04] border border-white/[0.08] px-2.5 py-2">
@@ -4558,12 +4885,19 @@
         if (togBtn) togBtn.addEventListener('click', () => { state.onchainExpanded = !state.onchainExpanded; renderOnchainMetrics(); });
         const clrBtn = document.getElementById('clearOnchainMetricBtn');
         if (clrBtn) clrBtn.addEventListener('click', () => { state.activeOnchainMetric = 'all'; renderOnchainMetrics(); renderFeed(); });
+        onchainMetricsSection.querySelectorAll('.onchain-glossary-trigger').forEach(btn => {
+          btn.addEventListener('click', () => openOnchainGlossary(btn.dataset.openGlossary));
+        });
         onchainMetricsSection.querySelectorAll('.onchain-ind-pill').forEach(btn => {
           btn.addEventListener('click', () => {
             const k = btn.dataset.onchainKey || 'all';
-            state.activeOnchainMetric = (state.activeOnchainMetric === k && k !== 'all') ? 'all' : k;
-            renderOnchainMetrics();
-            renderFeed();
+            if (k === 'all') {
+              state.activeOnchainMetric = 'all';
+              renderOnchainMetrics();
+              renderFeed();
+            } else {
+              openOnchainGlossary(k);
+            }
           });
         });
       }
@@ -4709,6 +5043,12 @@
         } else if (action === 'retry-analysis') {
           state.expandedIds.add(id);
           generateDeepAnalysisOnDemand(id, { force: true });
+        } else if (action === 'deepen-web') {
+          state.expandedIds.add(id);
+          deepenAnalysisWithWeb(id);
+        } else if (action === 'open-glossary') {
+          const gk = btn.dataset.glossaryKey || '';
+          if (gk) openOnchainGlossary(gk);
         } else if (action === 'like') {
           handleSupabaseLike(id);
         } else if (action === 'translate-card') {
@@ -6027,8 +6367,24 @@
         return GEMINI_MODEL_CHAIN.map(normalizeGeminiModelPath);
       }
 
-      async function callGeminiModelChain(apiKey, payloadBuilder, { forceDiscover = false } = {}) {
+      async function callGeminiModelChain(apiKey, payloadBuilder, { forceDiscover = false, timeoutMs = 0, maxModels = 0, preferredOrder = null } = {}) {
         let modelPaths = await discoverGeminiModels(apiKey, { force: forceDiscover });
+        if (Array.isArray(preferredOrder) && preferredOrder.length > 0) {
+          const prefLower = preferredOrder.map(m => String(m).toLowerCase());
+          modelPaths = modelPaths.slice().sort((a, b) => {
+            const sa = displayGeminiModelName(a).toLowerCase();
+            const sb = displayGeminiModelName(b).toLowerCase();
+            const ia = prefLower.indexOf(sa);
+            const ib = prefLower.indexOf(sb);
+            const ra = ia !== -1 ? ia : 99;
+            const rb = ib !== -1 ? ib : 99;
+            return ra - rb;
+          });
+        }
+        if (maxModels > 0 && modelPaths.length > maxModels) {
+          modelPaths = modelPaths.slice(0, maxModels);
+        }
+
         let lastErr = new Error('Gemini API unavailable');
         let all404 = true;
 
@@ -6040,11 +6396,14 @@
             // CRITICAL: modelPath already includes "models/", so never duplicate /models/models/
             const endpoint = `https://generativelanguage.googleapis.com/v1beta/${modelPath}:generateContent?key=${encodeURIComponent(apiKey)}`;
             try {
-              const res = await fetch(endpoint, {
+              const reqOpts = {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payloadBuilder(shortModel))
-              });
+                body: JSON.stringify(payloadBuilder(shortModel, i))
+              };
+              const res = timeoutMs > 0
+                ? await fetchWithTimeout(endpoint, reqOpts, timeoutMs)
+                : await fetch(endpoint, reqOpts);
               if (res.ok) {
                 const data = await res.json();
                 return { data, model: shortModel };
@@ -6052,14 +6411,26 @@
               if (res.status !== 404) all404 = false;
               const errBody = await res.text().catch(() => '');
               lastErr = new Error(`HTTP ${res.status} (${shortModel})${errBody ? ': ' + errBody.slice(0, 120) : ''}`);
-              if (res.status === 400 || res.status === 401 || res.status === 403) {
+              // Allow fallback on HTTP 400 only if thinkingConfig was sent; hard-fail on 401/403
+              if (res.status === 401 || res.status === 403) {
+                throw lastErr;
+              }
+              if (res.status === 400 && !/thinking/i.test(errBody)) {
                 throw lastErr;
               }
             } catch (err) {
-              lastErr = err;
-              if (!/HTTP 404/.test(String((err && err.message) || ''))) all404 = false;
-              if (/HTTP (400|401|403)/.test(String((err && err.message) || ''))) {
-                throw err;
+              if (err && err.name === 'AbortError') {
+                lastErr = new Error(`Timeout after ${Math.round(timeoutMs / 1000)}s (${shortModel})`);
+                all404 = false;
+              } else {
+                lastErr = err;
+                if (!/HTTP 404/.test(String((err && err.message) || ''))) all404 = false;
+                if (/HTTP (401|403)/.test(String((err && err.message) || ''))) {
+                  throw err;
+                }
+                if (/HTTP 400/.test(String((err && err.message) || '')) && !/thinking/i.test(String((err && err.message) || ''))) {
+                  throw err;
+                }
               }
             }
           }
@@ -6067,6 +6438,9 @@
           // Self-heal once if cached models all returned 404
           if (attempt === 0 && !forceDiscover && all404) {
             modelPaths = await discoverGeminiModels(apiKey, { force: true });
+            if (maxModels > 0 && modelPaths.length > maxModels) {
+              modelPaths = modelPaths.slice(0, maxModels);
+            }
             continue;
           }
           break;
@@ -6150,47 +6524,37 @@ URL: ${srcLink}
 Title: ${srcTitle}
 Summary: ${srcSummary}`;
 
+        // Priority: pause background batch translation so deep analysis gets full RPM quota immediately
+        const fastOrder = ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-3.6-flash'];
+        const deepDateLine = item.time || item.publishedAt || '';
+        const fastDeepPrompt = `${deepPrompt}\nPublished: ${deepDateLine}`;
+
         try {
-          let parsed = null;
-          let grounded = false;
-          let usedModel = GEMINI_MODEL_CHAIN[0];
-
-          // Attempt 1: With Google Search Grounding (for deeper live context)
-          try {
-            const resGrounded = await callGeminiModelChain(apiKey, () => ({
-              contents: [{ parts: [{ text: deepPrompt }] }],
-              tools: [{ google_search: {} }],
-              generationConfig: { temperature: 0.35 }
-            }));
-            usedModel = resGrounded.model;
-            const gParts = (resGrounded.data && resGrounded.data.candidates && resGrounded.data.candidates[0] && resGrounded.data.candidates[0].content && resGrounded.data.candidates[0].content.parts) || [];
-            const gText = gParts.map(p => p.text || '').join('').trim();
-            if (gText) {
-              const obj = extractJsonObjectFromText(gText);
-              if (obj && (obj.background || obj.marketImpact)) {
-                parsed = obj;
-                grounded = true;
+          const resFast = await callGeminiModelChain(
+            apiKey,
+            (_shortModel, idx) => {
+              const cfg = {
+                responseMimeType: 'application/json',
+                temperature: 0.3,
+                maxOutputTokens: 900
+              };
+              // Request zero thinking budget on primary fast model; omit on fallback for full compatibility
+              if (idx === 0) {
+                cfg.thinkingConfig = { thinkingBudget: 0 };
               }
-            }
-          } catch (gErr) {
-            // If 400/401/403 invalid key, bubble up immediately; otherwise fall back to non-grounded Gemini
-            if (/HTTP (401|403)/.test(String((gErr && gErr.message) || ''))) {
-              throw gErr;
-            }
-          }
+              return {
+                contents: [{ parts: [{ text: fastDeepPrompt }] }],
+                generationConfig: cfg
+              };
+            },
+            { timeoutMs: 15000, maxModels: 2, preferredOrder: fastOrder }
+          );
 
-          // Attempt 2: Standard JSON Gemini generation using the news context
-          if (!parsed) {
-            const resStd = await callGeminiModelChain(apiKey, () => ({
-              contents: [{ parts: [{ text: deepPrompt }] }],
-              generationConfig: { responseMimeType: 'application/json', temperature: 0.35 }
-            }));
-            usedModel = resStd.model;
-            const sParts = (resStd.data && resStd.data.candidates && resStd.data.candidates[0] && resStd.data.candidates[0].content && resStd.data.candidates[0].content.parts) || [];
-            const sText = sParts.map(p => p.text || '').join('').trim();
-            if (!sText) throw new Error('پاسخ خالی از Gemini دریافت شد');
-            parsed = extractJsonObjectFromText(sText);
-          }
+          const usedModel = resFast.model;
+          const sParts = (resFast.data && resFast.data.candidates && resFast.data.candidates[0] && resFast.data.candidates[0].content && resFast.data.candidates[0].content.parts) || [];
+          const sText = sParts.map(p => p.text || '').join('').trim();
+          if (!sText) throw new Error('پاسخ خالی از Gemini دریافت شد');
+          const parsed = extractJsonObjectFromText(sText);
 
           if (!parsed || (!parsed.background && !parsed.marketImpact)) {
             throw new Error('ساختار تحلیل جامع از Gemini نامعتبر بود');
@@ -6200,7 +6564,7 @@ Summary: ${srcSummary}`;
             background: String(parsed.background || '').trim(),
             marketImpact: String(parsed.marketImpact || '').trim(),
             keyRisks: Array.isArray(parsed.keyRisks) ? parsed.keyRisks.map(x => String(x || '').trim()).filter(Boolean).slice(0, 4) : [],
-            grounded,
+            grounded: false,
             model: usedModel,
             createdAt: Date.now()
           };
@@ -6208,9 +6572,112 @@ Summary: ${srcSummary}`;
           state.analysisErrors.delete(cardId);
         } catch (err) {
           const msg = String((err && err.message) || 'خطای ناشناخته در ارتباط با Gemini');
-          state.analysisErrors.set(cardId, `خطا در تولید تحلیل جامع با Gemini: ${msg.slice(0, 140)}`);
+          const isTimeout = /timeout|abort/i.test(msg);
+          state.analysisErrors.set(
+            cardId,
+            isTimeout
+              ? 'زمان انتظار برای نگارش تحلیل جامع به پایان رسید (۱۵ ثانیه). روی «تلاش مجدد» بزنید.'
+              : `خطا در تولید تحلیل جامع با Gemini: ${msg.slice(0, 140)}`
+          );
         } finally {
           state.analyzingIds.delete(cardId);
+          renderFeed();
+        }
+      }
+
+      async function deepenAnalysisWithWeb(cardId) {
+        const item = state.items.find(it => it.id === cardId);
+        if (!item || state.deepeningIds.has(cardId) || state.analyzingIds.has(cardId)) return;
+
+        const apiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
+        if (apiKey.length <= 8) {
+          state.deepenErrors.set(cardId, 'کلید Gemini ثبت نشده');
+          renderFeed();
+          return;
+        }
+
+        // Preserve existing fast analysis untouched on any error!
+        const prevEntry = getCachedDeepAnalysis(item);
+        state.deepeningIds.add(cardId);
+        state.deepenErrors.delete(cardId);
+        renderFeed();
+
+        const srcTitle = item.originalTitle || item.title || '';
+        const srcSummary = item.originalSummary || item.summary || '';
+        const srcName = item.source || 'News Source';
+        const srcLink = item.link || item.sourceUrl || '';
+        const srcCategory = item.category || 'crypto';
+        const deepDateLine = item.time || item.publishedAt || '';
+
+        const webDeepPrompt = `You are a senior institutional crypto, macroeconomics, and technology research analyst writing in fluent, authoritative Persian.
+Use Google Search to gather LIVE verified facts, numbers, dates, and broader context about the news event below. Enrich the analysis with concrete web-verified context that goes beyond the short headline/summary.
+
+Strict Persian Terminology:
+- "Block" / "Jack Dorsey's Block" -> «شرکت بلاک» (never «بلوک»)
+- "The Block" -> "The Block", "CryptoSlate" -> «کریپتواسلیت», "DOJ" -> «وزارت دادگستری آمریکا», "CEO" -> «مدیرعامل»
+- Currency amounts like "$964 million" -> «۹۶۴ میلیون دلار». Keep tickers ($BTC, $ETH, $SOL, stETH) and acronyms (ETF, DeFi, FOMC, CPI, SEC, ECB) clean in English.
+
+Return ONLY valid JSON with these exact keys:
+- "background": (Persian string, 4 to 5 rich sentences) «ماجرا و پیش‌زمینه» با جزئیات و آمار واقعی استخراج‌شده از وب
+- "marketImpact": (Persian string, 2 to 4 insightful sentences) «پیامد و اثرگذاری بر بازار» روی $BTC، $ETH، آلت‌کوین‌ها، نقدینگی و سنتیمنت
+- "keyRisks": (array of 2 to 3 concise, actionable Persian bullet strings) «نکات و ریسک‌های کلیدی»
+
+News Context:
+Category: ${srcCategory}
+Source: ${srcName}
+Published: ${deepDateLine}
+URL: ${srcLink}
+Title: ${srcTitle}
+Summary: ${srcSummary}`;
+
+        try {
+          const resWeb = await callGeminiModelChain(
+            apiKey,
+            () => ({
+              contents: [{ parts: [{ text: webDeepPrompt }] }],
+              tools: [{ google_search: {} }],
+              generationConfig: {
+                temperature: 0.3,
+                maxOutputTokens: 1200
+              }
+            }),
+            {
+              timeoutMs: 25000,
+              maxModels: 2,
+              preferredOrder: ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-2.5-flash-lite']
+            }
+          );
+
+          const gParts = (resWeb.data && resWeb.data.candidates && resWeb.data.candidates[0] && resWeb.data.candidates[0].content && resWeb.data.candidates[0].content.parts) || [];
+          const gText = gParts.map(p => p.text || '').join('').trim();
+          if (!gText) throw new Error('پاسخ خالی از وب');
+          const parsed = extractJsonObjectFromText(gText);
+          if (!parsed || (!parsed.background && !parsed.marketImpact)) {
+            throw new Error('ساختار پاسخ نامعتبر');
+          }
+
+          const entry = {
+            background: String(parsed.background || (prevEntry && prevEntry.background) || '').trim(),
+            marketImpact: String(parsed.marketImpact || (prevEntry && prevEntry.marketImpact) || '').trim(),
+            keyRisks: Array.isArray(parsed.keyRisks) && parsed.keyRisks.length > 0
+              ? parsed.keyRisks.map(x => String(x || '').trim()).filter(Boolean).slice(0, 4)
+              : ((prevEntry && Array.isArray(prevEntry.keyRisks)) ? prevEntry.keyRisks : []),
+            grounded: true,
+            model: resWeb.model,
+            createdAt: Date.now()
+          };
+          saveDeepAnalysisEntry(item, entry);
+          state.deepenErrors.delete(cardId);
+          showToast('تحلیل با اطلاعات زنده وب غنی شد', 'success');
+        } catch (err) {
+          const msg = String((err && err.message) || '');
+          const shortErr = /timeout|abort/i.test(msg)
+            ? 'زمان جست‌وجوی وب تمام شد'
+            : (/429|quota|rate/i.test(msg) ? 'سقف موقت سرچ وب پر است' : 'سرچ وب روی این کلید در دسترس نیست');
+          // Keep previous fast analysis untouched!
+          state.deepenErrors.set(cardId, shortErr);
+        } finally {
+          state.deepeningIds.delete(cardId);
           renderFeed();
         }
       }
@@ -6317,6 +6784,12 @@ ${JSON.stringify(compactPayload)}`;
 
         try {
           for (let start = 0; start < queue.length; start += batchSize) {
+            // Yield immediately if user requested on-demand Deep Analysis
+            let waitGuard = 0;
+            while (((state.analyzingIds && state.analyzingIds.size > 0) || (state.deepeningIds && state.deepeningIds.size > 0)) && waitGuard < 28) {
+              await sleep(1000);
+              waitGuard++;
+            }
             const chunk = queue.slice(start, start + batchSize);
             if (start > 0) await sleep(3500);
 
@@ -7438,5 +7911,30 @@ ${JSON.stringify(compactPayload)}`;
       setTimeout(() => { scheduleAutoBatchTranslateCache(); }, 1200);
     })();
   </script>
+
+  <!-- Offline Liquid Glass On-Chain Glossary Bottom Sheet -->
+  <div id="onchainGlossaryBackdrop" class="glossary-backdrop" aria-hidden="true"></div>
+  <aside id="onchainGlossarySheet" class="glossary-sheet" role="dialog" aria-modal="true" aria-labelledby="glossarySheetTitle" aria-hidden="true">
+    <div class="pt-2.5 pb-1 flex justify-center shrink-0">
+      <span class="w-10 h-1 rounded-full bg-white/30"></span>
+    </div>
+    <div class="px-4 pb-3 border-b border-white/10 flex items-start justify-between gap-3 shrink-0">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <h2 id="glossarySheetTitle" class="text-base font-black text-white ltr-inline" lang="en">MVRV</h2>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/35 text-sky-300">دانشنامه آفلاین آنچین</span>
+        </div>
+        <p id="glossarySheetSubtitle" class="text-[11px] font-semibold text-slate-400 mt-1 leading-snug"></p>
+      </div>
+      <button id="closeGlossarySheetBtn" type="button" aria-label="بستن راهنمای شاخص" class="ios-press w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 flex items-center justify-center text-sm shrink-0">✕</button>
+    </div>
+    <div id="glossarySheetBody" class="px-4 py-3.5 overflow-y-auto space-y-3 flex-1"></div>
+    <div id="glossarySheetFooter" class="px-4 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2 shrink-0">
+      <button id="glossaryFilterFeedBtn" type="button" class="ios-press flex-1 h-10 rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-xs font-extrabold inline-flex items-center justify-center gap-1.5">
+        <span>فیلتر خبرهای مرتبط با این شاخص</span>
+      </button>
+      <button id="glossaryDoneBtn" type="button" class="ios-press h-10 px-4 rounded-2xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-slate-200 text-xs font-bold shrink-0">بستن</button>
+    </div>
+  </aside>
 </body>
 </html>
