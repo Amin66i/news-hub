@@ -229,19 +229,27 @@
     /* Sheet animation */
     .sheet-backdrop {
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.28s ease;
+      will-change: opacity;
+      transition: opacity 0.24s cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 0.24s;
     }
     .sheet-backdrop.open {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
+      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
     }
     .sheet-drawer {
-      transform: translateY(100%);
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(0, 100%, 0);
+      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: transform 0.24s cubic-bezier(0.4, 0, 1, 1);
     }
     .sheet-backdrop.open .sheet-drawer {
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Tap feedback */
@@ -406,12 +414,16 @@
       z-index: 90;
       background: rgba(0, 0, 0, 0.28);
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      will-change: opacity;
+      transition: opacity 0.24s cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 0.24s;
     }
     .glossary-backdrop.open {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
+      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
     }
     .glossary-sheet {
       position: fixed;
@@ -421,21 +433,29 @@
       max-width: 560px;
       max-height: 84vh;
       z-index: 95;
-      transform: translate(-50%, 104%);
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(-50%, 104%, 0);
+      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: transform 0.24s cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 0.24s;
       border-radius: 34px 34px 0 0;
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-bottom: none;
-      background: rgba(24, 24, 30, 0.62);
-      backdrop-filter: blur(40px) saturate(140%);
-      -webkit-backdrop-filter: blur(40px) saturate(140%);
+      background: rgba(24, 24, 30, 0.66);
+      backdrop-filter: blur(28px) saturate(140%);
+      -webkit-backdrop-filter: blur(28px) saturate(140%);
       box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
       display: flex;
       flex-direction: column;
       padding-bottom: calc(var(--safe-bottom) + 18px);
     }
     .glossary-sheet.open {
-      transform: translate(-50%, 0);
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(-50%, 0, 0);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
     }
     body.theme-light .glossary-backdrop {
       background: rgba(15, 23, 42, 0.28);
@@ -606,9 +626,9 @@
       background: rgba(15, 23, 42, 0.12);
     }
     html[data-theme="light"] .glossary-sheet {
-      background: rgba(252, 249, 245, 0.58);
-      backdrop-filter: blur(40px) saturate(140%);
-      -webkit-backdrop-filter: blur(40px) saturate(140%);
+      background: rgba(252, 249, 245, 0.64);
+      backdrop-filter: blur(28px) saturate(140%);
+      -webkit-backdrop-filter: blur(28px) saturate(140%);
       border-color: rgba(255, 255, 255, 0.72);
       box-shadow: 0 -10px 40px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
@@ -634,7 +654,7 @@
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08), 0 0 10px rgba(56, 189, 248, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.96);
     }
 
-    /* Source Filter Glass Popover */
+    /* Source Filter Glass Popover (smooth scale + translate + opacity) */
     .source-popover {
       position: absolute;
       top: calc(100% + 6px);
@@ -649,16 +669,63 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
       transform-origin: top right;
-      animation: popoverSpring 0.22s cubic-bezier(0.34, 1.32, 0.64, 1);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(0.95) translate3d(0, -6px, 0);
+      will-change: transform, opacity;
+      transition: opacity 0.16s cubic-bezier(0.4, 0, 1, 1), transform 0.16s cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 0.16s;
+    }
+    .source-popover.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: scale(1) translate3d(0, 0, 0);
+      transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.34, 1.32, 0.64, 1), visibility 0s linear 0s;
     }
     html[data-theme="light"] .source-popover {
       background: rgba(255, 255, 255, 0.90);
       border-color: rgba(255, 255, 255, 0.95);
       box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.98);
     }
-    @keyframes popoverSpring {
-      from { opacity: 0; transform: translateY(-6px) scale(0.95); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    .sheet-drawer.is-dragging,
+    .glossary-sheet.is-dragging {
+      transition: none !important;
+    }
+    /* Crisp micro-press feedback across filter chips, header & card buttons */
+    .filter-pill,
+    header button,
+    #feedContainer button,
+    #feedContainer a[target="_blank"] {
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease, opacity 0.18s ease;
+    }
+    .filter-pill:active,
+    header button:active,
+    #feedContainer button:active,
+    #feedContainer a[target="_blank"]:active {
+      transform: scale(0.96);
+    }
+    /* Fast, subtle tab content transition (~0.2s) */
+    @keyframes tabPanelEnter {
+      from { opacity: 0; transform: translate3d(0, 6px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .tab-enter-anim {
+      animation: tabPanelEnter 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .source-popover,
+      .source-popover.is-open,
+      .filter-pill,
+      header button,
+      #feedContainer button,
+      #feedContainer a[target="_blank"],
+      .tab-enter-anim,
+      .watchlist-card {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
     }
 
 
@@ -695,6 +762,17 @@
     /* Watchlist Chart Bottom Sheet (TradingView x Apple Liquid Glass) */
     .watchlist-card {
       cursor: pointer;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .watchlist-card:active {
+      transform: scale(0.96);
+    }
+    #wlChartCanvas {
+      opacity: 0;
+      transition: opacity 0.2s ease-out;
+    }
+    #wlChartCanvas.is-ready {
+      opacity: 1;
     }
     .wl-chart-backdrop {
       position: fixed;
@@ -702,12 +780,16 @@
       z-index: 92;
       background: rgba(0, 0, 0, 0.28);
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.24s ease;
+      will-change: opacity;
+      transition: opacity 0.24s cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 0.24s;
     }
     .wl-chart-backdrop.open {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
+      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
     }
     html[data-theme="light"] .wl-chart-backdrop {
       background: rgba(15, 23, 42, 0.12);
@@ -720,14 +802,19 @@
       max-width: 560px;
       max-height: 88vh;
       z-index: 96;
-      transform: translate(-50%, 104%);
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(-50%, 104%, 0);
+      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: transform 0.24s cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 0.24s;
       border-radius: 34px 34px 0 0;
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-bottom: none;
-      background: rgba(24, 24, 30, 0.62);
-      backdrop-filter: blur(40px) saturate(140%);
-      -webkit-backdrop-filter: blur(40px) saturate(140%);
+      background: rgba(24, 24, 30, 0.66);
+      backdrop-filter: blur(28px) saturate(140%);
+      -webkit-backdrop-filter: blur(28px) saturate(140%);
       box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
       display: flex;
       flex-direction: column;
@@ -735,12 +822,21 @@
       isolation: isolate;
     }
     .wl-chart-sheet.open {
-      transform: translate(-50%, 0);
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(-50%, 0, 0);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+    }
+    .wl-chart-sheet.is-dragging {
+      transition: none !important;
+    }
+    .wl-drag-zone {
+      touch-action: none;
     }
     html[data-theme="light"] .wl-chart-sheet {
-      background: rgba(252, 249, 245, 0.58);
-      backdrop-filter: blur(40px) saturate(140%);
-      -webkit-backdrop-filter: blur(40px) saturate(140%);
+      background: rgba(252, 249, 245, 0.64);
+      backdrop-filter: blur(28px) saturate(140%);
+      -webkit-backdrop-filter: blur(28px) saturate(140%);
       border: 1px solid rgba(255, 255, 255, 0.72);
       border-bottom: none;
       box-shadow: 0 -10px 40px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95);
@@ -1178,7 +1274,7 @@
             <span id="sourceMenuLabel">منبع</span>
             <span class="text-[9px] opacity-80">▾</span>
           </button>
-          <div id="sourcePopover" class="source-popover hidden p-2 space-y-1.5">
+          <div id="sourcePopover" class="source-popover p-2 space-y-1.5">
             <div id="sourceFilterRow" class="flex flex-col gap-1 max-h-60 overflow-y-auto no-scrollbar"></div>
             <div id="sourceActionBar" class="hidden pt-1.5 border-t border-white/10 flex items-center justify-between gap-2 px-1">
               <span id="sourceStatusBadge" class="text-[10px] font-semibold text-slate-400 truncate"></span>
@@ -1262,6 +1358,7 @@
   <!-- iOS Bottom Sheet Modal: تنظیمات -->
   <div id="manageModal" class="sheet-backdrop fixed inset-0 z-40 bg-black/65 backdrop-blur-sm flex items-end justify-center">
     <div id="manageDrawer" class="sheet-drawer glass-sheet w-full max-w-xl rounded-t-[32px] max-h-[88vh] flex flex-col overflow-hidden">
+      <div id="manageDragZone" class="wl-drag-zone shrink-0">
       <!-- Drag Handle -->
       <div class="pt-3 pb-1 flex justify-center shrink-0">
         <div class="w-11 h-1.5 rounded-full bg-white/20"></div>
@@ -1274,6 +1371,7 @@
           <p class="text-[11px] text-slate-400">افزودن دستی، ورود JSON و دریافت فید زنده RSS</p>
         </div>
         <button id="closeManageBtn" type="button" aria-label="بستن" class="ios-press w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 flex items-center justify-center text-slate-200 text-sm">✕</button>
+      </div>
       </div>
 
       <!-- iOS Segmented Control -->
@@ -1661,6 +1759,7 @@
   <!-- Watchlist Coin Chart Bottom Sheet (TradingView x Liquid Glass) -->
   <div id="wlChartBackdrop" class="wl-chart-backdrop" aria-hidden="true"></div>
   <div id="wlChartSheet" class="wl-chart-sheet" role="dialog" aria-modal="true" aria-labelledby="wlChartName">
+    <div id="wlChartDragZone" class="wl-drag-zone shrink-0">
     <!-- Drag Handle -->
     <div class="pt-2.5 pb-1 flex justify-center shrink-0">
       <div class="w-10 h-1 rounded-full bg-white/25"></div>
@@ -1674,6 +1773,7 @@
         <div id="wlChartPair" class="text-[11px] font-semibold text-slate-400 tracking-wide mt-0.5">BTC</div>
       </div>
       <button id="wlChartCloseBtn" type="button" aria-label="بستن" class="ios-press wl-close-glass w-9 h-9 rounded-full flex items-center justify-center text-sm shrink-0 justify-self-end">✕</button>
+    </div>
     </div>
 
     <!-- Price Hero + H / L -->
@@ -3159,6 +3259,7 @@
         if (wlChartScrubInfo) wlChartScrubInfo.textContent = '';
         if (wlChartNotice) wlChartNotice.classList.add('hidden');
         if (wlChartCanvas) {
+          wlChartCanvas.classList.remove('is-ready');
           const ctx = wlChartCanvas.getContext('2d');
           if (ctx) ctx.clearRect(0, 0, wlChartCanvas.width, wlChartCanvas.height);
         }
@@ -3261,7 +3362,7 @@
 
         const isLight = document.documentElement.getAttribute('data-theme') === 'light';
         const padLeft = 52;
-        const padRight = 10;
+        const padRight = 22;
         const padTop = 14;
         const padBottom = 26;
         const plotW = width - padLeft - padRight;
@@ -3362,15 +3463,16 @@
           ctx.fill();
         }
 
-        // X-axis date ticks (3–4 clean labels)
+        // X-axis date ticks (3–4 clean labels with edge-safe alignment)
         ctx.fillStyle = isLight ? '#64748b' : '#94a3b8';
-        ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
         const xTicks = 3;
         for (let t = 0; t <= xTicks; t++) {
           const idx = Math.round((t / xTicks) * (data.length - 1));
           const x = toX(idx);
-          ctx.fillText(formatChartDateShort(data[idx][0], wlChartState.tf), x, padTop + plotH + 8);
+          ctx.textAlign = t === 0 ? 'left' : (t === xTicks ? 'right' : 'center');
+          const drawX = t === 0 ? Math.max(padLeft - 8, x - 6) : (t === xTicks ? Math.min(width - 6, x + 6) : x);
+          ctx.fillText(formatChartDateShort(data[idx][0], wlChartState.tf), drawX, padTop + plotH + 8);
         }
 
         // Touch/pointer scrub crosshair
@@ -3595,6 +3697,7 @@
           updateWlHeaderDelta(wlChartState.basePrice || lastP, refP, tfLabel);
           if (wlChartSourceHint) wlChartSourceHint.textContent = cached.sourceLabel || (wlChartState.isCandleData ? 'Binance • OHLC' : 'Chart');
           drawWlChart();
+          if (wlChartCanvas) wlChartCanvas.classList.add('is-ready');
           if (wlChartLoading) wlChartLoading.classList.add('hidden');
           if (Date.now() - (cached.ts || 0) < ttlMs) return;
         }
@@ -3645,6 +3748,7 @@
             setWlNotice('');
           }
           drawWlChart();
+          if (wlChartCanvas) wlChartCanvas.classList.add('is-ready');
         } catch (_err) {
           if (reqId !== wlChartState.activeReqId || wlChartState.coinId !== coinId) return;
           if (!wlChartState.series.length) {
@@ -3691,19 +3795,73 @@
           });
         }
         updateWlChartModeIcon();
-        wlChartBackdrop.classList.add('open');
-        wlChartSheet.classList.add('open');
-        syncBodyScrollLock();
-        requestAnimationFrame(() => loadWatchlistChartData(coin.id, '1D'));
+        wlChartSheet.style.transform = '';
+        wlChartBackdrop.style.opacity = '';
+        requestAnimationFrame(() => {
+          wlChartBackdrop.classList.add('open');
+          wlChartSheet.classList.add('open');
+          requestAnimationFrame(() => {
+            syncBodyScrollLock();
+            loadWatchlistChartData(coin.id, '1D');
+          });
+        });
       }
 
       function closeWatchlistChartSheet() {
         if (!wlChartSheet || !wlChartBackdrop) return;
+        wlChartSheet.classList.remove('is-dragging');
+        wlChartSheet.style.transform = '';
+        wlChartBackdrop.style.opacity = '';
         wlChartBackdrop.classList.remove('open');
         wlChartSheet.classList.remove('open');
         wlChartState.coinId = null;
         syncBodyScrollLock();
       }
+
+      // Swipe / Drag down to dismiss Watchlist Chart Bottom Sheet
+      (function initWlSheetSwipe() {
+        const dragZone = document.getElementById('wlChartDragZone');
+        if (!dragZone || !wlChartSheet || !wlChartBackdrop) return;
+        let startY = 0;
+        let currentDy = 0;
+        let dragging = false;
+
+        dragZone.addEventListener('touchstart', (e) => {
+          if (e.target.closest('#wlChartCloseBtn')) return;
+          if (!wlChartSheet.classList.contains('open')) return;
+          startY = e.touches[0].clientY;
+          currentDy = 0;
+          dragging = true;
+          wlChartSheet.classList.add('is-dragging');
+        }, { passive: true });
+
+        dragZone.addEventListener('touchmove', (e) => {
+          if (!dragging) return;
+          const dy = Math.max(0, e.touches[0].clientY - startY);
+          currentDy = dy;
+          if (dy > 0) {
+            e.preventDefault();
+            wlChartSheet.style.transform = `translate3d(-50%, ${dy}px, 0)`;
+            const ratio = Math.max(0.15, 1 - dy / 360);
+            wlChartBackdrop.style.opacity = String(ratio);
+          }
+        }, { passive: false });
+
+        const finishDrag = () => {
+          if (!dragging) return;
+          dragging = false;
+          wlChartSheet.classList.remove('is-dragging');
+          if (currentDy > 90) {
+            closeWatchlistChartSheet();
+          } else {
+            wlChartSheet.style.transform = '';
+            wlChartBackdrop.style.opacity = '';
+          }
+          currentDy = 0;
+        };
+        dragZone.addEventListener('touchend', finishDrag);
+        dragZone.addEventListener('touchcancel', finishDrag);
+      })();
 
       if (wlChartCloseBtn) wlChartCloseBtn.addEventListener('click', closeWatchlistChartSheet);
       if (wlChartBackdrop) wlChartBackdrop.addEventListener('click', closeWatchlistChartSheet);
@@ -3741,7 +3899,7 @@
           if (!data || !data.length) return;
           const rect = wlChartCanvas.getBoundingClientRect();
           const padLeft = 52;
-          const padRight = 10;
+          const padRight = 22;
           const plotW = Math.max(1, rect.width - padLeft - padRight);
           const rel = Math.max(0, Math.min(1, (clientX - rect.left - padLeft) / plotW));
           const idx = Math.round(rel * (data.length - 1));
@@ -5071,13 +5229,13 @@
           sourceMenuBtn.dataset.popoverBound = '1';
           sourceMenuBtn.addEventListener('click', (ev) => {
             ev.stopPropagation();
-            const willOpen = sourcePopover.classList.contains('hidden');
-            sourcePopover.classList.toggle('hidden', !willOpen);
+            const willOpen = !sourcePopover.classList.contains('is-open');
+            sourcePopover.classList.toggle('is-open', willOpen);
             sourceMenuBtn.setAttribute('aria-expanded', String(willOpen));
           });
           document.addEventListener('click', (ev) => {
-            if (!sourcePopover.classList.contains('hidden') && !sourcePopover.contains(ev.target) && !sourceMenuBtn.contains(ev.target)) {
-              sourcePopover.classList.add('hidden');
+            if (sourcePopover.classList.contains('is-open') && !sourcePopover.contains(ev.target) && !sourceMenuBtn.contains(ev.target)) {
+              sourcePopover.classList.remove('is-open');
               sourceMenuBtn.setAttribute('aria-expanded', 'false');
             }
           });
@@ -6080,14 +6238,18 @@
           glossaryFilterFeedBtn.innerHTML = `<span>فیلتر خبرهای مرتبط با <span class="ltr-inline" lang="en">${escapeHtml(meta.chipLabel)}</span></span>`;
         }
 
-        if (glossaryBackdrop) {
-          glossaryBackdrop.classList.add('open');
-          glossaryBackdrop.setAttribute('aria-hidden', 'false');
-        }
-        glossarySheet.classList.add('open');
-        glossarySheet.setAttribute('aria-hidden', 'false');
+        glossarySheet.style.transform = '';
+        if (glossaryBackdrop) glossaryBackdrop.style.opacity = '';
         glossarySheetBody.scrollTop = 0;
-        syncBodyScrollLock();
+        requestAnimationFrame(() => {
+          if (glossaryBackdrop) {
+            glossaryBackdrop.classList.add('open');
+            glossaryBackdrop.setAttribute('aria-hidden', 'false');
+          }
+          glossarySheet.classList.add('open');
+          glossarySheet.setAttribute('aria-hidden', 'false');
+          requestAnimationFrame(syncBodyScrollLock);
+        });
       }
 
       if (glossaryBackdrop) glossaryBackdrop.addEventListener('click', closeOnchainGlossary);
@@ -6406,14 +6568,69 @@
         rssTargetCategory.value = (formCat === 'analysts') ? 'crypto' : formCat;
         if (resetConfirmRow) resetConfirmRow.classList.add('hidden');
         renderSheetUI();
-        manageModal.classList.add('open');
-        syncBodyScrollLock();
+        requestAnimationFrame(() => {
+          manageModal.classList.add('open');
+          requestAnimationFrame(syncBodyScrollLock);
+        });
       }
 
       function closeManageModal() {
+        const manageDrawer = document.getElementById('manageDrawer');
+        if (manageDrawer) {
+          manageDrawer.classList.remove('is-dragging');
+          manageDrawer.style.transform = '';
+        }
+        manageModal.style.opacity = '';
         manageModal.classList.remove('open');
         syncBodyScrollLock();
       }
+
+      // Reusable drag-to-dismiss helper for Manage & On-Chain Glossary sheets
+      function attachSheetSwipeDismiss(dragZone, sheetEl, backdropEl, opts = {}) {
+        if (!dragZone || !sheetEl || !backdropEl) return;
+        const xPrefix = opts.centered ? '-50%, ' : '0, ';
+        let startY = 0;
+        let currentDy = 0;
+        let dragging = false;
+        dragZone.addEventListener('touchstart', (e) => {
+          if (e.target.closest('button')) return;
+          if (!backdropEl.classList.contains('open') && !sheetEl.classList.contains('open')) return;
+          startY = e.touches[0].clientY;
+          currentDy = 0;
+          dragging = true;
+          sheetEl.classList.add('is-dragging');
+        }, { passive: true });
+        dragZone.addEventListener('touchmove', (e) => {
+          if (!dragging) return;
+          const dy = Math.max(0, e.touches[0].clientY - startY);
+          currentDy = dy;
+          if (dy > 0) {
+            e.preventDefault();
+            sheetEl.style.transform = `translate3d(${xPrefix}${dy}px, 0)`;
+            backdropEl.style.opacity = String(Math.max(0.15, 1 - dy / 360));
+          }
+        }, { passive: false });
+        const finishDrag = () => {
+          if (!dragging) return;
+          dragging = false;
+          sheetEl.classList.remove('is-dragging');
+          if (currentDy > 90 && typeof opts.onClose === 'function') {
+            opts.onClose();
+          } else {
+            sheetEl.style.transform = '';
+            backdropEl.style.opacity = '';
+          }
+          currentDy = 0;
+        };
+        dragZone.addEventListener('touchend', finishDrag);
+        dragZone.addEventListener('touchcancel', finishDrag);
+      }
+      attachSheetSwipeDismiss(document.getElementById('manageDragZone'), document.getElementById('manageDrawer'), manageModal, { centered: false, onClose: closeManageModal });
+      attachSheetSwipeDismiss(document.getElementById('glossaryDragZone'), glossarySheet, glossaryBackdrop, { centered: true, onClose: () => {
+        if (glossarySheet) { glossarySheet.classList.remove('is-dragging'); glossarySheet.style.transform = ''; }
+        if (glossaryBackdrop) glossaryBackdrop.style.opacity = '';
+        closeOnchainGlossary();
+      }});
 
       // --- Event Listeners ---
       tabButtons.forEach(btn => {
@@ -6423,6 +6640,11 @@
           state.activeFilter = 'All';
           state.activeSource = 'all';
           renderAll();
+          if (feedContainer) {
+            feedContainer.classList.remove('tab-enter-anim');
+            void feedContainer.offsetWidth;
+            feedContainer.classList.add('tab-enter-anim');
+          }
           state.activeOnchainMetric = 'all';
           if (state.activeTab === 'watchlist') {
             fetchCryptoWatchlist(false);
@@ -9475,6 +9697,7 @@ ${JSON.stringify(compactPayload)}`;
   <!-- Offline Liquid Glass On-Chain Glossary Bottom Sheet -->
   <div id="onchainGlossaryBackdrop" class="glossary-backdrop" aria-hidden="true"></div>
   <aside id="onchainGlossarySheet" class="glossary-sheet" role="dialog" aria-modal="true" aria-labelledby="glossarySheetTitle" aria-hidden="true">
+    <div id="glossaryDragZone" class="wl-drag-zone shrink-0">
     <div class="pt-2.5 pb-1 flex justify-center shrink-0">
       <span class="w-10 h-1 rounded-full bg-white/30"></span>
     </div>
@@ -9487,6 +9710,7 @@ ${JSON.stringify(compactPayload)}`;
         <p id="glossarySheetSubtitle" class="text-[11px] font-semibold text-slate-400 mt-1 leading-snug"></p>
       </div>
       <button id="closeGlossarySheetBtn" type="button" aria-label="بستن راهنمای شاخص" class="ios-press w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 flex items-center justify-center text-sm shrink-0">✕</button>
+    </div>
     </div>
     <div id="glossarySheetBody" class="px-4 py-3.5 overflow-y-auto space-y-3 flex-1"></div>
     <div id="glossarySheetFooter" class="px-4 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2 shrink-0">
