@@ -3781,6 +3781,16 @@
         return null;
       }
 
+      // Coins whose ticker collides with a different project on CEX spot markets (e.g. LIT = Lighter vs Litentry)
+      const FORCE_COINGECKO_IDS = new Set(['lighter']);
+      function isSeriesPriceMismatched(series, isCandleData, refPrice) {
+        if (!Array.isArray(series) || !series.length || !(refPrice > 0)) return false;
+        const lastPt = series[series.length - 1];
+        const lastClose = isCandleData ? Number(lastPt[4]) : Number(lastPt[1]);
+        if (!(lastClose > 0)) return true;
+        return Math.abs(lastClose - refPrice) / refPrice > 0.35;
+      }
+
       async function loadWatchlistChartData(coinId, tf) {
         if (wlChartAbortCtrl) {
           try { wlChartAbortCtrl.abort(); } catch (_e) {}
@@ -3800,12 +3810,17 @@
         const tfLabel = tf === '1D' ? '' : tf;
         const ttlMs = getWlChartCacheTtl(tf);
 
-        if (cached && cached.coinId === coinId && Array.isArray(cached.series) && cached.series.length) {
+        const refCardPrice = Number(wlChartState.basePrice) || 0;
+        const forceCg = FORCE_COINGECKO_IDS.has(coinId);
+        const cacheMismatch = cached && isSeriesPriceMismatched(cached.series, !!cached.isCandleData, refCardPrice);
+        const cacheWrongForForcedCg = cached && forceCg && cached.sourceLabel && !/coingecko/i.test(cached.sourceLabel);
+
+        if (cached && !cacheMismatch && !cacheWrongForForcedCg && cached.coinId === coinId && Array.isArray(cached.series) && cached.series.length) {
           wlChartState.series = cached.series;
           wlChartState.isCandleData = !!cached.isCandleData;
           const refP = cached.series[0][1];
           const lastP = wlChartState.isCandleData ? cached.series[cached.series.length - 1][4] : cached.series[cached.series.length - 1][1];
-          updateWlHeaderDelta(wlChartState.basePrice || lastP, refP, tfLabel);
+          updateWlHeaderDelta(lastP, refP, tfLabel);
           if (wlChartSourceHint) wlChartSourceHint.textContent = cached.sourceLabel || (wlChartState.isCandleData ? 'Binance • OHLC' : 'Chart');
           drawWlChart();
           if (wlChartCanvas) wlChartCanvas.classList.add('is-ready');
@@ -3819,15 +3834,20 @@
         const timer = setTimeout(() => { try { ctrl.abort(); } catch (_e) {} }, 12000);
 
         try {
-          const spotSym = WL_SPOT_SYMBOL_MAP[coinId] || wlChartState.spotSymbol || '';
+          const spotSym = forceCg ? '' : (WL_SPOT_SYMBOL_MAP[coinId] || wlChartState.spotSymbol || '');
           let res = null;
+          const acceptIfMatched = (candidate) => {
+            if (!candidate || !Array.isArray(candidate.series) || !candidate.series.length) return null;
+            if (isSeriesPriceMismatched(candidate.series, !!candidate.isCandle, refCardPrice)) return null;
+            return candidate;
+          };
           if (spotSym) {
-            res = await fetchWlFromBinance(spotSym, tf, ctrl.signal);
+            res = acceptIfMatched(await fetchWlFromBinance(spotSym, tf, ctrl.signal));
             if (!res && reqId === wlChartState.activeReqId) {
-              res = await fetchWlFromOkx(spotSym, tf, ctrl.signal);
+              res = acceptIfMatched(await fetchWlFromOkx(spotSym, tf, ctrl.signal));
             }
             if (!res && reqId === wlChartState.activeReqId) {
-              res = await fetchWlFromCryptoCompare(spotSym, tf, ctrl.signal);
+              res = acceptIfMatched(await fetchWlFromCryptoCompare(spotSym, tf, ctrl.signal));
             }
           }
           if (!res && reqId === wlChartState.activeReqId) {
@@ -3851,7 +3871,7 @@
           });
           const refP = res.series[0][1];
           const lastP = res.isCandle ? res.series[res.series.length - 1][4] : res.series[res.series.length - 1][1];
-          updateWlHeaderDelta(wlChartState.basePrice || lastP, refP, tfLabel);
+          updateWlHeaderDelta(lastP, refP, tfLabel);
           if (wlChartSourceHint) wlChartSourceHint.textContent = res.sourceLabel;
           if (mode === 'candle' && !res.isCandle) {
             setWlNotice('نمودار کندلی برای این بازه در دسترس نبود؛ حالت خطی نمایش داده شد.');
@@ -3881,7 +3901,7 @@
         const coin = externalCoin || coins.find(x => x.id === coinId);
         if (!coin) return;
         wlChartState.coinId = coin.id;
-        wlChartState.spotSymbol = coin.spotSymbol || WL_SPOT_SYMBOL_MAP[coin.id] || (coin.symbol ? String(coin.symbol).toUpperCase() : '');
+        wlChartState.spotSymbol = FORCE_COINGECKO_IDS.has(coin.id) ? '' : (coin.spotSymbol || WL_SPOT_SYMBOL_MAP[coin.id] || (coin.symbol ? String(coin.symbol).toUpperCase() : ''));
         wlChartState.tf = '1D';
         wlChartState.basePrice = coin.price;
         wlChartState.change24h = coin.change24h;
@@ -4040,7 +4060,7 @@
           if (wlChartState.series.length) {
             const refP = wlChartState.series[0][1];
             const tfLabel = wlChartState.tf === '1D' ? '' : wlChartState.tf;
-            updateWlHeaderDelta(wlChartState.basePrice || (wlChartState.isCandleData ? wlChartState.series[wlChartState.series.length - 1][4] : wlChartState.series[wlChartState.series.length - 1][1]), refP, tfLabel);
+            updateWlHeaderDelta((wlChartState.isCandleData ? wlChartState.series[wlChartState.series.length - 1][4] : wlChartState.series[wlChartState.series.length - 1][1]), refP, tfLabel);
           }
           drawWlChart();
         };
