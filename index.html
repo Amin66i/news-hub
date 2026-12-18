@@ -730,47 +730,14 @@
     #feedContainer a[target="_blank"]:active {
       transform: scale(0.96);
     }
-    /* Native iOS Directional Tab Page Transition (Single GPU-only Layer) */
-    @keyframes tabSlideFromRight {
-      from { opacity: 0.2; transform: translate3d(26px, 0, 0) scale(0.985); }
-      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    }
-    @keyframes tabSlideFromLeft {
-      from { opacity: 0.2; transform: translate3d(-26px, 0, 0) scale(0.985); }
-      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    }
-    @keyframes filterStripBreath {
-      from { opacity: 0.35; transform: translate3d(0, -3px, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    .tab-enter-right {
-      will-change: transform, opacity;
-      animation: tabSlideFromRight 0.30s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .tab-enter-left {
-      will-change: transform, opacity;
-      animation: tabSlideFromLeft 0.30s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    @keyframes wlSlideFromRight {
-      from { opacity: 0.25; transform: translate3d(20px, 0, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    @keyframes wlSlideFromLeft {
-      from { opacity: 0.25; transform: translate3d(-20px, 0, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    .wl-enter-right {
-      contain: paint;
-      will-change: transform, opacity;
-      animation: wlSlideFromRight 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .wl-enter-left {
-      contain: paint;
-      will-change: transform, opacity;
-      animation: wlSlideFromLeft 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .filter-strip-enter {
-      animation: filterStripBreath 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    /* Instant, rock-solid tab page visibility (no stuck opacity/transform on iOS Safari) */
+    #feedContainer,
+    #cryptoWatchlistSection,
+    #quickFilterRow,
+    #sourceFilterRowWrap {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
     }
     @media (prefers-reduced-motion: reduce) {
       .source-popover,
@@ -779,11 +746,6 @@
       header button,
       #feedContainer button,
       #feedContainer a[target="_blank"],
-      .tab-enter-right,
-      .tab-enter-left,
-      .wl-enter-right,
-      .wl-enter-left,
-      .filter-strip-enter,
       .tab-btn,
       .tab-btn.is-tab-active svg,
       .tab-active-pill,
@@ -6729,21 +6691,14 @@
       }});
 
       // --- Event Listeners ---
-      const TAB_ORDER = ['crypto', 'analysts', 'fundamental', 'ai', 'watchlist'];
       tabButtons.forEach(btn => {
         btn.addEventListener('click', () => {
-          const prevTab = state.activeTab;
           const nextTab = btn.dataset.tab;
           if (!nextTab) return;
-          if (!state.onlyBookmarks && prevTab === nextTab) {
+          if (!state.onlyBookmarks && state.activeTab === nextTab) {
             window.scrollTo(0, 0);
             return;
           }
-          const prevBtn = bottomTabBarEl ? bottomTabBarEl.querySelector(`.tab-btn[data-tab="${prevTab}"]`) : null;
-          const prevLeft = prevBtn ? prevBtn.getBoundingClientRect().left : TAB_ORDER.indexOf(prevTab);
-          const nextLeft = btn.getBoundingClientRect().left;
-          const slideClass = (nextLeft < prevLeft) ? 'tab-enter-left' : 'tab-enter-right';
-
           state.onlyBookmarks = false;
           state.activeTab = nextTab;
           state.activeFilter = 'All';
@@ -6752,32 +6707,6 @@
 
           window.scrollTo(0, 0);
           renderAll();
-
-          const activePanel = nextTab === 'watchlist'
-            ? document.getElementById('cryptoWatchlistSection')
-            : feedContainer;
-          const qFilterRow = document.getElementById('quickFilterRow');
-          const sFilterWrap = document.getElementById('sourceFilterRowWrap');
-
-          const wlPanel = document.getElementById('cryptoWatchlistSection');
-          [feedContainer, wlPanel].forEach(el => {
-            if (el) el.classList.remove('tab-enter-left', 'tab-enter-right', 'wl-enter-left', 'wl-enter-right');
-          });
-          [qFilterRow, sFilterWrap].forEach(el => {
-            if (el) el.classList.remove('filter-strip-enter');
-          });
-
-          const appliedSlide = (nextTab === 'watchlist')
-            ? (slideClass === 'tab-enter-left' ? 'wl-enter-left' : 'wl-enter-right')
-            : slideClass;
-
-          requestAnimationFrame(() => {
-            if (activePanel) activePanel.classList.add(appliedSlide);
-            if (qFilterRow) qFilterRow.classList.add('filter-strip-enter');
-            if (sFilterWrap && !sFilterWrap.classList.contains('hidden')) {
-              sFilterWrap.classList.add('filter-strip-enter');
-            }
-          });
 
           if (state.activeTab === 'watchlist') {
             fetchCryptoWatchlist(false);
