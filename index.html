@@ -4363,11 +4363,11 @@
       const TOPIC_MATCHERS = {
         'Breaking': /\b(breaking|just in|urgent|alert|watcher\.?guru)\b|(فوری|خبر فوری)/i,
         'On-Chain': /\b(on-?chain|glassnode|cryptoquant|nupl|mvrv|utxo|active address|exchange flow|netflow|realized cap|sth|lth|hodl|quicktake)\b|(آن‌چین|جریان صرافی|آدرس فعال)/i,
-        'L1/L2': /\b(bitcoin|btc|lightning|ethereum|eth|pectra|erc(?:-?\d+)?|solana|sol|firedancer|cardano|ada|hydra|sei|sui|aptos|apt|avalanche|avax|polkadot|dot|cosmos|atom|ibc|arbitrum|arb|optimism|op|base|polygon|pol|matic|xrp|xrpl|ripple|chainlink|link|ccip|toncoin|ton|near|kaspa|kas|zksync|starknet|mainnet|testnet|hard\s?fork|upgrade|validator|tps|bridge|outage|consensus|rollup|zk|l1|l2|layer\s?1|layer\s?2|node|blob|parallel\s?evm)\b|(زیرساخت|لایه\s?۱|لایه\s?۲|رول‌آپ|تست‌نت|مین‌نت|هاردفورک|اعتبارسنج|لایتنینگ|میان‌زنجیره)/i,
-        'ETF & Flows': /\b(etf|inflow|outflow|blackrock|ibit|fidelity|fbtc|grayscale|gbtc|spot bitcoin|spot eth|institutional flow|aum)\b|(جریان ورود|صندوق قابل معامله)/i,
-        'Whales': /\b(whale|whales|lookonchain|smart money|dormant|wallet moved|accumulat|large transfer)\b|(نهنگ|کیف‌پول‌های بزرگ|پول هوشمند)/i,
+                'L1/L2': /\b(layer[\s-]?1|layer[\s-]?2|l1|l2|rollup|rollups|zk-?rollup|zk-?evm|hard\s?fork|soft\s?fork|upgrade|mainnet|testnet|validator|validators|tps|gas\s?fee|gas\s?fees|lightning\s?network|arbitrum|optimism|base\s?chain|polygon|bridge|consensus|pectra|dencun|sharding|scalability|outage|protocol\s?upgrade|network\s?upgrade|eip-?\d+|bip-?\d+|firedancer)\b|(لایه\s*۱|لایه\s*۲|رول‌آپ|هاردفورک|آپگرید\s*شبکه|مین‌نت|ولیدیتور|کارمزد\s*گس|مقیاس‌پذیری)/i,
+                'ETF & Flows': /\b(etf|inflow|inflows|outflow|outflows|blackrock|ibit|fidelity|fbtc|bitwise|grayscale|gbtc|fund\s?flow|fund\s?flows|spot\s?etf|sec\s?approval|institutional\s?flow|aum)\b|(جریان\s*ورود|جریان\s*خروج|صندوق\s*قابل\s*معامله|ای‌تی‌اف)/i,
+                'Whales': /\b(whale|whales|lookonchain|smart\s?money|dormant|wallet\s?moved|otc|accumulat\w*|liquidation|liquidations|large\s?transfer|billion\s?moved|exchange\s?reserve)\b|(نهنگ|کیف‌پول‌های\s*بزرگ|پول\s*هوشمند|لیکویید|تجمع)/i,
         'Derivatives': /\b(derivative|futures|perp|perpetual|open interest|funding rate|liquidation|options|cme|basis|short squeeze|long squeeze)\b|(مشتقات|لیکویید|فاندینگ|اوپن اینترست)/i,
-        'Regulation': /\b(sec|cftc|regulation|regulatory|lawsuit|congress|senate|bill|mica|treasury|ban|tax|compliance|policy|gensler|court|settlement)\b|(قانون‌گذاری|مقررات|دادگاه|مجوز)/i,
+                'Regulation': /\b(sec|cftc|ban|banned|law|bill|senate|congress|tax|mica|regulation|regulatory|lawsuit|fine|fined|court|settlement|compliance|policy|gensler)\b|(قانون‌گذاری|مقررات|ممنوعیت|مالیات|دادگاه|جریمه)/i,
         'Security': /\b(hack|hacked|exploit|breach|phishing|scam|rug pull|drain|drained|vulnerability|audit|stolen|security|attack)\b|(هک|امنیت|سرقت|آسیب‌پذیری|اکسپلویت)/i,
         'Stablecoins': /\b(stablecoin|usdt|usdc|tether|circle|dai|usde|ethena|pyusd|rlusd|depeg|minted)\b|(استیبل‌کوین|تتر)/i,
         'Narratives': /\b(narrative|memecoin|ai token|depin|defi|restaking|gamefi|nft|altseason|rotation|sector)\b|(روایت|آلت‌کوین|دیفای|آلت‌سیزن)/i,
@@ -4376,7 +4376,8 @@
         'CPI & Rates': /\b(cpi|pce|inflation|interest rate|rate cut|rate hike|payroll|nfp|jobs report|unemployment|gdp)\b|(تورم|نرخ بهره|اشتغال)/i,
         'Bonds & DXY': /\b(bond|treasury|yield|10y|2y|dxy|dollar index|gold|xau|silver|oil|commodit)\b|(اوراق خزانه|بازده|شاخص دلار|طلا)/i,
         'TradFi & Tech': /\b(s&p|sp500|nasdaq|dow|equit|stock|earnings|wall street|bank|jpmorgan|goldman|apple|nvidia|microsoft|meta|tesla|etf)\b|(بورس|سهام|وال‌استریت|گزارش درآمد)/i,
-        'Global Macro': /\b(macro|liquidity|m2|china|pboc|stimulus|tariff|geopolitic|recession|debt|global)\b|(نقدینگی جهانی|اقتصاد کلان|رکود)/i,
+                'Macro': /\b(rate\s?hike|rate\s?cut|interest\s?rate|fed|fomc|powell|boj|bank\s?of\s?japan|japan|ecb|boe|cpi|pce|inflation|gdp|tariff|tariffs|bond|treasury|yield|yen|dollar|dxy|recession|jobs\s?report|unemployment|macro|payroll|nfp)\b|(نرخ\s*بهره|فدرال\s*رزرو|بانک\s*مرکزی|تورم|رکود|اوراق\s*خزانه|شاخص\s*دلار|اقتصاد\s*کلان|ژاپن|ین)/i,
+        'Global Macro': /\b(macro|liquidity|m2|china|pboc|stimulus|tariff|tariffs|geopolitic|recession|debt|global|rate\s?hike|rate\s?cut|boj|bank\s?of\s?japan|japan|ecb|boe|fed|inflation|cpi|gdp|bond|treasury|yield|yen|dxy|unemployment)\b|(نقدینگی\s*جهانی|اقتصاد\s*کلان|رکود|نرخ\s*بهره|تورم)/i,
         'Models': /\b(llm|gpt|claude|gemini|llama|deepseek|qwen|mistral|reasoning|benchmark|model|multimodal|open weights|training)\b|(مدل زبانی|استدلالی|هوش مصنوعی)/i,
         'Agents': /\b(agent|agentic|autonomous|workflow|mcp|tool use|copilot|assistant|coding agent)\b|(ایجنت|خودمختار)/i,
         'Chips & HW': /\b(chip|gpu|tpu|nvidia|blackwell|amd|tsmc|semiconductor|data center|compute|iphone|ios|apple silicon|hardware)\b|(تراشه|سخت‌افزار|نیمه‌هادی|آیفون)/i,
@@ -4397,7 +4398,7 @@
           return 'Analysts';
         }
         if (category === 'crypto') {
-          const ordered = ['Security', 'ETF & Flows', 'Whales', 'Derivatives', 'Regulation', 'Stablecoins', 'RWA', 'L1/L2', 'Narratives'];
+          const ordered = ['Security', 'ETF & Flows', 'Whales', 'Derivatives', 'Regulation', 'Macro', 'Stablecoins', 'RWA', 'L1/L2', 'Narratives'];
           for (let i = 0; i < ordered.length; i++) {
             if (TOPIC_MATCHERS[ordered[i]].test(s)) return ordered[i];
           }
@@ -4683,14 +4684,24 @@
       }
 
       const CRYPTO_PRIMARY_SOURCES = ['CryptoSlate', 'The Block', 'CoinDesk', 'Cointelegraph', 'Watcher.Guru'];
+      const FUNDAMENTAL_PRIMARY_SOURCES = ['WSJ', 'The Economist', 'Financial Times', 'CNBC Economy', 'MarketWatch'];
+      const AI_PRIMARY_SOURCES = ['TechCrunch AI', 'The Verge AI', 'VentureBeat AI', 'MIT Tech Review', 'Ars Technica AI'];
       const SOURCE_DOMAIN_MAP = {
         'cryptoslate': 'cryptoslate.com',
         'the block': 'theblock.co',
         'coindesk': 'coindesk.com',
         'cointelegraph': 'cointelegraph.com',
         'watcher.guru': 'watcher.guru',
+        'wsj': 'wsj.com',
+        'the economist': 'economist.com',
+        'financial times': 'ft.com',
+        'cnbc economy': 'cnbc.com',
         'marketwatch': 'marketwatch.com',
         'techcrunch ai': 'techcrunch.com',
+        'the verge ai': 'theverge.com',
+        'venturebeat ai': 'venturebeat.com',
+        'mit tech review': 'technologyreview.com',
+        'ars technica ai': 'arstechnica.com',
         'glassnode': 'glassnode.com',
         'cryptoquant': 'cryptoquant.com'
       };
@@ -4703,8 +4714,16 @@
         if (low.includes('coindesk')) return 'CoinDesk';
         if (low.includes('cointelegraph')) return 'Cointelegraph';
         if (low.includes('watcher.guru') || low.includes('watcher guru')) return 'Watcher.Guru';
+        if (low.includes('wall street journal') || /\bwsj\b/i.test(s)) return 'WSJ';
+        if (low.includes('economist')) return 'The Economist';
+        if (low.includes('financial times') || /\bft\b/i.test(s)) return 'Financial Times';
+        if (low.includes('cnbc')) return 'CNBC Economy';
         if (low.includes('marketwatch')) return 'MarketWatch';
         if (low.includes('techcrunch')) return 'TechCrunch AI';
+        if (low.includes('the verge') || low.includes('theverge')) return 'The Verge AI';
+        if (low.includes('venturebeat')) return 'VentureBeat AI';
+        if (low.includes('mit technology review') || low.includes('mit tech review') || low.includes('technologyreview')) return 'MIT Tech Review';
+        if (low.includes('ars technica') || low.includes('arstechnica')) return 'Ars Technica AI';
         if (low.includes('glassnode')) return 'Glassnode';
         if (low.includes('cryptoquant')) return 'CryptoQuant';
         return s;
@@ -4752,11 +4771,27 @@
         if (state.activeTab === 'crypto') {
           sources = [...CRYPTO_PRIMARY_SOURCES];
           state.items.forEach(it => {
-            if (it.category === 'crypto') {
+            if (it.category === 'crypto' && !isOnchainItem(it)) {
               const lbl = canonicalSourceLabel(it.source);
               if (lbl && !sources.includes(lbl) && /news|desk|block|slate|telegraph|watcher|bloomberg|reuters|decrypt|coin/i.test(lbl)) {
                 sources.push(lbl);
               }
+            }
+          });
+        } else if (state.activeTab === 'fundamental') {
+          sources = [...FUNDAMENTAL_PRIMARY_SOURCES];
+          state.items.forEach(it => {
+            if (it.category === 'fundamental') {
+              const lbl = canonicalSourceLabel(it.source);
+              if (lbl && !sources.includes(lbl)) sources.push(lbl);
+            }
+          });
+        } else if (state.activeTab === 'ai') {
+          sources = [...AI_PRIMARY_SOURCES];
+          state.items.forEach(it => {
+            if (it.category === 'ai') {
+              const lbl = canonicalSourceLabel(it.source);
+              if (lbl && !sources.includes(lbl)) sources.push(lbl);
             }
           });
         } else {
@@ -7950,6 +7985,7 @@ Return ONLY a valid JSON array with EXACTLY the same length (${compactPayload.le
 - "id": exact matching string id from the input
 - "title": crisp, engaging journalistic Persian headline
 - "summary": 2 smooth, accurate Persian sentences summarizing the core news
+- "category": the single MOST accurate topic tag from ONLY this list: "L1/L2", "ETF & Flows", "Whales", "Regulation", "Macro", "Market", "AI" (CRITICAL: NEVER label central-bank/rate-hike/inflation/tariff news as "L1/L2" even if Bitcoin is mentioned—use "Macro"; only use "L1/L2" for protocol/network/upgrade/rollup/layer-1/layer-2 news!)
 
 Input JSON Array:
 ${JSON.stringify(compactPayload)}`;
@@ -8080,7 +8116,9 @@ ${JSON.stringify(compactPayload)}`;
 
               const rawTitle = liveCard.originalTitle || liveCard.title || '';
               const rawSummary = liveCard.originalSummary || liveCard.summary || '';
-              const prefixTag = String(liveCard.tag || '').replace(/\s*•\s*(انگلیسی|ترجمه سریع|تحلیل AI|ترجمه AI)\s*$/i, '').trim() || detectSubTopicTag(liveCard.category, `${rawTitle} ${rawSummary}`, liveCard.source);
+              const VALID_AI_TAGS = new Set(['L1/L2', 'ETF & Flows', 'Whales', 'Regulation', 'Macro', 'Market', 'AI']);
+              const aiSuggestedTag = row.category && VALID_AI_TAGS.has(String(row.category).trim()) ? String(row.category).trim() : '';
+              const prefixTag = aiSuggestedTag || detectSubTopicTag(liveCard.category, `${rawTitle} ${rawSummary}`, liveCard.source);
 
               liveCard.originalTitle = rawTitle;
               liveCard.originalSummary = rawSummary;
@@ -8456,7 +8494,15 @@ ${JSON.stringify(compactPayload)}`;
         { key: 'cryptoquant', shortName: 'CryptoQuant', url: 'https://news.google.com/rss/search?q=site:cryptoquant.com+quicktake&hl=en-US&gl=US&ceid=US:en', category: 'analysts', label: 'CryptoQuant (@cryptoquant_com)', defaultTopic: 'On-Chain' },
 
         { key: 'marketwatch', shortName: 'MarketWatch', url: 'https://feeds.content.dowjones.io/public/rss/mw_topstories', category: 'fundamental', label: 'MarketWatch' },
-        { key: 'techcrunch', shortName: 'TechCrunch AI', url: 'https://techcrunch.com/category/artificial-intelligence/feed/', category: 'ai', label: 'TechCrunch AI' }
+        { key: 'wsj', shortName: 'WSJ', url: 'https://feeds.a.dj.com/rss/RSSMarketsMain.xml', fallbackUrl: 'https://news.google.com/rss/search?q=site:wsj.com+(economy+OR+fed+OR+markets+OR+inflation)&hl=en-US&gl=US&ceid=US:en', category: 'fundamental', label: 'WSJ' },
+        { key: 'economist', shortName: 'The Economist', url: 'https://www.economist.com/finance-and-economics/rss.xml', fallbackUrl: 'https://news.google.com/rss/search?q=site:economist.com+(economy+OR+finance+OR+inflation+OR+markets)&hl=en-US&gl=US&ceid=US:en', category: 'fundamental', label: 'The Economist' },
+        { key: 'ft', shortName: 'Financial Times', url: 'https://www.ft.com/rss/home/international', fallbackUrl: 'https://news.google.com/rss/search?q=site:ft.com+(economy+OR+markets+OR+central+bank)&hl=en-US&gl=US&ceid=US:en', category: 'fundamental', label: 'Financial Times' },
+        { key: 'cnbc', shortName: 'CNBC Economy', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258', category: 'fundamental', label: 'CNBC Economy' },
+        { key: 'techcrunch', shortName: 'TechCrunch AI', url: 'https://techcrunch.com/category/artificial-intelligence/feed/', category: 'ai', label: 'TechCrunch AI' },
+        { key: 'theverge', shortName: 'The Verge AI', url: 'https://www.theverge.com/rss/ai-artificial-intelligence/index.xml', category: 'ai', label: 'The Verge AI' },
+        { key: 'venturebeat', shortName: 'VentureBeat AI', url: 'https://venturebeat.com/category/ai/feed/', category: 'ai', label: 'VentureBeat AI' },
+        { key: 'mittech', shortName: 'MIT Tech Review', url: 'https://www.technologyreview.com/topic/artificial-intelligence/feed', category: 'ai', label: 'MIT Tech Review' },
+        { key: 'arstechnica', shortName: 'Ars Technica AI', url: 'https://feeds.arstechnica.com/arstechnica/technology-lab', fallbackUrl: 'https://arstechnica.com/ai/feed/', category: 'ai', label: 'Ars Technica AI' }
       ];
 
       const ptrIndicator = document.getElementById('ptrIndicator');
