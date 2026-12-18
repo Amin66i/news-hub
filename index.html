@@ -911,7 +911,7 @@
 
             <div class="pt-2 border-t border-white/10 space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <label for="geminiApiKeyInput" class="text-[11px] font-bold text-slate-300">کلید رایگان Gemini API</label>
+                <label for="geminiApiKeyInput" class="text-[11px] font-bold text-slate-300">کلید Gemini API (AI Studio)</label>
                 <span id="geminiKeyStatusBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-slate-400">غیرفعال</span>
               </div>
               <div class="flex items-center gap-1.5">
@@ -1025,7 +1025,15 @@
       const STORAGE_KEY_BRIEFINGS = 'persian_news_hub_briefings_v1';
       const STORAGE_KEY_ONCHAIN = 'persian_news_hub_onchain_v1';
       const STORAGE_KEY_DEEP_ANALYSIS = 'persian_news_hub_deep_analysis_v1';
-      const GEMINI_MODEL_CHAIN = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+      const STORAGE_KEY_GEMINI_MODELS = 'persian_news_hub_gemini_models_v1';
+      const GEMINI_MODELS_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+      const GEMINI_MODEL_CHAIN = [
+        'gemini-3.5-flash-lite',
+        'gemini-3.6-flash',
+        'gemini-3.8-flash',
+        'gemini-4-hydrogen',
+        'gemini-2.5-flash-lite'
+      ];
 
       const CATEGORY_META = {
         crypto: {
@@ -2662,7 +2670,6 @@
       }
 
       async function callGeminiMacroBriefing(apiKey, useSearchGrounding, contextHeadlines) {
-        const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
         const todayLabel = getTodayPersianDateLabel();
         const todayIso = getTodayDateKey();
 
@@ -2751,9 +2758,9 @@
 
         if (!geminiKey || geminiKey.length <= 8) {
           if (!silent) {
-            briefingStatusMsg = 'کلید رایگان Gemini API هنوز ذخیره نشده است؛ برای تولید خودکار بریفینگ، کلید خود را در بخش «مدیریت و فید → فید زنده RSS» وارد کنید.';
+            briefingStatusMsg = 'کلید Gemini API (AI Studio) هنوز ذخیره نشده است؛ برای تولید خودکار بریفینگ، کلید خود را در بخش «مدیریت و فید → فید زنده RSS» وارد کنید.';
             renderMacroBriefing();
-            showToast('ابتدا کلید رایگان Gemini API را در بخش فید زنده ذخیره کنید', 'info');
+            showToast('ابتدا کلید Gemini API (AI Studio) را در بخش فید زنده ذخیره کنید', 'info');
           }
           return false;
         }
@@ -3710,7 +3717,7 @@
              </div>`
           : (!hasGeminiKey
             ? `<div class="mt-2.5 px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-[10px] text-slate-400 flex items-center justify-between gap-2">
-                 <span class="leading-snug">برای تولید خودکار روزانه، کلید رایگان Gemini API را ثبت کنید.</span>
+                 <span class="leading-snug">برای تولید خودکار روزانه، کلید Gemini API (AI Studio) را ثبت کنید.</span>
                  <button type="button" id="openGeminiKeyFromBriefingBtn" class="ios-press shrink-0 px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/35 text-sky-300 font-bold">تنظیم کلید</button>
                </div>`
             : '');
@@ -5933,32 +5940,115 @@
 
       syncGeminiKeyUI();
 
-      async function callGeminiModelChain(apiKey, payloadBuilder) {
-        let lastErr = new Error('Gemini API unavailable');
-        for (let i = 0; i < GEMINI_MODEL_CHAIN.length; i++) {
-          const model = GEMINI_MODEL_CHAIN[i];
-          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-          try {
-            const res = await fetch(endpoint, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payloadBuilder(model))
-            });
-            if (res.ok) {
-              const data = await res.json();
-              return { data, model };
+      function normalizeGeminiModelPath(name) {
+        const clean = String(name || '').trim().replace(/^\/+/, '');
+        if (!clean) return 'models/gemini-3.5-flash-lite';
+        return clean.startsWith('models/') ? clean : `models/${clean}`;
+      }
+
+      function displayGeminiModelName(name) {
+        return String(name || '').trim().replace(/^\/+/, '').replace(/^models\//i, '');
+      }
+
+      function rankDiscoveredGeminiModel(modelPath) {
+        const shortName = displayGeminiModelName(modelPath).toLowerCase();
+        const exactIdx = GEMINI_MODEL_CHAIN.findIndex(m => m.toLowerCase() === shortName);
+        if (exactIdx !== -1) return exactIdx;
+        if (shortName.includes('flash-lite')) return 100;
+        if (shortName.includes('flash')) return 120;
+        if (shortName.includes('hydrogen') || shortName.includes('pro')) return 150;
+        return 200;
+      }
+
+      async function discoverGeminiModels(apiKey, { force = false } = {}) {
+        const key = String(apiKey || '').trim();
+        if (!force) {
+          const cached = safeGetStorage(STORAGE_KEY_GEMINI_MODELS, null);
+          if (cached && Array.isArray(cached.models) && cached.models.length > 0 && cached.fetchedAt && (Date.now() - cached.fetchedAt) < GEMINI_MODELS_CACHE_TTL_MS) {
+            return cached.models.map(normalizeGeminiModelPath);
+          }
+        }
+
+        try {
+          const listUrl = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`;
+          const res = await fetch(listUrl, { method: 'GET', cache: 'no-store' });
+          if (res.ok) {
+            const payload = await res.json();
+            const rawModels = Array.isArray(payload && payload.models) ? payload.models : [];
+            const supported = rawModels
+              .filter(m => {
+                const methods = Array.isArray(m && m.supportedGenerationMethods) ? m.supportedGenerationMethods : [];
+                const short = displayGeminiModelName(m && m.name).toLowerCase();
+                if (!methods.includes('generateContent')) return false;
+                if (!short.startsWith('gemini-')) return false;
+                if (/(embedding|aqa|imagen|veo|tts|audio|robotics|computer-use)/i.test(short)) return false;
+                return true;
+              })
+              .map(m => normalizeGeminiModelPath(m.name));
+
+            if (supported.length > 0) {
+              const unique = Array.from(new Set(supported));
+              unique.sort((a, b) => rankDiscoveredGeminiModel(a) - rankDiscoveredGeminiModel(b));
+              const topList = unique.slice(0, 8);
+              safeSetStorage(STORAGE_KEY_GEMINI_MODELS, { fetchedAt: Date.now(), models: topList });
+              return topList;
             }
+          } else if (res.status === 400 || res.status === 401 || res.status === 403) {
             const errBody = await res.text().catch(() => '');
-            lastErr = new Error(`HTTP ${res.status} (${model})${errBody ? ': ' + errBody.slice(0, 120) : ''}`);
-            if (res.status === 400 || res.status === 401 || res.status === 403) {
-              throw lastErr;
-            }
-          } catch (err) {
-            lastErr = err;
-            if (/HTTP (400|401|403)/.test(String((err && err.message) || ''))) {
-              throw err;
+            throw new Error(`HTTP ${res.status} (ListModels)${errBody ? ': ' + errBody.slice(0, 120) : ''}`);
+          }
+        } catch (err) {
+          if (/HTTP (400|401|403)/.test(String((err && err.message) || ''))) {
+            throw err;
+          }
+        }
+
+        return GEMINI_MODEL_CHAIN.map(normalizeGeminiModelPath);
+      }
+
+      async function callGeminiModelChain(apiKey, payloadBuilder, { forceDiscover = false } = {}) {
+        let modelPaths = await discoverGeminiModels(apiKey, { force: forceDiscover });
+        let lastErr = new Error('Gemini API unavailable');
+        let all404 = true;
+
+        for (let attempt = 0; attempt < 2; attempt++) {
+          all404 = true;
+          for (let i = 0; i < modelPaths.length; i++) {
+            const modelPath = normalizeGeminiModelPath(modelPaths[i]);
+            const shortModel = displayGeminiModelName(modelPath);
+            // CRITICAL: modelPath already includes "models/", so never duplicate /models/models/
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/${modelPath}:generateContent?key=${encodeURIComponent(apiKey)}`;
+            try {
+              const res = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payloadBuilder(shortModel))
+              });
+              if (res.ok) {
+                const data = await res.json();
+                return { data, model: shortModel };
+              }
+              if (res.status !== 404) all404 = false;
+              const errBody = await res.text().catch(() => '');
+              lastErr = new Error(`HTTP ${res.status} (${shortModel})${errBody ? ': ' + errBody.slice(0, 120) : ''}`);
+              if (res.status === 400 || res.status === 401 || res.status === 403) {
+                throw lastErr;
+              }
+            } catch (err) {
+              lastErr = err;
+              if (!/HTTP 404/.test(String((err && err.message) || ''))) all404 = false;
+              if (/HTTP (400|401|403)/.test(String((err && err.message) || ''))) {
+                throw err;
+              }
             }
           }
+
+          // Self-heal once if cached models all returned 404
+          if (attempt === 0 && !forceDiscover && all404) {
+            modelPaths = await discoverGeminiModels(apiKey, { force: true });
+            continue;
+          }
+          break;
         }
         throw lastErr;
       }
@@ -6004,7 +6094,7 @@ Content: ${String(rawDesc || '').slice(0, 1400)}`;
 
         const apiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
         if (apiKey.length <= 8) {
-          state.analysisErrors.set(cardId, 'کلید رایگان Gemini API ثبت نشده است. از بخش «مدیریت و فید ← فید زنده RSS» کلید خود را وارد کنید.');
+          state.analysisErrors.set(cardId, 'کلید Gemini API (AI Studio) ثبت نشده است. از بخش «مدیریت و فید ← فید زنده RSS» کلید خود را وارد کنید.');
           renderFeed();
           return;
         }
@@ -6178,14 +6268,14 @@ Summary: ${srcSummary}`;
             const { model } = await callGeminiModelChain(inputVal, () => ({
               contents: [{ parts: [{ text: 'Reply with OK' }] }],
               generationConfig: { maxOutputTokens: 8, temperature: 0 }
-            }));
+            }), { forceDiscover: true });
             safeSetStorage(STORAGE_KEY_GEMINI_KEY, inputVal);
             syncGeminiKeyUI();
             if (geminiTestResult) {
               geminiTestResult.className = 'text-[10px] text-emerald-400 font-bold truncate';
-              geminiTestResult.textContent = `متصل شد (${model})`;
+              geminiTestResult.innerHTML = `متصل شد • <span class="ltr-inline" lang="en">${escapeHtml(model)}</span>`;
             }
-            showToast(`اتصال Gemini با موفقیت تایید شد (${model})`, 'success');
+            showToast(`اتصال Gemini تایید شد • ${model}`, 'success');
           } catch (err) {
             const msg = String((err && err.message) || 'خطای اتصال');
             if (geminiTestResult) {
