@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="My Feed" />
+  <meta name="apple-mobile-web-app-title" content="myFeed" />
+  <meta name="author" content="Amin Mehri" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta id="themeColorMeta" name="theme-color" content="#f2f4f8" />
   <link rel="apple-touch-icon" href="icon.jpg" />
@@ -44,7 +45,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Ambient iOS 26 Liquid Glass Mesh Background (Ultra-Subtle Slow Drift) */
+    /* Ambient Warm Obsidian Sunset Background (4 Balanced Orbs Full Viewport) */
     .ambient-bg {
       position: fixed;
       inset: 0;
@@ -52,11 +53,11 @@
       pointer-events: none;
       overflow: hidden;
       background:
-        radial-gradient(circle at 14% 12%, var(--accent-glow), transparent 42%),
-        radial-gradient(circle at 88% 20%, rgba(99, 102, 241, 0.22), transparent 45%),
-        radial-gradient(circle at 22% 76%, rgba(14, 165, 233, 0.16), transparent 46%),
-        radial-gradient(circle at 82% 86%, rgba(168, 85, 247, 0.16), transparent 44%),
-        #050811;
+        radial-gradient(circle at 84% 12%, rgba(245, 166, 75, 0.16), transparent 44%),
+        radial-gradient(circle at 14% 46%, rgba(155, 128, 210, 0.12), transparent 46%),
+        radial-gradient(circle at 82% 88%, rgba(224, 142, 104, 0.15), transparent 46%),
+        radial-gradient(circle at 18% 90%, rgba(104, 152, 214, 0.14), transparent 46%),
+        linear-gradient(168deg, #12131A 0%, #15141C 52%, #18161E 100%);
       transition: background 0.55s ease;
     }
     .ambient-bg::before {
@@ -64,10 +65,9 @@
       position: absolute;
       inset: -10%;
       background:
-        radial-gradient(circle at 24% 28%, rgba(99, 102, 241, 0.08), transparent 38%),
-        radial-gradient(circle at 76% 62%, rgba(168, 85, 247, 0.07), transparent 40%),
-        radial-gradient(circle at 52% 18%, var(--accent-glow), transparent 36%);
-      opacity: 0.72;
+        radial-gradient(circle at 76% 18%, rgba(245, 166, 75, 0.06), transparent 42%),
+        radial-gradient(circle at 22% 72%, rgba(196, 118, 92, 0.05), transparent 44%);
+      opacity: 0.85;
       will-change: transform;
       animation: ambientMeshDrift 48s ease-in-out infinite alternate;
     }
@@ -83,14 +83,13 @@
     }
 
     .glass-surface {
-      background: rgba(24, 24, 29, 0.72);
-      backdrop-filter: blur(24px) saturate(140%);
-      -webkit-backdrop-filter: blur(24px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.075);
+      backdrop-filter: blur(28px) saturate(145%);
+      -webkit-backdrop-filter: blur(28px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.34),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.22);
+        0 10px 28px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
     .glass-header {
@@ -113,10 +112,10 @@
       pointer-events: none;
       background: linear-gradient(
         to bottom,
-        rgba(24, 24, 29, 0.86) 0%,
-        rgba(24, 24, 29, 0.74) 68%,
-        rgba(24, 24, 29, 0.28) 88%,
-        rgba(24, 24, 29, 0) 100%
+        rgba(18, 19, 26, 0.90) 0%,
+        rgba(18, 19, 26, 0.72) 68%,
+        rgba(18, 19, 26, 0.24) 88%,
+        rgba(18, 19, 26, 0) 100%
       );
       backdrop-filter: blur(26px) saturate(145%);
       -webkit-backdrop-filter: blur(26px) saturate(145%);
@@ -134,14 +133,14 @@
 
     .glass-tabbar {
       position: relative;
-      background: rgba(24, 24, 29, 0.74);
-      backdrop-filter: blur(26px) saturate(145%);
-      -webkit-backdrop-filter: blur(26px) saturate(145%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.085);
+      backdrop-filter: blur(30px) saturate(160%);
+      -webkit-backdrop-filter: blur(30px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.36),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+        0 12px 32px rgba(0, 0, 0, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08);
       transform: translate3d(0, 0, 0);
       -webkit-transform: translate3d(0, 0, 0);
       will-change: transform;
@@ -157,11 +156,11 @@
       pointer-events: none;
       z-index: 0;
       opacity: 0;
-      border: 1px solid rgba(255, 255, 255, 0.20);
-      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.18);
       box-shadow:
-        0 2px 10px rgba(0, 0, 0, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+        0 4px 14px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
       transform: translate3d(0, 0, 0);
       -webkit-transform: translate3d(0, 0, 0);
       will-change: transform, width;
@@ -172,8 +171,19 @@
       z-index: 1;
     }
     .tab-btn.is-tab-active {
-      color: #ffffff !important;
+      color: #F5F5F7 !important;
       font-weight: 800;
+    }
+    html:not([data-theme="light"]) .tab-btn:not(.is-tab-active) {
+      color: #F5F5F7 !important;
+      opacity: 0.96;
+    }
+    html:not([data-theme="light"]) .tab-btn:not(.is-tab-active):hover {
+      color: #FFFFFF !important;
+      opacity: 1;
+    }
+    html:not([data-theme="light"]) .tab-btn:not(.is-tab-active) .opacity-75 {
+      opacity: 0.92;
     }
     html[data-theme="light"] .tab-btn.is-tab-active {
       color: #0f172a !important;
@@ -184,11 +194,12 @@
     }
 
     .glass-sheet {
-      background: rgba(14, 18, 30, 0.88);
-      backdrop-filter: blur(28px) saturate(145%);
-      -webkit-backdrop-filter: blur(28px) saturate(145%);
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.62);
+      background: rgba(24, 24, 30, 0.62);
+      backdrop-filter: blur(40px) saturate(140%);
+      -webkit-backdrop-filter: blur(40px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: none;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
     /* Hide scrollbars cleanly */
@@ -263,13 +274,13 @@
       direction: ltr;
     }
     .watchlist-card {
-      background: linear-gradient(150deg, rgba(36, 42, 56, 0.54), rgba(22, 26, 38, 0.46));
-      backdrop-filter: blur(26px) saturate(140%);
-      -webkit-backdrop-filter: blur(26px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(28px) saturate(135%);
+      -webkit-backdrop-filter: blur(28px) saturate(135%);
+      border: 1px solid rgba(255, 255, 255, 0.10);
       border-radius: 26px;
       padding: 10px 12px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       font-feature-settings: "locl" 0;
       transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
     }
@@ -311,11 +322,11 @@
 
     /* Daily Macro Briefing Card (Dark & Light Liquid Glass) */
     .briefing-card {
-      background: linear-gradient(155deg, rgba(20, 44, 58, 0.52), rgba(18, 24, 40, 0.46));
-      backdrop-filter: blur(26px) saturate(140%);
-      -webkit-backdrop-filter: blur(26px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+      background: rgba(255, 255, 255, 0.075);
+      backdrop-filter: blur(28px) saturate(145%);
+      -webkit-backdrop-filter: blur(28px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
     .briefing-metric {
       background: rgba(255, 255, 255, 0.05);
@@ -413,12 +424,12 @@
       transform: translate(-50%, 104%);
       transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
       border-radius: 34px 34px 0 0;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-bottom: none;
-      background: rgba(28, 28, 34, 0.58);
+      background: rgba(24, 24, 30, 0.62);
       backdrop-filter: blur(40px) saturate(140%);
       -webkit-backdrop-filter: blur(40px) saturate(140%);
-      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
       display: flex;
       flex-direction: column;
       padding-bottom: calc(var(--safe-bottom) + 18px);
@@ -712,12 +723,12 @@
       transform: translate(-50%, 104%);
       transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
       border-radius: 34px 34px 0 0;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-bottom: none;
-      background: rgba(28, 28, 34, 0.58);
+      background: rgba(24, 24, 30, 0.62);
       backdrop-filter: blur(40px) saturate(140%);
       -webkit-backdrop-filter: blur(40px) saturate(140%);
-      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
       display: flex;
       flex-direction: column;
       padding-bottom: calc(var(--safe-bottom) + 14px);
@@ -797,32 +808,81 @@
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
 
-    /* Harmonized Frosted Glass 'Refresh All Feeds' Button */
+    /* True Liquid Glass 'Refresh All Feeds' Button (Light & Dark) */
     .refresh-all-glass {
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      backdrop-filter: blur(14px) saturate(140%);
-      -webkit-backdrop-filter: blur(14px) saturate(140%);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #F5F5F7;
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.24);
     }
     .refresh-all-glass:hover {
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.16);
     }
     html[data-theme="light"] .refresh-all-glass {
-      background: rgba(24, 32, 46, 0.84);
-      color: #ffffff !important;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(14px) saturate(135%);
-      -webkit-backdrop-filter: blur(14px) saturate(135%);
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.52);
+      color: #0F172A !important;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
     html[data-theme="light"] .refresh-all-glass:hover {
-      background: rgba(24, 32, 46, 0.90);
+      background: rgba(255, 255, 255, 0.66);
     }
     html[data-theme="light"] .refresh-all-glass svg,
     html[data-theme="light"] .refresh-all-glass span {
-      color: #ffffff !important;
+      color: #0F172A !important;
+    }
+
+
+    /* Warm Obsidian Sunset Dark Theme Typography & Soft Glass Badges */
+    html:not([data-theme="light"]),
+    html:not([data-theme="light"]) body {
+      background-color: #12131A;
+      color: #F5F5F7;
+    }
+    html:not([data-theme="light"]) .glass-surface h3 {
+      color: #F5F5F7;
+    }
+    html:not([data-theme="light"]) .glass-surface p {
+      color: #C7CBD1;
+    }
+    html:not([data-theme="light"]) .text-slate-400 {
+      color: #8E95A2;
+    }
+    html:not([data-theme="light"]) .bg-emerald-500\/15 {
+      background-color: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.22);
+    }
+    html:not([data-theme="light"]) .bg-amber-500\/15 {
+      background-color: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.22);
+    }
+    html:not([data-theme="light"]) .bg-white\/\[0\.08\] {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.10);
+    }
+
+
+    /* True iOS Safari Scroll Lock for Modals & Bottom Sheets */
+    .sheet-backdrop,
+    .wl-chart-backdrop,
+    .glossary-backdrop {
+      touch-action: none;
+      overscroll-behavior: none;
+    }
+    .sheet-drawer > .overflow-y-auto,
+    #glossarySheetBody {
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+    }
+    .sheet-drawer,
+    .wl-chart-sheet,
+    .glossary-sheet {
+      overscroll-behavior: contain;
     }
 
     /* Shimmer Skeleton for Deep Analysis */
@@ -1077,7 +1137,8 @@
     <main id="feedContainer" class="px-4 pt-3.5 pb-3 space-y-3.5 flex-1"></main>
 
     <!-- Spacer for floating bottom tab bar -->
-    <div class="bottom-nav-spacer"></div>
+    <p class="mt-6 mb-2 text-center text-[10px] font-medium text-slate-400/60 tracking-wide select-none" dir="ltr" lang="en">myFeed • Idea by Amin Mehri</p>
+  <div class="bottom-nav-spacer"></div>
   </div>
 
   <!-- Floating iOS Glass Bottom Tab Bar -->
@@ -1252,17 +1313,28 @@
               <span>انتشار برای همه (Supabase)</span>
             </button>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-              <button type="submit" class="ios-press w-full h-11 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white text-xs font-bold shadow-lg shadow-sky-500/25">
+            <div class="space-y-2 pt-1">
+              <button type="submit" class="refresh-all-glass ios-press w-full h-11 rounded-2xl text-xs font-extrabold flex items-center justify-center transition-all">
                 افزودن به گوشی من
               </button>
-              <button id="copyPublishJsonBtn" type="button" class="ios-press w-full h-11 px-3 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-300 text-xs font-bold">
-                کپی کد برای انتشار عمومی (news.json)
-              </button>
+              <p class="text-[10.5px] text-slate-400 text-center leading-relaxed">
+                مواردی که اضافه می‌کنید فقط روی دستگاه خودتان ذخیره می‌شود و برای دیگران تغییر نمی‌کند.
+              </p>
+              <details class="rounded-2xl bg-white/[0.04] border border-white/10 px-3 py-2">
+                <summary class="cursor-pointer select-none text-[11px] font-bold text-slate-300 flex items-center justify-between list-none">
+                  <span>مدیریت فایل عمومی (مخصوص مالک)</span>
+                  <span class="text-[10px] opacity-70">▾</span>
+                </summary>
+                <div class="pt-2.5 space-y-2">
+                  <button id="copyPublishJsonBtn" type="button" class="ios-press w-full h-10 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold">
+                    کپی کد برای انتشار عمومی (news.json)
+                  </button>
+                  <p class="text-[10px] text-slate-400 leading-relaxed">
+                    برای انتشار عمومی در سایت، فایل <span class="ltr-inline font-mono text-sky-300">news.json</span> را در مخزن <span class="ltr-inline font-mono text-sky-300">news-hub</span> گیت‌هاب باز کنید، کد کپی‌شده را داخل آرایه <span class="ltr-inline font-mono">[ ... ]</span> پیست کرده و <span class="ltr-inline font-semibold">Commit changes</span> بزنید.
+                  </p>
+                </div>
+              </details>
             </div>
-            <p class="text-[10px] text-slate-400 leading-relaxed bg-white/[0.04] border border-white/10 rounded-xl px-3 py-2">
-              برای انتشار عمومی در سایت، فایل <span class="ltr-inline font-mono text-sky-300">news.json</span> را در مخزن <span class="ltr-inline font-mono text-sky-300">news-hub</span> گیت‌هاب باز کنید، کد کپی‌شده را داخل آرایه <span class="ltr-inline font-mono">[ ... ]</span> پیست کرده و <span class="ltr-inline font-semibold">Commit changes</span> بزنید.
-            </p>
           </form>
 
           <!-- JSON Paste Panel -->
@@ -1442,6 +1514,8 @@
         </div>
 
         <div id="sheetTabPwa" class="hidden"></div>
+
+        <p class="pt-3 pb-1 text-center text-[10.5px] font-medium text-slate-400/75 tracking-wide select-none ltr-inline w-full" dir="ltr" lang="en">myFeed • Idea by Amin Mehri</p>
 
       </div>
     </div>
@@ -3483,6 +3557,7 @@
         updateWlChartModeIcon();
         wlChartBackdrop.classList.add('open');
         wlChartSheet.classList.add('open');
+        syncBodyScrollLock();
         requestAnimationFrame(() => loadWatchlistChartData(coin.id, '1D'));
       }
 
@@ -3491,6 +3566,7 @@
         wlChartBackdrop.classList.remove('open');
         wlChartSheet.classList.remove('open');
         wlChartState.coinId = null;
+        syncBodyScrollLock();
       }
 
       if (wlChartCloseBtn) wlChartCloseBtn.addEventListener('click', closeWatchlistChartSheet);
@@ -4188,7 +4264,7 @@
         const handleStr = String(row.handle || '').trim();
         const sourceDisplay = handleStr && srcBase && !srcBase.includes(handleStr)
           ? `${srcBase} (${handleStr})`
-          : (srcBase || handleStr || 'My Feed');
+          : (srcBase || handleStr || 'myFeed');
         const rawUrl = row.source_url || row.tweet_url || row.url || '';
         const cleanWeb = sanitizeWebUrl(rawUrl);
         const cleanTweet = sanitizeTweetUrl(rawUrl);
@@ -4726,6 +4802,7 @@
         if (low.includes('ars technica') || low.includes('arstechnica')) return 'Ars Technica AI';
         if (low.includes('glassnode')) return 'Glassnode';
         if (low.includes('cryptoquant')) return 'CryptoQuant';
+        if (low === 'my feed' || low === 'myfeed') return 'myFeed';
         return s;
       }
 
@@ -5836,6 +5913,7 @@
         if (glossaryBackdrop) glossaryBackdrop.setAttribute('aria-hidden', 'true');
         if (glossarySheet) glossarySheet.setAttribute('aria-hidden', 'true');
         _activeGlossaryKey = '';
+        syncBodyScrollLock();
       }
 
       function openOnchainGlossary(key) {
@@ -5873,6 +5951,7 @@
         glossarySheet.classList.add('open');
         glossarySheet.setAttribute('aria-hidden', 'false');
         glossarySheetBody.scrollTop = 0;
+        syncBodyScrollLock();
       }
 
       if (glossaryBackdrop) glossaryBackdrop.addEventListener('click', closeOnchainGlossary);
@@ -6153,6 +6232,37 @@
       }
 
       // --- Modal Controls ---
+
+      // True iOS Safari Body Scroll Lock (prevents background feed scrolling behind any open sheet)
+      let _savedBodyScrollY = 0;
+      let _isBodyScrollLocked = false;
+      function syncBodyScrollLock() {
+        const anyOpen = Boolean(
+          (manageModal && manageModal.classList.contains('open')) ||
+          (wlChartSheet && wlChartSheet.classList.contains('open')) ||
+          (glossarySheet && glossarySheet.classList.contains('open'))
+        );
+        if (anyOpen && !_isBodyScrollLocked) {
+          _savedBodyScrollY = window.scrollY || window.pageYOffset || 0;
+          _isBodyScrollLocked = true;
+          document.body.style.position = 'fixed';
+          document.body.style.top = `-${_savedBodyScrollY}px`;
+          document.body.style.left = '0';
+          document.body.style.right = '0';
+          document.body.style.width = '100%';
+          document.body.style.overflow = 'hidden';
+        } else if (!anyOpen && _isBodyScrollLocked) {
+          _isBodyScrollLocked = false;
+          document.body.style.position = '';
+          document.body.style.top = '';
+          document.body.style.left = '';
+          document.body.style.right = '';
+          document.body.style.width = '';
+          document.body.style.overflow = '';
+          window.scrollTo(0, _savedBodyScrollY);
+        }
+      }
+
       function openManageModal(initialSheetTab = 'add') {
         state.sheetTab = initialSheetTab;
         const formCat = state.activeTab === 'watchlist' ? 'crypto' : state.activeTab;
@@ -6161,10 +6271,12 @@
         if (resetConfirmRow) resetConfirmRow.classList.add('hidden');
         renderSheetUI();
         manageModal.classList.add('open');
+        syncBodyScrollLock();
       }
 
       function closeManageModal() {
         manageModal.classList.remove('open');
+        syncBodyScrollLock();
       }
 
       // --- Event Listeners ---
@@ -6316,7 +6428,7 @@
               ? `\n\nتحلیل جامع:\n${deepCopy.background || ''}\n${deepCopy.marketImpact || ''}`
               : `\n\nتحلیل جامع:\n${deepCopy.legacyText || ''}`)
             : '';
-          const textToCopy = `${item.title}\n\n${item.summary}${deepCopyBlock}\n(${item.source || 'My Feed'})`;
+          const textToCopy = `${item.title}\n\n${item.summary}${deepCopyBlock}\n(${item.source || 'myFeed'})`;
           copyTextToClipboard(textToCopy).then(() => {
             showToast('متن خبر و تحلیل کپی شد', 'success');
           });
@@ -6583,7 +6695,7 @@
       copyPublishJsonBtn.addEventListener('click', () => {
         const category = document.getElementById('inputCategory').value;
         const tag = document.getElementById('inputTag').value.trim() || 'آپدیت جدید';
-        const source = document.getElementById('inputSource').value.trim() || 'My Feed';
+        const source = document.getElementById('inputSource').value.trim() || 'myFeed';
         const sentiment = document.getElementById('inputSentiment').value;
         const title = document.getElementById('inputTitle').value.trim();
         const summary = document.getElementById('inputSummary').value.trim();
@@ -6714,7 +6826,7 @@
 
         const tab = document.getElementById('inputCategory').value;
         const tag = document.getElementById('inputTag').value.trim() || 'انتشار زنده';
-        const rawSource = document.getElementById('inputSource').value.trim() || 'My Feed';
+        const rawSource = document.getElementById('inputSource').value.trim() || 'myFeed';
         const handleMatch = rawSource.match(/@[A-Za-z0-9_]+/);
         const handle = handleMatch ? handleMatch[0] : '';
         const source = rawSource.replace(/\s*\(@[A-Za-z0-9_]+\)/g, '').trim() || rawSource;
@@ -8264,7 +8376,7 @@ ${JSON.stringify(compactPayload)}`;
             rawTitle,
             rawSummary,
             cleanDesc: rawDesc,
-            sourceLabel: item.source || 'My Feed',
+            sourceLabel: item.source || 'myFeed',
             useGemini,
             geminiKey,
             shouldTranslate: true,
@@ -8853,7 +8965,7 @@ ${JSON.stringify(compactPayload)}`;
               category: cat,
               tag: obj.tag || 'فید عمومی',
               sentiment: ['bullish', 'bearish', 'neutral', 'important'].includes(obj.sentiment) ? obj.sentiment : 'important',
-              source: obj.source || 'My Feed',
+              source: obj.source || 'myFeed',
               time: formatFullPersianDateTime(obj.publishedAt || obj.created_at) || obj.time || 'تازه منتشرشده',
               publishedAt: parseSafeDateIso(obj.publishedAt || obj.created_at),
               isPinned: Boolean(obj.isPinned || obj.is_pinned || detectPinnedMarker(obj.tag || obj.title)),
@@ -9171,7 +9283,7 @@ ${JSON.stringify(compactPayload)}`;
         const isLight = state.theme === 'light';
         document.documentElement.setAttribute('data-theme', state.theme);
         if (themeColorMeta) {
-          themeColorMeta.setAttribute('content', isLight ? '#f6f4f1' : '#060810');
+          themeColorMeta.setAttribute('content', isLight ? '#f6f4f1' : '#12131A');
         }
         themeSunIcon.classList.toggle('hidden', !isLight);
         themeMoonIcon.classList.toggle('hidden', isLight);
