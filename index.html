@@ -673,6 +673,20 @@
       border: 1px solid rgba(255, 255, 255, 0.24);
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18), 0 0 12px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.32);
     }
+    .glass-refresh-btn.is-translating {
+      border-color: rgba(56, 189, 248, 0.55) !important;
+      box-shadow: 0 3px 12px rgba(56, 189, 248, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.42) !important;
+    }
+    .glass-refresh-btn.is-translating svg {
+      animation: translateIconPulse 1.15s ease-in-out infinite;
+    }
+    @keyframes translateIconPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.88); opacity: 0.62; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .glass-refresh-btn.is-translating svg { animation: none !important; }
+    }
     html[data-theme="light"] .glass-refresh-btn {
       background: rgba(255, 255, 255, 0.72);
       border-color: rgba(255, 255, 255, 0.92);
@@ -1316,6 +1330,11 @@
           </div>
         </div>
         <div id="quickFilterRow" class="flex-1 min-w-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 chips-fade-mask"></div>
+        <button id="translateTabBtn" type="button" aria-label="ترجمه اخبار این تب" title="ترجمه اخبار این تب" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-sky-300 shrink-0">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+          </svg>
+        </button>
         <button id="manualRefreshBtn" type="button" aria-label="بروزرسانی فیدهای زنده" title="بروزرسانی فیدهای زنده" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-sky-300 shrink-0">
           <svg id="manualRefreshIcon" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -8550,9 +8569,18 @@ ${JSON.stringify(compactPayload)}`;
         return { rows: parsed, model };
       }
 
-      async function batchTranslateCards(targetCards, { batchSize = 9, maxItems = 36, silentErrors = false } = {}) {
-        if (_isBatchTranslating) return { translated: 0, error: '' };
-        const shouldTranslate = !rssAutoTranslateToggle || rssAutoTranslateToggle.checked;
+      const TAB_READING_ORDER = ['crypto', 'analysts', 'fundamental', 'ai'];
+      const TAB_FA_NAMES = { crypto: 'کریپتو', analysts: 'تحلیل', fundamental: 'فاندامنتال', ai: 'هوش مصنوعی' };
+      function getTranslationTabPriority(card) {
+        if (!card) return 99;
+        if (card.category === state.activeTab) return 0;
+        const idx = TAB_READING_ORDER.indexOf(card.category);
+        return idx === -1 ? 9 : idx + 1;
+      }
+
+      async function batchTranslateCards(targetCards, { batchSize = 9, maxItems = 36, silentErrors = false, onlyTab = '' } = {}) {
+        if (_isBatchTranslating) return { translated: 0, error: '', busy: true };
+        const shouldTranslate = onlyTab ? true : (!rssAutoTranslateToggle || rssAutoTranslateToggle.checked);
         const apiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
         if (!shouldTranslate || apiKey.length <= 8) {
           return { translated: 0, error: apiKey.length <= 8 ? 'کلید Gemini API ثبت نشده است' : '' };
@@ -8561,38 +8589,47 @@ ${JSON.stringify(compactPayload)}`;
           return { translated: 0, error: 'محدودیت موقت نرخ Gemini (۴۲۹)؛ کمی بعد تلاش کنید' };
         }
 
-        // Deduplicate & sort strictly newest-first by publishedAt
+        // Deduplicate candidates (optionally filtered to a single tab)
         const seenIds = new Set();
-        const queue = targetCards
+        const remaining = targetCards
           .filter(it => {
             if (!it || !it.id || seenIds.has(it.id)) return false;
+            if (onlyTab && it.category !== onlyTab) return false;
             if (!isCardUntranslatedEnglish(it)) return false;
             seenIds.add(it.id);
             return true;
-          })
-          .sort((a, b) => {
-            const ta = Date.parse(a.publishedAt || '') || 0;
-            const tb = Date.parse(b.publishedAt || '') || 0;
-            return tb - ta;
-          })
-          .slice(0, maxItems);
+          });
 
-        if (queue.length === 0) return { translated: 0, error: '' };
+        if (remaining.length === 0) return { translated: 0, error: '' };
 
         _isBatchTranslating = true;
         let totalTranslated = 0;
+        let processedCount = 0;
         let lastErr = '';
 
         try {
-          for (let start = 0; start < queue.length; start += batchSize) {
+          while (remaining.length > 0 && processedCount < maxItems) {
             // Yield immediately if user requested on-demand Deep Analysis
             let waitGuard = 0;
             while (((state.analyzingIds && state.analyzingIds.size > 0) || (state.deepeningIds && state.deepeningIds.size > 0)) && waitGuard < 28) {
               await sleep(1000);
               waitGuard++;
             }
-            const chunk = queue.slice(start, start + batchSize);
-            if (start > 0) await sleep(3500);
+
+            // Re-sort dynamically before every batch: active tab first, then reading order (کریپتو → تحلیل → فاندامنتال → هوش مصنوعی), newest first
+            remaining.sort((a, b) => {
+              const pa = getTranslationTabPriority(a);
+              const pb = getTranslationTabPriority(b);
+              if (pa !== pb) return pa - pb;
+              const ta = Date.parse(a.publishedAt || '') || 0;
+              const tb = Date.parse(b.publishedAt || '') || 0;
+              return tb - ta;
+            });
+
+            const takeCount = Math.min(batchSize, maxItems - processedCount, remaining.length);
+            const chunk = remaining.splice(0, takeCount);
+            if (processedCount > 0) await sleep(3500);
+            processedCount += chunk.length;
 
             let result = null;
             for (let attempt = 0; attempt < 2; attempt++) {
@@ -8679,6 +8716,51 @@ ${JSON.stringify(compactPayload)}`;
         if (untranslated.length > 0) {
           batchTranslateCards(untranslated, { batchSize: 9, maxItems: 27, silentErrors: true });
         }
+      }
+
+      const translateTabBtn = document.getElementById('translateTabBtn');
+      if (translateTabBtn) {
+        translateTabBtn.addEventListener('click', async () => {
+          const activeTab = state.activeTab;
+          if (!TAB_FA_NAMES[activeTab]) return;
+          const apiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
+          if (apiKey.length <= 8) {
+            showToast('ابتدا کلید Gemini API را در تنظیمات فعال کنید.', 'error');
+            return;
+          }
+          const tabUntranslated = state.items.filter(it => it.category === activeTab && isCardUntranslatedEnglish(it));
+          if (tabUntranslated.length === 0) {
+            showToast('همه اخبار این تب ترجمه شده‌اند.', 'success');
+            return;
+          }
+          if (_isBatchTranslating) {
+            showToast(`صف ترجمه فعال است؛ دسته بعدی روی ${TAB_FA_NAMES[activeTab]} متمرکز می‌شود.`, 'info');
+            return;
+          }
+          translateTabBtn.disabled = true;
+          translateTabBtn.classList.add('is-translating');
+          showToast(`در حال ترجمه اخبار ${TAB_FA_NAMES[activeTab]}…`, 'info');
+          try {
+            const res = await batchTranslateCards(tabUntranslated, { batchSize: 9, maxItems: 45, silentErrors: true, onlyTab: activeTab });
+            if (res && res.error) {
+              const is429 = /429|quota|rate|RESOURCE_EXHAUSTED/i.test(res.error);
+              const isNet = /abort|fetch|network|timeout/i.test(res.error);
+              const msg = is429
+                ? 'سقف درخواست Gemini (۴۲۹) پر شده؛ کمی بعد دوباره تلاش کنید.'
+                : isNet
+                  ? 'خطای شبکه در اتصال به Gemini؛ اینترنت یا فیلترینگ را بررسی کنید.'
+                  : `خطا در ترجمه تب: ${res.error.slice(0, 60)}`;
+              showToast(msg, 'error');
+            } else if (res && res.translated > 0) {
+              showToast(`ترجمه تب انجام شد (${toPersianDigits(res.translated)} خبر).`, 'success');
+            } else {
+              showToast('همه اخبار این تب ترجمه شده‌اند.', 'success');
+            }
+          } finally {
+            translateTabBtn.disabled = false;
+            translateTabBtn.classList.remove('is-translating');
+          }
+        });
       }
 
       let _geminiBackoffUntil = 0;
