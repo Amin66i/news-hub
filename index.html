@@ -808,32 +808,102 @@
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
 
-    /* True Liquid Glass 'Refresh All Feeds' Button (Light & Dark) */
+    /* Warm Frosted Amber-Gold Glass Primary Action Button (Light & Dark) */
+    @keyframes refreshGlassSweep {
+      0% { transform: translate3d(-125%, 0, 0); opacity: 0; }
+      18% { opacity: 1; }
+      82% { opacity: 1; }
+      100% { transform: translate3d(125%, 0, 0); opacity: 0; }
+    }
+    @keyframes refreshBtnSpring {
+      0% { transform: scale(1); }
+      28% { transform: scale(0.96); }
+      68% { transform: scale(1.015); }
+      100% { transform: scale(1); }
+    }
+    @keyframes refreshIconSmoothSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
     .refresh-all-glass {
-      background: rgba(255, 255, 255, 0.12);
-      color: #F5F5F7;
-      border: 1px solid rgba(255, 255, 255, 0.20);
-      backdrop-filter: blur(18px) saturate(135%);
-      -webkit-backdrop-filter: blur(18px) saturate(135%);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background: linear-gradient(135deg, rgba(245, 166, 75, 0.30), rgba(217, 119, 6, 0.22));
+      color: #FFF8EB;
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      box-shadow: 0 8px 22px rgba(217, 119, 6, 0.16), inset 0 1px 0 rgba(255, 232, 190, 0.28);
+      transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.22s ease, box-shadow 0.22s ease;
+    }
+    .refresh-all-glass:active {
+      transform: scale(0.96) !important;
+      transition: transform 0.1s ease-out;
+    }
+    .refresh-all-glass.is-tapping {
+      animation: refreshBtnSpring 0.44s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .refresh-all-glass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      background: linear-gradient(110deg, transparent 22%, rgba(255, 238, 200, 0.34) 50%, transparent 78%);
+      transform: translate3d(-125%, 0, 0);
+      opacity: 0;
+      z-index: 0;
+    }
+    html[data-theme="light"] .refresh-all-glass::after {
+      background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.62) 50%, transparent 78%);
+    }
+    .refresh-all-glass > * {
+      position: relative;
+      z-index: 1;
+    }
+    .refresh-all-glass.is-shimmering::after {
+      animation: refreshGlassSweep 0.68s ease-out forwards;
+    }
+    .refresh-all-glass.is-updating::after {
+      animation: refreshGlassSweep 2.1s ease-in-out infinite;
+    }
+    .refresh-all-glass.is-updating #updateAllFeedsIcon {
+      animation: refreshIconSmoothSpin 0.95s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .refresh-all-glass,
+      .refresh-all-glass:active,
+      .refresh-all-glass.is-tapping,
+      .refresh-all-glass.is-shimmering::after,
+      .refresh-all-glass.is-updating::after,
+      .refresh-all-glass.is-updating #updateAllFeedsIcon {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
     }
     .refresh-all-glass:hover {
-      background: rgba(255, 255, 255, 0.16);
+      background: linear-gradient(135deg, rgba(245, 166, 75, 0.38), rgba(217, 119, 6, 0.28));
+    }
+    .refresh-all-glass svg,
+    .refresh-all-glass span {
+      color: #FFF8EB;
     }
     html[data-theme="light"] .refresh-all-glass {
-      background: rgba(255, 255, 255, 0.52);
-      color: #0F172A !important;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      background: linear-gradient(135deg, rgba(255, 200, 118, 0.56), rgba(247, 158, 74, 0.44));
+      color: #2D1606 !important;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      box-shadow: 0 8px 22px rgba(217, 119, 6, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
     html[data-theme="light"] .refresh-all-glass:hover {
-      background: rgba(255, 255, 255, 0.66);
+      background: linear-gradient(135deg, rgba(255, 200, 118, 0.68), rgba(247, 158, 74, 0.54));
     }
     html[data-theme="light"] .refresh-all-glass svg,
     html[data-theme="light"] .refresh-all-glass span {
-      color: #0F172A !important;
+      color: #2D1606 !important;
     }
 
 
@@ -1408,60 +1478,126 @@
             <div class="flex items-center justify-between">
               <span class="text-[10px] font-bold text-slate-400">منابع زنده (لمس تکی برای دریافت جداگانه):</span>
             </div>
-            <div id="rssSourcePills" class="flex flex-wrap gap-1.5">
-              <button type="button" data-feed-key="watcher" data-rss-url="https://news.google.com/rss/search?q=site:watcher.guru/news&hl=en-US&gl=US&ceid=US:en" data-rss-cat="crypto" data-rss-label="Watcher.Guru" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                <img src="https://www.google.com/s2/favicons?domain=watcher.guru&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
-                <span class="ltr-inline" lang="en">Watcher.Guru</span>
-                <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
-              </button>
-              <button type="button" data-feed-key="coindesk" data-rss-url="https://www.coindesk.com/arc/outboundfeeds/rss/" data-rss-cat="crypto" data-rss-label="CoinDesk" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                <img src="https://www.google.com/s2/favicons?domain=coindesk.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
-                <span class="ltr-inline" lang="en">CoinDesk</span>
-                <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
-              </button>
-              <button type="button" data-feed-key="cointelegraph" data-rss-url="https://cointelegraph.com/rss" data-rss-cat="crypto" data-rss-label="Cointelegraph" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                <img src="https://www.google.com/s2/favicons?domain=cointelegraph.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
-                <span class="ltr-inline" lang="en">Cointelegraph</span>
-                <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
-              </button>
-              <button type="button" data-feed-key="theblock" data-rss-url="https://www.theblock.co/rss.xml" data-rss-cat="crypto" data-rss-label="The Block" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                <img src="https://www.google.com/s2/favicons?domain=theblock.co&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
-                <span class="ltr-inline" lang="en">The Block</span>
-                <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
-              </button>
-              <button type="button" data-feed-key="cryptoslate" data-rss-url="https://cryptoslate.com/feed/" data-rss-cat="crypto" data-rss-label="CryptoSlate" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                <img src="https://www.google.com/s2/favicons?domain=cryptoslate.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
-                <span class="ltr-inline" lang="en">CryptoSlate</span>
-                <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
-              </button>
-              <button type="button" data-feed-key="glassnode" data-rss-url="https://insights.glassnode.com/rss/" data-rss-cat="analysts" data-rss-label="Glassnode (@glassnode)" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                <img src="https://www.google.com/s2/favicons?domain=glassnode.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
-                <span class="ltr-inline" lang="en">Glassnode</span>
-                <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
-              </button>
-              <button type="button" data-feed-key="cryptoquant" data-rss-url="https://news.google.com/rss/search?q=site:cryptoquant.com+quicktake&hl=en-US&gl=US&ceid=US:en" data-rss-cat="analysts" data-rss-label="CryptoQuant (@cryptoquant_com)" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                <img src="https://www.google.com/s2/favicons?domain=cryptoquant.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
-                <span class="ltr-inline" lang="en">CryptoQuant</span>
-                <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
-              </button>
-              <button type="button" id="fetchTwitterAnalystsBtn" data-feed-key="twitter_all" class="ios-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-[11px] font-extrabold text-sky-200">
-                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                </svg>
-                <span id="fetchTwitterAnalystsLabel">توییتر (۲۳ تحلیلگر)</span>
-                <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
-              </button>
-              <button type="button" data-feed-key="marketwatch" data-rss-url="https://feeds.content.dowjones.io/public/rss/mw_topstories" data-rss-cat="fundamental" data-rss-label="MarketWatch" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                <img src="https://www.google.com/s2/favicons?domain=marketwatch.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
-                <span class="ltr-inline" lang="en">MarketWatch</span>
-                <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
-              </button>
-              <button type="button" data-feed-key="techcrunch" data-rss-url="https://techcrunch.com/category/artificial-intelligence/feed/" data-rss-cat="ai" data-rss-label="TechCrunch AI" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                <img src="https://www.google.com/s2/favicons?domain=techcrunch.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
-                <span class="ltr-inline" lang="en">TechCrunch AI</span>
-                <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
-              </button>
-            </div>
+            <div id="rssSourcePills" class="space-y-2.5">
+              <!-- کریپتو -->
+              <div class="space-y-1">
+                <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">کریپتو</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-feed-key="watcher" data-rss-url="https://news.google.com/rss/search?q=site:watcher.guru/news&hl=en-US&gl=US&ceid=US:en" data-rss-cat="crypto" data-rss-label="Watcher.Guru" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
+                    <img src="https://www.google.com/s2/favicons?domain=watcher.guru&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <span class="ltr-inline" lang="en">Watcher.Guru</span>
+                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
+                  </button>
+                  <button type="button" data-feed-key="coindesk" data-rss-url="https://www.coindesk.com/arc/outboundfeeds/rss/" data-rss-cat="crypto" data-rss-label="CoinDesk" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
+                    <img src="https://www.google.com/s2/favicons?domain=coindesk.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <span class="ltr-inline" lang="en">CoinDesk</span>
+                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
+                  </button>
+                  <button type="button" data-feed-key="cointelegraph" data-rss-url="https://cointelegraph.com/rss" data-rss-cat="crypto" data-rss-label="Cointelegraph" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
+                    <img src="https://www.google.com/s2/favicons?domain=cointelegraph.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <span class="ltr-inline" lang="en">Cointelegraph</span>
+                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
+                  </button>
+                  <button type="button" data-feed-key="theblock" data-rss-url="https://www.theblock.co/rss.xml" data-rss-cat="crypto" data-rss-label="The Block" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
+                    <img src="https://www.google.com/s2/favicons?domain=theblock.co&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <span class="ltr-inline" lang="en">The Block</span>
+                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
+                  </button>
+                  <button type="button" data-feed-key="cryptoslate" data-rss-url="https://cryptoslate.com/feed/" data-rss-cat="crypto" data-rss-label="CryptoSlate" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
+                    <img src="https://www.google.com/s2/favicons?domain=cryptoslate.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <span class="ltr-inline" lang="en">CryptoSlate</span>
+                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- تحلیل -->
+              <div class="space-y-1">
+                <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">تحلیل</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-feed-key="glassnode" data-rss-url="https://insights.glassnode.com/rss/" data-rss-cat="analysts" data-rss-label="Glassnode (@glassnode)" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
+                    <img src="https://www.google.com/s2/favicons?domain=glassnode.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <span class="ltr-inline" lang="en">Glassnode</span>
+                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
+                  </button>
+                  <button type="button" data-feed-key="cryptoquant" data-rss-url="https://news.google.com/rss/search?q=site:cryptoquant.com+quicktake&hl=en-US&gl=US&ceid=US:en" data-rss-cat="analysts" data-rss-label="CryptoQuant (@cryptoquant_com)" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
+                    <img src="https://www.google.com/s2/favicons?domain=cryptoquant.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <span class="ltr-inline" lang="en">CryptoQuant</span>
+                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
+                  </button>
+                  <button type="button" id="fetchTwitterAnalystsBtn" data-feed-key="twitter_all" class="ios-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-[11px] font-extrabold text-sky-200">
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                    <span id="fetchTwitterAnalystsLabel">توییتر (۲۳ تحلیلگر)</span>
+                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- اقتصاد کلان -->
+              <div class="space-y-1">
+                <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">اقتصاد کلان</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-feed-key="marketwatch" data-rss-url="https://feeds.content.dowjones.io/public/rss/mw_topstories" data-rss-cat="fundamental" data-rss-label="MarketWatch" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
+                    <img src="https://www.google.com/s2/favicons?domain=marketwatch.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <span class="ltr-inline" lang="en">MarketWatch</span>
+                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
+                  </button>
+                  <button type="button" data-feed-key="wsj" data-rss-url="https://feeds.a.dj.com/rss/RSSMarketsMain.xml" data-rss-cat="fundamental" data-rss-label="WSJ" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
+                    <img src="https://www.google.com/s2/favicons?domain=wsj.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <span class="ltr-inline" lang="en">WSJ</span>
+                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
+                  </button>
+                  <button type="button" data-feed-key="economist" data-rss-url="https://www.economist.com/finance-and-economics/rss.xml" data-rss-cat="fundamental" data-rss-label="The Economist" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
+                    <img src="https://www.google.com/s2/favicons?domain=economist.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <span class="ltr-inline" lang="en">The Economist</span>
+                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
+                  </button>
+                  <button type="button" data-feed-key="ft" data-rss-url="https://www.ft.com/rss/home/international" data-rss-cat="fundamental" data-rss-label="Financial Times" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
+                    <img src="https://www.google.com/s2/favicons?domain=ft.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <span class="ltr-inline" lang="en">Financial Times</span>
+                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
+                  </button>
+                  <button type="button" data-feed-key="cnbc" data-rss-url="https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258" data-rss-cat="fundamental" data-rss-label="CNBC Economy" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
+                    <img src="https://www.google.com/s2/favicons?domain=cnbc.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <span class="ltr-inline" lang="en">CNBC Economy</span>
+                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- هوش مصنوعی -->
+              <div class="space-y-1">
+                <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">هوش مصنوعی</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-feed-key="techcrunch" data-rss-url="https://techcrunch.com/category/artificial-intelligence/feed/" data-rss-cat="ai" data-rss-label="TechCrunch AI" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
+                    <img src="https://www.google.com/s2/favicons?domain=techcrunch.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <span class="ltr-inline" lang="en">TechCrunch AI</span>
+                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
+                  </button>
+                  <button type="button" data-feed-key="theverge" data-rss-url="https://www.theverge.com/rss/ai-artificial-intelligence/index.xml" data-rss-cat="ai" data-rss-label="The Verge AI" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
+                    <img src="https://www.google.com/s2/favicons?domain=theverge.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <span class="ltr-inline" lang="en">The Verge AI</span>
+                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
+                  </button>
+                  <button type="button" data-feed-key="venturebeat" data-rss-url="https://venturebeat.com/category/ai/feed/" data-rss-cat="ai" data-rss-label="VentureBeat AI" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
+                    <img src="https://www.google.com/s2/favicons?domain=venturebeat.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <span class="ltr-inline" lang="en">VentureBeat AI</span>
+                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
+                  </button>
+                  <button type="button" data-feed-key="mittech" data-rss-url="https://www.technologyreview.com/topic/artificial-intelligence/feed" data-rss-cat="ai" data-rss-label="MIT Tech Review" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
+                    <img src="https://www.google.com/s2/favicons?domain=technologyreview.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <span class="ltr-inline" lang="en">MIT Tech Review</span>
+                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
+                  </button>
+                  <button type="button" data-feed-key="arstechnica" data-rss-url="https://feeds.arstechnica.com/arstechnica/technology-lab" data-rss-cat="ai" data-rss-label="Ars Technica AI" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
+                    <img src="https://www.google.com/s2/favicons?domain=arstechnica.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <span class="ltr-inline" lang="en">Ars Technica AI</span>
+                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
+                  </button>
+                </div>
+              </div>            </div>
           </div>
 
           <!-- Compact Gemini-Only AI Translation & Connection Test -->
@@ -9010,8 +9146,10 @@ ${JSON.stringify(compactPayload)}`;
         const progressText = document.getElementById('updateAllProgressText');
         const statsText = document.getElementById('updateAllStatsText');
 
-        if (updateBtn) updateBtn.disabled = true;
-        if (updateIcon) updateIcon.classList.add('animate-spin');
+        if (updateBtn) {
+          updateBtn.disabled = true;
+          updateBtn.classList.add('is-updating');
+        }
         if (updateBtnText) updateBtnText.textContent = 'در حال بروزرسانی فیدها...';
         if (progressWrap) progressWrap.classList.remove('hidden');
         if (progressBar) progressBar.style.width = '6%';
@@ -9181,8 +9319,10 @@ ${JSON.stringify(compactPayload)}`;
         } finally {
           isRefreshingFeeds = false;
           setSearchRefreshStatus(false);
-          if (updateBtn) updateBtn.disabled = false;
-          if (updateIcon) updateIcon.classList.remove('animate-spin');
+          if (updateBtn) {
+            updateBtn.disabled = false;
+            updateBtn.classList.remove('is-updating');
+          }
           if (updateBtnText) updateBtnText.textContent = 'بروزرسانی همه فیدها';
           if (progressBar) progressBar.style.width = '100%';
           if (progressText) progressText.textContent = `بروزرسانی کامل شد (${toPersianDigits(succeededFeeds)} منبع موفق)`;
@@ -9197,7 +9337,13 @@ ${JSON.stringify(compactPayload)}`;
       });
       const updateAllFeedsBtn = document.getElementById('updateAllFeedsBtn');
       if (updateAllFeedsBtn) {
-        updateAllFeedsBtn.addEventListener('click', () => refreshAllLiveFeeds());
+        updateAllFeedsBtn.addEventListener('click', () => {
+          updateAllFeedsBtn.classList.remove('is-tapping', 'is-shimmering');
+          void updateAllFeedsBtn.offsetWidth;
+          updateAllFeedsBtn.classList.add('is-tapping', 'is-shimmering');
+          setTimeout(() => updateAllFeedsBtn.classList.remove('is-tapping', 'is-shimmering'), 720);
+          refreshAllLiveFeeds();
+        });
       }
 
       // Touch Pull-to-Refresh gesture when at top of page
