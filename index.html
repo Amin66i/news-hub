@@ -990,10 +990,10 @@
           </div>
           <div class="leading-tight">
             <div class="flex items-center gap-1.5">
-              <h1 class="text-[15px] sm:text-lg font-extrabold tracking-tight text-white whitespace-nowrap ltr-inline">My Feed</h1>
+              <h1 class="text-[15px] sm:text-lg font-extrabold tracking-tight text-white whitespace-nowrap ltr-inline">myFeed</h1>
               <span id="liveCountBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-white/10 text-slate-200 border border-white/10 whitespace-nowrap">۱۶ خبر</span>
             </div>
-            <p id="headerSubtitle" class="text-[10px] sm:text-[11px] text-slate-400 whitespace-nowrap mt-0.5">کریپتو، تحلیلگران، کلان و AI</p>
+            <p id="headerSubtitle" class="text-[10px] sm:text-[11px] text-slate-400 whitespace-nowrap mt-0.5">کریپتو، تحلیل، اقتصاد کلان و AI</p>
           </div>
         </div>
 
@@ -7970,7 +7970,9 @@ ${JSON.stringify(compactPayload)}`;
           parsed = JSON.parse(cleaned);
         } catch (e) {
           const arrMatch = cleaned.match(/\[[\s\S]*\]/);
-          if (arrMatch) parsed = JSON.parse(arrMatch[0]);
+          if (arrMatch) {
+            try { parsed = JSON.parse(arrMatch[0]); } catch (_e2) { parsed = null; }
+          }
         }
         if (parsed && !Array.isArray(parsed) && Array.isArray(parsed.items)) {
           parsed = parsed.items;
@@ -8046,9 +8048,23 @@ ${JSON.stringify(compactPayload)}`;
             }
 
             if (!result || !Array.isArray(result.rows)) {
-              if (!silentErrors && lastErr) {
+              if (lastErr) {
                 _lastBatchErrorBanner = lastErr;
-                showToast(`خطا در ترجمه دسته‌ای Gemini: ${lastErr.slice(0, 65)}`, 'error');
+                const stEl = document.getElementById('geminiTestStatus');
+                if (stEl) {
+                  const is429 = /429|RESOURCE_EXHAUSTED|quota/i.test(lastErr);
+                  const isNet = /abort|fetch|network|timeout/i.test(lastErr);
+                  const friendly = is429
+                    ? 'سقف درخواست/سهمیه Gemini (HTTP 429) پر شده؛ کمی بعد دوباره تلاش کنید.'
+                    : isNet
+                      ? 'خطای شبکه/اتصال به Gemini (فیلترینگ یا اینترنت را بررسی کنید).'
+                      : `خطا در ترجمه دسته‌ای: ${lastErr.slice(0, 90)}`;
+                  stEl.textContent = friendly;
+                  stEl.className = 'text-[10.5px] font-bold text-rose-400 mt-1 leading-snug';
+                }
+                if (!silentErrors) {
+                  showToast(`خطا در ترجمه دسته‌ای Gemini: ${lastErr.slice(0, 65)}`, 'error');
+                }
               }
               break;
             }
