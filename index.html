@@ -1951,10 +1951,11 @@
       const STORAGE_KEY_GEMINI_MODELS = 'persian_news_hub_gemini_models_v1';
       const GEMINI_MODELS_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
       const GEMINI_MODEL_CHAIN = [
-        'gemini-3.5-flash-lite',
         'gemini-3.6-flash',
         'gemini-3.8-flash',
         'gemini-4-hydrogen',
+        'gemini-2.5-flash',
+        'gemini-3.5-flash-lite',
         'gemini-2.5-flash-lite'
       ];
 
@@ -8999,6 +9000,39 @@ Summary: ${srcSummary}`;
         return isMostlyEnglishText(item.title || '') || isMostlyEnglishText(item.summary || '');
       }
 
+      const PERSIAN_DUP_ALLOWLIST = new Set(['کم', 'تند', 'هی', 'دم', 'خرد', 'تک', 'آرام', 'جدا', 'دور', 'ریز', 'نرم', 'پشت', 'یواش']);
+      function sanitizePersianTranslation(raw) {
+        if (!raw || typeof raw !== 'string') return raw || '';
+        let s = raw;
+        // Fix common crypto translation typos (e.g. مایلر -> ماینر)
+        s = s
+          .replace(/مایلرهای/g, 'ماینرهای')
+          .replace(/مایلرها/g, 'ماینرها')
+          .replace(/مایلری/g, 'ماینری')
+          .replace(/مایلر/g, 'ماینر')
+          .replace(/مایینرهای/g, 'ماینرهای')
+          .replace(/مایینرها/g, 'ماینرها')
+          .replace(/مایینر/g, 'ماینر')
+          .replace(/مایلیگ/g, 'ماینینگ')
+          .replace(/مایینینگ/g, 'ماینینگ');
+        // Remove accidental consecutive duplicate words (e.g. صرافی صرافی -> صرافی)
+        s = s.replace(/(^|[\s،؛.:!?«»()—\-])([^\s،؛.:!?«»()—\-]{2,})\s+\2(?=$|[\s،؛.:!?«»()—\-])/gu, (m, lead, word) => {
+          if (PERSIAN_DUP_ALLOWLIST.has(word)) return m;
+          return `${lead}${word}`;
+        });
+        // Run a second pass for triple repeats (e.g. صرافی صرافی صرافی)
+        s = s.replace(/(^|[\s،؛.:!?«»()—\-])([^\s،؛.:!?«»()—\-]{2,})\s+\2(?=$|[\s،؛.:!?«»()—\-])/gu, (m, lead, word) => {
+          if (PERSIAN_DUP_ALLOWLIST.has(word)) return m;
+          return `${lead}${word}`;
+        });
+        // Clean extra spaces & punctuation spacing
+        s = s
+          .replace(/[ \t]{2,}/g, ' ')
+          .replace(/\s+([،؛.:!?])/g, '$1')
+          .trim();
+        return s;
+      }
+
       async function callGeminiBatchTranslate(apiKey, batchItems) {
         const compactPayload = batchItems.map((it, idx) => ({
           id: String(idx),
@@ -9007,30 +9041,47 @@ Summary: ${srcSummary}`;
           summary: String(it.originalSummary || it.summary || '').slice(0, 420)
         }));
 
-        const promptText = `You are a senior Persian financial, crypto, and tech journalist at a top-tier newsroom.
-Translate ALL ${compactPayload.length} English news items in the JSON array below into natural, idiomatic, journalistic Persian. NEVER produce robotic or word-for-word machine translation.
+        const promptText = `تو یک سردبیر حرفه‌ای و فارسی‌زبان اخبار کریپتو، اقتصاد کلان و هوش مصنوعی هستی.
+تمام ${compactPayload.length} خبر انگلیسی زیر را کاملاً روان، طبیعی، حرفه‌ای و بدون غلط املایی و بدون تکرار واژه‌های پشت‌سرهم به فارسی ترجمه کن.
 
-Strict Terminology & Style Glossary:
-- "Block" or "Jack Dorsey's Block" (the fintech company) -> «شرکت بلاک» or «شرکت بلاک جک دورسی» (NEVER «بلوک»!)
-- "The Block" (the media outlet) -> keep as "The Block"
+واژه‌نامه ثابت و الزامی:
+- miner / miners -> ماینر / ماینرها (هرگز «مایلر» یا «مایینر» ننویس!)
+- mining -> استخراج / ماینینگ
+- exchange -> صرافی
+- yield -> بازدهی
+- bullish -> صعودی
+- bearish -> نزولی
+- liquidation -> لیکویید شدن
+- funding rate -> فاندینگ ریت
+- stablecoin -> استیبل‌کوین
+- wallet -> کیف پول
+- layer 2 -> لایه ۲
+- staking -> استیکینگ
+- halving -> هاوینگ
+- whale -> نهنگ
+- "Block" / "Jack Dorsey's Block" -> «شرکت بلاک» / «شرکت بلاک جک دورسی» (هرگز «بلوک» ننویس!)
+- "The Block" (رسانه) -> «The Block»
 - "CryptoSlate" -> «کریپتواسلیت»
 - "DOJ" -> «وزارت دادگستری آمریکا»
-- "CEO" -> «مدیرعامل» (NEVER leave raw "CEO" in Persian prose)
-- Dollar/currency amounts like "$964 million" or "$8 billion" -> natural Persian «۹۶۴ میلیون دلار» / «۸ میلیارد دلار» (NEVER «میلیون $964»!)
-- Keep crypto tickers ($BTC, $ETH, $SOL, stETH, wstETH), standard acronyms (ETF, DeFi, RWA, AI, CPI, FOMC, SEC, ECB, BoE, BoJ, EU, FBI), and @handles clean in English.
+- "CEO" -> «مدیرعامل»
+- مبالغ دلاری مثل "$964 million" یا "$8 billion" -> فارسی طبیعی «۹۶۴ میلیون دلار» / «۸ میلیارد دلار»
+- تیکرهای کریپتو ($BTC, $ETH, $SOL, stETH, wstETH)، اختصارهای استاندارد (ETF, DeFi, RWA, AI, CPI, FOMC, SEC, ECB, BoE, BoJ, EU, FBI) و @handleها را دقیق به انگلیسی نگه دار.
 
-Return ONLY a valid JSON array with EXACTLY the same length (${compactPayload.length}), where each element has:
-- "id": exact matching string id from the input
-- "title": crisp, engaging journalistic Persian headline
-- "summary": 2 smooth, accurate Persian sentences summarizing the core news
-- "category": the single MOST accurate topic tag from ONLY this list: "L1/L2", "ETF & Flows", "Whales", "Regulation", "Macro", "Market", "AI" (CRITICAL: NEVER label central-bank/rate-hike/inflation/tariff news as "L1/L2" even if Bitcoin is mentioned—use "Macro"; only use "L1/L2" for protocol/network/upgrade/rollup/layer-1/layer-2 news!)
+قانون بازبینی اجباری قبل از تولید JSON:
+قبل از برگرداندن خروجی، تیتر و خلاصه هر خبر را کلمه‌به‌کلمه از نظر غلط املایی و تکرار واژه‌های پشت‌سرهم (مثل «صرافی صرافی» یا «مایلر») بازبینی و اصلاح کن.
+
+فقط یک آرایه JSON معتبر با دقیقاً همین طول (${compactPayload.length}) برگردان که هر آیتم شامل این فیلدها باشد:
+- "id": دقیقاً مطابق id ورودی
+- "title": تیتر فارسی روان، دقیق و خبری
+- "summary": ۲ جمله فارسی روان و دقیق برای خلاصه خبر
+- "category": دقیقاً یکی از این برچسب‌ها: "L1/L2", "ETF & Flows", "Whales", "Regulation", "Macro", "Market", "AI" (اخبار بانک مرکزی/نرخ بهره/تورم/تعرفه را حتی با ذکر بیت‌کوین فقط "Macro" بگذار؛ "L1/L2" فقط برای زیرساخت، پروتکل، آپگرید یا شبکه است!)
 
 Input JSON Array:
 ${JSON.stringify(compactPayload)}`;
 
         const { data, model } = await callGeminiModelChain(apiKey, () => ({
           contents: [{ parts: [{ text: promptText }] }],
-          generationConfig: { responseMimeType: 'application/json', temperature: 0.2 }
+          generationConfig: { responseMimeType: 'application/json', temperature: 0.15 }
         }));
 
         const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
@@ -9066,7 +9117,7 @@ ${JSON.stringify(compactPayload)}`;
         return idx === -1 ? 9 : idx + 1;
       }
 
-      async function batchTranslateCards(targetCards, { batchSize = 9, maxItems = 36, silentErrors = false, onlyTab = '' } = {}) {
+      async function batchTranslateCards(targetCards, { batchSize = 5, maxItems = 36, silentErrors = false, onlyTab = '' } = {}) {
         if (_isBatchTranslating) return { translated: 0, error: '', busy: true };
         const shouldTranslate = onlyTab ? true : (!rssAutoTranslateToggle || rssAutoTranslateToggle.checked);
         const apiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
@@ -9178,9 +9229,9 @@ ${JSON.stringify(compactPayload)}`;
 
               liveCard.originalTitle = rawTitle;
               liveCard.originalSummary = rawSummary;
-              liveCard.title = String(row.title).trim();
+              liveCard.title = sanitizePersianTranslation(String(row.title).trim());
               if (row.summary && String(row.summary).trim()) {
-                liveCard.summary = String(row.summary).trim();
+                liveCard.summary = sanitizePersianTranslation(String(row.summary).trim());
               }
               liveCard.tag = `${prefixTag} • ترجمه AI`;
               chunkUpdated++;
@@ -9202,7 +9253,7 @@ ${JSON.stringify(compactPayload)}`;
       function scheduleAutoBatchTranslateCache() {
         const untranslated = state.items.filter(it => isCardUntranslatedEnglish(it));
         if (untranslated.length > 0) {
-          batchTranslateCards(untranslated, { batchSize: 9, maxItems: 27, silentErrors: true });
+          batchTranslateCards(untranslated, { batchSize: 5, maxItems: 27, silentErrors: true });
         }
       }
 
@@ -9229,7 +9280,7 @@ ${JSON.stringify(compactPayload)}`;
           translateTabBtn.classList.add('is-translating');
           showToast(`در حال ترجمه اخبار ${TAB_FA_NAMES[activeTab]}…`, 'info');
           try {
-            const res = await batchTranslateCards(tabUntranslated, { batchSize: 9, maxItems: 45, silentErrors: true, onlyTab: activeTab });
+            const res = await batchTranslateCards(tabUntranslated, { batchSize: 5, maxItems: 45, silentErrors: true, onlyTab: activeTab });
             if (res && res.error) {
               const is429 = /429|quota|rate|RESOURCE_EXHAUSTED/i.test(res.error);
               const isNet = /abort|fetch|network|timeout/i.test(res.error);
@@ -9789,7 +9840,7 @@ ${JSON.stringify(compactPayload)}`;
 
           // Background BATCH Gemini translation (never blocks completion)
           if (addedEntries.length > 0 && useGemini && !silent) {
-            batchTranslateCards(addedEntries.map(e => e.card), { batchSize: 9, maxItems: 27, silentErrors: false });
+            batchTranslateCards(addedEntries.map(e => e.card), { batchSize: 5, maxItems: 27, silentErrors: false });
           }
 
           setSourcePillStatus('twitter_all', addedEntries.length > 0 || failedCount < total ? 'ok' : 'warn');
@@ -10159,7 +10210,7 @@ ${JSON.stringify(compactPayload)}`;
               ...twCards,
               ...state.items.filter(it => isCardUntranslatedEnglish(it))
             ];
-            batchTranslateCards(freshAndCachedUntranslated, { batchSize: 9, maxItems: 36, silentErrors: false })
+            batchTranslateCards(freshAndCachedUntranslated, { batchSize: 5, maxItems: 36, silentErrors: false })
               .then(res => {
                 if (res && res.translated > 0) {
                   translatedCount += res.translated;
@@ -10321,6 +10372,24 @@ ${JSON.stringify(compactPayload)}`;
       fetchSupabasePosts();
       fetchSharedNewsJson();
       requestAnimationFrame(positionTabActivePill);
+      // Heal any legacy cached translation typos/duplicates immediately on load
+      (function sanitizeCachedTranslationsOnce() {
+        let fixedAny = false;
+        (state.items || []).forEach(it => {
+          if (!it || !it.tag || !/ترجمه/.test(it.tag)) return;
+          const nt = sanitizePersianTranslation(it.title || '');
+          const ns = sanitizePersianTranslation(it.summary || '');
+          if (nt !== it.title || ns !== it.summary) {
+            it.title = nt;
+            it.summary = ns;
+            fixedAny = true;
+          }
+        });
+        if (fixedAny) {
+          persistItems();
+          renderFeed();
+        }
+      })();
       setTimeout(() => { positionTabActivePill(); scheduleAutoBatchTranslateCache(); }, 350);
     })();
   </script>
