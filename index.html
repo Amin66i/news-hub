@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
-  <link rel="manifest" href="/news-hub/manifest.json">
-<meta name="theme-color" content="#0f172a">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -278,26 +276,17 @@
       padding-bottom: max(12px, calc(var(--safe-bottom) - 10px));
     }
 
-    /* Pull-to-Refresh iOS Glass Indicator (Bottom Floating — Never Covers Header/Source Pills) */
-    .ptr-container {
-      position: fixed;
-      bottom: calc(var(--safe-bottom) + 86px);
-      left: 50%;
-      z-index: 45;
-      transform: translate(-50%, 40px);
-      opacity: 0;
+    /* Search-bar embedded refresh indicator (zero overlap with cards or links) */
+    #searchInput.has-refresh-overlay::placeholder {
+      color: transparent !important;
+    }
+    #searchRefreshOverlay {
       pointer-events: none;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+      transition: opacity 0.2s ease;
     }
-    .ptr-container.dragging {
-      transition: none;
-    }
-    .ptr-container.visible {
-      opacity: 1;
-    }
-    .ptr-container.refreshing {
-      transform: translate(-50%, 0) !important;
-      opacity: 1;
+    /* Keep PTR container completely hidden on screen so it never covers source links */
+    .ptr-container {
+      display: none !important;
     }
     .ptr-arrow {
       transition: transform 0.2s ease;
@@ -545,13 +534,17 @@
         </div>
       </div>
 
-      <!-- Search Input -->
+      <!-- Search Input with Embedded Non-Overlapping Refresh Status -->
       <div class="mt-3 relative">
-        <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
         <input id="searchInput" type="search" placeholder="جستجو در تیتر، تحلیلگر، نماد (BTC، ETH) یا منبع..." class="glass-search w-full h-10 pr-10 pl-9 rounded-2xl text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-sky-400/60 transition-colors" />
-        <button id="clearSearchBtn" type="button" aria-label="پاک کردن جستجو" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/10 text-slate-300 items-center justify-center text-xs hover:bg-white/20">✕</button>
+        <div id="searchRefreshOverlay" aria-live="polite" class="hidden absolute inset-0 pr-10 pl-9 flex items-center justify-center gap-2 text-[11px] sm:text-xs font-bold text-sky-300 truncate">
+          <span class="w-3.5 h-3.5 border-2 border-sky-400/30 border-t-sky-400 rounded-full animate-spin shrink-0"></span>
+          <span id="searchRefreshText" class="truncate">در حال دریافت جدیدترین اخبار...</span>
+        </div>
+        <button id="clearSearchBtn" type="button" aria-label="پاک کردن جستجو" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/10 text-slate-300 items-center justify-center text-xs hover:bg-white/20 z-10">✕</button>
       </div>
 
       <!-- Quick Filter Pills + Compact Expand/Refresh Controls -->
@@ -5425,86 +5418,100 @@
         return `${clean}${sep}_cb=${Date.now()}`;
       }
 
-      async function fetchSingleRssUrl(url) {
-        const ts = Date.now();
-        const bustedUrl = appendCacheBuster(url);
+      const STORAGE_KEY_FAST_PROXY = 'persian_news_hub_fast_proxy_v1';
+      let _preferredProxyId = String(safeGetStorage(STORAGE_KEY_FAST_PROXY, '') || '');
 
-        // 1) Primary: Fresh direct XML via AllOrigins (double cache-busted) + DOMParser
+      async function fetchWithTimeout(resourceUrl, options = {}, timeoutMs = 5500) {
+        const controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
         try {
-          const rawEndpoint = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(bustedUrl) + '&_cb=' + ts;
-          const res = await fetch(rawEndpoint, { cache: 'no-store' });
-          if (res.ok) {
-            const xmlText = await res.text();
-            const parsed = parseXmlRssItems(xmlText);
-            if (parsed && parsed.items.length > 0) {
-              return parsed;
-            }
-          }
-        } catch (e) {
-          // Fall through to secondary CORS XML proxy
+          const opts = controller ? { ...options, signal: controller.signal } : options;
+          return await fetch(resourceUrl, opts);
+        } finally {
+          if (timer) clearTimeout(timer);
         }
+      }
 
-        // 2) Secondary: AllOrigins JSON wrapper (bypasses raw CDN cache when needed)
-        try {
-          const jsonEndpoint = 'https://api.allorigins.win/get?url=' + encodeURIComponent(bustedUrl) + '&_cb=' + ts;
-          const res = await fetch(jsonEndpoint, { cache: 'no-store' });
-          if (res.ok) {
+      const RSS_PROXY_STRATEGIES = [
+        {
+          id: 'allorigins_raw',
+          run: async (bustedUrl, ts) => {
+            const res = await fetchWithTimeout('https://api.allorigins.win/raw?url=' + encodeURIComponent(bustedUrl) + '&_cb=' + ts, { cache: 'no-store' }, 5500);
+            if (!res.ok) return null;
+            const parsed = parseXmlRssItems(await res.text());
+            return (parsed && parsed.items.length > 0) ? parsed : null;
+          }
+        },
+        {
+          id: 'corsproxy',
+          run: async (bustedUrl, ts) => {
+            const res = await fetchWithTimeout('https://corsproxy.io/?url=' + encodeURIComponent(bustedUrl) + '&_cb=' + ts, { cache: 'no-store' }, 5500);
+            if (!res.ok) return null;
+            const parsed = parseXmlRssItems(await res.text());
+            return (parsed && parsed.items.length > 0) ? parsed : null;
+          }
+        },
+        {
+          id: 'allorigins_get',
+          run: async (bustedUrl, ts) => {
+            const res = await fetchWithTimeout('https://api.allorigins.win/get?url=' + encodeURIComponent(bustedUrl) + '&_cb=' + ts, { cache: 'no-store' }, 5500);
+            if (!res.ok) return null;
             const wrapper = await res.json();
-            if (wrapper && typeof wrapper.contents === 'string' && wrapper.contents.includes('<')) {
-              const parsed = parseXmlRssItems(wrapper.contents);
-              if (parsed && parsed.items.length > 0) {
-                return parsed;
-              }
-            }
+            if (!wrapper || typeof wrapper.contents !== 'string' || !wrapper.contents.includes('<')) return null;
+            const parsed = parseXmlRssItems(wrapper.contents);
+            return (parsed && parsed.items.length > 0) ? parsed : null;
           }
-        } catch (e) {
-          // Fall through to corsproxy.io
-        }
-
-        // 3) Tertiary: Direct XML via corsproxy.io (double cache-busted) + DOMParser
-        try {
-          const corsEndpoint = 'https://corsproxy.io/?url=' + encodeURIComponent(bustedUrl) + '&_cb=' + ts;
-          const res = await fetch(corsEndpoint, { cache: 'no-store' });
-          if (res.ok) {
-            const xmlText = await res.text();
-            const parsed = parseXmlRssItems(xmlText);
-            if (parsed && parsed.items.length > 0) {
-              return parsed;
-            }
+        },
+        {
+          id: 'codetabs',
+          run: async (bustedUrl) => {
+            const res = await fetchWithTimeout('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(bustedUrl), { cache: 'no-store' }, 5500);
+            if (!res.ok) return null;
+            const parsed = parseXmlRssItems(await res.text());
+            return (parsed && parsed.items.length > 0) ? parsed : null;
           }
-        } catch (e) {
-          // Fall through to codetabs
-        }
-
-        // 4) Quaternary: Direct XML via codetabs proxy + DOMParser
-        try {
-          const ctEndpoint = 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(bustedUrl);
-          const res = await fetch(ctEndpoint, { cache: 'no-store' });
-          if (res.ok) {
-            const xmlText = await res.text();
-            const parsed = parseXmlRssItems(xmlText);
-            if (parsed && parsed.items.length > 0) {
-              return parsed;
-            }
-          }
-        } catch (e) {
-          // Fall through to rss2json last-resort fallback
-        }
-
-        // 3) Last-resort fallback: rss2json (also cache-busted)
-        try {
-          const endpoint = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(bustedUrl);
-          const res = await fetch(endpoint, { cache: 'no-store' });
-          if (res.ok) {
+        },
+        {
+          id: 'rss2json',
+          run: async (bustedUrl) => {
+            const res = await fetchWithTimeout('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(bustedUrl), { cache: 'no-store' }, 5500);
+            if (!res.ok) return null;
             const data = await res.json();
             if (data && data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
               return { feed: data.feed || {}, items: data.items };
             }
+            return null;
           }
-        } catch (e) {
-          // Exhausted all proxies for this URL
         }
+      ];
 
+      async function fetchSingleRssUrl(url) {
+        const ts = Date.now();
+        const bustedUrl = appendCacheBuster(url);
+
+        // Always try the last fastest working proxy FIRST
+        const ordered = _preferredProxyId
+          ? [
+              ...RSS_PROXY_STRATEGIES.filter(s => s.id === _preferredProxyId),
+              ...RSS_PROXY_STRATEGIES.filter(s => s.id !== _preferredProxyId)
+            ]
+          : RSS_PROXY_STRATEGIES;
+
+        for (let i = 0; i < ordered.length; i++) {
+          const strategy = ordered[i];
+          try {
+            const parsed = await strategy.run(bustedUrl, ts);
+            if (parsed && parsed.items && parsed.items.length > 0) {
+              if (_preferredProxyId !== strategy.id) {
+                _preferredProxyId = strategy.id;
+                safeSetStorage(STORAGE_KEY_FAST_PROXY, strategy.id);
+              }
+              return parsed;
+            }
+          } catch (e) {
+            // Timed out or errored — try next proxy immediately
+          }
+        }
         return null;
       }
 
@@ -6547,6 +6554,35 @@ Summary: ${srcSummary}`;
       const ptrArrow = document.getElementById('ptrArrow');
       const ptrSpinner = document.getElementById('ptrSpinner');
       const ptrText = document.getElementById('ptrText');
+      const searchRefreshOverlay = document.getElementById('searchRefreshOverlay');
+      const searchRefreshText = document.getElementById('searchRefreshText');
+      let _searchOverlayActive = false;
+      let _searchOverlayMessage = 'در حال دریافت جدیدترین اخبار...';
+
+      function syncSearchRefreshOverlay() {
+        if (!searchRefreshOverlay || !searchInput) return;
+        const userTyping = (document.activeElement === searchInput) || Boolean(String(searchInput.value || '').trim());
+        const show = _searchOverlayActive && !userTyping;
+        searchRefreshOverlay.classList.toggle('hidden', !show);
+        searchInput.classList.toggle('has-refresh-overlay', show);
+        if (searchRefreshText && _searchOverlayMessage) {
+          searchRefreshText.textContent = _searchOverlayMessage;
+        }
+      }
+
+      function setSearchRefreshStatus(active, message) {
+        _searchOverlayActive = Boolean(active);
+        if (typeof message === 'string' && message.trim()) {
+          _searchOverlayMessage = message.trim();
+        }
+        syncSearchRefreshOverlay();
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('focus', syncSearchRefreshOverlay);
+        searchInput.addEventListener('blur', syncSearchRefreshOverlay);
+        searchInput.addEventListener('input', syncSearchRefreshOverlay);
+      }
       const manualRefreshBtn = document.getElementById('manualRefreshBtn');
       const manualRefreshIcon = document.getElementById('manualRefreshIcon');
 
@@ -6580,7 +6616,7 @@ Summary: ${srcSummary}`;
       ];
 
       async function fetchAllTwitterAnalysts({ onProgress = null, silent = false } = {}) {
-        if (isRefreshingTwitter) return { added: 0, failed: 0 };
+        if (isRefreshingTwitter) return { added: 0, failed: 0, addedEntries: [] };
         isRefreshingTwitter = true;
         setSourcePillStatus('twitter_all', 'loading');
         if (fetchTwitterAnalystsBtn) fetchTwitterAnalystsBtn.disabled = true;
@@ -6592,106 +6628,137 @@ Summary: ${srcSummary}`;
 
         let addedEntries = [];
         let failedCount = 0;
+        let completedCount = 0;
         const total = TWITTER_ANALYSTS_23.length;
+        const BATCH_SIZE = 5;
 
         try {
-          for (let i = 0; i < total; i++) {
-            const acc = TWITTER_ANALYSTS_23[i];
-            const progressLabel = `توییتر: ${toPersianDigits(i + 1)} از ${toPersianDigits(total)} (@${acc.handle})...`;
-            if (fetchTwitterAnalystsLabel) fetchTwitterAnalystsLabel.textContent = `توییتر: ${toPersianDigits(i + 1)}/${toPersianDigits(total)}`;
-            if (typeof onProgress === 'function') onProgress(progressLabel, i + 1, total, addedEntries.length);
-            else if (!silent) setRssStatus(progressLabel, 'info');
+          if (!silent) setSearchRefreshStatus(true, `توییتر: ۰/${toPersianDigits(total)}...`);
 
-            if (i > 0) await sleep(220);
-            try {
-              const feedUrl = `https://fxtwitter.com/${acc.handle}/feed.xml`;
-              const data = await fetchSingleRssUrl(feedUrl);
-              if (!data || !Array.isArray(data.items) || data.items.length === 0) {
+          for (let start = 0; start < total; start += BATCH_SIZE) {
+            const batch = TWITTER_ANALYSTS_23.slice(start, start + BATCH_SIZE);
+            const batchNewCards = [];
+
+            const settled = await Promise.allSettled(
+              batch.map(async (acc, bIdx) => {
+                const i = start + bIdx;
+                try {
+                  const feedUrl = `https://fxtwitter.com/${acc.handle}/feed.xml`;
+                  const data = await fetchSingleRssUrl(feedUrl);
+                  if (!data || !Array.isArray(data.items) || data.items.length === 0) {
+                    return { ok: false, acc, entries: [] };
+                  }
+                  const feedAvatar = sanitizeImageUrl((data.feed && data.feed.image) || '');
+                  const baseTs = Date.now();
+                  const localEntries = [];
+                  data.items.slice(0, 3).forEach((entry, idx) => {
+                    const rawTitle = cleanRssTitle(entry.title || '', acc.label);
+                    const link = String(entry.link || '').trim();
+                    if (!rawTitle || detectPinnedMarker(rawTitle)) return;
+                    const canonUrl = canonicalizeUrl(link);
+                    const urlKey = canonUrl ? 'url:' + canonUrl : '';
+                    const titleKey = 't:' + normalizeDedupKey(rawTitle);
+                    if ((urlKey && existingKeys.has(urlKey)) || (titleKey !== 't:' && existingKeys.has(titleKey))) return;
+                    if (urlKey) existingKeys.add(urlKey);
+                    if (titleKey !== 't:') existingKeys.add(titleKey);
+
+                    const cleanDesc = cleanRssDescription(entry.description || entry.content || '', rawTitle);
+                    const rawSummary = cleanDesc.length > 220 ? cleanDesc.slice(0, 217) + '...' : (cleanDesc || rawTitle);
+                    const pubIso = parseSafeDateIso(entry.pubDate);
+                    const pubDate = formatFullPersianDateTime(pubIso) || 'لحظاتی پیش';
+                    const cardId = `tw-${baseTs}-${i}-${idx}`;
+                    const card = {
+                      id: cardId,
+                      category: 'analysts',
+                      tag: `${acc.topic} • انگلیسی`,
+                      sentiment: 'important',
+                      source: acc.label,
+                      time: pubDate,
+                      publishedAt: pubIso,
+                      isPinned: false,
+                      title: rawTitle,
+                      summary: rawSummary,
+                      analysis: '',
+                      keyPoints: [],
+                      originalTitle: '',
+                      originalSummary: '',
+                      image: extractRssImage(entry),
+                      sourceAvatar: feedAvatar,
+                      tweetUrl: sanitizeTweetUrl(link),
+                      sourceUrl: sanitizeWebUrl(link),
+                      link,
+                      isCustom: true
+                    };
+                    localEntries.push({ card, acc, rawTitle, rawSummary, cleanDesc });
+                  });
+                  return { ok: true, acc, entries: localEntries };
+                } catch (e) {
+                  return { ok: false, acc, entries: [] };
+                }
+              })
+            );
+
+            settled.forEach(res => {
+              completedCount++;
+              if (res.status === 'fulfilled' && res.value) {
+                if (!res.value.ok) failedCount++;
+                if (res.value.entries && res.value.entries.length > 0) {
+                  res.value.entries.forEach(ent => {
+                    addedEntries.push(ent);
+                    batchNewCards.push(ent.card);
+                  });
+                }
+              } else {
                 failedCount++;
-                continue;
               }
-              const feedAvatar = sanitizeImageUrl((data.feed && data.feed.image) || '');
-              const baseTs = Date.now();
-              data.items.slice(0, 3).forEach((entry, idx) => {
-                const rawTitle = cleanRssTitle(entry.title || '', acc.label);
-                const link = String(entry.link || '').trim();
-                if (!rawTitle || detectPinnedMarker(rawTitle)) return;
-                const canonUrl = canonicalizeUrl(link);
-                const urlKey = canonUrl ? 'url:' + canonUrl : '';
-                const titleKey = 't:' + normalizeDedupKey(rawTitle);
-                if ((urlKey && existingKeys.has(urlKey)) || (titleKey !== 't:' && existingKeys.has(titleKey))) return;
-                if (urlKey) existingKeys.add(urlKey);
-                if (titleKey !== 't:') existingKeys.add(titleKey);
+            });
 
-                const cleanDesc = cleanRssDescription(entry.description || entry.content || '', rawTitle);
-                const rawSummary = cleanDesc.length > 220 ? cleanDesc.slice(0, 217) + '...' : (cleanDesc || rawTitle);
-                const pubIso = parseSafeDateIso(entry.pubDate);
-                const pubDate = formatFullPersianDateTime(pubIso) || 'لحظاتی پیش';
-                const cardId = `tw-${baseTs}-${i}-${idx}`;
-                const card = {
-                  id: cardId,
-                  category: 'analysts',
-                  tag: `${acc.topic} • انگلیسی`,
-                  sentiment: 'important',
-                  source: acc.label,
-                  time: pubDate,
-                  publishedAt: pubIso,
-                  isPinned: false,
-                  title: rawTitle,
-                  summary: rawSummary,
-                  analysis: '',
-                  keyPoints: [],
-                  originalTitle: '',
-                  originalSummary: '',
-                  image: extractRssImage(entry),
-                  sourceAvatar: feedAvatar,
-                  tweetUrl: sanitizeTweetUrl(link),
-                  sourceUrl: sanitizeWebUrl(link),
-                  link,
-                  isCustom: true
-                };
-                addedEntries.push({ card, acc, rawTitle, rawSummary, cleanDesc });
-              });
-            } catch (e) {
-              failedCount++;
+            // Progressive Render: show this batch immediately without waiting for all 23 accounts
+            if (batchNewCards.length > 0) {
+              batchNewCards.slice().reverse().forEach(c => state.items.unshift(c));
+              state.items = deduplicateItems(state.items);
+              persistItems();
+              renderAll();
+            }
+
+            const progressLabel = `توییتر: ${toPersianDigits(completedCount)}/${toPersianDigits(total)}...`;
+            if (fetchTwitterAnalystsLabel) fetchTwitterAnalystsLabel.textContent = `توییتر: ${toPersianDigits(completedCount)}/${toPersianDigits(total)}`;
+            if (typeof onProgress === 'function') {
+              onProgress(progressLabel, completedCount, total, addedEntries.length);
+            } else if (!silent) {
+              setRssStatus(progressLabel, 'info');
+              setSearchRefreshStatus(true, progressLabel);
             }
           }
 
-          if (addedEntries.length > 0) {
-            addedEntries.slice().reverse().forEach(({ card }) => state.items.unshift(card));
-            state.items = deduplicateItems(state.items);
-            persistItems();
-            renderAll();
-
-            // Background sequential Gemini translation if key is set
-            if (useGemini) {
-              (async () => {
-                for (let k = 0; k < Math.min(addedEntries.length, 15); k++) {
-                  const { card, acc, rawTitle, rawSummary, cleanDesc } = addedEntries[k];
-                  if (k > 0) await sleep(350);
-                  const tr = await translateItemSequentially({
-                    rawTitle,
-                    rawSummary,
-                    cleanDesc,
-                    sourceLabel: acc.label,
-                    useGemini: true,
-                    geminiKey,
-                    shouldTranslate: true,
-                    prefixTag: acc.topic
-                  });
-                  const target = state.items.find(it => it.id === card.id);
-                  if (target && tr.wasTranslated) {
-                    target.title = tr.finalTitle;
-                    target.summary = tr.finalSummary;
-                    target.tag = tr.tagLabel;
-                    target.originalTitle = rawTitle;
-                    target.originalSummary = rawSummary;
-                    persistItems();
-                    renderFeed();
-                  }
+          // Background sequential Gemini translation (never blocks completion)
+          if (addedEntries.length > 0 && useGemini && !silent) {
+            (async () => {
+              for (let k = 0; k < Math.min(addedEntries.length, 15); k++) {
+                const { card, acc, rawTitle, rawSummary, cleanDesc } = addedEntries[k];
+                if (k > 0) await sleep(350);
+                const tr = await translateItemSequentially({
+                  rawTitle,
+                  rawSummary,
+                  cleanDesc,
+                  sourceLabel: acc.label,
+                  useGemini: true,
+                  geminiKey,
+                  shouldTranslate: true,
+                  prefixTag: acc.topic
+                });
+                const target = state.items.find(it => it.id === card.id);
+                if (target && tr.wasTranslated) {
+                  target.title = tr.finalTitle;
+                  target.summary = tr.finalSummary;
+                  target.tag = tr.tagLabel;
+                  target.originalTitle = rawTitle;
+                  target.originalSummary = rawSummary;
+                  persistItems();
+                  renderFeed();
                 }
-              })();
-            }
+              }
+            })();
           }
 
           setSourcePillStatus('twitter_all', addedEntries.length > 0 || failedCount < total ? 'ok' : 'warn');
@@ -6700,11 +6767,12 @@ Summary: ${srcSummary}`;
             setRssStatus(summaryMsg, addedEntries.length > 0 ? 'success' : 'info');
             showToast(summaryMsg, addedEntries.length > 0 ? 'success' : 'info');
           }
-          return { added: addedEntries.length, failed: failedCount };
+          return { added: addedEntries.length, failed: failedCount, addedEntries };
         } finally {
           isRefreshingTwitter = false;
           if (fetchTwitterAnalystsBtn) fetchTwitterAnalystsBtn.disabled = false;
           if (fetchTwitterAnalystsLabel) fetchTwitterAnalystsLabel.textContent = 'توییتر (۲۳ تحلیلگر)';
+          if (!silent && !isRefreshingFeeds) setSearchRefreshStatus(false);
         }
       }
 
@@ -6888,11 +6956,7 @@ Summary: ${srcSummary}`;
         if (isRefreshingFeeds) return;
         isRefreshingFeeds = true;
 
-        ptrIndicator.classList.remove('dragging', 'ready');
-        ptrIndicator.classList.add('visible', 'refreshing');
-        ptrArrow.classList.add('hidden');
-        ptrSpinner.classList.remove('hidden');
-        ptrText.textContent = 'در حال دریافت جدیدترین اخبار...';
+        setSearchRefreshStatus(true, 'در حال دریافت جدیدترین اخبار...');
         manualRefreshBtn.disabled = true;
         manualRefreshIcon.classList.add('animate-spin');
 
@@ -6908,8 +6972,8 @@ Summary: ${srcSummary}`;
         if (updateIcon) updateIcon.classList.add('animate-spin');
         if (updateBtnText) updateBtnText.textContent = 'در حال بروزرسانی فیدها...';
         if (progressWrap) progressWrap.classList.remove('hidden');
-        if (progressBar) progressBar.style.width = '5%';
-        BUILTIN_LIVE_FEEDS.forEach(f => setSourcePillStatus(f.key, 'idle'));
+        if (progressBar) progressBar.style.width = '6%';
+        BUILTIN_LIVE_FEEDS.forEach(f => setSourcePillStatus(f.key, 'loading'));
 
         const shouldTranslate = rssAutoTranslateToggle.checked;
         const geminiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
@@ -6919,150 +6983,130 @@ Summary: ${srcSummary}`;
         let succeededFeeds = 0;
         let sharedAdded = 0;
         let translatedCount = 0;
+        let doneNewsFeeds = 0;
+        let doneTwitter = 0;
         const newCards = [];
+        const createdEntries = [];
         const totalFeeds = BUILTIN_LIVE_FEEDS.length;
+        const totalTwitter = TWITTER_ANALYSTS_23.length;
 
         const updateProgressUi = (label, pct) => {
           if (progressText) progressText.textContent = label;
-          if (progressBar) progressBar.style.width = `${Math.min(100, Math.max(5, Math.round(pct)))}%`;
+          if (progressBar) progressBar.style.width = `${Math.min(100, Math.max(6, Math.round(pct)))}%`;
           if (statsText) statsText.textContent = `${toPersianDigits(newCards.length)} جدید • ${toPersianDigits(translatedCount)} ترجمه`;
+          setSearchRefreshStatus(true, label);
         };
 
         try {
-          updateProgressUi('بروزرسانی واچ‌لیست و پست‌های زنده...', 8);
-          const [sbAdded, jsonAdded] = await Promise.all([
+          const ptrBaseTs = Date.now();
+          let seqId = 0;
+
+          // 1) Shared feeds + Watchlist in parallel (non-blocking)
+          const sharedPromise = Promise.allSettled([
             fetchSupabasePosts(),
             fetchSharedNewsJson(),
             fetchCryptoWatchlist(true)
-          ]);
-          sharedAdded = sbAdded + jsonAdded;
-          if (sharedAdded > 0) succeededFeeds++;
+          ]).then(res => {
+            const sbAdded = (res[0] && res[0].status === 'fulfilled') ? Number(res[0].value || 0) : 0;
+            const jsonAdded = (res[1] && res[1].status === 'fulfilled') ? Number(res[1].value || 0) : 0;
+            sharedAdded = sbAdded + jsonAdded;
+            if (sharedAdded > 0) succeededFeeds++;
+          });
 
-          const candidates = [];
-          for (let fIdx = 0; fIdx < totalFeeds; fIdx++) {
-            const feed = BUILTIN_LIVE_FEEDS[fIdx];
-            setSourcePillStatus(feed.key, 'loading');
-            updateProgressUi(`در حال دریافت ${feed.shortName || feed.label}... (${toPersianDigits(fIdx + 1)}/${toPersianDigits(totalFeeds)})`, 10 + ((fIdx + 1) / totalFeeds) * 45);
-            try {
-              const data = await fetchRssFeedData(feed.url, feed.fallbackUrl || '', feed.extraUrls || []);
-              if (data && Array.isArray(data.items) && data.items.length > 0) {
-                succeededFeeds++;
-                setSourcePillStatus(feed.key, 'ok');
-                const feedAvatar = sanitizeImageUrl((data.feed && data.feed.image) || '');
-                data.items.slice(0, 15).forEach(entry => {
-                  const rawTitle = cleanRssTitle(entry.title || '', feed.label);
-                  const link = String(entry.link || '').trim();
-                  if (!rawTitle) return;
-                  if (feed.skipPinned && detectPinnedMarker(rawTitle)) return;
-                  const canonUrl = canonicalizeUrl(link);
-                  const urlKey = canonUrl ? 'url:' + canonUrl : '';
-                  const titleKey = 't:' + normalizeDedupKey(rawTitle);
-                  if ((urlKey && existingKeys.has(urlKey)) || (titleKey !== 't:' && existingKeys.has(titleKey))) {
-                    return;
+          // 2) ALL News RSS Feeds in PARALLEL with Progressive Render!
+          const newsPromise = Promise.allSettled(
+            BUILTIN_LIVE_FEEDS.map(async (feed) => {
+              try {
+                const data = await fetchRssFeedData(feed.url, feed.fallbackUrl || '', feed.extraUrls || []);
+                if (data && Array.isArray(data.items) && data.items.length > 0) {
+                  succeededFeeds++;
+                  setSourcePillStatus(feed.key, 'ok');
+                  const feedAvatar = sanitizeImageUrl((data.feed && data.feed.image) || '');
+                  const feedCards = [];
+
+                  data.items.slice(0, 15).forEach(entry => {
+                    const rawTitle = cleanRssTitle(entry.title || '', feed.label);
+                    const link = String(entry.link || '').trim();
+                    if (!rawTitle) return;
+                    if (feed.skipPinned && detectPinnedMarker(rawTitle)) return;
+                    const canonUrl = canonicalizeUrl(link);
+                    const urlKey = canonUrl ? 'url:' + canonUrl : '';
+                    const titleKey = 't:' + normalizeDedupKey(rawTitle);
+                    if ((urlKey && existingKeys.has(urlKey)) || (titleKey !== 't:' && existingKeys.has(titleKey))) {
+                      return;
+                    }
+                    if (urlKey) existingKeys.add(urlKey);
+                    existingKeys.add(titleKey);
+
+                    const cleanDesc = cleanRssDescription(entry.description || entry.content || '', rawTitle);
+                    const rawSummary = cleanDesc.length > 220 ? cleanDesc.slice(0, 217) + '...' : (cleanDesc || 'برای مطالعه جزئیات کامل، لینک منبع اصلی را باز کنید.');
+                    const pubIso = parseSafeDateIso(entry.pubDate);
+                    const pubDate = formatFullPersianDateTime(pubIso) || 'لحظاتی پیش';
+                    const prefixTag = feed.defaultTopic || detectSubTopicTag(feed.category, `${rawTitle} ${cleanDesc}`, feed.label);
+                    const cardId = 'ptr-' + ptrBaseTs + '-' + (seqId++);
+
+                    const card = {
+                      id: cardId,
+                      category: feed.category,
+                      tag: `${prefixTag} • انگلیسی`,
+                      sentiment: 'important',
+                      source: feed.label,
+                      time: pubDate,
+                      publishedAt: pubIso,
+                      isPinned: detectPinnedMarker(rawTitle),
+                      title: rawTitle,
+                      summary: rawSummary,
+                      analysis: '',
+                      keyPoints: [],
+                      originalTitle: '',
+                      originalSummary: '',
+                      image: extractRssImage(entry),
+                      sourceAvatar: feedAvatar || '',
+                      sourceUrl: sanitizeWebUrl(link),
+                      link,
+                      isCustom: true
+                    };
+                    feedCards.push(card);
+                    newCards.push(card);
+                    createdEntries.push({ card, sourceLabel: feed.label, rawTitle, rawSummary, cleanDesc, prefixTag });
+                  });
+
+                  // Progressive Render: show this source's new articles IMMEDIATELY
+                  if (feedCards.length > 0) {
+                    feedCards.slice().reverse().forEach(c => state.items.unshift(c));
+                    state.items = deduplicateItems(state.items);
+                    persistItems();
+                    renderAll();
                   }
-                  if (urlKey) existingKeys.add(urlKey);
-                  existingKeys.add(titleKey);
-                  const pubIso = parseSafeDateIso(entry.pubDate);
-                  const ts = pubIso ? Date.parse(pubIso) : 0;
-                  candidates.push({ feed, feedAvatar, entry, rawTitle, link, pubIso, ts: Number.isFinite(ts) ? ts : 0 });
-                });
-              } else {
+                } else {
+                  setSourcePillStatus(feed.key, 'warn');
+                }
+              } catch (feedErr) {
                 setSourcePillStatus(feed.key, 'warn');
+              } finally {
+                doneNewsFeeds++;
+                const pct = 10 + (doneNewsFeeds / Math.max(1, totalFeeds)) * 45 + (doneTwitter / Math.max(1, totalTwitter)) * 40;
+                updateProgressUi(`دریافت اخبار ${toPersianDigits(doneNewsFeeds)}/${toPersianDigits(totalFeeds)} • توییتر ${toPersianDigits(doneTwitter)}/${toPersianDigits(totalTwitter)}`, pct);
               }
-            } catch (feedErr) {
-              setSourcePillStatus(feed.key, 'warn');
-            }
-          }
+            })
+          );
 
-          // Also update all 23 Twitter analysts sequentially with live progress
-          const twOutcome = await fetchAllTwitterAnalysts({
+          // 3) ALL 23 Twitter analysts in parallel batches of 5 (concurrently with news!)
+          const twitterPromise = fetchAllTwitterAnalysts({
             silent: true,
-            onProgress: (label, done, tot) => {
-              updateProgressUi(label, 52 + (done / Math.max(1, tot)) * 12);
+            onProgress: (_label, done, tot) => {
+              doneTwitter = done;
+              const pct = 10 + (doneNewsFeeds / Math.max(1, totalFeeds)) * 45 + (done / Math.max(1, tot)) * 40;
+              updateProgressUi(`دریافت اخبار ${toPersianDigits(doneNewsFeeds)}/${toPersianDigits(totalFeeds)} • توییتر ${toPersianDigits(done)}/${toPersianDigits(tot)}`, pct);
             }
           });
-          if (twOutcome && twOutcome.added > 0) {
-            sharedAdded += twOutcome.added;
+
+          const [, , twOutcomeResult] = await Promise.all([sharedPromise, newsPromise, twitterPromise]);
+          if (twOutcomeResult && twOutcomeResult.added > 0) {
+            sharedAdded += twOutcomeResult.added;
             succeededFeeds++;
           }
 
-          // Sort ALL candidates across ALL feeds newest-first — NEVER drop any feed's articles!
-          candidates.sort((a, b) => b.ts - a.ts);
-          const ptrBaseTs = Date.now();
-          const createdEntries = [];
-
-          for (let i = 0; i < candidates.length; i++) {
-            const { feed, feedAvatar, entry, rawTitle, link, pubIso } = candidates[i];
-            const cleanDesc = cleanRssDescription(entry.description || entry.content || '', rawTitle);
-            const rawSummary = cleanDesc.length > 220 ? cleanDesc.slice(0, 217) + '...' : (cleanDesc || 'برای مطالعه جزئیات کامل، لینک منبع اصلی را باز کنید.');
-            const pubDate = formatFullPersianDateTime(pubIso) || 'لحظاتی پیش';
-            const prefixTag = feed.defaultTopic || detectSubTopicTag(feed.category, `${rawTitle} ${cleanDesc}`, feed.label);
-            const cardId = 'ptr-' + ptrBaseTs + '-' + i;
-
-            const card = {
-              id: cardId,
-              category: feed.category,
-              tag: `${prefixTag} • انگلیسی`,
-              sentiment: 'important',
-              source: feed.label,
-              time: pubDate,
-              publishedAt: pubIso,
-              isPinned: detectPinnedMarker(rawTitle),
-              title: rawTitle,
-              summary: rawSummary,
-              analysis: '',
-              keyPoints: [],
-              originalTitle: '',
-              originalSummary: '',
-              image: extractRssImage(entry),
-              sourceAvatar: feedAvatar || '',
-              sourceUrl: sanitizeWebUrl(link),
-              link,
-              isCustom: true
-            };
-            newCards.push(card);
-            createdEntries.push({ card, feed, rawTitle, rawSummary, cleanDesc, prefixTag });
-          }
-
-          // Insert and render ALL fresh articles immediately before sequential translation
-          if (newCards.length > 0) {
-            newCards.slice().reverse().forEach(c => state.items.unshift(c));
-            state.items = deduplicateItems(state.items);
-            persistItems();
-            renderAll();
-          }
-
-          // Sequentially translate up to 24 newest articles without blocking initial display
-          if (shouldTranslate && createdEntries.length > 0) {
-            const toTranslate = createdEntries.slice(0, 24);
-            for (let i = 0; i < toTranslate.length; i++) {
-              const { card, feed, rawTitle, rawSummary, cleanDesc, prefixTag } = toTranslate[i];
-              updateProgressUi(`در حال ترجمه (${toPersianDigits(i + 1)}/${toPersianDigits(toTranslate.length)}) • ${feed.shortName || feed.label}`, 55 + ((i + 1) / Math.max(1, toTranslate.length)) * 42);
-              if (i > 0) await sleep(350);
-              const tr = await translateItemSequentially({
-                rawTitle,
-                rawSummary,
-                cleanDesc,
-                sourceLabel: feed.label,
-                useGemini,
-                geminiKey,
-                shouldTranslate: true,
-                prefixTag
-              });
-              const target = state.items.find(it => it.id === card.id);
-              if (target && tr.wasTranslated) {
-                target.title = tr.finalTitle;
-                target.summary = tr.finalSummary;
-                target.keyPoints = tr.finalPoints;
-                target.tag = tr.tagLabel;
-                target.originalTitle = rawTitle;
-                target.originalSummary = rawSummary;
-                translatedCount++;
-                persistItems();
-                renderFeed();
-              }
-            }
-          }
           const totalAdded = newCards.length + sharedAdded;
           if (totalAdded > 0) {
             showToast(`${toPersianDigits(totalAdded)} خبر جدید اضافه شد`, 'success');
@@ -7071,10 +7115,55 @@ Summary: ${srcSummary}`;
           } else {
             showToast('اتصال به فیدهای زنده ممکن نشد؛ بعداً تلاش کنید', 'error');
           }
+
+          // 4) Non-blocking background Gemini translation queue (articles are ALREADY visible!)
+          if (useGemini) {
+            const twEntries = (twOutcomeResult && Array.isArray(twOutcomeResult.addedEntries))
+              ? twOutcomeResult.addedEntries.map(e => ({
+                  card: e.card,
+                  sourceLabel: e.acc.label,
+                  rawTitle: e.rawTitle,
+                  rawSummary: e.rawSummary,
+                  cleanDesc: e.cleanDesc,
+                  prefixTag: e.acc.topic
+                }))
+              : [];
+            const toTranslate = [...createdEntries.slice(0, 18), ...twEntries.slice(0, 10)];
+            if (toTranslate.length > 0) {
+              (async () => {
+                for (let i = 0; i < toTranslate.length; i++) {
+                  const { card, sourceLabel, rawTitle, rawSummary, cleanDesc, prefixTag } = toTranslate[i];
+                  if (i > 0) await sleep(350);
+                  const tr = await translateItemSequentially({
+                    rawTitle,
+                    rawSummary,
+                    cleanDesc,
+                    sourceLabel,
+                    useGemini: true,
+                    geminiKey,
+                    shouldTranslate: true,
+                    prefixTag
+                  });
+                  const target = state.items.find(it => it.id === card.id);
+                  if (target && tr.wasTranslated) {
+                    target.title = tr.finalTitle;
+                    target.summary = tr.finalSummary;
+                    target.tag = tr.tagLabel;
+                    target.originalTitle = rawTitle;
+                    target.originalSummary = rawSummary;
+                    translatedCount++;
+                    persistItems();
+                    renderFeed();
+                  }
+                }
+              })();
+            }
+          }
         } catch (err) {
           showToast('خطا در بروزرسانی فیدهای زنده', 'error');
         } finally {
           isRefreshingFeeds = false;
+          setSearchRefreshStatus(false);
           if (updateBtn) updateBtn.disabled = false;
           if (updateIcon) updateIcon.classList.remove('animate-spin');
           if (updateBtnText) updateBtnText.textContent = 'بروزرسانی همه فیدها';
@@ -7083,11 +7172,6 @@ Summary: ${srcSummary}`;
           if (statsText) statsText.textContent = `${toPersianDigits(newCards.length)} جدید • ${toPersianDigits(translatedCount)} ترجمه`;
           manualRefreshBtn.disabled = false;
           manualRefreshIcon.classList.remove('animate-spin');
-          ptrIndicator.classList.remove('refreshing', 'visible', 'ready');
-          ptrIndicator.style.transform = '';
-          ptrArrow.classList.remove('hidden');
-          ptrSpinner.classList.add('hidden');
-          ptrText.textContent = 'برای بروزرسانی به پایین بکشید...';
         }
       }
 
@@ -7215,26 +7299,5 @@ Summary: ${srcSummary}`;
       fetchSharedNewsJson();
     })();
   </script>
-  <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/news-hub/sw.js', { scope: '/news-hub/' });
-    });
-  }
-</script>
-  <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/news-hub/sw.js', { scope: '/news-hub/' });
-    });
-  }
-</script>
-  <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/news-hub/sw.js', { scope: '/news-hub/' });
-    });
-  }
-</script>
 </body>
 </html>
