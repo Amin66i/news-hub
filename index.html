@@ -10,7 +10,7 @@
   <meta id="themeColorMeta" name="theme-color" content="#f2f4f8" />
   <link rel="apple-touch-icon" href="icon.jpg" />
   <link rel="icon" type="image/jpeg" href="icon.jpg" />
-  <title>My Feed | تحلیلگران، کریپتو، فاندامنتال و هوش مصنوعی</title>
+  <title>index</title>
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -1101,11 +1101,11 @@
       const CATEGORY_META = {
         crypto: {
           title: 'کریپتو — نبض بازار',
-          desc: 'اخبار فوری، زیرساخت شبکه‌های L1/L2، جریان ETFها، نهنگ‌ها و داده‌های On-Chain',
+          desc: 'اخبار فوری، زیرساخت شبکه‌های L1/L2، جریان ETFها، نهنگ‌ها و بازار مشتقات',
           accentGlow: 'rgba(245, 158, 11, 0.21)',
           dotClass: 'bg-amber-400 shadow-[0_0_10px_rgba(245,158,11,0.85)]',
           activeTabClass: 'bg-amber-500/20 text-amber-300 border border-amber-400/30',
-          quickFilters: ['All', 'Breaking', 'On-Chain', 'L1/L2', 'ETF & Flows', 'Whales', 'Derivatives', 'Regulation', 'Security', 'Stablecoins', 'Narratives', 'RWA']
+          quickFilters: ['All', 'Breaking', 'L1/L2', 'ETF & Flows', 'Whales', 'Derivatives', 'Regulation', 'Security', 'Stablecoins', 'Narratives', 'RWA']
         },
         analysts: {
           title: 'تحلیلگران (Analysts)',
@@ -3311,7 +3311,7 @@
           return 'Analysts';
         }
         if (category === 'crypto') {
-          const ordered = ['Security', 'ETF & Flows', 'Whales', 'Derivatives', 'Regulation', 'Stablecoins', 'RWA', 'On-Chain', 'L1/L2', 'Narratives'];
+          const ordered = ['Security', 'ETF & Flows', 'Whales', 'Derivatives', 'Regulation', 'Stablecoins', 'RWA', 'L1/L2', 'Narratives'];
           for (let i = 0; i < ordered.length; i++) {
             if (TOPIC_MATCHERS[ordered[i]].test(s)) return ordered[i];
           }
@@ -3343,6 +3343,18 @@
         return 1797400000000 - (fallbackIdx * 60000);
       }
 
+      function isOnchainItem(item) {
+        if (!item) return false;
+        const src = String(item.source || '').toLowerCase();
+        const tag = String(item.tag || '').toLowerCase();
+        const cat = String(item.category || '').toLowerCase();
+        const tab = String(item.tab || '').toLowerCase();
+        if (/glassnode|cryptoquant/i.test(src)) return true;
+        if (/on-?chain|آنچین/.test(cat) || /on-?chain|آنچین/.test(tab)) return true;
+        if (/\bon-?chain\b|آنچین/.test(tag)) return true;
+        return false;
+      }
+
       function getFilteredItems() {
         const q = state.searchQuery.trim().toLowerCase();
         const filtered = state.items
@@ -3350,6 +3362,12 @@
           .filter(({ item }) => {
             if (state.onlyBookmarks) {
               if (!state.bookmarks.has(item.id)) return false;
+            } else if (state.activeTab === 'crypto') {
+              // Strictly exclude all On-Chain / Glassnode / CryptoQuant items from Crypto tab
+              if (item.category !== 'crypto' || isOnchainItem(item)) return false;
+            } else if (state.activeTab === 'analysts') {
+              // Route all Analysts + all On-Chain / Glassnode / CryptoQuant items to Analysts tab
+              if (item.category !== 'analysts' && !isOnchainItem(item)) return false;
             } else {
               if (item.category !== state.activeTab) return false;
             }
@@ -6411,12 +6429,29 @@
               if (res.status !== 404) all404 = false;
               const errBody = await res.text().catch(() => '');
               lastErr = new Error(`HTTP ${res.status} (${shortModel})${errBody ? ': ' + errBody.slice(0, 120) : ''}`);
-              // Allow fallback on HTTP 400 only if thinkingConfig was sent; hard-fail on 401/403
-              if (res.status === 401 || res.status === 403) {
+              // Hard-fail only on auth/invalid API key errors; otherwise fall back safely
+              if (res.status === 401 || res.status === 403 || /API_KEY_INVALID|API key not valid/i.test(errBody)) {
                 throw lastErr;
               }
-              if (res.status === 400 && !/thinking/i.test(errBody)) {
-                throw lastErr;
+              if (res.status === 400) {
+                try {
+                  const basePayload = payloadBuilder(shortModel, i);
+                  const strippedPayload = { contents: basePayload.contents };
+                  if (basePayload.tools) strippedPayload.tools = basePayload.tools;
+                  const retryOpts = {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(strippedPayload)
+                  };
+                  const retryRes = timeoutMs > 0
+                    ? await fetchWithTimeout(endpoint, retryOpts, timeoutMs)
+                    : await fetch(endpoint, retryOpts);
+                  if (retryRes.ok) {
+                    const data = await retryRes.json();
+                    return { data, model: shortModel };
+                  }
+                } catch (_retryErr) {}
+                // Continue to next active model in chain
               }
             } catch (err) {
               if (err && err.name === 'AbortError') {
@@ -6428,7 +6463,7 @@
                 if (/HTTP (401|403)/.test(String((err && err.message) || ''))) {
                   throw err;
                 }
-                if (/HTTP 400/.test(String((err && err.message) || '')) && !/thinking/i.test(String((err && err.message) || ''))) {
+                if (/API_KEY_INVALID|API key not valid/i.test(String((err && err.message) || ''))) {
                   throw err;
                 }
               }
@@ -6533,21 +6568,18 @@ Summary: ${srcSummary}`;
           const resFast = await callGeminiModelChain(
             apiKey,
             (_shortModel, idx) => {
-              const cfg = {
-                responseMimeType: 'application/json',
-                temperature: 0.3,
-                maxOutputTokens: 900
+              const body = {
+                contents: [{ parts: [{ text: fastDeepPrompt }] }]
               };
-              // Request zero thinking budget on primary fast model; omit on fallback for full compatibility
               if (idx === 0) {
-                cfg.thinkingConfig = { thinkingBudget: 0 };
+                body.generationConfig = { temperature: 0.4, maxOutputTokens: 900 };
+              } else {
+                // Ultra-safe minimal fallback if first model returned HTTP 400
+                body.generationConfig = { temperature: 0.4, maxOutputTokens: 900 };
               }
-              return {
-                contents: [{ parts: [{ text: fastDeepPrompt }] }],
-                generationConfig: cfg
-              };
+              return body;
             },
-            { timeoutMs: 15000, maxModels: 2, preferredOrder: fastOrder }
+            { timeoutMs: 15000, maxModels: 3, preferredOrder: fastOrder }
           );
 
           const usedModel = resFast.model;
@@ -6637,7 +6669,7 @@ Summary: ${srcSummary}`;
               contents: [{ parts: [{ text: webDeepPrompt }] }],
               tools: [{ google_search: {} }],
               generationConfig: {
-                temperature: 0.3,
+                temperature: 0.4,
                 maxOutputTokens: 1200
               }
             }),
@@ -7901,8 +7933,15 @@ ${JSON.stringify(compactPayload)}`;
         const xfSeed = DEFAULT_ITEMS.find(it => it.id === 'an-xf-1');
         if (xfSeed) state.items.push(JSON.parse(JSON.stringify(xfSeed)));
       }
+      // Auto-move any cached On-Chain / Glassnode / CryptoQuant items from Crypto tab to Analysts tab
+      state.items.forEach(it => {
+        if (it && it.category === 'crypto' && isOnchainItem(it)) {
+          it.category = 'analysts';
+        }
+      });
       // Clean up HTML entities, refresh full date+time labels, and remove any cached duplicates on load
       state.items = deduplicateItems(state.items);
+      if (state.activeTab === 'crypto' && state.activeFilter === 'On-Chain') state.activeFilter = 'All';
       persistItems();
       renderAll();
       fetchCryptoWatchlist(false);
