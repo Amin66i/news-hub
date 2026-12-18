@@ -4218,6 +4218,35 @@
       }
       const RADAR_STABLES = new Set(['USDC','FDUSD','TUSD','USDP','DAI','EUR','BUSD','USDE','RLUSD','XUSD','USDT','WBTC','PAXG','AEUR','USTC','USDD','PYUSD','BFUSD','USD1','USDS']);
       const RADAR_LEVERAGED_RE = /^(BTC|ETH|BNB|ADA|SOL|XRP|DOT|LINK|LTC|EOS|TRX|BCH|UNI|AAVE|SUSHI|SXP|1INCH|FIL|XTZ|DOGE|MATIC|AVAX|NEAR|ATOM)(UP|DOWN|BULL|BEAR)$/;
+      const RADAR_LEVERAGED_SUFFIX_RE = /(3L|3S|5L|5S|2L|2S)$/;
+      const RADAR_LEVERAGED_ETFS = new Set([
+        'SOXL','SOXLB','SOXS','SOXSB','TQQQ','TQQQB','SQQQ','SQQQB',
+        'UPRO','UPROB','SPXU','SPXUB','SPXL','SPXLB','SDOW','SDOWB','UDOW','UDOWB',
+        'TNA','TNAB','TZA','TZAB','LABU','LABUB','LABD','LABDB',
+        'NVDL','NVDLB','NVDX','NVDS','TSLL','TSLLB','TSLQ','TSLQB',
+        'CONL','CONLB','MSTU','MSTUB','MSTZ','MSTZB','PLTU','PLTZ',
+        'UVXY','UVXYB','VXX','TMF','TMFB','TMV','TMVB',
+        'FNGU','FNGUB','FNGD','FNGDB','BOIL','KOLD','YINN','YANG',
+        'WEBL','WEBS','BULZ','BERZ','DPST','CURE','FAS','FAZ',
+        'TECL','TECS','KORU','NAIL','HIBL','HIBS','DFEN',
+        'ERX','ERY','GUSH','DRIP','NUGT','DUST','JNUG','JDST',
+        'AGQ','ZSL','UGL','GLL'
+      ]);
+      // Non-tech / commodity / index tokenized stocks & ETFs excluded from Market Radar (never blanket-exclude *B so BNB/ARB/SHIB/TRB/CKB stay safe!)
+      const RADAR_EXCLUDED_NON_TECH = new Set([
+        'SPYB','IVVB','GLDB','SLVB','QQQB','SMHB','ARKKB',
+        'DISB','JPMB','GSB','BRKBB','WMTB','KOB','PEPB','XOMB','CVXB'
+      ]);
+      function isRadarLeveragedSymbol(sym) {
+        if (!sym) return false;
+        const u = String(sym).toUpperCase();
+        return (
+          RADAR_LEVERAGED_RE.test(u) ||
+          RADAR_LEVERAGED_SUFFIX_RE.test(u) ||
+          RADAR_LEVERAGED_ETFS.has(u) ||
+          RADAR_EXCLUDED_NON_TECH.has(u)
+        );
+      }
       const RADAR_FILTER_META = [
         { key: 'gainers', label: 'بیشترین رشد' },
         { key: 'losers', label: 'بیشترین افت' },
@@ -4318,7 +4347,7 @@
               .filter(c =>
                 c.symbol.length >= 2 &&
                 !RADAR_STABLES.has(c.symbol) &&
-                !RADAR_LEVERAGED_RE.test(c.symbol) &&
+                !isRadarLeveragedSymbol(c.symbol) &&
                 Number.isFinite(c.price) && c.price > 0 &&
                 Number.isFinite(c.change24h) &&
                 Number.isFinite(c.quoteVolume) && c.quoteVolume >= 5000000
@@ -4353,6 +4382,7 @@
               .filter(c =>
                 c.symbol.length >= 2 &&
                 !RADAR_STABLES.has(c.symbol) &&
+                !isRadarLeveragedSymbol(c.symbol) &&
                 c.price > 0 &&
                 c.quoteVolume >= 5000000
               );
