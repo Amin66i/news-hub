@@ -164,11 +164,28 @@
       transform: translate3d(0, 0, 0);
       -webkit-transform: translate3d(0, 0, 0);
       will-change: transform, width;
-      transition: transform 0.36s cubic-bezier(0.32, 1.22, 0.64, 1), width 0.32s cubic-bezier(0.32, 1.22, 0.64, 1), opacity 0.18s ease;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), width 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .tab-active-pill.no-transition {
+      transition: none !important;
+    }
+    @keyframes tabIconBounce {
+      0% { transform: scale(0.92); }
+      55% { transform: scale(1.06); }
+      100% { transform: scale(1); }
     }
     .tab-btn {
       position: relative;
       z-index: 1;
+      background: transparent !important;
+      box-shadow: none !important;
+      transition: color 0.22s ease, opacity 0.22s ease, transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .tab-btn:active {
+      transform: scale(0.95);
+    }
+    .tab-btn.is-tab-active svg {
+      animation: tabIconBounce 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .tab-btn.is-tab-active {
       color: #F5F5F7 !important;
@@ -282,15 +299,23 @@
       direction: ltr;
     }
     .watchlist-card {
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(28px) saturate(135%);
-      -webkit-backdrop-filter: blur(28px) saturate(135%);
+      background: rgba(255, 255, 255, 0.065);
+      backdrop-filter: blur(14px) saturate(130%);
+      -webkit-backdrop-filter: blur(14px) saturate(130%);
       border: 1px solid rgba(255, 255, 255, 0.10);
       border-radius: 26px;
       padding: 10px 12px;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       font-feature-settings: "locl" 0;
-      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+      contain: layout paint style;
+      transform: translateZ(0);
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background 0.2s ease;
+    }
+    body.sheet-open #cryptoWatchlistSection .watchlist-card {
+      pointer-events: none;
+      will-change: auto;
+      backdrop-filter: blur(8px) saturate(120%);
+      -webkit-backdrop-filter: blur(8px) saturate(120%);
     }
     .watchlist-card:active { transform: scale(0.985); }
     .wl-symbol { color: #f8fafc; font-weight: 800; font-size: 13px; letter-spacing: -0.01em; line-height: 1.1; }
@@ -315,9 +340,9 @@
       opacity: 0.18 !important;
     }
     html[data-theme="light"] .watchlist-card {
-      background: rgba(255, 255, 255, 0.44);
-      backdrop-filter: blur(28px) saturate(138%);
-      -webkit-backdrop-filter: blur(28px) saturate(138%);
+      background: rgba(255, 255, 255, 0.48);
+      backdrop-filter: blur(14px) saturate(130%);
+      -webkit-backdrop-filter: blur(14px) saturate(130%);
       border: 1px solid rgba(255, 255, 255, 0.72);
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.80);
     }
@@ -705,13 +730,47 @@
     #feedContainer a[target="_blank"]:active {
       transform: scale(0.96);
     }
-    /* Fast, subtle tab content transition (~0.2s) */
-    @keyframes tabPanelEnter {
-      from { opacity: 0; transform: translate3d(0, 6px, 0); }
+    /* Native iOS Directional Tab Page Transition (Single GPU-only Layer) */
+    @keyframes tabSlideFromRight {
+      from { opacity: 0.2; transform: translate3d(26px, 0, 0) scale(0.985); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes tabSlideFromLeft {
+      from { opacity: 0.2; transform: translate3d(-26px, 0, 0) scale(0.985); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes filterStripBreath {
+      from { opacity: 0.35; transform: translate3d(0, -3px, 0); }
       to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
-    .tab-enter-anim {
-      animation: tabPanelEnter 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    .tab-enter-right {
+      will-change: transform, opacity;
+      animation: tabSlideFromRight 0.30s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .tab-enter-left {
+      will-change: transform, opacity;
+      animation: tabSlideFromLeft 0.30s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes wlSlideFromRight {
+      from { opacity: 0.25; transform: translate3d(20px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes wlSlideFromLeft {
+      from { opacity: 0.25; transform: translate3d(-20px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .wl-enter-right {
+      contain: paint;
+      will-change: transform, opacity;
+      animation: wlSlideFromRight 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .wl-enter-left {
+      contain: paint;
+      will-change: transform, opacity;
+      animation: wlSlideFromLeft 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .filter-strip-enter {
+      animation: filterStripBreath 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     @media (prefers-reduced-motion: reduce) {
       .source-popover,
@@ -720,7 +779,14 @@
       header button,
       #feedContainer button,
       #feedContainer a[target="_blank"],
-      .tab-enter-anim,
+      .tab-enter-right,
+      .tab-enter-left,
+      .wl-enter-right,
+      .wl-enter-left,
+      .filter-strip-enter,
+      .tab-btn,
+      .tab-btn.is-tab-active svg,
+      .tab-active-pill,
       .watchlist-card {
         animation: none !important;
         transition: none !important;
@@ -3795,19 +3861,31 @@
           });
         }
         updateWlChartModeIcon();
+        if (window._wlChartLoadTimer) {
+          clearTimeout(window._wlChartLoadTimer);
+          window._wlChartLoadTimer = null;
+        }
         wlChartSheet.style.transform = '';
         wlChartBackdrop.style.opacity = '';
+        if (wlChartLoading) wlChartLoading.classList.remove('hidden');
         requestAnimationFrame(() => {
           wlChartBackdrop.classList.add('open');
           wlChartSheet.classList.add('open');
-          requestAnimationFrame(() => {
-            syncBodyScrollLock();
-            loadWatchlistChartData(coin.id, '1D');
-          });
+          requestAnimationFrame(syncBodyScrollLock);
         });
+        window._wlChartLoadTimer = setTimeout(() => {
+          window._wlChartLoadTimer = null;
+          if (wlChartState.coinId === coin.id && wlChartSheet.classList.contains('open')) {
+            loadWatchlistChartData(coin.id, '1D');
+          }
+        }, 140);
       }
 
       function closeWatchlistChartSheet() {
+        if (window._wlChartLoadTimer) {
+          clearTimeout(window._wlChartLoadTimer);
+          window._wlChartLoadTimer = null;
+        }
         if (!wlChartSheet || !wlChartBackdrop) return;
         wlChartSheet.classList.remove('is-dragging');
         wlChartSheet.style.transform = '';
@@ -3944,6 +4022,11 @@
         if (!isWatchlistTab) return;
 
         const { coins, fetchedAt } = getWatchlistDisplayData();
+        const wlSig = `${fetchedAt || 0}|${watchlistLoading ? 1 : 0}|${coins.length}|${coins.map(c => `${c.id}:${c.price}:${c.change24h}`).join(',')}`;
+        if (host.dataset.wlSig === wlSig && host.querySelector('.watchlist-grid')) {
+          return;
+        }
+        host.dataset.wlSig = wlSig;
         const updatedStr = fetchedAt
           ? `آخرین بروزرسانی: ${formatFullPersianDateTime(new Date(fetchedAt).toISOString())}`
           : 'در انتظار دریافت قیمت زنده از CoinGecko...';
@@ -4954,7 +5037,8 @@
         watchlist: { bg: 'rgba(45, 212, 191, 0.20)', border: 'rgba(45, 212, 191, 0.34)' }
       };
 
-      function positionTabActivePill() {
+      let _tabPillReady = false;
+      function positionTabActivePill(instant = false) {
         if (!tabActivePill || !bottomTabBarEl) return;
         if (state.onlyBookmarks) {
           tabActivePill.style.opacity = '0';
@@ -4969,14 +5053,24 @@
         const btnRect = activeBtn.getBoundingClientRect();
         if (!btnRect.width) return;
         const offsetX = btnRect.left - barRect.left;
+        const shouldSnap = instant || !_tabPillReady;
+        if (shouldSnap) tabActivePill.classList.add('no-transition');
         tabActivePill.style.width = `${btnRect.width}px`;
         tabActivePill.style.transform = `translate3d(${offsetX}px, 0, 0)`;
         tabActivePill.style.backgroundColor = '';
         tabActivePill.style.borderColor = '';
         tabActivePill.style.opacity = '1';
+        if (shouldSnap) {
+          void tabActivePill.offsetWidth;
+          tabActivePill.classList.remove('no-transition');
+          _tabPillReady = true;
+        }
       }
       window.addEventListener('resize', () => {
-        requestAnimationFrame(positionTabActivePill);
+        requestAnimationFrame(() => positionTabActivePill(true));
+      });
+      window.addEventListener('orientationchange', () => {
+        setTimeout(() => requestAnimationFrame(() => positionTabActivePill(true)), 80);
       });
 
 
@@ -6543,6 +6637,7 @@
         if (anyOpen && !_isBodyScrollLocked) {
           _savedBodyScrollY = window.scrollY || window.pageYOffset || 0;
           _isBodyScrollLocked = true;
+          document.body.classList.add('sheet-open');
           document.body.style.position = 'fixed';
           document.body.style.top = `-${_savedBodyScrollY}px`;
           document.body.style.left = '0';
@@ -6551,6 +6646,7 @@
           document.body.style.overflow = 'hidden';
         } else if (!anyOpen && _isBodyScrollLocked) {
           _isBodyScrollLocked = false;
+          document.body.classList.remove('sheet-open');
           document.body.style.position = '';
           document.body.style.top = '';
           document.body.style.left = '';
@@ -6633,19 +6729,56 @@
       }});
 
       // --- Event Listeners ---
+      const TAB_ORDER = ['crypto', 'analysts', 'fundamental', 'ai', 'watchlist'];
       tabButtons.forEach(btn => {
         btn.addEventListener('click', () => {
+          const prevTab = state.activeTab;
+          const nextTab = btn.dataset.tab;
+          if (!nextTab) return;
+          if (!state.onlyBookmarks && prevTab === nextTab) {
+            window.scrollTo(0, 0);
+            return;
+          }
+          const prevBtn = bottomTabBarEl ? bottomTabBarEl.querySelector(`.tab-btn[data-tab="${prevTab}"]`) : null;
+          const prevLeft = prevBtn ? prevBtn.getBoundingClientRect().left : TAB_ORDER.indexOf(prevTab);
+          const nextLeft = btn.getBoundingClientRect().left;
+          const slideClass = (nextLeft < prevLeft) ? 'tab-enter-left' : 'tab-enter-right';
+
           state.onlyBookmarks = false;
-          state.activeTab = btn.dataset.tab;
+          state.activeTab = nextTab;
           state.activeFilter = 'All';
           state.activeSource = 'all';
-          renderAll();
-          if (feedContainer) {
-            feedContainer.classList.remove('tab-enter-anim');
-            void feedContainer.offsetWidth;
-            feedContainer.classList.add('tab-enter-anim');
-          }
           state.activeOnchainMetric = 'all';
+
+          window.scrollTo(0, 0);
+          renderAll();
+
+          const activePanel = nextTab === 'watchlist'
+            ? document.getElementById('cryptoWatchlistSection')
+            : feedContainer;
+          const qFilterRow = document.getElementById('quickFilterRow');
+          const sFilterWrap = document.getElementById('sourceFilterRowWrap');
+
+          const wlPanel = document.getElementById('cryptoWatchlistSection');
+          [feedContainer, wlPanel].forEach(el => {
+            if (el) el.classList.remove('tab-enter-left', 'tab-enter-right', 'wl-enter-left', 'wl-enter-right');
+          });
+          [qFilterRow, sFilterWrap].forEach(el => {
+            if (el) el.classList.remove('filter-strip-enter');
+          });
+
+          const appliedSlide = (nextTab === 'watchlist')
+            ? (slideClass === 'tab-enter-left' ? 'wl-enter-left' : 'wl-enter-right')
+            : slideClass;
+
+          requestAnimationFrame(() => {
+            if (activePanel) activePanel.classList.add(appliedSlide);
+            if (qFilterRow) qFilterRow.classList.add('filter-strip-enter');
+            if (sFilterWrap && !sFilterWrap.classList.contains('hidden')) {
+              sFilterWrap.classList.add('filter-strip-enter');
+            }
+          });
+
           if (state.activeTab === 'watchlist') {
             fetchCryptoWatchlist(false);
           } else if (state.activeTab === 'fundamental') {
@@ -6653,7 +6786,6 @@
           } else if (state.activeTab === 'analysts') {
             fetchLiveOnchainStats(false);
           }
-          window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
 
