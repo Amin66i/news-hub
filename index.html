@@ -3909,11 +3909,65 @@
         }
       }
 
+      function stripAtMentions(raw) {
+        if (!raw || typeof raw !== 'string') return raw || '';
+        // Strip leading @ before account handles while preserving emails (user@example.com) and URLs
+        return raw.replace(/(^|[\s(«"'،؛:.!?])@([A-Za-z0-9_]+)/g, '$1$2');
+      }
+
+      function stripTickerDollarSigns(raw) {
+        if (!raw || typeof raw !== 'string') return raw || '';
+        // Strip $ before Latin ticker symbols ($PEPE -> PEPE, $BTC -> BTC), preserve real dollar amounts ($1.44M, $86–$88)
+        return raw.replace(/\$(?=[A-Za-z]{2,10}\b)/g, '');
+      }
+
+      function normalizeHexAddressesInText(raw) {
+        if (!raw || typeof raw !== 'string') return raw || '';
+        const faToEn = s => s.replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+        let s = raw.replace(/[0۰]x[0-9۰-۹A-Fa-f]{3,}/gi, m => faToEn(m));
+        s = s.replace(/(^|[^A-Za-z0-9])x([0-9A-Fa-f]{3,})[0۰](?=$|[^A-Za-z0-9])/g, '$10x$2');
+        return s;
+      }
+
+      function formatTweetBodyWithLinks(rawText, isPersianBody) {
+        const text = String(rawText || '');
+        const urlRe = /(https?:\/\/[^\s<>"')]+)/gi;
+        let out = '';
+        let last = 0;
+        let m;
+        while ((m = urlRe.exec(text)) !== null) {
+          if (m.index > last) {
+            const seg = stripAtMentions(text.slice(last, m.index));
+            out += isPersianBody ? formatBidi(seg) : escapeHtml(seg);
+          }
+          const rawUrl = m[1];
+          let safeHref = rawUrl;
+          try { safeHref = sanitizeWebUrl(rawUrl); } catch (_e) {}
+          let display = rawUrl.replace(/^https?:\/\/(?:www\.)?/i, '');
+          try {
+            const u = new URL(rawUrl);
+            const pathParts = u.pathname.split('/').filter(Boolean);
+            if (display.length > 34) {
+              const firstSeg = pathParts[0] ? '/' + pathParts[0] : '';
+              display = `${u.hostname.replace(/^www\./i, '')}${firstSeg}/…`;
+            }
+          } catch (_e2) {
+            if (display.length > 34) display = display.slice(0, 31) + '…';
+          }
+          out += `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline inline-block max-w-full align-bottom" dir="ltr" style="unicode-bidi:isolate;overflow-wrap:anywhere;word-break:break-all;">${escapeHtml(display)} ↗</a>`;
+          last = urlRe.lastIndex;
+        }
+        if (last < text.length) {
+          const tail = stripAtMentions(text.slice(last));
+          out += isPersianBody ? formatBidi(tail) : escapeHtml(tail);
+        }
+        return out;
+      }
+
       function formatBidi(str) {
-        const decoded = decodeHtmlEntities(str);
-        // Match Latin words/phrases (including &, +, /, apostrophes like Meta's, tickers $BTC, @handles, L1/L2, Web3, EIP-4844)
-        // on decoded text BEFORE escapeHtml so HTML entities like &amp; or &#39; are never split or double-escaped.
-        const ltrRe = /(@[A-Za-z0-9_]+|\$[A-Za-z0-9.,/-]+|[A-Za-z][A-Za-z0-9._/'’‘+-]*(?:(?:\s*(?:&|\+|\/)\s*|\s+)[A-Za-z0-9][A-Za-z0-9._/'’‘+-]*)*)/g;
+        const decoded = stripTickerDollarSigns(stripAtMentions(normalizeHexAddressesInText(decodeHtmlEntities(str))));
+        // Isolate URLs, 0x hex addresses, #hashtags, $tickers, $amounts, and Latin phrases inside true <bdi dir="ltr">
+        const ltrRe = /(https?:\/\/[^\s<>"'()]+|0x[0-9A-Fa-f]{3,}|#[A-Za-z0-9_]+|\$[A-Za-z][A-Za-z0-9._/-]*|\$[0-9][0-9.,]*(?:[–—-]\$?[0-9.,]+)?|[A-Za-z][A-Za-z0-9._/'’‘+-]*(?:(?:\s*(?:&|\+|\/)\s*|\s+)[A-Za-z0-9][A-Za-z0-9._/'’‘+-]*)*)/g;
         let result = '';
         let lastIndex = 0;
         let match;
@@ -3921,7 +3975,14 @@
           if (match.index > lastIndex) {
             result += escapeHtml(decoded.slice(lastIndex, match.index));
           }
-          result += `<span class="ltr-phrase" dir="ltr" lang="en">${escapeHtml(match[0])}</span>`;
+          const tok = match[0];
+          if (/^https?:\/\//i.test(tok)) {
+            let shortUrl = tok.replace(/^https?:\/\/(?:www\.)?/i, '');
+            if (shortUrl.length > 34) shortUrl = shortUrl.slice(0, 31) + '…';
+            result += `<bdi dir="ltr" class="ltr-phrase" lang="en" style="unicode-bidi:isolate;overflow-wrap:anywhere;">${escapeHtml(shortUrl)}</bdi>`;
+          } else {
+            result += `<bdi dir="ltr" class="ltr-phrase" lang="en" style="unicode-bidi:isolate;">${escapeHtml(tok)}</bdi>`;
+          }
           lastIndex = ltrRe.lastIndex;
         }
         if (lastIndex < decoded.length) {
@@ -7019,18 +7080,7 @@
           return;
         }
 
-        const noiseBannerHtml = (!state.onlyBookmarks && state.activeTab === 'analysts' && _filterAnalystNoiseEnabled && _lastFilteredNoiseCount > 0)
-          ? `<div class="col-span-full flex justify-center mb-1">
-               <button type="button" id="toggleFilteredNoiseBtn" class="ios-press inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/[0.06] hover:bg-white/[0.11] border border-white/12 text-slate-300 transition-colors">
-                 <span>${_showFilteredAnalystNoise
-                   ? `در حال نمایش ${toPersianDigits(_lastFilteredNoiseCount)} توییت شخصی/غیرمرتبط`
-                   : `${toPersianDigits(_lastFilteredNoiseCount)} توییت شخصی/غیرمرتبط پنهان شد`}</span>
-                 <span class="opacity-45">•</span>
-                 <span class="text-sky-300 font-bold">${_showFilteredAnalystNoise ? 'پنهان کردن' : 'نمایش'}</span>
-               </button>
-             </div>`
-          : '';
-        feedContainer.innerHTML = noiseBannerHtml + list.map(item => {
+        feedContainer.innerHTML = list.map(item => {
           const isBookmarked = state.bookmarks.has(item.id);
           const isExpanded = state.expandedIds.has(item.id);
           const hasOriginal = Boolean(item.originalTitle);
@@ -7118,7 +7168,7 @@
                                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                               </svg>
                             </span>
-                            <span class="text-xs font-bold text-slate-200 ltr-inline truncate">${escapeHtml(tw.handle)}</span>
+                            <span class="text-xs font-bold text-slate-200 ltr-inline truncate">${escapeHtml(String(tw.handle || "").replace(/^@+/, ""))}</span>
                             <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-white/10 text-slate-400">پست X</span>
                           </div>
                           <a href="${escapeHtml(tw.url)}" data-track-view="${escapeHtml(item.id)}" target="_blank" rel="noopener noreferrer" class="ios-press px-2.5 py-1 rounded-full bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/35 text-sky-300 text-[10px] font-bold whitespace-nowrap shrink-0">
@@ -7893,14 +7943,6 @@
           }
         });
       }
-      document.addEventListener('click', (e) => {
-        const btn = e.target && e.target.closest ? e.target.closest('#toggleFilteredNoiseBtn') : null;
-        if (btn) {
-          _showFilteredAnalystNoise = !_showFilteredAnalystNoise;
-          renderFeed();
-        }
-      });
-
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && glossarySheet && glossarySheet.classList.contains('open')) {
           closeOnchainGlossary();
@@ -8037,7 +8079,7 @@
           : `<span class="text-[10.5px] text-slate-400">${onchainLoading ? 'در حال دریافت...' : 'در دسترس نیست'}</span>`;
 
         const feesValHtml = fees
-          ? `<span class="text-xs font-extrabold text-sky-300 ltr-inline">${escapeHtml(String(fees.fastest))} sat/vB</span> <span class="text-[10px] text-slate-400 ltr-inline">(۳۰m: ${escapeHtml(String(fees.halfHour))})</span>`
+          ? `<bdi dir="ltr" class="text-xs font-extrabold text-sky-300" style="unicode-bidi:isolate;">${escapeHtml(String(fees.fastest))} sat/vB</bdi> <bdi dir="ltr" class="text-[10px] text-slate-400" style="unicode-bidi:isolate;">(30m: ${escapeHtml(String(fees.halfHour))})</bdi>`
           : `<span class="text-[10.5px] text-slate-400">${onchainLoading ? 'در حال دریافت...' : 'نامشخص'}</span>`;
 
         const onchainItems = state.items.filter(it =>
@@ -9475,7 +9517,7 @@
                       <path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/>
                     </svg>
                   </div>
-                  <div class="text-[10px] text-slate-400 ltr-inline truncate mt-0.5">${escapeHtml(twData.handle)}</div>
+                  <div class="text-[10px] text-slate-400 ltr-inline truncate mt-0.5">${escapeHtml(String(twData.handle || "").replace(/^@+/, ""))}</div>
                 </div>
               </div>
               <a href="${escapeHtml(twData.url)}" data-track-view="${escapeHtml(cardId)}" target="_blank" rel="noopener noreferrer" class="ios-press px-2.5 py-1 rounded-full bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-300 text-[10px] font-bold whitespace-nowrap shrink-0">
@@ -9484,7 +9526,7 @@
             </div>
 
             ${twData.text ? `
-              <p class="text-xs sm:text-[13px] text-slate-200/95 leading-relaxed whitespace-pre-line ${isPersianBody ? 'text-right' : 'text-left'}" dir="${isPersianBody ? 'rtl' : 'ltr'}" style="unicode-bidi: isolate;">${isPersianBody ? formatBidi(twData.text) : escapeHtml(twData.text)}</p>
+              <p class="text-xs sm:text-[13px] text-slate-200/95 leading-relaxed whitespace-pre-line ${isPersianBody ? 'text-right' : 'text-left'}" dir="${isPersianBody ? 'rtl' : 'ltr'}" style="unicode-bidi: isolate; overflow-wrap: anywhere; word-break: break-word; min-width: 0;">${formatTweetBodyWithLinks(twData.text, isPersianBody)}</p>
             ` : ''}
 
             ${photosHtml}
@@ -9828,7 +9870,7 @@
 Translate this English news item from ${sourceName} with FULL technical accuracy (never shallow or wrong), using short, crystal-clear, natural, respectful sentences with zero stiff/robotic phrasing — so even a newcomer grasps the exact point on the very first read.
 
 ABSOLUTE RULE — PROPER NOUN PRESERVATION (NO translation, NO Persian transliteration):
-- Keep ALL company names, exchanges, brands, protocols, products, people, crypto tickers, and acronyms verbatim in English/Latin inside the Persian sentence:
+- Keep ALL company names, exchanges, brands, protocols, products, people, crypto tickers (WITHOUT leading $ sign, e.g. PEPE, BTC, ETH, SOL — never $PEPE/$BTC), and acronyms verbatim in English/Latin inside the Persian sentence:
   e.g. Bullish, Equiniti, Waymo, Coinbase, Binance, BlackRock, Nvidia, OpenAI, Anthropic, CryptoSlate, CoinDesk, The Block, Circle, Ripple, Meta, Apple, Block, Microsoft, Google, Tesla, SEC, ETF, Fed, DeFi, RWA, AI, CPI, FOMC, BTC, ETH, SOL, @handles.
 - NEVER semantically translate brand/company names (e.g. NEVER "Bullish" -> «صمیمی» or «صعودی» when it is the exchange name; NEVER "Circle" -> «دایره», "Ripple" -> «موج», "Meta" -> «فراداده», "Apple" -> «سیب», "Block" -> «بلوک», "Lighter" -> «فندک»).
 - NEVER transliterate foreign proper nouns into Persian script (e.g. NEVER «اکوینیتی» for Equiniti, NEVER «وایمو» for Waymo, NEVER «کریپتواسلیت» for CryptoSlate).
@@ -10137,7 +10179,7 @@ Summary: ${srcSummary}`;
       const PERSIAN_DUP_ALLOWLIST = new Set(['کم', 'تند', 'هی', 'دم', 'خرد', 'تک', 'آرام', 'جدا', 'دور', 'ریز', 'نرم', 'پشت', 'یواش']);
       function sanitizePersianTranslation(raw) {
         if (!raw || typeof raw !== 'string') return raw || '';
-        let s = raw;
+        let s = stripTickerDollarSigns(stripAtMentions(normalizeHexAddressesInText(raw)));
         // Fix common crypto translation typos (e.g. مایلر -> ماینر)
         s = s
           .replace(/مایلرهای/g, 'ماینرهای')
@@ -10179,7 +10221,7 @@ Summary: ${srcSummary}`;
 تمام ${compactPayload.length} خبر انگلیسی زیر را با دقت کامل تخصصی (بدون سطحی‌نگری یا اشتباه مفهومی) و در عین حال با جملات کوتاه، خودمانی‌محترمانه، کاملاً قابل‌فهم و بدون ساختارهای پیچیده/خشک ترجمه‌زده (مثلاً به‌جای «تصادف‌های جرحی» بنویس «تصادف‌های همراه با مصدومیت») ترجمه کن تا حتی یک تازه‌کار با یک بار خواندن دقیقاً اصل ماجرا را بفهمد.
 
 قانون مطلق قفل کردن اسامی خاص (بسیار حیاتی):
-- **هرگز** نام شرکت‌ها، صرافی‌ها، برندها، پروتکل‌ها، محصولات، افراد، tickerها و اختصارهای تخصصی را نه ترجمه معنایی کن و نه به فارسی آوانویسی کن! همه باید **عیناً به انگلیسی/لاتین** داخل جمله فارسی روان باقی بمانند.
+- **هرگز** نام شرکت‌ها، صرافی‌ها، برندها، پروتکل‌ها، محصولات، افراد، tickerها (بدون علامت $، فقط اسم لاتین مثل PEPE، BTC، ETH، SOL و بدون @ قبل از نام اکانت) و اختصارهای تخصصی را نه ترجمه معنایی کن و نه به فارسی آوانویسی کن! همه باید **عیناً به انگلیسی/لاتین** داخل جمله فارسی روان باقی بمانند.
 - نمونه‌هایی که باید دقیقاً انگلیسی بمانند: Bullish, Equiniti, Waymo, Coinbase, Binance, BlackRock, Nvidia, OpenAI, Anthropic, CoinDesk, CryptoSlate, The Block, Circle, Ripple, Meta, Apple, Block, Microsoft, Google, Tesla, SEC, ETF, Fed, DeFi, RWA, AI, CPI, FOMC, ECB, BoE, BoJ, EU, FBI, BTC, ETH, SOL, stETH, wstETH و @handleها.
 - اشتباهات ممنوع:
   - Bullish (نام صرافی/شرکت) هرگز نباید «صمیمی» یا «صعودی» یا «گاوی» ترجمه شود → فقط **Bullish**!
