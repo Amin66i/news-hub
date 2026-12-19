@@ -6178,17 +6178,23 @@
 
       const ANALYST_TOPIC_SIGNAL_RE = /\b(btc|bitcoin|eth|ethereum|sol|solana|xrp|bnb|ada|avax|doge|link|dot|arb|op|ton|trx|sui|ltc|usdt|usdc|crypto|altcoin|alt|token|coin|defi|nft|web3|blockchain|on-?chain|mvrv|sopr|nupl|nvt|cdd|cvd|tvl|ssr|whale|exchange|binance|coinbase|kraken|okx|bybit|bitget|bullish|equiniti|blackrock|grayscale|fidelity|microstrategy|mstr|fed|fomc|ecb|boe|boj|sec|cftc|doj|etf|cpi|pce|nfp|gdp|pmi|dxy|inflation|disinflation|stagflation|deflation|rate\s*cut|rate\s*hike|interest\s*rate|yield|bond|treasury|recession|liquidity|qe|qt|hawkish|dovish|market|price|chart|candle|support|resistance|breakout|breakdown|rally|dump|crash|correction|drawdown|ath|liq(?:uidation)?|funding|open\s*interest|\boi\b|short|long|squeeze|leverage|spot|futures|order\s*book|bull|bear|macro|stock|equity|nasdaq|s&p|sp500|dow|nvidia|nvda|apple|aapl|microsoft|msft|google|googl|meta|tesla|tsla|amazon|amzn|openai|anthropic|ai|llm|gpu|tpu|asic|capex|earnings|ipo|tariff|sanction|dollar|gold|silver|oil|brent|wti|halving|staking|miner|mining|hash\s*rate|difficulty|gas\s*fee)\b|\$[a-zA-Z]{2,6}|\$\d|\d+(?:\.\d+)?%|بیت[\s‌]?کوین|اتریوم|سولانا|کریپتو|رمزارز|بازار|قیمت|نمودار|چارت|حمایت|مقاومت|صعودی|نزولی|فدرال|تورم|نرخ\s*بهره|نقدینگی|نهنگ|آن[\s‌]?چین|لیکویید|دلار|طلا|نفت|سهام|هوش\s*مصنوعی|تراشه|صندوق|صرافی|ماینر|استخراج|آلت[\s‌]?کوین|فاندینگ|استیکینگ|هاوینگ|تکنیکال|فاندامنتال/i;
 
-      const ANALYST_NOISE_RE = /\b(vacation|holiday|holidays|beach|flight|airport|hotel|resort|trip\b|traveling|travelling|weekend\s*vibe|out\s*of\s*office|happy\s*birthday|hbd|birthday|wedding|married|anniversary|new\s*baby|family\s*dinner|dinner\s*with|lunch\s*with|gym|workout|leg\s*day|my\s*dog|puppy|my\s*cat|kitten|breakfast|coffee\s*time|latte|netflix|soccer\s*match|football\s*match|giveaway|airdrop\s*scam|referral\s*(?:code|link)|promo\s*code|follow\s*me|like\s*(?:&|and)\s*rt|retweet\s*to\s*win|dm\s*for\s*promo|join\s*my\s*(?:telegram|discord)|thanks\s*for\s*[\d.,kKmM]+\s*followers)\b|تعطیلات|سفر\s*تفریحی|ساحل|پرواز|هتل|تولد|عروسی|باشگاه|قهوه\s*صبح/i;
+      const ANALYST_NOISE_RE = /\b(good\s*morning|good\s*afternoon|good\s*evening|good\s*night|hello\s+from|greetings\s+from|gm+|gn+|happy\s+(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekend|new\s*year|holidays?|birthday)|enjoy\s+your|have\s+a\s+(?:great|good|wonderful|nice)|beautiful\s+(?:morning|day|evening|view|place|sunset|sunrise)|sunny|peninsula|island|mountain|ocean|lake|beach|river|park|hiking|sunset|sunrise|vacation|holiday|holidays|flight|airport|hotel|resort|trip\b|traveling|travelling|weekend\s*vibe|days\s*off|time\s*off|out\s*of\s*office|heading\s+to|arrived\s+in|just\s+landed|off\s+to|back\s+home|cheers|hbd|birthday|wedding|married|anniversary|new\s*baby|family\s*dinner|dinner\s*with|lunch\s*with|breakfast|lunch|dinner|gym|workout|leg\s*day|my\s*dog|puppy|my\s*cat|kitten|coffee\s*time|latte|netflix|soccer\s*match|football\s*match|giveaway|airdrop\s*scam|referral\s*(?:code|link)|promo\s*code|follow\s*me|like\s*(?:&|and)\s*rt|retweet\s*to\s*win|dm\s*for\s*promo|join\s*my\s*(?:telegram|discord)|thanks\s*for\s*[\d.,kKmM]+\s*followers)\b|تعطیلات|سفر\s*تفریحی|ساحل|پرواز|هتل|تولد|عروسی|باشگاه|قهوه\s*صبح|صبح\s*بخیر|شب\s*بخیر/i;
 
-      const ANALYST_GREETING_ONLY_RE = /^\s*(gm+|gn+|good\s*morning|good\s*night|happy\s*(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekend|friday)|have\s*a\s*great\s*weekend|enjoy\s*your\s*weekend)[\s!.\uFE0F\u200D\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]*$/iu;
+      const ANALYST_GREETING_ONLY_RE = /^\s*(gm+|gn+|good\s*morning|good\s*afternoon|good\s*evening|good\s*night|happy\s*(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|weekend|new\s*year|holidays?)|have\s*a\s*(?:great|good|wonderful|nice)\s+\w+|enjoy\s*your\s+\w+)[\s!,.;:\-\uFE0F\u200D\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]*/iu;
 
       function isLikelyOffTopicAnalystPost(item) {
         if (!item) return false;
+        const primary = String(item.originalTitle || item.title || '').trim();
         const text = `${item.originalTitle || ''} ${item.originalSummary || ''} ${item.title || ''} ${item.summary || ''}`.trim();
         if (!text) return false;
+        // Golden protection: ANY real market, crypto, macro, on-chain, tech/AI, or financial signal keeps the post
         if (ANALYST_TOPIC_SIGNAL_RE.test(text)) return false;
-        if (ANALYST_GREETING_ONLY_RE.test(item.originalTitle || item.title || '')) return true;
-        return ANALYST_NOISE_RE.test(text);
+        if (ANALYST_NOISE_RE.test(text)) return true;
+        if (ANALYST_GREETING_ONLY_RE.test(primary)) return true;
+        // Golden rule: short tweet (<=140 chars after stripping URLs/handles) with zero market/topic signal is noise
+        const stripped = primary.replace(/https?:\/\/\S+/gi, '').replace(/@[A-Za-z0-9_]+/g, '').replace(/\s+/g, ' ').trim();
+        if (stripped.length > 0 && stripped.length <= 140) return true;
+        return false;
       }
 
       function isAnalystPostOffTopic(item) {
@@ -6382,7 +6388,7 @@
 
 
       function stripVisualAt(val) {
-        return String(val || '').replace(/^@+/, '').trim();
+        return stripAtMentions(String(val || '')).replace(/^@+/, '').trim();
       }
       function isTwitterSourceName(src, item) {
         const s = String(src || '').trim();
