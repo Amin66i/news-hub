@@ -1670,6 +1670,300 @@
         }
       }
     }
+
+    /* --- 4-Tab Comprehensive Encyclopedia (On-Chain / Crypto / Macro / AI) --- */
+    .enc-controls {
+      padding: 10px 16px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+    html[data-theme="light"] .enc-controls {
+      border-bottom-color: rgba(15, 23, 42, 0.08);
+    }
+    .enc-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .enc-search-icon {
+      position: absolute;
+      right: 12px;
+      width: 15px;
+      height: 15px;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+    .enc-search-input {
+      width: 100%;
+      height: 38px;
+      border-radius: 14px;
+      padding: 0 36px 0 34px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #F5F5F7;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      outline: none;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .enc-search-input::placeholder {
+      color: rgba(203, 213, 225, 0.6);
+      font-weight: 500;
+    }
+    .enc-search-input:focus {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(255, 255, 255, 0.11);
+    }
+    html[data-theme="light"] .enc-search-input {
+      color: #0F172A;
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+    html[data-theme="light"] .enc-search-input::placeholder {
+      color: #64748B;
+    }
+    html[data-theme="light"] .enc-search-input:focus {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(2, 132, 199, 0.45);
+    }
+    .enc-search-clear {
+      position: absolute;
+      left: 8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      cursor: pointer;
+    }
+    .enc-search-clear.hidden { display: none; }
+    html[data-theme="light"] .enc-search-clear {
+      color: #334155;
+      background: rgba(15, 23, 42, 0.08);
+    }
+    .enc-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 1px;
+    }
+    .enc-tabs::-webkit-scrollbar { display: none; }
+    .enc-tab-btn {
+      flex: 0 0 auto;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      transition: transform 0.16s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .enc-tab-btn.is-active {
+      color: #FFFFFF;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.34), rgba(56, 189, 248, 0.18));
+      border-color: rgba(56, 189, 248, 0.50);
+    }
+    .enc-tab-count {
+      font-size: 9.5px;
+      opacity: 0.72;
+      font-weight: 700;
+    }
+    html[data-theme="light"] .enc-tab-btn {
+      color: #334155;
+      background: rgba(255, 255, 255, 0.62);
+      border-color: rgba(15, 23, 42, 0.09);
+    }
+    html[data-theme="light"] .enc-tab-btn.is-active {
+      color: #FFFFFF;
+      background: #0F172A;
+      border-color: #0F172A;
+    }
+    .enc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 768px) {
+      .glossary-sheet {
+        max-width: 840px !important;
+      }
+      .enc-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .enc-tab-btn:hover {
+        transform: translateY(-1px);
+      }
+    }
+    .enc-card {
+      border-radius: 16px;
+      padding: 12px 13px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    html[data-theme="light"] .enc-card {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(15, 23, 42, 0.09);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .enc-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .enc-term-en {
+      font-size: 13px;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.3;
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+    }
+    html[data-theme="light"] .enc-term-en {
+      color: #0F172A;
+    }
+    .enc-term-fa {
+      font-size: 11px;
+      font-weight: 700;
+      color: #7dd3fc;
+      margin-top: 2px;
+    }
+    html[data-theme="light"] .enc-term-fa {
+      color: #0369A1;
+    }
+    .enc-cat-pill {
+      flex-shrink: 0;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    html[data-theme="light"] .enc-cat-pill {
+      background: rgba(15, 23, 42, 0.06);
+      border-color: rgba(15, 23, 42, 0.09);
+      color: #475569;
+    }
+    .enc-def {
+      font-size: 12px;
+      line-height: 1.65;
+      color: rgba(241, 245, 249, 0.92);
+    }
+    html[data-theme="light"] .enc-def {
+      color: #1E293B;
+    }
+    .enc-impact {
+      font-size: 11px;
+      line-height: 1.5;
+      font-weight: 600;
+      padding: 6px 9px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+    }
+    .enc-impact--bull {
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.10);
+      border-color: rgba(16, 185, 129, 0.24);
+    }
+    .enc-impact--bear {
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.10);
+      border-color: rgba(244, 63, 94, 0.24);
+    }
+    .enc-impact--neutral {
+      color: #cbd5e1;
+      background: rgba(148, 163, 184, 0.10);
+      border-color: rgba(148, 163, 184, 0.22);
+    }
+    .enc-impact--warn {
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.10);
+      border-color: rgba(245, 158, 11, 0.24);
+    }
+    html[data-theme="light"] .enc-impact--bull { color: #047857; background: rgba(16, 185, 129, 0.10); }
+    html[data-theme="light"] .enc-impact--bear { color: #BE123C; background: rgba(244, 63, 94, 0.09); }
+    html[data-theme="light"] .enc-impact--neutral { color: #334155; background: rgba(15, 23, 42, 0.05); }
+    html[data-theme="light"] .enc-impact--warn { color: #B45309; background: rgba(245, 158, 11, 0.11); }
+    .enc-deep-btn {
+      align-self: flex-start;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.10);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 999px;
+      padding: 3px 10px;
+      cursor: pointer;
+    }
+    html[data-theme="light"] .enc-deep-btn {
+      color: #0369A1;
+      background: rgba(2, 132, 199, 0.09);
+      border-color: rgba(2, 132, 199, 0.24);
+    }
+    .enc-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+    .dmenu-enc-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 2px 6px 4px;
+    }
+    .dmenu-enc-chip {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .dmenu-enc-chip:hover {
+      background: rgba(56, 189, 248, 0.20);
+      color: #FFFFFF;
+    }
+    html[data-theme="light"] .dmenu-enc-chip {
+      color: #334155;
+      background: rgba(15, 23, 42, 0.05);
+      border-color: rgba(15, 23, 42, 0.10);
+    }
+    html[data-theme="light"] .dmenu-enc-chip:hover {
+      background: rgba(2, 132, 199, 0.14);
+      color: #0F172A;
+    }
   </style>
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
@@ -7217,12 +7511,251 @@
         syncBodyScrollLock();
       }
 
+
+      const ENCYCLOPEDIA_TABS = [
+        { key: 'onchain', label: 'آن‌چین' },
+        { key: 'crypto', label: 'کریپتو' },
+        { key: 'macro', label: 'اقتصاد کلان' },
+        { key: 'ai', label: 'هوش مصنوعی (AI)' }
+      ];
+      const ENCYCLOPEDIA_TAB_LABELS = { onchain: 'آن‌چین', crypto: 'کریپتو', macro: 'اقتصاد کلان', ai: 'هوش مصنوعی' };
+
+      const ENCYCLOPEDIA_DATA = {
+        onchain: [
+          { term: 'MVRV', fa: 'نسبت ارزش بازار به ارزش واقعی', def: 'نشان می‌دهد کل بازار نسبت به میانگین قیمت خرید هولدرها چقدر در سود یا زیان است.', impact: 'معمولاً عدد بالا یعنی بازار داغ و ریسک اصلاح؛ عدد نزدیک ۱ یا پایین یعنی ناحیه کم‌ریسک و جذاب.', tone: 'warn', deepKey: 'mvrv' },
+          { term: 'SOPR', fa: 'نسبت سود خروجی خرج‌شده', def: 'می‌سنجد کوین‌هایی که همین امروز جابه‌جا یا فروخته شده‌اند، در سود بوده‌اند یا در ضرر.', impact: 'بالای ۱ یعنی فروش در سود؛ پایین‌تر از ۱ یعنی فروش در ضرر و گاهی نشانه کف قیمتی.', tone: 'neutral', deepKey: 'sopr' },
+          { term: 'NUPL', fa: 'سود و زیان تحقق‌نیافته خالص', def: 'چقدر از سود کل شبکه هنوز روی کاغذ است و نقد نشده؛ دماسنج حس‌و‌حال کل سرمایه‌گذاران است.', impact: 'در طمع بالا ریسک ریزش زیاد می‌شود؛ در ترس و کاپیتولاسیون فرصت جمع‌آوری است.', tone: 'warn', deepKey: 'nupl' },
+          { term: 'NVT', fa: 'نسبت ارزش شبکه به تراکنش‌ها', def: 'مثل نسبت P/E در بورس: می‌گوید ارزش فعلی یک رمزارز چقدر با استفاده واقعی از شبکه‌اش می‌خواند.', impact: 'NVT خیلی بالا یعنی قیمت از مصرف واقعی شبکه جلو زده و ممکن است حباب داشته باشد.', tone: 'bear' },
+          { term: 'Realized Cap', fa: 'ارزش واقعی / تحقق‌یافته', def: 'به‌جای قیمت لحظه‌ای امروز، ارزش هر کوین را بر اساس آخرین باری که جابه‌جا شده حساب می‌کند.', impact: 'وقتی رشد می‌کند یعنی سرمایه واقعی جدید وارد بازار شده، نه فقط نوسان هیجانی.', tone: 'bull', deepKey: 'realized_cap' },
+          { term: 'Exchange Inflow / Outflow', fa: 'ورود و خروج ارز به صرافی‌ها', def: 'جریان جابه‌جایی کوین بین کیف پول‌های شخصی و صرافی‌ها برای فروش یا نگهداری بلندمدت.', impact: 'ورود زیاد به صرافی معمولاً فشار فروش بالقوه است؛ خروج زیاد یعنی تمایل به هولد.', tone: 'warn', deepKey: 'netflow' },
+          { term: 'Stablecoin Reserves', fa: 'ذخایر استیبل‌کوین صرافی‌ها', def: 'مقدار دلار دیجیتال (مثل USDT و USDC) که داخل صرافی‌ها آماده خرید نشسته است.', impact: 'رشد ذخایر مثل «باروت خشک» است و سوخت بالقوه برای خرید و رشد بازار می‌سازد.', tone: 'bull', deepKey: 'exchange_reserve' },
+          { term: 'SSR', fa: 'نسبت عرضه استیبل‌کوین‌ها', def: 'ارزش بازار BTC را با کل استیبل‌کوین‌ها مقایسه می‌کند تا قدرت خرید واقعی بازار مشخص شود.', impact: 'SSR پایین یعنی نقدینگی دلاری نسبت به BTC بالاست و توان خرید بیشتری وجود دارد.', tone: 'bull' },
+          { term: 'LTH / STH', fa: 'هولدرهای بلندمدت و کوتاه‌مدت', def: 'افرادی که کوین را بیش از ۱۵۵ روز نگه داشته‌اند (LTH) در برابر معامله‌گران تازه‌وارد و کوتاه‌مدت (STH).', impact: 'وقتی LTHها می‌خرند کف‌ها محکم‌تر می‌شوند؛ فروش سنگین آن‌ها نزدیک سقف‌ها هشدار است.', tone: 'neutral', deepKey: 'sthlth' },
+          { term: 'Whale', fa: 'نهنگ بازار', def: 'آدرس‌ها یا نهادهایی که حجم بسیار زیادی از یک ارز را دارند و می‌توانند جهت کوتاه‌مدت را تکان دهند.', impact: 'انباشت نهنگ‌ها نشانه اعتماد است؛ انتقال ناگهانی‌شان به صرافی می‌تواند نوسان بسازد.', tone: 'warn' },
+          { term: 'Active Addresses', fa: 'آدرس‌های فعال', def: 'تعداد کیف پول‌هایی که در ۲۴ ساعت گذشته تراکنش ارسال یا دریافت داشته‌اند.', impact: 'رشد پایدار همراه با قیمت یعنی تقاضای واقعی شبکه پشت حرکت صعودی است.', tone: 'bull' },
+          { term: 'Hash Rate', fa: 'هش‌ریت / قدرت پردازش شبکه', def: 'مجموع توان محاسباتی ماینرهایی که امنیت شبکه‌هایی مثل BTC را تأمین می‌کنند.', impact: 'سقف‌های تازه هش‌ریت نشانه اعتماد ماینرها و امنیت بالاتر شبکه است.', tone: 'bull' },
+          { term: 'Difficulty', fa: 'سختی شبکه', def: 'میزان دشواری استخراج بلاک جدید که خودکار تنظیم می‌شود تا زمان تولید بلاک ثابت بماند.', impact: 'رشد سختی یعنی رقابت ماینرها بیشتر است؛ افت ناگهانی گاهی نشانه فشار مالی ماینرهاست.', tone: 'neutral' },
+          { term: 'CDD', fa: 'روز-کوین نابودشده', def: 'حاصل‌ضرب مقدار کوین جابه‌جاشده در تعداد روزهایی که بدون حرکت در کیف پول خوابیده بوده است.', impact: 'جهش CDD یعنی کوین‌های قدیمی بیدار شده‌اند و احتمال برداشت سود بالاست.', tone: 'warn', deepKey: 'cdd' },
+          { term: 'CVD', fa: 'دلتای تجمعی حجم', def: 'اختلاف واقعی بین خریدهای تهاجمی و فروش‌های تهاجمی در بازار را در طول زمان نشان می‌دهد.', impact: 'رشد CVD همراه با قیمت حرکت را تأیید می‌کند؛ واگرایی با قیمت هشدار تغییر جهت است.', tone: 'neutral' },
+          { term: 'TVL', fa: 'ارزش کل قفل‌شده', def: 'جمع کل سرمایه‌ای که کاربران داخل قراردادهای هوشمند یک پروتکل DeFi سپرده‌گذاری کرده‌اند.', impact: 'رشد TVL یعنی اعتماد و نقدینگی بیشتر در اکوسیستم آن شبکه.', tone: 'bull' },
+          { term: 'Funding Rate', fa: 'نرخ فاندینگ', def: 'پرداختی دوره‌ای بین خریداران (Long) و فروشندگان (Short) در معاملات فیوچرز دائمی برای هم‌راستا ماندن با قیمت Spot.', impact: 'فاندینگ خیلی مثبت یعنی بازار بیش‌ازحد شلوغ روی Long است و ریسک اصلاح دارد.', tone: 'warn', deepKey: 'funding_rate' },
+          { term: 'Open Interest', fa: 'بهره باز / موقعیت‌های باز', def: 'ارزش کل قراردادهای فیوچرز یا آپشن که هنوز بسته یا تسویه نشده‌اند.', impact: 'رشد همزمان OI و قیمت یعنی ورود پول جدید؛ OI خیلی بالا نوسان ناگهانی را تشدید می‌کند.', tone: 'neutral', deepKey: 'open_interest' }
+        ],
+        crypto: [
+          { term: 'Bullish / Bearish', fa: 'صعودی / نزولی', def: 'وقتی انتظار رشد قیمت‌ها باشد بازار Bullish است و وقتی فشار افت غالب باشد Bearish.', impact: 'در این دو حالت جهت اصلی جریان پول مشخص است و معامله‌گر خلاف روند ریسک بیشتری دارد.', tone: 'neutral' },
+          { term: 'Liquidation', fa: 'لیکویید شدن / تسویه اجباری', def: 'وقتی معامله‌گر با اهرم وارد می‌شود و قیمت خلاف جهتش حرکت می‌کند، صرافی پوزیشن را اجباری می‌بندد.', impact: 'لیکوییدهای زنجیره‌ای باعث کندل‌های تند و نوسان‌های بسیار سریع می‌شوند.', tone: 'bear' },
+          { term: 'Short / Long Squeeze', fa: 'فشار فروش یا خرید اجباری', def: 'وقتی پوزیشن‌های Short (یا Long) خیلی زیاد شوند و یک حرکت ناگهانی آن‌ها را مجبور به بستن کند.', impact: 'Short Squeeze جهش انفجاری صعودی و Long Squeeze ریزش سریع ایجاد می‌کند.', tone: 'warn' },
+          { term: 'Order Book', fa: 'دفتر سفارشات', def: 'فهرست لحظه‌ای سفارش‌های خرید (Bid) و فروش (Ask) در قیمت‌های مختلف داخل صرافی.', impact: 'عمق کم دفتر سفارشات یعنی حتی یک سفارش متوسط هم می‌تواند قیمت را زیاد تکان دهد.', tone: 'neutral' },
+          { term: 'Liquidity', fa: 'نقدینگی بازار', def: 'اینکه چقدر راحت می‌توان یک دارایی را بدون افت شدید قیمت، خرید یا فروخت.', impact: 'نقدینگی بالا نوسان‌های غیرمنطقی را کم می‌کند و ورود سرمایه بزرگ را آسان‌تر می‌سازد.', tone: 'bull' },
+          { term: 'Market Cap', fa: 'ارزش بازار', def: 'قیمت فعلی هر واحد × تعداد کوین‌های در گردش؛ اندازه واقعی فعلی یک پروژه.', impact: 'ارزهای با Market Cap بزرگ‌تر معمولاً حرکت آرام‌تر و ریسک کمتری نسبت به پروژه‌های کوچک دارند.', tone: 'neutral' },
+          { term: 'FDV', fa: 'ارزش کاملاً رقیق‌شده', def: 'ارزش پروژه در صورتی که تمام کوین‌های قفل‌شده آینده هم همین امروز با قیمت فعلی آزاد شوند.', impact: 'اگر FDV خیلی بزرگ‌تر از Market Cap باشد، ریسک فشار فروش در زمان آزادسازی توکن‌ها بالاست.', tone: 'bear' },
+          { term: 'Spot vs Futures', fa: 'بازار نقدی در برابر آتی', def: 'در Spot خود دارایی را می‌خرید؛ در Futures روی تغییر قیمت آن قرارداد و معمولاً اهرم می‌بندید.', impact: 'رشدی که پشتش خرید Spot باشد خیلی سالم‌تر و پایدارتر از رشد فقط با Futures است.', tone: 'neutral' },
+          { term: 'Leverage', fa: 'اهرم مالی', def: 'قرض گرفتن سرمایه از صرافی برای باز کردن معامله‌ای بزرگ‌تر از موجودی واقعی خودتان.', impact: 'سود و زیان را چند برابر می‌کند؛ در بازار پرنوسان کریپتو ریسک از دست دادن کل سرمایه دارد.', tone: 'bear' },
+          { term: 'Tokenization', fa: 'توکنیزاسیون / توکن‌سازی', def: 'تبدیل دارایی‌های دنیای واقعی مثل سهام، طلا یا اوراق به توکن دیجیتال روی بلاکچین (RWA).', impact: 'سرمایه سنتی را به بلاکچین وصل می‌کند و نقدشوندگی و دسترسی ۲۴/۷ می‌آورد.', tone: 'bull' },
+          { term: 'Stablecoin', fa: 'استیبل‌کوین', def: 'رمزارزی که قیمتش معمولاً به یک دارایی پایدار مثل دلار آمریکا گره خورده است (USDT، USDC).', impact: 'پناهگاه موقت معامله‌گران در ریزش‌ها و پل اصلی انتقال پول در بازار کریپتو است.', tone: 'neutral' },
+          { term: 'ETF Inflow / Outflow', fa: 'ورود و خروج سرمایه صندوق ETF', def: 'مقدار پولی که سرمایه‌گذاران سنتی و سازمانی هر روز از طریق بورس وارد یا خارج از صندوق‌های ETF می‌کنند.', impact: 'ورود پیوسته سرمایه (Inflow) یکی از قوی‌ترین حمایت‌های قیمتی برای BTC و ETH است.', tone: 'bull' },
+          { term: 'Gas Fee', fa: 'کارمزد شبکه', def: 'هزینه‌ای که کاربر به شبکه می‌پردازد تا تراکنش یا قرارداد هوشمندش اجرا شود.', impact: 'کارمزد بالا نشانه شلوغی شبکه است اما می‌تواند کاربران خرد را به شبکه‌های Layer 2 ببرد.', tone: 'warn' },
+          { term: 'Staking / Unstaking', fa: 'استیکینگ و آزادسازی', def: 'قفل کردن کوین برای مشارکت در امنیت شبکه و گرفتن پاداش؛ Unstaking یعنی درخواست برداشت آن.', impact: 'استیکینگ زیاد عرضه در گردش را کم می‌کند؛ موج بزرگ Unstaking می‌تواند فشار فروش بسازد.', tone: 'neutral' },
+          { term: 'Slashing', fa: 'جریمه اعتبارسنج‌ها', def: 'مکانیزمی که اگر یک اعتبارسنج شبکه خطا یا تقلب کند، بخشی از کوین‌های استیک‌شده‌اش سوزانده یا کسر می‌شود.', impact: 'امنیت شبکه را حفظ می‌کند، اما ریسک فنی استیکینگ غیراصولی را هم بالا می‌برد.', tone: 'warn' },
+          { term: 'Halving', fa: 'هاوینگ', def: 'رویداد تقریباً ۴ ساله در BTC که پاداش استخراج هر بلاک را نصف می‌کند و عرضه جدید را کاهش می‌دهد.', impact: 'در چرخه‌های قبلی معمولاً کم شدن عرضه جدید به‌مرور زمینه رشد میان‌مدت را فراهم کرده است.', tone: 'bull' },
+          { term: 'Layer 1 / Layer 2', fa: 'لایه ۱ و لایه ۲', def: 'شبکه اصلی مثل Ethereum یا Solana (Layer 1) و شبکه‌های کمکی سریع و ارزان‌تر روی آن (Layer 2).', impact: 'مقیاس‌پذیری را بالا می‌برند و هزینه تراکنش را برای کاربران واقعی بسیار پایین می‌آورند.', tone: 'bull' },
+          { term: 'Correction / Rally / Drawdown', fa: 'اصلاح، رالی و افت از سقف', def: 'Correction یعنی برگشت موقت قیمت در روند؛ Rally جهش سریع صعودی؛ Drawdown درصد ریزش از بالاترین سقف.', impact: 'اصلاح‌های سالم بازار را از هیجان خالی می‌کنند؛ Drawdown عمیق نیاز به مدیریت ریسک دارد.', tone: 'neutral' },
+          { term: 'Hedging', fa: 'پوشش ریسک', def: 'باز کردن یک معامله برعکس در کنار دارایی اصلی تا اگر بازار ریخت، بخشی از ضرر جبران شود.', impact: 'به‌جای حدس زدن جهت بازار، سرمایه را در دوره‌های پرریسک و نامطمئن محافظت می‌کند.', tone: 'neutral' },
+          { term: 'No-Action Relief', fa: 'معافیت عدم اقدام نظارتی', def: 'نامه‌ای از نهاد ناظر مثل SEC که می‌گوید در شرایط مشخص علیه یک طرح یا شرکت اقدام حقوقی نخواهد کرد.', impact: 'عدم قطعیت قانونی را کم می‌کند و معمولاً خبر مثبتی برای ورود شرکت‌های بزرگ است.', tone: 'bull' }
+        ],
+        macro: [
+          { term: 'CPI', fa: 'شاخص قیمت مصرف‌کننده', def: 'میانگین تغییر قیمت سبد کالاها و خدمات روزمره مردم؛ اصلی‌ترین دماسنج تورم.', impact: 'CPI بالاتر از انتظار یعنی تورم سرسخت و احتمال فشار نزولی روی کریپتو و سهام رشدی.', tone: 'bear' },
+          { term: 'Core CPI', fa: 'تورم هسته مصرف‌کننده', def: 'همان CPI بدون بخش‌های پرنوسان مثل غذا و انرژی تا روند واقعی تورم شفاف‌تر دیده شود.', impact: 'بانک مرکزی روی آن حساس‌تر است؛ عدد پایین‌تر معمولاً به سود بازارهای پرریسک است.', tone: 'neutral' },
+          { term: 'PCE', fa: 'شاخص مخارج مصرف شخصی', def: 'معیار محبوب فدرال رزرو (Fed) برای سنجش تورم واقعی هزینه‌های خانوار.', impact: 'کاهش PCE امید به کاهش نرخ بهره را بالا می‌برد و جو مثبت می‌سازد.', tone: 'bull' },
+          { term: 'NFP', fa: 'گزارش اشتغال غیرکشاورزی آمریکا', def: 'هر ماه می‌گوید چند شغل جدید در اقتصاد آمریکا ایجاد یا کم شده است.', impact: 'بازار کار خیلی داغ گاهی کاهش نرخ بهره را به تأخیر می‌اندازد و نوسان لحظه‌ای شدیدی می‌سازد.', tone: 'warn' },
+          { term: 'Fed / FOMC', fa: 'فدرال رزرو و کمیته بازار آزاد', def: 'بانک مرکزی آمریکا (Fed) و کمیته‌ای که درباره نرخ بهره و سیاست پولی تصمیم می‌گیرد (FOMC).', impact: 'سخنرانی‌ها و بیانیه‌های آن یکی از بزرگ‌ترین محرک‌های لحظه‌ای BTC، دلار و Nasdaq است.', tone: 'warn' },
+          { term: 'Rate Cut / Rate Hike', fa: 'کاهش و افزایش نرخ بهره', def: 'کم یا زیاد کردن هزینه قرض گرفتن پول در اقتصاد توسط بانک مرکزی.', impact: 'Rate Cut نقدینگی را آزادتر و بازارها را صعودی‌تر می‌کند؛ Rate Hike فشار نزولی می‌آورد.', tone: 'bull' },
+          { term: 'Hawkish / Dovish', fa: 'انقباضی (تندرو) / انبساطی (ملایم)', def: 'لحن سخت‌گیرانه ضدتورم (Hawkish) در برابر لحن حمایتی و نرم برای رشد اقتصاد (Dovish).', impact: 'لحن Dovish برای کریپتو و سهام تکنولوژی خوشایند است؛ لحن Hawkish معمولاً ترمز رشد است.', tone: 'neutral' },
+          { term: 'QE / QT', fa: 'تسهیل و انقباض کمی', def: 'چاپ پول و خرید اوراق برای تزریق نقدینگی (QE) در برابر جمع کردن نقدینگی از بازار (QT).', impact: 'QE معمولاً موتور رالی‌های بزرگ بازار است؛ QT دست خریداران را می‌بندد.', tone: 'bull' },
+          { term: 'Yield / Yield Curve', fa: 'بازدهی اوراق و منحنی بازدهی', def: 'سودی که اوراق قرضه دولتی پرداخت می‌کنند؛ منحنی بازدهی تفاوت سود اوراق کوتاه‌مدت و بلندمدت است.', impact: 'بازدهی خیلی بالا پول را به سمت اوراق امن می‌کشد و از جذابیت دارایی‌های پرریسک کم می‌کند.', tone: 'bear' },
+          { term: 'DXY', fa: 'شاخص قدرت دلار آمریکا', def: 'قدرت دلار آمریکا را در برابر سبدی از ارزهای بزرگ دنیا (مثل یورو و ین) نشان می‌دهد.', impact: 'معمولاً رابطه معکوس با BTC و طلا دارد؛ رشد تند DXY فشار روی بازار می‌گذارد.', tone: 'bear' },
+          { term: 'Treasury Bonds', fa: 'اوراق خزانه‌داری آمریکا', def: 'بدهی رسمی دولت آمریکا که یکی از امن‌ترین دارایی‌های مالی دنیا محسوب می‌شود.', impact: 'وقتی سرمایه‌گذاران نگران شوند، به سمت این اوراق پناه می‌برند.', tone: 'neutral' },
+          { term: 'Inflation / Disinflation / Stagflation', fa: 'تورم، کاهش سرعت تورم و رکود تورمی', def: 'Inflation رشد قیمت‌ها، Disinflation کند شدن سرعت رشد قیمت‌ها و Stagflation همزمانی تورم بالا با اقتصاد راکد است.', impact: 'Disinflation برای بازارها ایده‌آل است؛ Stagflation سخت‌ترین شرایط برای همه دارایی‌هاست.', tone: 'warn' },
+          { term: 'GDP', fa: 'تولید ناخالص داخلی', def: 'ارزش کل کالاها و خدماتی که یک کشور در یک دوره مشخص تولید می‌کند؛ دماسنج رشد اقتصاد.', impact: 'رشد سالم GDP همراه با تورم کنترل‌شده، اعتماد به سهام و بازار را تقویت می‌کند.', tone: 'bull' },
+          { term: 'Recession / Soft Landing', fa: 'رکود اقتصادی / فرود نرم', def: 'Recession افت قابل‌توجه اقتصاد است؛ Soft Landing یعنی مهار تورم بدون فرو ریختن بازار کار و رشد.', impact: 'فرود نرم سناریوی رؤیایی بازارهاست؛ ترس از رکود فروش هیجانی ایجاد می‌کند.', tone: 'warn' },
+          { term: 'PMI', fa: 'شاخص مدیران خرید', def: 'نظرسنجی ماهانه از کارخانه‌ها و شرکت‌های خدماتی برای فهمیدن اینکه اقتصاد در حال رشد است یا انقباض.', impact: 'بالای ۵۰ نشانه انبساط و سلامت اقتصاد؛ زیر ۵۰ هشدار کند شدن فعالیت‌هاست.', tone: 'neutral' },
+          { term: 'Unemployment Rate', fa: 'نرخ بیکاری', def: 'درصد افرادی که آماده کار هستند و دنبال شغل می‌گردند اما کاری ندارند.', impact: 'افزایش ناگهانی آن زنگ خطر رکود است اما می‌تواند بانک مرکزی را به سمت کاهش نرخ بهره ببرد.', tone: 'warn' },
+          { term: 'Risk-On / Risk-Off', fa: 'ریسک‌پذیر / ریسک‌گریز', def: 'در فضای Risk-On پول به سمت کریپتو و سهام رشدی می‌رود؛ در Risk-Off به سمت دلار، طلا و نقدینگی امن.', impact: 'تشخیص این فضا سریع‌ترین راه برای فهمیدن هم‌جهتی بازار کریپتو با کل اقتصاد دنیاست.', tone: 'neutral' }
+        ],
+        ai: [
+          { term: 'LLM', fa: 'مدل زبانی بزرگ', def: 'مغز پشت چت‌بات‌های مدرن که روی حجم عظیمی از متن آموزش دیده تا زبان را بفهمد، بنویسد و استدلال کند.', impact: 'هسته اصلی رشد شرکت‌هایی مثل OpenAI، Anthropic، Google و تقاضا برای تراشه‌هاست.', tone: 'bull' },
+          { term: 'Token', fa: 'توکن (واحد پردازش متن)', def: 'تکه‌های کوچکی از کلمه یا حرف که مدل هوش مصنوعی متن را به آن می‌شکند و می‌خواند یا تولید می‌کند.', impact: 'هزینه API و سرعت پردازش مدل‌ها بر اساس تعداد Token محاسبه می‌شود.', tone: 'neutral' },
+          { term: 'Context Window', fa: 'پنجره بافت / حافظه موقت مدل', def: 'حداکثر مقدار متن، کد یا تصویری که مدل می‌تواند در یک مکالمه همزمان در ذهن نگه دارد.', impact: 'پنجره بزرگ‌تر یعنی تحلیل اسناد، کدهای طولانی و کتاب‌ها با دقت خیلی بالاتر.', tone: 'bull' },
+          { term: 'Inference vs Training', fa: 'استنتاج در برابر آموزش', def: 'Training مرحله پرهزینه یادگیری اولیه مدل است؛ Inference لحظه‌ای است که مدل به سؤال کاربر جواب می‌دهد.', impact: 'هرچقدر کاربران واقعی بیشتر شوند، درآمد و مصرف سرورها بیشتر به سمت Inference می‌رود.', tone: 'neutral' },
+          { term: 'RAG', fa: 'تولید تقویت‌شده با بازیابی', def: 'روشی که مدل قبل از جواب دادن، اول در اسناد معتبر یا وب جست‌وجو می‌کند و بعد بر اساس آن پاسخ می‌سازد.', impact: 'دقت را بسیار بالا می‌برد و خطاهای ساختگی (Hallucination) را کم می‌کند.', tone: 'bull' },
+          { term: 'Fine-tuning', fa: 'تنظیم دقیق مدل', def: 'آموزش دوباره و هدفمند یک مدل آماده روی داده‌های اختصاصی یک صنعت یا شرکت.', impact: 'مدل را در یک کار تخصصی (مثل مالی یا پزشکی) ارزان‌تر، سریع‌تر و دقیق‌تر می‌کند.', tone: 'neutral' },
+          { term: 'Hallucination', fa: 'توهم / خطای ساختگی', def: 'وقتی مدل با لحن کاملاً مطمئن، یک عدد، نقل‌قول یا واقعیت نادرست را از خودش می‌سازد.', impact: 'بزرگ‌ترین ریسک استفاده سازمانی بدون بررسی انسانی یا سیستم‌های RAG است.', tone: 'bear' },
+          { term: 'AI Agent / Agentic AI', fa: 'ایجنت هوشمند / هوش مصنوعی عامل‌محور', def: 'مدلی که فقط جواب نمی‌دهد، بلکه خودش ابزارها را صدا می‌زند، چند مرحله را برنامه‌ریزی می‌کند و کار را انجام می‌دهد.', impact: 'موج جدید اتوماسیون نرم‌افزار، برنامه‌نویسی و خدمات سازمانی است.', tone: 'bull' },
+          { term: 'Multimodal', fa: 'چندوجهی', def: 'مدلی که همزمان متن، تصویر، صدا و ویدئو را می‌فهمد و با هم تحلیل می‌کند.', impact: 'کاربردهای AI را از چت ساده به تحلیل ویدئو، پزشکی، رباتیک و طراحی گسترش می‌دهد.', tone: 'bull' },
+          { term: 'Reasoning Model', fa: 'مدل استدلال‌محور', def: 'نسلی از مدل‌ها که قبل از نوشتن جواب نهایی، چند مرحله «فکر» می‌کنند تا مسائل پیچیده را حل کنند.', impact: 'در ریاضی، کدنویسی و تصمیم‌گیری تحلیلی دقت را جهشی بالا می‌برد اما پردازش بیشتری می‌طلبد.', tone: 'bull' },
+          { term: 'Open-Weights vs Closed-Source', fa: 'وزن‌باز در برابر کدبسته', def: 'در Open-Weights وزن‌های مدل منتشر می‌شوند تا هرکس روی سرور خودش اجرا کند؛ در Closed-Source مدل فقط از طریق API عرضه می‌شود.', impact: 'رقابت Open-Weights حاشیه سود سرویس‌های گران را تحت فشار می‌گذارد و نوآوری را سرعت می‌دهد.', tone: 'neutral' },
+          { term: 'Distillation', fa: 'تقطیر مدل', def: 'یاد دادن مهارت یک مدل خیلی بزرگ و گران به یک مدل کوچک‌تر، سریع‌تر و ارزان‌تر.', impact: 'هزینه اجرای هوش مصنوعی را برای شرکت‌ها و حتی روی موبایل‌ها به‌شدت پایین می‌آورد.', tone: 'bull' },
+          { term: 'Quantization', fa: 'کوانتیزاسیون / فشرده‌سازی عددی', def: 'کم کردن دقت عددی وزن‌های مدل (مثلاً از ۳۲ بیت به ۴ بیت) تا حافظه کمتری بخواهد.', impact: 'اجرای مدل‌های قوی روی سخت‌افزار ارزان‌تر را ممکن می‌کند بدون افت شدید کیفیت.', tone: 'bull' },
+          { term: 'GPU / Data Center / CapEx', fa: 'تراشه گرافیکی، دیتاسنتر و مخارج سرمایه‌ای', def: 'پردازنده‌های موازی (GPU)، مراکز داده عظیم و میلیاردها دلاری (CapEx) که غول‌های تکنولوژی خرج ساخت آن‌ها می‌کنند.', impact: 'مهم‌ترین عدد برای سهام Nvidia، Microsoft، Google، Meta و کل زنجیره سخت‌افزار AI است.', tone: 'warn' },
+          { term: 'TPU / ASIC', fa: 'تراشه‌های اختصاصی هوش مصنوعی', def: 'تراشه‌هایی که فقط برای محاسبات هوش مصنوعی طراحی شده‌اند تا از GPU عمومی سریع‌تر و کم‌مصرف‌تر باشند.', impact: 'وابستگی شرکت‌های بزرگ به یک تأمین‌کننده واحد را کم می‌کند و هزینه نهایی را پایین می‌آورد.', tone: 'neutral' },
+          { term: 'Benchmark', fa: 'آزمون سنجش استاندارد', def: 'مجموعه تست‌های استاندارد برای مقایسه منصفانه دقت، کدنویسی یا استدلال مدل‌های مختلف.', impact: 'نتایج آن رقابت برندها را مشخص می‌کند، اما همیشه برابر با عملکرد واقعی در کار روزمره نیست.', tone: 'neutral' },
+          { term: 'Alignment / Safety', fa: 'هم‌راستایی و ایمنی هوش مصنوعی', def: 'اطمینان از اینکه مدل با ارزش‌های انسانی، قوانین و هدف کاربر هم‌جهت عمل کند و آسیب نرساند.', impact: 'عامل تعیین‌کننده در پذیرش دولتی، قوانین جدید و ریسک حقوقی شرکت‌های AI است.', tone: 'warn' },
+          { term: 'API / Compute Cost', fa: 'هزینه رابط برنامه‌نویسی و پردازش', def: 'قیمتی که توسعه‌دهندگان و شرکت‌ها به ازای هر میلیون Token یا ساعت پردازش سرور پرداخت می‌کنند.', impact: 'هرچقدر Compute Cost پایین‌تر بیاید، موج اپلیکیشن‌های سودآور هوش مصنوعی سریع‌تر بزرگ می‌شود.', tone: 'bull' }
+        ]
+      };
+
+      let _activeEncTab = 'onchain';
+      let _encMode = 'detail'; // 'detail' | 'hub'
+      const encControlsEl = document.getElementById('encyclopediaControls');
+      const encSearchInput = document.getElementById('encSearchInput');
+      const encSearchClear = document.getElementById('encSearchClear');
+      const encTabsStrip = document.getElementById('encTabsStrip');
+      const glossarySheetBadge = document.getElementById('glossarySheetBadge');
+      const glossaryHubBackBtn = document.getElementById('glossaryHubBackBtn');
+
+      function updateEncyclopediaTabCounts() {
+        ENCYCLOPEDIA_TABS.forEach(t => {
+          const el = document.querySelector(`[data-enc-count="${t.key}"]`);
+          if (el) el.textContent = toPersianDigits((ENCYCLOPEDIA_DATA[t.key] || []).length);
+        });
+      }
+      updateEncyclopediaTabCounts();
+
+      function renderEncyclopediaGrid() {
+        if (!glossarySheetBody) return;
+        const q = String((encSearchInput && encSearchInput.value) || '').trim().toLowerCase();
+        if (encSearchClear) encSearchClear.classList.toggle('hidden', q.length === 0);
+
+        let items = [];
+        if (q.length > 0) {
+          ENCYCLOPEDIA_TABS.forEach(t => {
+            (ENCYCLOPEDIA_DATA[t.key] || []).forEach(entry => {
+              const hay = `${entry.term} ${entry.fa} ${entry.def} ${entry.impact}`.toLowerCase();
+              if (hay.includes(q)) items.push({ ...entry, _tabKey: t.key, _tabLabel: t.label });
+            });
+          });
+        } else {
+          items = (ENCYCLOPEDIA_DATA[_activeEncTab] || []).map(entry => ({
+            ...entry,
+            _tabKey: _activeEncTab,
+            _tabLabel: ENCYCLOPEDIA_TAB_LABELS[_activeEncTab] || ''
+          }));
+        }
+
+        if (items.length === 0) {
+          glossarySheetBody.innerHTML = `<div class="enc-grid"><div class="enc-empty">موردی برای «${escapeHtml(q)}» پیدا نشد — کلمه دیگری مثل MVRV، CPI یا RAG را امتحان کنید.</div></div>`;
+          return;
+        }
+
+        const toneCls = t => t === 'bull' ? 'enc-impact--bull' : t === 'bear' ? 'enc-impact--bear' : t === 'warn' ? 'enc-impact--warn' : 'enc-impact--neutral';
+        glossarySheetBody.innerHTML = `<div class="enc-grid">${items.map(it => `
+          <article class="enc-card">
+            <div class="enc-card-head">
+              <div class="min-w-0">
+                <div class="enc-term-en" lang="en">${escapeHtml(it.term)}</div>
+                <div class="enc-term-fa">${escapeHtml(it.fa)}</div>
+              </div>
+              <span class="enc-cat-pill">${escapeHtml(it._tabLabel)}</span>
+            </div>
+            <p class="enc-def">${formatBidi(it.def)}</p>
+            <div class="enc-impact ${toneCls(it.tone)}">اثر روی بازار: ${formatBidi(it.impact)}</div>
+            ${it.deepKey && ONCHAIN_GLOSSARY[it.deepKey] ? `<button type="button" class="enc-deep-btn" data-enc-deep="${escapeHtml(it.deepKey)}">راهنمای ۵‌بخشی کامل</button>` : ''}
+          </article>
+        `).join('')}</div>`;
+
+        glossarySheetBody.querySelectorAll('[data-enc-deep]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const dk = btn.dataset.encDeep;
+            if (dk && ONCHAIN_GLOSSARY[dk]) openOnchainGlossary(dk);
+          });
+        });
+      }
+
+      function openEncyclopedia(tabKey = 'onchain') {
+        if (!glossarySheet || !glossarySheetBody) return;
+        _encMode = 'hub';
+        _activeGlossaryKey = '';
+        _activeEncTab = ENCYCLOPEDIA_TAB_LABELS[tabKey] ? tabKey : 'onchain';
+
+        if (glossarySheetTitle) {
+          glossarySheetTitle.textContent = 'دانشنامه جامع myFeed';
+          glossarySheetTitle.removeAttribute('lang');
+          glossarySheetTitle.classList.remove('ltr-inline');
+        }
+        if (glossarySheetBadge) glossarySheetBadge.textContent = '۴ بخش آفلاین';
+        if (glossarySheetSubtitle) glossarySheetSubtitle.textContent = 'آن‌چین، کریپتو، اقتصاد کلان و هوش مصنوعی — ساده، دقیق و کاربردی';
+        if (encControlsEl) encControlsEl.classList.remove('hidden');
+        if (glossaryFilterFeedBtn) glossaryFilterFeedBtn.classList.add('hidden');
+        if (glossaryHubBackBtn) glossaryHubBackBtn.classList.add('hidden');
+
+        if (encTabsStrip) {
+          encTabsStrip.querySelectorAll('[data-enc-tab]').forEach(btn => {
+            const active = btn.dataset.encTab === _activeEncTab;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+        }
+
+        renderEncyclopediaGrid();
+        glossarySheet.style.transform = '';
+        if (glossaryBackdrop) glossaryBackdrop.style.opacity = '';
+        glossarySheetBody.scrollTop = 0;
+        requestAnimationFrame(() => {
+          if (glossaryBackdrop) {
+            glossaryBackdrop.classList.add('open');
+            glossaryBackdrop.setAttribute('aria-hidden', 'false');
+          }
+          glossarySheet.classList.add('open');
+          glossarySheet.setAttribute('aria-hidden', 'false');
+          requestAnimationFrame(syncBodyScrollLock);
+        });
+      }
+
+      if (encTabsStrip) {
+        encTabsStrip.querySelectorAll('[data-enc-tab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            _activeEncTab = btn.dataset.encTab || 'onchain';
+            encTabsStrip.querySelectorAll('[data-enc-tab]').forEach(b => {
+              const active = b === btn;
+              b.classList.toggle('is-active', active);
+              b.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            if (encSearchInput && encSearchInput.value) encSearchInput.value = '';
+            renderEncyclopediaGrid();
+            if (glossarySheetBody) glossarySheetBody.scrollTop = 0;
+          });
+        });
+      }
+      if (encSearchInput) {
+        encSearchInput.addEventListener('input', () => renderEncyclopediaGrid());
+      }
+      if (encSearchClear) {
+        encSearchClear.addEventListener('click', () => {
+          if (encSearchInput) {
+            encSearchInput.value = '';
+            encSearchInput.focus();
+          }
+          renderEncyclopediaGrid();
+        });
+      }
+      if (glossaryHubBackBtn) {
+        glossaryHubBackBtn.addEventListener('click', () => openEncyclopedia('onchain'));
+      }
+
       function openOnchainGlossary(key) {
         const meta = ONCHAIN_GLOSSARY[key];
         if (!meta || !glossarySheet || !glossarySheetBody) return;
+        _encMode = 'detail';
         _activeGlossaryKey = meta.key;
 
-        if (glossarySheetTitle) glossarySheetTitle.textContent = meta.label;
+        if (encControlsEl) encControlsEl.classList.add('hidden');
+        if (glossaryHubBackBtn) glossaryHubBackBtn.classList.remove('hidden');
+        if (glossarySheetBadge) glossarySheetBadge.textContent = 'راهنمای کامل آنچین';
+        if (glossarySheetTitle) {
+          glossarySheetTitle.textContent = meta.label;
+          glossarySheetTitle.setAttribute('lang', 'en');
+          glossarySheetTitle.classList.add('ltr-inline');
+        }
         if (glossarySheetSubtitle) glossarySheetSubtitle.textContent = meta.subtitle;
 
         const sections = [
@@ -11027,7 +11560,7 @@ ${JSON.stringify(compactPayload)}`;
               fetchMarketRadar(false);
               setTimeout(triggerDesktopStaggerEntrance, 40);
             } else if (act === 'glossary') {
-              openOnchainGlossary('mvrv');
+              openEncyclopedia('onchain');
             } else if (act === 'settings') {
               openManageModal('rss');
             } else if (act === 'refresh') {
@@ -11041,6 +11574,14 @@ ${JSON.stringify(compactPayload)}`;
           });
         });
       }
+
+        desktopMenuDrawer.querySelectorAll('[data-dmenu-enc]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const tabKey = btn.dataset.dmenuEnc || 'onchain';
+            closeDesktopMenu();
+            openEncyclopedia(tabKey);
+          });
+        });
 
       // Hook desktop-only subtle staggered entrance on bottom tab clicks
       tabButtons.forEach(btn => {
@@ -11064,15 +11605,29 @@ ${JSON.stringify(compactPayload)}`;
       <div class="min-w-0">
         <div class="flex items-center gap-2 flex-wrap">
           <h2 id="glossarySheetTitle" class="text-base font-black text-white ltr-inline" lang="en">MVRV</h2>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/35 text-sky-300">دانشنامه آفلاین آنچین</span>
+          <span id="glossarySheetBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/35 text-sky-300">دانشنامه آفلاین</span>
         </div>
         <p id="glossarySheetSubtitle" class="text-[11px] font-semibold text-slate-400 mt-1 leading-snug"></p>
       </div>
-      <button id="closeGlossarySheetBtn" type="button" aria-label="بستن راهنمای شاخص" class="ios-press w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 flex items-center justify-center text-sm shrink-0">✕</button>
+      <button id="closeGlossarySheetBtn" type="button" aria-label="بستن دانشنامه" class="ios-press w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 flex items-center justify-center text-sm shrink-0">✕</button>
+    </div>
+    <div id="encyclopediaControls" class="enc-controls hidden">
+      <div class="enc-search-wrap">
+        <svg class="enc-search-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/></svg>
+        <input id="encSearchInput" type="search" class="enc-search-input" placeholder="جست‌وجو در فارسی یا انگلیسی (MVRV، CPI، RAG، لیکویید...)" autocomplete="off" />
+        <button id="encSearchClear" type="button" aria-label="پاک کردن جست‌وجو" class="enc-search-clear hidden">✕</button>
+      </div>
+      <div id="encTabsStrip" class="enc-tabs" role="tablist" aria-label="بخش‌های دانشنامه">
+        <button type="button" role="tab" data-enc-tab="onchain" class="enc-tab-btn is-active"><span>آن‌چین</span><span class="enc-tab-count" data-enc-count="onchain"></span></button>
+        <button type="button" role="tab" data-enc-tab="crypto" class="enc-tab-btn"><span>کریپتو</span><span class="enc-tab-count" data-enc-count="crypto"></span></button>
+        <button type="button" role="tab" data-enc-tab="macro" class="enc-tab-btn"><span>اقتصاد کلان</span><span class="enc-tab-count" data-enc-count="macro"></span></button>
+        <button type="button" role="tab" data-enc-tab="ai" class="enc-tab-btn"><span>هوش مصنوعی (AI)</span><span class="enc-tab-count" data-enc-count="ai"></span></button>
+      </div>
     </div>
     </div>
     <div id="glossarySheetBody" class="px-4 py-3.5 overflow-y-auto space-y-3 flex-1"></div>
     <div id="glossarySheetFooter" class="px-4 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2 shrink-0">
+      <button id="glossaryHubBackBtn" type="button" class="hidden ios-press h-10 px-3.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-slate-200 text-xs font-bold shrink-0">همه ۴ تب دانشنامه</button>
       <button id="glossaryFilterFeedBtn" type="button" class="ios-press flex-1 h-10 rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-xs font-extrabold inline-flex items-center justify-center gap-1.5">
         <span>فیلتر خبرهای مرتبط با این شاخص</span>
       </button>
@@ -11145,10 +11700,15 @@ ${JSON.stringify(compactPayload)}`;
         <button type="button" data-dmenu-action="glossary" class="desktop-drawer-item">
           <span class="flex items-center gap-2.5">
             <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-            <span>دانشنامه ۱۲ شاخص آنچین</span>
+            <span class="text-right leading-snug">دانشنامه جامع (کریپتو، اقتصاد، آن‌چین و AI)</span>
           </span>
-          <span class="text-[10px] opacity-60">آفلاین</span>
         </button>
+        <div class="dmenu-enc-chips">
+          <button type="button" data-dmenu-enc="onchain" class="dmenu-enc-chip">آن‌چین</button>
+          <button type="button" data-dmenu-enc="crypto" class="dmenu-enc-chip">کریپتو</button>
+          <button type="button" data-dmenu-enc="macro" class="dmenu-enc-chip">اقتصاد کلان</button>
+          <button type="button" data-dmenu-enc="ai" class="dmenu-enc-chip">AI</button>
+        </div>
         <button type="button" data-dmenu-action="settings" class="desktop-drawer-item">
           <span class="flex items-center gap-2.5">
             <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4" /></svg>
