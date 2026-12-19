@@ -1285,6 +1285,391 @@
     html[data-theme="light"] #toast #toastText {
       color: #ffffff !important;
     }
+
+    /* =====================================================================
+       DESKTOP & WINDOWS RESPONSIVE LAYOUT (>= 768px / >= 1100px / >= 1200px)
+       Mobile / iPhone (< 768px) remains 100% untouched.
+       ===================================================================== */
+    @media (min-width: 768px) {
+      /* Main shell & header alignment */
+      .app-shell {
+        max-width: 1180px !important;
+        width: 100%;
+        margin: 0 auto;
+        padding: 16px 28px 110px;
+      }
+      .glass-header {
+        border-radius: 24px;
+        padding: 14px 20px 12px;
+        margin-bottom: 6px;
+      }
+      #cryptoWatchlistSection,
+      #macroBriefingSection,
+      #onchainMetricsSection,
+      #feedContainer {
+        padding-left: 4px !important;
+        padding-right: 4px !important;
+      }
+
+      /* News Feed: 2 columns on tablet / small laptop */
+      #feedContainer {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        align-items: start;
+      }
+      #feedContainer > * {
+        margin-top: 0 !important;
+      }
+      #feedContainer > article {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      #feedContainer > div:not(article) {
+        grid-column: 1 / -1;
+      }
+
+      /* Watchlist My Coins: 3 columns on tablet */
+      .watchlist-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+      }
+
+      /* Market Radar: 2 columns on tablet */
+      .radar-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .radar-grid > * {
+        margin-top: 0 !important;
+      }
+
+      /* Centered floating bottom tab bar */
+      .bottom-nav-wrap {
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%);
+        width: calc(100% - 32px);
+        max-width: 560px;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        padding-bottom: 14px;
+      }
+      .bottom-nav-wrap > div {
+        max-width: 100% !important;
+      }
+
+      /* Centered glass modal for Settings (#manageModal) */
+      #manageModal {
+        align-items: center !important;
+        padding: 24px !important;
+      }
+      #manageDrawer {
+        max-width: 720px !important;
+        border-radius: 24px !important;
+        max-height: 86vh !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+        transform: translate3d(0, 18px, 0) scale(0.97) !important;
+        opacity: 0;
+        transition: transform 0.22s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease !important;
+      }
+      #manageModal.open #manageDrawer {
+        transform: translate3d(0, 0, 0) scale(1) !important;
+        opacity: 1;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease !important;
+      }
+      html[data-theme="light"] #manageDrawer {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.72) !important;
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+      }
+
+      /* Centered glass modal for Watchlist Chart Sheet */
+      .wl-chart-sheet {
+        bottom: 50% !important;
+        max-width: 680px !important;
+        max-height: 86vh !important;
+        border-radius: 24px !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+        padding-bottom: 18px !important;
+        opacity: 0;
+        transform: translate3d(-50%, 54%, 0) scale(0.96) !important;
+        transition: transform 0.22s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease, visibility 0s linear 0.22s !important;
+      }
+      .wl-chart-sheet.open {
+        opacity: 1;
+        transform: translate3d(-50%, 50%, 0) scale(1) !important;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, visibility 0s linear 0s !important;
+      }
+      html[data-theme="light"] .wl-chart-sheet {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.76) !important;
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+      }
+
+      /* Centered glass modal for On-Chain Glossary Sheet */
+      .glossary-sheet {
+        bottom: 50% !important;
+        max-width: 740px !important;
+        max-height: 84vh !important;
+        border-radius: 24px !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+        padding-bottom: 18px !important;
+        opacity: 0;
+        transform: translate3d(-50%, 54%, 0) scale(0.96) !important;
+        transition: transform 0.22s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease, visibility 0s linear 0.22s !important;
+      }
+      .glossary-sheet.open {
+        opacity: 1;
+        transform: translate3d(-50%, 50%, 0) scale(1) !important;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, visibility 0s linear 0s !important;
+      }
+      html[data-theme="light"] .glossary-sheet {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.76) !important;
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+      }
+
+      /* Subtle Windows / Desktop scrollbars matching Dark & Light themes */
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+      }
+      html[data-theme="light"] * {
+        scrollbar-color: rgba(15, 23, 42, 0.20) transparent;
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.16);
+        border-radius: 999px;
+        border: 2px solid transparent;
+        background-clip: content-box;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.28);
+        border: 2px solid transparent;
+        background-clip: content-box;
+      }
+      html[data-theme="light"] ::-webkit-scrollbar-thumb {
+        background: rgba(15, 23, 42, 0.18);
+        border: 2px solid transparent;
+        background-clip: content-box;
+      }
+      html[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+        background: rgba(15, 23, 42, 0.30);
+        border: 2px solid transparent;
+        background-clip: content-box;
+      }
+    }
+
+    @media (min-width: 1100px) {
+      /* Watchlist My Coins: 4 columns (16 coins in a clean 4x4 grid) */
+      .watchlist-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+      }
+      /* Market Radar: 3 columns on desktop */
+      .radar-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      /* News Feed: 3 balanced columns on wide desktop monitors */
+      #feedContainer {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    /* Delicate mouse hover states (desktop / trackpad only) */
+    @media (hover: hover) and (min-width: 768px) {
+      #feedContainer > article:hover,
+      .watchlist-card:hover,
+      .radar-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(255, 255, 255, 0.22);
+      }
+      html[data-theme="light"] #feedContainer > article:hover,
+      html[data-theme="light"] .watchlist-card:hover,
+      html[data-theme="light"] .radar-card:hover {
+        border-color: rgba(15, 23, 42, 0.14);
+        box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+      }
+      .glass-refresh-btn:hover {
+        border-color: rgba(56, 189, 248, 0.45);
+      }
+    }
+
+    /* =====================================================================
+       DESKTOP GLASS HAMBURGER MENU & SMOOTH DESKTOP MOTION (>= 768px)
+       Completely hidden/disabled on mobile (< 768px).
+       ===================================================================== */
+    #desktopMenuBtn,
+    #desktopDrawerBackdrop,
+    #desktopMenuDrawer {
+      display: none;
+    }
+    @media (min-width: 768px) {
+      #desktopMenuBtn {
+        display: inline-flex;
+      }
+      #desktopDrawerBackdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 88;
+        background: rgba(8, 10, 18, 0.42);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.24s ease, visibility 0s linear 0.24s;
+      }
+      #desktopDrawerBackdrop.open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: opacity 0.28s ease, visibility 0s linear 0s;
+      }
+      html[data-theme="light"] #desktopDrawerBackdrop {
+        background: rgba(15, 23, 42, 0.18);
+      }
+
+      #desktopMenuDrawer {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 14px;
+        bottom: 14px;
+        right: 14px;
+        width: 310px;
+        max-width: calc(100vw - 28px);
+        z-index: 89;
+        border-radius: 26px;
+        padding: 18px 16px;
+        background: rgba(20, 21, 29, 0.80);
+        backdrop-filter: blur(32px) saturate(150%);
+        -webkit-backdrop-filter: blur(32px) saturate(150%);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: -12px 18px 48px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        transform: translate3d(calc(100% + 24px), 0, 0);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        will-change: transform, opacity;
+        transition: transform 0.26s cubic-bezier(0.4, 0, 1, 1), opacity 0.22s ease, visibility 0s linear 0.26s;
+      }
+      #desktopMenuDrawer.open {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, visibility 0s linear 0s;
+      }
+      html[data-theme="light"] #desktopMenuDrawer {
+        background: rgba(252, 249, 245, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.88);
+        box-shadow: -10px 18px 46px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      }
+
+      .desktop-drawer-item {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 9px 12px;
+        border-radius: 14px;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #E2E8F0;
+        border: 1px solid transparent;
+        transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      }
+      .desktop-drawer-item:hover {
+        background: rgba(255, 255, 255, 0.09);
+        border-color: rgba(255, 255, 255, 0.14);
+        transform: translateX(-2px);
+      }
+      .desktop-drawer-item:active {
+        transform: scale(0.97);
+      }
+      .desktop-drawer-item.is-active {
+        background: rgba(255, 255, 255, 0.16);
+        border-color: rgba(255, 255, 255, 0.24);
+        color: #FFFFFF;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      }
+      html[data-theme="light"] .desktop-drawer-item {
+        color: #1E293B;
+      }
+      html[data-theme="light"] .desktop-drawer-item:hover {
+        background: rgba(255, 255, 255, 0.72);
+        border-color: rgba(15, 23, 42, 0.08);
+      }
+      html[data-theme="light"] .desktop-drawer-item.is-active {
+        background: rgba(255, 255, 255, 0.92);
+        border-color: rgba(255, 255, 255, 0.98);
+        color: #0F172A;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), inset 0 1px 0 #FFFFFF;
+      }
+
+      /* Subtle GPU-only staggered fade-up entrance for desktop cards on tab switch */
+      @keyframes desktopCardFadeUp {
+        from {
+          opacity: 0;
+          transform: translate3d(0, 12px, 0);
+        }
+        to {
+          opacity: 1;
+          transform: translate3d(0, 0, 0);
+        }
+      }
+      .desktop-card-enter {
+        animation: desktopCardFadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      /* Enhanced subtle glass hover glow on desktop header buttons & cards */
+      @media (hover: hover) {
+        header .glass-surface:hover {
+          transform: translateY(-1px);
+          border-color: rgba(255, 255, 255, 0.28);
+        }
+        html[data-theme="light"] header .glass-surface:hover {
+          border-color: rgba(15, 23, 42, 0.14);
+          box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #desktopDrawerBackdrop,
+        #desktopMenuDrawer,
+        .desktop-drawer-item,
+        .desktop-card-enter,
+        #manageDrawer,
+        .wl-chart-sheet,
+        .glossary-sheet {
+          animation: none !important;
+          transition: none !important;
+          transform: none !important;
+        }
+        #desktopMenuDrawer.open,
+        .wl-chart-sheet.open,
+        .glossary-sheet.open {
+          transform: translate3d(0, 0, 0) !important;
+        }
+        .wl-chart-sheet.open,
+        .glossary-sheet.open {
+          transform: translate3d(-50%, 50%, 0) !important;
+        }
+      }
+    }
   </style>
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
@@ -1309,7 +1694,7 @@
   </div>
 
   <!-- Main App Shell -->
-  <div class="relative z-10 min-h-screen flex flex-col max-w-xl mx-auto">
+  <div class="app-shell relative z-10 min-h-screen flex flex-col max-w-xl mx-auto">
 
     <!-- Sticky iOS Frosted Header -->
     <header class="glass-header sticky top-0 z-30 px-3.5 pb-2">
@@ -1355,6 +1740,13 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4" />
             </svg>
             <span>تنظیمات</span>
+          </button>
+
+          <!-- Desktop-Only Glass Hamburger Menu Button (>= 768px) -->
+          <button id="desktopMenuBtn" type="button" aria-label="منوی دسترسی سریع دسکتاپ" title="منوی دسترسی سریع" aria-expanded="false" aria-controls="desktopMenuDrawer" class="ios-press h-9 sm:h-10 w-9 sm:w-10 rounded-2xl glass-surface text-slate-200 items-center justify-center shrink-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
           </button>
         </div>
       </div>
@@ -1948,7 +2340,8 @@
       const STORAGE_KEY_BRIEFINGS = 'persian_news_hub_briefings_v1';
       const STORAGE_KEY_ONCHAIN = 'persian_news_hub_onchain_v1';
       const STORAGE_KEY_DEEP_ANALYSIS = 'persian_news_hub_deep_analysis_v1';
-      const STORAGE_KEY_GEMINI_MODELS = 'persian_news_hub_gemini_models_v1';
+      const STORAGE_KEY_GEMINI_MODELS = 'persian_news_hub_gemini_models_v2';
+      const TRANSLATION_PROMPT_VERSION = 3;
       const GEMINI_MODELS_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
       const GEMINI_MODEL_CHAIN = [
         'gemini-3.6-flash',
@@ -4494,7 +4887,7 @@
             listContent = filtered.length === 0
               ? `<div class="radar-card text-center py-6 text-xs text-slate-400 font-bold">ارزی با این فیلتر یافت نشد.</div>`
               : `
-                <div class="space-y-1.5" dir="ltr" lang="en">
+                <div class="radar-grid space-y-1.5" dir="ltr" lang="en">
                   ${filtered.map(c => {
                     const isPos = c.change24h >= 0;
                     const pctText = `${isPos ? '+' : ''}${c.change24h.toFixed(2)}%`;
@@ -7152,7 +7545,8 @@
         const anyOpen = Boolean(
           (manageModal && manageModal.classList.contains('open')) ||
           (wlChartSheet && wlChartSheet.classList.contains('open')) ||
-          (glossarySheet && glossarySheet.classList.contains('open'))
+          (glossarySheet && glossarySheet.classList.contains('open')) ||
+          (typeof desktopMenuDrawer !== 'undefined' && desktopMenuDrawer && desktopMenuDrawer.classList.contains('open'))
         );
         if (anyOpen && !_isBodyScrollLocked) {
           _savedBodyScrollY = window.scrollY || window.pageYOffset || 0;
@@ -8642,9 +9036,9 @@
         const shortName = displayGeminiModelName(modelPath).toLowerCase();
         const exactIdx = GEMINI_MODEL_CHAIN.findIndex(m => m.toLowerCase() === shortName);
         if (exactIdx !== -1) return exactIdx;
-        if (shortName.includes('flash-lite')) return 100;
-        if (shortName.includes('flash')) return 120;
-        if (shortName.includes('hydrogen') || shortName.includes('pro')) return 150;
+        if (shortName.includes('flash-lite')) return 150;
+        if (shortName.includes('flash')) return 50;
+        if (shortName.includes('hydrogen') || shortName.includes('pro')) return 60;
         return 200;
       }
 
@@ -8793,17 +9187,46 @@
       }
 
       async function enrichWithGeminiApi(apiKey, rawTitle, rawDesc, sourceName) {
-        const promptText = `You are a senior Persian financial, crypto, and tech journalist at a top-tier newsroom.
-Translate and rewrite this English news item from ${sourceName} into natural, idiomatic, journalistic Persian. NEVER produce robotic or word-for-word machine translation.
+        const promptText = `You are a brilliant, warm crypto, on-chain, and macroeconomics professor explaining breaking news clearly to a smart beginner in Persian.
+Translate this English news item from ${sourceName} with FULL technical accuracy (never shallow or wrong), using short, crystal-clear, natural, respectful sentences with zero stiff/robotic phrasing — so even a newcomer grasps the exact point on the very first read.
 
-Strict Terminology & Style Glossary:
-- "Block" or "Jack Dorsey's Block" (the fintech company) -> «شرکت بلاک» or «شرکت بلاک جک دورسی» (NEVER «بلوک»!)
-- "The Block" (the media outlet) -> keep as "The Block"
-- "CryptoSlate" -> «کریپتواسلیت»
-- "DOJ" -> «وزارت دادگستری آمریکا»
-- "CEO" -> «مدیرعامل» (NEVER leave raw "CEO" in Persian prose)
-- Dollar/currency amounts like "$964 million" or "$50 trillion" -> natural Persian «۹۶۴ میلیون دلار» / «۵۰ تریلیون دلار» (NEVER «میلیون $964»!)
-- Keep crypto tickers ($BTC, $ETH, $SOL, stETH, wstETH), standard acronyms (ETF, DeFi, RWA, AI, CPI, FOMC, SEC, ECB, BoE, BoJ), and @handles clean in English.
+ABSOLUTE RULE — PROPER NOUN PRESERVATION (NO translation, NO Persian transliteration):
+- Keep ALL company names, exchanges, brands, protocols, products, people, crypto tickers, and acronyms verbatim in English/Latin inside the Persian sentence:
+  e.g. Bullish, Equiniti, Waymo, Coinbase, Binance, BlackRock, Nvidia, OpenAI, Anthropic, CryptoSlate, CoinDesk, The Block, Circle, Ripple, Meta, Apple, Block, Microsoft, Google, Tesla, SEC, ETF, Fed, DeFi, RWA, AI, CPI, FOMC, BTC, ETH, SOL, @handles.
+- NEVER semantically translate brand/company names (e.g. NEVER "Bullish" -> «صمیمی» or «صعودی» when it is the exchange name; NEVER "Circle" -> «دایره», "Ripple" -> «موج», "Meta" -> «فراداده», "Apple" -> «سیب», "Block" -> «بلوک», "Lighter" -> «فندک»).
+- NEVER transliterate foreign proper nouns into Persian script (e.g. NEVER «اکوینیتی» for Equiniti, NEVER «وایمو» for Waymo, NEVER «کریپتواسلیت» for CryptoSlate).
+
+Few-shot examples:
+- EN: "Bullish and Equiniti plan to turn traditional stocks into digital shares available 24/7"
+  FA: "Bullish و Equiniti قصد دارند سهام سنتی را به‌صورت شبانه‌روزی به سهام دیجیتال قابل تبدیل کنند"
+- EN: "Waymo driverless cars have 84% fewer injury-causing crashes than human drivers"
+  FA: "خودروهای خودران Waymo تا ۸۴ درصد کمتر از رانندگان انسانی دچار تصادف‌های همراه با مصدومیت می‌شوند"
+
+Specialized Crypto / Macro / Financial Glossary (domain meaning, NEVER literal/shallow; apply ONLY to common nouns/adjectives, NEVER company names):
+- bullish (market adj) -> صعودی (if proper noun "Bullish", keep "Bullish"!) | bearish -> نزولی
+- hawkish -> انقباضی / تندرو | dovish -> انبساطی / ملایم
+- rate cut / rate hike -> کاهش / افزایش نرخ بهره
+- yield -> بازدهی اوراق (یا بازدهی سرمایه)
+- liquidation -> لیکویید شدن / تسویه اجباری
+- short squeeze -> شورت اسکوئیز / فشار فروش استقراضی
+- funding rate -> نرخ فاندینگ | open interest -> بهره باز / موقعیت‌های باز
+- order book -> دفتر سفارشات | tokenization -> توکنیزاسیون / توکن‌سازی
+- ETF inflow / outflow -> ورود / خروج سرمایه به صندوق ETF
+- on-chain -> آن‌چین | market cap -> ارزش بازار | liquidity -> نقدینگی
+- volatility -> نوسان‌پذیری | correction -> اصلاح قیمتی | rally -> رالی / جهش صعودی | drawdown -> افت از سقف
+- hedging -> پوشش ریسک | no-action relief -> معافیت عدم اقدام نظارتی (SEC)
+- CPI / PCE / NFP -> keep acronym verbatim with exact Persian concept when helpful (شاخص تورم مصرف‌کننده CPI / مخارج مصرف شخصی PCE / اشتغال غیرکشاورزی NFP)
+- miner / miners -> ماینر / ماینرها (NEVER «مایلر»/«مایینر») | mining -> استخراج / ماینینگ | exchange -> صرافی
+- DOJ -> «وزارت دادگستری آمریکا», CEO -> «مدیرعامل», "$964 million" -> «۹۶۴ میلیون دلار»
+
+On-Chain Glossary (keep standard Latin acronyms verbatim with clear Persian meaning when helpful):
+- MVRV (نسبت ارزش بازار به ارزش واقعی) | SOPR (نسبت سود خروجی خرج‌شده) | NUPL (سود و زیان تحقق‌نیافته خالص) | NVT (نسبت ارزش شبکه به تراکنش‌ها)
+- Realized Cap (ارزش واقعی/تحقق‌یافته) | Exchange Inflow / Outflow (ورود/خروج ارز به صرافی‌ها)
+- Stablecoin Reserves (ذخایر استیبل‌کوین صرافی‌ها) | SSR (نسبت عرضه استیبل‌کوین‌ها)
+- LTH / STH (هولدرهای بلندمدت / کوتاه‌مدت) | Whale (نهنگ) | Active Addresses (آدرس‌های فعال)
+- Hash Rate (هش‌ریت / قدرت شبکه) | Difficulty (سختی شبکه) | CDD (روز-کوین نابودشده) | CVD (دلتای تجمعی حجم)
+- TVL (ارزش کل قفل‌شده) | Gas Fee (کارمزد شبکه) | Staking / Unstaking (استیکینگ / آزادسازی) | Slashing (جریمه اعتبارسنج‌ها)
+- Halving (هاوینگ) | Layer 1 / Layer 2 (لایه ۱ / لایه ۲)
 
 Return ONLY valid JSON with keys:
 - "title": crisp, engaging journalistic Persian headline
@@ -8814,7 +9237,7 @@ Content: ${String(rawDesc || '').slice(0, 1400)}`;
 
         const { data } = await callGeminiModelChain(apiKey, () => ({
           contents: [{ parts: [{ text: promptText }] }],
-          generationConfig: { responseMimeType: 'application/json', temperature: 0.25 }
+          generationConfig: { responseMimeType: 'application/json', temperature: 0.15 }
         }));
         const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
         const textOut = parts.map(p => p.text || '').join('').trim();
@@ -8848,13 +9271,21 @@ Content: ${String(rawDesc || '').slice(0, 1400)}`;
         const srcLink = item.link || item.sourceUrl || '';
         const srcCategory = item.category || 'crypto';
 
-        const deepPrompt = `You are a senior institutional crypto, macroeconomics, and technology research analyst writing in fluent, authoritative Persian.
-Write a REAL, DEEP, ORIGINAL analysis of the following news item — NEVER repeat or copy the short summary. Provide substantive context, mechanisms, and market implications.
+        const deepPrompt = `You are a brilliant crypto, on-chain, and macroeconomics professor explaining complex market news clearly to a smart beginner in Persian.
+Write a REAL, DEEP, ORIGINAL analysis — NEVER repeat or copy the short summary. Keep FULL analytical rigor (never shallow or vague), while using short, crystal-clear, natural, respectful sentences so even a newcomer immediately understands WHY this matters and HOW it works.
 
-Strict Persian Terminology:
-- "Block" / "Jack Dorsey's Block" -> «شرکت بلاک» (never «بلوک»)
-- "The Block" -> "The Block", "CryptoSlate" -> «کریپتواسلیت», "DOJ" -> «وزارت دادگستری آمریکا», "CEO" -> «مدیرعامل»
-- Currency amounts like "$964 million" -> «۹۶۴ میلیون دلار». Keep tickers ($BTC, $ETH, $SOL, stETH) and acronyms (ETF, DeFi, FOMC, CPI, SEC, ECB) clean in English.
+ABSOLUTE Proper Noun Lock:
+- Keep ALL company names, exchanges, brands, protocols, products, people, crypto tickers ($BTC, $ETH, $SOL, stETH), and acronyms (ETF, DeFi, FOMC, CPI, PCE, NFP, SEC, ECB) verbatim in English/Latin (e.g. Bullish, Equiniti, Waymo, Coinbase, Binance, BlackRock, Nvidia, OpenAI, CryptoSlate, The Block, Block). NEVER translate or transliterate them.
+- "DOJ" -> «وزارت دادگستری آمریکا», "CEO" -> «مدیرعامل», "$964 million" -> «۹۶۴ میلیون دلار».
+
+On-Chain Glossary (keep standard Latin acronyms verbatim with clear Persian meaning when helpful):
+- MVRV (نسبت ارزش بازار به ارزش واقعی) | SOPR (نسبت سود خروجی خرج‌شده) | NUPL (سود و زیان تحقق‌نیافته خالص) | NVT (نسبت ارزش شبکه به تراکنش‌ها)
+- Realized Cap (ارزش واقعی/تحقق‌یافته) | Exchange Inflow / Outflow (ورود/خروج ارز به صرافی‌ها)
+- Stablecoin Reserves (ذخایر استیبل‌کوین صرافی‌ها) | SSR (نسبت عرضه استیبل‌کوین‌ها)
+- LTH / STH (هولدرهای بلندمدت / کوتاه‌مدت) | Whale (نهنگ) | Active Addresses (آدرس‌های فعال)
+- Hash Rate (هش‌ریت / قدرت شبکه) | Difficulty (سختی شبکه) | CDD (روز-کوین نابودشده) | CVD (دلتای تجمعی حجم)
+- TVL (ارزش کل قفل‌شده) | Gas Fee (کارمزد شبکه) | Staking / Unstaking (استیکینگ / آزادسازی) | Slashing (جریمه اعتبارسنج‌ها)
+- Halving (هاوینگ) | Layer 1 / Layer 2 (لایه ۱ / لایه ۲)
 
 Return ONLY valid JSON with these exact keys:
 - "background": (Persian string, 3 to 4 rich sentences) «ماجرا و پیش‌زمینه»: توضیح کامل رویداد، دلیل اهمیت و کانتکست فنی، حقوقی یا اقتصاد کلان آن
@@ -8965,13 +9396,21 @@ Summary: ${srcSummary}`;
         const srcCategory = item.category || 'crypto';
         const deepDateLine = item.time || item.publishedAt || '';
 
-        const webDeepPrompt = `You are a senior institutional crypto, macroeconomics, and technology research analyst writing in fluent, authoritative Persian.
-Use Google Search to gather LIVE verified facts, numbers, dates, and broader context about the news event below. Enrich the analysis with concrete web-verified context that goes beyond the short headline/summary.
+        const webDeepPrompt = `You are a brilliant crypto, on-chain, and macroeconomics professor explaining complex market news clearly to a smart beginner in Persian.
+Use Google Search to gather LIVE verified facts, numbers, dates, and broader context about the news event below. Keep FULL analytical rigor and concrete web-verified data, while writing in short, crystal-clear, natural, respectful Persian so even a newcomer understands WHY this matters and HOW it works on the first read.
 
-Strict Persian Terminology:
-- "Block" / "Jack Dorsey's Block" -> «شرکت بلاک» (never «بلوک»)
-- "The Block" -> "The Block", "CryptoSlate" -> «کریپتواسلیت», "DOJ" -> «وزارت دادگستری آمریکا», "CEO" -> «مدیرعامل»
-- Currency amounts like "$964 million" -> «۹۶۴ میلیون دلار». Keep tickers ($BTC, $ETH, $SOL, stETH) and acronyms (ETF, DeFi, FOMC, CPI, SEC, ECB) clean in English.
+ABSOLUTE Proper Noun Lock:
+- Keep ALL company names, exchanges, brands, protocols, products, people, crypto tickers ($BTC, $ETH, $SOL, stETH), and acronyms (ETF, DeFi, FOMC, CPI, PCE, NFP, SEC, ECB) verbatim in English/Latin (e.g. Bullish, Equiniti, Waymo, Coinbase, Binance, BlackRock, Nvidia, OpenAI, CryptoSlate, The Block, Block). NEVER translate or transliterate them.
+- "DOJ" -> «وزارت دادگستری آمریکا», "CEO" -> «مدیرعامل», "$964 million" -> «۹۶۴ میلیون دلار».
+
+On-Chain Glossary (keep standard Latin acronyms verbatim with clear Persian meaning when helpful):
+- MVRV (نسبت ارزش بازار به ارزش واقعی) | SOPR (نسبت سود خروجی خرج‌شده) | NUPL (سود و زیان تحقق‌نیافته خالص) | NVT (نسبت ارزش شبکه به تراکنش‌ها)
+- Realized Cap (ارزش واقعی/تحقق‌یافته) | Exchange Inflow / Outflow (ورود/خروج ارز به صرافی‌ها)
+- Stablecoin Reserves (ذخایر استیبل‌کوین صرافی‌ها) | SSR (نسبت عرضه استیبل‌کوین‌ها)
+- LTH / STH (هولدرهای بلندمدت / کوتاه‌مدت) | Whale (نهنگ) | Active Addresses (آدرس‌های فعال)
+- Hash Rate (هش‌ریت / قدرت شبکه) | Difficulty (سختی شبکه) | CDD (روز-کوین نابودشده) | CVD (دلتای تجمعی حجم)
+- TVL (ارزش کل قفل‌شده) | Gas Fee (کارمزد شبکه) | Staking / Unstaking (استیکینگ / آزادسازی) | Slashing (جریمه اعتبارسنج‌ها)
+- Halving (هاوینگ) | Layer 1 / Layer 2 (لایه ۱ / لایه ۲)
 
 Return ONLY valid JSON with these exact keys:
 - "background": (Persian string, 4 to 5 rich sentences) «ماجرا و پیش‌زمینه» با جزئیات و آمار واقعی استخراج‌شده از وب
@@ -9041,6 +9480,13 @@ Summary: ${srcSummary}`;
       let _isBatchTranslating = false;
       let _lastBatchErrorBanner = '';
 
+      function isCardOutdatedTranslation(item) {
+        if (!item || !item.originalTitle) return false;
+        const tag = String(item.tag || '');
+        if (!/ترجمه AI|تحلیل AI/.test(tag)) return false;
+        return (Number(item.translationVer) || 0) < TRANSLATION_PROMPT_VERSION;
+      }
+
       function isCardUntranslatedEnglish(item) {
         if (!item) return false;
         const tag = String(item.tag || '');
@@ -9091,34 +9537,52 @@ Summary: ${srcSummary}`;
           summary: String(it.originalSummary || it.summary || '').slice(0, 420)
         }));
 
-        const promptText = `تو یک سردبیر حرفه‌ای و فارسی‌زبان اخبار کریپتو، اقتصاد کلان و هوش مصنوعی هستی.
-تمام ${compactPayload.length} خبر انگلیسی زیر را کاملاً روان، طبیعی، حرفه‌ای و بدون غلط املایی و بدون تکرار واژه‌های پشت‌سرهم به فارسی ترجمه کن.
+        const promptText = `تو یک استاد درجه‌یک کریپتو، تحلیل آن‌چین و اقتصاد کلان هستی که اخبار تخصصی را با زبانی بسیار ساده، شفاف و روان (انگار برای یک تازه‌کار باهوش توضیح می‌دهی) به فارسی برمی‌گردانی.
+تمام ${compactPayload.length} خبر انگلیسی زیر را با دقت کامل تخصصی (بدون سطحی‌نگری یا اشتباه مفهومی) و در عین حال با جملات کوتاه، خودمانی‌محترمانه، کاملاً قابل‌فهم و بدون ساختارهای پیچیده/خشک ترجمه‌زده (مثلاً به‌جای «تصادف‌های جرحی» بنویس «تصادف‌های همراه با مصدومیت») ترجمه کن تا حتی یک تازه‌کار با یک بار خواندن دقیقاً اصل ماجرا را بفهمد.
 
-واژه‌نامه ثابت و الزامی:
-- miner / miners -> ماینر / ماینرها (هرگز «مایلر» یا «مایینر» ننویس!)
-- mining -> استخراج / ماینینگ
-- exchange -> صرافی
-- yield -> بازدهی
-- bullish -> صعودی
-- bearish -> نزولی
-- liquidation -> لیکویید شدن
-- funding rate -> فاندینگ ریت
-- stablecoin -> استیبل‌کوین
-- wallet -> کیف پول
-- layer 2 -> لایه ۲
-- staking -> استیکینگ
-- halving -> هاوینگ
-- whale -> نهنگ
-- "Block" / "Jack Dorsey's Block" -> «شرکت بلاک» / «شرکت بلاک جک دورسی» (هرگز «بلوک» ننویس!)
-- "The Block" (رسانه) -> «The Block»
-- "CryptoSlate" -> «کریپتواسلیت»
-- "DOJ" -> «وزارت دادگستری آمریکا»
-- "CEO" -> «مدیرعامل»
-- مبالغ دلاری مثل "$964 million" یا "$8 billion" -> فارسی طبیعی «۹۶۴ میلیون دلار» / «۸ میلیارد دلار»
-- تیکرهای کریپتو ($BTC, $ETH, $SOL, stETH, wstETH)، اختصارهای استاندارد (ETF, DeFi, RWA, AI, CPI, FOMC, SEC, ECB, BoE, BoJ, EU, FBI) و @handleها را دقیق به انگلیسی نگه دار.
+قانون مطلق قفل کردن اسامی خاص (بسیار حیاتی):
+- **هرگز** نام شرکت‌ها، صرافی‌ها، برندها، پروتکل‌ها، محصولات، افراد، tickerها و اختصارهای تخصصی را نه ترجمه معنایی کن و نه به فارسی آوانویسی کن! همه باید **عیناً به انگلیسی/لاتین** داخل جمله فارسی روان باقی بمانند.
+- نمونه‌هایی که باید دقیقاً انگلیسی بمانند: Bullish, Equiniti, Waymo, Coinbase, Binance, BlackRock, Nvidia, OpenAI, Anthropic, CoinDesk, CryptoSlate, The Block, Circle, Ripple, Meta, Apple, Block, Microsoft, Google, Tesla, SEC, ETF, Fed, DeFi, RWA, AI, CPI, FOMC, ECB, BoE, BoJ, EU, FBI, BTC, ETH, SOL, stETH, wstETH و @handleها.
+- اشتباهات ممنوع:
+  - Bullish (نام صرافی/شرکت) هرگز نباید «صمیمی» یا «صعودی» یا «گاوی» ترجمه شود → فقط **Bullish**!
+  - Circle هرگز «دایره»، Ripple هرگز «موج»، Meta هرگز «فراداده»، Apple هرگز «سیب»، Block هرگز «بلوک»، Lighter هرگز «فندک».
+  - Equiniti هرگز «اکوینیتی»، Waymo هرگز «وایمو»، CryptoSlate هرگز «کریپتواسلیت».
+
+مثال‌های Few-Shot (دقیقاً به همین سبک بنویس):
+- ورودی: "Bullish and Equiniti plan to turn traditional stocks into digital shares available 24/7"
+  خروجی: "Bullish و Equiniti قصد دارند سهام سنتی را به‌صورت شبانه‌روزی به سهام دیجیتال قابل تبدیل کنند"
+- ورودی: "Waymo driverless cars have 84% fewer injury-causing crashes than human drivers"
+  خروجی: "خودروهای خودران Waymo تا ۸۴ درصد کمتر از رانندگان انسانی دچار تصادف‌های همراه با مصدومیت می‌شوند"
+
+واژه‌نامه تخصصی کریپتو، اقتصاد کلان و بازارهای مالی (معنای اصطلاحی و دقیق، نه تحت‌اللفظی و سطحی — فقط برای اسم عام و صفت، نه نام شرکت‌ها!):
+- bullish (فقط صفت بازار، نه صرافی Bullish!) -> صعودی | bearish -> نزولی
+- hawkish -> انقباضی / تندرو | dovish -> انبساطی / ملایم
+- rate cut / rate hike -> کاهش / افزایش نرخ بهره
+- yield -> بازدهی اوراق (یا بازدهی سرمایه)
+- liquidation -> لیکویید شدن / تسویه اجباری
+- short squeeze -> شورت اسکوئیز / فشار فروش استقراضی
+- funding rate -> نرخ فاندینگ | open interest -> بهره باز / موقعیت‌های باز
+- order book -> دفتر سفارشات | tokenization -> توکنیزاسیون / توکن‌سازی
+- ETF inflow / outflow -> ورود / خروج سرمایه به صندوق ETF
+- on-chain -> آن‌چین | market cap -> ارزش بازار | liquidity -> نقدینگی
+- volatility -> نوسان‌پذیری | correction -> اصلاح قیمتی | rally -> رالی / جهش صعودی | drawdown -> افت از سقف
+- hedging -> پوشش ریسک | no-action relief -> معافیت عدم اقدام نظارتی (SEC)
+- CPI / PCE / NFP -> اختصار عیناً لاتین همراه با مفهوم دقیق فارسی (تورم مصرف‌کننده CPI / مخارج مصرف شخصی PCE / اشتغال غیرکشاورزی NFP)
+- miner / miners -> ماینر / ماینرها (هرگز «مایلر» یا «مایینر»!) | mining -> استخراج / ماینینگ | exchange -> صرافی
+- stablecoin -> استیبل‌کوین | wallet -> کیف پول | layer 2 -> لایه ۲ | staking -> استیکینگ | halving -> هاوینگ | whale -> نهنگ
+- "DOJ" -> «وزارت دادگستری آمریکا» | "CEO" -> «مدیرعامل» | "$964 million" -> «۹۶۴ میلیون دلار»
+
+واژه‌نامه تخصصی On-Chain (اختصار استاندارد لاتین را عیناً نگه دار و در صورت نیاز معنای روان فارسی را کنار آن بیاور):
+- MVRV (نسبت ارزش بازار به ارزش واقعی) | SOPR (نسبت سود خروجی خرج‌شده) | NUPL (سود و زیان تحقق‌نیافته خالص) | NVT (نسبت ارزش شبکه به تراکنش‌ها)
+- Realized Cap (ارزش واقعی/تحقق‌یافته) | Exchange Inflow / Outflow (ورود/خروج ارز به صرافی‌ها)
+- Stablecoin Reserves (ذخایر استیبل‌کوین صرافی‌ها) | SSR (نسبت عرضه استیبل‌کوین‌ها)
+- LTH / STH (هولدرهای بلندمدت / کوتاه‌مدت) | Whale (نهنگ) | Active Addresses (آدرس‌های فعال)
+- Hash Rate (هش‌ریت / قدرت شبکه) | Difficulty (سختی شبکه) | CDD (روز-کوین نابودشده) | CVD (دلتای تجمعی حجم)
+- TVL (ارزش کل قفل‌شده) | Gas Fee (کارمزد شبکه) | Staking / Unstaking (استیکینگ / آزادسازی) | Slashing (جریمه اعتبارسنج‌ها)
+- Halving (هاوینگ) | Layer 1 / Layer 2 (لایه ۱ / لایه ۲)
 
 قانون بازبینی اجباری قبل از تولید JSON:
-قبل از برگرداندن خروجی، تیتر و خلاصه هر خبر را کلمه‌به‌کلمه از نظر غلط املایی و تکرار واژه‌های پشت‌سرهم (مثل «صرافی صرافی» یا «مایلر») بازبینی و اصلاح کن.
+قبل از برگرداندن خروجی، تیتر و خلاصه هر خبر را کلمه‌به‌کلمه بازبینی کن تا: (۱) هیچ اسم خاصی ترجمه یا فارسی‌سازی نشده باشد، (۲) هیچ تکرار واژه‌ای (مثل «صرافی صرافی») یا غلط املایی (مثل «مایلر») وجود نداشته باشد، و (۳) جمله‌بندی کاملاً انسانی و خبری باشد.
 
 فقط یک آرایه JSON معتبر با دقیقاً همین طول (${compactPayload.length}) برگردان که هر آیتم شامل این فیلدها باشد:
 - "id": دقیقاً مطابق id ورودی
@@ -9167,7 +9631,7 @@ ${JSON.stringify(compactPayload)}`;
         return idx === -1 ? 9 : idx + 1;
       }
 
-      async function batchTranslateCards(targetCards, { batchSize = 5, maxItems = 36, silentErrors = false, onlyTab = '' } = {}) {
+      async function batchTranslateCards(targetCards, { batchSize = 5, maxItems = 36, silentErrors = false, onlyTab = '', allowRetranslate = false } = {}) {
         if (_isBatchTranslating) return { translated: 0, error: '', busy: true };
         const shouldTranslate = onlyTab ? true : (!rssAutoTranslateToggle || rssAutoTranslateToggle.checked);
         const apiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
@@ -9184,7 +9648,7 @@ ${JSON.stringify(compactPayload)}`;
           .filter(it => {
             if (!it || !it.id || seenIds.has(it.id)) return false;
             if (onlyTab && it.category !== onlyTab) return false;
-            if (!isCardUntranslatedEnglish(it)) return false;
+            if (!isCardUntranslatedEnglish(it) && !(allowRetranslate && isCardOutdatedTranslation(it))) return false;
             seenIds.add(it.id);
             return true;
           });
@@ -9284,6 +9748,7 @@ ${JSON.stringify(compactPayload)}`;
                 liveCard.summary = sanitizePersianTranslation(String(row.summary).trim());
               }
               liveCard.tag = `${prefixTag} • ترجمه AI`;
+              liveCard.translationVer = TRANSLATION_PROMPT_VERSION;
               chunkUpdated++;
               totalTranslated++;
             });
@@ -9304,6 +9769,11 @@ ${JSON.stringify(compactPayload)}`;
         const untranslated = state.items.filter(it => isCardUntranslatedEnglish(it));
         if (untranslated.length > 0) {
           batchTranslateCards(untranslated, { batchSize: 5, maxItems: 27, silentErrors: true });
+          return;
+        }
+        const outdated = state.items.filter(it => isCardOutdatedTranslation(it));
+        if (outdated.length > 0) {
+          batchTranslateCards(outdated, { batchSize: 5, maxItems: 10, silentErrors: true, allowRetranslate: true });
         }
       }
 
@@ -9318,8 +9788,13 @@ ${JSON.stringify(compactPayload)}`;
             return;
           }
           const tabUntranslated = state.items.filter(it => it.category === activeTab && isCardUntranslatedEnglish(it));
-          if (tabUntranslated.length === 0) {
-            showToast('همه اخبار این تب ترجمه شده‌اند.', 'success');
+          const tabOutdated = tabUntranslated.length === 0
+            ? state.items.filter(it => it.category === activeTab && isCardOutdatedTranslation(it))
+            : [];
+          const tabTargets = tabUntranslated.length > 0 ? tabUntranslated : tabOutdated;
+          const isRetrans = tabUntranslated.length === 0 && tabOutdated.length > 0;
+          if (tabTargets.length === 0) {
+            showToast('همه اخبار این تب با نسخه جدید ترجمه شده‌اند.', 'success');
             return;
           }
           if (_isBatchTranslating) {
@@ -9328,9 +9803,9 @@ ${JSON.stringify(compactPayload)}`;
           }
           translateTabBtn.disabled = true;
           translateTabBtn.classList.add('is-translating');
-          showToast(`در حال ترجمه اخبار ${TAB_FA_NAMES[activeTab]}…`, 'info');
+          showToast(isRetrans ? `در حال بازترجمه اخبار ${TAB_FA_NAMES[activeTab]} با پرامپت جدید…` : `در حال ترجمه اخبار ${TAB_FA_NAMES[activeTab]}…`, 'info');
           try {
-            const res = await batchTranslateCards(tabUntranslated, { batchSize: 5, maxItems: 45, silentErrors: true, onlyTab: activeTab });
+            const res = await batchTranslateCards(tabTargets, { batchSize: 5, maxItems: isRetrans ? 25 : 45, silentErrors: true, onlyTab: activeTab, allowRetranslate: isRetrans });
             if (res && res.error) {
               const is429 = /429|quota|rate|RESOURCE_EXHAUSTED/i.test(res.error);
               const isNet = /abort|fetch|network|timeout/i.test(res.error);
@@ -9383,8 +9858,8 @@ ${JSON.stringify(compactPayload)}`;
           if (aiResult && aiResult.title) {
             _lastGeminiErrorMsg = '';
             return {
-              finalTitle: String(aiResult.title).trim(),
-              finalSummary: String(aiResult.summary || aiResult.title).trim(),
+              finalTitle: sanitizePersianTranslation(String(aiResult.title).trim()),
+              finalSummary: sanitizePersianTranslation(String(aiResult.summary || aiResult.title).trim()),
               finalAnalysis: '',
               finalPoints: [],
               wasTranslated: true,
@@ -9479,6 +9954,7 @@ ${JSON.stringify(compactPayload)}`;
             item.title = res.finalTitle;
             item.summary = res.finalSummary;
             item.tag = res.tagLabel;
+            item.translationVer = TRANSLATION_PROMPT_VERSION;
             persistItems();
             showToast('با هوش مصنوعی Gemini به فارسی ترجمه شد', 'success');
           } else {
@@ -9639,6 +10115,7 @@ ${JSON.stringify(compactPayload)}`;
                       target.summary = tr.finalSummary;
                       target.keyPoints = tr.finalPoints;
                       target.tag = tr.tagLabel;
+                      target.translationVer = TRANSLATION_PROMPT_VERSION;
                       target.originalTitle = rawTitle;
                       target.originalSummary = rawSummary;
                       doneCount++;
@@ -10427,8 +10904,21 @@ ${JSON.stringify(compactPayload)}`;
         let fixedAny = false;
         (state.items || []).forEach(it => {
           if (!it || !it.tag || !/ترجمه/.test(it.tag)) return;
-          const nt = sanitizePersianTranslation(it.title || '');
-          const ns = sanitizePersianTranslation(it.summary || '');
+          let nt = sanitizePersianTranslation(it.title || '');
+          let ns = sanitizePersianTranslation(it.summary || '');
+          // Deterministically restore verified proper nouns if legacy cache transliterated them
+          const origRef = `${it.originalTitle || ''} ${it.originalSummary || ''}`;
+          const BRAND_RESTORES = [
+            [/\bEquiniti\b/i, /اکوینیتی/g, 'Equiniti'],
+            [/\bWaymo\b/i, /وایمو/g, 'Waymo'],
+            [/\bCryptoSlate\b/i, /کریپتواسلیت/g, 'CryptoSlate']
+          ];
+          BRAND_RESTORES.forEach(([enRe, faRe, brand]) => {
+            if (enRe.test(origRef)) {
+              nt = nt.replace(faRe, brand);
+              ns = ns.replace(faRe, brand);
+            }
+          });
           if (nt !== it.title || ns !== it.summary) {
             it.title = nt;
             it.summary = ns;
@@ -10440,6 +10930,125 @@ ${JSON.stringify(compactPayload)}`;
           renderFeed();
         }
       })();
+      // --- Desktop-Only Glass Hamburger Drawer & Staggered Card Entrance ---
+      const desktopMenuBtn = document.getElementById('desktopMenuBtn');
+      const desktopMenuDrawer = document.getElementById('desktopMenuDrawer');
+      const desktopDrawerBackdrop = document.getElementById('desktopDrawerBackdrop');
+      const closeDesktopMenuBtn = document.getElementById('closeDesktopMenuBtn');
+      const desktopDrawerThemeLabel = document.getElementById('desktopDrawerThemeLabel');
+
+      function syncDesktopDrawerActive() {
+        if (!desktopMenuDrawer) return;
+        desktopMenuDrawer.querySelectorAll('[data-dmenu-tab]').forEach(btn => {
+          btn.classList.toggle('is-active', !state.onlyBookmarks && btn.dataset.dmenuTab === state.activeTab);
+        });
+        if (desktopDrawerThemeLabel) {
+          const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+          desktopDrawerThemeLabel.textContent = isLight ? 'تغییر به تم تیره' : 'تغییر به تم روشن';
+        }
+      }
+
+      function openDesktopMenu() {
+        if (!desktopMenuDrawer || !desktopDrawerBackdrop) return;
+        syncDesktopDrawerActive();
+        desktopDrawerBackdrop.classList.add('open');
+        desktopMenuDrawer.classList.add('open');
+        desktopDrawerBackdrop.setAttribute('aria-hidden', 'false');
+        desktopMenuDrawer.setAttribute('aria-hidden', 'false');
+        if (desktopMenuBtn) desktopMenuBtn.setAttribute('aria-expanded', 'true');
+        syncBodyScrollLock();
+      }
+
+      function closeDesktopMenu() {
+        if (!desktopMenuDrawer || !desktopDrawerBackdrop) return;
+        desktopDrawerBackdrop.classList.remove('open');
+        desktopMenuDrawer.classList.remove('open');
+        desktopDrawerBackdrop.setAttribute('aria-hidden', 'true');
+        desktopMenuDrawer.setAttribute('aria-hidden', 'true');
+        if (desktopMenuBtn) desktopMenuBtn.setAttribute('aria-expanded', 'false');
+        syncBodyScrollLock();
+      }
+
+      function triggerDesktopStaggerEntrance() {
+        if (!window.matchMedia || !window.matchMedia('(min-width: 768px)').matches) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const targets = state.activeTab === 'watchlist'
+          ? Array.from(document.querySelectorAll('#cryptoWatchlistSection .watchlist-card, #cryptoWatchlistSection .radar-card')).slice(0, 16)
+          : Array.from(document.querySelectorAll('#feedContainer > article')).slice(0, 9);
+        targets.forEach((el, idx) => {
+          el.classList.remove('desktop-card-enter');
+          el.style.animationDelay = `${Math.min(idx * 28, 220)}ms`;
+          void el.offsetWidth;
+          el.classList.add('desktop-card-enter');
+        });
+      }
+
+      if (desktopMenuBtn) desktopMenuBtn.addEventListener('click', () => {
+        if (desktopMenuDrawer && desktopMenuDrawer.classList.contains('open')) closeDesktopMenu();
+        else openDesktopMenu();
+      });
+      if (closeDesktopMenuBtn) closeDesktopMenuBtn.addEventListener('click', closeDesktopMenu);
+      if (desktopDrawerBackdrop) desktopDrawerBackdrop.addEventListener('click', closeDesktopMenu);
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape' && desktopMenuDrawer && desktopMenuDrawer.classList.contains('open')) {
+          closeDesktopMenu();
+        }
+      });
+
+      if (desktopMenuDrawer) {
+        desktopMenuDrawer.querySelectorAll('[data-dmenu-tab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const tab = btn.dataset.dmenuTab;
+            closeDesktopMenu();
+            const targetBtn = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
+            if (targetBtn) {
+              if (tab === 'watchlist') {
+                watchlistSubView = 'mine';
+                const wlHost = document.getElementById('cryptoWatchlistSection');
+                if (wlHost) wlHost.dataset.wlSig = '';
+              }
+              targetBtn.click();
+              setTimeout(triggerDesktopStaggerEntrance, 20);
+            }
+          });
+        });
+
+        desktopMenuDrawer.querySelectorAll('[data-dmenu-action]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const act = btn.dataset.dmenuAction;
+            closeDesktopMenu();
+            if (act === 'radar') {
+              watchlistSubView = 'radar';
+              const wlHost = document.getElementById('cryptoWatchlistSection');
+              if (wlHost) wlHost.dataset.wlSig = '';
+              const wlTabBtn = document.querySelector('.tab-btn[data-tab="watchlist"]');
+              if (wlTabBtn && state.activeTab !== 'watchlist') wlTabBtn.click();
+              else renderCryptoWatchlist();
+              fetchMarketRadar(false);
+              setTimeout(triggerDesktopStaggerEntrance, 40);
+            } else if (act === 'glossary') {
+              openOnchainGlossary('mvrv');
+            } else if (act === 'settings') {
+              openManageModal('rss');
+            } else if (act === 'refresh') {
+              if (manualRefreshBtn) manualRefreshBtn.click();
+            } else if (act === 'translate') {
+              if (translateTabBtn) translateTabBtn.click();
+            } else if (act === 'theme') {
+              if (themeToggleBtn) themeToggleBtn.click();
+              syncDesktopDrawerActive();
+            }
+          });
+        });
+      }
+
+      // Hook desktop-only subtle staggered entrance on bottom tab clicks
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          setTimeout(triggerDesktopStaggerEntrance, 20);
+        });
+      });
+
       setTimeout(() => { positionTabActivePill(); scheduleAutoBatchTranslateCache(); }, 350);
     })();
   </script>
@@ -10470,5 +11079,113 @@ ${JSON.stringify(compactPayload)}`;
       <button id="glossaryDoneBtn" type="button" class="ios-press h-10 px-4 rounded-2xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-slate-200 text-xs font-bold shrink-0">بستن</button>
     </div>
   </aside>
+
+  <!-- Desktop-Only Right-Side Glass Hamburger Drawer (>= 768px) -->
+  <div id="desktopDrawerBackdrop" aria-hidden="true"></div>
+  <aside id="desktopMenuDrawer" role="dialog" aria-modal="true" aria-label="منوی دسترسی سریع myFeed" aria-hidden="true">
+    <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+      <div class="min-w-0">
+        <div class="text-base font-black text-white tracking-tight" dir="ltr" lang="en">myFeed</div>
+        <div class="text-[10.5px] font-semibold text-slate-400">دسترسی سریع دسکتاپ</div>
+      </div>
+      <button id="closeDesktopMenuBtn" type="button" aria-label="بستن منو" class="ios-press wl-close-glass w-8 h-8 rounded-full flex items-center justify-center text-sm shrink-0">✕</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto py-3 space-y-4">
+      <!-- Main Tabs -->
+      <div class="space-y-1">
+        <div class="text-[10px] font-bold text-slate-400 px-2 pb-0.5">تب‌های اصلی</div>
+        <button type="button" data-dmenu-tab="crypto" class="desktop-drawer-item">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+            <span>کریپتو</span>
+          </span>
+          <span class="text-[10px] opacity-60">نبض بازار</span>
+        </button>
+        <button type="button" data-dmenu-tab="analysts" class="desktop-drawer-item">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l5-5 4 4 9-9M15 7h6v6" /></svg>
+            <span>تحلیل</span>
+          </span>
+          <span class="text-[10px] opacity-60" dir="ltr" lang="en">Analysis</span>
+        </button>
+        <button type="button" data-dmenu-tab="fundamental" class="desktop-drawer-item">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <span>فاندامنتال</span>
+          </span>
+          <span class="text-[10px] opacity-60">اقتصاد کلان</span>
+        </button>
+        <button type="button" data-dmenu-tab="ai" class="desktop-drawer-item">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-violet-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+            <span>هوش مصنوعی</span>
+          </span>
+          <span class="text-[10px] opacity-60" dir="ltr" lang="en">AI News</span>
+        </button>
+        <button type="button" data-dmenu-tab="watchlist" class="desktop-drawer-item">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-teal-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" /></svg>
+            <span>واچ‌لیست</span>
+          </span>
+          <span class="text-[10px] opacity-60" dir="ltr" lang="en">Watchlist</span>
+        </button>
+      </div>
+
+      <!-- Shortcuts -->
+      <div class="space-y-1 pt-2 border-t border-white/10">
+        <div class="text-[10px] font-bold text-slate-400 px-2 pb-0.5">میانبرهای سریع</div>
+        <button type="button" data-dmenu-action="radar" class="desktop-drawer-item">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0-5v2m0 14v2m9-9h-2M5 12H3" /></svg>
+            <span>رادار بازار</span>
+          </span>
+          <span class="text-[10px] opacity-60">اسکرینر</span>
+        </button>
+        <button type="button" data-dmenu-action="glossary" class="desktop-drawer-item">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+            <span>دانشنامه ۱۲ شاخص آنچین</span>
+          </span>
+          <span class="text-[10px] opacity-60">آفلاین</span>
+        </button>
+        <button type="button" data-dmenu-action="settings" class="desktop-drawer-item">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4" /></svg>
+            <span>تنظیمات</span>
+          </span>
+          <span class="text-[10px] opacity-60">فید و AI</span>
+        </button>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="space-y-1 pt-2 border-t border-white/10">
+        <div class="text-[10px] font-bold text-slate-400 px-2 pb-0.5">اقدامات سریع</div>
+        <button type="button" data-dmenu-action="refresh" class="desktop-drawer-item">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+            <span>بروزرسانی اخبار</span>
+          </span>
+        </button>
+        <button type="button" data-dmenu-action="translate" class="desktop-drawer-item">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" /></svg>
+            <span>ترجمه تب فعلی</span>
+          </span>
+        </button>
+        <button type="button" data-dmenu-action="theme" class="desktop-drawer-item">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364l-1.414-1.414M7.05 7.05L5.636 5.636m12.728 0l-1.414 1.414M7.05 16.95l-1.414 1.414M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+            <span id="desktopDrawerThemeLabel">تغییر تم (روشن / تیره)</span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div class="pt-2.5 border-t border-white/10 text-center text-[10px] font-medium text-slate-400/75" dir="ltr" lang="en">
+      myFeed • Idea by Amin Mehri
+    </div>
+  </aside>
+
 </body>
 </html>
