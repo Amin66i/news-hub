@@ -919,11 +919,12 @@
       z-index: 96;
       visibility: hidden;
       pointer-events: none;
+      opacity: 0;
       transform: translate3d(-50%, 104%, 0);
-      will-change: transform;
+      will-change: transform, opacity;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      transition: transform 0.24s cubic-bezier(0.4, 0, 1, 1), visibility 0s linear 0.24s;
+      transition: transform 0.24s cubic-bezier(0.4, 0, 1, 1), opacity 0.20s ease, visibility 0s linear 0.24s;
       border-radius: 34px 34px 0 0;
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-bottom: none;
@@ -939,8 +940,9 @@
     .wl-chart-sheet.open {
       visibility: visible;
       pointer-events: auto;
+      opacity: 1;
       transform: translate3d(-50%, 0, 0);
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
     }
     .wl-chart-sheet.is-dragging {
       transition: none !important;
@@ -3116,12 +3118,20 @@
               <span class="mf-sub text-[10px] font-medium">لمس تکی برای دریافت جداگانه</span>
             </div>
 
-            <button id="updateAllFeedsBtn" type="button" class="mf-btn-sunset ios-press w-full py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition-all">
-              <svg id="updateAllFeedsIcon" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-              </svg>
-              <span id="updateAllFeedsBtnText">بروزرسانی همه فیدها</span>
-            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="updateAllFeedsBtn" type="button" class="mf-btn-sunset ios-press h-10 px-3 rounded-xl text-[11.5px] sm:text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all whitespace-nowrap">
+                <svg id="updateAllFeedsIcon" class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span id="updateAllFeedsBtnText">بروزرسانی فیدها</span>
+              </button>
+              <button id="updateAllTranslationsBtn" type="button" class="mf-btn-glass ios-press h-10 px-3 rounded-xl text-[11.5px] sm:text-xs font-bold flex items-center justify-center gap-1.5 transition-all whitespace-nowrap">
+                <svg id="updateAllTranslationsIcon" class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                </svg>
+                <span id="updateAllTranslationsBtnText">بروزرسانی ترجمه‌ها</span>
+              </button>
+            </div>
 
             <div id="updateAllProgressWrap" class="hidden mf-status-box p-2.5 space-y-1.5">
               <div class="flex items-center justify-between gap-2 text-[10px]">
@@ -3469,7 +3479,7 @@
 
     <!-- Price Hero + H / L -->
     <div class="px-5 pb-1.5 shrink-0" dir="ltr">
-      <div id="wlChartDelta" class="text-[13px] font-bold tabular-nums text-emerald-400">--</div>
+      <div id="wlChartDelta" class="min-h-[20px] leading-5 text-[13px] font-bold tabular-nums text-emerald-400">&nbsp;</div>
       <div class="flex items-baseline gap-1.5 mt-1">
         <span id="wlChartPrice" class="text-[32px] leading-none font-extrabold tracking-tight text-white tabular-nums">--</span>
         <span class="text-xs font-bold text-slate-400">USD</span>
@@ -5103,14 +5113,15 @@
         if (!wlChartPrice || !wlChartDelta) return;
         wlChartPrice.textContent = formatChartPricePrecise(priceVal);
         if (!Number.isFinite(priceVal) || !Number.isFinite(refPrice) || refPrice <= 0) {
-          wlChartDelta.textContent = '';
+          wlChartDelta.className = 'min-h-[20px] leading-5 text-[13px] font-bold tabular-nums text-slate-400';
+          wlChartDelta.textContent = '\u00A0';
           return;
         }
         const diff = priceVal - refPrice;
         const pct = (diff / refPrice) * 100;
         const pos = diff >= 0;
         const sign = pos ? '+' : '';
-        wlChartDelta.className = `mt-1.5 text-[13px] font-bold tabular-nums ${pos ? 'text-emerald-500' : 'text-rose-500'}`;
+        wlChartDelta.className = `min-h-[20px] leading-5 text-[13px] font-bold tabular-nums ${pos ? 'text-emerald-500' : 'text-rose-500'}`;
         wlChartDelta.textContent = `${pos ? '↑' : '↓'} ${formatChartPricePrecise(Math.abs(diff))} (${sign}${pct.toFixed(2)}%) ${label || ''}`.trim();
       }
 
@@ -5322,14 +5333,22 @@
       }
       function resetWlHeaderDeltaForLoading() {
         if (wlChartDelta) {
-          wlChartDelta.className = 'text-[13px] font-bold tabular-nums text-slate-400';
-          wlChartDelta.textContent = '--';
+          wlChartDelta.className = 'min-h-[20px] leading-5 text-[13px] font-bold tabular-nums text-slate-400';
+          wlChartDelta.textContent = '\u00A0';
         }
         if (wlChartScrubInfo) wlChartScrubInfo.textContent = '';
       }
 
+      const _wlBinanceMemCache = new Map();
+      const WL_OHLC_MEM_TTL_MS = 60000;
+
       async function fetchWlFromBinance(spotSym, tf, signal) {
         const cfg = WL_BINANCE_CFG[tf] || WL_BINANCE_CFG['1D'];
+        const memKey = `${spotSym}_${cfg.interval}`;
+        const cached = _wlBinanceMemCache.get(memKey);
+        if (cached && (Date.now() - cached.ts) < WL_OHLC_MEM_TTL_MS && Array.isArray(cached.data?.series)) {
+          return cached.data;
+        }
         const pair = `${spotSym}USDT`;
         const qs = `symbol=${encodeURIComponent(pair)}&interval=${cfg.interval}&limit=${cfg.limit}`;
         const urls = [
@@ -5344,7 +5363,11 @@
             if (Array.isArray(rows) && rows.length >= 4) {
               const series = rows.map(k => [Number(k[0]), Number(k[1]), Number(k[2]), Number(k[3]), Number(k[4])])
                 .filter(p => Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[4]));
-              if (series.length >= 4) return { series, isCandle: true, sourceLabel: 'Binance • OHLC' };
+              if (series.length >= 4) {
+                const result = { series, isCandle: true, sourceLabel: 'Binance • OHLC' };
+                _wlBinanceMemCache.set(memKey, { ts: Date.now(), data: result });
+                return result;
+              }
             }
           } catch (_e) {
             if (signal && signal.aborted) throw _e;
@@ -5571,8 +5594,15 @@
         if (wlChartLogo) {
           wlChartLogo.innerHTML = buildSmartLogoImgHtml(coin);
         }
-        resetWlHeaderDeltaForLoading();
-        if (wlChartPrice) wlChartPrice.textContent = formatChartPricePrecise(coin.price);
+        const _seedPrice = Number(coin.price);
+        const _seedPct = Number(coin.change24h);
+        if (Number.isFinite(_seedPrice) && Number.isFinite(_seedPct) && _seedPct > -100) {
+          const _seedRef = _seedPrice / (1 + _seedPct / 100);
+          updateWlHeaderDelta(_seedPrice, _seedRef, '');
+        } else {
+          resetWlHeaderDeltaForLoading();
+          if (wlChartPrice) wlChartPrice.textContent = formatChartPricePrecise(coin.price);
+        }
         if (wlChartScrubInfo) wlChartScrubInfo.textContent = '';
 
         if (wlTimeframeRow) {
@@ -13325,7 +13355,7 @@ ${JSON.stringify(compactPayload)}`;
             updateBtn.disabled = false;
             updateBtn.classList.remove('is-updating');
           }
-          if (updateBtnText) updateBtnText.textContent = 'بروزرسانی همه فیدها';
+          if (updateBtnText) updateBtnText.textContent = 'بروزرسانی فیدها';
           if (progressBar) progressBar.style.width = '100%';
           if (progressText) progressText.textContent = `بروزرسانی کامل شد (${toPersianDigits(succeededFeeds)} منبع موفق)`;
           if (statsText) statsText.textContent = `${toPersianDigits(newCards.length)} جدید | ${toPersianDigits(translatedCount)} ترجمه`;
@@ -13345,6 +13375,59 @@ ${JSON.stringify(compactPayload)}`;
           updateAllFeedsBtn.classList.add('is-tapping', 'is-shimmering');
           setTimeout(() => updateAllFeedsBtn.classList.remove('is-tapping', 'is-shimmering'), 720);
           refreshAllLiveFeeds();
+        });
+      }
+      const updateAllTranslationsBtn = document.getElementById('updateAllTranslationsBtn');
+      if (updateAllTranslationsBtn) {
+        updateAllTranslationsBtn.addEventListener('click', async () => {
+          if (updateAllTranslationsBtn.disabled) return;
+          const btnIcon = document.getElementById('updateAllTranslationsIcon');
+          const btnText = document.getElementById('updateAllTranslationsBtnText');
+          const progressWrap = document.getElementById('updateAllProgressWrap');
+          const progressBar = document.getElementById('updateAllProgressBar');
+          const progressText = document.getElementById('updateAllProgressText');
+          const statsText = document.getElementById('updateAllStatsText');
+
+          updateAllTranslationsBtn.disabled = true;
+          if (btnIcon) btnIcon.classList.add('animate-spin');
+          if (btnText) btnText.textContent = 'در حال ترجمه...';
+          if (progressWrap) progressWrap.classList.remove('hidden');
+          if (progressBar) progressBar.style.width = '18%';
+          if (progressText) progressText.textContent = 'در حال بررسی کش ترجمه‌ها...';
+          if (statsText) statsText.textContent = '۰ جدید | ۰ ترجمه';
+
+          let kvHits = 0;
+          let gemTranslated = 0;
+          try {
+            const untranslated = (state.items || []).filter(it => !isLowQualityStubItem(it) && isCardUntranslatedEnglish(it));
+            kvHits = await hydrateTranslationsFromWorkerCache(untranslated);
+            if (progressBar) progressBar.style.width = '45%';
+            if (statsText) statsText.textContent = `۰ جدید | ${toPersianDigits(kvHits)} ترجمه`;
+
+            const remaining = (state.items || []).filter(it => !isLowQualityStubItem(it) && isCardUntranslatedEnglish(it));
+            if (remaining.length > 0) {
+              if (progressText) progressText.textContent = `در حال ترجمه ${toPersianDigits(Math.min(50, remaining.length))} خبر باقی‌مانده...`;
+              const res = await batchTranslateCards(remaining, { batchSize: 3, maxItems: 50, silentErrors: false });
+              gemTranslated = (res && res.translated) || 0;
+            }
+            const totalDone = kvHits + gemTranslated;
+            if (progressBar) progressBar.style.width = '100%';
+            if (statsText) statsText.textContent = `۰ جدید | ${toPersianDigits(totalDone)} ترجمه`;
+            if (totalDone > 0) {
+              if (progressText) progressText.textContent = `ترجمه‌ها بروزرسانی شد (${toPersianDigits(totalDone)} خبر)`;
+              showToast(`${toPersianDigits(totalDone)} خبر به فارسی ترجمه شد`, 'success');
+            } else {
+              if (progressText) progressText.textContent = 'همه اخبار موجود ترجمه شده‌اند';
+              showToast('همه اخبار موجود از قبل ترجمه شده‌اند', 'info');
+            }
+          } catch (_e) {
+            if (progressText) progressText.textContent = 'خطا در بروزرسانی ترجمه‌ها';
+            showToast('خطا در بروزرسانی ترجمه‌ها', 'error');
+          } finally {
+            updateAllTranslationsBtn.disabled = false;
+            if (btnIcon) btnIcon.classList.remove('animate-spin');
+            if (btnText) btnText.textContent = 'بروزرسانی ترجمه‌ها';
+          }
         });
       }
 
