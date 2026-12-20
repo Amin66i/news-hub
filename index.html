@@ -10457,7 +10457,7 @@
           }
           setStatus(workerStatusEl, 'در حال بررسی سلامت Worker...', 'info');
           try {
-            const res = await fetchWithTimeout(`${urlVal}/api/health`, { method: 'GET' }, 10000);
+            const res = await fetchWithTimeout(`${urlVal}/api/health?t=${Date.now()}`, { method: 'GET', cache: 'no-store' }, 10000);
             const data = await res.json().catch(() => null);
             if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || `HTTP ${res.status}`);
             const keyMsg = data.hasGeminiKey ? 'کلید Gemini ✓' : 'بدون کلید Gemini ✗';
@@ -10482,6 +10482,7 @@
           setStatus(pushStatusEl, '۱/۴ دریافت مجوز اعلان از دستگاه...', 'info');
 
           (async () => {
+            let step = '۱/۴ مجوز اعلان';
             try {
               const perm = await permPromise;
               if (perm !== 'granted') {
@@ -10493,46 +10494,55 @@
                 setStatus(pushStatusEl, 'ابتدا آدرس Cloudflare Worker را بالا وارد و ذخیره کنید.', 'err');
                 return;
               }
+
+              step = '۲/۴ ثبت sw.js';
               setStatus(pushStatusEl, '۲/۴ ثبت Service Worker (sw.js)...', 'info');
               const reg = await withTimeoutPromise(
                 navigator.serviceWorker.register('./sw.js', { scope: './' }),
-                5000,
-                'ثبت sw.js بیش از ۵ ثانیه طول کشید.'
+                8000,
+                'ثبت sw.js بیش از ۸ ثانیه طول کشید.'
               );
-              await withTimeoutPromise(navigator.serviceWorker.ready, 5000, 'sw.js آماده نشد.');
+              await withTimeoutPromise(navigator.serviceWorker.ready, 8000, 'sw.js آماده نشد.');
 
+              step = '۳/۴ دریافت کلید VAPID';
               setStatus(pushStatusEl, '۳/۴ دریافت کلید VAPID از Worker...', 'info');
-              const pkRes = await fetchWithTimeout(`${cfg.url}/api/push/public-key`, { method: 'GET' }, 10000);
+              const pkRes = await fetchWithTimeout(`${cfg.url}/api/push/public-key?t=${Date.now()}`, { method: 'GET', cache: 'no-store' }, 10000);
               const pkData = await pkRes.json().catch(() => null);
               if (!pkRes.ok || !pkData || !pkData.publicKey) {
-                throw new Error((pkData && pkData.error) || 'کلید VAPID از Worker دریافت نشد.');
+                throw new Error((pkData && pkData.error) || `پاسخ نامعتبر از سرور (HTTP ${pkRes.status})`);
+              }
+              const vapidBytes = base64UrlToUint8Array(pkData.publicKey);
+              if (vapidBytes.length !== 65) {
+                throw new Error(`طول کلید VAPID نامعتبر است (${vapidBytes.length} بایت؛ باید ۶۵ بایت باشد).`);
               }
 
-              const sub = await reg.pushManager.subscribe({
+              step = '۳/۴ اشتراک Push در مرورگر';
+              const existingSub = await reg.pushManager.getSubscription().catch(() => null);
+              const sub = existingSub || await reg.pushManager.subscribe({
                 userVisibleOnly: true,
-                applicationServerKey: base64UrlToUint8Array(pkData.publicKey)
+                applicationServerKey: vapidBytes
               });
 
+              step = '۴/۴ ذخیره اشتراک روی Worker';
               setStatus(pushStatusEl, '۴/۴ ذخیره اشتراک روی Worker...', 'info');
               const subRes = await fetchWithTimeout(`${cfg.url}/api/push/subscribe`, {
                 method: 'POST',
+                cache: 'no-store',
                 headers: buildWorkerHeaders(cfg.token),
                 body: JSON.stringify({ ...(sub.toJSON ? sub.toJSON() : sub), deviceId: getOrCreatePushDeviceId(), notifyCategories: getPushCategoryPrefs(), breakingOnly: breakingOnlyToggle ? breakingOnlyToggle.checked : true })
               }, 10000);
               const subData = await subRes.json().catch(() => null);
               if (!subRes.ok || !subData || !subData.ok) {
-                throw new Error((subData && subData.error) || 'ثبت اشتراک روی Worker ناموفق بود.');
+                throw new Error((subData && subData.error) || `ثبت اشتراک ناموفق بود (HTTP ${subRes.status})`);
               }
 
               pushToggleBtn.textContent = 'فعال ✓';
               syncPushBadgeUI();
               setStatus(pushStatusEl, 'اعلان‌های فوری بازار با موفقیت فعال شدند!', 'ok');
             } catch (err) {
-              const rawMsg = String((err && err.message) || '');
-              const friendly = /load failed|failed to fetch|network/i.test(rawMsg)
-                ? 'خطای ارتباط با سرور اعلان (اتصال اینترنت یا آدرس Worker را بررسی کنید).'
-                : rawMsg;
-              setStatus(pushStatusEl, friendly, 'err');
+              const errName = (err && err.name) ? String(err.name) : 'Error';
+              const rawMsg = String((err && err.message) || err || 'خطای ناشناخته');
+              setStatus(pushStatusEl, `خطا در مرحله ${step}: ${rawMsg} (${errName})`, 'err');
             }
           })();
         });
