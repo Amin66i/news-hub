@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.json" />
   <meta name="author" content="Amin Mehri" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta id="themeColorMeta" name="theme-color" content="#f2f4f8" />
+  <meta id="themeColorMeta" name="theme-color" content="#f7f5f2" />
   <link rel="apple-touch-icon" href="icon.jpg" />
   <link rel="icon" type="image/jpeg" href="icon.jpg" />
   <title>index</title>
@@ -2641,9 +2641,40 @@
     #manageDrawer .mf-ios-switch input:checked + .mf-ios-slider::before {
       transform: translateX(17px);
     }
+
+    /* Native iOS-style status-bar safe-area frosted fade scrim (feathered, zero sharp edge) */
+    .mf-statusbar-scrim {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(env(safe-area-inset-top, 0px) + 28px);
+      z-index: 60;
+      pointer-events: none;
+      border: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(6, 8, 16, 0.65) 0%,
+        rgba(6, 8, 16, 0.30) 48%,
+        rgba(6, 8, 16, 0) 100%
+      );
+      backdrop-filter: blur(10px) saturate(125%);
+      -webkit-backdrop-filter: blur(10px) saturate(125%);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.65) 42%, rgba(0, 0, 0, 0) 100%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.65) 42%, rgba(0, 0, 0, 0) 100%);
+    }
+    html[data-theme="light"] .mf-statusbar-scrim {
+      background: linear-gradient(
+        to bottom,
+        rgba(247, 245, 242, 0.58) 0%,
+        rgba(247, 245, 242, 0.28) 48%,
+        rgba(247, 245, 242, 0) 100%
+      );
+    }
   </style>
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
+  <div class="mf-statusbar-scrim" aria-hidden="true"></div>
   <div id="ambientBg" class="ambient-bg"></div>
 
   <!-- Toast Notification -->
@@ -7022,6 +7053,7 @@
         const filtered = state.items
           .map((item, idx) => ({ item, idx }))
           .filter(({ item }) => {
+            if (isLowQualityStubItem(item)) return false;
             if (state.onlyBookmarks) {
               if (!state.bookmarks.has(item.id)) return false;
             } else if (state.activeTab === 'crypto') {
@@ -7989,6 +8021,7 @@
       }
 
       function renderFeedCardHtml(item) {
+        if (isLowQualityStubItem(item)) return '';
 
           const isBookmarked = state.bookmarks.has(item.id);
           const isExpanded = state.expandedIds.has(item.id);
@@ -11635,8 +11668,8 @@ ${JSON.stringify(compactPayload)}`;
 
         const { data, model } = await callGeminiModelChain(apiKey, () => ({
           contents: [{ parts: [{ text: promptText }] }],
-          generationConfig: { responseMimeType: 'application/json', temperature: 0.15 }
-        }));
+          generationConfig: { responseMimeType: 'application/json', temperature: 0.15, maxOutputTokens: 4096 }
+        }), { timeoutMs: 28000 });
 
         const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
         const rawText = parts.map(p => p.text || '').join('').trim();
@@ -11671,12 +11704,14 @@ ${JSON.stringify(compactPayload)}`;
         return idx === -1 ? 9 : idx + 1;
       }
 
-      async function batchTranslateCards(targetCards, { batchSize = 5, maxItems = 36, silentErrors = false, onlyTab = '', allowRetranslate = false } = {}) {
+      async function batchTranslateCards(targetCards, { batchSize = 10, maxItems = 50, silentErrors = false, onlyTab = '', allowRetranslate = false } = {}) {
         if (_isBatchTranslating) return { translated: 0, error: '', busy: true };
         const shouldTranslate = onlyTab ? true : (!rssAutoTranslateToggle || rssAutoTranslateToggle.checked);
+        const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { mode: 'personal', url: '' };
+        const isWorkerMode = wCfg.mode === 'worker' && Boolean(wCfg.url);
         const apiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
-        if (!shouldTranslate || apiKey.length <= 8) {
-          return { translated: 0, error: apiKey.length <= 8 ? 'کلید Gemini API ثبت نشده است' : '' };
+        if (!shouldTranslate || (!isWorkerMode && apiKey.length <= 8)) {
+          return { translated: 0, error: (!isWorkerMode && apiKey.length <= 8) ? 'کلید Gemini API ثبت نشده است' : '' };
         }
         if (Date.now() < _geminiBackoffUntil) {
           return { translated: 0, error: 'محدودیت موقت نرخ Gemini (۴۲۹)؛ کمی بعد تلاش کنید' };
@@ -11687,6 +11722,7 @@ ${JSON.stringify(compactPayload)}`;
         const remaining = targetCards
           .filter(it => {
             if (!it || !it.id || seenIds.has(it.id)) return false;
+            if (isLowQualityStubItem(it)) return false;
             if (onlyTab && it.category !== onlyTab) return false;
             if (!isCardUntranslatedEnglish(it) && !(allowRetranslate && isCardOutdatedTranslation(it))) return false;
             seenIds.add(it.id);
@@ -11709,11 +11745,20 @@ ${JSON.stringify(compactPayload)}`;
               waitGuard++;
             }
 
-            // Re-sort dynamically before every batch: active tab first, then reading order (کریپتو → تحلیل → فاندامنتال → هوش مصنوعی), newest first
+            // Prioritize currently rendered/visible cards FIRST so screen turns Persian immediately!
+            const visibleIds = new Set(
+              Array.from(document.querySelectorAll('#feedContainer article[data-card-id]')).map(el => el.getAttribute('data-card-id'))
+            );
             remaining.sort((a, b) => {
+              const va = visibleIds.has(a.id) ? 0 : 1;
+              const vb = visibleIds.has(b.id) ? 0 : 1;
+              if (va !== vb) return va - vb;
               const pa = getTranslationTabPriority(a);
               const pb = getTranslationTabPriority(b);
               if (pa !== pb) return pa - pb;
+              const ba = a.sentiment === 'important' ? 0 : 1;
+              const bb = b.sentiment === 'important' ? 0 : 1;
+              if (ba !== bb) return ba - bb;
               const ta = Date.parse(a.publishedAt || '') || 0;
               const tb = Date.parse(b.publishedAt || '') || 0;
               return tb - ta;
@@ -11721,7 +11766,7 @@ ${JSON.stringify(compactPayload)}`;
 
             const takeCount = Math.min(batchSize, maxItems - processedCount, remaining.length);
             const chunk = remaining.splice(0, takeCount);
-            if (processedCount > 0) await sleep(3500);
+            if (processedCount > 0) await sleep(600);
             processedCount += chunk.length;
 
             let result = null;
@@ -11735,7 +11780,7 @@ ${JSON.stringify(compactPayload)}`;
                 if (/429|quota|rate/i.test(msg)) {
                   if (attempt === 0) {
                     // Smart single retry after 12s on HTTP 429
-                    await sleep(12000);
+                    await sleep(6000);
                     continue;
                   }
                   _geminiBackoffUntil = Date.now() + 45000;
@@ -11811,12 +11856,12 @@ ${JSON.stringify(compactPayload)}`;
       function scheduleAutoBatchTranslateCache() {
         const untranslated = state.items.filter(it => isCardUntranslatedEnglish(it));
         if (untranslated.length > 0) {
-          batchTranslateCards(untranslated, { batchSize: 5, maxItems: 27, silentErrors: true });
+          batchTranslateCards(untranslated, { batchSize: 10, maxItems: 50, silentErrors: true });
           return;
         }
         const outdated = state.items.filter(it => isCardOutdatedTranslation(it));
         if (outdated.length > 0) {
-          batchTranslateCards(outdated, { batchSize: 5, maxItems: 10, silentErrors: true, allowRetranslate: true });
+          batchTranslateCards(outdated, { batchSize: 10, maxItems: 20, silentErrors: true, allowRetranslate: true });
         }
       }
 
@@ -11825,8 +11870,10 @@ ${JSON.stringify(compactPayload)}`;
         translateTabBtn.addEventListener('click', async () => {
           const activeTab = state.activeTab;
           if (!TAB_FA_NAMES[activeTab]) return;
+          const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { mode: 'personal', url: '' };
+          const isWorkerMode = wCfg.mode === 'worker' && Boolean(wCfg.url);
           const apiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
-          if (apiKey.length <= 8) {
+          if (!isWorkerMode && apiKey.length <= 8) {
             showToast('ابتدا کلید Gemini API را در تنظیمات فعال کنید.', 'error');
             return;
           }
@@ -11848,7 +11895,7 @@ ${JSON.stringify(compactPayload)}`;
           translateTabBtn.classList.add('is-translating');
           showToast(isRetrans ? `در حال بازترجمه اخبار ${TAB_FA_NAMES[activeTab]} با پرامپت جدید…` : `در حال ترجمه اخبار ${TAB_FA_NAMES[activeTab]}…`, 'info');
           try {
-            const res = await batchTranslateCards(tabTargets, { batchSize: 5, maxItems: isRetrans ? 25 : 45, silentErrors: true, onlyTab: activeTab, allowRetranslate: isRetrans });
+            const res = await batchTranslateCards(tabTargets, { batchSize: 10, maxItems: isRetrans ? 30 : 60, silentErrors: true, onlyTab: activeTab, allowRetranslate: isRetrans });
             if (res && res.error) {
               const is429 = /429|quota|rate|RESOURCE_EXHAUSTED/i.test(res.error);
               const isNet = /abort|fetch|network|timeout/i.test(res.error);
@@ -11973,8 +12020,10 @@ ${JSON.stringify(compactPayload)}`;
         renderFeed();
 
         try {
+          const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { mode: 'personal', url: '' };
+          const isWorkerMode = wCfg.mode === 'worker' && Boolean(wCfg.url);
           const geminiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
-          const useGemini = geminiKey.length > 8;
+          const useGemini = isWorkerMode || geminiKey.length > 8;
           const rawTitle = decodeHtmlEntities(item.originalTitle || item.title || '');
           const rawSummary = stripRssBoilerplate(item.originalSummary || item.summary || '');
           const rawDesc = stripRssBoilerplate(item.analysis || rawSummary);
@@ -12410,7 +12459,7 @@ ${JSON.stringify(compactPayload)}`;
 
           // Background BATCH Gemini translation (never blocks completion)
           if (addedEntries.length > 0 && useGemini && !silent) {
-            batchTranslateCards(addedEntries.map(e => e.card), { batchSize: 5, maxItems: 27, silentErrors: false });
+            batchTranslateCards(addedEntries.map(e => e.card), { batchSize: 10, maxItems: 50, silentErrors: false });
           }
 
           setSourcePillStatus('twitter_all', addedEntries.length > 0 || failedCount < total ? 'ok' : 'warn');
@@ -12494,6 +12543,43 @@ ${JSON.stringify(compactPayload)}`;
         return clean;
       }
 
+      function _normalizeStubText(s) {
+        return String(s || '')
+          .replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g, '')
+          .replace(/&#124;/g, '|')
+          .replace(/&amp;/gi, '&')
+          .replace(/&nbsp;/gi, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function isLowQualityStubItem(item) {
+        if (!item) return true;
+        const rawTitle = _normalizeStubText(item.originalTitle || item.title || '');
+        if (!rawTitle) return true;
+
+        // 1. Pagination / archive / index headlines (regardless of source)
+        if (/\bpage\s+\d+(\s+of\s+\d+)?\b/i.test(rawTitle)) return true;
+        if (/^latest\s+[\w\s]{0,25}news(\s+today)?(\s*[\|\-–—:]|$)/i.test(rawTitle)) return true;
+        if (/^(all\s+news|news\s+archive|home\s*page|sitemap|rss\s+feed|tag\s*:|category\s*:)/i.test(rawTitle)) return true;
+
+        // 2. Placeholder / empty Google News stub
+        const rawSummary = _normalizeStubText(item.originalSummary || item.summary || item.desc || item.content || '');
+        const isPlaceholderSummary = !rawSummary
+          || /برای مطالعه جزئیات کامل،?\s*لینک منبع اصلی را باز کنید/.test(rawSummary)
+          || /^(view full coverage|read more|continue reading)\.?$/i.test(rawSummary);
+
+        if (isPlaceholderSummary) {
+          const words = rawTitle.split(/\s+/).filter(Boolean);
+          const isGenericLabel = /\b(guides?|hub|directory|prices?|market\s+cap|category|archive|tutorials?|glossary|tools?)$/i.test(rawTitle);
+          const hasImage = Boolean(item.image && String(item.image).trim());
+          if (words.length <= 4 && (isGenericLabel || !hasImage)) return true;
+          if (isGenericLabel && words.length <= 5) return true;
+        }
+
+        return false;
+      }
+
       function deduplicateItems(items) {
         if (!Array.isArray(items)) return [];
         const seen = new Set();
@@ -12501,6 +12587,7 @@ ${JSON.stringify(compactPayload)}`;
         items.forEach(raw => {
           if (!raw || typeof raw !== 'object') return;
           const item = sanitizeStoredItem(raw);
+          if (isLowQualityStubItem(item)) return;
           const idKey = item.id ? 'id:' + String(item.id).trim() : '';
           const urlKeys = getItemCanonicalUrls(item).map(u => 'url:' + u);
           const titleKeys = [];
@@ -12780,7 +12867,7 @@ ${JSON.stringify(compactPayload)}`;
               ...twCards,
               ...state.items.filter(it => isCardUntranslatedEnglish(it))
             ];
-            batchTranslateCards(freshAndCachedUntranslated, { batchSize: 5, maxItems: 36, silentErrors: false })
+            batchTranslateCards(freshAndCachedUntranslated, { batchSize: 10, maxItems: 50, silentErrors: false })
               .then(res => {
                 if (res && res.translated > 0) {
                   translatedCount += res.translated;
@@ -12902,9 +12989,12 @@ ${JSON.stringify(compactPayload)}`;
         state.theme = theme === 'light' ? 'light' : 'dark';
         const isLight = state.theme === 'light';
         document.documentElement.setAttribute('data-theme', state.theme);
+        const themeHex = isLight ? '#f7f5f2' : '#060810';
         if (themeColorMeta) {
-          themeColorMeta.setAttribute('content', isLight ? '#f6f4f1' : '#12131A');
+          themeColorMeta.setAttribute('content', themeHex);
         }
+        document.documentElement.style.backgroundColor = themeHex;
+        if (document.body) document.body.style.backgroundColor = themeHex;
         themeSunIcon.classList.toggle('hidden', !isLight);
         themeMoonIcon.classList.toggle('hidden', isLight);
         themeToggleBtn.setAttribute('aria-pressed', String(isLight));
