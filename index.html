@@ -88,6 +88,16 @@
         radial-gradient(circle at 78% 66%, rgba(214, 206, 226, 0.26), transparent 48%);
       opacity: 0.65;
     }
+    .ambient-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(to bottom, #060810 0%, rgba(6, 8, 16, 0.55) 8%, rgba(6, 8, 16, 0) 20%);
+    }
+    html[data-theme="light"] .ambient-bg::after {
+      background: linear-gradient(to bottom, #f7f5f2 0%, rgba(247, 245, 242, 0.55) 8%, rgba(247, 245, 242, 0) 20%);
+    }
 
     .glass-surface {
       background: rgba(255, 250, 244, 0.08);
@@ -2642,32 +2652,28 @@
       transform: translateX(17px);
     }
 
-    /* Native iOS-style status-bar safe-area frosted fade scrim (feathered, zero sharp edge) */
+    /* Native iOS-style seamless top safe-area fade scrim (zero sharp seam or mask cutoff) */
     .mf-statusbar-scrim {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: calc(env(safe-area-inset-top, 0px) + 28px);
+      height: calc(env(safe-area-inset-top, 0px) + 24px);
       z-index: 60;
       pointer-events: none;
       border: 0;
       background: linear-gradient(
         to bottom,
-        rgba(6, 8, 16, 0.65) 0%,
-        rgba(6, 8, 16, 0.30) 48%,
+        #060810 0%,
+        rgba(6, 8, 16, 0.55) 45%,
         rgba(6, 8, 16, 0) 100%
       );
-      backdrop-filter: blur(10px) saturate(125%);
-      -webkit-backdrop-filter: blur(10px) saturate(125%);
-      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.65) 42%, rgba(0, 0, 0, 0) 100%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.65) 42%, rgba(0, 0, 0, 0) 100%);
     }
     html[data-theme="light"] .mf-statusbar-scrim {
       background: linear-gradient(
         to bottom,
-        rgba(247, 245, 242, 0.58) 0%,
-        rgba(247, 245, 242, 0.28) 48%,
+        #f7f5f2 0%,
+        rgba(247, 245, 242, 0.55) 45%,
         rgba(247, 245, 242, 0) 100%
       );
     }
@@ -8037,6 +8043,13 @@
           const hasMetrics = Array.isArray(item.metrics) && item.metrics.length > 0;
           const hasPoints = Array.isArray(item.keyPoints) && item.keyPoints.length > 0;
           const catLabelMap = { analysts: 'تحلیلگران', crypto: 'کریپتو', fundamental: 'فاندامنتال', ai: 'هوش مصنوعی' };
+          const cleanTopicTag = String(item.tag || catLabelMap[item.category] || '')
+            .replace(/\s*[•·|\-]\s*(انگلیسی|ترجمه\s*سریع|ترجمه\s*AI|تحلیل\s*AI|English)\s*$/i, '')
+            .replace(/^(انگلیسی|ترجمه\s*سریع|ترجمه\s*AI|تحلیل\s*AI)$/i, '')
+            .trim();
+          const onchainChipsHtml = detectOnchainChipsForItem(item, 2).map(oc => `<button type="button" data-action="open-glossary" data-glossary-key="${oc.key}" class="ios-press mf-tag-quiet px-2 py-0.5 rounded-full text-[9.5px] font-semibold inline-flex items-center gap-1"><span class="ltr-inline onchain-term-link" lang="en">${escapeHtml(oc.chipLabel)}</span></button>`).join('');
+          const isLiveCard = Boolean(item.isSupabase || isUuid(item.id));
+          const hasExtraChips = Boolean(onchainChipsHtml || isLiveCard || item.isPinned || state.onlyBookmarks);
 
           const avatar = getSourceAvatar(item.source);
           const sourceAvatarObj = resolveCardSourceAvatar(item);
@@ -8051,7 +8064,10 @@
                     ${sourceAvatarObj ? `<img decoding="async" src="${escapeHtml(sourceAvatarObj.url)}" alt="" loading="lazy" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full rounded-full ${sourceAvatarObj.isFavicon ? 'object-contain p-[3px] bg-white' : 'object-cover'}" onerror="this.remove()" />` : ''}
                   </div>
                   <div class="min-w-0 leading-tight">
-                    <div class="text-xs font-bold text-slate-200 truncate inline-flex items-center gap-1.5 max-w-full">${isTwitterSourceName(item.source, item) ? renderXLogoBadge(15) : ''}<span class="${isTwitterSourceName(item.source, item) ? 'ltr-inline' : ''} truncate" ${isTwitterSourceName(item.source, item) ? 'lang="en"' : ''}>${isTwitterSourceName(item.source, item) ? escapeHtml(stripVisualAt(item.source || 'X')) : formatBidi(item.source || 'فید شخصی')}</span></div>
+                    <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
+                      <div class="text-xs font-bold text-slate-200 truncate inline-flex items-center gap-1.5 max-w-full">${isTwitterSourceName(item.source, item) ? renderXLogoBadge(15) : ''}<span class="${isTwitterSourceName(item.source, item) ? 'ltr-inline' : ''} truncate" ${isTwitterSourceName(item.source, item) ? 'lang="en"' : ''}>${isTwitterSourceName(item.source, item) ? escapeHtml(stripVisualAt(item.source || 'X')) : formatBidi(item.source || 'فید شخصی')}</span></div>
+                      ${cleanTopicTag ? `<span class="mf-tag-quiet px-2 py-0.5 rounded-full text-[10px] font-medium leading-none whitespace-nowrap shrink-0">${formatBidi(cleanTopicTag)}</span>` : ''}
+                    </div>
                     <div class="text-[10px] text-slate-400 mt-0.5" dir="rtl">${escapeHtml((item.publishedAt ? formatFullPersianDateTime(item.publishedAt) : '') || item.time || 'هم‌اکنون')}</div>
                   </div>
                 </div>
@@ -8060,14 +8076,15 @@
                 </div>
               </div>
 
-              <!-- Topic / Ticker Tag Strip -->
+              ${hasExtraChips ? `
+              <!-- Extra Status / On-Chain Tag Strip -->
               <div class="mt-2.5 flex items-center gap-1.5 flex-wrap">
-                <span class="mf-tag-quiet px-2.5 py-0.5 rounded-full text-[10px] font-semibold">${formatBidi(item.tag || catLabelMap[item.category] || 'خبر')}</span>
-                ${detectOnchainChipsForItem(item, 2).map(oc => `<button type="button" data-action="open-glossary" data-glossary-key="${oc.key}" class="ios-press mf-tag-quiet px-2 py-0.5 rounded-full text-[9.5px] font-semibold inline-flex items-center gap-1"><span class="ltr-inline onchain-term-link" lang="en">${escapeHtml(oc.chipLabel)}</span></button>`).join('')}
-                ${(item.isSupabase || isUuid(item.id)) ? `<span class="mf-sem-pos px-2 py-0.5 rounded-full text-[10px] font-semibold inline-flex items-center gap-1.5"><span class="mf-sent-dot is-bullish" aria-hidden="true"></span><span>زنده</span></span>` : ''}
+                ${onchainChipsHtml}
+                ${isLiveCard ? `<span class="mf-sem-pos px-2 py-0.5 rounded-full text-[10px] font-semibold inline-flex items-center gap-1.5"><span class="mf-sent-dot is-bullish" aria-hidden="true"></span><span>زنده</span></span>` : ''}
                 ${item.isPinned ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold mf-pill-neutral inline-flex items-center gap-1">📌 پین‌شده</span>` : ''}
                 ${state.onlyBookmarks ? `<span class="px-2 py-0.5 rounded-full text-[10px] bg-white/[0.05] text-slate-300 border border-white/10">${catLabelMap[item.category] || ''}</span>` : ''}
               </div>
+              ` : ''}
 
               <!-- Headline & Summary -->
               <h3 class="mt-3 text-[15px] sm:text-base font-extrabold text-white leading-snug ${isTitleLtr ? 'text-left' : 'text-right'}" dir="${isTitleLtr ? 'ltr' : 'rtl'}" ${isTitleLtr ? 'lang="en"' : ''} style="unicode-bidi: isolate;">
@@ -11155,6 +11172,9 @@
           if (!res.ok || !json || !json.ok) {
             throw new Error((json && json.error) || `خطای Worker (HTTP ${res.status})`);
           }
+          if (json.durationMs) {
+            console.info('[myFeed translate]', json.model || 'worker', `${json.durationMs}ms`, json.attempts || []);
+          }
           return {
             data: { candidates: [{ content: { parts: [{ text: String(json.text || '') }] } }] },
             model: json.model || 'worker'
@@ -11669,7 +11689,7 @@ ${JSON.stringify(compactPayload)}`;
         const { data, model } = await callGeminiModelChain(apiKey, () => ({
           contents: [{ parts: [{ text: promptText }] }],
           generationConfig: { responseMimeType: 'application/json', temperature: 0.15, maxOutputTokens: 4096 }
-        }), { timeoutMs: 28000 });
+        }), { timeoutMs: 32000 });
 
         const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
         const rawText = parts.map(p => p.text || '').join('').trim();
@@ -11766,7 +11786,7 @@ ${JSON.stringify(compactPayload)}`;
 
             const takeCount = Math.min(batchSize, maxItems - processedCount, remaining.length);
             const chunk = remaining.splice(0, takeCount);
-            if (processedCount > 0) await sleep(600);
+            if (processedCount > 0) await sleep(250);
             processedCount += chunk.length;
 
             let result = null;
@@ -11779,11 +11799,13 @@ ${JSON.stringify(compactPayload)}`;
                 lastErr = msg;
                 if (/429|quota|rate/i.test(msg)) {
                   if (attempt === 0) {
-                    // Smart single retry after 12s on HTTP 429
                     await sleep(6000);
                     continue;
                   }
                   _geminiBackoffUntil = Date.now() + 45000;
+                } else if (/failed to fetch|network|abort|timeout/i.test(msg) && attempt === 0) {
+                  await sleep(1200);
+                  continue;
                 }
                 break;
               }
