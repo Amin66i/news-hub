@@ -6,6 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="myFeed" />
+  <link rel="manifest" href="./manifest.json" />
   <meta name="author" content="Amin Mehri" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta id="themeColorMeta" name="theme-color" content="#f2f4f8" />
@@ -1964,6 +1965,428 @@
       background: rgba(2, 132, 199, 0.14);
       color: #0F172A;
     }
+
+    /* =====================================================================
+       SETTINGS SHEET — Exact myFeed Apple Liquid Glass Harmony
+       Light: calm frosted ivory-white glass over subtle Golden Sunset glow
+       Dark:  deep obsidian frosted glass over whisper-soft ambient glow
+       ZERO loud orange/pink "Fanta" gradients!
+       ===================================================================== */
+    #manageModal {
+      background: rgba(6, 8, 16, 0.54) !important;
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
+    }
+    html[data-theme="light"] #manageModal {
+      background: rgba(15, 23, 42, 0.24) !important;
+    }
+
+    /* Dark Mode: Refined Obsidian Liquid Glass */
+    #manageDrawer {
+      background:
+        radial-gradient(circle at 86% 4%, rgba(255, 200, 140, 0.08), transparent 44%),
+        radial-gradient(circle at 14% 6%, rgba(125, 211, 252, 0.07), transparent 42%),
+        rgba(16, 18, 24, 0.88) !important;
+      backdrop-filter: blur(34px) saturate(150%) !important;
+      -webkit-backdrop-filter: blur(34px) saturate(150%) !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+      box-shadow:
+        0 -20px 56px rgba(0, 0, 0, 0.56),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+    }
+
+    /* Light Mode: Exact Main-Page Subtle Golden Sunset Glass */
+    html[data-theme="light"] #manageDrawer {
+      background:
+        radial-gradient(circle at 88% 4%, rgba(255, 205, 145, 0.16), transparent 46%),
+        radial-gradient(circle at 12% 8%, rgba(125, 211, 252, 0.12), transparent 44%),
+        linear-gradient(175deg, rgba(247, 245, 242, 0.94) 0%, rgba(240, 243, 248, 0.94) 100%) !important;
+      backdrop-filter: blur(34px) saturate(145%) !important;
+      -webkit-backdrop-filter: blur(34px) saturate(145%) !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.90) !important;
+      box-shadow:
+        0 -16px 48px rgba(15, 23, 42, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+    }
+
+    /* Prevent top card clipping inside scroll body */
+    #manageScrollBody {
+      scroll-padding-top: 14px;
+      padding-top: 12px !important;
+    }
+    #manageScrollBody .mf-set-card {
+      flex-shrink: 0;
+    }
+
+    /* Drag handle */
+    #manageDrawer .mf-drag-handle {
+      background: rgba(255, 255, 255, 0.22);
+    }
+    html[data-theme="light"] #manageDrawer .mf-drag-handle {
+      background: rgba(15, 23, 42, 0.16);
+    }
+
+    /* Header divider & close button */
+    #manageDrawer .mf-set-header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    html[data-theme="light"] #manageDrawer .mf-set-header {
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+    }
+
+    #manageDrawer #closeManageBtn {
+      background: rgba(255, 255, 255, 0.09) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      color: #f1f5f9 !important;
+      transition: transform 0.16s ease, background 0.18s ease;
+    }
+    html[data-theme="light"] #manageDrawer #closeManageBtn {
+      background: rgba(255, 255, 255, 0.84) !important;
+      border: 1px solid rgba(15, 23, 42, 0.08) !important;
+      color: #334155 !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05), inset 0 1px 0 #ffffff !important;
+    }
+
+    /* Segmented control track (matches .wl-mode-seg!) */
+    #manageDrawer .mf-seg-track {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
+    }
+    html[data-theme="light"] #manageDrawer .mf-seg-track {
+      background: rgba(15, 23, 42, 0.055);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Segmented tab buttons */
+    #manageDrawer .sheet-tab-btn {
+      color: rgba(226, 232, 240, 0.72) !important;
+      background: transparent !important;
+      border: 1px solid transparent !important;
+    }
+    html[data-theme="light"] #manageDrawer .sheet-tab-btn {
+      color: #475569 !important;
+      background: transparent !important;
+    }
+
+    /* Active segmented tab (matches .wl-mode-seg-btn.is-active!) */
+    #manageDrawer .sheet-tab-btn.mf-seg-active {
+      background: rgba(255, 255, 255, 0.17) !important;
+      color: #ffffff !important;
+      border-color: rgba(255, 255, 255, 0.24) !important;
+      box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
+    }
+    html[data-theme="light"] #manageDrawer .sheet-tab-btn.mf-seg-active {
+      background: rgba(255, 255, 255, 0.94) !important;
+      color: #0f172a !important;
+      border-color: rgba(255, 255, 255, 0.95) !important;
+      box-shadow:
+        0 3px 10px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 #ffffff !important;
+    }
+
+    /* Inner Frosted Glass Cards (matches .glass-surface!) */
+    #manageDrawer .mf-set-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 20px;
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    html[data-theme="light"] #manageDrawer .mf-set-card {
+      background: rgba(252, 253, 255, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      box-shadow:
+        0 8px 24px rgba(15, 23, 42, 0.055),
+        0 1px 3px rgba(15, 23, 42, 0.03),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
+
+    /* Push Notification Card — refined calm highlight, zero loud orange/pink */
+    #manageDrawer .mf-set-card-push {
+      background:
+        radial-gradient(circle at 92% 0%, rgba(255, 214, 165, 0.10), transparent 56%),
+        rgba(255, 255, 255, 0.075);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    html[data-theme="light"] #manageDrawer .mf-set-card-push {
+      background:
+        radial-gradient(circle at 92% 0%, rgba(255, 224, 180, 0.22), transparent 58%),
+        rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 10px 28px rgba(15, 23, 42, 0.065),
+        0 1px 3px rgba(15, 23, 42, 0.03),
+        inset 0 1px 0 #ffffff;
+    }
+
+    /* Subtle dividers inside cards */
+    #manageDrawer .mf-set-divider {
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    html[data-theme="light"] #manageDrawer .mf-set-divider {
+      border-top: 1px solid rgba(15, 23, 42, 0.07);
+    }
+
+    /* Clean circular icon badge inside card headers */
+    #manageDrawer .mf-set-icon {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f1f5f9;
+    }
+    html[data-theme="light"] #manageDrawer .mf-set-icon {
+      background: rgba(15, 23, 42, 0.055);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      color: #1e293b;
+    }
+
+    /* Typography tuned for both themes */
+    #manageDrawer .mf-title { color: #f8fafc; }
+    html[data-theme="light"] #manageDrawer .mf-title { color: #0f172a; }
+    #manageDrawer .mf-sub { color: #94a3b8; }
+    html[data-theme="light"] #manageDrawer .mf-sub { color: #64748b; }
+    #manageDrawer .mf-label { color: #e2e8f0; }
+    html[data-theme="light"] #manageDrawer .mf-label { color: #1e293b; }
+
+    /* Calm Frosted Inputs, Selects, Textareas */
+    #manageDrawer input[type="text"],
+    #manageDrawer input[type="url"],
+    #manageDrawer input[type="email"],
+    #manageDrawer input[type="password"],
+    #manageDrawer select,
+    #manageDrawer textarea {
+      background: rgba(255, 255, 255, 0.06) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      color: #f8fafc !important;
+      border-radius: 13px !important;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    #manageDrawer input::placeholder,
+    #manageDrawer textarea::placeholder {
+      color: #64748b !important;
+    }
+    #manageDrawer input:focus,
+    #manageDrawer select:focus,
+    #manageDrawer textarea:focus {
+      outline: none !important;
+      background: rgba(255, 255, 255, 0.09) !important;
+      border-color: rgba(255, 255, 255, 0.34) !important;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08) !important;
+    }
+    html[data-theme="light"] #manageDrawer input[type="text"],
+    html[data-theme="light"] #manageDrawer input[type="url"],
+    html[data-theme="light"] #manageDrawer input[type="email"],
+    html[data-theme="light"] #manageDrawer input[type="password"],
+    html[data-theme="light"] #manageDrawer select,
+    html[data-theme="light"] #manageDrawer textarea {
+      background: rgba(255, 255, 255, 0.90) !important;
+      border: 1px solid rgba(15, 23, 42, 0.10) !important;
+      color: #0f172a !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+    }
+    html[data-theme="light"] #manageDrawer input::placeholder,
+    html[data-theme="light"] #manageDrawer textarea::placeholder {
+      color: #94a3b8 !important;
+    }
+    html[data-theme="light"] #manageDrawer input:focus,
+    html[data-theme="light"] #manageDrawer select:focus,
+    html[data-theme="light"] #manageDrawer textarea:focus {
+      background: #ffffff !important;
+      border-color: rgba(15, 23, 42, 0.30) !important;
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.07) !important;
+    }
+
+    /* Primary Action Button — Matches .filter-pill-active! */
+    #manageDrawer .mf-btn-sunset {
+      background: rgba(255, 255, 255, 0.18) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.28) !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+    }
+    html[data-theme="light"] #manageDrawer .mf-btn-sunset {
+      background: rgba(15, 23, 42, 0.86) !important;
+      color: #f8fafc !important;
+      border: 1px solid rgba(15, 23, 42, 0.16) !important;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+    }
+
+    /* Secondary Frosted Glass Button */
+    #manageDrawer .mf-btn-glass {
+      background: rgba(255, 255, 255, 0.075) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      color: #e2e8f0 !important;
+    }
+    html[data-theme="light"] #manageDrawer .mf-btn-glass {
+      background: rgba(255, 255, 255, 0.88) !important;
+      border: 1px solid rgba(15, 23, 42, 0.10) !important;
+      color: #1e293b !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), inset 0 1px 0 #ffffff !important;
+    }
+
+    /* Inner mode toggle pills (Worker / Personal, Manual / JSON / Briefing) */
+    #manageDrawer .mf-mode-pill {
+      background: transparent !important;
+      border: 1px solid transparent !important;
+      color: #94a3b8 !important;
+    }
+    html[data-theme="light"] #manageDrawer .mf-mode-pill {
+      background: transparent !important;
+      border: 1px solid transparent !important;
+      color: #475569 !important;
+    }
+    #manageDrawer .mf-mode-pill.mf-mode-active {
+      background: rgba(255, 255, 255, 0.16) !important;
+      border-color: rgba(255, 255, 255, 0.24) !important;
+      color: #ffffff !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+    }
+    html[data-theme="light"] #manageDrawer .mf-mode-pill.mf-mode-active {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border-color: rgba(15, 23, 42, 0.06) !important;
+      color: #0f172a !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff !important;
+    }
+
+    /* Calm RSS Preset Pills */
+    #manageDrawer .rss-preset-btn {
+      background: rgba(255, 255, 255, 0.065) !important;
+      border-color: rgba(255, 255, 255, 0.12) !important;
+      color: #e2e8f0 !important;
+    }
+    html[data-theme="light"] #manageDrawer .rss-preset-btn {
+      background: rgba(255, 255, 255, 0.86) !important;
+      border-color: rgba(15, 23, 42, 0.09) !important;
+      color: #1e293b !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03) !important;
+    }
+
+    /* Status Box inside Push / Worker cards */
+    #manageDrawer .mf-status-box {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 13px;
+    }
+    html[data-theme="light"] #manageDrawer .mf-status-box {
+      background: rgba(15, 23, 42, 0.035);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    /* Neutral/Muted Status Pills inside #manageDrawer */
+    #manageDrawer .mf-pill-neutral {
+      background: rgba(255, 255, 255, 0.09) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      color: #cbd5e1 !important;
+    }
+    html[data-theme="light"] #manageDrawer .mf-pill-neutral {
+      background: rgba(15, 23, 42, 0.06) !important;
+      border: 1px solid rgba(15, 23, 42, 0.08) !important;
+      color: #475569 !important;
+    }
+
+    /* Native Apple iOS-style animated pill toggle switch */
+    .mf-ios-switch {
+      position: relative;
+      display: inline-flex;
+      width: 44px;
+      height: 26px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .mf-ios-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+    .mf-ios-slider {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: background 0.22s ease, border-color 0.22s ease;
+    }
+    html[data-theme="light"] .mf-ios-slider {
+      background: rgba(15, 23, 42, 0.16);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    .mf-ios-slider::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.20);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mf-ios-switch input:checked + .mf-ios-slider {
+      background: #10b981;
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+    html[data-theme="light"] .mf-ios-switch input:checked + .mf-ios-slider {
+      background: #1e293b;
+      border-color: #1e293b;
+    }
+    .mf-ios-switch input:checked + .mf-ios-slider::before {
+      transform: translateX(18px);
+    }
+
+    /* Per-category notification pill toggles (calm Apple Liquid Glass) */
+    #manageDrawer .mf-cat-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #94a3b8;
+    }
+    html[data-theme="light"] #manageDrawer .mf-cat-pill {
+      background: rgba(15, 23, 42, 0.045);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      color: #64748b;
+    }
+    #manageDrawer .mf-cat-pill .mf-cat-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: currentColor;
+      opacity: 0.45;
+      transition: background 0.18s ease, opacity 0.18s ease;
+    }
+    #manageDrawer .mf-cat-pill.is-on {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #f8fafc;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+    }
+    html[data-theme="light"] #manageDrawer .mf-cat-pill.is-on {
+      background: rgba(15, 23, 42, 0.86);
+      border-color: rgba(15, 23, 42, 0.18);
+      color: #f8fafc;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    #manageDrawer .mf-cat-pill.is-on .mf-cat-dot {
+      background: #34d399;
+      opacity: 1;
+    }
   </style>
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
@@ -2153,227 +2576,209 @@
   </nav>
 
   <!-- iOS Bottom Sheet Modal: تنظیمات -->
-  <div id="manageModal" class="sheet-backdrop fixed inset-0 z-40 bg-black/65 backdrop-blur-sm flex items-end justify-center">
-    <div id="manageDrawer" class="sheet-drawer glass-sheet w-full max-w-xl rounded-t-[32px] max-h-[88vh] flex flex-col overflow-hidden">
+  <div id="manageModal" class="sheet-backdrop fixed inset-0 z-40 flex items-end justify-center">
+    <div id="manageDrawer" class="sheet-drawer glass-sheet w-full max-w-xl rounded-t-[32px] max-h-[89vh] flex flex-col overflow-hidden">
       <div id="manageDragZone" class="wl-drag-zone shrink-0">
-      <!-- Drag Handle -->
-      <div class="pt-3 pb-1 flex justify-center shrink-0">
-        <div class="w-11 h-1.5 rounded-full bg-white/20"></div>
-      </div>
-
-      <!-- Drawer Header -->
-      <div class="px-5 py-2.5 flex items-center justify-between border-b border-white/10 shrink-0">
-        <div>
-          <h3 class="text-base font-extrabold text-white">تنظیمات</h3>
-          <p class="text-[11px] text-slate-400">افزودن دستی، ورود JSON و دریافت فید زنده RSS</p>
+        <!-- Drag Handle -->
+        <div class="pt-3 pb-1 flex justify-center shrink-0">
+          <div class="mf-drag-handle w-11 h-1.5 rounded-full"></div>
         </div>
-        <button id="closeManageBtn" type="button" aria-label="بستن" class="ios-press w-8 h-8 rounded-full bg-white/10 hover:bg-white/15 flex items-center justify-center text-slate-200 text-sm">✕</button>
-      </div>
+
+        <!-- Drawer Header -->
+        <div class="mf-set-header px-5 py-3 flex items-center justify-between gap-3 shrink-0">
+          <div class="min-w-0">
+            <h3 class="mf-title text-[17px] font-extrabold tracking-tight">تنظیمات</h3>
+            <p class="mf-sub text-[11px] font-medium mt-0.5 truncate">اعلان‌های خبری، اتصال هوشمند سرور و مدیریت فیدها</p>
+          </div>
+          <button id="closeManageBtn" type="button" aria-label="بستن" class="ios-press w-9 h-9 rounded-full flex items-center justify-center text-sm shrink-0">✕</button>
+        </div>
       </div>
 
-      <!-- iOS Segmented Control -->
-      <div class="px-5 pt-3 pb-2 shrink-0">
-        <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-white/[0.06] border border-white/10">
-          <button type="button" data-sheet-tab="add" class="sheet-tab-btn py-2 rounded-xl text-xs font-bold transition-all">افزودن / JSON</button>
-          <button type="button" data-sheet-tab="rss" class="sheet-tab-btn py-2 rounded-xl text-xs font-bold transition-all">فید زنده RSS</button>
+      <!-- Sunset Liquid Glass Segmented Control -->
+      <div class="px-5 pt-3.5 pb-2 shrink-0">
+        <div class="mf-seg-track grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl">
+          <button type="button" data-sheet-tab="rss" class="sheet-tab-btn mf-seg-active py-2.5 rounded-xl text-xs font-extrabold transition-all">عمومی و اعلان‌ها</button>
+          <button type="button" data-sheet-tab="add" class="sheet-tab-btn py-2.5 rounded-xl text-xs font-bold transition-all">افزودن / JSON</button>
         </div>
       </div>
 
       <!-- Drawer Scrollable Body -->
-      <div class="px-5 pb-6 pt-2 overflow-y-auto flex-1 space-y-4">
+      <div id="manageScrollBody" class="px-5 pb-8 pt-3 overflow-y-auto flex-1 space-y-3.5">
 
-        <!-- Sheet Tab 1: Add Manual / Paste JSON -->
-        <div id="sheetTabAdd" class="space-y-4">
-          <!-- Compact Supabase Admin Login Box -->
-          <div class="p-3 rounded-2xl bg-white/[0.05] border border-white/10 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5 min-w-0">
-                <span id="adminStatusDot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
-                <span class="text-xs font-bold text-slate-200 truncate">ورود ادمین (انتشار عمومی)</span>
-              </div>
-              <button id="toggleAdminPanelBtn" type="button" class="ios-press text-[11px] font-bold text-sky-300 px-2 py-0.5 rounded-lg bg-sky-500/15 border border-sky-400/25 shrink-0">ورود</button>
-              <button id="adminLogoutBtn" type="button" class="hidden ios-press text-[11px] font-bold text-rose-300 px-2.5 py-0.5 rounded-lg bg-rose-500/15 border border-rose-400/25 shrink-0">خروج</button>
-            </div>
-            <div id="adminSignedInBar" class="hidden text-[11px] text-emerald-300 flex items-center justify-between gap-2">
-              <span id="adminEmailDisplay" class="truncate ltr-inline"></span>
-              <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 font-bold shrink-0">ادمین متصل</span>
-            </div>
-            <div id="adminLoginFields" class="hidden space-y-2 pt-1 border-t border-white/10">
-              <input id="adminEmailInput" type="email" dir="ltr" autocomplete="username" placeholder="Email (Supabase Admin)" class="w-full h-9 px-3 rounded-xl bg-white/[0.06] border border-white/15 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400" />
-              <input id="adminPasswordInput" type="password" dir="ltr" autocomplete="current-password" placeholder="Password" class="w-full h-9 px-3 rounded-xl bg-white/[0.06] border border-white/15 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400" />
-              <button id="adminLoginBtn" type="button" class="ios-press w-full h-9 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs font-bold shadow-md flex items-center justify-center gap-1.5" style="color:#ffffff !important;">
-                <span id="adminLoginSpinner" class="hidden w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
-                <span>ورود به حساب ادمین</span>
-              </button>
-            </div>
-          </div>
+        <!-- Sheet Tab 1 (DEFAULT): عمومی و اعلان‌ها -->
+        <div id="sheetTabRss" class="space-y-3.5">
 
-          <div class="grid grid-cols-3 gap-1.5">
-            <button id="modeManualBtn" type="button" class="ios-press py-2 px-1.5 rounded-xl text-[11px] font-bold border transition-all">فرم سریع خبر</button>
-            <button id="modeJsonBtn" type="button" class="ios-press py-2 px-1.5 rounded-xl text-[11px] font-bold border transition-all">چسباندن JSON</button>
-            <button id="modeBriefingBtn" type="button" class="ios-press py-2 px-1.5 rounded-xl text-[11px] font-bold border transition-all">بریفینگ روزانه</button>
-          </div>
-
-          <!-- Manual Form -->
-          <form id="manualAddForm" class="space-y-3">
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label class="block text-[11px] text-slate-300 mb-1 font-semibold">دسته‌بندی</label>
-                <select id="inputCategory" class="w-full h-10 px-3 rounded-xl bg-slate-900/90 border border-white/15 text-xs text-white focus:outline-none focus:border-sky-400">
-                  <option value="analysts">تحلیلگران (Analysts)</option>
-                  <option value="crypto">کریپتو (نبض بازار)</option>
-                  <option value="fundamental">فاندامنتال (اقتصاد کلان)</option>
-                  <option value="ai">هوش مصنوعی (AI)</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-[11px] text-slate-300 mb-1 font-semibold">برچسب / نماد</label>
-                <input id="inputTag" type="text" placeholder="مثلاً $BTC یا فوری" class="w-full h-10 px-3 rounded-xl bg-white/[0.06] border border-white/15 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label class="block text-[11px] text-slate-300 mb-1 font-semibold">منبع</label>
-                <input id="inputSource" type="text" placeholder="مثلاً @AltstreetBet" class="w-full h-10 px-3 rounded-xl bg-white/[0.06] border border-white/15 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400" />
-              </div>
-              <div>
-                <label class="block text-[11px] text-slate-300 mb-1 font-semibold">جهت / اثر</label>
-                <select id="inputSentiment" class="w-full h-10 px-3 rounded-xl bg-slate-900/90 border border-white/15 text-xs text-white focus:outline-none focus:border-sky-400">
-                  <option value="bullish">صعودی / مثبت</option>
-                  <option value="neutral">خنثی / نوسانی</option>
-                  <option value="bearish">نزولی / هشدار</option>
-                  <option value="important">خبر مهم / فوری</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-[11px] text-slate-300 mb-1 font-semibold">تیتر خبر یا تحلیل *</label>
-              <input id="inputTitle" type="text" required placeholder="تیتر اصلی را اینجا بنویسید یا پیست کنید..." class="w-full h-10 px-3 rounded-xl bg-white/[0.06] border border-white/15 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400" />
-            </div>
-
-            <div>
-              <label class="block text-[11px] text-slate-300 mb-1 font-semibold">خلاصه کوتاه *</label>
-              <textarea id="inputSummary" rows="2" required placeholder="خلاصه ۲ خطی برای نمایش روی کارت..." class="w-full p-3 rounded-xl bg-white/[0.06] border border-white/15 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400 resize-none"></textarea>
-            </div>
-
-            <div>
-              <label class="block text-[11px] text-slate-300 mb-1 font-semibold">تحلیل جامع (بخش بازشونده)</label>
-              <textarea id="inputAnalysis" rows="3" placeholder="جزئیات کامل، سناریوهای تکنیکال یا اثر بنیادی روی بازار..." class="w-full p-3 rounded-xl bg-white/[0.06] border border-white/15 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400"></textarea>
-            </div>
-
-            <div>
-              <label for="inputImage" class="block text-[11px] text-slate-300 mb-1 font-semibold">لینک عکس یا چارت (اختیاری)</label>
-              <input id="inputImage" type="url" dir="ltr" placeholder="https://example.com/chart.jpg" class="w-full h-10 px-3 rounded-xl bg-white/[0.06] border border-white/15 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400" />
-            </div>
-
-            <div>
-              <label for="inputTweetUrl" class="block text-[11px] text-slate-300 mb-1 font-semibold">لینک توییت یا منبع (اختیاری)</label>
-              <input id="inputTweetUrl" type="url" dir="ltr" placeholder="https://x.com/... یا لینک مقاله / TradingView / یوتیوب" class="w-full h-10 px-3 rounded-xl bg-white/[0.06] border border-white/15 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400" />
-            </div>
-
-            <button id="publishSupabaseBtn" type="button" class="hidden ios-press w-full h-11 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2" style="color:#ffffff !important;">
-              <span id="publishSupabaseSpinner" class="hidden w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
-              <span>انتشار برای همه (Supabase)</span>
-            </button>
-
-            <div class="space-y-2 pt-1">
-              <button type="submit" class="refresh-all-glass ios-press w-full h-11 rounded-2xl text-xs font-extrabold flex items-center justify-center transition-all">
-                افزودن به گوشی من
-              </button>
-              <p class="text-[10.5px] text-slate-400 text-center leading-relaxed">
-                مواردی که اضافه می‌کنید فقط روی دستگاه خودتان ذخیره می‌شود و برای دیگران تغییر نمی‌کند.
-              </p>
-              <details class="rounded-2xl bg-white/[0.04] border border-white/10 px-3 py-2">
-                <summary class="cursor-pointer select-none text-[11px] font-bold text-slate-300 flex items-center justify-between list-none">
-                  <span>مدیریت فایل عمومی (مخصوص مالک)</span>
-                  <span class="text-[10px] opacity-70">▾</span>
-                </summary>
-                <div class="pt-2.5 space-y-2">
-                  <button id="copyPublishJsonBtn" type="button" class="ios-press w-full h-10 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold">
-                    کپی کد برای انتشار عمومی (news.json)
-                  </button>
-                  <p class="text-[10px] text-slate-400 leading-relaxed">
-                    برای انتشار عمومی در سایت، فایل <span class="ltr-inline font-mono text-sky-300">news.json</span> را در مخزن <span class="ltr-inline font-mono text-sky-300">news-hub</span> گیت‌هاب باز کنید، کد کپی‌شده را داخل آرایه <span class="ltr-inline font-mono">[ ... ]</span> پیست کرده و <span class="ltr-inline font-semibold">Commit changes</span> بزنید.
-                  </p>
+          <!-- 1) HERO CARD: اعلان‌های خبری (Web Push) -->
+          <div class="mf-set-card mf-set-card-push p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="mf-set-icon w-10 h-10 rounded-2xl flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                  </svg>
                 </div>
-              </details>
+                <div class="min-w-0">
+                  <div class="mf-title text-[13.5px] font-extrabold leading-tight">اعلان‌های خبری (Web Push)</div>
+                  <div class="mf-sub text-[10.5px] font-medium mt-0.5 leading-snug">دریافت فوری خبرهای مهم بازار روی <bdi dir="ltr">iOS 16.4+</bdi></div>
+                </div>
+              </div>
+              <span id="myfeedPushBadge" class="text-[10px] font-extrabold px-2.5 py-1 rounded-full mf-pill-neutral shrink-0 whitespace-nowrap">آماده فعال‌سازی</span>
             </div>
-          </form>
 
-          <!-- JSON Paste Panel -->
-          <div id="jsonPastePanel" class="hidden space-y-3">
-            <p class="text-[11px] text-slate-300 leading-relaxed">
-              می‌توانید یک آبجکت یا آرایه <span class="ltr-inline text-sky-300 font-semibold">JSON</span> (مثلاً خروجی ترجمه‌شده از میانبر آیفون یا هوش مصنوعی) را اینجا پیست کنید تا فوراً به کارت‌های خبری اضافه شود.
-            </p>
-            <textarea id="jsonInput" rows="7" dir="ltr" placeholder='[{"category":"analysts","tag":"$ETH • Macro TA","title":"...","summary":"...","analysis":"...","image":"https://.../chart.jpg","sourceUrl":"https://x.com/... یا https://tradingview.com/...","source":"@AltstreetBet"}]' class="w-full p-3 rounded-2xl bg-black/40 border border-white/15 text-[11px] font-mono text-sky-100 placeholder:text-slate-500 focus:outline-none focus:border-sky-400"></textarea>
-            <div class="flex flex-wrap gap-2">
-              <button id="insertSampleJsonBtn" type="button" class="ios-press flex-1 py-2.5 px-3 rounded-xl bg-white/[0.08] border border-white/15 text-xs font-semibold text-slate-200">
-                درج نمونه JSON
+            <div class="grid grid-cols-[1.35fr_1fr] gap-2">
+              <button id="myfeedPushToggleBtn" type="button" class="mf-btn-sunset ios-press h-10 px-3.5 rounded-2xl text-[12px] font-extrabold flex items-center justify-center gap-1.5">
+                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                </svg>
+                <span>فعال‌سازی اعلان</span>
               </button>
-              <button id="exportBackupBtn" type="button" class="ios-press flex-1 py-2.5 px-3 rounded-xl bg-white/[0.08] border border-white/15 text-xs font-semibold text-slate-200">
-                کپی بکاپ فید فعلی
+              <button id="myfeedPushTestBtn" type="button" class="mf-btn-glass ios-press h-10 px-3 rounded-2xl text-[11.5px] font-bold flex items-center justify-center gap-1.5">
+                <span>ارسال اعلان تست</span>
               </button>
             </div>
-            <button id="importJsonBtn" type="button" class="ios-press w-full h-11 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-sky-500/25">
-              وارد کردن JSON به فید
-            </button>
+
+            <div class="mf-set-divider pt-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="mf-label text-[11.5px] font-bold">دسته‌بندی‌های اعلان</span>
+                <span id="myfeedPushCatsSummary" class="mf-sub text-[10px] font-medium truncate">کریپتو، تحلیل، اقتصاد کلان، واچ لیست، اسکرینر</span>
+              </div>
+              <div id="myfeedPushCatsGrid" class="flex flex-wrap gap-1.5">
+                <button type="button" data-push-cat="crypto" class="mf-cat-pill is-on ios-press"><span class="mf-cat-dot"></span><span>کریپتو</span></button>
+                <button type="button" data-push-cat="analysis" class="mf-cat-pill is-on ios-press"><span class="mf-cat-dot"></span><span>تحلیل</span></button>
+                <button type="button" data-push-cat="macro" class="mf-cat-pill is-on ios-press"><span class="mf-cat-dot"></span><span>اقتصاد کلان</span></button>
+                <button type="button" data-push-cat="watchlist" class="mf-cat-pill is-on ios-press"><span class="mf-cat-dot"></span><span>واچ لیست</span></button>
+                <button type="button" data-push-cat="screener" class="mf-cat-pill is-on ios-press"><span class="mf-cat-dot"></span><span>اسکرینر ارز دیجیتال</span></button>
+                <button type="button" data-push-cat="ai" class="mf-cat-pill ios-press"><span class="mf-cat-dot"></span><span>هوش مصنوعی (<bdi dir="ltr">AI</bdi>)</span></button>
+              </div>
+            </div>
+
+            <label class="mf-set-divider pt-2.5 flex items-center justify-between gap-3 cursor-pointer select-none">
+              <div class="min-w-0">
+                <div class="mf-label text-[11.5px] font-bold">فقط خبرهای بسیار مهم (Breaking)</div>
+                <div class="mf-sub text-[10px] mt-0.5">جلوگیری از شلوغی و حفظ سکوت در اخبار معمولی</div>
+              </div>
+              <span class="mf-ios-switch">
+                <input id="myfeedPushBreakingOnlyToggle" type="checkbox" checked />
+                <span class="mf-ios-slider"></span>
+              </span>
+            </label>
+
+            <div class="mf-status-box px-3 py-2 min-h-[34px] flex items-center">
+              <div id="myfeedPushStatus" class="mf-sub text-[10.5px] font-semibold leading-snug">در آیفون، <bdi dir="ltr" class="font-semibold">myFeed</bdi> را از <bdi dir="ltr">Safari</bdi> با <bdi dir="ltr" class="font-semibold">Share → Add to Home Screen</bdi> به صفحه اصلی اضافه کنید.</div>
+            </div>
           </div>
 
-          <!-- Daily Macro Briefing Add Panel -->
-          <div id="briefingAddPanel" class="hidden space-y-3">
-            <p class="text-[11px] text-slate-300 leading-relaxed">
-              متن فارسی یا <span class="ltr-inline text-emerald-300 font-semibold">JSON</span> ساختاریافته بریفینگ روزانه اقتصاد کلان را اینجا وارد کنید تا در بالای تب <strong>فاندامنتال</strong> ذخیره و قابل انتخاب شود.
-            </p>
-            <div>
-              <label for="briefingDateInput" class="block text-[11px] text-slate-300 mb-1 font-semibold">تاریخ و عنوان بریفینگ</label>
-              <input id="briefingDateInput" type="text" placeholder="مثلاً جمعه ۲۷ آذر ۱۴۰۵ • ۱۸ دسامبر ۲۰۲۶" class="w-full h-10 px-3 rounded-xl bg-white/[0.06] border border-white/15 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-400" />
+          <!-- 2) CARD: اتصال سرور (Cloudflare Worker) -->
+          <div class="mf-set-card p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="mf-set-icon w-9 h-9 rounded-2xl flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="mf-title text-[13px] font-extrabold leading-tight">اتصال سرور (Cloudflare Worker)</div>
+                  <div class="mf-sub text-[10px] font-medium mt-0.5">ترجمه هوشمند و ارسال اعلان در پس‌زمینه</div>
+                </div>
+              </div>
+              <span id="myfeedWorkerBadge" class="text-[9.5px] font-extrabold px-2.5 py-0.5 rounded-full mf-pill-neutral shrink-0 whitespace-nowrap">کلید شخصی</span>
             </div>
-            <div>
-              <label for="briefingContentInput" class="block text-[11px] text-slate-300 mb-1 font-semibold">متن کامل یا JSON بریفینگ *</label>
-              <textarea id="briefingContentInput" rows="7" placeholder="متن بریفینگ روزانه یا ساختار JSON آن را اینجا پیست کنید..." class="w-full p-3 rounded-2xl bg-black/35 border border-white/15 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-emerald-400 leading-relaxed"></textarea>
+
+            <div class="mf-seg-track grid grid-cols-2 gap-1.5 p-1 rounded-xl">
+              <button type="button" id="aiModeWorkerBtn" class="mf-mode-pill ios-press h-8 rounded-lg text-[11px] font-bold transition-all">اشتراکی Worker</button>
+              <button type="button" id="aiModePersonalBtn" class="mf-mode-pill mf-mode-active ios-press h-8 rounded-lg text-[11px] font-bold transition-all">کلید شخصی Gemini</button>
             </div>
-            <div class="flex flex-wrap gap-2">
-              <button id="insertSampleBriefingBtn" type="button" class="ios-press flex-1 py-2.5 px-3 rounded-xl bg-white/[0.08] border border-white/15 text-xs font-semibold text-slate-200">
-                درج نمونه JSON بریفینگ
-              </button>
-              <button id="saveBriefingBtn" type="button" class="ios-press flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs font-bold shadow-lg shadow-emerald-500/25">
-                ذخیره بریفینگ روزانه
-              </button>
+
+            <div id="myfeedWorkerFields" class="space-y-2">
+              <input id="myfeedWorkerUrlInput" type="url" dir="ltr" autocomplete="off" placeholder="https://myfeed-worker.<subdomain>.workers.dev" class="w-full h-10 px-3 text-[11.5px]" />
+              <div class="relative flex items-center">
+                <input id="myfeedWorkerTokenInput" type="password" dir="ltr" autocomplete="off" placeholder="توکن دعوت اختیاری (در صورت تنظیم روی Worker)" class="w-full h-10 pl-10 pr-3 text-[11.5px]" />
+                <button id="toggleWorkerTokenVisBtn" type="button" aria-label="نمایش یا مخفی کردن توکن" class="ios-press absolute left-2 w-7 h-7 rounded-lg flex items-center justify-center mf-sub hover:opacity-100">
+                  <svg id="workerTokenEyeIcon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="saveWorkerCfgBtn" type="button" class="mf-btn-sunset ios-press h-9 rounded-xl text-[11.5px] font-extrabold">ذخیره تنظیمات</button>
+                <button id="testWorkerHealthBtn" type="button" class="mf-btn-glass ios-press h-9 rounded-xl text-[11.5px] font-bold">تست سلامت</button>
+              </div>
+              <div id="myfeedWorkerStatus" class="text-[10.5px] font-semibold mf-sub leading-snug"></div>
             </div>
           </div>
-        </div>
 
-        <!-- Sheet Tab 2: Live RSS Feed Fetch -->
-        <div id="sheetTabRss" class="hidden space-y-3">
-          <!-- Primary Update All Feeds Action + Live Progress -->
-          <div class="space-y-2">
-            <button id="updateAllFeedsBtn" type="button" class="refresh-all-glass ios-press w-full py-3 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition-all">
+          <!-- 3) CARD: هوش مصنوعی و فیلتر ضدنویز -->
+          <div class="mf-set-card p-4 space-y-3">
+            <label class="flex items-center justify-between gap-3 cursor-pointer select-none">
+              <div class="min-w-0">
+                <div class="mf-title text-[12px] font-extrabold">ترجمه حرفه‌ای خودکار با Gemini AI</div>
+                <div class="mf-sub text-[10px] mt-0.5">لحن روان فارسی • حفظ کامل اسامی برندها و نمادها</div>
+              </div>
+              <span class="mf-ios-switch">
+                <input id="rssAutoTranslateToggle" type="checkbox" checked />
+                <span class="mf-ios-slider"></span>
+              </span>
+            </label>
+
+            <label class="mf-set-divider pt-3 flex items-center justify-between gap-3 cursor-pointer select-none">
+              <div class="min-w-0">
+                <div class="mf-title text-[12px] font-extrabold">فیلتر خودکار توییت‌های غیرمرتبط</div>
+                <div class="mf-sub text-[10px] mt-0.5">حذف بی‌صدای توییت‌های شخصی، تعطیلات و GM/GN از تب تحلیل</div>
+              </div>
+              <span class="mf-ios-switch">
+                <input id="filterAnalystNoiseToggle" type="checkbox" checked />
+                <span class="mf-ios-slider"></span>
+              </span>
+            </label>
+
+            <div class="mf-set-divider pt-3 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="geminiApiKeyInput" class="mf-label text-[11px] font-bold">کلید Gemini API (حالت شخصی)</label>
+                <span id="geminiKeyStatusBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full mf-pill-neutral">غیرفعال</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <input id="geminiApiKeyInput" type="password" dir="ltr" autocomplete="off" placeholder="AIzaSy..." class="flex-1 min-w-0 h-9 px-3 text-xs" />
+                <button id="saveGeminiKeyBtn" type="button" class="mf-btn-sunset ios-press h-9 px-3 rounded-xl text-[11px] font-bold shrink-0">ذخیره</button>
+                <button id="clearGeminiKeyBtn" type="button" class="ios-press h-9 px-2.5 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-300 text-[11px] font-bold shrink-0">حذف</button>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <button id="testGeminiKeyBtn" type="button" class="mf-btn-glass ios-press h-8 px-3 rounded-xl text-[11px] font-bold inline-flex items-center gap-1.5 shrink-0">
+                  <span id="testGeminiSpinner" class="hidden w-3 h-3 border-2 border-slate-400/30 border-t-current rounded-full animate-spin"></span>
+                  <span>تست اتصال Gemini</span>
+                </button>
+                <span id="geminiTestResult" class="text-[10px] mf-sub truncate"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4) CARD: فید زنده RSS -->
+          <div class="mf-set-card p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="mf-title text-[13px] font-extrabold">فید زنده RSS</div>
+              <span class="mf-sub text-[10px] font-medium">لمس تکی برای دریافت جداگانه</span>
+            </div>
+
+            <button id="updateAllFeedsBtn" type="button" class="mf-btn-sunset ios-press w-full py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 transition-all">
               <svg id="updateAllFeedsIcon" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
               </svg>
               <span id="updateAllFeedsBtnText">بروزرسانی همه فیدها</span>
             </button>
-            <p class="text-[10px] text-slate-400 text-center">با پایین کشیدن صفحه اصلی نیز قیمت‌ها و تمام فیدها به‌صورت صف‌بندی‌شده بروزرسانی می‌شوند.</p>
 
-            <div id="updateAllProgressWrap" class="hidden p-2.5 rounded-2xl bg-white/[0.06] border border-white/12 space-y-1.5">
+            <div id="updateAllProgressWrap" class="hidden mf-status-box p-2.5 space-y-1.5">
               <div class="flex items-center justify-between gap-2 text-[10px]">
-                <span id="updateAllProgressText" class="font-bold text-sky-200 truncate">در حال آماده‌سازی...</span>
-                <span id="updateAllStatsText" class="text-slate-300 shrink-0"></span>
+                <span id="updateAllProgressText" class="font-bold mf-title truncate">در حال آماده‌سازی...</span>
+                <span id="updateAllStatsText" class="mf-sub shrink-0"></span>
               </div>
-              <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-                <div id="updateAllProgressBar" class="h-full rounded-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-300" style="width: 0%;"></div>
+              <div class="w-full h-1.5 rounded-full bg-slate-400/20 overflow-hidden">
+                <div id="updateAllProgressBar" class="h-full rounded-full bg-gradient-to-r from-slate-600 to-slate-900 dark:from-slate-300 dark:to-white transition-all duration-300" style="width: 0%;"></div>
               </div>
             </div>
-          </div>
 
-          <!-- Compact Minimal Source Pills (Tap individually if needed) -->
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] font-bold text-slate-400">منابع زنده (لمس تکی برای دریافت جداگانه):</span>
-            </div>
-            <div id="rssSourcePills" class="space-y-2.5">
+            <div class="space-y-2">
+              <div id="rssSourcePills" class="space-y-2.5">
               <!-- کریپتو -->
               <div class="space-y-1">
                 <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">کریپتو</div>
@@ -2495,71 +2900,196 @@
               </div>            </div>
           </div>
 
-          <!-- Compact Gemini-Only AI Translation & Connection Test -->
-          <div class="p-3 rounded-2xl bg-white/[0.05] border border-white/10 space-y-2.5">
-            <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
-              <div>
-                <div class="text-xs font-bold text-slate-200">ترجمه حرفه‌ای خودکار با Gemini AI</div>
-                <div class="text-[10px] text-slate-400 mt-0.5">فقط با کلید Gemini شما • بدون ترجمه ماشینی</div>
-              </div>
-              <input id="rssAutoTranslateToggle" type="checkbox" checked class="w-4 h-4 accent-sky-500 rounded cursor-pointer shrink-0" />
-            </label>
-
-            <label class="flex items-center justify-between gap-2 cursor-pointer select-none pt-2 border-t border-white/10">
-              <div>
-                <div class="text-xs font-bold text-slate-200">فیلتر خودکار توییت‌های غیرمرتبط</div>
-                <div class="text-[10px] text-slate-400 mt-0.5">حذف خودکار توییت‌های شخصی، تعطیلات، GM/GN و تبلیغاتی از تب تحلیل</div>
-              </div>
-              <input id="filterAnalystNoiseToggle" type="checkbox" checked class="w-4 h-4 accent-sky-500 rounded cursor-pointer shrink-0" />
-            </label>
-
-            <div class="pt-2 border-t border-white/10 space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <label for="geminiApiKeyInput" class="text-[11px] font-bold text-slate-300">کلید Gemini API (AI Studio)</label>
-                <span id="geminiKeyStatusBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-slate-400">غیرفعال</span>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <input id="geminiApiKeyInput" type="password" dir="ltr" autocomplete="off" placeholder="AIzaSy..." class="flex-1 min-w-0 h-9 px-2.5 rounded-xl bg-white/[0.06] border border-white/15 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400" />
-                <button id="saveGeminiKeyBtn" type="button" class="ios-press h-9 px-3 rounded-xl bg-sky-500/20 border border-sky-400/35 text-sky-200 text-[11px] font-bold shrink-0">ذخیره</button>
-                <button id="clearGeminiKeyBtn" type="button" class="ios-press h-9 px-2.5 rounded-xl bg-rose-500/15 border border-rose-400/25 text-rose-300 text-[11px] font-bold shrink-0">حذف</button>
-              </div>
-              <div class="flex items-center justify-between gap-2">
-                <button id="testGeminiKeyBtn" type="button" class="ios-press h-8 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-300 text-[11px] font-bold inline-flex items-center gap-1.5 shrink-0">
-                  <span id="testGeminiSpinner" class="hidden w-3 h-3 border-2 border-emerald-300/30 border-t-emerald-300 rounded-full animate-spin"></span>
-                  <span>تست اتصال Gemini</span>
+            <div class="mf-set-divider pt-3 space-y-2.5">
+              <label class="block text-[11px] font-bold mf-label">یا آدرس دلخواه RSS را وارد کنید:</label>
+              <input id="rssUrlInput" type="url" dir="ltr" placeholder="https://example.com/feed.xml" class="w-full h-10 px-3 text-xs" />
+              <div class="grid grid-cols-2 gap-2">
+                <select id="rssTargetCategory" class="h-10 px-3 text-xs">
+                  <option value="crypto">ذخیره در کریپتو</option>
+                  <option value="analysts">ذخیره در تحلیلگران (Analysts)</option>
+                  <option value="fundamental">ذخیره در فاندامنتال</option>
+                  <option value="ai">ذخیره در هوش مصنوعی</option>
+                </select>
+                <button id="fetchRssBtn" type="button" class="mf-btn-sunset ios-press h-10 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5">
+                  <span id="fetchRssSpinner" class="hidden w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+                  <span id="fetchRssBtnText">دریافت فید زنده</span>
                 </button>
-                <span id="geminiTestResult" class="text-[10px] text-slate-400 truncate"></span>
               </div>
+              <div id="rssStatusBox" class="hidden p-3 rounded-xl text-[11px] leading-relaxed border"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sheet Tab 2: افزودن دستی / JSON / بریفینگ -->
+        <div id="sheetTabAdd" class="hidden space-y-3.5">
+          <!-- Compact Supabase Admin Login Box -->
+          <div class="mf-set-card p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span id="adminStatusDot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
+                <span class="mf-title text-xs font-bold truncate">ورود ادمین (انتشار عمومی)</span>
+              </div>
+              <button id="toggleAdminPanelBtn" type="button" class="mf-btn-glass ios-press text-[11px] font-bold px-3 py-1 rounded-full shrink-0">ورود</button>
+              <button id="adminLogoutBtn" type="button" class="hidden ios-press text-[11px] font-bold text-rose-300 px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-400/25 shrink-0">خروج</button>
+            </div>
+            <div id="adminSignedInBar" class="hidden text-[11px] text-emerald-300 flex items-center justify-between gap-2">
+              <span id="adminEmailDisplay" class="truncate ltr-inline"></span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 font-bold shrink-0">ادمین متصل</span>
+            </div>
+            <div id="adminLoginFields" class="hidden space-y-2 pt-2 mf-set-divider">
+              <input id="adminEmailInput" type="email" dir="ltr" autocomplete="username" placeholder="Email (Supabase Admin)" class="w-full h-9 px-3 text-xs" />
+              <input id="adminPasswordInput" type="password" dir="ltr" autocomplete="current-password" placeholder="Password" class="w-full h-9 px-3 text-xs" />
+              <button id="adminLoginBtn" type="button" class="mf-btn-sunset ios-press w-full h-9 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+                <span id="adminLoginSpinner" class="hidden w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+                <span>ورود به حساب ادمین</span>
+              </button>
             </div>
           </div>
 
-          <div class="space-y-2.5 pt-1 border-t border-white/10">
-            <label class="block text-[11px] font-bold text-slate-300">یا آدرس دلخواه RSS را وارد کنید:</label>
-            <input id="rssUrlInput" type="url" dir="ltr" placeholder="https://example.com/feed.xml" class="w-full h-10 px-3 rounded-xl bg-white/[0.06] border border-white/15 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-sky-400" />
+          <div class="mf-seg-track grid grid-cols-3 gap-1.5 p-1 rounded-2xl">
+            <button id="modeManualBtn" type="button" class="mf-mode-pill mf-mode-active ios-press py-2 px-1.5 rounded-xl text-[11px] font-bold transition-all">فرم سریع خبر</button>
+            <button id="modeJsonBtn" type="button" class="mf-mode-pill ios-press py-2 px-1.5 rounded-xl text-[11px] font-bold transition-all">چسباندن JSON</button>
+            <button id="modeBriefingBtn" type="button" class="mf-mode-pill ios-press py-2 px-1.5 rounded-xl text-[11px] font-bold transition-all">بریفینگ روزانه</button>
+          </div>
+
+          <!-- Manual Form -->
+          <form id="manualAddForm" class="mf-set-card p-4 space-y-3">
             <div class="grid grid-cols-2 gap-2.5">
-              <select id="rssTargetCategory" class="h-10 px-3 rounded-xl bg-slate-900/90 border border-white/15 text-xs text-white focus:outline-none focus:border-sky-400">
-                <option value="crypto">ذخیره در کریپتو</option>
-                <option value="analysts">ذخیره در تحلیلگران (Analysts)</option>
-                <option value="fundamental">ذخیره در فاندامنتال</option>
-                <option value="ai">ذخیره در هوش مصنوعی</option>
-              </select>
-              <button id="fetchRssBtn" type="button" class="ios-press h-10 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs font-bold shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-1.5">
-                <span id="fetchRssSpinner" class="hidden w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
-                <span id="fetchRssBtnText">دریافت فید زنده</span>
+              <div>
+                <label class="block text-[11px] mf-label mb-1 font-bold">دسته‌بندی</label>
+                <select id="inputCategory" class="w-full h-10 px-3 text-xs">
+                  <option value="analysts">تحلیلگران (Analysts)</option>
+                  <option value="crypto">کریپتو (نبض بازار)</option>
+                  <option value="fundamental">فاندامنتال (اقتصاد کلان)</option>
+                  <option value="ai">هوش مصنوعی (AI)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] mf-label mb-1 font-bold">برچسب / نماد</label>
+                <input id="inputTag" type="text" placeholder="مثلاً BTC یا فوری" class="w-full h-10 px-3 text-xs" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] mf-label mb-1 font-bold">منبع</label>
+                <input id="inputSource" type="text" placeholder="مثلاً AltstreetBet" class="w-full h-10 px-3 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] mf-label mb-1 font-bold">جهت / اثر</label>
+                <select id="inputSentiment" class="w-full h-10 px-3 text-xs">
+                  <option value="bullish">صعودی / مثبت</option>
+                  <option value="neutral">خنثی / نوسانی</option>
+                  <option value="bearish">نزولی / هشدار</option>
+                  <option value="important">خبر مهم / فوری</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] mf-label mb-1 font-bold">تیتر خبر یا تحلیل *</label>
+              <input id="inputTitle" type="text" required placeholder="تیتر اصلی را اینجا بنویسید یا پیست کنید..." class="w-full h-10 px-3 text-xs" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] mf-label mb-1 font-bold">خلاصه کوتاه *</label>
+              <textarea id="inputSummary" rows="2" required placeholder="خلاصه ۲ خطی برای نمایش روی کارت..." class="w-full p-3 text-xs resize-none"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-[11px] mf-label mb-1 font-bold">تحلیل جامع (بخش بازشونده)</label>
+              <textarea id="inputAnalysis" rows="3" placeholder="جزئیات کامل، سناریوهای تکنیکال یا اثر بنیادی روی بازار..." class="w-full p-3 text-xs"></textarea>
+            </div>
+
+            <div>
+              <label for="inputImage" class="block text-[11px] mf-label mb-1 font-bold">لینک عکس یا چارت (اختیاری)</label>
+              <input id="inputImage" type="url" dir="ltr" placeholder="https://example.com/chart.jpg" class="w-full h-10 px-3 text-xs" />
+            </div>
+
+            <div>
+              <label for="inputTweetUrl" class="block text-[11px] mf-label mb-1 font-bold">لینک توییت یا منبع (اختیاری)</label>
+              <input id="inputTweetUrl" type="url" dir="ltr" placeholder="https://x.com/... یا لینک مقاله / TradingView / یوتیوب" class="w-full h-10 px-3 text-xs" />
+            </div>
+
+            <button id="publishSupabaseBtn" type="button" class="hidden ios-press w-full h-11 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2" style="color:#ffffff !important;">
+              <span id="publishSupabaseSpinner" class="hidden w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+              <span>انتشار برای همه (Supabase)</span>
+            </button>
+
+            <div class="space-y-2 pt-1">
+              <button type="submit" class="mf-btn-sunset ios-press w-full h-11 rounded-2xl text-xs font-extrabold flex items-center justify-center transition-all">
+                افزودن به گوشی من
+              </button>
+              <p class="text-[10.5px] mf-sub text-center leading-relaxed">
+                مواردی که اضافه می‌کنید فقط روی دستگاه خودتان ذخیره می‌شود و برای دیگران تغییر نمی‌کند.
+              </p>
+              <details class="mf-status-box px-3 py-2">
+                <summary class="cursor-pointer select-none text-[11px] font-bold mf-label flex items-center justify-between list-none">
+                  <span>مدیریت فایل عمومی (مخصوص مالک)</span>
+                  <span class="text-[10px] opacity-70">▾</span>
+                </summary>
+                <div class="pt-2.5 space-y-2">
+                  <button id="copyPublishJsonBtn" type="button" class="mf-btn-glass ios-press w-full h-10 px-3 rounded-xl text-[11px] font-bold">
+                    کپی کد برای انتشار عمومی (news.json)
+                  </button>
+                  <p class="text-[10px] mf-sub leading-relaxed">
+                    برای انتشار عمومی در سایت، فایل <span class="ltr-inline font-mono">news.json</span> را در مخزن <span class="ltr-inline font-mono">news-hub</span> گیت‌هاب باز کنید، کد کپی‌شده را داخل آرایه <span class="ltr-inline font-mono">[ ... ]</span> پیست کرده و <span class="ltr-inline font-semibold">Commit changes</span> بزنید.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </form>
+
+          <!-- JSON Paste Panel -->
+          <div id="jsonPastePanel" class="hidden mf-set-card p-4 space-y-3">
+            <p class="text-[11px] mf-sub leading-relaxed">
+              می‌توانید یک آبجکت یا آرایه <span class="ltr-inline font-bold">JSON</span> (مثلاً خروجی ترجمه‌شده از میانبر آیفون یا هوش مصنوعی) را اینجا پیست کنید تا فوراً به کارت‌های خبری اضافه شود.
+            </p>
+            <textarea id="jsonInput" rows="7" dir="ltr" placeholder='[{"category":"analysts","tag":"ETH • Macro TA","title":"...","summary":"...","analysis":"...","image":"https://.../chart.jpg","sourceUrl":"https://x.com/... یا https://tradingview.com/...","source":"AltstreetBet"}]' class="w-full p-3 text-[11px] font-mono"></textarea>
+            <div class="flex flex-wrap gap-2">
+              <button id="insertSampleJsonBtn" type="button" class="mf-btn-glass ios-press flex-1 py-2.5 px-3 rounded-xl text-xs font-bold">
+                درج نمونه JSON
+              </button>
+              <button id="exportBackupBtn" type="button" class="mf-btn-glass ios-press flex-1 py-2.5 px-3 rounded-xl text-xs font-bold">
+                کپی بکاپ فید فعلی
               </button>
             </div>
-            <div id="rssStatusBox" class="hidden p-3 rounded-xl text-[11px] leading-relaxed border"></div>
+            <button id="importJsonBtn" type="button" class="mf-btn-sunset ios-press w-full h-11 rounded-2xl text-xs sm:text-sm font-extrabold">
+              وارد کردن JSON به فید
+            </button>
+          </div>
+
+          <!-- Daily Macro Briefing Add Panel -->
+          <div id="briefingAddPanel" class="hidden mf-set-card p-4 space-y-3">
+            <p class="text-[11px] mf-sub leading-relaxed">
+              متن فارسی یا <span class="ltr-inline font-bold">JSON</span> ساختاریافته بریفینگ روزانه اقتصاد کلان را اینجا وارد کنید تا در بالای تب <strong>فاندامنتال</strong> ذخیره و قابل انتخاب شود.
+            </p>
+            <div>
+              <label for="briefingDateInput" class="block text-[11px] mf-label mb-1 font-bold">تاریخ و عنوان بریفینگ</label>
+              <input id="briefingDateInput" type="text" placeholder="مثلاً جمعه ۲۷ آذر ۱۴۰۵ • ۱۸ دسامبر ۲۰۲۶" class="w-full h-10 px-3 text-xs" />
+            </div>
+            <div>
+              <label for="briefingContentInput" class="block text-[11px] mf-label mb-1 font-bold">متن کامل یا JSON بریفینگ *</label>
+              <textarea id="briefingContentInput" rows="7" placeholder="متن بریفینگ روزانه یا ساختار JSON آن را اینجا پیست کنید..." class="w-full p-3 text-xs leading-relaxed"></textarea>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="insertSampleBriefingBtn" type="button" class="mf-btn-glass ios-press flex-1 py-2.5 px-3 rounded-xl text-xs font-bold">
+                درج نمونه JSON بریفینگ
+              </button>
+              <button id="saveBriefingBtn" type="button" class="mf-btn-sunset ios-press flex-1 py-2.5 px-3 rounded-xl text-xs font-extrabold">
+                ذخیره بریفینگ روزانه
+              </button>
+            </div>
           </div>
         </div>
 
         <div id="sheetTabPwa" class="hidden"></div>
 
-        <p class="pt-3 pb-1 text-center text-[10.5px] font-medium text-slate-400/75 tracking-wide select-none ltr-inline w-full" dir="ltr" lang="en">myFeed • Idea by Amin Mehri</p>
+        <p class="pt-3 pb-1 text-center text-[10.5px] font-semibold mf-sub tracking-wide select-none ltr-inline w-full" dir="ltr" lang="en">myFeed • Idea by Amin Mehri</p>
 
       </div>
     </div>
   </div>
-
 
   <!-- Watchlist Coin Chart Bottom Sheet (TradingView x Liquid Glass) -->
   <div id="wlChartBackdrop" class="wl-chart-backdrop" aria-hidden="true"></div>
@@ -2642,16 +3172,16 @@
       const STORAGE_KEY_BRIEFINGS = 'persian_news_hub_briefings_v1';
       const STORAGE_KEY_ONCHAIN = 'persian_news_hub_onchain_v1';
       const STORAGE_KEY_DEEP_ANALYSIS = 'persian_news_hub_deep_analysis_v1';
-      const STORAGE_KEY_GEMINI_MODELS = 'persian_news_hub_gemini_models_v2';
+      const STORAGE_KEY_GEMINI_MODELS = 'persian_news_hub_gemini_models_v3';
+      const STORAGE_KEY_AI_MODE = 'persian_news_hub_ai_mode_v1';
+      const STORAGE_KEY_WORKER_URL = 'persian_news_hub_worker_url_v1';
+      const STORAGE_KEY_WORKER_TOKEN = 'persian_news_hub_worker_token_v1';
       const TRANSLATION_PROMPT_VERSION = 3;
       const GEMINI_MODELS_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
       const GEMINI_MODEL_CHAIN = [
-        'gemini-3.6-flash',
-        'gemini-3.8-flash',
         'gemini-4-hydrogen',
-        'gemini-2.5-flash',
-        'gemini-3.5-flash-lite',
-        'gemini-2.5-flash-lite'
+        'gemini-3.8-flash',
+        'gemini-3.5-flash-lite'
       ];
 
       const CATEGORY_META = {
@@ -5727,7 +6257,7 @@
         expandedIds: new Set(),
         showOriginalIds: new Set(),
         translatingIds: new Set(),
-        sheetTab: 'add',
+        sheetTab: 'rss',
         addMode: 'manual',
         theme: safeGetStorage(STORAGE_KEY_THEME, 'light') === 'dark' ? 'dark' : 'light'
       };
@@ -7129,7 +7659,7 @@
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/[0.08] text-sky-200 border border-white/10">${formatBidi(item.tag || catLabelMap[item.category] || 'خبر')}</span>
                 ${detectOnchainChipsForItem(item, 2).map(oc => `<button type="button" data-action="open-glossary" data-glossary-key="${oc.key}" class="ios-press px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 border border-sky-400/25 inline-flex items-center gap-1"><span class="ltr-inline onchain-term-link" lang="en">${escapeHtml(oc.chipLabel)}</span></button>`).join('')}
                 ${(item.isSupabase || isUuid(item.id)) ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/25 inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>زنده</span>` : ''}
-                ${item.isPinned ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-400/25 inline-flex items-center gap-1">📌 پین‌شده</span>` : ''}
+                ${item.isPinned ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold mf-pill-neutral inline-flex items-center gap-1">📌 پین‌شده</span>` : ''}
                 ${state.onlyBookmarks ? `<span class="px-2 py-0.5 rounded-full text-[10px] bg-white/[0.05] text-slate-300 border border-white/10">${catLabelMap[item.category] || ''}</span>` : ''}
               </div>
 
@@ -7419,8 +7949,8 @@
       function renderSheetUI() {
         sheetTabBtns.forEach(btn => {
           const active = btn.dataset.sheetTab === state.sheetTab;
-          btn.className = 'sheet-tab-btn py-2 rounded-xl text-xs font-bold transition-all ' + (
-            active ? 'filter-pill-active' : 'text-slate-300 hover:text-white'
+          btn.className = 'sheet-tab-btn py-2.5 rounded-xl text-xs transition-all ' + (
+            active ? 'mf-seg-active font-extrabold' : 'font-bold'
           );
         });
         sheetTabAdd.classList.toggle('hidden', state.sheetTab !== 'add');
@@ -7430,16 +7960,10 @@
         const isManual = state.addMode === 'manual';
         const isJson = state.addMode === 'json';
         const isBriefing = state.addMode === 'briefing';
-        modeManualBtn.className = 'ios-press py-2 px-1.5 rounded-xl text-[11px] font-bold border transition-all ' + (
-          isManual ? 'bg-sky-500/20 border-sky-400/40 text-sky-200' : 'bg-white/[0.04] border-white/10 text-slate-400'
-        );
-        modeJsonBtn.className = 'ios-press py-2 px-1.5 rounded-xl text-[11px] font-bold border transition-all ' + (
-          isJson ? 'bg-sky-500/20 border-sky-400/40 text-sky-200' : 'bg-white/[0.04] border-white/10 text-slate-400'
-        );
+        modeManualBtn.className = 'mf-mode-pill ios-press py-2 px-1.5 rounded-xl text-[11px] font-bold transition-all' + (isManual ? ' mf-mode-active' : '');
+        modeJsonBtn.className = 'mf-mode-pill ios-press py-2 px-1.5 rounded-xl text-[11px] font-bold transition-all' + (isJson ? ' mf-mode-active' : '');
         if (modeBriefingBtn) {
-          modeBriefingBtn.className = 'ios-press py-2 px-1.5 rounded-xl text-[11px] font-bold border transition-all ' + (
-            isBriefing ? 'bg-emerald-500/20 border-emerald-400/45 text-emerald-200' : 'bg-white/[0.04] border-white/10 text-slate-400'
-          );
+          modeBriefingBtn.className = 'mf-mode-pill ios-press py-2 px-1.5 rounded-xl text-[11px] font-bold transition-all' + (isBriefing ? ' mf-mode-active' : '');
         }
         manualAddForm.classList.toggle('hidden', !isManual);
         jsonPastePanel.classList.toggle('hidden', !isJson);
@@ -8246,13 +8770,15 @@
         }
       }
 
-      function openManageModal(initialSheetTab = 'add') {
+      function openManageModal(initialSheetTab = 'rss') {
         state.sheetTab = initialSheetTab;
         const formCat = state.activeTab === 'watchlist' ? 'crypto' : state.activeTab;
         document.getElementById('inputCategory').value = formCat;
         rssTargetCategory.value = (formCat === 'analysts') ? 'crypto' : formCat;
         if (resetConfirmRow) resetConfirmRow.classList.add('hidden');
         renderSheetUI();
+        const _msb = document.getElementById('manageScrollBody');
+        if (_msb) _msb.scrollTop = 0;
         requestAnimationFrame(() => {
           manageModal.classList.add('open');
           requestAnimationFrame(syncBodyScrollLock);
@@ -8538,7 +9064,7 @@
       });
 
       // Modal Triggers
-      openManageBtn.addEventListener('click', () => openManageModal('add'));
+      openManageBtn.addEventListener('click', () => openManageModal('rss'));
       closeManageBtn.addEventListener('click', closeManageModal);
       manageModal.addEventListener('click', (e) => {
         if (e.target === manageModal) closeManageModal();
@@ -8548,6 +9074,8 @@
         btn.addEventListener('click', () => {
           state.sheetTab = btn.dataset.sheetTab;
           renderSheetUI();
+          const _msb = document.getElementById('manageScrollBody');
+          if (_msb) _msb.scrollTop = 0;
         });
       });
 
@@ -9707,6 +10235,342 @@
 
       syncGeminiKeyUI();
 
+      // --- Cloudflare Worker Mode & iOS-Safe Web Push ---
+      (function initMyFeedWorkerAndPush() {
+        const aiModeWorkerBtn = document.getElementById('aiModeWorkerBtn');
+        const aiModePersonalBtn = document.getElementById('aiModePersonalBtn');
+        const workerUrlInput = document.getElementById('myfeedWorkerUrlInput');
+        const workerTokenInput = document.getElementById('myfeedWorkerTokenInput');
+        const saveWorkerCfgBtn = document.getElementById('saveWorkerCfgBtn');
+        const testWorkerHealthBtn = document.getElementById('testWorkerHealthBtn');
+        const workerStatusEl = document.getElementById('myfeedWorkerStatus');
+        const workerBadgeEl = document.getElementById('myfeedWorkerBadge');
+        const pushToggleBtn = document.getElementById('myfeedPushToggleBtn');
+        const pushTestBtn = document.getElementById('myfeedPushTestBtn');
+        const pushStatusEl = document.getElementById('myfeedPushStatus');
+
+        function setStatus(el, msg, tone = 'neutral') {
+          if (!el) return;
+          el.textContent = msg;
+          el.className = tone === 'ok'
+            ? 'text-[10.5px] font-bold text-emerald-300 leading-snug'
+            : tone === 'err'
+              ? 'text-[10.5px] font-bold text-rose-300 leading-snug'
+              : tone === 'info'
+                ? 'text-[10.5px] font-semibold text-sky-300 leading-snug'
+                : 'text-[10.5px] font-semibold text-slate-400 leading-snug';
+        }
+
+        function syncModeButtons() {
+          const cfg = getMyFeedWorkerConfig();
+          const isWorker = cfg.mode === 'worker';
+          if (aiModeWorkerBtn) {
+            aiModeWorkerBtn.className = 'mf-mode-pill ios-press h-8 rounded-lg text-[11px] font-bold transition-all' + (isWorker ? ' mf-mode-active' : '');
+          }
+          if (aiModePersonalBtn) {
+            aiModePersonalBtn.className = 'mf-mode-pill ios-press h-8 rounded-lg text-[11px] font-bold transition-all' + (!isWorker ? ' mf-mode-active' : '');
+          }
+          if (workerBadgeEl) {
+            workerBadgeEl.textContent = isWorker ? (cfg.url ? 'Worker فعال' : 'نیاز به آدرس') : 'کلید شخصی';
+            workerBadgeEl.className = isWorker && cfg.url
+              ? 'text-[9.5px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 shrink-0 whitespace-nowrap'
+              : 'text-[9.5px] font-extrabold px-2.5 py-0.5 rounded-full mf-pill-neutral shrink-0 whitespace-nowrap';
+          }
+        }
+
+        function base64UrlToUint8Array(base64Url) {
+          const padded = String(base64Url || '').replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((String(base64Url || '').length + 3) % 4);
+          const raw = atob(padded);
+          const out = new Uint8Array(raw.length);
+          for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+          return out;
+        }
+
+        function withTimeoutPromise(promise, ms, errMsg) {
+          let t;
+          return Promise.race([
+            promise.finally(() => clearTimeout(t)),
+            new Promise((_, reject) => { t = setTimeout(() => reject(new Error(errMsg)), ms); })
+          ]);
+        }
+
+        if (workerUrlInput) workerUrlInput.value = getMyFeedWorkerConfig().url;
+        if (workerTokenInput) workerTokenInput.value = getMyFeedWorkerConfig().token;
+        syncModeButtons();
+
+        const pushBadgeEl = document.getElementById('myfeedPushBadge');
+        const toggleWorkerTokenVisBtn = document.getElementById('toggleWorkerTokenVisBtn');
+        const breakingOnlyToggle = document.getElementById('myfeedPushBreakingOnlyToggle');
+        if (toggleWorkerTokenVisBtn && workerTokenInput) {
+          toggleWorkerTokenVisBtn.addEventListener('click', () => {
+            workerTokenInput.type = workerTokenInput.type === 'password' ? 'text' : 'password';
+          });
+        }
+        const PUSH_DEFAULT_CATS = { crypto: true, analysis: true, macro: true, watchlist: true, screener: true, ai: false };
+        const PUSH_CAT_LABELS = { crypto: 'کریپتو', analysis: 'تحلیل', macro: 'اقتصاد کلان', watchlist: 'واچ لیست', screener: 'اسکرینر', ai: 'هوش مصنوعی' };
+        const PUSH_CATS_KEY = 'myfeed_push_categories_v1';
+        const PUSH_DEVICE_KEY = 'myfeed_push_device_id_v1';
+        const pushCatsSummaryEl = document.getElementById('myfeedPushCatsSummary');
+        const pushCatBtns = document.querySelectorAll('[data-push-cat]');
+
+        function getOrCreatePushDeviceId() {
+          let id = safeGetStorage(PUSH_DEVICE_KEY);
+          if (!id) {
+            id = (typeof crypto !== 'undefined' && crypto.randomUUID)
+              ? crypto.randomUUID()
+              : ('mf-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10));
+            safeSetStorage(PUSH_DEVICE_KEY, id);
+          }
+          return id;
+        }
+
+        function getPushCategoryPrefs() {
+          try {
+            const raw = safeGetStorage(PUSH_CATS_KEY);
+            if (!raw) return { ...PUSH_DEFAULT_CATS };
+            const parsed = JSON.parse(raw);
+            return {
+              crypto: parsed.crypto === undefined ? true : Boolean(parsed.crypto),
+              analysis: parsed.analysis === undefined ? true : Boolean(parsed.analysis),
+              macro: parsed.macro === undefined ? true : Boolean(parsed.macro),
+              watchlist: parsed.watchlist === undefined ? true : Boolean(parsed.watchlist),
+              screener: parsed.screener === undefined ? true : Boolean(parsed.screener),
+              ai: parsed.ai === undefined ? false : Boolean(parsed.ai)
+            };
+          } catch (_e) {
+            return { ...PUSH_DEFAULT_CATS };
+          }
+        }
+
+        function renderPushCategoryUI(prefs) {
+          const activeNames = [];
+          pushCatBtns.forEach(btn => {
+            const k = btn.dataset.pushCat;
+            const on = Boolean(prefs[k]);
+            btn.classList.toggle('is-on', on);
+            btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            if (on && PUSH_CAT_LABELS[k]) activeNames.push(PUSH_CAT_LABELS[k]);
+          });
+          if (pushCatsSummaryEl) {
+            pushCatsSummaryEl.textContent = activeNames.length ? activeNames.join('، ') : 'هیچ دسته‌ای فعال نیست';
+          }
+        }
+
+        let _pushPrefsSyncTimer = null;
+        async function syncPushPrefsToWorker(showFeedback = false) {
+          const cfg = getMyFeedWorkerConfig();
+          if (!cfg.url) return;
+          const prefs = getPushCategoryPrefs();
+          const breakingOnly = breakingOnlyToggle ? breakingOnlyToggle.checked : true;
+          const deviceId = getOrCreatePushDeviceId();
+          let endpoint = '';
+          try {
+            if ('serviceWorker' in navigator) {
+              const reg = await withTimeoutPromise(navigator.serviceWorker.getRegistration('./'), 2000, 'timeout').catch(() => null);
+              const sub = reg && reg.pushManager ? await reg.pushManager.getSubscription().catch(() => null) : null;
+              if (sub && sub.endpoint) endpoint = sub.endpoint;
+            }
+            const res = await fetchWithTimeout(`${cfg.url}/api/push/prefs`, {
+              method: 'POST',
+              headers: buildWorkerHeaders(cfg.token),
+              body: JSON.stringify({ deviceId, endpoint, notifyCategories: prefs, breakingOnly })
+            }, 8000);
+            if (res.ok && showFeedback) {
+              setStatus(pushStatusEl, 'ترجیحات اعلان با سرور همگام شد.', 'ok');
+            }
+          } catch (_e) {}
+        }
+
+        function schedulePushPrefsSync() {
+          if (_pushPrefsSyncTimer) clearTimeout(_pushPrefsSyncTimer);
+          _pushPrefsSyncTimer = setTimeout(() => syncPushPrefsToWorker(true), 350);
+        }
+
+        renderPushCategoryUI(getPushCategoryPrefs());
+        pushCatBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const k = btn.dataset.pushCat;
+            const prefs = getPushCategoryPrefs();
+            prefs[k] = !prefs[k];
+            safeSetStorage(PUSH_CATS_KEY, JSON.stringify(prefs));
+            renderPushCategoryUI(prefs);
+            schedulePushPrefsSync();
+          });
+        });
+
+        if (breakingOnlyToggle) {
+          const savedBreak = safeGetStorage('myfeed_push_breaking_only_v1');
+          breakingOnlyToggle.checked = savedBreak !== '0';
+          breakingOnlyToggle.addEventListener('change', () => {
+            safeSetStorage('myfeed_push_breaking_only_v1', breakingOnlyToggle.checked ? '1' : '0');
+            schedulePushPrefsSync();
+          });
+        }
+        function syncPushBadgeUI() {
+          if (!pushBadgeEl) return;
+          const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent || '');
+          const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+          const supported = ('Notification' in window) && ('serviceWorker' in navigator) && ('PushManager' in window);
+          if (!supported) {
+            pushBadgeEl.textContent = (isIos && !isStandalone) ? 'نیاز به افزودن به صفحه اصلی' : 'غیرقابل دسترس';
+            pushBadgeEl.className = 'text-[10px] font-extrabold px-2.5 py-1 rounded-full mf-pill-neutral shrink-0 whitespace-nowrap';
+            if (isIos && !isStandalone) {
+              pushStatusEl.innerHTML = 'در <bdi dir="ltr">Safari</bdi> عادی آیفون اعلان وب فعال نمی‌شود. از <bdi dir="ltr" class="font-semibold">Share → Add to Home Screen</bdi> استفاده کنید و <bdi dir="ltr" class="font-semibold">myFeed</bdi> را از صفحه اصلی باز کنید.'; pushStatusEl.className = 'text-[10.5px] font-semibold mf-sub leading-relaxed';
+            }
+          } else if (Notification.permission === 'granted') {
+            pushBadgeEl.textContent = 'فعال ✓';
+            pushBadgeEl.className = 'text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 shrink-0 whitespace-nowrap';
+          } else if (Notification.permission === 'denied') {
+            pushBadgeEl.textContent = 'مجوز مسدود';
+            pushBadgeEl.className = 'text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/35 text-rose-300 shrink-0 whitespace-nowrap';
+          } else {
+            pushBadgeEl.textContent = 'آماده فعال‌سازی';
+            pushBadgeEl.className = 'text-[10px] font-extrabold px-2.5 py-1 rounded-full mf-pill-neutral shrink-0 whitespace-nowrap';
+          }
+        }
+        syncPushBadgeUI();
+
+        if (aiModeWorkerBtn) aiModeWorkerBtn.addEventListener('click', () => {
+          safeSetStorage(STORAGE_KEY_AI_MODE, 'worker');
+          syncModeButtons();
+        });
+        if (aiModePersonalBtn) aiModePersonalBtn.addEventListener('click', () => {
+          safeSetStorage(STORAGE_KEY_AI_MODE, 'personal');
+          syncModeButtons();
+        });
+
+        if (saveWorkerCfgBtn) saveWorkerCfgBtn.addEventListener('click', () => {
+          const urlVal = String((workerUrlInput && workerUrlInput.value) || '').trim().replace(/\/+$/, '');
+          const tokVal = String((workerTokenInput && workerTokenInput.value) || '').trim();
+          safeSetStorage(STORAGE_KEY_WORKER_URL, urlVal);
+          safeSetStorage(STORAGE_KEY_WORKER_TOKEN, tokVal);
+          if (urlVal) safeSetStorage(STORAGE_KEY_AI_MODE, 'worker');
+          syncModeButtons();
+          setStatus(workerStatusEl, urlVal ? 'تنظیمات Worker ذخیره شد.' : 'آدرس Worker پاک شد.', urlVal ? 'ok' : 'neutral');
+        });
+
+        if (testWorkerHealthBtn) testWorkerHealthBtn.addEventListener('click', async () => {
+          const urlVal = String((workerUrlInput && workerUrlInput.value) || '').trim().replace(/\/+$/, '');
+          if (!urlVal) {
+            setStatus(workerStatusEl, 'ابتدا آدرس Worker را وارد کنید.', 'err');
+            return;
+          }
+          setStatus(workerStatusEl, 'در حال بررسی سلامت Worker...', 'info');
+          try {
+            const res = await fetchWithTimeout(`${urlVal}/api/health`, { method: 'GET' }, 10000);
+            const data = await res.json().catch(() => null);
+            if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || `HTTP ${res.status}`);
+            const keyMsg = data.hasGeminiKey ? 'کلید Gemini ✓' : 'بدون کلید Gemini ✗';
+            const vapidMsg = data.hasVapid ? 'VAPID ✓' : 'بدون VAPID ✗';
+            setStatus(workerStatusEl, `اتصال موفق! (${keyMsg} • ${vapidMsg})`, 'ok');
+          } catch (err) {
+            const rawMsg = String((err && err.message) || '');
+            const friendly = /load failed|failed to fetch|network/i.test(rawMsg)
+              ? 'ارتباط با Worker برقرار نشد (آدرس یا اینترنت را بررسی کنید).'
+              : rawMsg;
+            setStatus(workerStatusEl, friendly, 'err');
+          }
+        });
+
+        if (pushToggleBtn) pushToggleBtn.addEventListener('click', () => {
+          // CRITICAL iOS 16.4+ RULE: call Notification.requestPermission() as the VERY FIRST line inside click handler with ZERO awaits before it!
+          if (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window)) {
+            setStatus(pushStatusEl, 'مرورگر فعلی از اعلان وب پشتیبانی نمی‌کند. در iOS اپ را از Share ← Add to Home Screen اضافه کنید.', 'err');
+            return;
+          }
+          const permPromise = Notification.requestPermission();
+          setStatus(pushStatusEl, '۱/۴ دریافت مجوز اعلان از دستگاه...', 'info');
+
+          (async () => {
+            try {
+              const perm = await permPromise;
+              if (perm !== 'granted') {
+                setStatus(pushStatusEl, 'مجوز اعلان رد شد. از تنظیمات iPhone / مرورگر فعال کنید.', 'err');
+                return;
+              }
+              const cfg = getMyFeedWorkerConfig();
+              if (!cfg.url) {
+                setStatus(pushStatusEl, 'ابتدا آدرس Cloudflare Worker را بالا وارد و ذخیره کنید.', 'err');
+                return;
+              }
+              setStatus(pushStatusEl, '۲/۴ ثبت Service Worker (sw.js)...', 'info');
+              const reg = await withTimeoutPromise(
+                navigator.serviceWorker.register('./sw.js', { scope: './' }),
+                5000,
+                'ثبت sw.js بیش از ۵ ثانیه طول کشید.'
+              );
+              await withTimeoutPromise(navigator.serviceWorker.ready, 5000, 'sw.js آماده نشد.');
+
+              setStatus(pushStatusEl, '۳/۴ دریافت کلید VAPID از Worker...', 'info');
+              const pkRes = await fetchWithTimeout(`${cfg.url}/api/push/public-key`, { method: 'GET' }, 10000);
+              const pkData = await pkRes.json().catch(() => null);
+              if (!pkRes.ok || !pkData || !pkData.publicKey) {
+                throw new Error((pkData && pkData.error) || 'کلید VAPID از Worker دریافت نشد.');
+              }
+
+              const sub = await reg.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: base64UrlToUint8Array(pkData.publicKey)
+              });
+
+              setStatus(pushStatusEl, '۴/۴ ذخیره اشتراک روی Worker...', 'info');
+              const subRes = await fetchWithTimeout(`${cfg.url}/api/push/subscribe`, {
+                method: 'POST',
+                headers: buildWorkerHeaders(cfg.token),
+                body: JSON.stringify({ ...(sub.toJSON ? sub.toJSON() : sub), deviceId: getOrCreatePushDeviceId(), notifyCategories: getPushCategoryPrefs(), breakingOnly: breakingOnlyToggle ? breakingOnlyToggle.checked : true })
+              }, 10000);
+              const subData = await subRes.json().catch(() => null);
+              if (!subRes.ok || !subData || !subData.ok) {
+                throw new Error((subData && subData.error) || 'ثبت اشتراک روی Worker ناموفق بود.');
+              }
+
+              pushToggleBtn.textContent = 'فعال ✓';
+              syncPushBadgeUI();
+              setStatus(pushStatusEl, 'اعلان‌های فوری بازار با موفقیت فعال شدند!', 'ok');
+            } catch (err) {
+              const rawMsg = String((err && err.message) || '');
+              const friendly = /load failed|failed to fetch|network/i.test(rawMsg)
+                ? 'خطای ارتباط با سرور اعلان (اتصال اینترنت یا آدرس Worker را بررسی کنید).'
+                : rawMsg;
+              setStatus(pushStatusEl, friendly, 'err');
+            }
+          })();
+        });
+
+        if (pushTestBtn) pushTestBtn.addEventListener('click', async () => {
+          const cfg = getMyFeedWorkerConfig();
+          if (!cfg.url) {
+            setStatus(pushStatusEl, 'ابتدا آدرس Worker را ذخیره کنید.', 'err');
+            return;
+          }
+          setStatus(pushStatusEl, 'در حال ارسال اعلان تست...', 'info');
+          try {
+            let subJson = null;
+            if ('serviceWorker' in navigator) {
+              const reg = await withTimeoutPromise(navigator.serviceWorker.getRegistration('./'), 3000, 'timeout').catch(() => null);
+              const sub = reg && reg.pushManager ? await reg.pushManager.getSubscription().catch(() => null) : null;
+              if (sub) subJson = sub.toJSON ? sub.toJSON() : sub;
+            }
+            const res = await fetchWithTimeout(`${cfg.url}/api/push/test`, {
+              method: 'POST',
+              headers: buildWorkerHeaders(cfg.token),
+              body: JSON.stringify(subJson ? { subscription: subJson } : {})
+            }, 10000);
+            const data = await res.json().catch(() => null);
+            if (!res.ok || !data || !data.ok) {
+              throw new Error((data && data.error) || `ارسال اعلان تست ناموفق بود (HTTP ${res.status}).`);
+            }
+            setStatus(pushStatusEl, 'اعلان تست ارسال شد! تا چند ثانیه روی صفحه می‌آید.', 'ok');
+          } catch (err) {
+            const rawMsg = String((err && err.message) || '');
+            const friendly = /load failed|failed to fetch|network/i.test(rawMsg)
+              ? 'ارتباط با Worker برای تست اعلان برقرار نشد.'
+              : rawMsg;
+            setStatus(pushStatusEl, friendly, 'err');
+          }
+        });
+      })();
+
       function normalizeGeminiModelPath(name) {
         const clean = String(name || '').trim().replace(/^\/+/, '');
         if (!clean) return 'models/gemini-3.5-flash-lite';
@@ -9773,7 +10637,47 @@
         return GEMINI_MODEL_CHAIN.map(normalizeGeminiModelPath);
       }
 
-      async function callGeminiModelChain(apiKey, payloadBuilder, { forceDiscover = false, timeoutMs = 0, maxModels = 0, preferredOrder = null } = {}) {
+      function getMyFeedWorkerConfig() {
+        const mode = safeGetStorage(STORAGE_KEY_AI_MODE, 'personal');
+        const url = String(safeGetStorage(STORAGE_KEY_WORKER_URL, '') || '').trim().replace(/\/+$/, '');
+        const token = String(safeGetStorage(STORAGE_KEY_WORKER_TOKEN, '') || '').trim();
+        return { mode: mode === 'worker' ? 'worker' : 'personal', url, token };
+      }
+
+      function buildWorkerHeaders(token) {
+        const headers = { 'Content-Type': 'application/json' };
+        if (token) headers['x-myfeed-token'] = token;
+        return headers;
+      }
+
+      async function callGeminiModelChain(apiKey, payloadBuilder, { forceDiscover = false, timeoutMs = 55000, maxModels = 0, preferredOrder = null } = {}) {
+        const wCfg = getMyFeedWorkerConfig();
+        if (wCfg.mode === 'worker' && wCfg.url) {
+          const basePayload = payloadBuilder(GEMINI_MODEL_CHAIN[0], 0) || {};
+          const parts = (basePayload.contents && basePayload.contents[0] && basePayload.contents[0].parts) || [];
+          const promptText = parts.map(p => p.text || '').join('\n').trim();
+          const wantJson = Boolean(basePayload.generationConfig && basePayload.generationConfig.responseMimeType === 'application/json');
+          const res = await fetchWithTimeout(`${wCfg.url}/api/ai`, {
+            method: 'POST',
+            headers: buildWorkerHeaders(wCfg.token),
+            body: JSON.stringify({
+              prompt: promptText,
+              temperature: (basePayload.generationConfig && typeof basePayload.generationConfig.temperature === 'number') ? basePayload.generationConfig.temperature : 0.35,
+              maxOutputTokens: (basePayload.generationConfig && basePayload.generationConfig.maxOutputTokens) || 2048,
+              wantJson
+            })
+          }, timeoutMs || 55000);
+          const json = await res.json().catch(() => null);
+          if (!res.ok || !json || !json.ok) {
+            throw new Error((json && json.error) || `خطای Worker (HTTP ${res.status})`);
+          }
+          return {
+            data: { candidates: [{ content: { parts: [{ text: String(json.text || '') }] } }] },
+            model: json.model || 'worker'
+          };
+        }
+
+        const effectiveTimeout = timeoutMs > 0 ? timeoutMs : 55000;
         let modelPaths = await discoverGeminiModels(apiKey, { force: forceDiscover });
         if (Array.isArray(preferredOrder) && preferredOrder.length > 0) {
           const prefLower = preferredOrder.map(m => String(m).toLowerCase());
@@ -9807,9 +10711,7 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payloadBuilder(shortModel, i))
               };
-              const res = timeoutMs > 0
-                ? await fetchWithTimeout(endpoint, reqOpts, timeoutMs)
-                : await fetch(endpoint, reqOpts);
+              const res = await fetchWithTimeout(endpoint, reqOpts, effectiveTimeout);
               if (res.ok) {
                 const data = await res.json();
                 return { data, model: shortModel };
@@ -9843,7 +10745,7 @@
               }
             } catch (err) {
               if (err && err.name === 'AbortError') {
-                lastErr = new Error(`Timeout after ${Math.round(timeoutMs / 1000)}s (${shortModel})`);
+                lastErr = new Error(`زمان پاسخ‌دهی مدل ${shortModel} به پایان رسید (${Math.round(effectiveTimeout / 1000)} ثانیه).`);
                 all404 = false;
               } else {
                 lastErr = err;
@@ -9986,7 +10888,7 @@ Title: ${srcTitle}
 Summary: ${srcSummary}`;
 
         // Priority: pause background batch translation so deep analysis gets full RPM quota immediately
-        const fastOrder = ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-3.6-flash'];
+        const fastOrder = ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.5-flash-lite'];
         const deepDateLine = item.time || item.publishedAt || '';
         const fastDeepPrompt = `${deepPrompt}\nPublished: ${deepDateLine}`;
 
@@ -10125,7 +11027,7 @@ Summary: ${srcSummary}`;
             {
               timeoutMs: 25000,
               maxModels: 2,
-              preferredOrder: ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-2.5-flash-lite']
+              preferredOrder: ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.5-flash-lite']
             }
           );
 
