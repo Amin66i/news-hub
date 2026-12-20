@@ -2432,6 +2432,7 @@
       transform: translateX(0%);
       transition: transform 0.34s cubic-bezier(0.32, 1.24, 0.44, 1);
       pointer-events: none;
+      z-index: 0;
     }
     html[data-theme="light"] #manageDrawer .mf-slide-thumb {
       background: rgba(255, 255, 255, 0.96);
@@ -2443,7 +2444,7 @@
     }
     #manageDrawer .mf-slide-btn {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       height: 32px;
       border: none;
       background: transparent !important;
@@ -2451,6 +2452,10 @@
       font-weight: 700;
       color: #94a3b8;
       cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
       transition: color 0.22s ease;
     }
     html[data-theme="light"] #manageDrawer .mf-slide-btn {
@@ -2772,8 +2777,8 @@
               </span>
             </label>
 
-            <div class="mf-status-box px-3 py-2 min-h-[34px] flex items-center">
-              <div id="myfeedPushStatus" class="mf-sub text-[10.5px] font-semibold leading-snug">در آیفون، <bdi dir="ltr" class="font-semibold">myFeed</bdi> را از <bdi dir="ltr">Safari</bdi> با <bdi dir="ltr" class="font-semibold">Share → Add to Home Screen</bdi> به صفحه اصلی اضافه کنید.</div>
+            <div id="myfeedPushStatusBox" class="mf-status-box px-3 py-2 min-h-[34px] flex items-center hidden">
+              <div id="myfeedPushStatus" class="mf-sub text-[10.5px] font-semibold leading-snug"></div>
             </div>
           </div>
 
@@ -4426,19 +4431,25 @@
         }
       ];
 
-      // --- Safe Storage Helpers ---
+      // --- Safe Storage Helpers (with in-memory fallback for sandboxed iframes / restricted WebViews) ---
+      const _memoryStorageFallback = Object.create(null);
+
       function safeGetStorage(key, fallback) {
         try {
           const raw = localStorage.getItem(key);
-          if (!raw) return fallback;
-          const parsed = JSON.parse(raw);
-          return parsed !== null && parsed !== undefined ? parsed : fallback;
-        } catch (e) {
-          return fallback;
+          if (raw !== null && raw !== undefined && raw !== '') {
+            const parsed = JSON.parse(raw);
+            if (parsed !== null && parsed !== undefined) return parsed;
+          }
+        } catch (e) {}
+        if (Object.prototype.hasOwnProperty.call(_memoryStorageFallback, key)) {
+          return _memoryStorageFallback[key];
         }
+        return fallback;
       }
 
       function safeSetStorage(key, value) {
+        _memoryStorageFallback[key] = value;
         try {
           localStorage.setItem(key, JSON.stringify(value));
           return true;
@@ -10367,9 +10378,13 @@
         const pushTestBtn = document.getElementById('myfeedPushTestBtn');
         const pushStatusEl = document.getElementById('myfeedPushStatus');
 
+        const pushStatusBoxEl = document.getElementById('myfeedPushStatusBox');
         function setStatus(el, msg, tone = 'neutral') {
           if (!el) return;
           el.textContent = msg;
+          if (el === pushStatusEl && pushStatusBoxEl) {
+            pushStatusBoxEl.classList.toggle('hidden', !msg);
+          }
           el.className = tone === 'ok'
             ? 'text-[10.5px] font-bold text-emerald-300 leading-snug'
             : tone === 'err'
@@ -10379,9 +10394,10 @@
                 : 'text-[10.5px] font-semibold text-slate-400 leading-snug';
         }
 
-        function syncModeButtons() {
+        function syncModeButtons(overrideMode) {
           const cfg = getMyFeedWorkerConfig();
-          const isWorker = cfg.mode === 'worker';
+          const effectiveMode = (overrideMode === 'worker' || overrideMode === 'personal') ? overrideMode : cfg.mode;
+          const isWorker = effectiveMode === 'worker';
           const segEl = document.getElementById('myfeedServerModeSeg');
           const workerPanelEl = document.getElementById('myfeedWorkerFields');
           const personalPanelEl = document.getElementById('myfeedPersonalFields');
@@ -10540,10 +10556,15 @@
           if (!supported) {
             pushBadgeEl.textContent = (isIos && !isStandalone) ? 'نیاز به نصب' : 'غیرقابل دسترس';
             pushBadgeEl.className = 'text-[10px] font-extrabold px-2.5 py-1 rounded-full mf-pill-neutral shrink-0 whitespace-nowrap';
-            if (isIos && !isStandalone) {
-              pushStatusEl.innerHTML = 'در <bdi dir="ltr">Safari</bdi> عادی آیفون اعلان وب فعال نمی‌شود. از <bdi dir="ltr" class="font-semibold">Share → Add to Home Screen</bdi> استفاده کنید و <bdi dir="ltr" class="font-semibold">myFeed</bdi> را از صفحه اصلی باز کنید.'; pushStatusEl.className = 'text-[10.5px] font-semibold mf-sub leading-relaxed';
+            if (isIos && !isStandalone && pushStatusEl) {
+              pushStatusEl.innerHTML = 'در <bdi dir="ltr">Safari</bdi> عادی آیفون اعلان وب فعال نمی‌شود. از <bdi dir="ltr" class="font-semibold">Share → Add to Home Screen</bdi> استفاده کنید و <bdi dir="ltr" class="font-semibold">myFeed</bdi> را از صفحه اصلی باز کنید.';
+              pushStatusEl.className = 'text-[10.5px] font-semibold mf-sub leading-relaxed';
+              if (pushStatusBoxEl) pushStatusBoxEl.classList.remove('hidden');
+            } else if (pushStatusBoxEl) {
+              pushStatusBoxEl.classList.add('hidden');
             }
           } else if (Notification.permission === 'granted') {
+            if (pushStatusBoxEl && !pushStatusEl.textContent) pushStatusBoxEl.classList.add('hidden');
             pushBadgeEl.textContent = 'فعال ✓';
             pushBadgeEl.className = 'text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 shrink-0 whitespace-nowrap';
           } else if (Notification.permission === 'denied') {
@@ -10558,11 +10579,11 @@
 
         if (aiModeWorkerBtn) aiModeWorkerBtn.addEventListener('click', () => {
           safeSetStorage(STORAGE_KEY_AI_MODE, 'worker');
-          syncModeButtons();
+          syncModeButtons('worker');
         });
         if (aiModePersonalBtn) aiModePersonalBtn.addEventListener('click', () => {
           safeSetStorage(STORAGE_KEY_AI_MODE, 'personal');
-          syncModeButtons();
+          syncModeButtons('personal');
         });
 
         if (saveWorkerCfgBtn) saveWorkerCfgBtn.addEventListener('click', () => {
@@ -10776,10 +10797,10 @@
       }
 
       function getMyFeedWorkerConfig() {
-        const mode = safeGetStorage(STORAGE_KEY_AI_MODE, 'personal');
+        const mode = safeGetStorage(STORAGE_KEY_AI_MODE, 'worker');
         const url = String(safeGetStorage(STORAGE_KEY_WORKER_URL, '') || '').trim().replace(/\/+$/, '');
         const token = String(safeGetStorage(STORAGE_KEY_WORKER_TOKEN, '') || '').trim();
-        return { mode: mode === 'worker' ? 'worker' : 'personal', url, token };
+        return { mode: mode === 'personal' ? 'personal' : 'worker', url, token };
       }
 
       function buildWorkerHeaders(token) {
