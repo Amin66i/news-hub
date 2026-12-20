@@ -5617,17 +5617,33 @@
             el.classList.add('wl-data-fade');
           });
           updateWlHeaderDelta(lastP, refP, tfLabel);
-          // Sync live Binance 1D close price back to the watchlist coin & card DOM so card and chart match 100%
+          // Sync live Binance 1D close price & 24h % straight into STORAGE_KEY_WATCHLIST + card DOM (persistent across reopens!)
           if (tf === '1D' && res.isCandle && Number.isFinite(lastP) && lastP > 0) {
+            const _pct1D = (Number.isFinite(refP) && refP > 0) ? ((lastP - refP) / refP) * 100 : wlChartState.change24h;
             wlChartState.basePrice = lastP;
+            if (Number.isFinite(_pct1D)) wlChartState.change24h = _pct1D;
             try {
-              const _wlData = typeof getWatchlistDisplayData === 'function' ? getWatchlistDisplayData() : null;
-              const targetCoin = _wlData && Array.isArray(_wlData.coins) ? _wlData.coins.find(c => c && c.id === coinId) : null;
-              if (targetCoin) targetCoin.price = lastP;
+              const _wlStore = safeGetStorage(STORAGE_KEY_WATCHLIST, null);
+              if (_wlStore && Array.isArray(_wlStore.coins)) {
+                const _idx = _wlStore.coins.findIndex(c => c && c.id === coinId);
+                if (_idx !== -1) {
+                  _wlStore.coins[_idx].current_price = lastP;
+                  if (Number.isFinite(_pct1D)) _wlStore.coins[_idx].price_change_percentage_24h = _pct1D;
+                  safeSetStorage(STORAGE_KEY_WATCHLIST, _wlStore);
+                }
+              }
             } catch (_e) {}
-            const cardPriceEl = document.querySelector(`.watchlist-card[data-wl-id="${CSS.escape ? CSS.escape(String(coinId)) : String(coinId)}"] .wl-price`);
-            if (cardPriceEl) {
-              cardPriceEl.textContent = `$${formatChartPricePrecise(lastP)}`;
+            const _escId = (typeof CSS !== 'undefined' && CSS.escape) ? CSS.escape(String(coinId)) : String(coinId);
+            const _cardEl = document.querySelector(`.watchlist-card[data-wl-id="${_escId}"]`);
+            if (_cardEl) {
+              const _pEl = _cardEl.querySelector('.wl-price');
+              if (_pEl) _pEl.textContent = formatWatchlistPrice(lastP);
+              const _cEl = _cardEl.querySelector('.wl-change');
+              if (_cEl && Number.isFinite(_pct1D)) {
+                const _pos = _pct1D >= 0;
+                _cEl.textContent = `${_pos ? '+' : ''}${_pct1D.toFixed(1)}%`;
+                _cEl.className = `wl-change text-[11.5px] font-bold tabular-nums mt-1.5 ${_pos ? 'text-emerald-500' : 'text-rose-500'}`;
+              }
             }
           }
           if (wlChartSourceHint) wlChartSourceHint.textContent = res.sourceLabel;
@@ -6220,7 +6236,7 @@
                     </div>
                     <div class="flex flex-col items-end justify-between shrink-0">
                       ${buildWatchlistSparklineSvg(c.spark, isPos)}
-                      <span class="text-[11.5px] font-bold tabular-nums mt-1.5 ${pctCls}">${escapeHtml(pctText)}</span>
+                      <span class="wl-change text-[11.5px] font-bold tabular-nums mt-1.5 ${pctCls}">${escapeHtml(pctText)}</span>
                     </div>
                   </div>
                 `;
@@ -6403,6 +6419,36 @@
                   : []
               }
             }));
+            // Overlay live Binance 24h ticker prices/changes so cards & chart match the exact same source (Binance)
+            try {
+              const binSyms = WATCHLIST_COINS
+                .filter(m => !FORCE_COINGECKO_IDS.has(m.id))
+                .map(m => `${(m.spotSymbol || WL_SPOT_SYMBOL_MAP[m.id] || m.symbol).toUpperCase()}USDT`);
+              if (binSyms.length > 0) {
+                const qs = encodeURIComponent(JSON.stringify(binSyms));
+                const bRes = await fetch(`https://data-api.binance.vision/api/v3/ticker/24hr?symbols=${qs}`);
+                if (bRes && bRes.ok) {
+                  const bRows = await bRes.json();
+                  if (Array.isArray(bRows)) {
+                    const bMap = new Map();
+                    bRows.forEach(r => { if (r && r.symbol) bMap.set(r.symbol, r); });
+                    compact.forEach(c => {
+                      if (FORCE_COINGECKO_IDS.has(c.id)) return;
+                      const meta = WATCHLIST_COINS.find(m => m.id === c.id);
+                      if (!meta) return;
+                      const pair = `${(meta.spotSymbol || WL_SPOT_SYMBOL_MAP[c.id] || meta.symbol).toUpperCase()}USDT`;
+                      const tick = bMap.get(pair);
+                      if (tick && Number.isFinite(Number(tick.lastPrice)) && Number(tick.lastPrice) > 0) {
+                        c.current_price = Number(tick.lastPrice);
+                        if (Number.isFinite(Number(tick.priceChangePercent))) {
+                          c.price_change_percentage_24h = Number(tick.priceChangePercent);
+                        }
+                      }
+                    });
+                  }
+                }
+              }
+            } catch (_be) {}
             safeSetStorage(STORAGE_KEY_WATCHLIST, { fetchedAt: Date.now(), coins: compact });
             if (notify) showToast('قیمت‌های واچ‌لیست بروزرسانی شد', 'success');
             return true;
