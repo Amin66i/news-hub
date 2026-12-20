@@ -107,9 +107,10 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
+    #feedContainer {
+      overflow-anchor: auto;
+    }
     article.glass-surface[data-card-id] {
-      content-visibility: auto;
-      contain-intrinsic-size: 0 360px;
       contain: layout style;
       transition: background-color 180ms ease;
     }
@@ -506,10 +507,15 @@
     }
 
     .bottom-nav-wrap {
-      padding-bottom: max(12px, calc(var(--safe-bottom) - 10px));
+      padding-bottom: 12px;
       transform: translate3d(0, 0, 0);
       -webkit-transform: translate3d(0, 0, 0);
       isolation: isolate;
+    }
+    @media (display-mode: standalone) {
+      .bottom-nav-wrap {
+        padding-bottom: max(12px, calc(var(--safe-bottom) - 14px));
+      }
     }
 
     /* On-Chain Glossary Liquid Glass Bottom Sheet */
@@ -2677,6 +2683,13 @@
       z-index: 60;
       pointer-events: none;
       border: 0;
+      opacity: 0;
+      transition: opacity 220ms ease;
+    }
+    .mf-statusbar-scrim.is-scrolled {
+      opacity: 1;
+    }
+    .mf-statusbar-scrim {
       background: linear-gradient(
         to bottom,
         #060810 0%,
@@ -6752,6 +6765,150 @@
           document.execCommand('copy');
         } catch (e) {}
         document.body.removeChild(ta);
+      }
+
+      const STORAGE_KEY_TR_CACHE = 'mf_tr_cache_v1';
+      let _trCacheMem = null;
+
+      function _loadTrCacheMap() {
+        if (_trCacheMem && typeof _trCacheMem === 'object') return _trCacheMem;
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_TR_CACHE);
+          const parsed = raw ? JSON.parse(raw) : {};
+          _trCacheMem = (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+        } catch (e) {
+          _trCacheMem = {};
+        }
+        return _trCacheMem;
+      }
+
+      function getLocalTranslationCacheKey(item) {
+        if (!item) return '';
+        const idStr = String(item.id || '').trim();
+        if (idStr) return 'id:' + idStr;
+        const urlStr = String(item.sourceUrl || item.url || item.link || '').trim().toLowerCase();
+        if (urlStr) return 'url:' + urlStr.slice(0, 180);
+        const titleStr = String(item.originalTitle || item.title || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        return titleStr ? ('t:' + titleStr.slice(0, 140)) : '';
+      }
+
+      function saveToLocalTranslationCache(item) {
+        if (!item || !item.originalTitle || !item.title) return;
+        if (isMostlyEnglishText(item.title)) return;
+        const key = getLocalTranslationCacheKey(item);
+        if (!key) return;
+        const map = _loadTrCacheMap();
+        map[key] = {
+          titleFa: String(item.title),
+          summaryFa: String(item.summary || item.title),
+          originalTitle: String(item.originalTitle),
+          originalSummary: String(item.originalSummary || item.summary || ''),
+          tag: String(item.tag || ''),
+          ts: Date.now()
+        };
+        const keys = Object.keys(map);
+        if (keys.length > 500) {
+          keys.sort((a, b) => (map[a]?.ts || 0) - (map[b]?.ts || 0));
+          for (let i = 0; i < keys.length - 500; i++) delete map[keys[i]];
+        }
+        try {
+          localStorage.setItem(STORAGE_KEY_TR_CACHE, JSON.stringify(map));
+        } catch (e) {}
+      }
+
+      function applyLocalTranslationCache(items) {
+        if (!Array.isArray(items) || !items.length) return 0;
+        const map = _loadTrCacheMap();
+        let applied = 0;
+        for (let i = 0; i < items.length; i++) {
+          const it = items[i];
+          if (!it || it.originalTitle) continue;
+          const key = getLocalTranslationCacheKey(it);
+          const entry = key ? map[key] : null;
+          if (!entry || !entry.titleFa) continue;
+          it.originalTitle = entry.originalTitle || it.title;
+          it.originalSummary = entry.originalSummary || it.summary || '';
+          it.title = entry.titleFa;
+          if (entry.summaryFa) it.summary = entry.summaryFa;
+          if (entry.tag) it.tag = entry.tag;
+          it.translationVer = TRANSLATION_PROMPT_VERSION;
+          applied++;
+        }
+        return applied;
+      }
+
+      function patchCardTranslationInDom(item) {
+        if (!item || !item.id) return false;
+        const cardEl = Array.from(document.querySelectorAll('#feedContainer article.glass-surface[data-card-id]'))
+          .find(el => el.getAttribute('data-card-id') === String(item.id));
+        if (!cardEl) return false;
+
+        const hasOriginal = Boolean(item.originalTitle);
+        const showingOriginal = hasOriginal && state.showOriginalIds.has(item.id);
+        const displayTitle = showingOriginal ? item.originalTitle : item.title;
+        const displaySummary = showingOriginal ? (item.originalSummary || item.summary) : item.summary;
+        const isTitleLtr = showingOriginal || isMostlyEnglishText(displayTitle);
+        const isSummaryLtr = showingOriginal || isMostlyEnglishText(displaySummary);
+
+        const h3 = cardEl.querySelector('h3');
+        if (h3) {
+          h3.setAttribute('dir', isTitleLtr ? 'ltr' : 'rtl');
+          if (isTitleLtr) h3.setAttribute('lang', 'en');
+          else h3.removeAttribute('lang');
+          h3.classList.toggle('text-left', isTitleLtr);
+          h3.classList.toggle('text-right', !isTitleLtr);
+          h3.innerHTML = isTitleLtr ? escapeHtml(decodeHtmlEntities(displayTitle)) : formatBidi(displayTitle);
+        }
+
+        const p = cardEl.querySelector('p');
+        if (p) {
+          p.setAttribute('dir', isSummaryLtr ? 'ltr' : 'rtl');
+          if (isSummaryLtr) p.setAttribute('lang', 'en');
+          else p.removeAttribute('lang');
+          p.classList.toggle('text-left', isSummaryLtr);
+          p.classList.toggle('text-right', !isSummaryLtr);
+          p.innerHTML = isSummaryLtr ? escapeHtml(decodeHtmlEntities(displaySummary)) : formatBidi(displaySummary);
+        }
+
+        const trBtn = cardEl.querySelector('button[data-action="translate-card"]');
+        const toggleBtn = cardEl.querySelector('button[data-action="toggle-original"]');
+        if (hasOriginal && !showingOriginal) {
+          if (trBtn) {
+            if (!toggleBtn) {
+              const newBtn = document.createElement('button');
+              newBtn.type = 'button';
+              newBtn.setAttribute('data-action', 'toggle-original');
+              newBtn.setAttribute('data-id', item.id);
+              newBtn.className = 'ios-press mf-glass-pill h-8 sm:h-9 px-2 sm:px-2.5 rounded-2xl text-[10px] font-semibold whitespace-nowrap shrink-0';
+              newBtn.textContent = 'متن انگلیسی';
+              trBtn.replaceWith(newBtn);
+            } else {
+              trBtn.remove();
+            }
+          } else if (toggleBtn) {
+            toggleBtn.textContent = 'متن انگلیسی';
+          }
+        }
+        return true;
+      }
+
+      function initStatusbarScrimObserver() {
+        const scrim = document.querySelector('.mf-statusbar-scrim');
+        const header = document.querySelector('header.glass-header');
+        if (!scrim || !header) return;
+        const setScrolled = (isScrolled) => {
+          scrim.classList.toggle('is-scrolled', Boolean(isScrolled));
+        };
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            if (entries && entries[0]) setScrolled(!entries[0].isIntersecting);
+          }, { threshold: 0 });
+          io.observe(header);
+        }
+        window.addEventListener('scroll', () => {
+          const h = header.offsetHeight || 110;
+          setScrolled(window.scrollY > h);
+        }, { passive: true });
       }
 
       function persistItems() {
@@ -11383,8 +11540,10 @@ Content: ${String(rawDesc || '').slice(0, 1400)}`;
           return;
         }
 
+        const wCfgDeep = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { mode: 'personal', url: '' };
+        const isWorkerModeDeep = wCfgDeep.mode === 'worker' && Boolean(wCfgDeep.url);
         const apiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
-        if (apiKey.length <= 8) {
+        if (!isWorkerModeDeep && apiKey.length <= 8) {
           state.analysisErrors.set(cardId, 'کلید Gemini API (AI Studio) ثبت نشده است. از بخش «تنظیمات ← فید زنده RSS» کلید خود را وارد کنید.');
           renderFeed();
           return;
@@ -11936,6 +12095,7 @@ ${JSON.stringify(compactPayload)}`;
                 if (typeof row.relevant === 'boolean') {
                   liveCard.relevant = row.relevant;
                 }
+                saveToLocalTranslationCache(liveCard);
                 chunkUpdated++;
                 totalTranslated++;
               });
@@ -11943,7 +12103,10 @@ ${JSON.stringify(compactPayload)}`;
               if (chunkUpdated > 0) {
                 _lastBatchErrorBanner = '';
                 persistItems();
-                renderFeed();
+                chunk.forEach(c => {
+                  const live = state.items.find(it => it.id === c.id);
+                  if (live) patchCardTranslationInDom(live);
+                });
               }
               await sleep(180);
             } finally {
@@ -12040,8 +12203,10 @@ ${JSON.stringify(compactPayload)}`;
           return { finalTitle, finalSummary, finalAnalysis: '', finalPoints: [], wasTranslated, usedAi, tagLabel, errorReason };
         }
 
+        const wCfgSeq = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { mode: 'personal', url: '' };
+        const isWorkerModeSeq = wCfgSeq.mode === 'worker' && Boolean(wCfgSeq.url);
         const key = String(geminiKey || '').trim();
-        if (!useGemini || key.length <= 8) {
+        if (!isWorkerModeSeq && (!useGemini || key.length <= 8)) {
           errorReason = 'کلید Gemini API ثبت نشده است';
           return { finalTitle, finalSummary, finalAnalysis: '', finalPoints: [], wasTranslated, usedAi, tagLabel, errorReason };
         }
@@ -12125,8 +12290,15 @@ ${JSON.stringify(compactPayload)}`;
         const item = state.items.find(i => i.id === cardId);
         if (!item || state.translatingIds.has(cardId)) return;
         state.translatingIds.add(cardId);
-        renderFeed();
 
+        const activeBtn = Array.from(document.querySelectorAll('#feedContainer button[data-action="translate-card"]'))
+          .find(b => b.getAttribute('data-id') === String(cardId));
+        if (activeBtn) {
+          activeBtn.disabled = true;
+          activeBtn.innerHTML = '<span class="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin"></span><span>در حال ترجمه...</span>';
+        }
+
+        let didTranslate = false;
         try {
           const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { mode: 'personal', url: '' };
           const isWorkerMode = wCfg.mode === 'worker' && Boolean(wCfg.url);
@@ -12155,7 +12327,9 @@ ${JSON.stringify(compactPayload)}`;
             item.summary = res.finalSummary;
             item.tag = res.tagLabel;
             item.translationVer = TRANSLATION_PROMPT_VERSION;
+            saveToLocalTranslationCache(item);
             persistItems();
+            didTranslate = true;
             showToast('با هوش مصنوعی Gemini به فارسی ترجمه شد', 'success');
           } else {
             const reason = res.errorReason ? ` (${res.errorReason.slice(0, 65)})` : '';
@@ -12163,7 +12337,12 @@ ${JSON.stringify(compactPayload)}`;
           }
         } finally {
           state.translatingIds.delete(cardId);
-          renderFeed();
+          if (didTranslate) {
+            patchCardTranslationInDom(item);
+          } else if (activeBtn && activeBtn.isConnected) {
+            activeBtn.disabled = false;
+            activeBtn.innerHTML = '<span>ترجمه فارسی</span>';
+          }
         }
       }
 
@@ -12189,7 +12368,7 @@ ${JSON.stringify(compactPayload)}`;
 
         const shouldTranslate = rssAutoTranslateToggle.checked;
         const geminiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
-        const useGemini = shouldTranslate && geminiKey.length > 8;
+        const useGemini = shouldTranslate && ((typeof getMyFeedWorkerConfig === 'function' && (() => { const _w = getMyFeedWorkerConfig(); return _w.mode === 'worker' && Boolean(_w.url); })()) || geminiKey.length > 8);
 
         fetchRssBtn.disabled = true;
         fetchRssSpinner.classList.remove('hidden');
@@ -12457,7 +12636,7 @@ ${JSON.stringify(compactPayload)}`;
 
         const shouldTranslate = rssAutoTranslateToggle.checked;
         const geminiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
-        const useGemini = shouldTranslate && geminiKey.length > 8;
+        const useGemini = shouldTranslate && ((typeof getMyFeedWorkerConfig === 'function' && (() => { const _w = getMyFeedWorkerConfig(); return _w.mode === 'worker' && Boolean(_w.url); })()) || geminiKey.length > 8);
         const existingKeys = buildExistingKeySet();
 
         let addedEntries = [];
@@ -12690,6 +12869,7 @@ ${JSON.stringify(compactPayload)}`;
 
       function deduplicateItems(items) {
         if (!Array.isArray(items)) return [];
+        applyLocalTranslationCache(items);
         const seen = new Set();
         const result = [];
         items.forEach(raw => {
@@ -12789,6 +12969,7 @@ ${JSON.stringify(compactPayload)}`;
           });
 
           if (incoming.length > 0) {
+            applyLocalTranslationCache(incoming);
             incoming.reverse().forEach(item => state.items.unshift(item));
             persistItems();
             renderAll();
@@ -12826,7 +13007,7 @@ ${JSON.stringify(compactPayload)}`;
 
         const shouldTranslate = rssAutoTranslateToggle.checked;
         const geminiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
-        const useGemini = shouldTranslate && geminiKey.length > 8;
+        const useGemini = shouldTranslate && ((typeof getMyFeedWorkerConfig === 'function' && (() => { const _w = getMyFeedWorkerConfig(); return _w.mode === 'worker' && Boolean(_w.url); })()) || geminiKey.length > 8);
         const existingKeys = buildExistingKeySet();
 
         let succeededFeeds = 0;
@@ -12842,7 +13023,7 @@ ${JSON.stringify(compactPayload)}`;
         const updateProgressUi = (label, pct) => {
           if (progressText) progressText.textContent = label;
           if (progressBar) progressBar.style.width = `${Math.min(100, Math.max(6, Math.round(pct)))}%`;
-          if (statsText) statsText.textContent = `${toPersianDigits(newCards.length)} جدید • ${toPersianDigits(translatedCount)} ترجمه`;
+          if (statsText) statsText.textContent = `${toPersianDigits(newCards.length)} جدید | ${toPersianDigits(translatedCount)} ترجمه`;
           setSearchRefreshStatus(true, label);
         };
 
@@ -12979,7 +13160,7 @@ ${JSON.stringify(compactPayload)}`;
               .then(res => {
                 if (res && res.translated > 0) {
                   translatedCount += res.translated;
-                  if (statsText) statsText.textContent = `${toPersianDigits(newCards.length)} جدید • ${toPersianDigits(translatedCount)} ترجمه`;
+                  if (statsText) statsText.textContent = `${toPersianDigits(newCards.length)} جدید | ${toPersianDigits(translatedCount)} ترجمه`;
                 }
               });
           }
@@ -12995,7 +13176,7 @@ ${JSON.stringify(compactPayload)}`;
           if (updateBtnText) updateBtnText.textContent = 'بروزرسانی همه فیدها';
           if (progressBar) progressBar.style.width = '100%';
           if (progressText) progressText.textContent = `بروزرسانی کامل شد (${toPersianDigits(succeededFeeds)} منبع موفق)`;
-          if (statsText) statsText.textContent = `${toPersianDigits(newCards.length)} جدید • ${toPersianDigits(translatedCount)} ترجمه`;
+          if (statsText) statsText.textContent = `${toPersianDigits(newCards.length)} جدید | ${toPersianDigits(translatedCount)} ترجمه`;
           manualRefreshBtn.disabled = false;
           manualRefreshIcon.classList.remove('animate-spin');
         }
@@ -13135,6 +13316,8 @@ ${JSON.stringify(compactPayload)}`;
       state.items = deduplicateItems(state.items);
       if (state.activeTab === 'crypto' && state.activeFilter === 'On-Chain') state.activeFilter = 'All';
       persistItems();
+      applyLocalTranslationCache(state.items);
+      initStatusbarScrimObserver();
       renderAll();
       fetchCryptoWatchlist(false);
       fetchSupabasePosts();
