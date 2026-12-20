@@ -950,6 +950,18 @@
     .wl-drag-zone {
       touch-action: none;
     }
+    #wlChartPrice,
+    #wlChartDelta,
+    #wlChartCanvas {
+      transition: opacity 180ms ease;
+    }
+    @keyframes wlDataFadeIn {
+      from { opacity: 0.35; }
+      to { opacity: 1; }
+    }
+    .wl-data-fade {
+      animation: wlDataFadeIn 190ms ease forwards;
+    }
     html[data-theme="light"] .wl-chart-sheet {
       background: rgba(252, 249, 245, 0.64);
       backdrop-filter: blur(28px) saturate(140%);
@@ -3489,7 +3501,7 @@
     </div>
 
     <!-- Interactive Canvas Chart -->
-    <div class="relative px-2 flex-1 min-h-[245px] max-h-[340px]" dir="ltr">
+    <div class="relative px-2 flex-1 min-h-[260px] max-h-[340px]" dir="ltr">
       <canvas id="wlChartCanvas" class="w-full h-[260px] block touch-none"></canvas>
       <div id="wlChartLoading" class="hidden absolute inset-0 flex items-center justify-center bg-transparent pointer-events-none">
         <span class="w-6 h-6 border-2 border-sky-400/30 border-t-sky-400 rounded-full animate-spin"></span>
@@ -5552,6 +5564,12 @@
           });
           const refP = res.series[0][1];
           const lastP = res.isCandle ? res.series[res.series.length - 1][4] : res.series[res.series.length - 1][1];
+          [wlChartPrice, wlChartDelta, wlChartCanvas].forEach(el => {
+            if (!el) return;
+            el.classList.remove('wl-data-fade');
+            void el.offsetWidth;
+            el.classList.add('wl-data-fade');
+          });
           updateWlHeaderDelta(lastP, refP, tfLabel);
           if (wlChartSourceHint) wlChartSourceHint.textContent = res.sourceLabel;
           if (mode === 'candle' && !res.isCandle) {
