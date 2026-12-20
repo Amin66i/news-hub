@@ -6782,23 +6782,59 @@
         return _trCacheMem;
       }
 
-      function getLocalTranslationCacheKey(item) {
-        if (!item) return '';
+      function getLocalTranslationCacheKeys(item) {
+        if (!item) return [];
+        const keys = [];
         const idStr = String(item.id || '').trim();
-        if (idStr) return 'id:' + idStr;
-        const urlStr = String(item.sourceUrl || item.url || item.link || '').trim().toLowerCase();
-        if (urlStr) return 'url:' + urlStr.slice(0, 180);
-        const titleStr = String(item.originalTitle || item.title || '').trim().toLowerCase().replace(/\s+/g, ' ');
-        return titleStr ? ('t:' + titleStr.slice(0, 140)) : '';
+        if (idStr) keys.push('id:' + idStr);
+        const rawUrl = String(item.sourceUrl || item.url || item.link || '').trim().toLowerCase().replace(/[?#].*$/, '');
+        if (rawUrl && /^https?:\/\//.test(rawUrl)) keys.push('url:' + rawUrl.slice(0, 180));
+        const origTitle = String(item.originalTitle || item.title || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        if (origTitle && origTitle.length >= 12) keys.push('t:' + origTitle.slice(0, 140));
+        return keys;
+      }
+
+      function getLocalTranslationCacheKey(item) {
+        const keys = getLocalTranslationCacheKeys(item);
+        return keys[0] || '';
+      }
+
+      function _writeTrCacheSafely(map) {
+        const prune = (limit) => {
+          const keys = Object.keys(map);
+          if (keys.length <= limit) return;
+          keys.sort((a, b) => (map[a]?.ts || 0) - (map[b]?.ts || 0));
+          for (let i = 0; i < keys.length - limit; i++) delete map[keys[i]];
+        };
+        prune(600);
+        try {
+          localStorage.setItem(STORAGE_KEY_TR_CACHE, JSON.stringify(map));
+          return true;
+        } catch (e) {
+          // Quota recovery: keep newest entries even if STORAGE_KEY_ITEMS filled Safari's 5MB quota
+          prune(250);
+          try {
+            localStorage.setItem(STORAGE_KEY_TR_CACHE, JSON.stringify(map));
+            return true;
+          } catch (e2) {
+            prune(100);
+            try {
+              localStorage.setItem(STORAGE_KEY_TR_CACHE, JSON.stringify(map));
+              return true;
+            } catch (e3) {
+              return false;
+            }
+          }
+        }
       }
 
       function saveToLocalTranslationCache(item) {
-        if (!item || !item.originalTitle || !item.title) return;
-        if (isMostlyEnglishText(item.title)) return;
-        const key = getLocalTranslationCacheKey(item);
-        if (!key) return;
+        if (!item || !item.originalTitle || !item.title) return false;
+        if (isMostlyEnglishText(item.title)) return false;
+        const keys = getLocalTranslationCacheKeys(item);
+        if (!keys.length) return false;
         const map = _loadTrCacheMap();
-        map[key] = {
+        const payload = {
           titleFa: String(item.title),
           summaryFa: String(item.summary || item.title),
           originalTitle: String(item.originalTitle),
@@ -6806,14 +6842,8 @@
           tag: String(item.tag || ''),
           ts: Date.now()
         };
-        const keys = Object.keys(map);
-        if (keys.length > 500) {
-          keys.sort((a, b) => (map[a]?.ts || 0) - (map[b]?.ts || 0));
-          for (let i = 0; i < keys.length - 500; i++) delete map[keys[i]];
-        }
-        try {
-          localStorage.setItem(STORAGE_KEY_TR_CACHE, JSON.stringify(map));
-        } catch (e) {}
+        keys.forEach(k => { map[k] = payload; });
+        return _writeTrCacheSafely(map);
       }
 
       function applyLocalTranslationCache(items) {
@@ -6822,15 +6852,26 @@
         let applied = 0;
         for (let i = 0; i < items.length; i++) {
           const it = items[i];
-          if (!it || it.originalTitle) continue;
-          const key = getLocalTranslationCacheKey(it);
-          const entry = key ? map[key] : null;
-          if (!entry || !entry.titleFa) continue;
-          it.originalTitle = entry.originalTitle || it.title;
-          it.originalSummary = entry.originalSummary || it.summary || '';
+          if (!it) continue;
+          // Skip only if already translated AND currently showing Persian
+          if (it.originalTitle && !isMostlyEnglishText(it.title)) continue;
+          const keys = getLocalTranslationCacheKeys(it);
+          let entry = null;
+          for (let j = 0; j < keys.length; j++) {
+            const cand = map[keys[j]];
+            if (cand && cand.titleFa && !isMostlyEnglishText(cand.titleFa)) {
+              entry = cand;
+              break;
+            }
+          }
+          if (!entry) continue;
+          it.originalTitle = entry.originalTitle || it.originalTitle || it.title;
+          it.originalSummary = entry.originalSummary || it.originalSummary || it.summary || '';
           it.title = entry.titleFa;
           if (entry.summaryFa) it.summary = entry.summaryFa;
           if (entry.tag) it.tag = entry.tag;
+          it.isTranslated = true;
+          it.showOriginal = false;
           it.translationVer = TRANSLATION_PROMPT_VERSION;
           applied++;
         }
@@ -7053,7 +7094,20 @@
             const mapped = mapSupabaseRowToCard(row);
             const existingIdx = state.items.findIndex(i => i.id === idStr);
             if (existingIdx !== -1) {
-              state.items[existingIdx] = Object.assign({}, state.items[existingIdx], mapped);
+              const prev = state.items[existingIdx];
+              const merged = Object.assign({}, prev, mapped);
+              // Preserve existing Persian translation when remote row is still English
+              if (prev && prev.originalTitle && !isMostlyEnglishText(prev.title) && isMostlyEnglishText(mapped.title)) {
+                merged.originalTitle = prev.originalTitle;
+                merged.originalSummary = prev.originalSummary || mapped.summary || '';
+                merged.title = prev.title;
+                merged.summary = prev.summary || mapped.summary;
+                merged.tag = prev.tag || mapped.tag;
+                merged.isTranslated = true;
+                merged.showOriginal = false;
+                merged.translationVer = prev.translationVer || TRANSLATION_PROMPT_VERSION;
+              }
+              state.items[existingIdx] = merged;
             } else {
               incomingNew.push(mapped);
               added++;
@@ -7061,11 +7115,14 @@
           });
 
           if (incomingNew.length > 0) {
+            applyLocalTranslationCache(incomingNew);
             incomingNew.reverse().forEach(card => state.items.unshift(card));
           }
           if (rows.length > 0) {
+            applyLocalTranslationCache(state.items);
             persistItems();
             renderAll();
+            hydrateTranslationsFromWorkerCache(state.items);
           }
           return added;
         } catch (e) {
@@ -12091,6 +12148,8 @@ ${JSON.stringify(compactPayload)}`;
                   liveCard.summary = sanitizePersianTranslation(String(row.summary).trim());
                 }
                 liveCard.tag = `${prefixTag} • ترجمه AI`;
+                liveCard.isTranslated = true;
+                liveCard.showOriginal = false;
                 liveCard.translationVer = TRANSLATION_PROMPT_VERSION;
                 if (typeof row.relevant === 'boolean') {
                   liveCard.relevant = row.relevant;
@@ -12121,6 +12180,95 @@ ${JSON.stringify(compactPayload)}`;
           return { translated: totalTranslated, error: lastErr };
         } finally {
           _isBatchTranslating = false;
+        }
+      }
+
+      let _isHydratingKvTranslations = false;
+      async function hydrateTranslationsFromWorkerCache(targetItems = null) {
+        if (_isHydratingKvTranslations) return 0;
+        const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { mode: 'personal', url: '' };
+        if (wCfg.mode !== 'worker' || !wCfg.url) return 0;
+
+        const pool = Array.isArray(targetItems) && targetItems.length ? targetItems : (state.items || []);
+        const visibleIds = new Set(
+          Array.from(document.querySelectorAll('#feedContainer article.glass-surface[data-card-id]'))
+            .map(el => el.getAttribute('data-card-id'))
+        );
+
+        const seen = new Set();
+        const candidates = pool
+          .filter(it => {
+            if (!it || !it.id || seen.has(it.id)) return false;
+            if (isLowQualityStubItem(it)) return false;
+            if (it.originalTitle && !isMostlyEnglishText(it.title)) return false;
+            if (!isMostlyEnglishText(it.originalTitle || it.title || '')) return false;
+            seen.add(it.id);
+            return true;
+          })
+          .sort((a, b) => {
+            const va = visibleIds.has(a.id) ? 0 : 1;
+            const vb = visibleIds.has(b.id) ? 0 : 1;
+            if (va !== vb) return va - vb;
+            const ta = a.category === state.activeTab ? 0 : 1;
+            const tb = b.category === state.activeTab ? 0 : 1;
+            if (ta !== tb) return ta - tb;
+            return (Date.parse(b.publishedAt || '') || 0) - (Date.parse(a.publishedAt || '') || 0);
+          })
+          .slice(0, 80);
+
+        if (!candidates.length) return 0;
+        _isHydratingKvTranslations = true;
+        try {
+          const payloadItems = candidates.map(it => ({
+            id: String(it.id),
+            cacheId: String(it.id),
+            title: String(it.originalTitle || it.title || '').slice(0, 280),
+            summary: String(it.originalSummary || it.summary || '').slice(0, 480)
+          }));
+          const res = await fetchWithTimeout(`${wCfg.url}/api/translations/lookup`, {
+            method: 'POST',
+            headers: buildWorkerHeaders(wCfg.token),
+            body: JSON.stringify({ items: payloadItems })
+          }, 8000);
+          if (!res || !res.ok) return 0;
+          const json = await res.json().catch(() => null);
+          if (!json || !json.ok || !json.translations || typeof json.translations !== 'object') return 0;
+
+          let applied = 0;
+          const patchedCards = [];
+          candidates.forEach(orig => {
+            const hit = json.translations[String(orig.id)];
+            if (!hit || !hit.title || isMostlyEnglishText(hit.title)) return;
+            const live = state.items.find(it => it.id === orig.id) || orig;
+            const rawTitle = live.originalTitle || live.title || '';
+            const rawSummary = live.originalSummary || live.summary || '';
+            live.originalTitle = rawTitle;
+            live.originalSummary = rawSummary;
+            live.title = sanitizePersianTranslation(String(hit.title).trim());
+            if (hit.summary && String(hit.summary).trim()) {
+              live.summary = sanitizePersianTranslation(String(hit.summary).trim());
+            }
+            const VALID_AI_TAGS = new Set(['L1/L2', 'ETF & Flows', 'Whales', 'Regulation', 'Macro', 'Market', 'AI']);
+            const aiSuggestedTag = hit.category && VALID_AI_TAGS.has(String(hit.category).trim()) ? String(hit.category).trim() : '';
+            const prefixTag = aiSuggestedTag || detectSubTopicTag(live.category, `${rawTitle} ${rawSummary}`, live.source);
+            live.tag = `${prefixTag} • ترجمه AI`;
+            live.isTranslated = true;
+            live.showOriginal = false;
+            live.translationVer = TRANSLATION_PROMPT_VERSION;
+            saveToLocalTranslationCache(live);
+            patchedCards.push(live);
+            applied++;
+          });
+
+          if (applied > 0) {
+            persistItems();
+            patchedCards.forEach(c => patchCardTranslationInDom(c));
+          }
+          return applied;
+        } catch (e) {
+          return 0;
+        } finally {
+          _isHydratingKvTranslations = false;
         }
       }
 
@@ -12326,6 +12474,8 @@ ${JSON.stringify(compactPayload)}`;
             item.title = res.finalTitle;
             item.summary = res.finalSummary;
             item.tag = res.tagLabel;
+            item.isTranslated = true;
+            item.showOriginal = false;
             item.translationVer = TRANSLATION_PROMPT_VERSION;
             saveToLocalTranslationCache(item);
             persistItems();
@@ -12973,6 +13123,7 @@ ${JSON.stringify(compactPayload)}`;
             incoming.reverse().forEach(item => state.items.unshift(item));
             persistItems();
             renderAll();
+            hydrateTranslationsFromWorkerCache(incoming);
           }
           return incoming.length;
         } catch (e) {
@@ -13156,7 +13307,8 @@ ${JSON.stringify(compactPayload)}`;
               ...twCards,
               ...state.items.filter(it => isCardUntranslatedEnglish(it))
             ];
-            batchTranslateCards(freshAndCachedUntranslated, { batchSize: 3, maxItems: 50, silentErrors: false })
+            hydrateTranslationsFromWorkerCache(freshAndCachedUntranslated)
+              .then(() => batchTranslateCards(freshAndCachedUntranslated, { batchSize: 3, maxItems: 50, silentErrors: false }))
               .then(res => {
                 if (res && res.translated > 0) {
                   translatedCount += res.translated;
@@ -13313,12 +13465,14 @@ ${JSON.stringify(compactPayload)}`;
         }
       });
       // Clean up HTML entities, refresh full date+time labels, and remove any cached duplicates on load
+      applyLocalTranslationCache(state.items);
       state.items = deduplicateItems(state.items);
       if (state.activeTab === 'crypto' && state.activeFilter === 'On-Chain') state.activeFilter = 'All';
-      persistItems();
       applyLocalTranslationCache(state.items);
+      persistItems();
       initStatusbarScrimObserver();
       renderAll();
+      hydrateTranslationsFromWorkerCache(state.items);
       fetchCryptoWatchlist(false);
       fetchSupabasePosts();
       fetchSharedNewsJson();
