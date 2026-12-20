@@ -15,6 +15,9 @@
   <title>index</title>
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 
   <style>
@@ -40,7 +43,10 @@
       min-height: 100%;
       background-color: var(--bg-base);
       color: #f1f5f9;
-      font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: 'Vazirmatn', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
       font-feature-settings: "ss01";
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
@@ -439,9 +445,9 @@
       border: 1px solid rgba(52, 211, 153, 0.22);
     }
     html[data-theme="light"] .briefing-card {
-      background: linear-gradient(155deg, rgba(240, 253, 250, 0.88), rgba(255, 255, 255, 0.80));
-      border: 1px solid rgba(16, 185, 129, 0.28);
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      background: rgba(255, 252, 248, 0.80);
+      border: 1px solid rgba(30, 29, 27, 0.09);
+      box-shadow: 0 10px 26px rgba(45, 40, 35, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.94);
     }
     html[data-theme="light"] .briefing-metric {
       background: rgba(255, 255, 255, 0.82);
@@ -465,7 +471,7 @@
       direction: ltr;
       unicode-bidi: isolate;
       display: inline-block;
-      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Vazirmatn', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
       font-feature-settings: "ss01" 0, "locl" 0 !important;
       font-variant-numeric: lining-nums tabular-nums;
     }
@@ -473,7 +479,7 @@
       direction: ltr;
       unicode-bidi: isolate;
       display: inline;
-      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Vazirmatn', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
       font-feature-settings: "ss01" 0, "locl" 0 !important;
       font-variant-numeric: lining-nums;
     }
@@ -481,7 +487,7 @@
     [lang="en"],
     h3[dir="ltr"],
     p[dir="ltr"] {
-      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Vazirmatn', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
       font-feature-settings: "ss01" 0, "locl" 0 !important;
       font-variant-numeric: lining-nums;
     }
@@ -556,10 +562,7 @@
       box-shadow: 0 -18px 46px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.98);
     }
     .onchain-term-link {
-      text-decoration: underline;
-      text-decoration-style: dotted;
-      text-decoration-color: rgba(56, 189, 248, 0.65);
-      text-underline-offset: 3px;
+      text-decoration: none;
     }
 
     /* Search-bar embedded refresh indicator (zero overlap with cards or links) */
@@ -1188,26 +1191,167 @@
       }
     }
 
-    /* Refined translucent glass sentiment pills in light mode */
-    html[data-theme="light"] .sentiment-bullish {
-      background: rgba(16, 185, 129, 0.14) !important;
-      border-color: rgba(16, 185, 129, 0.28) !important;
-      color: #047857 !important;
+    /* Unified Warm Milky Ivory Glass (light) / Warm Obsidian Glass (dark) — zero pastel fills */
+    .mf-glass-pill,
+    .mf-tag-quiet,
+    .mf-source-glass,
+    .mf-translate-btn,
+    .mf-sem-info,
+    .mf-sem-pos,
+    .mf-sem-neg,
+    .mf-sem-amber,
+    .sentiment-bullish,
+    .sentiment-bearish,
+    .sentiment-neutral,
+    .sentiment-important,
+    .tweet-preview-shell {
+      background: rgba(255, 250, 244, 0.055) !important;
+      border: 1px solid rgba(255, 250, 244, 0.13) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 8px rgba(0, 0, 0, 0.18) !important;
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      color: #F5F2EE !important;
     }
-    html[data-theme="light"] .sentiment-bearish {
-      background: rgba(244, 63, 94, 0.13) !important;
-      border-color: rgba(244, 63, 94, 0.26) !important;
-      color: #be123c !important;
+    html[data-theme="light"] .mf-glass-pill,
+    html[data-theme="light"] .mf-tag-quiet,
+    html[data-theme="light"] .mf-source-glass,
+    html[data-theme="light"] .mf-translate-btn,
+    html[data-theme="light"] .mf-sem-info,
+    html[data-theme="light"] .mf-sem-pos,
+    html[data-theme="light"] .mf-sem-neg,
+    html[data-theme="light"] .mf-sem-amber,
+    html[data-theme="light"] .sentiment-bullish,
+    html[data-theme="light"] .sentiment-bearish,
+    html[data-theme="light"] .sentiment-neutral,
+    html[data-theme="light"] .sentiment-important,
+    html[data-theme="light"] .tweet-preview-shell {
+      background: rgba(255, 252, 248, 0.42) !important;
+      border: 1px solid rgba(30, 29, 27, 0.09) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 8px rgba(45, 40, 32, 0.04) !important;
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      color: #1E1D1B !important;
     }
-    html[data-theme="light"] .sentiment-neutral {
-      background: rgba(245, 158, 11, 0.14) !important;
-      border-color: rgba(245, 158, 11, 0.28) !important;
-      color: #b45309 !important;
+    .mf-source-glass:hover,
+    .mf-translate-btn:hover {
+      background: rgba(255, 250, 244, 0.12) !important;
     }
-    html[data-theme="light"] .sentiment-important {
-      background: rgba(14, 165, 233, 0.14) !important;
-      border-color: rgba(14, 165, 233, 0.28) !important;
-      color: #0369a1 !important;
+    html[data-theme="light"] .mf-source-glass:hover,
+    html[data-theme="light"] .mf-translate-btn:hover {
+      background: rgba(255, 252, 248, 0.94) !important;
+    }
+
+    .mf-sent-dot {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      min-width: 5px;
+      min-height: 5px;
+      aspect-ratio: 1 / 1;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+    .mf-sent-dot.is-bullish { background-color: #10B981; }
+    .mf-sent-dot.is-bearish { background-color: #EF4444; }
+    .mf-sent-dot.is-neutral { background-color: #94A3B8; }
+    @keyframes mfBreakingPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.22; }
+    }
+    .mf-breaking-dot {
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      min-width: 5px;
+      min-height: 5px;
+      aspect-ratio: 1 / 1;
+      border-radius: 9999px;
+      flex-shrink: 0;
+      background-color: #E11D48;
+      box-shadow: 0 0 5px rgba(225, 29, 72, 0.45);
+      animation: mfBreakingPulse 2.2s ease-in-out infinite;
+    }
+
+    .mf-globe-glass {
+      background: rgba(255, 250, 244, 0.075) !important;
+      border: 1px solid rgba(255, 250, 244, 0.14) !important;
+      color: #a8a29e !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22) !important;
+    }
+    html[data-theme="light"] .mf-globe-glass {
+      background: rgba(255, 252, 248, 0.78) !important;
+      border: 1px solid rgba(30, 29, 27, 0.09) !important;
+      color: #57534e !important;
+      box-shadow: 0 2px 8px rgba(45, 40, 32, 0.04) !important;
+    }
+
+    /* Unified Warm Frosted Glass filter pills (identical active & inactive states across ALL tabs) */
+    .mf-filter-pill {
+      background: rgba(255, 250, 244, 0.055) !important;
+      border: 1px solid rgba(255, 250, 244, 0.13) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 8px rgba(0, 0, 0, 0.18) !important;
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      color: #F5F2EE !important;
+    }
+    html[data-theme="light"] .mf-filter-pill {
+      background: rgba(255, 252, 248, 0.42) !important;
+      border: 1px solid rgba(30, 29, 27, 0.09) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 8px rgba(45, 40, 32, 0.04) !important;
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      color: #1E1D1B !important;
+    }
+    .mf-filter-pill:hover {
+      background: rgba(255, 250, 244, 0.12) !important;
+    }
+    html[data-theme="light"] .mf-filter-pill:hover {
+      background: rgba(255, 252, 248, 0.92) !important;
+    }
+    .mf-filter-pill-active,
+    .filter-pill-active {
+      background: rgba(255, 250, 244, 0.12) !important;
+      border: 1px solid rgba(255, 250, 244, 0.26) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 8px rgba(0, 0, 0, 0.20) !important;
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      color: #FFFFFF !important;
+      font-weight: 700 !important;
+    }
+    html[data-theme="light"] .mf-filter-pill-active,
+    html[data-theme="light"] .filter-pill-active {
+      background: rgba(255, 253, 250, 0.68) !important;
+      border: 1px solid rgba(30, 29, 27, 0.20) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 2px 8px rgba(45, 40, 32, 0.05) !important;
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      color: #1E1D1B !important;
+      font-weight: 700 !important;
+    }
+    /* Soft, smooth typography — eliminate harsh heavy/sharp edges on pills & headings */
+    html, body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    .mf-filter-pill,
+    .mf-tag-quiet,
+    .mf-glass-pill,
+    .sentiment-bullish,
+    .sentiment-bearish,
+    .sentiment-neutral,
+    .sentiment-important {
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+    .mf-filter-pill-active,
+    .filter-pill-active {
+      font-weight: 600 !important;
+      letter-spacing: 0;
+    }
+    article h3 {
+      font-weight: 700 !important;
+      letter-spacing: -0.005em;
     }
 
     html[data-theme="light"] .glass-sheet {
@@ -2562,7 +2706,7 @@
           <div class="leading-tight text-right min-w-0" dir="rtl">
             <div class="flex items-center gap-1.5 justify-start">
               <h1 class="text-[15px] sm:text-lg font-extrabold tracking-tight text-white whitespace-nowrap" dir="ltr" style="unicode-bidi:isolate;">myFeed</h1>
-              <span id="liveCountBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-white/10 text-slate-200 border border-white/10 whitespace-nowrap" dir="rtl">۱۶ خبر</span>
+              <span id="liveCountBadge" class="mf-glass-pill text-[10px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap" dir="rtl">۱۶ خبر</span>
             </div>
             <p id="headerSubtitle" class="text-[10px] sm:text-[11px] text-slate-400 whitespace-nowrap mt-0.5" dir="rtl" style="unicode-bidi:isolate;">کریپتو، تحلیل، اقتصاد کلان و <bdi dir="ltr" lang="en">AI</bdi></p>
           </div>
@@ -2621,7 +2765,7 @@
       <!-- Single Sleek Filter Row: Source Popover + Fade-Masked Topic Chips + Liquid Glass Refresh -->
       <div class="mt-2 flex items-center gap-1.5 relative">
         <div id="sourceFilterRowWrap" class="hidden relative shrink-0">
-          <button id="sourceMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" class="ios-press h-7 px-2.5 rounded-full glass-surface text-[10.5px] font-bold text-slate-200 inline-flex items-center gap-1 whitespace-nowrap">
+          <button id="sourceMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" class="ios-press mf-filter-pill h-7 px-2.5 rounded-full text-[10.5px] font-bold inline-flex items-center gap-1 whitespace-nowrap">
             <span id="sourceMenuDot" class="hidden w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0"></span>
             <span id="sourceMenuLabel">منبع</span>
             <span class="text-[9px] opacity-80">▾</span>
@@ -3184,7 +3328,7 @@
                     کپی کد برای انتشار عمومی (news.json)
                   </button>
                   <p class="text-[10px] mf-sub leading-relaxed">
-                    برای انتشار عمومی در سایت، فایل <span class="ltr-inline font-mono">news.json</span> را در مخزن <span class="ltr-inline font-mono">news-hub</span> گیت‌هاب باز کنید، کد کپی‌شده را داخل آرایه <span class="ltr-inline font-mono">[ ... ]</span> پیست کرده و <span class="ltr-inline font-semibold">Commit changes</span> بزنید.
+                    برای انتشار عمومی در سایت، فایل <span class="ltr-inline font-semibold">news.json</span> را در مخزن <span class="ltr-inline font-semibold">news-hub</span> گیت‌هاب باز کنید، کد کپی‌شده را داخل آرایه <span class="ltr-inline font-semibold">[ ... ]</span> پیست کرده و <span class="ltr-inline font-semibold">Commit changes</span> بزنید.
                   </p>
                 </div>
               </details>
@@ -3395,10 +3539,10 @@
       };
 
       const SENTIMENT_META = {
-        bullish: { label: 'صعودی', cls: 'sentiment-bullish bg-emerald-500/15 text-emerald-300 border-emerald-400/30' },
-        bearish: { label: 'هشدار / اصلاحی', cls: 'sentiment-bearish bg-rose-500/15 text-rose-300 border-rose-400/30' },
-        neutral: { label: 'نوسانی / خنثی', cls: 'sentiment-neutral bg-amber-500/15 text-amber-300 border-amber-400/30' },
-        important: { label: 'Breaking', cls: 'sentiment-important bg-sky-500/15 text-sky-300 border-sky-400/30 ltr-inline' }
+        bullish: { label: 'صعودی', cls: 'sentiment-bullish', dotCls: 'mf-sent-dot is-bullish' },
+        bearish: { label: 'هشدار / اصلاحی', cls: 'sentiment-bearish', dotCls: 'mf-sent-dot is-bearish' },
+        neutral: { label: 'نوسانی / خنثی', cls: 'sentiment-neutral', dotCls: 'mf-sent-dot is-neutral' },
+        important: { label: 'خبر فوری', cls: 'sentiment-important', dotCls: 'mf-breaking-dot' }
       };
 
       function svgToDataUri(svg) {
@@ -7112,10 +7256,10 @@
             const isSelectedGroup = state.analystGroup === gk;
             const isDirectlyActive = isSelectedGroup && state.activeFilter === 'All';
             const cls = isDirectlyActive
-              ? 'bg-sky-500/25 text-sky-300 border border-sky-400/50 font-extrabold shadow-sm'
+              ? 'mf-filter-pill-active'
               : isSelectedGroup
-                ? 'bg-sky-500/12 text-sky-300/90 border border-sky-400/30 font-bold'
-                : 'bg-white/[0.06] text-slate-300 border border-white/10 hover:bg-white/[0.11] font-semibold';
+                ? 'mf-filter-pill font-bold'
+                : 'mf-filter-pill font-medium';
             return `<button type="button" data-analyst-group="${gk}" lang="en" class="analyst-group-pill ios-press shrink-0 px-3 py-1.5 rounded-full text-[11px] transition-all ltr-inline ${cls}">${escapeHtml(ANALYST_GROUPS[gk].label)}</button>`;
           }).join('');
 
@@ -7124,8 +7268,8 @@
           const handlesHtml = groupHandles.map(f => {
             const active = state.activeFilter === f;
             const cls = active
-              ? 'filter-pill-active'
-              : 'bg-white/[0.06] text-slate-300 border border-white/10 hover:bg-white/[0.11] font-medium';
+              ? 'mf-filter-pill-active'
+              : 'mf-filter-pill font-medium';
             const isTwitterHandle = String(f).startsWith('@');
             const displayLabel = isTwitterHandle ? stripVisualAt(f) : f;
             const isLtr = /^[@$A-Za-z]/.test(f);
@@ -7147,8 +7291,8 @@
         quickFilterRow.innerHTML = filters.map(f => {
           const active = state.activeFilter === f;
           const cls = active
-            ? 'filter-pill-active'
-            : 'bg-white/[0.06] text-slate-300 border border-white/10 hover:bg-white/[0.11] font-medium';
+            ? 'mf-filter-pill-active'
+            : 'mf-filter-pill font-medium';
           const isTwitterHandle = String(f).startsWith('@');
           const displayLabel = isTwitterHandle ? stripVisualAt(f) : f;
           const isLtr = /^[@$A-Za-z]/.test(f);
@@ -7304,8 +7448,8 @@
           sourceMenuDot.classList.toggle('hidden', allActive);
         }
         if (sourceMenuBtn) {
-          sourceMenuBtn.classList.toggle('border-sky-400/50', !allActive);
-          sourceMenuBtn.classList.toggle('text-sky-300', !allActive);
+          sourceMenuBtn.classList.toggle('mf-filter-pill-active', !allActive);
+          sourceMenuBtn.classList.toggle('mf-filter-pill', allActive);
         }
 
         const allCls = allActive
@@ -7389,10 +7533,10 @@
         state.activeBriefingId = current.id;
 
         const toneClasses = (tone) => {
-          if (tone === 'hawkish') return 'bg-rose-500/15 text-rose-300 border-rose-400/30';
-          if (tone === 'risk') return 'bg-amber-500/15 text-amber-300 border-amber-400/30';
-          if (tone === 'dovish') return 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30';
-          return 'bg-sky-500/15 text-sky-300 border-sky-400/30';
+          if (tone === 'hawkish') return 'mf-sem-neg';
+          if (tone === 'risk') return 'mf-sem-amber';
+          if (tone === 'dovish') return 'mf-sem-pos';
+          return 'mf-sem-info';
         };
 
         const optionsHtml = state.briefings.map(b =>
@@ -7524,9 +7668,9 @@
                <span class="leading-snug">${escapeHtml(briefingStatusMsg)}</span>
              </div>`
           : (!hasGeminiKey
-            ? `<div class="mt-2.5 px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/10 text-[10px] text-slate-400 flex items-center justify-between gap-2">
+            ? `<div class="mf-glass-pill mt-2.5 px-3 py-2 rounded-2xl text-[10px] text-slate-500 flex items-center justify-between gap-2">
                  <span class="leading-snug">برای تولید خودکار روزانه، کلید Gemini API (AI Studio) را ثبت کنید.</span>
-                 <button type="button" id="openGeminiKeyFromBriefingBtn" class="ios-press shrink-0 px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/35 text-sky-300 font-bold">تنظیم کلید</button>
+                 <button type="button" id="openGeminiKeyFromBriefingBtn" class="ios-press mf-glass-pill shrink-0 px-2.5 py-0.5 rounded-full font-bold">تنظیم کلید</button>
                </div>`
             : '');
 
@@ -7534,17 +7678,17 @@
           <article class="briefing-card rounded-[24px] p-3.5 transition-all">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5 flex-wrap min-w-0">
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 whitespace-nowrap">بریفینگ جامع اقتصاد کلان</span>
+                <span class="mf-glass-pill px-2.5 py-0.5 rounded-full text-[10px] font-extrabold whitespace-nowrap">بریفینگ جامع اقتصاد کلان</span>
                 ${autoBadgeHtml}
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" id="regenBriefingBtn" ${briefingGenerating ? 'disabled' : ''} title="تولید مجدد / بروزرسانی بریفینگ امروز" class="ios-press h-8 px-2 rounded-full bg-sky-500/15 border border-sky-400/30 text-[10.5px] font-bold text-sky-300 inline-flex items-center gap-1">
+                <button type="button" id="regenBriefingBtn" ${briefingGenerating ? 'disabled' : ''} title="تولید مجدد / بروزرسانی بریفینگ امروز" class="ios-press mf-glass-pill h-8 px-2 rounded-full text-[10.5px] font-bold inline-flex items-center gap-1">
                   <svg class="w-3 h-3 ${briefingGenerating ? 'animate-spin' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                   </svg>
                   <span class="hidden sm:inline">${briefingGenerating ? 'در حال تولید...' : 'تولید مجدد'}</span>
                 </button>
-                <button type="button" id="toggleMacroBriefingBtn" aria-expanded="${state.briefingExpanded}" class="ios-press h-8 px-2.5 rounded-full bg-white/[0.08] border border-white/15 text-[11px] font-bold text-emerald-300 inline-flex items-center gap-1">
+                <button type="button" id="toggleMacroBriefingBtn" aria-expanded="${state.briefingExpanded}" class="ios-press mf-glass-pill h-8 px-2.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1">
                   <span>${state.briefingExpanded ? 'بستن' : 'گزارش کامل'}</span>
                   <svg class="w-3.5 h-3.5 transition-transform ${state.briefingExpanded ? 'rotate-180' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -7804,7 +7948,7 @@
           return `
             <article class="glass-surface rounded-[28px] p-4 transition-all" data-card-id="${escapeHtml(item.id)}">
               <!-- Editorial Author / Source Header -->
-              <div class="flex items-center justify-between gap-2">
+              <div class="flex items-start justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
                   <div class="relative w-8 h-8 rounded-full bg-gradient-to-br ${avatar.grad} text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 shadow-sm border border-white/30 overflow-hidden ltr-inline" lang="en" style="color:#ffffff !important;">
                     <span>${escapeHtml(avatar.initials)}</span>
@@ -7815,16 +7959,16 @@
                     <div class="text-[10px] text-slate-400 mt-0.5" dir="rtl">${escapeHtml((item.publishedAt ? formatFullPersianDateTime(item.publishedAt) : '') || item.time || 'هم‌اکنون')}</div>
                   </div>
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0 flex-wrap justify-end">
-                  <span class="px-2.5 py-1 rounded-full text-[10px] font-bold border ${sentiment.cls}">${sentiment.label}</span>
+                <div class="flex items-center gap-1.5 shrink-0 flex-wrap justify-end self-start mt-0.5">
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold leading-none inline-flex items-center gap-1.5 ${sentiment.cls}"><span class="${sentiment.dotCls || 'mf-sent-dot is-neutral'}" aria-hidden="true"></span><span>${sentiment.label}</span></span>
                 </div>
               </div>
 
               <!-- Topic / Ticker Tag Strip -->
               <div class="mt-2.5 flex items-center gap-1.5 flex-wrap">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/[0.08] text-sky-200 border border-white/10">${formatBidi(item.tag || catLabelMap[item.category] || 'خبر')}</span>
-                ${detectOnchainChipsForItem(item, 2).map(oc => `<button type="button" data-action="open-glossary" data-glossary-key="${oc.key}" class="ios-press px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 border border-sky-400/25 inline-flex items-center gap-1"><span class="ltr-inline onchain-term-link" lang="en">${escapeHtml(oc.chipLabel)}</span></button>`).join('')}
-                ${(item.isSupabase || isUuid(item.id)) ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-400/25 inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>زنده</span>` : ''}
+                <span class="mf-tag-quiet px-2.5 py-0.5 rounded-full text-[10px] font-semibold">${formatBidi(item.tag || catLabelMap[item.category] || 'خبر')}</span>
+                ${detectOnchainChipsForItem(item, 2).map(oc => `<button type="button" data-action="open-glossary" data-glossary-key="${oc.key}" class="ios-press mf-tag-quiet px-2 py-0.5 rounded-full text-[9.5px] font-semibold inline-flex items-center gap-1"><span class="ltr-inline onchain-term-link" lang="en">${escapeHtml(oc.chipLabel)}</span></button>`).join('')}
+                ${(item.isSupabase || isUuid(item.id)) ? `<span class="mf-sem-pos px-2 py-0.5 rounded-full text-[10px] font-semibold inline-flex items-center gap-1.5"><span class="mf-sent-dot is-bullish" aria-hidden="true"></span><span>زنده</span></span>` : ''}
                 ${item.isPinned ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold mf-pill-neutral inline-flex items-center gap-1">📌 پین‌شده</span>` : ''}
                 ${state.onlyBookmarks ? `<span class="px-2 py-0.5 rounded-full text-[10px] bg-white/[0.05] text-slate-300 border border-white/10">${catLabelMap[item.category] || ''}</span>` : ''}
               </div>
@@ -7855,13 +7999,13 @@
                   const cachedTw = tweetDataCache.get(cacheKey);
                   if (cachedTw) {
                     return `
-                      <div class="tweet-preview-shell mt-3 rounded-2xl p-3.5 bg-white/[0.08] border border-white/15 shadow-sm" data-tweet-user="${escapeHtml(twUser)}" data-tweet-id="${escapeHtml(tw.statusId)}" data-card-id="${escapeHtml(item.id)}" data-hydrated="1">
+                      <div class="tweet-preview-shell mt-3 rounded-2xl p-3.5" data-tweet-user="${escapeHtml(twUser)}" data-tweet-id="${escapeHtml(tw.statusId)}" data-card-id="${escapeHtml(item.id)}" data-hydrated="1">
                         ${renderNativeTweetCardHtml(cachedTw, item.id)}
                       </div>
                     `;
                   }
                   return `
-                    <div class="tweet-preview-shell mt-3 rounded-2xl p-3.5 bg-white/[0.08] border border-white/15 shadow-sm" data-tweet-user="${escapeHtml(twUser)}" data-tweet-id="${escapeHtml(tw.statusId)}" data-card-id="${escapeHtml(item.id)}">
+                    <div class="tweet-preview-shell mt-3 rounded-2xl p-3.5" data-tweet-user="${escapeHtml(twUser)}" data-tweet-id="${escapeHtml(tw.statusId)}" data-card-id="${escapeHtml(item.id)}">
                       <blockquote class="twitter-tweet" data-theme="${twTheme}" data-lang="en" data-dnt="true">
                         <div class="flex items-center justify-between gap-2">
                           <div class="flex items-center gap-2 min-w-0">
@@ -7873,7 +8017,7 @@
                             <span class="text-xs font-bold text-slate-200 ltr-inline truncate">${escapeHtml(String(tw.handle || "").replace(/^@+/, ""))}</span>
                             <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-white/10 text-slate-400">پست X</span>
                           </div>
-                          <a href="${escapeHtml(tw.url)}" data-track-view="${escapeHtml(item.id)}" target="_blank" rel="noopener noreferrer" class="ios-press px-2.5 py-1 rounded-full bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/35 text-sky-300 text-[10px] font-bold whitespace-nowrap shrink-0">
+                          <a href="${escapeHtml(tw.url)}" data-track-view="${escapeHtml(item.id)}" target="_blank" rel="noopener noreferrer" class="ios-press mf-source-glass px-2.5 py-1 rounded-full text-[10px] font-bold whitespace-nowrap shrink-0">
                             مشاهده در X ↗
                           </a>
                         </div>
@@ -7895,7 +8039,7 @@
                 return `
                   <div class="mt-2.5 rounded-xl px-2.5 py-1.5 bg-white/[0.05] border border-white/12 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5 min-w-0">
-                      <span class="w-5 h-5 rounded-lg bg-sky-500/15 border border-sky-400/25 text-sky-300 flex items-center justify-center shrink-0">
+                      <span class="mf-globe-glass w-5 h-5 rounded-full flex items-center justify-center shrink-0">
                         <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                           ${iconSvg}
                         </svg>
@@ -7903,7 +8047,7 @@
                       <span class="text-[11px] font-bold text-slate-200 ltr-inline truncate">${escapeHtml(web.domain)}</span>
                       <span class="text-[9.5px] text-slate-400 shrink-0 hidden sm:inline">• ${escapeHtml(web.badge)}</span>
                     </div>
-                    <a href="${escapeHtml(web.url)}" data-track-view="${escapeHtml(item.id)}" target="_blank" rel="noopener noreferrer" class="ios-press px-2 py-1 rounded-full bg-sky-500/18 hover:bg-sky-500/28 border border-sky-400/30 text-sky-300 text-[10px] font-bold whitespace-nowrap shrink-0">
+                    <a href="${escapeHtml(web.url)}" data-track-view="${escapeHtml(item.id)}" target="_blank" rel="noopener noreferrer" class="ios-press mf-source-glass px-2.5 py-1 rounded-full text-[10px] font-bold whitespace-nowrap shrink-0">
                       مشاهده منبع ↗
                     </a>
                   </div>
@@ -7914,9 +8058,9 @@
               ${hasMetrics ? `
                 <div class="mt-3 grid ${item.metrics.length === 1 ? 'grid-cols-1' : item.metrics.length === 2 ? 'grid-cols-2' : 'grid-cols-3'} gap-2">
                   ${item.metrics.slice(0, 3).map(m => `
-                    <div class="rounded-2xl bg-black/25 border border-white/[0.07] px-2.5 py-2 text-center">
+                    <div class="mf-glass-pill rounded-2xl px-2.5 py-2 text-center">
                       <div class="text-[10px] text-slate-400 truncate">${escapeHtml(m.label)}</div>
-                      <div class="text-[11px] sm:text-xs font-bold text-slate-100 mt-0.5 ltr-inline" ${/[A-Za-z]/.test(String(m.value || '')) ? 'lang="en"' : ''}>${escapeHtml(decodeHtmlEntities(m.value))}</div>
+                      <div class="text-[11px] sm:text-xs font-bold mt-0.5 ltr-inline" ${/[A-Za-z]/.test(String(m.value || '')) ? 'lang="en"' : ''}>${escapeHtml(decodeHtmlEntities(m.value))}</div>
                     </div>
                   `).join('')}
                 </div>
@@ -8045,54 +8189,54 @@
               </div>
 
               <!-- Card Footer Action Bar -->
-              <div class="mt-3.5 pt-3 border-t border-white/[0.07] flex items-center justify-between gap-2">
-                <button type="button" data-action="toggle-analysis" data-id="${escapeHtml(item.id)}" class="ios-press flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-bold transition-all ${isExpanded ? 'bg-sky-500/25 text-sky-200 border border-sky-400/35' : 'bg-white/[0.07] hover:bg-white/[0.12] text-white border border-white/10'}">
-                  <span>${isExpanded ? 'بستن تحلیل جامع' : 'تحلیل جامع'}</span>
-                  <svg class="w-3.5 h-3.5 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <div class="mt-3.5 pt-3 border-t border-white/[0.07] flex items-center justify-between gap-1.5 flex-nowrap">
+                <button type="button" data-action="toggle-analysis" data-id="${escapeHtml(item.id)}" class="ios-press flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-2xl text-[11px] sm:text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${isExpanded ? 'mf-sem-info' : 'mf-translate-btn'}">
+                  <span>${isExpanded ? 'بستن تحلیل' : 'تحلیل جامع'}</span>
+                  <svg class="w-3.5 h-3.5 shrink-0 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                   </svg>
                 </button>
 
-                <div class="flex items-center gap-1.5 flex-wrap justify-end">
+                <div class="flex items-center gap-1 sm:gap-1.5 flex-nowrap shrink-0 justify-end">
                   ${(item.isSupabase || isUuid(item.id)) ? `
-                    <span class="h-9 px-2.5 rounded-2xl bg-white/[0.05] border border-white/10 inline-flex items-center gap-1 text-[11px] font-semibold text-slate-300" title="تعداد بازدید">
-                      <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <span class="mf-glass-pill h-8 sm:h-9 px-1.5 sm:px-2.5 rounded-2xl inline-flex items-center gap-1 text-[10.5px] sm:text-[11px] font-medium whitespace-nowrap shrink-0" title="تعداد بازدید">
+                      <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 opacity-65 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                         <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                       </svg>
                       <span>${toPersianDigits(Number(item.views || 0))}</span>
                     </span>
-                    <button type="button" data-action="like" data-id="${escapeHtml(item.id)}" aria-label="پسندیدن" class="ios-press h-9 px-2.5 rounded-2xl border inline-flex items-center gap-1 text-[11px] font-bold transition-all ${state.likedPosts.has(item.id) ? 'bg-rose-500/20 border-rose-400/40 text-rose-300' : 'bg-white/[0.06] hover:bg-white/[0.12] border-white/10 text-slate-300'}">
-                      <svg class="w-3.5 h-3.5" fill="${state.likedPosts.has(item.id) ? 'currentColor' : 'none'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <button type="button" data-action="like" data-id="${escapeHtml(item.id)}" aria-label="پسندیدن" class="ios-press mf-glass-pill h-8 sm:h-9 px-1.5 sm:px-2.5 rounded-2xl inline-flex items-center gap-1 text-[10.5px] sm:text-[11px] font-medium whitespace-nowrap shrink-0 transition-all">
+                      <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 ${state.likedPosts.has(item.id) ? '!text-rose-500' : 'opacity-70'}" fill="${state.likedPosts.has(item.id) ? 'currentColor' : 'none'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                       </svg>
                       <span>${toPersianDigits(Number(item.likes || 0))}</span>
                     </button>
                   ` : ''}
                   ${(needsTranslation || /ترجمه سریع/.test(String(item.tag || ''))) ? `
-                    <button type="button" data-action="translate-card" data-id="${escapeHtml(item.id)}" ${isTranslatingNow ? 'disabled' : ''} class="ios-press h-9 px-2.5 rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/35 text-[10px] font-bold text-sky-200 whitespace-nowrap inline-flex items-center gap-1.5">
-                      ${isTranslatingNow ? '<span class="w-3 h-3 border-2 border-sky-200/30 border-t-sky-200 rounded-full animate-spin"></span><span>در حال ترجمه...</span>' : '<span>ترجمه با هوش مصنوعی</span>'}
+                    <button type="button" data-action="translate-card" data-id="${escapeHtml(item.id)}" ${isTranslatingNow ? 'disabled' : ''} class="ios-press h-8 sm:h-9 px-2 sm:px-3 rounded-2xl mf-translate-btn text-[10px] sm:text-[10.5px] font-semibold whitespace-nowrap shrink-0 inline-flex items-center gap-1">
+                      ${isTranslatingNow ? '<span class="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin"></span><span>در حال ترجمه...</span>' : '<span>ترجمه فارسی</span>'}
                     </button>
                   ` : ''}
                   ${hasOriginal ? `
-                    <button type="button" data-action="toggle-original" data-id="${escapeHtml(item.id)}" class="ios-press h-9 px-2.5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[10px] font-bold text-slate-300 whitespace-nowrap">
+                    <button type="button" data-action="toggle-original" data-id="${escapeHtml(item.id)}" class="ios-press mf-glass-pill h-8 sm:h-9 px-2 sm:px-2.5 rounded-2xl text-[10px] font-semibold whitespace-nowrap shrink-0">
                       ${showingOriginal ? 'متن فارسی' : 'متن انگلیسی'}
                     </button>
                   ` : ''}
-                  <button type="button" data-action="copy" data-id="${escapeHtml(item.id)}" aria-label="کپی متن" class="ios-press w-9 h-9 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 flex items-center justify-center text-slate-300">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <button type="button" data-action="copy" data-id="${escapeHtml(item.id)}" aria-label="کپی متن" class="ios-press mf-glass-pill w-8 h-8 sm:w-9 sm:h-9 rounded-2xl flex items-center justify-center shrink-0">
+                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                     </svg>
                   </button>
 
-                  <button type="button" data-action="bookmark" data-id="${escapeHtml(item.id)}" aria-label="نشان کردن" class="ios-press w-9 h-9 rounded-2xl border flex items-center justify-center transition-all ${isBookmarked ? 'bg-amber-500/20 border-amber-400/40 text-amber-300' : 'bg-white/[0.06] hover:bg-white/[0.12] border-white/10 text-slate-300'}">
-                    <svg class="w-4 h-4" fill="${isBookmarked ? 'currentColor' : 'none'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <button type="button" data-action="bookmark" data-id="${escapeHtml(item.id)}" aria-label="نشان کردن" class="ios-press mf-glass-pill w-8 h-8 sm:w-9 sm:h-9 rounded-2xl flex items-center justify-center shrink-0 transition-all ${isBookmarked ? '!text-amber-500' : ''}">
+                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="${isBookmarked ? 'currentColor' : 'none'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
                     </svg>
                   </button>
 
-                  <button type="button" data-action="delete" data-id="${escapeHtml(item.id)}" aria-label="حذف خبر" title="حذف خبر" class="ios-press w-9 h-9 rounded-2xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-400/25 flex items-center justify-center text-rose-300">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <button type="button" data-action="delete" data-id="${escapeHtml(item.id)}" aria-label="حذف خبر" title="حذف خبر" class="ios-press mf-glass-pill w-8 h-8 sm:w-9 sm:h-9 rounded-2xl flex items-center justify-center shrink-0">
+                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#BE123C]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                     </svg>
                   </button>
@@ -8790,8 +8934,8 @@
           });
           const active = state.activeOnchainMetric === ind.key;
           const chipCls = active
-            ? 'bg-sky-500/25 border-sky-400/55 text-white font-extrabold shadow-xs'
-            : 'bg-white/[0.05] border-white/10 text-slate-300 hover:bg-white/[0.10] font-bold';
+            ? 'mf-sem-info font-extrabold'
+            : 'mf-glass-pill font-bold';
           return {
             ind,
             matched,
@@ -8830,16 +8974,16 @@
           <div class="glass-surface rounded-[22px] p-3 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5 min-w-0">
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-500/20 text-sky-300 border border-sky-400/35 shrink-0">شاخص‌های آنچین (On-Chain)</span>
+                <span class="mf-sem-info px-2.5 py-0.5 rounded-full text-[10px] font-extrabold shrink-0">شاخص‌های آنچین (On-Chain)</span>
                 <span class="text-[10px] text-slate-400 truncate ltr-inline" lang="en">Glassnode & CryptoQuant</span>
               </div>
               <div class="flex items-center gap-1 shrink-0">
-                <button type="button" id="refreshOnchainBtn" ${onchainLoading ? 'disabled' : ''} title="بروزرسانی شاخص‌های زنده" class="ios-press w-7 h-7 rounded-full bg-white/[0.06] border border-white/10 text-sky-300 inline-flex items-center justify-center">
+                <button type="button" id="refreshOnchainBtn" ${onchainLoading ? 'disabled' : ''} title="بروزرسانی شاخص‌های زنده" class="ios-press mf-glass-pill w-7 h-7 rounded-full inline-flex items-center justify-center">
                   <svg class="w-3.5 h-3.5 ${onchainLoading ? 'animate-spin' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                   </svg>
                 </button>
-                <button type="button" id="toggleOnchainPanelBtn" class="ios-press h-7 px-2 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-bold text-slate-300">
+                <button type="button" id="toggleOnchainPanelBtn" class="ios-press mf-glass-pill h-7 px-2.5 rounded-full text-[10px] font-bold">
                   ${state.onchainExpanded ? 'جمع‌کردن' : 'نمایش'}
                 </button>
               </div>
@@ -8847,18 +8991,18 @@
 
             ${state.onchainExpanded ? `
               <div class="grid grid-cols-2 gap-2">
-                <div class="rounded-2xl bg-white/[0.04] border border-white/[0.08] px-2.5 py-2">
-                  <button type="button" data-open-glossary="fear_greed" class="onchain-glossary-trigger text-[10px] text-slate-400 hover:text-sky-300 font-semibold onchain-term-link text-right inline-flex items-center gap-1"><span>شاخص ترس و طمع (زنده)</span></button>
-                  <div class="mt-1 flex items-baseline gap-1 flex-wrap">${fngValHtml}</div>
+                <div class="mf-glass-pill rounded-2xl px-3 py-2.5">
+                  <button type="button" data-open-glossary="fear_greed" class="onchain-glossary-trigger text-[10px] text-slate-500 font-medium onchain-term-link text-right inline-flex items-center gap-1"><span>شاخص ترس و طمع (زنده)</span></button>
+                  <div class="mt-1 flex items-baseline gap-1 flex-wrap tabular-nums">${fngValHtml}</div>
                 </div>
-                <div class="rounded-2xl bg-white/[0.04] border border-white/[0.08] px-2.5 py-2">
-                  <div class="text-[10px] text-slate-400 font-semibold">کارمزد شبکه بیت‌کوین (Mempool)</div>
-                  <div class="mt-1 flex items-baseline gap-1 flex-wrap">${feesValHtml}</div>
+                <div class="mf-glass-pill rounded-2xl px-3 py-2.5">
+                  <div class="text-[10px] text-slate-500 font-medium">کارمزد شبکه بیت‌کوین (Mempool)</div>
+                  <div class="mt-1 flex items-baseline gap-1 flex-wrap tabular-nums">${feesValHtml}</div>
                 </div>
               </div>
 
               <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-                <button type="button" data-onchain-key="all" class="onchain-ind-pill ios-press shrink-0 px-2.5 py-1 rounded-full border text-[10.5px] transition-all ${state.activeOnchainMetric === 'all' ? 'bg-sky-500/25 border-sky-400/55 text-white font-extrabold' : 'bg-white/[0.05] border-white/10 text-slate-300 font-semibold'}">همه شاخص‌ها</button>
+                <button type="button" data-onchain-key="all" class="onchain-ind-pill ios-press shrink-0 px-2.5 py-1 rounded-full text-[10.5px] transition-all ${state.activeOnchainMetric === 'all' ? 'mf-sem-info font-extrabold' : 'mf-glass-pill font-semibold'}">همه شاخص‌ها</button>
                 ${indicatorCards.map(c => c.chipHtml).join('')}
               </div>
               ${activeReportsHtml}
@@ -10220,7 +10364,7 @@
                   <div class="text-[10px] text-slate-400 ltr-inline truncate mt-0.5">${escapeHtml(String(twData.handle || "").replace(/^@+/, ""))}</div>
                 </div>
               </div>
-              <a href="${escapeHtml(twData.url)}" data-track-view="${escapeHtml(cardId)}" target="_blank" rel="noopener noreferrer" class="ios-press px-2.5 py-1 rounded-full bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-300 text-[10px] font-bold whitespace-nowrap shrink-0">
+              <a href="${escapeHtml(twData.url)}" data-track-view="${escapeHtml(cardId)}" target="_blank" rel="noopener noreferrer" class="ios-press mf-source-glass px-2.5 py-1 rounded-full text-[10px] font-semibold whitespace-nowrap shrink-0">
                 مشاهده در X ↗
               </a>
             </div>
@@ -10232,20 +10376,20 @@
             ${photosHtml}
 
             <div class="pt-2 border-t border-white/10 flex items-center gap-1.5 flex-wrap ltr-inline" dir="ltr">
-              <span class="px-2 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-semibold text-slate-300 inline-flex items-center gap-1" title="Replies">
+              <span class="mf-glass-pill px-2 py-0.5 rounded-full text-[10px] font-medium inline-flex items-center gap-1" title="Replies">
                 <svg class="w-3 h-3 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
                 ${escapeHtml(formatCompactCount(twData.replies))}
               </span>
-              <span class="px-2 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-semibold text-slate-300 inline-flex items-center gap-1" title="Reposts">
+              <span class="mf-glass-pill px-2 py-0.5 rounded-full text-[10px] font-medium inline-flex items-center gap-1" title="Reposts">
                 <svg class="w-3 h-3 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
                 ${escapeHtml(formatCompactCount(twData.retweets))}
               </span>
-              <span class="px-2 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-semibold text-slate-300 inline-flex items-center gap-1" title="Likes">
+              <span class="mf-glass-pill px-2 py-0.5 rounded-full text-[10px] font-medium inline-flex items-center gap-1" title="Likes">
                 <svg class="w-3 h-3 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
                 ${escapeHtml(formatCompactCount(twData.likes))}
               </span>
               ${twData.views > 0 ? `
-                <span class="px-2 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-[10px] font-semibold text-slate-300 inline-flex items-center gap-1" title="Views">
+                <span class="mf-glass-pill px-2 py-0.5 rounded-full text-[10px] font-medium inline-flex items-center gap-1" title="Views">
                   <svg class="w-3 h-3 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                   ${escapeHtml(formatCompactCount(twData.views))}
                 </span>
