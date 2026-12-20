@@ -1406,12 +1406,27 @@
       color: #ffffff !important;
     }
 
+    #toast {
+      background: rgba(22, 24, 34, 0.86) !important;
+      border: 1px solid rgba(255, 250, 244, 0.14) !important;
+      color: #F5F2EE !important;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.36) !important;
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+    #toast #toastText {
+      color: #F5F2EE !important;
+    }
     html[data-theme="light"] #toast {
-      background: rgba(15, 23, 42, 0.92) !important;
-      border-color: rgba(255, 255, 255, 0.12) !important;
+      background: rgba(255, 255, 255, 0.90) !important;
+      border: 1px solid rgba(30, 29, 27, 0.10) !important;
+      color: #1E1D1B !important;
+      box-shadow: 0 8px 28px rgba(45, 40, 32, 0.10) !important;
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
     html[data-theme="light"] #toast #toastText {
-      color: #ffffff !important;
+      color: #1E1D1B !important;
     }
 
     /* =====================================================================
@@ -2652,20 +2667,22 @@
       transform: translateX(17px);
     }
 
-    /* Native iOS-style seamless top safe-area fade scrim (zero sharp seam or mask cutoff) */
+    /* Native iOS-style silky 5-stop top safe-area fade scrim (zero sharp seam, hidden on desktop) */
     .mf-statusbar-scrim {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: calc(env(safe-area-inset-top, 0px) + 24px);
+      height: calc(env(safe-area-inset-top, 0px) + 42px);
       z-index: 60;
       pointer-events: none;
       border: 0;
       background: linear-gradient(
         to bottom,
         #060810 0%,
-        rgba(6, 8, 16, 0.55) 45%,
+        rgba(6, 8, 16, 0.82) 22%,
+        rgba(6, 8, 16, 0.42) 50%,
+        rgba(6, 8, 16, 0.12) 78%,
         rgba(6, 8, 16, 0) 100%
       );
     }
@@ -2673,9 +2690,30 @@
       background: linear-gradient(
         to bottom,
         #f7f5f2 0%,
-        rgba(247, 245, 242, 0.55) 45%,
+        rgba(247, 245, 242, 0.82) 22%,
+        rgba(247, 245, 242, 0.42) 50%,
+        rgba(247, 245, 242, 0.12) 78%,
         rgba(247, 245, 242, 0) 100%
       );
+    }
+    @media (min-width: 768px) {
+      .mf-statusbar-scrim { display: none; }
+    }
+
+    /* Unified 24px card header pills (inline topic + left sentiment) */
+    .mf-header-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 24px;
+      padding: 0 10px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      border-radius: 9999px;
+      flex-shrink: 0;
+      gap: 6px;
     }
   </style>
 </head>
@@ -6679,7 +6717,7 @@
 
       function showToast(msg, type = 'info', onUndo = null) {
         toastText.textContent = msg;
-        toastDot.className = 'w-2 h-2 rounded-full shrink-0 ' + (
+        toastDot.className = 'w-[5px] h-[5px] rounded-full shrink-0 ' + (
           type === 'success' ? 'bg-emerald-400' :
           type === 'warn' ? 'bg-amber-400' :
           type === 'error' ? 'bg-rose-400' : 'bg-sky-400'
@@ -8043,10 +8081,11 @@
           const hasMetrics = Array.isArray(item.metrics) && item.metrics.length > 0;
           const hasPoints = Array.isArray(item.keyPoints) && item.keyPoints.length > 0;
           const catLabelMap = { analysts: 'تحلیلگران', crypto: 'کریپتو', fundamental: 'فاندامنتال', ai: 'هوش مصنوعی' };
-          const cleanTopicTag = String(item.tag || catLabelMap[item.category] || '')
+          const _rawTopic = String(item.tag || catLabelMap[item.category] || '')
             .replace(/\s*[•·|\-]\s*(انگلیسی|ترجمه\s*سریع|ترجمه\s*AI|تحلیل\s*AI|English)\s*$/i, '')
             .replace(/^(انگلیسی|ترجمه\s*سریع|ترجمه\s*AI|تحلیل\s*AI)$/i, '')
             .trim();
+          const cleanTopicTag = /^breaking(\s+news)?$/i.test(_rawTopic) ? '' : _rawTopic;
           const onchainChipsHtml = detectOnchainChipsForItem(item, 2).map(oc => `<button type="button" data-action="open-glossary" data-glossary-key="${oc.key}" class="ios-press mf-tag-quiet px-2 py-0.5 rounded-full text-[9.5px] font-semibold inline-flex items-center gap-1"><span class="ltr-inline onchain-term-link" lang="en">${escapeHtml(oc.chipLabel)}</span></button>`).join('');
           const isLiveCard = Boolean(item.isSupabase || isUuid(item.id));
           const hasExtraChips = Boolean(onchainChipsHtml || isLiveCard || item.isPinned || state.onlyBookmarks);
@@ -8057,22 +8096,20 @@
           return `
             <article class="glass-surface rounded-[28px] p-4 transition-all" data-card-id="${escapeHtml(item.id)}">
               <!-- Editorial Author / Source Header -->
-              <div class="flex items-start justify-between gap-2">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <div class="relative w-8 h-8 rounded-full bg-gradient-to-br ${avatar.grad} text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 shadow-sm border border-white/30 overflow-hidden ltr-inline" lang="en" style="color:#ffffff !important;">
-                    <span>${escapeHtml(avatar.initials)}</span>
-                    ${sourceAvatarObj ? `<img decoding="async" src="${escapeHtml(sourceAvatarObj.url)}" alt="" loading="lazy" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full rounded-full ${sourceAvatarObj.isFavicon ? 'object-contain p-[3px] bg-white' : 'object-cover'}" onerror="this.remove()" />` : ''}
-                  </div>
-                  <div class="min-w-0 leading-tight">
-                    <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
-                      <div class="text-xs font-bold text-slate-200 truncate inline-flex items-center gap-1.5 max-w-full">${isTwitterSourceName(item.source, item) ? renderXLogoBadge(15) : ''}<span class="${isTwitterSourceName(item.source, item) ? 'ltr-inline' : ''} truncate" ${isTwitterSourceName(item.source, item) ? 'lang="en"' : ''}>${isTwitterSourceName(item.source, item) ? escapeHtml(stripVisualAt(item.source || 'X')) : formatBidi(item.source || 'فید شخصی')}</span></div>
-                      ${cleanTopicTag ? `<span class="mf-tag-quiet px-2 py-0.5 rounded-full text-[10px] font-medium leading-none whitespace-nowrap shrink-0">${formatBidi(cleanTopicTag)}</span>` : ''}
-                    </div>
-                    <div class="text-[10px] text-slate-400 mt-0.5" dir="rtl">${escapeHtml((item.publishedAt ? formatFullPersianDateTime(item.publishedAt) : '') || item.time || 'هم‌اکنون')}</div>
-                  </div>
+              <div class="flex items-start gap-2.5">
+                <div class="relative w-8 h-8 rounded-full bg-gradient-to-br ${avatar.grad} text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 shadow-sm border border-white/30 overflow-hidden ltr-inline mt-0.5" lang="en" style="color:#ffffff !important;">
+                  <span>${escapeHtml(avatar.initials)}</span>
+                  ${sourceAvatarObj ? `<img decoding="async" src="${escapeHtml(sourceAvatarObj.url)}" alt="" loading="lazy" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full rounded-full ${sourceAvatarObj.isFavicon ? 'object-contain p-[3px] bg-white' : 'object-cover'}" onerror="this.remove()" />` : ''}
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0 flex-wrap justify-end self-start mt-0.5">
-                  <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold leading-none inline-flex items-center gap-1.5 ${sentiment.cls}"><span class="${sentiment.dotCls || 'mf-sent-dot is-neutral'}" aria-hidden="true"></span><span>${sentiment.label}</span></span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2 min-h-[24px]">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      <div class="text-xs font-bold text-slate-200 truncate inline-flex items-center gap-1.5 min-w-0">${isTwitterSourceName(item.source, item) ? renderXLogoBadge(15) : ''}<span class="${isTwitterSourceName(item.source, item) ? 'ltr-inline' : ''} truncate" ${isTwitterSourceName(item.source, item) ? 'lang="en"' : ''}>${isTwitterSourceName(item.source, item) ? escapeHtml(stripVisualAt(item.source || 'X')) : formatBidi(item.source || 'فید شخصی')}</span></div>
+                      ${cleanTopicTag ? `<span class="mf-tag-quiet mf-header-pill">${formatBidi(cleanTopicTag)}</span>` : ''}
+                    </div>
+                    <span class="mf-header-pill ${sentiment.cls}"><span class="${sentiment.dotCls || 'mf-sent-dot is-neutral'}" aria-hidden="true"></span><span>${sentiment.label}</span></span>
+                  </div>
+                  <div class="text-[10px] text-slate-400 mt-0.5 leading-tight" dir="rtl">${escapeHtml((item.publishedAt ? formatFullPersianDateTime(item.publishedAt) : '') || item.time || 'هم‌اکنون')}</div>
                 </div>
               </div>
 
@@ -11624,10 +11661,26 @@ Summary: ${srcSummary}`;
       async function callGeminiBatchTranslate(apiKey, batchItems) {
         const compactPayload = batchItems.map((it, idx) => ({
           id: String(idx),
+          cacheId: String(it.id || ''),
           source: String(it.source || 'News'),
           title: String(it.originalTitle || it.title || '').slice(0, 260),
           summary: String(it.originalSummary || it.summary || '').slice(0, 420)
         }));
+
+        const wCfgTr = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { mode: 'personal', url: '' };
+        if (wCfgTr.mode === 'worker' && wCfgTr.url) {
+          const resTr = await fetchWithTimeout(`${wCfgTr.url}/api/translate`, {
+            method: 'POST',
+            headers: buildWorkerHeaders(wCfgTr.token),
+            body: JSON.stringify({ items: compactPayload })
+          }, 22000);
+          const jsonTr = await resTr.json().catch(() => null);
+          if (!resTr.ok || !jsonTr || !jsonTr.ok || !Array.isArray(jsonTr.rows)) {
+            throw new Error((jsonTr && jsonTr.error) || `خطای ترجمه Worker (HTTP ${resTr.status})`);
+          }
+          console.info('[myFeed translate]', jsonTr.model || 'worker', `${jsonTr.durationMs || 0}ms`, `cacheHits=${jsonTr.cacheHits || 0}`, jsonTr.attempts || []);
+          return { rows: jsonTr.rows, model: jsonTr.model || 'worker' };
+        }
 
         const promptText = `تو یک استاد درجه‌یک کریپتو، تحلیل آن‌چین و اقتصاد کلان هستی که اخبار تخصصی را با زبانی بسیار ساده، شفاف و روان (انگار برای یک تازه‌کار باهوش توضیح می‌دهی) به فارسی برمی‌گردانی.
 تمام ${compactPayload.length} خبر انگلیسی زیر را با دقت کامل تخصصی (بدون سطحی‌نگری یا اشتباه مفهومی) و در عین حال با جملات کوتاه، خودمانی‌محترمانه، کاملاً قابل‌فهم و بدون ساختارهای پیچیده/خشک ترجمه‌زده (مثلاً به‌جای «تصادف‌های جرحی» بنویس «تصادف‌های همراه با مصدومیت») ترجمه کن تا حتی یک تازه‌کار با یک بار خواندن دقیقاً اصل ماجرا را بفهمد.
@@ -11689,7 +11742,7 @@ ${JSON.stringify(compactPayload)}`;
         const { data, model } = await callGeminiModelChain(apiKey, () => ({
           contents: [{ parts: [{ text: promptText }] }],
           generationConfig: { responseMimeType: 'application/json', temperature: 0.15, maxOutputTokens: 4096 }
-        }), { timeoutMs: 32000 });
+        }), { timeoutMs: 22000 });
 
         const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
         const rawText = parts.map(p => p.text || '').join('').trim();
@@ -11724,7 +11777,7 @@ ${JSON.stringify(compactPayload)}`;
         return idx === -1 ? 9 : idx + 1;
       }
 
-      async function batchTranslateCards(targetCards, { batchSize = 10, maxItems = 50, silentErrors = false, onlyTab = '', allowRetranslate = false } = {}) {
+      async function batchTranslateCards(targetCards, { batchSize = 3, maxItems = 50, concurrency = 3, silentErrors = false, onlyTab = '', allowRetranslate = false } = {}) {
         if (_isBatchTranslating) return { translated: 0, error: '', busy: true };
         const shouldTranslate = onlyTab ? true : (!rssAutoTranslateToggle || rssAutoTranslateToggle.checked);
         const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { mode: 'personal', url: '' };
@@ -11755,9 +11808,50 @@ ${JSON.stringify(compactPayload)}`;
         let totalTranslated = 0;
         let processedCount = 0;
         let lastErr = '';
+        let stopRequested = false;
+        let errorToastShown = false;
+        const inFlightIds = new Set();
 
-        try {
-          while (remaining.length > 0 && processedCount < maxItems) {
+        const takeNextChunk = () => {
+          if (stopRequested || remaining.length === 0 || processedCount >= maxItems) return null;
+          // Prioritize currently rendered/visible cards FIRST so screen turns Persian immediately!
+          const visibleIds = new Set(
+            Array.from(document.querySelectorAll('#feedContainer article[data-card-id]')).map(el => el.getAttribute('data-card-id'))
+          );
+          remaining.sort((a, b) => {
+            const va = visibleIds.has(a.id) ? 0 : 1;
+            const vb = visibleIds.has(b.id) ? 0 : 1;
+            if (va !== vb) return va - vb;
+            const pa = getTranslationTabPriority(a);
+            const pb = getTranslationTabPriority(b);
+            if (pa !== pb) return pa - pb;
+            const ba = a.sentiment === 'important' ? 0 : 1;
+            const bb = b.sentiment === 'important' ? 0 : 1;
+            if (ba !== bb) return ba - bb;
+            const ta = Date.parse(a.publishedAt || '') || 0;
+            const tb = Date.parse(b.publishedAt || '') || 0;
+            return tb - ta;
+          });
+
+          const chunk = [];
+          const want = Math.min(batchSize, maxItems - processedCount);
+          for (let i = 0; i < remaining.length && chunk.length < want; ) {
+            const cand = remaining[i];
+            if (!cand || inFlightIds.has(cand.id)) {
+              i++;
+              continue;
+            }
+            inFlightIds.add(cand.id);
+            chunk.push(cand);
+            remaining.splice(i, 1);
+          }
+          if (chunk.length === 0) return null;
+          processedCount += chunk.length;
+          return chunk;
+        };
+
+        const runWorker = async () => {
+          while (!stopRequested) {
             // Yield immediately if user requested on-demand Deep Analysis
             let waitGuard = 0;
             while (((state.analyzingIds && state.analyzingIds.size > 0) || (state.deepeningIds && state.deepeningIds.size > 0)) && waitGuard < 28) {
@@ -11765,110 +11859,102 @@ ${JSON.stringify(compactPayload)}`;
               waitGuard++;
             }
 
-            // Prioritize currently rendered/visible cards FIRST so screen turns Persian immediately!
-            const visibleIds = new Set(
-              Array.from(document.querySelectorAll('#feedContainer article[data-card-id]')).map(el => el.getAttribute('data-card-id'))
-            );
-            remaining.sort((a, b) => {
-              const va = visibleIds.has(a.id) ? 0 : 1;
-              const vb = visibleIds.has(b.id) ? 0 : 1;
-              if (va !== vb) return va - vb;
-              const pa = getTranslationTabPriority(a);
-              const pb = getTranslationTabPriority(b);
-              if (pa !== pb) return pa - pb;
-              const ba = a.sentiment === 'important' ? 0 : 1;
-              const bb = b.sentiment === 'important' ? 0 : 1;
-              if (ba !== bb) return ba - bb;
-              const ta = Date.parse(a.publishedAt || '') || 0;
-              const tb = Date.parse(b.publishedAt || '') || 0;
-              return tb - ta;
-            });
-
-            const takeCount = Math.min(batchSize, maxItems - processedCount, remaining.length);
-            const chunk = remaining.splice(0, takeCount);
-            if (processedCount > 0) await sleep(250);
-            processedCount += chunk.length;
+            const chunk = takeNextChunk();
+            if (!chunk) break;
 
             let result = null;
-            for (let attempt = 0; attempt < 2; attempt++) {
-              try {
-                result = await callGeminiBatchTranslate(apiKey, chunk);
-                break;
-              } catch (err) {
-                const msg = String((err && err.message) || 'خطای ناشناخته Gemini');
-                lastErr = msg;
-                if (/429|quota|rate/i.test(msg)) {
-                  if (attempt === 0) {
-                    await sleep(6000);
+            try {
+              for (let attempt = 0; attempt < 2; attempt++) {
+                try {
+                  result = await callGeminiBatchTranslate(apiKey, chunk);
+                  break;
+                } catch (err) {
+                  const msg = String((err && err.message) || 'خطای ناشناخته Gemini');
+                  lastErr = msg;
+                  if (/429|quota|rate/i.test(msg)) {
+                    if (attempt === 0) {
+                      await sleep(6000);
+                      continue;
+                    }
+                    _geminiBackoffUntil = Date.now() + 45000;
+                    stopRequested = true;
+                  } else if (/failed to fetch|network|abort|timeout/i.test(msg) && attempt === 0) {
+                    await sleep(1200);
                     continue;
                   }
-                  _geminiBackoffUntil = Date.now() + 45000;
-                } else if (/failed to fetch|network|abort|timeout/i.test(msg) && attempt === 0) {
-                  await sleep(1200);
-                  continue;
-                }
-                break;
-              }
-            }
-
-            if (!result || !Array.isArray(result.rows)) {
-              if (lastErr) {
-                _lastBatchErrorBanner = lastErr;
-                const stEl = document.getElementById('geminiTestStatus');
-                if (stEl) {
-                  const is429 = /429|RESOURCE_EXHAUSTED|quota/i.test(lastErr);
-                  const isNet = /abort|fetch|network|timeout/i.test(lastErr);
-                  const friendly = is429
-                    ? 'سقف درخواست/سهمیه Gemini (HTTP 429) پر شده؛ کمی بعد دوباره تلاش کنید.'
-                    : isNet
-                      ? 'خطای شبکه/اتصال به Gemini (فیلترینگ یا اینترنت را بررسی کنید).'
-                      : `خطا در ترجمه دسته‌ای: ${lastErr.slice(0, 90)}`;
-                  stEl.textContent = friendly;
-                  stEl.className = 'text-[10.5px] font-bold text-rose-400 mt-1 leading-snug';
-                }
-                if (!silentErrors) {
-                  showToast(`خطا در ترجمه دسته‌ای Gemini: ${lastErr.slice(0, 65)}`, 'error');
+                  break;
                 }
               }
-              break;
-            }
 
-            let chunkUpdated = 0;
-            result.rows.forEach((row, rIdx) => {
-              if (!row || !row.title) return;
-              const idx = (row.id !== undefined && /^\d+$/.test(String(row.id))) ? Number(row.id) : rIdx;
-              const origCard = chunk[idx];
-              if (!origCard) return;
-              const liveCard = state.items.find(it => it.id === origCard.id);
-              if (!liveCard) return;
-
-              const rawTitle = liveCard.originalTitle || liveCard.title || '';
-              const rawSummary = liveCard.originalSummary || liveCard.summary || '';
-              const VALID_AI_TAGS = new Set(['L1/L2', 'ETF & Flows', 'Whales', 'Regulation', 'Macro', 'Market', 'AI']);
-              const aiSuggestedTag = row.category && VALID_AI_TAGS.has(String(row.category).trim()) ? String(row.category).trim() : '';
-              const prefixTag = aiSuggestedTag || detectSubTopicTag(liveCard.category, `${rawTitle} ${rawSummary}`, liveCard.source);
-
-              liveCard.originalTitle = rawTitle;
-              liveCard.originalSummary = rawSummary;
-              liveCard.title = sanitizePersianTranslation(String(row.title).trim());
-              if (row.summary && String(row.summary).trim()) {
-                liveCard.summary = sanitizePersianTranslation(String(row.summary).trim());
+              if (!result || !Array.isArray(result.rows)) {
+                if (lastErr) {
+                  _lastBatchErrorBanner = lastErr;
+                  const stEl = document.getElementById('geminiTestStatus');
+                  if (stEl) {
+                    const is429 = /429|RESOURCE_EXHAUSTED|quota/i.test(lastErr);
+                    const isNet = /abort|fetch|network|timeout/i.test(lastErr);
+                    const friendly = is429
+                      ? 'سقف درخواست/سهمیه Gemini (HTTP 429) پر شده؛ کمی بعد دوباره تلاش کنید.'
+                      : isNet
+                        ? 'خطای شبکه/اتصال به Gemini (فیلترینگ یا اینترنت را بررسی کنید).'
+                        : `خطا در ترجمه دسته‌ای: ${lastErr.slice(0, 90)}`;
+                    stEl.textContent = friendly;
+                    stEl.className = 'text-[10.5px] font-bold text-rose-400 mt-1 leading-snug';
+                  }
+                  if (!silentErrors && !errorToastShown) {
+                    errorToastShown = true;
+                    showToast(`خطا در ترجمه دسته‌ای Gemini: ${lastErr.slice(0, 65)}`, 'error');
+                  }
+                }
+                continue;
               }
-              liveCard.tag = `${prefixTag} • ترجمه AI`;
-              liveCard.translationVer = TRANSLATION_PROMPT_VERSION;
-              if (typeof row.relevant === 'boolean') {
-                liveCard.relevant = row.relevant;
-              }
-              chunkUpdated++;
-              totalTranslated++;
-            });
 
-            if (chunkUpdated > 0) {
-              _lastBatchErrorBanner = '';
-              persistItems();
-              renderFeed();
+              // Stream & paint immediately as each 3-item batch finishes!
+              let chunkUpdated = 0;
+              result.rows.forEach((row, rIdx) => {
+                if (!row || !row.title) return;
+                const idx = (row.id !== undefined && /^\d+$/.test(String(row.id))) ? Number(row.id) : rIdx;
+                const origCard = chunk[idx];
+                if (!origCard) return;
+                const liveCard = state.items.find(it => it.id === origCard.id);
+                if (!liveCard) return;
+
+                const rawTitle = liveCard.originalTitle || liveCard.title || '';
+                const rawSummary = liveCard.originalSummary || liveCard.summary || '';
+                const VALID_AI_TAGS = new Set(['L1/L2', 'ETF & Flows', 'Whales', 'Regulation', 'Macro', 'Market', 'AI']);
+                const aiSuggestedTag = row.category && VALID_AI_TAGS.has(String(row.category).trim()) ? String(row.category).trim() : '';
+                const prefixTag = aiSuggestedTag || detectSubTopicTag(liveCard.category, `${rawTitle} ${rawSummary}`, liveCard.source);
+
+                liveCard.originalTitle = rawTitle;
+                liveCard.originalSummary = rawSummary;
+                liveCard.title = sanitizePersianTranslation(String(row.title).trim());
+                if (row.summary && String(row.summary).trim()) {
+                  liveCard.summary = sanitizePersianTranslation(String(row.summary).trim());
+                }
+                liveCard.tag = `${prefixTag} • ترجمه AI`;
+                liveCard.translationVer = TRANSLATION_PROMPT_VERSION;
+                if (typeof row.relevant === 'boolean') {
+                  liveCard.relevant = row.relevant;
+                }
+                chunkUpdated++;
+                totalTranslated++;
+              });
+
+              if (chunkUpdated > 0) {
+                _lastBatchErrorBanner = '';
+                persistItems();
+                renderFeed();
+              }
+              await sleep(180);
+            } finally {
+              chunk.forEach(c => inFlightIds.delete(c.id));
             }
           }
+        };
+
+        try {
+          const workerCount = Math.max(1, Math.min(concurrency, 3, Math.ceil(Math.min(maxItems, remaining.length) / Math.max(1, batchSize))));
+          await Promise.all(Array.from({ length: workerCount }, () => runWorker()));
           return { translated: totalTranslated, error: lastErr };
         } finally {
           _isBatchTranslating = false;
@@ -11878,12 +11964,12 @@ ${JSON.stringify(compactPayload)}`;
       function scheduleAutoBatchTranslateCache() {
         const untranslated = state.items.filter(it => isCardUntranslatedEnglish(it));
         if (untranslated.length > 0) {
-          batchTranslateCards(untranslated, { batchSize: 10, maxItems: 50, silentErrors: true });
+          batchTranslateCards(untranslated, { batchSize: 3, maxItems: 50, silentErrors: true });
           return;
         }
         const outdated = state.items.filter(it => isCardOutdatedTranslation(it));
         if (outdated.length > 0) {
-          batchTranslateCards(outdated, { batchSize: 10, maxItems: 20, silentErrors: true, allowRetranslate: true });
+          batchTranslateCards(outdated, { batchSize: 3, maxItems: 20, silentErrors: true, allowRetranslate: true });
         }
       }
 
@@ -11917,7 +12003,7 @@ ${JSON.stringify(compactPayload)}`;
           translateTabBtn.classList.add('is-translating');
           showToast(isRetrans ? `در حال بازترجمه اخبار ${TAB_FA_NAMES[activeTab]} با پرامپت جدید…` : `در حال ترجمه اخبار ${TAB_FA_NAMES[activeTab]}…`, 'info');
           try {
-            const res = await batchTranslateCards(tabTargets, { batchSize: 10, maxItems: isRetrans ? 30 : 60, silentErrors: true, onlyTab: activeTab, allowRetranslate: isRetrans });
+            const res = await batchTranslateCards(tabTargets, { batchSize: 3, maxItems: isRetrans ? 30 : 60, silentErrors: true, onlyTab: activeTab, allowRetranslate: isRetrans });
             if (res && res.error) {
               const is429 = /429|quota|rate|RESOURCE_EXHAUSTED/i.test(res.error);
               const isNet = /abort|fetch|network|timeout/i.test(res.error);
@@ -12481,7 +12567,7 @@ ${JSON.stringify(compactPayload)}`;
 
           // Background BATCH Gemini translation (never blocks completion)
           if (addedEntries.length > 0 && useGemini && !silent) {
-            batchTranslateCards(addedEntries.map(e => e.card), { batchSize: 10, maxItems: 50, silentErrors: false });
+            batchTranslateCards(addedEntries.map(e => e.card), { batchSize: 3, maxItems: 50, silentErrors: false });
           }
 
           setSourcePillStatus('twitter_all', addedEntries.length > 0 || failedCount < total ? 'ok' : 'warn');
@@ -12889,7 +12975,7 @@ ${JSON.stringify(compactPayload)}`;
               ...twCards,
               ...state.items.filter(it => isCardUntranslatedEnglish(it))
             ];
-            batchTranslateCards(freshAndCachedUntranslated, { batchSize: 10, maxItems: 50, silentErrors: false })
+            batchTranslateCards(freshAndCachedUntranslated, { batchSize: 3, maxItems: 50, silentErrors: false })
               .then(res => {
                 if (res && res.translated > 0) {
                   translatedCount += res.translated;
