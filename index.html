@@ -2223,13 +2223,13 @@
       background: rgba(255, 255, 255, 0.18) !important;
       color: #ffffff !important;
       border: 1px solid rgba(255, 255, 255, 0.28) !important;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+      box-shadow: none !important;
     }
     html[data-theme="light"] #manageDrawer .mf-btn-sunset {
       background: rgba(15, 23, 42, 0.86) !important;
       color: #f8fafc !important;
       border: 1px solid rgba(15, 23, 42, 0.16) !important;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+      box-shadow: none !important;
     }
 
     /* Secondary Frosted Glass Button */
@@ -2242,7 +2242,7 @@
       background: rgba(255, 255, 255, 0.88) !important;
       border: 1px solid rgba(15, 23, 42, 0.10) !important;
       color: #1e293b !important;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), inset 0 1px 0 #ffffff !important;
+      box-shadow: none !important;
     }
 
     /* Inner mode toggle pills (Worker / Personal, Manual / JSON / Briefing) */
@@ -2487,6 +2487,29 @@
     }
     #manageDrawer .mf-cond-panel > .mf-cond-inner {
       overflow: hidden;
+    }
+    @keyframes mfLivePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+    #manageDrawer .mf-live-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      min-width: 7px;
+      min-height: 7px;
+      aspect-ratio: 1 / 1;
+      border-radius: 9999px;
+      flex-shrink: 0;
+      animation: mfLivePulse 2.2s ease-in-out infinite;
+    }
+    #manageDrawer .mf-live-dot.is-ok {
+      background-color: #34C759;
+      box-shadow: 0 0 6px rgba(52, 199, 89, 0.55);
+    }
+    #manageDrawer .mf-live-dot.is-err {
+      background-color: #FF3B30;
+      box-shadow: 0 0 6px rgba(255, 59, 48, 0.55);
     }
 
     /* Compact 42x25 iOS switch sizing */
@@ -2808,8 +2831,13 @@
             <!-- Panel A: Worker Mode -->
             <div id="myfeedWorkerFields" class="mf-cond-panel is-open">
               <div class="mf-cond-inner space-y-2.5 pt-0.5">
-                <div>
-                  <input id="myfeedWorkerUrlInput" type="url" dir="ltr" autocomplete="off" placeholder="https://myfeed-api.aminmhr87.workers.dev" class="w-full h-10 px-3 text-[12.5px]" />
+                <div class="relative flex items-center" aria-readonly="true">
+                  <div id="myfeedWorkerUrlDisplay" role="textbox" aria-readonly="true" aria-label="سرور پیش‌فرض myFeed" dir="ltr" class="mf-status-box w-full h-10 pl-3 pr-9 text-[12.5px] font-semibold mf-label flex items-center select-none pointer-events-none">
+                    <span class="truncate">myFeed.CloudFlare</span>
+                  </div>
+                  <svg class="w-3.5 h-3.5 mf-sub absolute right-3 pointer-events-none opacity-75" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 11h14a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2z"/>
+                  </svg>
                 </div>
                 <div class="space-y-1">
                   <div class="flex items-center justify-between px-0.5">
@@ -2830,7 +2858,7 @@
                   <button id="saveWorkerCfgBtn" type="button" class="mf-btn-sunset ios-press h-9 rounded-xl text-[11.5px] font-extrabold">ذخیره تنظیمات</button>
                   <button id="testWorkerHealthBtn" type="button" class="mf-btn-glass ios-press h-9 rounded-xl text-[11.5px] font-bold">تست سلامت</button>
                 </div>
-                <div id="myfeedWorkerStatus" class="text-[10.5px] font-medium mf-sub truncate px-0.5">مدیریت کلید و اعلان از سرور</div>
+                <div id="myfeedWorkerStatus" class="text-[10.5px] font-medium mf-sub overflow-visible px-0.5">مدیریت کلید و اعلان از سرور</div>
               </div>
             </div>
 
@@ -3298,6 +3326,15 @@
       const STORAGE_KEY_GEMINI_MODELS = 'persian_news_hub_gemini_models_v3';
       const STORAGE_KEY_AI_MODE = 'persian_news_hub_ai_mode_v1';
       const STORAGE_KEY_WORKER_URL = 'persian_news_hub_worker_url_v1';
+      const DEFAULT_MYFEED_WORKER_URL = 'https://myfeed-api.aminmhr87.workers.dev';
+      function normalizeWorkerUrl(raw) {
+        const cleaned = String(raw || '').trim().replace(/\/+$/, '');
+        if (!cleaned) return '';
+        return /^https?:\/\//i.test(cleaned) ? cleaned : ('https://' + cleaned);
+      }
+      function formatWorkerUrlForDisplay(raw) {
+        return String(raw || '').trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+      }
       const STORAGE_KEY_WORKER_TOKEN = 'persian_news_hub_worker_token_v1';
       const TRANSLATION_PROMPT_VERSION = 3;
       const GEMINI_MODELS_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
@@ -10368,7 +10405,6 @@
       (function initMyFeedWorkerAndPush() {
         const aiModeWorkerBtn = document.getElementById('aiModeWorkerBtn');
         const aiModePersonalBtn = document.getElementById('aiModePersonalBtn');
-        const workerUrlInput = document.getElementById('myfeedWorkerUrlInput');
         const workerTokenInput = document.getElementById('myfeedWorkerTokenInput');
         const saveWorkerCfgBtn = document.getElementById('saveWorkerCfgBtn');
         const testWorkerHealthBtn = document.getElementById('testWorkerHealthBtn');
@@ -10436,7 +10472,6 @@
           ]);
         }
 
-        if (workerUrlInput) workerUrlInput.value = getMyFeedWorkerConfig().url;
         if (workerTokenInput) workerTokenInput.value = getMyFeedWorkerConfig().token;
         syncModeButtons();
 
@@ -10587,17 +10622,16 @@
         });
 
         if (saveWorkerCfgBtn) saveWorkerCfgBtn.addEventListener('click', () => {
-          const urlVal = String((workerUrlInput && workerUrlInput.value) || '').trim().replace(/\/+$/, '');
           const tokVal = String((workerTokenInput && workerTokenInput.value) || '').trim();
-          safeSetStorage(STORAGE_KEY_WORKER_URL, urlVal);
+          safeSetStorage(STORAGE_KEY_WORKER_URL, DEFAULT_MYFEED_WORKER_URL);
           safeSetStorage(STORAGE_KEY_WORKER_TOKEN, tokVal);
-          if (urlVal) safeSetStorage(STORAGE_KEY_AI_MODE, 'worker');
-          syncModeButtons();
-          setStatus(workerStatusEl, urlVal ? 'تنظیمات Worker ذخیره شد.' : 'آدرس Worker پاک شد.', urlVal ? 'ok' : 'neutral');
+          safeSetStorage(STORAGE_KEY_AI_MODE, 'worker');
+          syncModeButtons('worker');
+          setStatus(workerStatusEl, 'تنظیمات سرور ذخیره شد.', 'ok');
         });
 
         if (testWorkerHealthBtn) testWorkerHealthBtn.addEventListener('click', async () => {
-          const urlVal = String((workerUrlInput && workerUrlInput.value) || '').trim().replace(/\/+$/, '');
+          const urlVal = DEFAULT_MYFEED_WORKER_URL;
           if (!urlVal) {
             setStatus(workerStatusEl, 'ابتدا آدرس Worker را وارد کنید.', 'err');
             return;
@@ -10611,13 +10645,29 @@
             if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || `HTTP ${res.status}`);
             const keyMsg = data.hasGeminiKey ? 'Gemini ✓' : 'Gemini ✗';
             const vapidMsg = data.hasVapid ? 'VAPID ✓' : 'VAPID ✗';
-            setStatus(workerStatusEl, `✓ متصل (${_ms}ms) • ${keyMsg} • ${vapidMsg}`, 'ok');
+            if (workerStatusEl) {
+              workerStatusEl.className = 'text-[10.5px] font-bold text-emerald-300 leading-snug px-0.5';
+              workerStatusEl.innerHTML = `<span class="inline-flex items-center gap-1.5 whitespace-nowrap leading-none" dir="rtl" style="line-height:1;"><span class="mf-live-dot is-ok" aria-hidden="true"></span><span>متصل (<bdi dir="ltr">${_ms}ms</bdi>)</span><span class="inline-block w-[3px] h-[3px] rounded-full shrink-0" style="background:currentColor;opacity:0.45;" aria-hidden="true"></span><bdi dir="ltr" class="inline-flex items-center gap-2.5"><span>${keyMsg}</span><span>${vapidMsg}</span></bdi></span>`;
+            }
           } catch (err) {
             const rawMsg = String((err && err.message) || '');
             const friendly = /load failed|failed to fetch|network/i.test(rawMsg)
-              ? 'ارتباط با Worker برقرار نشد (آدرس یا اینترنت را بررسی کنید).'
+              ? 'ارتباط با Worker برقرار نشد (اینترنت را بررسی کنید).'
               : rawMsg;
-            setStatus(workerStatusEl, friendly, 'err');
+            if (workerStatusEl) {
+              workerStatusEl.className = 'text-[10.5px] font-bold text-rose-300 leading-snug px-0.5';
+              const wrap = document.createElement('span');
+              wrap.className = 'inline-flex items-center gap-1.5 whitespace-nowrap';
+              const dot = document.createElement('span');
+              dot.className = 'mf-live-dot is-err';
+              dot.setAttribute('aria-hidden', 'true');
+              const txt = document.createElement('span');
+              txt.textContent = friendly;
+              wrap.appendChild(dot);
+              wrap.appendChild(txt);
+              workerStatusEl.textContent = '';
+              workerStatusEl.appendChild(wrap);
+            }
           }
         });
 
@@ -10798,7 +10848,7 @@
 
       function getMyFeedWorkerConfig() {
         const mode = safeGetStorage(STORAGE_KEY_AI_MODE, 'worker');
-        const url = String(safeGetStorage(STORAGE_KEY_WORKER_URL, '') || '').trim().replace(/\/+$/, '');
+        const url = DEFAULT_MYFEED_WORKER_URL;
         const token = String(safeGetStorage(STORAGE_KEY_WORKER_TOKEN, '') || '').trim();
         return { mode: mode === 'personal' ? 'personal' : 'worker', url, token };
       }
