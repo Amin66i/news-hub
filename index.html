@@ -90,13 +90,28 @@
     }
 
     .glass-surface {
-      background: rgba(255, 255, 255, 0.075);
-      backdrop-filter: blur(28px) saturate(145%);
-      -webkit-backdrop-filter: blur(28px) saturate(145%);
+      background: rgba(255, 250, 244, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.13);
       box-shadow:
         0 10px 28px rgba(0, 0, 0, 0.28),
         inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    article.glass-surface[data-card-id] {
+      content-visibility: auto;
+      contain-intrinsic-size: 0 360px;
+      contain: layout style;
+      transition: background-color 180ms ease;
+    }
+    article.glass-surface[data-card-id].card-inview-glass {
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      background: rgba(255, 250, 244, 0.075);
+    }
+    html[data-theme="light"] article.glass-surface[data-card-id].card-inview-glass {
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      background: rgba(255, 255, 255, 0.68);
     }
 
     .glass-header {
@@ -124,16 +139,14 @@
         rgba(18, 19, 26, 0.24) 88%,
         rgba(18, 19, 26, 0) 100%
       );
-      backdrop-filter: blur(26px) saturate(145%);
-      -webkit-backdrop-filter: blur(26px) saturate(145%);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
       -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
       mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
     }
 
     .glass-search {
       background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(24px) saturate(135%);
-      -webkit-backdrop-filter: blur(24px) saturate(135%);
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
@@ -141,8 +154,8 @@
     .glass-tabbar {
       position: relative;
       background: rgba(255, 255, 255, 0.085);
-      backdrop-filter: blur(30px) saturate(160%);
-      -webkit-backdrop-filter: blur(30px) saturate(160%);
+      backdrop-filter: blur(24px) saturate(145%);
+      -webkit-backdrop-filter: blur(24px) saturate(145%);
       border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow:
         0 12px 32px rgba(0, 0, 0, 0.34),
@@ -307,8 +320,6 @@
     }
     .watchlist-card {
       background: rgba(255, 255, 255, 0.065);
-      backdrop-filter: blur(14px) saturate(130%);
-      -webkit-backdrop-filter: blur(14px) saturate(130%);
       border: 1px solid rgba(255, 255, 255, 0.10);
       border-radius: 26px;
       padding: 10px 12px;
@@ -321,8 +332,6 @@
     body.sheet-open #cryptoWatchlistSection .watchlist-card {
       pointer-events: none;
       will-change: auto;
-      backdrop-filter: blur(8px) saturate(120%);
-      -webkit-backdrop-filter: blur(8px) saturate(120%);
     }
     .watchlist-card:active { transform: scale(0.985); }
     .wl-symbol { color: #f8fafc; font-weight: 800; font-size: 13px; letter-spacing: -0.01em; line-height: 1.1; }
@@ -340,8 +349,6 @@
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(16px) saturate(135%);
-      -webkit-backdrop-filter: blur(16px) saturate(135%);
     }
     html[data-theme="light"] .wl-mode-seg {
       background: rgba(255, 255, 255, 0.44);
@@ -373,8 +380,6 @@
     /* Lightweight Market Radar Cards (GPU-cached, zero scroll lag) */
     .radar-card {
       background: rgba(255, 255, 255, 0.065);
-      backdrop-filter: blur(14px) saturate(130%);
-      -webkit-backdrop-filter: blur(14px) saturate(130%);
       border: 1px solid rgba(255, 255, 255, 0.10);
       border-radius: 20px;
       padding: 10px 12px;
@@ -386,14 +391,12 @@
     }
     .radar-card:active { transform: scale(0.975); }
     html[data-theme="light"] .radar-card {
-      background: rgba(255, 255, 255, 0.52);
+      background: rgba(255, 255, 255, 0.78);
       border-color: rgba(255, 255, 255, 0.78);
       box-shadow: 0 5px 16px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.88);
     }
     body.sheet-open #cryptoWatchlistSection .radar-card {
       pointer-events: none;
-      backdrop-filter: blur(8px) saturate(120%);
-      -webkit-backdrop-filter: blur(8px) saturate(120%);
     }
 
     html[data-theme="light"] body.is-watchlist-tab {
@@ -411,9 +414,7 @@
       opacity: 0.18 !important;
     }
     html[data-theme="light"] .watchlist-card {
-      background: rgba(255, 255, 255, 0.48);
-      backdrop-filter: blur(14px) saturate(130%);
-      -webkit-backdrop-filter: blur(14px) saturate(130%);
+      background: rgba(255, 255, 255, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.72);
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.80);
     }
@@ -427,8 +428,6 @@
     /* Daily Macro Briefing Card (Dark & Light Liquid Glass) */
     .briefing-card {
       background: rgba(255, 255, 255, 0.075);
-      backdrop-filter: blur(28px) saturate(145%);
-      -webkit-backdrop-filter: blur(28px) saturate(145%);
       border: 1px solid rgba(255, 255, 255, 0.13);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
@@ -445,7 +444,7 @@
       border: 1px solid rgba(52, 211, 153, 0.22);
     }
     html[data-theme="light"] .briefing-card {
-      background: rgba(255, 252, 248, 0.80);
+      background: rgba(255, 255, 255, 0.78);
       border: 1px solid rgba(30, 29, 27, 0.09);
       box-shadow: 0 10px 26px rgba(45, 40, 35, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.94);
     }
@@ -612,9 +611,7 @@
     }
 
     html[data-theme="light"] .glass-surface {
-      background: rgba(252, 253, 255, 0.80);
-      backdrop-filter: blur(24px) saturate(140%);
-      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      background: rgba(255, 255, 255, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.72);
       box-shadow:
         0 8px 26px rgba(15, 23, 42, 0.06),
@@ -636,16 +633,14 @@
         rgba(246, 244, 241, 0.24) 88%,
         rgba(246, 244, 241, 0) 100%
       );
-      backdrop-filter: blur(26px) saturate(145%);
-      -webkit-backdrop-filter: blur(26px) saturate(145%);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
       -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
       mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
     }
 
     /* Frosted Glass Brand Badge (Amber Glass default for Crypto Lightning) */
     .brand-badge-glass {
-      backdrop-filter: blur(12px) saturate(135%);
-      -webkit-backdrop-filter: blur(12px) saturate(135%);
       border: 1px solid rgba(255, 255, 255, 0.32);
       box-shadow:
         0 6px 16px rgba(249, 115, 22, 0.22),
@@ -702,8 +697,8 @@
 
     html[data-theme="light"] .glass-tabbar {
       background: rgba(250, 248, 244, 0.62);
-      backdrop-filter: blur(32px) saturate(140%);
-      -webkit-backdrop-filter: blur(32px) saturate(140%);
+      backdrop-filter: blur(24px) saturate(135%);
+      -webkit-backdrop-filter: blur(24px) saturate(135%);
       border: 1px solid rgba(255, 255, 255, 0.72);
       box-shadow:
         0 8px 26px rgba(15, 23, 42, 0.07),
@@ -736,8 +731,6 @@
     /* Liquid Glass Circular Refresh Halo */
     .glass-refresh-btn {
       background: rgba(255, 255, 255, 0.10);
-      backdrop-filter: blur(24px) saturate(140%);
-      -webkit-backdrop-filter: blur(24px) saturate(140%);
       border: 1px solid rgba(255, 255, 255, 0.24);
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18), 0 0 12px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.32);
     }
@@ -844,8 +837,6 @@
       background: rgba(255, 255, 255, 0.16) !important;
       color: #ffffff !important;
       border: 1px solid rgba(255, 255, 255, 0.28) !important;
-      backdrop-filter: blur(12px) saturate(140%);
-      -webkit-backdrop-filter: blur(12px) saturate(140%);
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
       font-weight: 800;
     }
@@ -853,8 +844,6 @@
       background: rgba(15, 23, 42, 0.80) !important;
       color: #f8fafc !important;
       border: 1px solid rgba(255, 255, 255, 0.16) !important;
-      backdrop-filter: blur(12px) saturate(135%);
-      -webkit-backdrop-filter: blur(12px) saturate(135%);
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       font-weight: 800;
     }
@@ -1038,8 +1027,6 @@
       background: rgba(255, 255, 255, 0.14);
       color: #F5F5F7;
       border: 1px solid rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(28px) saturate(150%);
-      -webkit-backdrop-filter: blur(28px) saturate(150%);
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.28);
       transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.22s ease, box-shadow 0.22s ease;
     }
@@ -1100,8 +1087,6 @@
       background: rgba(255, 255, 255, 0.72);
       color: #0F172A !important;
       border: 1px solid rgba(255, 255, 255, 0.90);
-      backdrop-filter: blur(28px) saturate(140%);
-      -webkit-backdrop-filter: blur(28px) saturate(140%);
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 0 rgba(15, 23, 42, 0.05);
     }
     html[data-theme="light"] .refresh-all-glass:hover {
@@ -1205,11 +1190,9 @@
     .sentiment-neutral,
     .sentiment-important,
     .tweet-preview-shell {
-      background: rgba(255, 250, 244, 0.055) !important;
+      background: rgba(255, 250, 244, 0.065) !important;
       border: 1px solid rgba(255, 250, 244, 0.13) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 8px rgba(0, 0, 0, 0.18) !important;
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 8px rgba(0, 0, 0, 0.16) !important;
       color: #F5F2EE !important;
     }
     html[data-theme="light"] .mf-glass-pill,
@@ -1225,11 +1208,9 @@
     html[data-theme="light"] .sentiment-neutral,
     html[data-theme="light"] .sentiment-important,
     html[data-theme="light"] .tweet-preview-shell {
-      background: rgba(255, 252, 248, 0.42) !important;
+      background: rgba(255, 252, 248, 0.50) !important;
       border: 1px solid rgba(30, 29, 27, 0.09) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 8px rgba(45, 40, 32, 0.04) !important;
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 8px rgba(45, 40, 32, 0.035) !important;
       color: #1E1D1B !important;
     }
     .mf-source-glass:hover,
@@ -1290,16 +1271,12 @@
       background: rgba(255, 250, 244, 0.055) !important;
       border: 1px solid rgba(255, 250, 244, 0.13) !important;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 8px rgba(0, 0, 0, 0.18) !important;
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
       color: #F5F2EE !important;
     }
     html[data-theme="light"] .mf-filter-pill {
       background: rgba(255, 252, 248, 0.42) !important;
       border: 1px solid rgba(30, 29, 27, 0.09) !important;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 8px rgba(45, 40, 32, 0.04) !important;
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
       color: #1E1D1B !important;
     }
     .mf-filter-pill:hover {
@@ -1313,8 +1290,6 @@
       background: rgba(255, 250, 244, 0.12) !important;
       border: 1px solid rgba(255, 250, 244, 0.26) !important;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 8px rgba(0, 0, 0, 0.20) !important;
-      backdrop-filter: blur(18px) saturate(135%);
-      -webkit-backdrop-filter: blur(18px) saturate(135%);
       color: #FFFFFF !important;
       font-weight: 700 !important;
     }
@@ -1323,8 +1298,6 @@
       background: rgba(255, 253, 250, 0.68) !important;
       border: 1px solid rgba(30, 29, 27, 0.20) !important;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 2px 8px rgba(45, 40, 32, 0.05) !important;
-      backdrop-filter: blur(18px) saturate(135%);
-      -webkit-backdrop-filter: blur(18px) saturate(135%);
       color: #1E1D1B !important;
       font-weight: 700 !important;
     }
@@ -3079,27 +3052,27 @@
                 <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">کریپتو</div>
                 <div class="flex flex-wrap gap-1.5">
                   <button type="button" data-feed-key="watcher" data-rss-url="https://news.google.com/rss/search?q=site:watcher.guru/news&hl=en-US&gl=US&ceid=US:en" data-rss-cat="crypto" data-rss-label="Watcher.Guru" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                    <img src="https://www.google.com/s2/favicons?domain=watcher.guru&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=watcher.guru&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
                     <span class="ltr-inline" lang="en">Watcher.Guru</span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
                   </button>
                   <button type="button" data-feed-key="coindesk" data-rss-url="https://www.coindesk.com/arc/outboundfeeds/rss/" data-rss-cat="crypto" data-rss-label="CoinDesk" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                    <img src="https://www.google.com/s2/favicons?domain=coindesk.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=coindesk.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
                     <span class="ltr-inline" lang="en">CoinDesk</span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
                   </button>
                   <button type="button" data-feed-key="cointelegraph" data-rss-url="https://cointelegraph.com/rss" data-rss-cat="crypto" data-rss-label="Cointelegraph" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                    <img src="https://www.google.com/s2/favicons?domain=cointelegraph.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cointelegraph.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
                     <span class="ltr-inline" lang="en">Cointelegraph</span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
                   </button>
                   <button type="button" data-feed-key="theblock" data-rss-url="https://www.theblock.co/rss.xml" data-rss-cat="crypto" data-rss-label="The Block" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                    <img src="https://www.google.com/s2/favicons?domain=theblock.co&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=theblock.co&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
                     <span class="ltr-inline" lang="en">The Block</span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
                   </button>
                   <button type="button" data-feed-key="cryptoslate" data-rss-url="https://cryptoslate.com/feed/" data-rss-cat="crypto" data-rss-label="CryptoSlate" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                    <img src="https://www.google.com/s2/favicons?domain=cryptoslate.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cryptoslate.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
                     <span class="ltr-inline" lang="en">CryptoSlate</span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
                   </button>
@@ -3111,12 +3084,12 @@
                 <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">تحلیل</div>
                 <div class="flex flex-wrap gap-1.5">
                   <button type="button" data-feed-key="glassnode" data-rss-url="https://insights.glassnode.com/rss/" data-rss-cat="analysts" data-rss-label="Glassnode (@glassnode)" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                    <img src="https://www.google.com/s2/favicons?domain=glassnode.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=glassnode.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
                     <span class="ltr-inline" lang="en">Glassnode</span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
                   </button>
                   <button type="button" data-feed-key="cryptoquant" data-rss-url="https://news.google.com/rss/search?q=site:cryptoquant.com+quicktake&hl=en-US&gl=US&ceid=US:en" data-rss-cat="analysts" data-rss-label="CryptoQuant (@cryptoquant_com)" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                    <img src="https://www.google.com/s2/favicons?domain=cryptoquant.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cryptoquant.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
                     <span class="ltr-inline" lang="en">CryptoQuant</span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
                   </button>
@@ -3135,27 +3108,27 @@
                 <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">اقتصاد کلان</div>
                 <div class="flex flex-wrap gap-1.5">
                   <button type="button" data-feed-key="marketwatch" data-rss-url="https://feeds.content.dowjones.io/public/rss/mw_topstories" data-rss-cat="fundamental" data-rss-label="MarketWatch" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                    <img src="https://www.google.com/s2/favicons?domain=marketwatch.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=marketwatch.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
                     <span class="ltr-inline" lang="en">MarketWatch</span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
                   </button>
                   <button type="button" data-feed-key="wsj" data-rss-url="https://feeds.a.dj.com/rss/RSSMarketsMain.xml" data-rss-cat="fundamental" data-rss-label="WSJ" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                    <img src="https://www.google.com/s2/favicons?domain=wsj.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=wsj.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
                     <span class="ltr-inline" lang="en">WSJ</span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
                   </button>
                   <button type="button" data-feed-key="economist" data-rss-url="https://www.economist.com/finance-and-economics/rss.xml" data-rss-cat="fundamental" data-rss-label="The Economist" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                    <img src="https://www.google.com/s2/favicons?domain=economist.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=economist.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
                     <span class="ltr-inline" lang="en">The Economist</span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
                   </button>
                   <button type="button" data-feed-key="ft" data-rss-url="https://www.ft.com/rss/home/international" data-rss-cat="fundamental" data-rss-label="Financial Times" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                    <img src="https://www.google.com/s2/favicons?domain=ft.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=ft.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
                     <span class="ltr-inline" lang="en">Financial Times</span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
                   </button>
                   <button type="button" data-feed-key="cnbc" data-rss-url="https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258" data-rss-cat="fundamental" data-rss-label="CNBC Economy" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                    <img src="https://www.google.com/s2/favicons?domain=cnbc.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cnbc.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
                     <span class="ltr-inline" lang="en">CNBC Economy</span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
                   </button>
@@ -3167,27 +3140,27 @@
                 <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">هوش مصنوعی</div>
                 <div class="flex flex-wrap gap-1.5">
                   <button type="button" data-feed-key="techcrunch" data-rss-url="https://techcrunch.com/category/artificial-intelligence/feed/" data-rss-cat="ai" data-rss-label="TechCrunch AI" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                    <img src="https://www.google.com/s2/favicons?domain=techcrunch.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=techcrunch.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
                     <span class="ltr-inline" lang="en">TechCrunch AI</span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
                   </button>
                   <button type="button" data-feed-key="theverge" data-rss-url="https://www.theverge.com/rss/ai-artificial-intelligence/index.xml" data-rss-cat="ai" data-rss-label="The Verge AI" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                    <img src="https://www.google.com/s2/favicons?domain=theverge.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=theverge.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
                     <span class="ltr-inline" lang="en">The Verge AI</span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
                   </button>
                   <button type="button" data-feed-key="venturebeat" data-rss-url="https://venturebeat.com/category/ai/feed/" data-rss-cat="ai" data-rss-label="VentureBeat AI" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                    <img src="https://www.google.com/s2/favicons?domain=venturebeat.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=venturebeat.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
                     <span class="ltr-inline" lang="en">VentureBeat AI</span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
                   </button>
                   <button type="button" data-feed-key="mittech" data-rss-url="https://www.technologyreview.com/topic/artificial-intelligence/feed" data-rss-cat="ai" data-rss-label="MIT Tech Review" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                    <img src="https://www.google.com/s2/favicons?domain=technologyreview.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=technologyreview.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
                     <span class="ltr-inline" lang="en">MIT Tech Review</span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
                   </button>
                   <button type="button" data-feed-key="arstechnica" data-rss-url="https://feeds.arstechnica.com/arstechnica/technology-lab" data-rss-cat="ai" data-rss-label="Ars Technica AI" class="rss-preset-btn ios-press inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200">
-                    <img src="https://www.google.com/s2/favicons?domain=arstechnica.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
+                    <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=arstechnica.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px]" onerror="this.style.display='none'" />
                     <span class="ltr-inline" lang="en">Ars Technica AI</span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60"></span>
                   </button>
@@ -5757,7 +5730,7 @@
         const bgCls = coin.fallbackBg || 'bg-sky-500/80';
         const stockPadCls = stockDomain ? 'bg-white p-[3px] shadow-sm' : '';
         const onErr = "const q=JSON.parse(this.dataset.fallbacks||'[]');if(q.length){this.src=q.shift();this.dataset.fallbacks=JSON.stringify(q);}else{this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.classList.remove('hidden');}";
-        return `<img src="${escapeHtml(firstUrl)}" alt="${escapeHtml(coin.symbol)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-contain rounded-full ${stockPadCls} ${extraCls}" data-fallbacks="${restJson}" onerror="${escapeHtml(onErr)}" /><span class="hidden w-full h-full ${bgCls} flex items-center justify-center rounded-full text-white">${escapeHtml(letter)}</span>`;
+        return `<img decoding="async" src="${escapeHtml(firstUrl)}" alt="${escapeHtml(coin.symbol)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-contain rounded-full ${stockPadCls} ${extraCls}" data-fallbacks="${restJson}" onerror="${escapeHtml(onErr)}" /><span class="hidden w-full h-full ${bgCls} flex items-center justify-center rounded-full text-white">${escapeHtml(letter)}</span>`;
       }
 
       async function ensureCryptoMetaCache(force = false) {
@@ -6038,7 +6011,7 @@
                 const capSym = (c.symbol === 'GRAM' ? 'ton' : c.symbol).toLowerCase();
                 const capFallback = `https://assets.coincap.io/assets/icons/${capSym}@2x.png`;
                 const primaryImg = c.image || capFallback;
-                const iconHtml = `<img src="${escapeHtml(primaryImg)}" alt="${escapeHtml(c.symbol)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-contain rounded-full" data-fb="${escapeHtml(capFallback)}" onerror="if(!this.dataset.triedFb){this.dataset.triedFb='1';this.src=this.dataset.fb;}else{this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.classList.remove('hidden');}" /><span class="hidden w-full h-full ${c.fallbackBg} flex items-center justify-center rounded-full">${escapeHtml(fallbackLetter)}</span>`;
+                const iconHtml = `<img decoding="async" src="${escapeHtml(primaryImg)}" alt="${escapeHtml(c.symbol)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-contain rounded-full" data-fb="${escapeHtml(capFallback)}" onerror="if(!this.dataset.triedFb){this.dataset.triedFb='1';this.src=this.dataset.fb;}else{this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.classList.remove('hidden');}" /><span class="hidden w-full h-full ${c.fallbackBg} flex items-center justify-center rounded-full">${escapeHtml(fallbackLetter)}</span>`;
                 return `
                   <div class="watchlist-card ios-press flex items-center justify-between gap-1.5" role="button" tabindex="0" data-wl-id="${escapeHtml(c.id)}" dir="ltr" lang="en">
                     <div class="min-w-0 flex flex-col justify-between">
@@ -7897,36 +7870,126 @@
         return null;
       }
 
-      function renderFeed() {
-        const list = getFilteredItems();
+      const FEED_PAGE_SIZE = 10;
+      let _feedRenderedCount = FEED_PAGE_SIZE;
+      let _feedFullList = [];
+      let _feedFilterKey = '';
+      let _feedObserver = null;
+      let _cardGlassObserver = null;
 
+      function detachCardGlassObserver() {
+        if (_cardGlassObserver) {
+          try { _cardGlassObserver.disconnect(); } catch (e) {}
+          _cardGlassObserver = null;
+        }
+      }
 
-        if (list.length === 0) {
-          feedContainer.innerHTML = `
-            <div class="glass-surface rounded-3xl p-8 text-center space-y-3">
-              <div class="w-12 h-12 rounded-2xl bg-white/[0.07] border border-white/10 mx-auto flex items-center justify-center text-slate-400">
-                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2" />
-                </svg>
-              </div>
-              <h3 class="text-sm font-bold text-white">${state.onlyBookmarks ? 'هنوز خبری نشان نکرده‌اید' : 'موردی با این فیلتر پیدا نشد'}</h3>
-              <p class="text-xs text-slate-400 leading-relaxed max-w-xs mx-auto">
-                ${state.onlyBookmarks
-                  ? 'روی آیکون نشانک هر کارت بزنید تا تحلیل‌های مهم برای مطالعه بعدی اینجا ذخیره شوند.'
-                  : 'عبارت جستجو را تغییر دهید، فیلتر را روی «همه» بگذارید یا از بخش «تنظیمات» خبر جدید اضافه کنید.'}
-              </p>
-              <div class="pt-1 flex justify-center gap-2">
-                ${state.onlyBookmarks
-                  ? `<button type="button" id="emptyBackToFeedBtn" class="ios-press px-4 py-2 rounded-xl bg-sky-500/20 border border-sky-400/35 text-sky-200 text-xs font-bold">بازگشت به فید</button>`
-                  : `<button type="button" id="emptyClearFilterBtn" class="ios-press px-4 py-2 rounded-xl bg-white/10 border border-white/15 text-slate-200 text-xs font-bold">پاک کردن فیلترها</button>`
-                }
-              </div>
-            </div>
-          `;
+      function observeCardsForGlass(scopeEl) {
+        if (!scopeEl || !('IntersectionObserver' in window)) return;
+        if (!_cardGlassObserver) {
+          _cardGlassObserver = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+              entry.target.classList.toggle('card-inview-glass', entry.isIntersecting);
+            }
+          }, { rootMargin: '250px 0px', threshold: 0 });
+        }
+        scopeEl.querySelectorAll('article.glass-surface[data-card-id]:not([data-glass-observed="1"])').forEach(card => {
+          card.setAttribute('data-glass-observed', '1');
+          _cardGlassObserver.observe(card);
+        });
+      }
+
+      function getCurrentFeedFilterKey() {
+        return JSON.stringify([
+          state.activeTab || '',
+          state.activeFilter || '',
+          state.activeSource || 'all',
+          state.analystGroup || 'all',
+          state.activeOnchainMetric || 'all',
+          Boolean(state.onlyBookmarks),
+          (state.searchQuery || '').trim().toLowerCase(),
+          typeof _showFilteredAnalystNoise !== 'undefined' ? Boolean(_showFilteredAnalystNoise) : false
+        ]);
+      }
+
+      function detachFeedObserver() {
+        if (_feedObserver) {
+          try { _feedObserver.disconnect(); } catch (e) {}
+          _feedObserver = null;
+        }
+        detachCardGlassObserver();
+      }
+
+      function updateFeedSentinel(totalCount) {
+        let sentinel = document.getElementById('feedLoadMoreSentinel');
+        const remaining = Math.max(0, totalCount - _feedRenderedCount);
+        if (remaining <= 0) {
+          detachFeedObserver();
+          if (sentinel) sentinel.remove();
           return;
         }
+        const nextCount = Math.min(FEED_PAGE_SIZE, remaining);
+        const btnLabel = `نمایش ${toPersianDigits(nextCount)} خبر بیشتر`;
+        if (!sentinel) {
+          sentinel = document.createElement('div');
+          sentinel.id = 'feedLoadMoreSentinel';
+          sentinel.className = 'pt-2 pb-1 flex justify-center';
+          sentinel.innerHTML = `<button type="button" id="feedLoadMoreBtn" class="ios-press mf-glass-pill px-4 py-2 rounded-full text-[11.5px] font-medium whitespace-nowrap">${btnLabel}</button>`;
+          feedContainer.appendChild(sentinel);
+          const btn = sentinel.querySelector('#feedLoadMoreBtn');
+          if (btn) btn.addEventListener('click', () => appendNextFeedBatch());
+        } else {
+          const btn = sentinel.querySelector('#feedLoadMoreBtn');
+          if (btn) btn.textContent = btnLabel;
+        }
 
-        feedContainer.innerHTML = list.map(item => {
+        if (!_feedObserver && 'IntersectionObserver' in window) {
+          _feedObserver = new IntersectionObserver((entries) => {
+            if (entries.some(e => e.isIntersecting)) {
+              appendNextFeedBatch();
+            }
+          }, { rootMargin: '600px 0px', threshold: 0 });
+          _feedObserver.observe(sentinel);
+        }
+      }
+
+      function bindCardMediaErrors(scopeEl) {
+        if (!scopeEl) return;
+        scopeEl.querySelectorAll('.card-media-img:not([data-err-bound="1"])').forEach(img => {
+          img.setAttribute('data-err-bound', '1');
+          img.addEventListener('error', () => {
+            const wrap = img.closest('.card-media-wrap');
+            if (wrap) wrap.classList.add('hidden');
+          }, { once: true });
+        });
+      }
+
+      function appendNextFeedBatch() {
+        if (!_feedFullList || _feedRenderedCount >= _feedFullList.length) {
+          updateFeedSentinel(_feedFullList ? _feedFullList.length : 0);
+          return;
+        }
+        const nextSlice = _feedFullList.slice(_feedRenderedCount, _feedRenderedCount + FEED_PAGE_SIZE);
+        if (!nextSlice.length) {
+          updateFeedSentinel(_feedFullList.length);
+          return;
+        }
+        const html = nextSlice.map(renderFeedCardHtml).join('');
+        const sentinel = document.getElementById('feedLoadMoreSentinel');
+        if (sentinel) {
+          sentinel.insertAdjacentHTML('beforebegin', html);
+        } else {
+          feedContainer.insertAdjacentHTML('beforeend', html);
+        }
+        _feedRenderedCount += nextSlice.length;
+        bindCardMediaErrors(feedContainer);
+        observeCardsForGlass(feedContainer);
+        hydrateTweetEmbeds(feedContainer);
+        updateFeedSentinel(_feedFullList.length);
+      }
+
+      function renderFeedCardHtml(item) {
+
           const isBookmarked = state.bookmarks.has(item.id);
           const isExpanded = state.expandedIds.has(item.id);
           const hasOriginal = Boolean(item.originalTitle);
@@ -7952,7 +8015,7 @@
                 <div class="flex items-center gap-2.5 min-w-0">
                   <div class="relative w-8 h-8 rounded-full bg-gradient-to-br ${avatar.grad} text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 shadow-sm border border-white/30 overflow-hidden ltr-inline" lang="en" style="color:#ffffff !important;">
                     <span>${escapeHtml(avatar.initials)}</span>
-                    ${sourceAvatarObj ? `<img src="${escapeHtml(sourceAvatarObj.url)}" alt="" loading="lazy" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full rounded-full ${sourceAvatarObj.isFavicon ? 'object-contain p-[3px] bg-white' : 'object-cover'}" onerror="this.remove()" />` : ''}
+                    ${sourceAvatarObj ? `<img decoding="async" src="${escapeHtml(sourceAvatarObj.url)}" alt="" loading="lazy" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full rounded-full ${sourceAvatarObj.isFavicon ? 'object-contain p-[3px] bg-white' : 'object-cover'}" onerror="this.remove()" />` : ''}
                   </div>
                   <div class="min-w-0 leading-tight">
                     <div class="text-xs font-bold text-slate-200 truncate inline-flex items-center gap-1.5 max-w-full">${isTwitterSourceName(item.source, item) ? renderXLogoBadge(15) : ''}<span class="${isTwitterSourceName(item.source, item) ? 'ltr-inline' : ''} truncate" ${isTwitterSourceName(item.source, item) ? 'lang="en"' : ''}>${isTwitterSourceName(item.source, item) ? escapeHtml(stripVisualAt(item.source || 'X')) : formatBidi(item.source || 'فید شخصی')}</span></div>
@@ -7984,7 +8047,7 @@
               <!-- Editorial News / Chart Image Preview -->
               ${sanitizeImageUrl(item.image) ? `
                 <div class="card-media-wrap mt-3 rounded-2xl overflow-hidden border border-white/15 bg-black/10 shadow-sm">
-                  <img src="${escapeHtml(sanitizeImageUrl(item.image))}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" class="card-media-img w-full max-h-64 object-cover block" />
+                  <img decoding="async" src="${escapeHtml(sanitizeImageUrl(item.image))}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" class="card-media-img w-full max-h-64 object-cover block" />
                 </div>
               ` : ''}
 
@@ -8244,16 +8307,51 @@
               </div>
             </article>
           `;
-        }).join('');
+      }
 
-        feedContainer.querySelectorAll('.card-media-img').forEach(img => {
-          img.addEventListener('error', () => {
-            const wrap = img.closest('.card-media-wrap');
-            if (wrap) wrap.classList.add('hidden');
-          }, { once: true });
-        });
+      function renderFeed() {
+        const list = getFilteredItems();
+        const nextKey = getCurrentFeedFilterKey();
+        if (nextKey !== _feedFilterKey) {
+          _feedFilterKey = nextKey;
+          _feedRenderedCount = FEED_PAGE_SIZE;
+        }
+        _feedFullList = list;
+        detachFeedObserver();
 
+        if (list.length === 0) {
+
+          feedContainer.innerHTML = `
+            <div class="glass-surface rounded-3xl p-8 text-center space-y-3">
+              <div class="w-12 h-12 rounded-2xl bg-white/[0.07] border border-white/10 mx-auto flex items-center justify-center text-slate-400">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2" />
+                </svg>
+              </div>
+              <h3 class="text-sm font-bold text-white">${state.onlyBookmarks ? 'هنوز خبری نشان نکرده‌اید' : 'موردی با این فیلتر پیدا نشد'}</h3>
+              <p class="text-xs text-slate-400 leading-relaxed max-w-xs mx-auto">
+                ${state.onlyBookmarks
+                  ? 'روی آیکون نشانک هر کارت بزنید تا تحلیل‌های مهم برای مطالعه بعدی اینجا ذخیره شوند.'
+                  : 'عبارت جستجو را تغییر دهید، فیلتر را روی «همه» بگذارید یا از بخش «تنظیمات» خبر جدید اضافه کنید.'}
+              </p>
+              <div class="pt-1 flex justify-center gap-2">
+                ${state.onlyBookmarks
+                  ? `<button type="button" id="emptyBackToFeedBtn" class="ios-press px-4 py-2 rounded-xl bg-sky-500/20 border border-sky-400/35 text-sky-200 text-xs font-bold">بازگشت به فید</button>`
+                  : `<button type="button" id="emptyClearFilterBtn" class="ios-press px-4 py-2 rounded-xl bg-white/10 border border-white/15 text-slate-200 text-xs font-bold">پاک کردن فیلترها</button>`
+                }
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        _feedRenderedCount = Math.min(Math.max(_feedRenderedCount, FEED_PAGE_SIZE), list.length);
+        const initialSlice = list.slice(0, _feedRenderedCount);
+        feedContainer.innerHTML = initialSlice.map(renderFeedCardHtml).join('');
+        bindCardMediaErrors(feedContainer);
+        observeCardsForGlass(feedContainer);
         hydrateTweetEmbeds(feedContainer);
+        updateFeedSentinel(list.length);
       }
 
       function renderSheetUI() {
@@ -10341,7 +10439,7 @@
         const photosHtml = twData.photos && twData.photos.length > 0 ? `
           <div class="mt-2.5 grid ${twData.photos.length === 1 ? 'grid-cols-1' : 'grid-cols-2'} gap-1.5 rounded-2xl overflow-hidden border border-white/15 bg-black/10">
             ${twData.photos.map(src => `
-              <img src="${escapeHtml(src)}" alt="${escapeHtml(twData.handle)}" loading="lazy" referrerpolicy="no-referrer" class="native-tw-img w-full ${twData.photos.length === 1 ? 'max-h-72' : 'h-36'} object-cover block" />
+              <img decoding="async" src="${escapeHtml(src)}" alt="${escapeHtml(twData.handle)}" loading="lazy" referrerpolicy="no-referrer" class="native-tw-img w-full ${twData.photos.length === 1 ? 'max-h-72' : 'h-36'} object-cover block" />
             `).join('')}
           </div>
         ` : '';
@@ -10351,7 +10449,7 @@
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
                 ${twData.avatar
-                  ? `<img src="${escapeHtml(twData.avatar)}" alt="${escapeHtml(twData.name)}" loading="lazy" referrerpolicy="no-referrer" class="native-tw-avatar w-8 h-8 rounded-full object-cover shrink-0 border border-white/25 shadow-sm" />`
+                  ? `<img decoding="async" src="${escapeHtml(twData.avatar)}" alt="${escapeHtml(twData.name)}" loading="lazy" referrerpolicy="no-referrer" class="native-tw-avatar w-8 h-8 rounded-full object-cover shrink-0 border border-white/25 shadow-sm" />`
                   : `<span class="w-8 h-8 rounded-full bg-gradient-to-br ${av.grad} text-white text-[10px] font-extrabold flex items-center justify-center shrink-0 border border-white/25 ltr-inline" style="color:#ffffff !important;">${escapeHtml(av.initials)}</span>`
                 }
                 <div class="min-w-0 leading-tight">
