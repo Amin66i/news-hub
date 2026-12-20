@@ -1981,6 +1981,21 @@
       background: rgba(15, 23, 42, 0.24) !important;
     }
 
+
+    /* Full-height comfortable Settings sheet on iPhone / mobile */
+    @media (max-width: 767px) {
+      #manageModal {
+        padding-top: max(env(safe-area-inset-top, 0px), 10px) !important;
+      }
+      #manageDrawer {
+        height: calc(100vh - max(env(safe-area-inset-top, 0px), 10px)) !important;
+        height: calc(100dvh - max(env(safe-area-inset-top, 0px), 10px)) !important;
+        max-height: calc(100vh - max(env(safe-area-inset-top, 0px), 10px)) !important;
+        max-height: calc(100dvh - max(env(safe-area-inset-top, 0px), 10px)) !important;
+        border-top-left-radius: 26px !important;
+        border-top-right-radius: 26px !important;
+      }
+    }
     /* Dark Mode: Refined Obsidian Liquid Glass */
     #manageDrawer {
       background:
@@ -2387,6 +2402,100 @@
       background: #34d399;
       opacity: 1;
     }
+
+    /* Minimalist spring-eased sliding segmented switcher inside اتصال سرور */
+    #manageDrawer .mf-slide-seg {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 3px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
+    }
+    html[data-theme="light"] #manageDrawer .mf-slide-seg {
+      background: rgba(15, 23, 42, 0.055);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    #manageDrawer .mf-slide-thumb {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      right: 3px;
+      width: calc(50% - 3px);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.17);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transform: translateX(0%);
+      transition: transform 0.34s cubic-bezier(0.32, 1.24, 0.44, 1);
+      pointer-events: none;
+    }
+    html[data-theme="light"] #manageDrawer .mf-slide-thumb {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff;
+    }
+    #manageDrawer .mf-slide-seg.is-personal .mf-slide-thumb {
+      transform: translateX(-100%);
+    }
+    #manageDrawer .mf-slide-btn {
+      position: relative;
+      z-index: 1;
+      height: 32px;
+      border: none;
+      background: transparent !important;
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      cursor: pointer;
+      transition: color 0.22s ease;
+    }
+    html[data-theme="light"] #manageDrawer .mf-slide-btn {
+      color: #64748b;
+    }
+    #manageDrawer .mf-slide-btn.is-active {
+      color: #ffffff;
+      font-weight: 800;
+    }
+    html[data-theme="light"] #manageDrawer .mf-slide-btn.is-active {
+      color: #0f172a;
+      font-weight: 800;
+    }
+
+    /* Smooth CSS height/opacity/translate conditional panels */
+    #manageDrawer .mf-cond-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    #manageDrawer .mf-cond-panel.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    #manageDrawer .mf-cond-panel > .mf-cond-inner {
+      overflow: hidden;
+    }
+
+    /* Compact 42x25 iOS switch sizing */
+    #manageDrawer .mf-ios-switch {
+      width: 42px;
+      height: 25px;
+    }
+    #manageDrawer .mf-ios-slider::before {
+      width: 19px;
+      height: 19px;
+    }
+    #manageDrawer .mf-ios-switch input:checked + .mf-ios-slider::before {
+      transform: translateX(17px);
+    }
   </style>
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
@@ -2580,12 +2689,12 @@
     <div id="manageDrawer" class="sheet-drawer glass-sheet w-full max-w-xl rounded-t-[32px] max-h-[89vh] flex flex-col overflow-hidden">
       <div id="manageDragZone" class="wl-drag-zone shrink-0">
         <!-- Drag Handle -->
-        <div class="pt-3 pb-1 flex justify-center shrink-0">
-          <div class="mf-drag-handle w-11 h-1.5 rounded-full"></div>
+        <div class="pt-2 pb-0.5 flex justify-center shrink-0">
+          <div class="mf-drag-handle w-10 h-1 rounded-full"></div>
         </div>
 
         <!-- Drawer Header -->
-        <div class="mf-set-header px-5 py-3 flex items-center justify-between gap-3 shrink-0">
+        <div class="mf-set-header px-5 py-2 flex items-center justify-between gap-3 shrink-0">
           <div class="min-w-0">
             <h3 class="mf-title text-[17px] font-extrabold tracking-tight">تنظیمات</h3>
             <p class="mf-sub text-[11px] font-medium mt-0.5 truncate">اعلان‌های خبری، اتصال هوشمند سرور و مدیریت فیدها</p>
@@ -2595,8 +2704,8 @@
       </div>
 
       <!-- Sunset Liquid Glass Segmented Control -->
-      <div class="px-5 pt-3.5 pb-2 shrink-0">
-        <div class="mf-seg-track grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl">
+      <div class="px-5 pt-2 pb-1.5 shrink-0">
+        <div class="mf-seg-track grid grid-cols-2 gap-1 p-1 rounded-2xl">
           <button type="button" data-sheet-tab="rss" class="sheet-tab-btn mf-seg-active py-2.5 rounded-xl text-xs font-extrabold transition-all">عمومی و اعلان‌ها</button>
           <button type="button" data-sheet-tab="add" class="sheet-tab-btn py-2.5 rounded-xl text-xs font-bold transition-all">افزودن / JSON</button>
         </div>
@@ -2618,11 +2727,11 @@
                   </svg>
                 </div>
                 <div class="min-w-0">
-                  <div class="mf-title text-[13.5px] font-extrabold leading-tight">اعلان‌های خبری (Web Push)</div>
-                  <div class="mf-sub text-[10.5px] font-medium mt-0.5 leading-snug">دریافت فوری خبرهای مهم بازار روی <bdi dir="ltr">iOS 16.4+</bdi></div>
+                  <div class="mf-title text-[14.5px] font-semibold leading-tight truncate">اعلان‌های خبری</div>
+                  <div class="mf-sub text-[10.5px] font-medium mt-0.5 truncate">دریافت فوری روی <bdi dir="ltr">iOS 16.4+</bdi></div>
                 </div>
               </div>
-              <span id="myfeedPushBadge" class="text-[10px] font-extrabold px-2.5 py-1 rounded-full mf-pill-neutral shrink-0 whitespace-nowrap">آماده فعال‌سازی</span>
+              <span id="myfeedPushBadge" class="text-[9.5px] font-bold px-2 py-0.5 rounded-full mf-pill-neutral shrink-0 whitespace-nowrap">آماده فعال‌سازی</span>
             </div>
 
             <div class="grid grid-cols-[1.35fr_1fr] gap-2">
@@ -2668,7 +2777,7 @@
             </div>
           </div>
 
-          <!-- 2) CARD: اتصال سرور (Cloudflare Worker) -->
+          <!-- 2) CARD: اتصال سرور (Unified Conditional) -->
           <div class="mf-set-card p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5 min-w-0">
@@ -2678,44 +2787,75 @@
                   </svg>
                 </div>
                 <div class="min-w-0">
-                  <div class="mf-title text-[13px] font-extrabold leading-tight">اتصال سرور (Cloudflare Worker)</div>
-                  <div class="mf-sub text-[10px] font-medium mt-0.5">ترجمه هوشمند و ارسال اعلان در پس‌زمینه</div>
+                  <div class="mf-title text-[14.5px] font-semibold leading-tight">اتصال سرور</div>
+                  <div class="mf-sub text-[10.5px] font-medium mt-0.5">مسیر ترجمه و اعلان</div>
                 </div>
               </div>
-              <span id="myfeedWorkerBadge" class="text-[9.5px] font-extrabold px-2.5 py-0.5 rounded-full mf-pill-neutral shrink-0 whitespace-nowrap">کلید شخصی</span>
+              <span id="myfeedWorkerBadge" class="text-[9.5px] font-bold px-2.5 py-0.5 rounded-full mf-pill-neutral shrink-0 whitespace-nowrap">Worker</span>
             </div>
 
-            <div class="mf-seg-track grid grid-cols-2 gap-1.5 p-1 rounded-xl">
-              <button type="button" id="aiModeWorkerBtn" class="mf-mode-pill ios-press h-8 rounded-lg text-[11px] font-bold transition-all">اشتراکی Worker</button>
-              <button type="button" id="aiModePersonalBtn" class="mf-mode-pill mf-mode-active ios-press h-8 rounded-lg text-[11px] font-bold transition-all">کلید شخصی Gemini</button>
+            <div id="myfeedServerModeSeg" class="mf-slide-seg">
+              <div class="mf-slide-thumb" aria-hidden="true"></div>
+              <button type="button" id="aiModeWorkerBtn" class="mf-slide-btn is-active">سرور اشتراکی (Worker)</button>
+              <button type="button" id="aiModePersonalBtn" class="mf-slide-btn">کلید شخصی Gemini</button>
             </div>
 
-            <div id="myfeedWorkerFields" class="space-y-2">
-              <input id="myfeedWorkerUrlInput" type="url" dir="ltr" autocomplete="off" placeholder="https://myfeed-worker.<subdomain>.workers.dev" class="w-full h-10 px-3 text-[11.5px]" />
-              <div class="relative flex items-center">
-                <input id="myfeedWorkerTokenInput" type="password" dir="ltr" autocomplete="off" placeholder="توکن دعوت اختیاری (در صورت تنظیم روی Worker)" class="w-full h-10 pl-10 pr-3 text-[11.5px]" />
-                <button id="toggleWorkerTokenVisBtn" type="button" aria-label="نمایش یا مخفی کردن توکن" class="ios-press absolute left-2 w-7 h-7 rounded-lg flex items-center justify-center mf-sub hover:opacity-100">
-                  <svg id="workerTokenEyeIcon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                  </svg>
+            <!-- Panel A: Worker Mode -->
+            <div id="myfeedWorkerFields" class="mf-cond-panel is-open">
+              <div class="mf-cond-inner space-y-2.5 pt-0.5">
+                <div>
+                  <input id="myfeedWorkerUrlInput" type="url" dir="ltr" autocomplete="off" placeholder="https://myfeed-api.aminmhr87.workers.dev" class="w-full h-10 px-3 text-[12.5px]" />
+                </div>
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between px-0.5">
+                    <label for="myfeedWorkerTokenInput" class="mf-label text-[11px] font-semibold">رمز دسترسی</label>
+                    <span class="mf-sub text-[9.5px] font-medium">اختیاری</span>
+                  </div>
+                  <div class="relative flex items-center">
+                    <input id="myfeedWorkerTokenInput" type="password" dir="ltr" autocomplete="off" placeholder="در صورت تنظیم روی سرور" class="w-full h-10 pl-10 pr-3 text-[12px]" />
+                    <button id="toggleWorkerTokenVisBtn" type="button" aria-label="نمایش یا مخفی کردن رمز دسترسی" class="ios-press absolute left-2 w-7 h-7 rounded-lg flex items-center justify-center mf-sub hover:opacity-100">
+                      <svg id="workerTokenEyeIcon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button id="saveWorkerCfgBtn" type="button" class="mf-btn-sunset ios-press h-9 rounded-xl text-[11.5px] font-extrabold">ذخیره تنظیمات</button>
+                  <button id="testWorkerHealthBtn" type="button" class="mf-btn-glass ios-press h-9 rounded-xl text-[11.5px] font-bold">تست سلامت</button>
+                </div>
+                <div id="myfeedWorkerStatus" class="text-[10.5px] font-medium mf-sub truncate px-0.5">مدیریت کلید و اعلان از سرور</div>
+              </div>
+            </div>
+
+            <!-- Panel B: Personal Gemini Key Mode -->
+            <div id="myfeedPersonalFields" class="mf-cond-panel">
+              <div class="mf-cond-inner space-y-2.5 pt-0.5">
+                <div class="flex items-center justify-between px-0.5">
+                  <label for="geminiApiKeyInput" class="mf-label text-[11px] font-semibold">کلید <bdi dir="ltr">Gemini API</bdi></label>
+                  <span id="geminiKeyStatusBadge" class="text-[9.5px] font-bold px-2 py-0.5 rounded-full mf-pill-neutral">غیرفعال</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <input id="geminiApiKeyInput" type="password" dir="ltr" autocomplete="off" placeholder="AIzaSy..." class="flex-1 min-w-0 h-10 px-3 text-[12.5px]" />
+                  <button id="saveGeminiKeyBtn" type="button" class="mf-btn-sunset ios-press h-10 px-3.5 rounded-xl text-[11.5px] font-extrabold shrink-0">ذخیره</button>
+                  <button id="clearGeminiKeyBtn" type="button" class="ios-press h-10 px-2.5 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-300 text-[11px] font-bold shrink-0">حذف</button>
+                </div>
+                <button id="testGeminiKeyBtn" type="button" class="mf-btn-glass ios-press w-full h-9 px-3 rounded-xl text-[11.5px] font-bold inline-flex items-center justify-center gap-1.5">
+                  <span id="testGeminiSpinner" class="hidden w-3 h-3 border-2 border-slate-400/30 border-t-current rounded-full animate-spin"></span>
+                  <span>تست اتصال <bdi dir="ltr">Gemini</bdi></span>
                 </button>
+                <div id="geminiTestResult" class="text-[10.5px] font-medium mf-sub truncate px-0.5">بدون اعلان پس‌زمینه • ذخیره فقط روی گوشی</div>
               </div>
-              <div class="grid grid-cols-2 gap-2">
-                <button id="saveWorkerCfgBtn" type="button" class="mf-btn-sunset ios-press h-9 rounded-xl text-[11.5px] font-extrabold">ذخیره تنظیمات</button>
-                <button id="testWorkerHealthBtn" type="button" class="mf-btn-glass ios-press h-9 rounded-xl text-[11.5px] font-bold">تست سلامت</button>
-              </div>
-              <div id="myfeedWorkerStatus" class="text-[10.5px] font-semibold mf-sub leading-snug"></div>
             </div>
           </div>
 
-          <!-- 3) CARD: هوش مصنوعی و فیلتر ضدنویز -->
-          <div class="mf-set-card p-4 space-y-3">
-            <label class="flex items-center justify-between gap-3 cursor-pointer select-none">
-              <div class="min-w-0">
-                <div class="mf-title text-[12px] font-extrabold">ترجمه حرفه‌ای خودکار با Gemini AI</div>
-                <div class="mf-sub text-[10px] mt-0.5">لحن روان فارسی • حفظ کامل اسامی برندها و نمادها</div>
-              </div>
+          <!-- 3) CARD: ترجمه و پالایش (Hidden — both always ON by default) -->
+          <div class="hidden" aria-hidden="true">
+            <div class="mf-title text-[14.5px] font-semibold leading-tight">ترجمه و پالایش</div>
+
+            <label class="flex items-center justify-between gap-3 cursor-pointer select-none pt-0.5">
+              <span class="mf-label text-[13px] font-medium truncate">ترجمه حرفه‌ای خودکار با <bdi dir="ltr">Gemini AI</bdi></span>
               <span class="mf-ios-switch">
                 <input id="rssAutoTranslateToggle" type="checkbox" checked />
                 <span class="mf-ios-slider"></span>
@@ -2723,34 +2863,12 @@
             </label>
 
             <label class="mf-set-divider pt-3 flex items-center justify-between gap-3 cursor-pointer select-none">
-              <div class="min-w-0">
-                <div class="mf-title text-[12px] font-extrabold">فیلتر خودکار توییت‌های غیرمرتبط</div>
-                <div class="mf-sub text-[10px] mt-0.5">حذف بی‌صدای توییت‌های شخصی، تعطیلات و GM/GN از تب تحلیل</div>
-              </div>
+              <span class="mf-label text-[13px] font-medium truncate">فیلتر خودکار توییت‌های غیرمرتبط</span>
               <span class="mf-ios-switch">
                 <input id="filterAnalystNoiseToggle" type="checkbox" checked />
                 <span class="mf-ios-slider"></span>
               </span>
             </label>
-
-            <div class="mf-set-divider pt-3 space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <label for="geminiApiKeyInput" class="mf-label text-[11px] font-bold">کلید Gemini API (حالت شخصی)</label>
-                <span id="geminiKeyStatusBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full mf-pill-neutral">غیرفعال</span>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <input id="geminiApiKeyInput" type="password" dir="ltr" autocomplete="off" placeholder="AIzaSy..." class="flex-1 min-w-0 h-9 px-3 text-xs" />
-                <button id="saveGeminiKeyBtn" type="button" class="mf-btn-sunset ios-press h-9 px-3 rounded-xl text-[11px] font-bold shrink-0">ذخیره</button>
-                <button id="clearGeminiKeyBtn" type="button" class="ios-press h-9 px-2.5 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-300 text-[11px] font-bold shrink-0">حذف</button>
-              </div>
-              <div class="flex items-center justify-between gap-2">
-                <button id="testGeminiKeyBtn" type="button" class="mf-btn-glass ios-press h-8 px-3 rounded-xl text-[11px] font-bold inline-flex items-center gap-1.5 shrink-0">
-                  <span id="testGeminiSpinner" class="hidden w-3 h-3 border-2 border-slate-400/30 border-t-current rounded-full animate-spin"></span>
-                  <span>تست اتصال Gemini</span>
-                </button>
-                <span id="geminiTestResult" class="text-[10px] mf-sub truncate"></span>
-              </div>
-            </div>
           </div>
 
           <!-- 4) CARD: فید زنده RSS -->
@@ -6702,7 +6820,7 @@
       }
 
       const STORAGE_KEY_FILTER_NOISE = 'persian_news_hub_filter_analyst_noise_v1';
-      let _filterAnalystNoiseEnabled = safeGetStorage(STORAGE_KEY_FILTER_NOISE, true) !== false;
+      let _filterAnalystNoiseEnabled = true; safeSetStorage(STORAGE_KEY_FILTER_NOISE, true);
       let _showFilteredAnalystNoise = false;
       let _lastFilteredNoiseCount = 0;
 
@@ -10201,7 +10319,7 @@
       }
 
       const savedAutoTranslate = safeGetStorage(STORAGE_KEY_RSS_TRANSLATE, true);
-      rssAutoTranslateToggle.checked = savedAutoTranslate !== false;
+      rssAutoTranslateToggle.checked = true; safeSetStorage(STORAGE_KEY_RSS_TRANSLATE, true);
       rssAutoTranslateToggle.addEventListener('change', () => {
         safeSetStorage(STORAGE_KEY_RSS_TRANSLATE, rssAutoTranslateToggle.checked);
       });
@@ -10264,17 +10382,25 @@
         function syncModeButtons() {
           const cfg = getMyFeedWorkerConfig();
           const isWorker = cfg.mode === 'worker';
+          const segEl = document.getElementById('myfeedServerModeSeg');
+          const workerPanelEl = document.getElementById('myfeedWorkerFields');
+          const personalPanelEl = document.getElementById('myfeedPersonalFields');
+          if (segEl) segEl.classList.toggle('is-personal', !isWorker);
           if (aiModeWorkerBtn) {
-            aiModeWorkerBtn.className = 'mf-mode-pill ios-press h-8 rounded-lg text-[11px] font-bold transition-all' + (isWorker ? ' mf-mode-active' : '');
+            aiModeWorkerBtn.className = 'mf-slide-btn' + (isWorker ? ' is-active' : '');
+            aiModeWorkerBtn.setAttribute('aria-selected', isWorker ? 'true' : 'false');
           }
           if (aiModePersonalBtn) {
-            aiModePersonalBtn.className = 'mf-mode-pill ios-press h-8 rounded-lg text-[11px] font-bold transition-all' + (!isWorker ? ' mf-mode-active' : '');
+            aiModePersonalBtn.className = 'mf-slide-btn' + (!isWorker ? ' is-active' : '');
+            aiModePersonalBtn.setAttribute('aria-selected', !isWorker ? 'true' : 'false');
           }
+          if (workerPanelEl) workerPanelEl.classList.toggle('is-open', isWorker);
+          if (personalPanelEl) personalPanelEl.classList.toggle('is-open', !isWorker);
           if (workerBadgeEl) {
             workerBadgeEl.textContent = isWorker ? (cfg.url ? 'Worker فعال' : 'نیاز به آدرس') : 'کلید شخصی';
             workerBadgeEl.className = isWorker && cfg.url
-              ? 'text-[9.5px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 shrink-0 whitespace-nowrap'
-              : 'text-[9.5px] font-extrabold px-2.5 py-0.5 rounded-full mf-pill-neutral shrink-0 whitespace-nowrap';
+              ? 'text-[9.5px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 shrink-0 whitespace-nowrap'
+              : 'text-[9.5px] font-bold px-2.5 py-0.5 rounded-full mf-pill-neutral shrink-0 whitespace-nowrap';
           }
         }
 
@@ -10412,7 +10538,7 @@
           const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
           const supported = ('Notification' in window) && ('serviceWorker' in navigator) && ('PushManager' in window);
           if (!supported) {
-            pushBadgeEl.textContent = (isIos && !isStandalone) ? 'نیاز به افزودن به صفحه اصلی' : 'غیرقابل دسترس';
+            pushBadgeEl.textContent = (isIos && !isStandalone) ? 'نیاز به نصب' : 'غیرقابل دسترس';
             pushBadgeEl.className = 'text-[10px] font-extrabold px-2.5 py-1 rounded-full mf-pill-neutral shrink-0 whitespace-nowrap';
             if (isIos && !isStandalone) {
               pushStatusEl.innerHTML = 'در <bdi dir="ltr">Safari</bdi> عادی آیفون اعلان وب فعال نمی‌شود. از <bdi dir="ltr" class="font-semibold">Share → Add to Home Screen</bdi> استفاده کنید و <bdi dir="ltr" class="font-semibold">myFeed</bdi> را از صفحه اصلی باز کنید.'; pushStatusEl.className = 'text-[10.5px] font-semibold mf-sub leading-relaxed';
@@ -10457,12 +10583,14 @@
           }
           setStatus(workerStatusEl, 'در حال بررسی سلامت Worker...', 'info');
           try {
+            const _t0 = Date.now();
             const res = await fetchWithTimeout(`${urlVal}/api/health?t=${Date.now()}`, { method: 'GET', cache: 'no-store' }, 10000);
+            const _ms = Math.max(1, Date.now() - _t0);
             const data = await res.json().catch(() => null);
             if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || `HTTP ${res.status}`);
-            const keyMsg = data.hasGeminiKey ? 'کلید Gemini ✓' : 'بدون کلید Gemini ✗';
-            const vapidMsg = data.hasVapid ? 'VAPID ✓' : 'بدون VAPID ✗';
-            setStatus(workerStatusEl, `اتصال موفق! (${keyMsg} • ${vapidMsg})`, 'ok');
+            const keyMsg = data.hasGeminiKey ? 'Gemini ✓' : 'Gemini ✗';
+            const vapidMsg = data.hasVapid ? 'VAPID ✓' : 'VAPID ✗';
+            setStatus(workerStatusEl, `✓ متصل (${_ms}ms) • ${keyMsg} • ${vapidMsg}`, 'ok');
           } catch (err) {
             const rawMsg = String((err && err.message) || '');
             const friendly = /load failed|failed to fetch|network/i.test(rawMsg)
