@@ -3045,6 +3045,43 @@
       border-color: rgba(15, 23, 42, 0.08) !important;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
     }
+    /* Android Settings contrast fixes: primary CTAs (.mf-btn-sunset) & active push category pills (.mf-cat-pill.is-on) */
+    html.is-android #manageDrawer .mf-btn-sunset,
+    html.is-android #manageDrawer button.mf-btn-sunset {
+      background: #F1F5F9 !important;
+      color: #0F172A !important;
+      border: 1px solid #F1F5F9 !important;
+    }
+    html.is-android[data-theme="light"] #manageDrawer .mf-btn-sunset,
+    html.is-android[data-theme="light"] #manageDrawer button.mf-btn-sunset {
+      background: #111827 !important;
+      color: #FFFFFF !important;
+      border: 1px solid #111827 !important;
+    }
+    html.is-android #manageDrawer .mf-cat-pill.is-on,
+    html.is-android #manageDrawer button.mf-cat-pill.is-on {
+      background: rgba(16, 185, 129, 0.18) !important;
+      border: 1px solid rgba(16, 185, 129, 0.45) !important;
+      color: #F1F5F9 !important;
+    }
+    html.is-android[data-theme="light"] #manageDrawer .mf-cat-pill.is-on,
+    html.is-android[data-theme="light"] #manageDrawer button.mf-cat-pill.is-on {
+      background: rgba(16, 185, 129, 0.12) !important;
+      border: 1px solid rgba(16, 185, 129, 0.40) !important;
+      color: #0F172A !important;
+    }
+    html.is-android #manageDrawer .mf-cat-pill:not(.is-on),
+    html.is-android #manageDrawer button.mf-cat-pill:not(.is-on) {
+      background: #171A23 !important;
+      border: 1px solid rgba(255, 255, 255, 0.10) !important;
+      color: #CBD5E1 !important;
+    }
+    html.is-android[data-theme="light"] #manageDrawer .mf-cat-pill:not(.is-on),
+    html.is-android[data-theme="light"] #manageDrawer button.mf-cat-pill:not(.is-on) {
+      background: #FFFFFF !important;
+      border: 1px solid rgba(15, 23, 42, 0.12) !important;
+      color: #334155 !important;
+    }
   </style>
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
@@ -3278,7 +3315,7 @@
                 </div>
                 <div class="min-w-0">
                   <div class="mf-title text-[14.5px] font-semibold leading-tight truncate">اعلان‌های خبری</div>
-                  <div class="mf-sub text-[10.5px] font-medium mt-0.5 truncate">دریافت فوری روی <bdi dir="ltr">iOS 16.4+</bdi></div>
+                  <div id="myfeedPushSubtitle" class="mf-sub text-[10.5px] font-medium mt-0.5 truncate">دریافت فوری روی <bdi dir="ltr">iOS 16.4+</bdi></div>
                 </div>
               </div>
               <span id="myfeedPushBadge" class="text-[9.5px] font-bold px-2 py-0.5 rounded-full mf-pill-neutral shrink-0 whitespace-nowrap">آماده فعال‌سازی</span>
@@ -12741,6 +12778,113 @@ ${JSON.stringify(compactPayload)}`;
         if (trBtn) trBtn.disabled = isOn;
       }
 
+      // Quiet bounded background backoff retry queue for transient 503/timeout failures
+      const AUTO_TR_BACKOFF_DELAYS_MS = [5000, 12000, 25000];
+      let _autoTrBackoffTimerId = null;
+      let _autoTrBackoffRound = 0;
+      let _autoTrBackoffInFlight = false;
+
+      function isTransientGeminiError(msg) {
+        const s = String(msg || '');
+        if (!s) return false;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
+        // Never silently retry hard daily quota / 429 rate-limit blocks
+        if (/429|RESOURCE_EXHAUSTED|quota|daily/i.test(s)) return false;
+        return /\b503\b|UNAVAILABLE|overloaded|high demand|timeout|timed?\s*out|abort|temporar/i.test(s);
+      }
+
+      function clearAutoTrBackoffTimer() {
+        if (_autoTrBackoffTimerId !== null) {
+          clearTimeout(_autoTrBackoffTimerId);
+          _autoTrBackoffTimerId = null;
+        }
+      }
+
+      function resetAutoTrBackoff() {
+        clearAutoTrBackoffTimer();
+        _autoTrBackoffRound = 0;
+      }
+
+      function getPrioritizedUntranslatedCards(items = state.items) {
+        const visibleIds = new Set(
+          Array.from(document.querySelectorAll('#feedContainer article[data-card-id]'))
+            .map(el => el.getAttribute('data-card-id'))
+        );
+        return (Array.isArray(items) ? items : [])
+          .filter(it => it && it.id && !isLowQualityStubItem(it) && isCardUntranslatedEnglish(it))
+          .sort((a, b) => {
+            const va = visibleIds.has(String(a.id)) ? 0 : 1;
+            const vb = visibleIds.has(String(b.id)) ? 0 : 1;
+            if (va !== vb) return va - vb;
+            const pa = getTranslationTabPriority(a);
+            const pb = getTranslationTabPriority(b);
+            if (pa !== pb) return pa - pb;
+            const ba = a.sentiment === 'important' ? 0 : 1;
+            const bb = b.sentiment === 'important' ? 0 : 1;
+            if (ba !== bb) return ba - bb;
+            const ta = Date.parse(a.publishedAt || '') || 0;
+            const tb = Date.parse(b.publishedAt || '') || 0;
+            return tb - ta;
+          });
+      }
+
+      function scheduleAutoTrBackoffRetry(reasonErr) {
+        if (!isTransientGeminiError(reasonErr)) return;
+        if (_autoTrBackoffTimerId !== null) return;
+        if (_autoTrBackoffRound >= AUTO_TR_BACKOFF_DELAYS_MS.length) return;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+        if (typeof rssAutoTranslateToggle !== 'undefined' && rssAutoTranslateToggle && !rssAutoTranslateToggle.checked) return;
+        if (getPrioritizedUntranslatedCards(state.items).length === 0) {
+          resetAutoTrBackoff();
+          return;
+        }
+        const delayMs = AUTO_TR_BACKOFF_DELAYS_MS[_autoTrBackoffRound];
+        _autoTrBackoffRound++;
+        _autoTrBackoffTimerId = setTimeout(async () => {
+          _autoTrBackoffTimerId = null;
+          await runSilentAutoTranslatePass({ resetRounds: false });
+        }, delayMs);
+      }
+
+      async function runSilentAutoTranslatePass({ resetRounds = false } = {}) {
+        if (_isBatchTranslating || _autoTrBackoffInFlight) return;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+        if (typeof rssAutoTranslateToggle !== 'undefined' && rssAutoTranslateToggle && !rssAutoTranslateToggle.checked) return;
+        if (Date.now() < _geminiBackoffUntil) return;
+        const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { mode: 'personal', url: '' };
+        const isWorkerMode = wCfg.mode === 'worker' && Boolean(wCfg.url);
+        const apiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
+        if (!isWorkerMode && apiKey.length <= 8) return;
+
+        if (resetRounds) resetAutoTrBackoff();
+        const initialTargets = getPrioritizedUntranslatedCards(state.items);
+        if (initialTargets.length === 0) {
+          resetAutoTrBackoff();
+          return;
+        }
+        _autoTrBackoffInFlight = true;
+        try {
+          if (typeof hydrateTranslationsFromWorkerCache === 'function') {
+            await hydrateTranslationsFromWorkerCache(initialTargets);
+          }
+          const remaining = getPrioritizedUntranslatedCards(state.items);
+          if (remaining.length === 0) {
+            resetAutoTrBackoff();
+            return;
+          }
+          await batchTranslateCards(remaining, {
+            batchSize: 3,
+            maxItems: Infinity,
+            concurrency: 2,
+            silentErrors: true
+          });
+        } catch (_e) {
+          // Silent background pass never spams error toasts
+        } finally {
+          _autoTrBackoffInFlight = false;
+        }
+      }
+
       let _pendingPriorityTranslate = null;
       async function batchTranslateCards(targetCards, { batchSize = 3, maxItems = Infinity, concurrency = 2, silentErrors = false, onlyTab = '', allowRetranslate = false, onProgress = null, priorityQueueIfBusy = false } = {}) {
         if (_isBatchTranslating) {
@@ -12965,10 +13109,23 @@ ${JSON.stringify(compactPayload)}`;
           // 1 automatic gentle retry pass for transient failures (skips 429/quota/offline errors)
           const isHardBlock = stopRequested || /429|quota|rate|offline|network/i.test(lastErr) || (typeof navigator !== 'undefined' && navigator.onLine === false);
           if (!isHardBlock && Date.now() >= _geminiBackoffUntil) {
+            const retryVisibleIds = new Set(
+              Array.from(document.querySelectorAll('#feedContainer article[data-card-id]'))
+                .map(el => el.getAttribute('data-card-id'))
+            );
             const failedRetryList = Array.from(attemptedIds)
               .filter(id => !succeededIds.has(id))
               .map(id => state.items.find(it => it.id === id))
-              .filter(it => it && !isLowQualityStubItem(it) && isCardUntranslatedEnglish(it));
+              .filter(it => it && !isLowQualityStubItem(it) && isCardUntranslatedEnglish(it))
+              .sort((a, b) => {
+                const va = retryVisibleIds.has(String(a.id)) ? 0 : 1;
+                const vb = retryVisibleIds.has(String(b.id)) ? 0 : 1;
+                if (va !== vb) return va - vb;
+                const pa = getTranslationTabPriority(a);
+                const pb = getTranslationTabPriority(b);
+                if (pa !== pb) return pa - pb;
+                return (Date.parse(b.publishedAt || '') || 0) - (Date.parse(a.publishedAt || '') || 0);
+              });
             if (failedRetryList.length > 0) {
               await sleep(1500);
               const retryTextEl = document.getElementById('updateAllProgressText');
@@ -13039,6 +13196,17 @@ ${JSON.stringify(compactPayload)}`;
                 await sleep(250);
               }
             }
+          }
+
+          const remainingFailedCount = Array.from(attemptedIds)
+            .filter(id => !succeededIds.has(id))
+            .map(id => state.items.find(it => it.id === id))
+            .filter(it => it && !isLowQualityStubItem(it) && isCardUntranslatedEnglish(it)).length;
+          if (remainingFailedCount > 0 && !stopRequested && isTransientGeminiError(lastErr)) {
+            const backoffReason = lastErr;
+            setTimeout(() => { scheduleAutoTrBackoffRetry(backoffReason); }, 0);
+          } else if (remainingFailedCount === 0 && totalTranslated > 0 && !lastErr) {
+            resetAutoTrBackoff();
           }
 
           return { translated: totalTranslated, attempted: completedCount, totalPlanned, error: lastErr };
@@ -14354,7 +14522,7 @@ ${JSON.stringify(compactPayload)}`;
                     batchSize: 3,
                     maxItems: Infinity,
                     concurrency: 2,
-                    silentErrors: false,
+                    silentErrors: true,
                     priorityQueueIfBusy: true,
                     onProgress: (p) => {
                       if (trAnim) trAnim.update(p.completed, p.translated);
@@ -14717,7 +14885,19 @@ ${JSON.stringify(compactPayload)}`;
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
           maybeAutoRefreshFeeds(300000);
-          if (typeof hydrateTranslationsFromWorkerCache === 'function') hydrateTranslationsFromWorkerCache(state.items);
+          if (typeof runSilentAutoTranslatePass === 'function' && (!rssAutoTranslateToggle || rssAutoTranslateToggle.checked)) {
+            runSilentAutoTranslatePass({ resetRounds: false });
+          } else if (typeof hydrateTranslationsFromWorkerCache === 'function') {
+            hydrateTranslationsFromWorkerCache(state.items);
+          }
+        }
+      });
+      window.addEventListener('online', () => {
+        maybeAutoRefreshFeeds(60000);
+        if (typeof runSilentAutoTranslatePass === 'function' && (!rssAutoTranslateToggle || rssAutoTranslateToggle.checked)) {
+          runSilentAutoTranslatePass({ resetRounds: true });
+        } else if (typeof hydrateTranslationsFromWorkerCache === 'function') {
+          hydrateTranslationsFromWorkerCache(state.items);
         }
       });
       window.addEventListener('pageshow', (ev) => {
@@ -14726,6 +14906,17 @@ ${JSON.stringify(compactPayload)}`;
           if (typeof hydrateTranslationsFromWorkerCache === 'function') hydrateTranslationsFromWorkerCache(state.items);
         }
       });
+      (function syncPushSubtitleForPlatform() {
+        const subEl = document.getElementById('myfeedPushSubtitle');
+        if (!subEl) return;
+        const isAndroid = /android/i.test(navigator.userAgent || '') || Boolean(navigator.userAgentData && navigator.userAgentData.platform === 'Android');
+        if (isAndroid) {
+          const supportsPush = ('PushManager' in window) && ('Notification' in window) && ('serviceWorker' in navigator);
+          subEl.innerHTML = supportsPush
+            ? 'دریافت فوری روی اندروید (<bdi dir="ltr">Chrome / Edge</bdi>)'
+            : 'نیازمند مرورگر پشتیبانی‌شده اندروید (<bdi dir="ltr">Chrome / Edge</bdi>)';
+        }
+      })();
       requestAnimationFrame(positionTabActivePill);
       // Heal any legacy cached translation typos/duplicates immediately on load
       (function sanitizeCachedTranslationsOnce() {
