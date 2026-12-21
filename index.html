@@ -5281,10 +5281,20 @@
         return out;
       }
 
+      function normalizeBidiNumbersInText(raw) {
+        if (!raw || typeof raw !== 'string') return raw || '';
+        const digitCls = '[0-9\u0660-\u0669\u06F0-\u06F9]';
+        let s = raw.replace(/\u2066([^\u2069]+)\u2069/g, '$1');
+        // Normalize thousands commas (، / ٬ / ,) & decimal dots (. / ٫) between any digits to ASCII with zero spaces
+        s = s.replace(new RegExp(`(${digitCls})\\s*[,\\u060C\\u066C]\\s*(?=${digitCls})`, 'g'), '$1,');
+        s = s.replace(new RegExp(`(${digitCls})\\s*[.\\u066B]\\s*(?=${digitCls})`, 'g'), '$1.');
+        return s;
+      }
+
       function formatBidi(str) {
-        const decoded = stripTickerDollarSigns(stripAtMentions(normalizeHexAddressesInText(decodeHtmlEntities(str))));
-        // Isolate URLs, 0x hex addresses, #hashtags, $tickers, $amounts, and Latin phrases inside true <bdi dir="ltr">
-        const ltrRe = /(https?:\/\/[^\s<>"'()]+|0x[0-9A-Fa-f]{3,}|#[A-Za-z0-9_]+|\$[A-Za-z][A-Za-z0-9._/-]*|\$[0-9][0-9.,]*(?:[–—-]\$?[0-9.,]+)?|[A-Za-z][A-Za-z0-9._/'’‘+-]*(?:(?:\s*(?:&|\+|\/)\s*|\s+)[A-Za-z0-9][A-Za-z0-9._/'’‘+-]*)*)/g;
+        const decoded = normalizeBidiNumbersInText(stripTickerDollarSigns(stripAtMentions(normalizeHexAddressesInText(decodeHtmlEntities(str)))));
+        // Isolate URLs, 0x hex addresses, #hashtags, $tickers, $amounts, ALL multi-part numbers (decimals/thousands/ratios/%), and Latin phrases inside <bdi dir="ltr">
+        const ltrRe = /(https?:\/\/[^\s<>"'()]+|0x[0-9A-Fa-f]{3,}|#[A-Za-z0-9_]+|\$[A-Za-z][A-Za-z0-9._\/-]*|\$?[0-9\u0660-\u0669\u06F0-\u06F9]+(?:[.,\/][0-9\u0660-\u0669\u06F0-\u06F9]+)+(?:[KMBTkmbt%\u066A])?|\$[0-9\u0660-\u0669\u06F0-\u06F9.,]+(?:[–—-]\$?[0-9\u0660-\u0669\u06F0-\u06F9.,]+)?|[A-Za-z][A-Za-z0-9._\/'’‘+-]*(?:(?:\s*(?:&|\+|\/)\s*|\s+)[A-Za-z0-9][A-Za-z0-9._\/'’‘+-]*)*)/g;
         let result = '';
         let lastIndex = 0;
         let match;
@@ -12620,7 +12630,7 @@ Summary: ${srcSummary}`;
       const PERSIAN_DUP_ALLOWLIST = new Set(['کم', 'تند', 'هی', 'دم', 'خرد', 'تک', 'آرام', 'جدا', 'دور', 'ریز', 'نرم', 'پشت', 'یواش']);
       function sanitizePersianTranslation(raw) {
         if (!raw || typeof raw !== 'string') return raw || '';
-        let s = stripTickerDollarSigns(stripAtMentions(normalizeHexAddressesInText(raw)));
+        let s = normalizeBidiNumbersInText(stripTickerDollarSigns(stripAtMentions(normalizeHexAddressesInText(raw))));
         // Fix common crypto translation typos (e.g. مایلر -> ماینر)
         s = s
           .replace(/مایلرهای/g, 'ماینرهای')
