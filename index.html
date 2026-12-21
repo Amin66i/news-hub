@@ -598,9 +598,42 @@
       pointer-events: none;
       transition: opacity 0.2s ease;
     }
-    /* Keep PTR container completely hidden on screen so it never covers source links */
+    /* Keep floating PTR pill hidden so it never overlaps the myFeed header;
+       refresh status uses the single inline search-bar indicator instead. */
     .ptr-container {
       display: none !important;
+    }
+    .ptr-container.dragging {
+      transition: none;
+    }
+    .ptr-container.visible {
+      opacity: 1;
+    }
+    .ptr-container.refreshing {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+    .ptr-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      background: rgba(30, 27, 36, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #F5F2EE;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+    }
+    html[data-theme="light"] .ptr-pill {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      color: #1F1B16;
+      box-shadow: 0 10px 30px rgba(35, 25, 18, 0.14);
     }
     .ptr-arrow {
       transition: transform 0.2s ease;
@@ -1105,7 +1138,7 @@
       animation: refreshGlassSweep 2.1s ease-in-out infinite;
     }
     .refresh-all-glass.is-updating #updateAllFeedsIcon {
-      animation: refreshIconSmoothSpin 0.95s linear infinite;
+      animation: none;
     }
     @media (prefers-reduced-motion: reduce) {
       .refresh-all-glass,
@@ -2779,12 +2812,12 @@
 
   <!-- iOS Pull-to-Refresh Indicator -->
   <div id="ptrIndicator" aria-live="polite" class="ptr-container">
-    <div class="glass-surface px-4 py-2 rounded-full border border-white/15 shadow-xl flex items-center gap-2 text-xs font-bold text-white whitespace-nowrap">
-      <svg id="ptrArrow" class="ptr-arrow w-4 h-4 text-sky-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+    <div class="ptr-pill">
+      <svg id="ptrArrow" class="ptr-arrow w-3.5 h-3.5 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
         <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
       </svg>
-      <span id="ptrSpinner" class="hidden w-4 h-4 border-2 border-sky-400/30 border-t-sky-400 rounded-full animate-spin shrink-0"></span>
-      <span id="ptrText">برای بروزرسانی به پایین بکشید...</span>
+      <span id="ptrSpinner" class="hidden w-3.5 h-3.5 border-2 border-emerald-500/30 border-t-emerald-500 rounded-full animate-spin shrink-0"></span>
+      <span id="ptrText">برای بروزرسانی به پایین بکشید</span>
     </div>
   </div>
 
@@ -3154,6 +3187,7 @@
 
             <div class="grid grid-cols-2 gap-2">
               <button id="updateAllFeedsBtn" type="button" class="mf-btn-sunset ios-press h-10 px-3 rounded-xl text-[11.5px] sm:text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all whitespace-nowrap">
+                <span id="updateAllFeedsDot" class="mf-translating-dot hidden" aria-hidden="true"></span>
                 <svg id="updateAllFeedsIcon" class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                 </svg>
@@ -12281,17 +12315,31 @@ ${JSON.stringify(compactPayload)}`;
         return idx === -1 ? 9 : idx + 1;
       }
 
-      async function batchTranslateCards(targetCards, { batchSize = 3, maxItems = 50, concurrency = 3, silentErrors = false, onlyTab = '', allowRetranslate = false } = {}) {
-        if (_isBatchTranslating) return { translated: 0, error: '', busy: true };
+      let _activeTranslationJobs = 0;
+      function setTranslatingIndicator(active) {
+        if (active) {
+          _activeTranslationJobs++;
+        } else {
+          _activeTranslationJobs = Math.max(0, _activeTranslationJobs - 1);
+        }
+        const isOn = _activeTranslationJobs > 0;
+        const trDot = document.getElementById('updateAllTranslationsDot');
+        const trBtn = document.getElementById('updateAllTranslationsBtn');
+        if (trDot) trDot.classList.toggle('hidden', !isOn);
+        if (trBtn) trBtn.disabled = isOn;
+      }
+
+      async function batchTranslateCards(targetCards, { batchSize = 3, maxItems = 50, concurrency = 3, silentErrors = false, onlyTab = '', allowRetranslate = false, onProgress = null } = {}) {
+        if (_isBatchTranslating) return { translated: 0, attempted: 0, totalPlanned: 0, error: '', busy: true };
         const shouldTranslate = onlyTab ? true : (!rssAutoTranslateToggle || rssAutoTranslateToggle.checked);
         const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { mode: 'personal', url: '' };
         const isWorkerMode = wCfg.mode === 'worker' && Boolean(wCfg.url);
         const apiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
         if (!shouldTranslate || (!isWorkerMode && apiKey.length <= 8)) {
-          return { translated: 0, error: (!isWorkerMode && apiKey.length <= 8) ? 'کلید Gemini API ثبت نشده است' : '' };
+          return { translated: 0, attempted: 0, totalPlanned: 0, error: (!isWorkerMode && apiKey.length <= 8) ? 'کلید Gemini API ثبت نشده است' : '' };
         }
         if (Date.now() < _geminiBackoffUntil) {
-          return { translated: 0, error: 'محدودیت موقت نرخ Gemini (۴۲۹)؛ کمی بعد تلاش کنید' };
+          return { translated: 0, attempted: 0, totalPlanned: 0, error: 'محدودیت موقت نرخ Gemini (۴۲۹)؛ کمی بعد تلاش کنید' };
         }
 
         // Deduplicate candidates (optionally filtered to a single tab)
@@ -12306,11 +12354,14 @@ ${JSON.stringify(compactPayload)}`;
             return true;
           });
 
-        if (remaining.length === 0) return { translated: 0, error: '' };
+        if (remaining.length === 0) return { translated: 0, attempted: 0, totalPlanned: 0, error: '' };
 
         _isBatchTranslating = true;
+        setTranslatingIndicator(true);
+        const totalPlanned = Math.min(maxItems, remaining.length);
         let totalTranslated = 0;
         let processedCount = 0;
+        let completedCount = 0;
         let lastErr = '';
         let stopRequested = false;
         let errorToastShown = false;
@@ -12459,7 +12510,18 @@ ${JSON.stringify(compactPayload)}`;
               }
               await sleep(180);
             } finally {
+              completedCount += chunk.length;
               chunk.forEach(c => inFlightIds.delete(c.id));
+              if (typeof onProgress === 'function') {
+                try {
+                  onProgress({
+                    completed: Math.min(totalPlanned, completedCount),
+                    total: totalPlanned,
+                    translated: totalTranslated,
+                    remaining: Math.max(0, totalPlanned - completedCount)
+                  });
+                } catch (_cbErr) {}
+              }
             }
           }
         };
@@ -12467,9 +12529,10 @@ ${JSON.stringify(compactPayload)}`;
         try {
           const workerCount = Math.max(1, Math.min(concurrency, 3, Math.ceil(Math.min(maxItems, remaining.length) / Math.max(1, batchSize))));
           await Promise.all(Array.from({ length: workerCount }, () => runWorker()));
-          return { translated: totalTranslated, error: lastErr };
+          return { translated: totalTranslated, attempted: completedCount, totalPlanned, error: lastErr };
         } finally {
           _isBatchTranslating = false;
+          setTranslatingIndicator(false);
         }
       }
 
@@ -12508,6 +12571,7 @@ ${JSON.stringify(compactPayload)}`;
 
         if (!candidates.length) return 0;
         _isHydratingKvTranslations = true;
+        setTranslatingIndicator(true);
         try {
           const payloadItems = candidates.map(it => ({
             id: String(it.id),
@@ -12559,6 +12623,7 @@ ${JSON.stringify(compactPayload)}`;
           return 0;
         } finally {
           _isHydratingKvTranslations = false;
+          setTranslatingIndicator(false);
         }
       }
 
@@ -13422,6 +13487,79 @@ ${JSON.stringify(compactPayload)}`;
         }
       }
 
+      function setTopRefreshIndicator(mode, label = '') {
+        if (mode === 'refreshing') {
+          setSearchRefreshStatus(true, label || 'در حال دریافت جدیدترین اخبار...');
+        } else {
+          setSearchRefreshStatus(false);
+        }
+      }
+
+      let _trAnimTimer = null;
+      function stopSmoothTrProgress() {
+        if (_trAnimTimer) {
+          clearInterval(_trAnimTimer);
+          _trAnimTimer = null;
+        }
+      }
+
+      function createSmoothTrProgress({ progressBar, progressText, statsText, newCount = 0, kvHits = 0, batchTotal = 0 }) {
+        stopSmoothTrProgress();
+        const overallTotal = Math.max(1, kvHits + batchTotal);
+        let dispCompleted = 0;
+        let dispTranslated = kvHits;
+        let targetCompleted = 0;
+        let targetTranslated = kvHits;
+
+        if (progressBar) {
+          progressBar.style.transition = 'width 240ms ease-out';
+        }
+
+        const paint = () => {
+          const doneNow = kvHits + dispCompleted;
+          const pct = Math.max(2, Math.min(100, Math.round((doneNow / overallTotal) * 100)));
+          if (progressBar) progressBar.style.width = `${pct}%`;
+          if (statsText) statsText.textContent = `${toPersianDigits(newCount)} جدید | ${toPersianDigits(dispTranslated)} ترجمه`;
+          if (progressText && batchTotal > 0) {
+            progressText.textContent = `در حال ترجمه (${toPersianDigits(dispCompleted)} از ${toPersianDigits(batchTotal)})...`;
+          }
+        };
+
+        const tick = () => {
+          let moved = false;
+          if (dispCompleted < targetCompleted) {
+            dispCompleted++;
+            moved = true;
+          }
+          if (dispTranslated < targetTranslated) {
+            dispTranslated++;
+            moved = true;
+          }
+          if (moved) paint();
+          if (dispCompleted >= targetCompleted && dispTranslated >= targetTranslated) {
+            stopSmoothTrProgress();
+          }
+        };
+
+        paint();
+
+        return {
+          update(nextCompleted, nextTranslated) {
+            targetCompleted = Math.max(targetCompleted, Math.min(batchTotal, Number(nextCompleted) || 0));
+            targetTranslated = Math.max(targetTranslated, kvHits + Math.min(batchTotal, Number(nextTranslated) || 0));
+            if (!_trAnimTimer && (dispCompleted < targetCompleted || dispTranslated < targetTranslated)) {
+              _trAnimTimer = setInterval(tick, 140);
+            }
+          },
+          finish({ finalTranslated, label, pct = 100 }) {
+            stopSmoothTrProgress();
+            if (progressBar) progressBar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+            if (statsText) statsText.textContent = `${toPersianDigits(newCount)} جدید | ${toPersianDigits(finalTranslated)} ترجمه`;
+            if (progressText && label) progressText.textContent = label;
+          }
+        };
+      }
+
       async function refreshAllLiveFeeds() {
         if (isRefreshingFeeds) return;
         isRefreshingFeeds = true;
@@ -13431,6 +13569,7 @@ ${JSON.stringify(compactPayload)}`;
         manualRefreshIcon.classList.add('animate-spin');
 
         const updateBtn = document.getElementById('updateAllFeedsBtn');
+        const updateDot = document.getElementById('updateAllFeedsDot');
         const updateIcon = document.getElementById('updateAllFeedsIcon');
         const updateBtnText = document.getElementById('updateAllFeedsBtnText');
         const progressWrap = document.getElementById('updateAllProgressWrap');
@@ -13442,7 +13581,7 @@ ${JSON.stringify(compactPayload)}`;
           updateBtn.disabled = true;
           updateBtn.classList.add('is-updating');
         }
-        if (updateBtnText) updateBtnText.textContent = 'در حال بروزرسانی فیدها...';
+        if (updateDot) updateDot.classList.remove('hidden');
         if (progressWrap) progressWrap.classList.remove('hidden');
         if (progressBar) progressBar.style.width = '6%';
         BUILTIN_LIVE_FEEDS.forEach(f => setSourcePillStatus(f.key, 'loading'));
@@ -13455,6 +13594,7 @@ ${JSON.stringify(compactPayload)}`;
         let succeededFeeds = 0;
         let sharedAdded = 0;
         let translatedCount = 0;
+        let startedBgTranslation = false;
         let doneNewsFeeds = 0;
         let doneTwitter = 0;
         const newCards = [];
@@ -13588,24 +13728,98 @@ ${JSON.stringify(compactPayload)}`;
             showToast('اتصال به فیدهای زنده ممکن نشد؛ بعداً تلاش کنید', 'error');
           }
 
-          // 4) Non-blocking background BATCH Gemini translation (8-10 items per single API call, newest-first)
+          // 4) Non-blocking background KV hydrate + BATCH Gemini translation with live UI sync
           if (useGemini) {
+            startedBgTranslation = true;
+            const trBtn = document.getElementById('updateAllTranslationsBtn');
+            const trDot = document.getElementById('updateAllTranslationsDot');
             const twCards = (twOutcomeResult && Array.isArray(twOutcomeResult.addedEntries))
               ? twOutcomeResult.addedEntries.map(e => e.card)
               : [];
+            const seenTr = new Set();
             const freshAndCachedUntranslated = [
               ...newCards,
               ...twCards,
               ...state.items.filter(it => isCardUntranslatedEnglish(it))
-            ];
-            hydrateTranslationsFromWorkerCache(freshAndCachedUntranslated)
-              .then(() => batchTranslateCards(freshAndCachedUntranslated, { batchSize: 3, maxItems: 50, silentErrors: false }))
-              .then(res => {
-                if (res && res.translated > 0) {
-                  translatedCount += res.translated;
-                  if (statsText) statsText.textContent = `${toPersianDigits(newCards.length)} جدید | ${toPersianDigits(translatedCount)} ترجمه`;
+            ].filter(it => {
+              if (!it || !it.id || seenTr.has(it.id) || isLowQualityStubItem(it)) return false;
+              seenTr.add(it.id);
+              return true;
+            });
+            const newCountFixed = newCards.length;
+            const feedOkCount = succeededFeeds;
+
+            setTranslatingIndicator(true);
+            if (progressWrap) progressWrap.classList.remove('hidden');
+            if (progressBar) progressBar.style.width = '2%';
+            if (progressText) progressText.textContent = 'در حال بررسی کش ترجمه‌ها...';
+            if (statsText) statsText.textContent = `${toPersianDigits(newCountFixed)} جدید | ۰ ترجمه`;
+
+            (async () => {
+              let kvHits = 0;
+              let gemTranslated = 0;
+              let attemptedCount = 0;
+              let trErrMsg = '';
+              try {
+                kvHits = Number(await hydrateTranslationsFromWorkerCache(freshAndCachedUntranslated)) || 0;
+                translatedCount = kvHits;
+                if (statsText) statsText.textContent = `${toPersianDigits(newCountFixed)} جدید | ${toPersianDigits(kvHits)} ترجمه`;
+
+                const remaining = freshAndCachedUntranslated.filter(it => !isLowQualityStubItem(it) && isCardUntranslatedEnglish(it));
+                const batchTarget = Math.min(50, remaining.length);
+                const overallTotal = kvHits + batchTarget;
+
+                let trAnim = null;
+                if (remaining.length > 0) {
+                  trAnim = createSmoothTrProgress({ progressBar, progressText, statsText, newCount: newCountFixed, kvHits, batchTotal: batchTarget });
+
+                  const res = await batchTranslateCards(remaining, {
+                    batchSize: 3,
+                    maxItems: 50,
+                    silentErrors: false,
+                    onProgress: (p) => {
+                      if (trAnim) trAnim.update(p.completed, p.translated);
+                    }
+                  });
+                  if (res && res.busy) {
+                    stopSmoothTrProgress();
+                    if (progressText) progressText.textContent = 'ترجمه در پس‌زمینه هم‌اکنون فعال است...';
+                    return;
+                  }
+                  gemTranslated = (res && res.translated) || 0;
+                  attemptedCount = (res && typeof res.attempted === 'number') ? res.attempted : 0;
+                  trErrMsg = (res && res.error) ? String(res.error).trim() : '';
                 }
-              });
+
+                const totalDone = kvHits + gemTranslated;
+                const totalAttempted = kvHits + attemptedCount;
+                const failedCount = Math.max(0, attemptedCount - gemTranslated);
+                translatedCount = totalDone;
+                let finalLabel = `بروزرسانی کامل شد (${toPersianDigits(feedOkCount)} منبع موفق)`;
+                if (totalDone > 0 && failedCount > 0) {
+                  finalLabel = `${toPersianDigits(totalDone)} از ${toPersianDigits(totalAttempted)} خبر ترجمه شد (${toPersianDigits(failedCount)} ناموفق)`;
+                } else if (totalDone > 0) {
+                  finalLabel = `بروزرسانی و ترجمه کامل شد (${toPersianDigits(totalDone)} خبر)`;
+                } else if (failedCount > 0 || trErrMsg) {
+                  finalLabel = failedCount > 0
+                    ? `ترجمه انجام نشد (${toPersianDigits(failedCount)} ناموفق)`
+                    : trErrMsg.slice(0, 70);
+                }
+                if (trAnim) {
+                  trAnim.finish({ finalTranslated: totalDone, label: finalLabel, pct: 100 });
+                } else {
+                  stopSmoothTrProgress();
+                  if (progressBar) progressBar.style.width = '100%';
+                  if (statsText) statsText.textContent = `${toPersianDigits(newCountFixed)} جدید | ${toPersianDigits(totalDone)} ترجمه`;
+                  if (progressText) progressText.textContent = finalLabel;
+                }
+              } catch (_trErr) {
+                stopSmoothTrProgress();
+                if (progressText) progressText.textContent = 'خطا در بروزرسانی ترجمه‌ها';
+              } finally {
+                setTranslatingIndicator(false);
+              }
+            })();
           }
         } catch (err) {
           showToast('خطا در بروزرسانی فیدهای زنده', 'error');
@@ -13616,10 +13830,12 @@ ${JSON.stringify(compactPayload)}`;
             updateBtn.disabled = false;
             updateBtn.classList.remove('is-updating');
           }
-          if (updateBtnText) updateBtnText.textContent = 'بروزرسانی فیدها';
-          if (progressBar) progressBar.style.width = '100%';
-          if (progressText) progressText.textContent = `بروزرسانی کامل شد (${toPersianDigits(succeededFeeds)} منبع موفق)`;
-          if (statsText) statsText.textContent = `${toPersianDigits(newCards.length)} جدید | ${toPersianDigits(translatedCount)} ترجمه`;
+          if (updateDot) updateDot.classList.add('hidden');
+          if (!startedBgTranslation) {
+            if (progressBar) progressBar.style.width = '100%';
+            if (progressText) progressText.textContent = `بروزرسانی کامل شد (${toPersianDigits(succeededFeeds)} منبع موفق)`;
+            if (statsText) statsText.textContent = `${toPersianDigits(newCards.length)} جدید | ${toPersianDigits(translatedCount)} ترجمه`;
+          }
           manualRefreshBtn.disabled = false;
           manualRefreshIcon.classList.remove('animate-spin');
         }
@@ -13650,60 +13866,105 @@ ${JSON.stringify(compactPayload)}`;
           const progressText = document.getElementById('updateAllProgressText');
           const statsText = document.getElementById('updateAllStatsText');
 
-          updateAllTranslationsBtn.disabled = true;
-          if (btnIcon) btnIcon.classList.add('hidden');
-          if (btnDot) btnDot.classList.remove('hidden');
-          if (btnText) btnText.textContent = 'در حال ترجمه...';
+          setTranslatingIndicator(true);
           if (progressWrap) progressWrap.classList.remove('hidden');
-          if (progressBar) progressBar.style.width = '18%';
+          if (progressBar) progressBar.style.width = '2%';
           if (progressText) progressText.textContent = 'در حال بررسی کش ترجمه‌ها...';
           if (statsText) statsText.textContent = '۰ جدید | ۰ ترجمه';
 
           let kvHits = 0;
           let gemTranslated = 0;
+          let attemptedCount = 0;
           try {
             const untranslated = (state.items || []).filter(it => !isLowQualityStubItem(it) && isCardUntranslatedEnglish(it));
             kvHits = await hydrateTranslationsFromWorkerCache(untranslated);
-            if (progressBar) progressBar.style.width = '45%';
-            if (statsText) statsText.textContent = `۰ جدید | ${toPersianDigits(kvHits)} ترجمه`;
 
             const remaining = (state.items || []).filter(it => !isLowQualityStubItem(it) && isCardUntranslatedEnglish(it));
+            const batchTarget = Math.min(50, remaining.length);
+            const overallTotal = kvHits + batchTarget;
+
+            if (statsText) statsText.textContent = `۰ جدید | ${toPersianDigits(kvHits)} ترجمه`;
+            let btnTrAnim = null;
             if (remaining.length > 0) {
-              if (progressText) progressText.textContent = `در حال ترجمه ${toPersianDigits(Math.min(50, remaining.length))} خبر باقی‌مانده...`;
-              const res = await batchTranslateCards(remaining, { batchSize: 3, maxItems: 50, silentErrors: false });
+              btnTrAnim = createSmoothTrProgress({ progressBar, progressText, statsText, newCount: 0, kvHits, batchTotal: batchTarget });
+              const res = await batchTranslateCards(remaining, {
+                batchSize: 3,
+                maxItems: 50,
+                silentErrors: false,
+                onProgress: (p) => {
+                  if (btnTrAnim) btnTrAnim.update(p.completed, p.translated);
+                }
+              });
+              if (res && res.busy) {
+                stopSmoothTrProgress();
+                if (progressText) progressText.textContent = 'ترجمه در پس‌زمینه هم‌اکنون فعال است...';
+                showToast('ترجمه در پس‌زمینه در حال انجام است؛ چند لحظه صبر کنید', 'info');
+                return;
+              }
               gemTranslated = (res && res.translated) || 0;
+              attemptedCount = (res && typeof res.attempted === 'number') ? res.attempted : 0;
+              var trErrMsg = (res && res.error) ? String(res.error).trim() : '';
             }
             const totalDone = kvHits + gemTranslated;
-            if (progressBar) progressBar.style.width = '100%';
-            if (statsText) statsText.textContent = `۰ جدید | ${toPersianDigits(totalDone)} ترجمه`;
-            if (totalDone > 0) {
-              if (progressText) progressText.textContent = `ترجمه‌ها بروزرسانی شد (${toPersianDigits(totalDone)} خبر)`;
+            const totalAttempted = kvHits + attemptedCount;
+            const failedCount = Math.max(0, attemptedCount - gemTranslated);
+            let finalBtnLabel = 'همه اخبار موجود ترجمه شده‌اند';
+            if (totalDone > 0 && failedCount > 0) {
+              finalBtnLabel = `${toPersianDigits(totalDone)} از ${toPersianDigits(totalAttempted)} خبر ترجمه شد (${toPersianDigits(failedCount)} ناموفق)`;
+              showToast(`${toPersianDigits(totalDone)} از ${toPersianDigits(totalAttempted)} خبر ترجمه شد`, 'warn');
+            } else if (totalDone > 0) {
+              finalBtnLabel = `ترجمه‌ها بروزرسانی شد (${toPersianDigits(totalDone)} خبر)`;
               showToast(`${toPersianDigits(totalDone)} خبر به فارسی ترجمه شد`, 'success');
+            } else if (failedCount > 0 || (typeof trErrMsg === 'string' && trErrMsg)) {
+              const shortErr = (typeof trErrMsg === 'string' && trErrMsg) ? trErrMsg.slice(0, 70) : '';
+              finalBtnLabel = failedCount > 0
+                ? `ترجمه انجام نشد (${toPersianDigits(failedCount)} ناموفق)`
+                : (shortErr || 'ترجمه انجام نشد');
+              showToast(shortErr ? `خطا: ${shortErr}` : 'ترجمه انجام نشد؛ اتصال سرور یا سهمیه را بررسی کنید', 'error');
             } else {
-              if (progressText) progressText.textContent = 'همه اخبار موجود ترجمه شده‌اند';
               showToast('همه اخبار موجود از قبل ترجمه شده‌اند', 'info');
             }
+            if (btnTrAnim) {
+              btnTrAnim.finish({ finalTranslated: totalDone, label: finalBtnLabel, pct: 100 });
+            } else {
+              stopSmoothTrProgress();
+              if (progressBar) progressBar.style.width = '100%';
+              if (statsText) statsText.textContent = `۰ جدید | ${toPersianDigits(totalDone)} ترجمه`;
+              if (progressText) progressText.textContent = finalBtnLabel;
+            }
           } catch (_e) {
+            stopSmoothTrProgress();
             if (progressText) progressText.textContent = 'خطا در بروزرسانی ترجمه‌ها';
             showToast('خطا در بروزرسانی ترجمه‌ها', 'error');
           } finally {
-            updateAllTranslationsBtn.disabled = false;
-            if (btnDot) btnDot.classList.add('hidden');
-            if (btnIcon) btnIcon.classList.remove('hidden');
-            if (btnText) btnText.textContent = 'بروزرسانی ترجمه‌ها';
+            setTranslatingIndicator(false);
           }
         });
       }
 
-      // Touch Pull-to-Refresh gesture when at top of page
+      // Touch Pull-to-Refresh gesture when at top of main feed
+      let ptrStartX = 0;
       let ptrStartY = 0;
       let ptrPullDist = 0;
       let ptrActive = false;
-      const PTR_THRESHOLD = 66;
+      const PTR_THRESHOLD = 64;
+
+      function isPtrBlockedTarget(target) {
+        if (!target || !target.closest) return false;
+        return Boolean(target.closest('#manageModal, .wl-chart-sheet, #toast, .overflow-x-auto, .no-scrollbar, input, textarea, select, [contenteditable="true"]'));
+      }
 
       document.addEventListener('touchstart', (e) => {
-        if (isRefreshingFeeds || manageModal.classList.contains('open')) return;
+        if (isRefreshingFeeds || manageModal.classList.contains('open') || document.body.classList.contains('sheet-open')) {
+          ptrActive = false;
+          return;
+        }
+        if (isPtrBlockedTarget(e.target)) {
+          ptrActive = false;
+          return;
+        }
         if ((window.scrollY || document.documentElement.scrollTop || 0) <= 0 && e.touches.length === 1) {
+          ptrStartX = e.touches[0].clientX;
           ptrStartY = e.touches[0].clientY;
           ptrPullDist = 0;
           ptrActive = true;
@@ -13713,40 +13974,45 @@ ${JSON.stringify(compactPayload)}`;
       }, { passive: true });
 
       document.addEventListener('touchmove', (e) => {
-        if (!ptrActive || isRefreshingFeeds || manageModal.classList.contains('open')) return;
+        if (!ptrActive || isRefreshingFeeds || manageModal.classList.contains('open') || document.body.classList.contains('sheet-open')) return;
         if ((window.scrollY || document.documentElement.scrollTop || 0) > 0) {
           ptrActive = false;
-          ptrIndicator.classList.remove('visible', 'ready', 'dragging');
-          ptrIndicator.style.transform = '';
+          setTopRefreshIndicator('hide');
           return;
         }
-        const delta = e.touches[0].clientY - ptrStartY;
-        if (delta > 10) {
-          ptrPullDist = Math.min(110, delta * 0.52);
-          ptrIndicator.classList.add('visible', 'dragging');
-          ptrIndicator.style.transform = `translate(-50%, ${Math.round(ptrPullDist - 52)}px)`;
+        const t = e.touches && e.touches[0];
+        if (!t) return;
+        const dx = t.clientX - ptrStartX;
+        const dy = t.clientY - ptrStartY;
+        if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8) {
+          ptrActive = false;
+          if (ptrPullDist > 0) setTopRefreshIndicator('hide');
+          ptrPullDist = 0;
+          return;
+        }
+        if (dy > 10) {
+          ptrPullDist = Math.min(104, dy * 0.52);
           if (ptrPullDist >= PTR_THRESHOLD) {
-            ptrIndicator.classList.add('ready');
-            ptrText.textContent = 'برای بروزرسانی رها کنید...';
+            setSearchRefreshStatus(true, 'برای بروزرسانی رها کنید...');
           } else {
-            ptrIndicator.classList.remove('ready');
-            ptrText.textContent = 'برای بروزرسانی به پایین بکشید...';
+            setSearchRefreshStatus(true, 'برای بروزرسانی به پایین بکشید...');
           }
         }
       }, { passive: true });
 
-      document.addEventListener('touchend', () => {
+      function finishPtrTouch(cancelled = false) {
         if (!ptrActive) return;
         ptrActive = false;
-        ptrIndicator.classList.remove('dragging');
-        if (ptrPullDist >= PTR_THRESHOLD && !isRefreshingFeeds) {
+        if (!cancelled && ptrPullDist >= PTR_THRESHOLD && !isRefreshingFeeds) {
           refreshAllLiveFeeds();
         } else {
-          ptrIndicator.classList.remove('visible', 'ready');
-          ptrIndicator.style.transform = '';
+          setSearchRefreshStatus(false);
         }
         ptrPullDist = 0;
-      }, { passive: true });
+      }
+
+      document.addEventListener('touchend', () => finishPtrTouch(false), { passive: true });
+      document.addEventListener('touchcancel', () => finishPtrTouch(true), { passive: true });
 
       // Reset Default Data (in-page confirm)
       if (resetDataTriggerBtn) resetDataTriggerBtn.addEventListener('click', () => {
