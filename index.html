@@ -2937,9 +2937,113 @@
       border: 1px solid rgba(15, 23, 42, 0.10) !important;
       box-shadow: none !important;
     }
-    html.is-android #feedContainer article.glass-surface {
+    html.is-android #feedContainer article.glass-surface,
+    html.is-android #feedContainer article {
+      contain: layout style paint;
       content-visibility: auto;
-      contain-intrinsic-size: 320px;
+      contain-intrinsic-size: auto 320px;
+      background-attachment: scroll !important;
+    }
+    /* Android opaque modals, chart preview sheet, settings sheet & watchlist cards */
+    html.is-android .wl-chart-backdrop,
+    html.is-android #wlChartBackdrop,
+    html.is-android #onchainGlossaryBackdrop,
+    html.is-android #desktopDrawerBackdrop,
+    html.is-android #manageModal {
+      background: rgba(0, 0, 0, 0.65) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    html.is-android[data-theme="light"] .wl-chart-backdrop,
+    html.is-android[data-theme="light"] #wlChartBackdrop,
+    html.is-android[data-theme="light"] #onchainGlossaryBackdrop,
+    html.is-android[data-theme="light"] #desktopDrawerBackdrop,
+    html.is-android[data-theme="light"] #manageModal {
+      background: rgba(15, 23, 42, 0.45) !important;
+    }
+    html.is-android .wl-chart-sheet,
+    html.is-android #wlChartSheet,
+    html.is-android #onchainGlossarySheet,
+    html.is-android #desktopMenuDrawer {
+      background: #141720 !important;
+      border-color: rgba(255, 255, 255, 0.10) !important;
+      box-shadow: none !important;
+      transition: transform 0.2s ease-out !important;
+    }
+    html.is-android[data-theme="light"] .wl-chart-sheet,
+    html.is-android[data-theme="light"] #wlChartSheet,
+    html.is-android[data-theme="light"] #onchainGlossarySheet,
+    html.is-android[data-theme="light"] #desktopMenuDrawer {
+      background: #FFFFFF !important;
+      border-color: rgba(15, 23, 42, 0.10) !important;
+      box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.08) !important;
+      transition: transform 0.2s ease-out !important;
+    }
+    /* Android Settings sheet: opaque container + flat fast inner controls + native smooth scroll */
+    html.is-android #manageDrawer {
+      background: #0E1117 !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+      box-shadow: none !important;
+      transition: none !important;
+    }
+    html.is-android[data-theme="light"] #manageDrawer {
+      background: #F4F5F8 !important;
+      border-color: rgba(15, 23, 42, 0.08) !important;
+      box-shadow: none !important;
+      transition: none !important;
+    }
+    html.is-android #manageScrollBody {
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      overscroll-behavior: contain;
+    }
+    html.is-android #manageDrawer .mf-subcard,
+    html.is-android #manageDrawer .mf-glass-pill,
+    html.is-android #manageDrawer .mf-btn-glass,
+    html.is-android #manageDrawer .rss-preset-btn,
+    html.is-android #manageDrawer input,
+    html.is-android #manageDrawer textarea,
+    html.is-android #manageDrawer select,
+    html.is-android #manageDrawer button {
+      background: #171A23 !important;
+      border-color: rgba(255, 255, 255, 0.09) !important;
+      box-shadow: none !important;
+      transition: none !important;
+      filter: none !important;
+    }
+    html.is-android[data-theme="light"] #manageDrawer .mf-subcard,
+    html.is-android[data-theme="light"] #manageDrawer .mf-glass-pill,
+    html.is-android[data-theme="light"] #manageDrawer .mf-btn-glass,
+    html.is-android[data-theme="light"] #manageDrawer .rss-preset-btn,
+    html.is-android[data-theme="light"] #manageDrawer input,
+    html.is-android[data-theme="light"] #manageDrawer textarea,
+    html.is-android[data-theme="light"] #manageDrawer select,
+    html.is-android[data-theme="light"] #manageDrawer button {
+      background: #FFFFFF !important;
+      border-color: rgba(15, 23, 42, 0.10) !important;
+      box-shadow: none !important;
+      transition: none !important;
+      filter: none !important;
+    }
+    html.is-android #manageDrawer .rss-preset-btn,
+    html.is-android #manageDrawer .mf-subcard {
+      content-visibility: auto;
+      contain-intrinsic-size: 48px;
+    }
+    /* Android Watchlist & Radar cards: 100% solid opaque surfaces (zero transparency bleed) */
+    html.is-android .watchlist-card,
+    html.is-android .radar-card,
+    html.is-android #cryptoWatchlistSection .watchlist-card {
+      background: #171A23 !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+      box-shadow: none !important;
+    }
+    html.is-android[data-theme="light"] .watchlist-card,
+    html.is-android[data-theme="light"] .radar-card,
+    html.is-android[data-theme="light"] #cryptoWatchlistSection .watchlist-card {
+      background: #FFFFFF !important;
+      border-color: rgba(15, 23, 42, 0.08) !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
     }
   </style>
 </head>
@@ -7422,9 +7526,16 @@
           }, { threshold: 0 });
           io.observe(header);
         }
+        let _scrollTick = false;
+        let _cachedHeaderH = header.offsetHeight || 110;
+        window.addEventListener('resize', () => { _cachedHeaderH = header.offsetHeight || 110; }, { passive: true });
         window.addEventListener('scroll', () => {
-          const h = header.offsetHeight || 110;
-          setScrolled(window.scrollY > h);
+          if (_scrollTick) return;
+          _scrollTick = true;
+          requestAnimationFrame(() => {
+            setScrolled(window.scrollY > _cachedHeaderH);
+            _scrollTick = false;
+          });
         }, { passive: true });
       }
 
@@ -11004,8 +11115,8 @@
         },
         {
           id: 'codetabs',
-          run: async (bustedUrl) => {
-            const res = await fetchWithTimeout('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(bustedUrl), { cache: 'no-store' }, 5500);
+          run: async (bustedUrl, ts) => {
+            const res = await fetchWithTimeout('https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(bustedUrl) + '&_cb=' + ts, { cache: 'no-store' }, 7500);
             if (!res.ok) return null;
             const parsed = parseXmlRssItems(await res.text());
             return (parsed && parsed.items.length > 0) ? parsed : null;
@@ -11013,8 +11124,8 @@
         },
         {
           id: 'rss2json',
-          run: async (bustedUrl) => {
-            const res = await fetchWithTimeout('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(bustedUrl), { cache: 'no-store' }, 5500);
+          run: async (bustedUrl, ts) => {
+            const res = await fetchWithTimeout('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(bustedUrl) + '&_cb=' + ts, { cache: 'no-store' }, 7500);
             if (!res.ok) return null;
             const data = await res.json();
             if (data && data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
@@ -14578,18 +14689,43 @@ ${JSON.stringify(compactPayload)}`;
 
       fetchSupabasePosts();
       fetchSharedNewsJson();
-      if (_needsSafeLiveRefresh) {
-        setTimeout(async () => {
-          if (typeof refreshAllLiveFeeds !== 'function') return;
-          try {
-            await refreshAllLiveFeeds();
-            const postCount = (state.items || []).length;
-            if (postCount > 5) {
-              try { localStorage.setItem(STORAGE_KEY_FEED_REPAIR_V1, '1'); } catch (_e) {}
-            }
-          } catch (_e) {}
-        }, 180);
+      const STORAGE_KEY_LAST_FEED_SYNC = 'mf_last_feed_sync_at_v1';
+      let _autoFeedRefreshInFlight = false;
+      async function maybeAutoRefreshFeeds(minAgeMs = 180000) {
+        if (_autoFeedRefreshInFlight || typeof refreshAllLiveFeeds !== 'function') return;
+        let lastSync = 0;
+        try { lastSync = Number(localStorage.getItem(STORAGE_KEY_LAST_FEED_SYNC) || 0) || 0; } catch (_e) {}
+        const age = Date.now() - lastSync;
+        if (!_needsSafeLiveRefresh && lastSync > 0 && age < minAgeMs) return;
+        _autoFeedRefreshInFlight = true;
+        try {
+          await refreshAllLiveFeeds();
+          const postCount = (state.items || []).length;
+          if (postCount > 5) {
+            try {
+              localStorage.setItem(STORAGE_KEY_FEED_REPAIR_V1, '1');
+              localStorage.setItem(STORAGE_KEY_LAST_FEED_SYNC, String(Date.now()));
+            } catch (_e) {}
+            _needsSafeLiveRefresh = false;
+          }
+        } catch (_e) {}
+        finally {
+          _autoFeedRefreshInFlight = false;
+        }
       }
+      setTimeout(() => { maybeAutoRefreshFeeds(180000); }, _needsSafeLiveRefresh ? 180 : 600);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          maybeAutoRefreshFeeds(300000);
+          if (typeof hydrateTranslationsFromWorkerCache === 'function') hydrateTranslationsFromWorkerCache(state.items);
+        }
+      });
+      window.addEventListener('pageshow', (ev) => {
+        if (ev && ev.persisted) {
+          maybeAutoRefreshFeeds(300000);
+          if (typeof hydrateTranslationsFromWorkerCache === 'function') hydrateTranslationsFromWorkerCache(state.items);
+        }
+      });
       requestAnimationFrame(positionTabActivePill);
       // Heal any legacy cached translation typos/duplicates immediately on load
       (function sanitizeCachedTranslationsOnce() {
