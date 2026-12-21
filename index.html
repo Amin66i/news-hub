@@ -14080,10 +14080,21 @@ ${JSON.stringify(compactPayload)}`;
         const rawTitle = _normalizeStubText(item.originalTitle || item.title || '');
         if (!rawTitle) return true;
 
-        // 1. Pagination / archive / index headlines (regardless of source)
+        // 1. Pure URL-only titles or pagination / archive / index headlines (regardless of source)
+        if (/^https?:\/\/\S+$/i.test(rawTitle)) return true;
         if (/\bpage\s+\d+(\s+of\s+\d+)?\b/i.test(rawTitle)) return true;
         if (/^latest\s+[\w\s]{0,25}news(\s+today)?(\s*[\|\-–—:]|$)/i.test(rawTitle)) return true;
         if (/^(all\s+news|news\s+archive|home\s*page|sitemap|rss\s+feed|tag\s*:|category\s*:)/i.test(rawTitle)) return true;
+
+        // Allow genuine short tweets (X/Twitter) through without dropping them on word count
+        const candidateTweetUrl = String(item.tweetUrl || item.sourceUrl || item.url || item.link || '');
+        const isTweetItem = Boolean(
+          item.isTweet ||
+          item.sourceType === 'twitter' ||
+          item.category === 'twitter' ||
+          /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\//i.test(candidateTweetUrl)
+        );
+        if (isTweetItem) return false;
 
         // 2. Placeholder / empty Google News stub
         const rawSummary = _normalizeStubText(item.originalSummary || item.summary || item.desc || item.content || '');
@@ -14359,7 +14370,7 @@ ${JSON.stringify(compactPayload)}`;
         const updateProgressUi = (label, pct) => {
           if (progressText) progressText.textContent = label;
           if (progressBar) progressBar.style.width = `${Math.min(100, Math.max(6, Math.round(pct)))}%`;
-          if (statsText) statsText.textContent = formatSyncStatsLabel(newCards.length + sharedAdded, earlyGemTr + translatedCount, localCacheHits + earlyKvHits);
+          if (statsText) statsText.textContent = formatSyncStatsLabel(newCards.filter(c => !isLowQualityStubItem(c)).length + sharedAdded, earlyGemTr + translatedCount, localCacheHits + earlyKvHits);
           setSearchRefreshStatus(true, label);
         };
 
@@ -14506,7 +14517,7 @@ ${JSON.stringify(compactPayload)}`;
             succeededFeeds++;
           }
 
-          const totalAdded = newCards.length + sharedAdded;
+          const totalAdded = newCards.filter(c => !isLowQualityStubItem(c)).length + sharedAdded;
           if (totalAdded > 0) {
             showToast(`${toPersianDigits(totalAdded)} خبر جدید اضافه شد`, 'success');
           } else if (succeededFeeds > 0) {
@@ -14545,7 +14556,7 @@ ${JSON.stringify(compactPayload)}`;
               if (ta !== tb) return ta - tb;
               return getItemSortTimestamp(b, 0) - getItemSortTimestamp(a, 0);
             });
-            const addedFromFeed = newCards.length + sharedAdded;
+            const addedFromFeed = newCards.filter(c => !isLowQualityStubItem(c)).length + sharedAdded;
             const feedOkCount = succeededFeeds;
 
             setTranslatingIndicator(true);
@@ -14667,7 +14678,7 @@ ${JSON.stringify(compactPayload)}`;
           if (!startedBgTranslation) {
             if (progressBar) progressBar.style.width = '100%';
             if (progressText) progressText.textContent = `بروزرسانی کامل شد (${toPersianDigits(succeededFeeds)} منبع موفق)`;
-            if (statsText) statsText.textContent = formatSyncStatsLabel(newCards.length + sharedAdded, earlyGemTr + translatedCount, localCacheHits + earlyKvHits);
+            if (statsText) statsText.textContent = formatSyncStatsLabel(newCards.filter(c => !isLowQualityStubItem(c)).length + sharedAdded, earlyGemTr + translatedCount, localCacheHits + earlyKvHits);
           }
           manualRefreshBtn.disabled = false;
           manualRefreshIcon.classList.remove('animate-spin');
