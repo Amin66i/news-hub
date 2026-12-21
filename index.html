@@ -14243,11 +14243,15 @@ ${JSON.stringify(compactPayload)}`;
           progressBar.style.transition = 'width 240ms ease-out';
         }
 
+        const formatStats = (typeof arguments[0]?.statsFormatter === 'function')
+          ? arguments[0].statsFormatter
+          : ((trCount) => `${toPersianDigits(newCount)} دریافتی | ${toPersianDigits(trCount)} ترجمه`);
+
         const paint = () => {
           const doneNow = kvHits + dispCompleted;
           const pct = Math.max(2, Math.min(100, Math.round((doneNow / overallTotal) * 100)));
           if (progressBar) progressBar.style.width = `${pct}%`;
-          if (statsText) statsText.textContent = `${toPersianDigits(newCount)} خبر جدید | ${toPersianDigits(dispTranslated)} ترجمه`;
+          if (statsText) statsText.textContent = formatStats(dispTranslated);
           if (progressText && batchTotal > 0) {
             progressText.textContent = `در حال ترجمه (${toPersianDigits(dispCompleted)} از ${toPersianDigits(batchTotal)})...`;
           }
@@ -14279,10 +14283,10 @@ ${JSON.stringify(compactPayload)}`;
               _trAnimTimer = setInterval(tick, 140);
             }
           },
-          finish({ finalTranslated, label, pct = 100 }) {
+          finish({ finalTranslated, label, pct = 100, statsLabel = '' }) {
             stopSmoothTrProgress();
             if (progressBar) progressBar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
-            if (statsText) statsText.textContent = `${toPersianDigits(newCount)} خبر جدید | ${toPersianDigits(finalTranslated)} ترجمه`;
+            if (statsText) statsText.textContent = statsLabel || formatStats(finalTranslated);
             if (progressText && label) progressText.textContent = label;
           }
         };
@@ -14321,6 +14325,11 @@ ${JSON.stringify(compactPayload)}`;
 
         let succeededFeeds = 0;
         let sharedAdded = 0;
+        let localCacheHits = 0;
+        let earlyKvHits = 0;
+        let earlyGemTr = 0;
+        let _earlyViewportTrStarted = false;
+        let earlyTrPromise = null;
         let translatedCount = 0;
         let startedBgTranslation = false;
         let doneNewsFeeds = 0;
@@ -14330,10 +14339,17 @@ ${JSON.stringify(compactPayload)}`;
         const totalFeeds = BUILTIN_LIVE_FEEDS.length;
         const totalTwitter = TWITTER_ANALYSTS_23.length;
 
+        const formatSyncStatsLabel = (addedCount, freshTrCount, cachedCount = 0) => {
+          if (cachedCount > 0) {
+            return `${toPersianDigits(addedCount)} دریافتی | ${toPersianDigits(freshTrCount)} ترجمه جدید (${toPersianDigits(cachedCount)} از کش)`;
+          }
+          return `${toPersianDigits(addedCount)} دریافتی | ${toPersianDigits(freshTrCount)} ترجمه جدید`;
+        };
+
         const updateProgressUi = (label, pct) => {
           if (progressText) progressText.textContent = label;
           if (progressBar) progressBar.style.width = `${Math.min(100, Math.max(6, Math.round(pct)))}%`;
-          if (statsText) statsText.textContent = `${toPersianDigits(newCards.length)} جدید | ${toPersianDigits(translatedCount)} ترجمه`;
+          if (statsText) statsText.textContent = formatSyncStatsLabel(newCards.length + sharedAdded, earlyGemTr + translatedCount, localCacheHits + earlyKvHits);
           setSearchRefreshStatus(true, label);
         };
 
@@ -14413,10 +14429,43 @@ ${JSON.stringify(compactPayload)}`;
 
                   // Progressive Render: show this source's new articles IMMEDIATELY
                   if (feedCards.length > 0) {
+                    const beforeLocalTr = feedCards.filter(c => c && c.isTranslated).length;
+                    if (typeof applyLocalTranslationCache === 'function') {
+                      applyLocalTranslationCache(feedCards);
+                    }
+                    const afterLocalTr = feedCards.filter(c => c && c.isTranslated).length;
+                    if (afterLocalTr > beforeLocalTr) localCacheHits += (afterLocalTr - beforeLocalTr);
+
                     feedCards.slice().reverse().forEach(c => state.items.unshift(c));
                     state.items = deduplicateItems(state.items);
                     persistItems();
                     renderAll();
+
+                    // Fast-viewport early translation pass: start KV hydrate + first 3 visible cards immediately
+                    // without waiting for slow RSS proxies or all 23 Twitter analysts (concurrency capped at 1)
+                    if (useGemini && !_earlyViewportTrStarted && !_isBatchTranslating) {
+                      _earlyViewportTrStarted = true;
+                      earlyTrPromise = (async () => {
+                        try {
+                          const earlyTargets = getPrioritizedUntranslatedCards(state.items).slice(0, 12);
+                          if (earlyTargets.length === 0) return;
+                          if (typeof hydrateTranslationsFromWorkerCache === 'function') {
+                            earlyKvHits += Number(await hydrateTranslationsFromWorkerCache(earlyTargets)) || 0;
+                          }
+                          const earlyRemain = getPrioritizedUntranslatedCards(state.items).slice(0, 3);
+                          if (earlyRemain.length === 0) return;
+                          const eRes = await batchTranslateCards(earlyRemain, {
+                            batchSize: 3,
+                            maxItems: 3,
+                            concurrency: 1,
+                            silentErrors: true
+                          });
+                          if (eRes && typeof eRes.translated === 'number') {
+                            earlyGemTr += eRes.translated;
+                          }
+                        } catch (_earlyErr) {}
+                      })();
+                    }
                   }
                 } else {
                   setSourcePillStatus(feed.key, 'warn');
@@ -14486,14 +14535,14 @@ ${JSON.stringify(compactPayload)}`;
               if (ta !== tb) return ta - tb;
               return getItemSortTimestamp(b, 0) - getItemSortTimestamp(a, 0);
             });
-            const newCountFixed = newCards.length;
+            const addedFromFeed = newCards.length + sharedAdded;
             const feedOkCount = succeededFeeds;
 
             setTranslatingIndicator(true);
             if (progressWrap) progressWrap.classList.remove('hidden');
             if (progressBar) progressBar.style.width = '2%';
             if (progressText) progressText.textContent = 'در حال بررسی کش ترجمه‌ها...';
-            if (statsText) statsText.textContent = `${toPersianDigits(newCountFixed)} جدید | ۰ ترجمه`;
+            if (statsText) statsText.textContent = formatSyncStatsLabel(addedFromFeed, earlyGemTr, localCacheHits + earlyKvHits);
 
             (async () => {
               let kvHits = 0;
@@ -14501,11 +14550,15 @@ ${JSON.stringify(compactPayload)}`;
               let attemptedCount = 0;
               let trErrMsg = '';
               try {
+                if (earlyTrPromise) {
+                  await earlyTrPromise;
+                }
                 kvHits = Number(await hydrateTranslationsFromWorkerCache(freshAndCachedUntranslated)) || 0;
-                translatedCount = kvHits;
-                if (statsText) statsText.textContent = `${toPersianDigits(newCountFixed)} جدید | ${toPersianDigits(kvHits)} ترجمه`;
+                const cachedTotalNow = localCacheHits + earlyKvHits + kvHits;
+                translatedCount = earlyGemTr + gemTranslated;
+                if (statsText) statsText.textContent = formatSyncStatsLabel(addedFromFeed, earlyGemTr, cachedTotalNow);
 
-                // Re-read fresh state.items (identical to Settings button Path A) and prioritize visible active-tab cards first
+                // Re-read fresh state.items and prioritize visible active-tab cards first
                 const curVisibleIds = new Set(
                   Array.from(document.querySelectorAll('#feedContainer article.glass-surface[data-card-id]'))
                     .map(el => el.getAttribute('data-card-id'))
@@ -14522,11 +14575,18 @@ ${JSON.stringify(compactPayload)}`;
                     return getItemSortTimestamp(b, 0) - getItemSortTimestamp(a, 0);
                   });
                 const batchTarget = remaining.length;
-                const overallTotal = kvHits + batchTarget;
 
                 let trAnim = null;
                 if (remaining.length > 0) {
-                  trAnim = createSmoothTrProgress({ progressBar, progressText, statsText, newCount: newCountFixed, kvHits, batchTotal: batchTarget });
+                  trAnim = createSmoothTrProgress({
+                    progressBar,
+                    progressText,
+                    statsText,
+                    newCount: addedFromFeed,
+                    kvHits: earlyGemTr,
+                    batchTotal: batchTarget,
+                    statsFormatter: (trNow) => formatSyncStatsLabel(addedFromFeed, trNow, cachedTotalNow)
+                  });
 
                   const res = await batchTranslateCards(remaining, {
                     batchSize: 3,
@@ -14550,26 +14610,30 @@ ${JSON.stringify(compactPayload)}`;
                   trErrMsg = (res && res.error) ? String(res.error).trim() : '';
                 }
 
-                const totalDone = kvHits + gemTranslated;
-                const totalAttempted = kvHits + attemptedCount;
+                const freshTr = earlyGemTr + gemTranslated;
+                const alreadyCached = cachedTotalNow;
+                const totalDone = freshTr + alreadyCached;
                 const failedCount = Math.max(0, attemptedCount - gemTranslated);
-                translatedCount = totalDone;
+                translatedCount = freshTr;
+                const finalStatsStr = formatSyncStatsLabel(addedFromFeed, freshTr, alreadyCached);
                 let finalLabel = `بروزرسانی کامل شد (${toPersianDigits(feedOkCount)} منبع موفق)`;
-                if (totalDone > 0 && failedCount > 0) {
-                  finalLabel = `${toPersianDigits(totalDone)} از ${toPersianDigits(totalAttempted)} خبر صف ترجمه شد (${toPersianDigits(failedCount)} ناموفق)`;
-                } else if (totalDone > 0) {
-                  finalLabel = `بروزرسانی و ترجمه کامل شد (${toPersianDigits(totalDone)} خبر)`;
+                if (freshTr > 0 && failedCount > 0) {
+                  finalLabel = `${toPersianDigits(freshTr)} ترجمه جدید (${toPersianDigits(failedCount)} ناموفق)`;
+                } else if (freshTr > 0) {
+                  finalLabel = `بروزرسانی و ترجمه کامل شد (${toPersianDigits(freshTr)} جدید)`;
+                } else if (alreadyCached > 0 && failedCount === 0) {
+                  finalLabel = `همه اخبار آماده است (${toPersianDigits(alreadyCached)} از کش)`;
                 } else if (failedCount > 0 || trErrMsg) {
                   finalLabel = failedCount > 0
                     ? `ترجمه انجام نشد (${toPersianDigits(failedCount)} ناموفق)`
                     : trErrMsg.slice(0, 70);
                 }
                 if (trAnim) {
-                  trAnim.finish({ finalTranslated: totalDone, label: finalLabel, pct: 100 });
+                  trAnim.finish({ finalTranslated: freshTr, label: finalLabel, pct: 100, statsLabel: finalStatsStr });
                 } else {
                   stopSmoothTrProgress();
                   if (progressBar) progressBar.style.width = '100%';
-                  if (statsText) statsText.textContent = `${toPersianDigits(newCountFixed)} جدید | ${toPersianDigits(totalDone)} ترجمه`;
+                  if (statsText) statsText.textContent = finalStatsStr;
                   if (progressText) progressText.textContent = finalLabel;
                 }
               } catch (_trErr) {
@@ -14593,7 +14657,7 @@ ${JSON.stringify(compactPayload)}`;
           if (!startedBgTranslation) {
             if (progressBar) progressBar.style.width = '100%';
             if (progressText) progressText.textContent = `بروزرسانی کامل شد (${toPersianDigits(succeededFeeds)} منبع موفق)`;
-            if (statsText) statsText.textContent = `${toPersianDigits(newCards.length)} جدید | ${toPersianDigits(translatedCount)} ترجمه`;
+            if (statsText) statsText.textContent = formatSyncStatsLabel(newCards.length + sharedAdded, earlyGemTr + translatedCount, localCacheHits + earlyKvHits);
           }
           manualRefreshBtn.disabled = false;
           manualRefreshIcon.classList.remove('animate-spin');
