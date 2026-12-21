@@ -655,12 +655,36 @@
     .mf-tweet-body {
       font-family: 'Plus Jakarta Sans', 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 13.5px;
-      line-height: 1.65;
+      font-weight: 500;
+      line-height: 1.52;
       letter-spacing: -0.005em;
       color: #ECEEF2 !important;
     }
     html[data-theme="light"] .mf-tweet-body {
       color: #1E2028 !important;
+    }
+    .mf-tweet-body .mf-tw-gap {
+      display: block;
+      height: 0.45em;
+    }
+    .mf-tweet-body a {
+      color: #38bdf8;
+    }
+    /* Android Chrome 60fps smooth scroll: disable heavy per-card blur ONLY on scrolling feed cards */
+    html.is-android #feedContainer article.glass-surface,
+    html.is-android article.glass-surface,
+    html.is-android .card-inview-glass {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: rgba(22, 24, 34, 0.84) !important;
+    }
+    html.is-android[data-theme="light"] #feedContainer article.glass-surface,
+    html.is-android[data-theme="light"] article.glass-surface,
+    html.is-android[data-theme="light"] .card-inview-glass {
+      background: rgba(255, 255, 255, 0.88) !important;
+    }
+    html[data-theme="light"] .mf-tweet-body a {
+      color: #0284c7;
     }
 
     /* Refined Apple iOS Liquid Glass Light Theme */
@@ -3637,6 +3661,7 @@
   </div>
 
   <script>
+    if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add('is-android');
     (function () {
       const SUPABASE_URL = 'https://izhrdqfbfgzjrtvweufs.supabase.co';
       const SUPABASE_KEY = 'sb_publishable_7BkakYehiA9g-2ynvMgJMw_gx3X_7w_';
@@ -4958,15 +4983,25 @@
       }
 
       function formatTweetBodyWithLinks(rawText, isPersianBody) {
-        const text = String(rawText || '');
+        const text = String(rawText || '')
+          .replace(/\r\n?/g, '\n')
+          .replace(/[ \t]+\n/g, '\n')
+          .replace(/\n{3,}/g, '\n\n')
+          .trim();
         const urlRe = /(https?:\/\/[^\s<>"')]+)/gi;
+        const renderTextChunk = (chunk) => {
+          const clean = stripAtMentions(chunk);
+          return clean
+            .split(/\n{2,}/)
+            .map((p) => (isPersianBody ? formatBidi(p) : escapeHtml(p)))
+            .join('<span class="mf-tw-gap" aria-hidden="true"></span>');
+        };
         let out = '';
         let last = 0;
         let m;
         while ((m = urlRe.exec(text)) !== null) {
           if (m.index > last) {
-            const seg = stripAtMentions(text.slice(last, m.index));
-            out += isPersianBody ? formatBidi(seg) : escapeHtml(seg);
+            out += renderTextChunk(text.slice(last, m.index));
           }
           const rawUrl = m[1];
           let safeHref = rawUrl;
@@ -4974,20 +5009,24 @@
           let display = rawUrl.replace(/^https?:\/\/(?:www\.)?/i, '');
           try {
             const u = new URL(rawUrl);
+            const host = u.hostname.replace(/^www\./i, '');
             const pathParts = u.pathname.split('/').filter(Boolean);
-            if (display.length > 34) {
-              const firstSeg = pathParts[0] ? '/' + pathParts[0] : '';
-              display = `${u.hostname.replace(/^www\./i, '')}${firstSeg}/…`;
+            if (display.length > 28) {
+              const firstSeg = pathParts[0] || '';
+              if (firstSeg && firstSeg.length <= 14 && (host.length + firstSeg.length + 2) <= 28) {
+                display = `${host}/${firstSeg}/…`;
+              } else {
+                display = `${host}/…`;
+              }
             }
           } catch (_e2) {
-            if (display.length > 34) display = display.slice(0, 31) + '…';
+            if (display.length > 28) display = display.slice(0, 25) + '…';
           }
-          out += `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline inline-block max-w-full align-bottom" dir="ltr" style="unicode-bidi:isolate;overflow-wrap:anywhere;word-break:break-all;">${escapeHtml(display)} ↗</a>`;
+          out += `<a href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer" class="hover:underline inline-flex items-center max-w-full align-bottom truncate whitespace-nowrap" dir="ltr" style="unicode-bidi:isolate;">${escapeHtml(display)}&nbsp;↗</a>`;
           last = urlRe.lastIndex;
         }
         if (last < text.length) {
-          const tail = stripAtMentions(text.slice(last));
-          out += isPersianBody ? formatBidi(tail) : escapeHtml(tail);
+          out += renderTextChunk(text.slice(last));
         }
         return out;
       }
@@ -8693,6 +8732,7 @@
           const needsTranslation = !_titleHasFa && (/[A-Za-z]/.test(String(item.title || '')) || /انگلیسی/.test(String(item.tag || '')));
           const isTranslatingNow = state.translatingIds.has(item.id);
           const sentiment = SENTIMENT_META[item.sentiment] || SENTIMENT_META.neutral;
+          const hideBreakingPill = item.sentiment === 'important' && (state.activeTab === 'analysts' || item.category === 'analysts');
           const hasMetrics = Array.isArray(item.metrics) && item.metrics.length > 0;
           const hasPoints = Array.isArray(item.keyPoints) && item.keyPoints.length > 0;
           const catLabelMap = { analysts: 'تحلیلگران', crypto: 'کریپتو', fundamental: 'فاندامنتال', ai: 'هوش مصنوعی' };
@@ -8722,7 +8762,7 @@
                       <div class="text-xs font-bold text-slate-200 truncate inline-flex items-center min-w-0 flex-1"><span class="${isTwitterSourceName(item.source, item) ? 'ltr-inline' : ''} truncate" ${isTwitterSourceName(item.source, item) ? 'lang="en"' : ''}>${isTwitterSourceName(item.source, item) ? escapeHtml(cleanSourceDisplayName(item.source || 'X')) : formatBidi(cleanSourceDisplayName(item.source || 'فید شخصی'))}</span></div>
                       ${cleanTopicTag ? `<span class="mf-tag-quiet mf-header-pill">${formatBidi(cleanTopicTag)}</span>` : ''}
                     </div>
-                    <span class="mf-header-pill ${sentiment.cls}"><span class="${sentiment.dotCls || 'mf-sent-dot is-neutral'}" aria-hidden="true"></span><span>${sentiment.label}</span></span>
+                    ${hideBreakingPill ? '' : `<span class="mf-header-pill ${sentiment.cls}"><span class="${sentiment.dotCls || 'mf-sent-dot is-neutral'}" aria-hidden="true"></span><span>${sentiment.label}</span></span>`}
                   </div>
                   <div class="text-[10px] text-slate-400 mt-0.5 leading-tight" dir="rtl">${escapeHtml((item.publishedAt ? formatFullPersianDateTime(item.publishedAt) : '') || item.time || 'هم‌اکنون')}</div>
                 </div>
@@ -9962,7 +10002,7 @@
           const nextTab = btn.dataset.tab;
           if (!nextTab) return;
           if (!state.onlyBookmarks && state.activeTab === nextTab) {
-            window.scrollTo(0, 0);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
             return;
           }
           state.onlyBookmarks = false;
@@ -9971,7 +10011,9 @@
           state.activeSource = 'all';
           state.activeOnchainMetric = 'all';
 
-          window.scrollTo(0, 0);
+          if (Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0) > 20) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
           renderAll();
 
           if (state.activeTab === 'watchlist') {
@@ -12316,7 +12358,7 @@ Summary: ${srcSummary}`;
       async function callGeminiBatchTranslate(apiKey, batchItems) {
         const compactPayload = batchItems.map((it, idx) => {
           const rawId = String(it.id || '').trim();
-          const stableCacheId = /^ptr-\d+/i.test(rawId) ? '' : rawId;
+          const stableCacheId = /^(ptr|rss|shared|json|custom|pub|briefing|tw|x|item|card)[-_]?\d+/i.test(rawId) ? '' : rawId;
           return {
             id: String(idx),
             cacheId: stableCacheId,
@@ -12817,13 +12859,13 @@ ${JSON.stringify(compactPayload)}`;
         try {
           const payloadItems = candidates.map(it => {
             const rawId = String(it.id || '').trim();
-            const stableCacheId = /^ptr-\d+/i.test(rawId) ? '' : rawId;
+            const stableCacheId = /^(ptr|rss|shared|json|custom|pub|briefing|tw|x|item|card)[-_]?\d+/i.test(rawId) ? '' : rawId;
             return {
               id: rawId,
               cacheId: stableCacheId,
               url: canonicalizeUrl(it.sourceUrl || it.link || '') || '',
-              title: String(it.originalTitle || it.title || '').slice(0, 280),
-              summary: String(it.originalSummary || it.summary || '').slice(0, 480)
+              title: String(it.originalTitle || it.title || '').slice(0, 260),
+              summary: String(it.originalSummary || it.summary || '').slice(0, 420)
             };
           });
           const res = await fetchWithTimeout(`${wCfg.url}/api/translations/lookup`, {
