@@ -12361,8 +12361,14 @@ ${JSON.stringify(compactPayload)}`;
         if (trBtn) trBtn.disabled = isOn;
       }
 
-      async function batchTranslateCards(targetCards, { batchSize = 3, maxItems = 50, concurrency = 3, silentErrors = false, onlyTab = '', allowRetranslate = false, onProgress = null } = {}) {
-        if (_isBatchTranslating) return { translated: 0, attempted: 0, totalPlanned: 0, error: '', busy: true };
+      let _pendingPriorityTranslate = null;
+      async function batchTranslateCards(targetCards, { batchSize = 3, maxItems = 50, concurrency = 3, silentErrors = false, onlyTab = '', allowRetranslate = false, onProgress = null, priorityQueueIfBusy = false } = {}) {
+        if (_isBatchTranslating) {
+          if (priorityQueueIfBusy && Array.isArray(targetCards) && targetCards.length > 0) {
+            _pendingPriorityTranslate = { targetCards: targetCards.slice(), batchSize, maxItems, concurrency, silentErrors, onlyTab, allowRetranslate, onProgress };
+          }
+          return { translated: 0, attempted: 0, totalPlanned: 0, error: '', busy: true, queued: Boolean(priorityQueueIfBusy) };
+        }
         const shouldTranslate = onlyTab ? true : (!rssAutoTranslateToggle || rssAutoTranslateToggle.checked);
         const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { mode: 'personal', url: '' };
         const isWorkerMode = wCfg.mode === 'worker' && Boolean(wCfg.url);
@@ -12565,6 +12571,26 @@ ${JSON.stringify(compactPayload)}`;
         } finally {
           _isBatchTranslating = false;
           setTranslatingIndicator(false);
+          if (_pendingPriorityTranslate) {
+            const nextJob = _pendingPriorityTranslate;
+            _pendingPriorityTranslate = null;
+            setTimeout(() => {
+              const freshTargets = nextJob.targetCards
+                .map(it => state.items.find(x => x.id === (it && it.id)) || it)
+                .filter(it => it && !isLowQualityStubItem(it) && isCardUntranslatedEnglish(it));
+              if (freshTargets.length > 0) {
+                batchTranslateCards(freshTargets, {
+                  batchSize: nextJob.batchSize || 3,
+                  maxItems: nextJob.maxItems || 50,
+                  concurrency: nextJob.concurrency || 3,
+                  silentErrors: nextJob.silentErrors,
+                  onlyTab: nextJob.onlyTab || '',
+                  allowRetranslate: Boolean(nextJob.allowRetranslate),
+                  onProgress: nextJob.onProgress || null
+                });
+              }
+            }, 80);
+          }
         }
       }
 
@@ -12706,7 +12732,8 @@ ${JSON.stringify(compactPayload)}`;
           translateTabBtn.classList.add('is-translating');
           showToast(isRetrans ? `در حال بازترجمه اخبار ${TAB_FA_NAMES[activeTab]} با پرامپت جدید…` : `در حال ترجمه اخبار ${TAB_FA_NAMES[activeTab]}…`, 'info');
           try {
-            const res = await batchTranslateCards(tabTargets, { batchSize: 3, maxItems: isRetrans ? 30 : 60, silentErrors: true, onlyTab: activeTab, allowRetranslate: isRetrans });
+            await hydrateTranslationsFromWorkerCache(tabTargets);
+            const res = await batchTranslateCards(tabTargets, { batchSize: 3, maxItems: isRetrans ? 30 : 60, silentErrors: true, onlyTab: activeTab, allowRetranslate: isRetrans, priorityQueueIfBusy: true });
             if (res && res.error) {
               const is429 = /429|quota|rate|RESOURCE_EXHAUSTED/i.test(res.error);
               const isNet = /abort|fetch|network|timeout/i.test(res.error);
@@ -13782,6 +13809,10 @@ ${JSON.stringify(compactPayload)}`;
             const twCards = (twOutcomeResult && Array.isArray(twOutcomeResult.addedEntries))
               ? twOutcomeResult.addedEntries.map(e => e.card)
               : [];
+            const visibleNowIds = new Set(
+              Array.from(document.querySelectorAll('#feedContainer article[data-card-id]'))
+                .map(el => el.getAttribute('data-card-id'))
+            );
             const seenTr = new Set();
             const freshAndCachedUntranslated = [
               ...newCards,
@@ -13791,6 +13822,14 @@ ${JSON.stringify(compactPayload)}`;
               if (!it || !it.id || seenTr.has(it.id) || isLowQualityStubItem(it)) return false;
               seenTr.add(it.id);
               return true;
+            }).sort((a, b) => {
+              const va = visibleNowIds.has(a.id) ? 0 : 1;
+              const vb = visibleNowIds.has(b.id) ? 0 : 1;
+              if (va !== vb) return va - vb;
+              const ta = a.category === state.activeTab ? 0 : 1;
+              const tb = b.category === state.activeTab ? 0 : 1;
+              if (ta !== tb) return ta - tb;
+              return getItemSortTimestamp(b, 0) - getItemSortTimestamp(a, 0);
             });
             const newCountFixed = newCards.length;
             const feedOkCount = succeededFeeds;
@@ -13823,13 +13862,16 @@ ${JSON.stringify(compactPayload)}`;
                     batchSize: 3,
                     maxItems: 50,
                     silentErrors: false,
+                    priorityQueueIfBusy: true,
                     onProgress: (p) => {
                       if (trAnim) trAnim.update(p.completed, p.translated);
                     }
                   });
                   if (res && res.busy) {
                     stopSmoothTrProgress();
-                    if (progressText) progressText.textContent = 'ترجمه در پس‌زمینه هم‌اکنون فعال است...';
+                    if (progressText) progressText.textContent = res.queued
+                      ? 'صف ترجمه اخبار تازه فعال شد...'
+                      : 'ترجمه در پس‌زمینه هم‌اکنون فعال است...';
                     return;
                   }
                   gemTranslated = (res && res.translated) || 0;
