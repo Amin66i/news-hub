@@ -7270,8 +7270,34 @@
         }, { passive: true });
       }
 
+      const MAX_STORED_FEED_ITEMS = 260;
+      function _trimFeedItemsForStorage(items, nonBookmarkCap) {
+        if (!Array.isArray(items)) return [];
+        const bmSet = (state && state.bookmarks instanceof Set) ? state.bookmarks : new Set();
+        const saved = [];
+        const others = [];
+        for (let i = 0; i < items.length; i++) {
+          const it = items[i];
+          if (!it || typeof it !== 'object') continue;
+          if (bmSet.has(it.id)) saved.push(it);
+          else others.push(it);
+        }
+        others.sort((a, b) => getItemSortTimestamp(b, 0) - getItemSortTimestamp(a, 0));
+        return [...saved, ...others.slice(0, nonBookmarkCap)];
+      }
+
       function persistItems() {
-        safeSetStorage(STORAGE_KEY_ITEMS, state.items);
+        const tiers = [MAX_STORED_FEED_ITEMS, 180, 120, 80];
+        for (let i = 0; i < tiers.length; i++) {
+          const trimmed = _trimFeedItemsForStorage(state.items, tiers[i]);
+          if (safeSetStorage(STORAGE_KEY_ITEMS, trimmed)) {
+            if (i === 0 && state.items.length > trimmed.length) {
+              state.items = trimmed;
+            }
+            return true;
+          }
+        }
+        return false;
       }
 
       function persistBookmarks() {
@@ -14107,8 +14133,27 @@ ${JSON.stringify(compactPayload)}`;
       renderAll();
       hydrateTranslationsFromWorkerCache(state.items);
       fetchCryptoWatchlist(false);
+      // One-time safe repair: clear stale pre-date-fix RSS cache ONLY (never touches bookmarks, settings, Worker URL, push subscription, notification prefs, breakingOnly, theme, watchlist, or disabled sources)
+      const STORAGE_KEY_FEED_REPAIR_V1 = 'mf_feed_date_fix_v1';
+      let _didRunFeedRepairV1 = false;
+      try {
+        if (localStorage.getItem(STORAGE_KEY_FEED_REPAIR_V1) !== '1') {
+          const bmSet = (state && state.bookmarks instanceof Set) ? state.bookmarks : new Set();
+          state.items = (state.items || []).filter(it => it && bmSet.has(it.id));
+          localStorage.setItem(STORAGE_KEY_FEED_REPAIR_V1, '1');
+          persistItems();
+          renderAll();
+          _didRunFeedRepairV1 = true;
+        }
+      } catch (_migErr) {}
+
       fetchSupabasePosts();
       fetchSharedNewsJson();
+      if (_didRunFeedRepairV1) {
+        setTimeout(() => {
+          if (typeof refreshAllLiveFeeds === 'function') refreshAllLiveFeeds();
+        }, 120);
+      }
       requestAnimationFrame(positionTabActivePill);
       // Heal any legacy cached translation typos/duplicates immediately on load
       (function sanitizeCachedTranslationsOnce() {
