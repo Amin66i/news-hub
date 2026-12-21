@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <script>
+    if (/android/i.test(navigator.userAgent || '') || (navigator.userAgentData && navigator.userAgentData.platform === 'Android')) {
+      document.documentElement.classList.add('is-android');
+    }
+  </script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="myFeed" />
@@ -670,19 +675,7 @@
     .mf-tweet-body a {
       color: #38bdf8;
     }
-    /* Android Chrome 60fps smooth scroll: disable heavy per-card blur ONLY on scrolling feed cards */
-    html.is-android #feedContainer article.glass-surface,
-    html.is-android article.glass-surface,
-    html.is-android .card-inview-glass {
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-      background: rgba(22, 24, 34, 0.84) !important;
-    }
-    html.is-android[data-theme="light"] #feedContainer article.glass-surface,
-    html.is-android[data-theme="light"] article.glass-surface,
-    html.is-android[data-theme="light"] .card-inview-glass {
-      background: rgba(255, 255, 255, 0.88) !important;
-    }
+
     html[data-theme="light"] .mf-tweet-body a {
       color: #0284c7;
     }
@@ -1360,17 +1353,7 @@
     html[data-theme="light"] .mf-source-bar .mf-source-glass:hover {
       background: rgba(255, 255, 255, 0.88) !important;
     }
-    /* Android Chrome/Firefox 60fps: no per-card backdrop-filter blur on source bar */
-    html.is-android .mf-source-bar {
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-      background: rgba(255, 255, 255, 0.08) !important;
-      border: 1px solid rgba(255, 255, 255, 0.14) !important;
-    }
-    html.is-android[data-theme="light"] .mf-source-bar {
-      background: rgba(255, 255, 255, 0.72) !important;
-      border: 1px solid rgba(255, 255, 255, 0.88) !important;
-    }
+
 
     .mf-sent-dot {
       display: inline-block;
@@ -2874,6 +2857,90 @@
       flex-shrink: 0;
       gap: 6px;
     }
+
+    /* === Ultra-Lightweight Minimal Android Mode (ZERO change to iOS/Safari/Desktop) === */
+    html.is-android,
+    html.is-android * ,
+    html.is-android *::before,
+    html.is-android *::after {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    html.is-android,
+    html.is-android body {
+      background: #0E1117 !important;
+      background-image: none !important;
+    }
+    html.is-android[data-theme="light"],
+    html.is-android[data-theme="light"] body {
+      background: #F4F5F8 !important;
+      background-image: none !important;
+    }
+    html.is-android .ambient-bg,
+    html.is-android .ambient-bg::before,
+    html.is-android .ambient-bg::after {
+      display: none !important;
+      filter: none !important;
+      animation: none !important;
+    }
+    html.is-android .glass-surface,
+    html.is-android .glass-card,
+    html.is-android .card-inview-glass,
+    html.is-android #feedContainer article.glass-surface,
+    html.is-android .tweet-preview-shell,
+    html.is-android header,
+    html.is-android #bottomTabBar,
+    html.is-android .bottom-tab-bar,
+    html.is-android .mf-search-wrap,
+    html.is-android #toast,
+    html.is-android #manageDrawer,
+    html.is-android #glossarySheet {
+      background: #171A23 !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+      box-shadow: none !important;
+      will-change: auto !important;
+    }
+    html.is-android[data-theme="light"] .glass-surface,
+    html.is-android[data-theme="light"] .glass-card,
+    html.is-android[data-theme="light"] .card-inview-glass,
+    html.is-android[data-theme="light"] #feedContainer article.glass-surface,
+    html.is-android[data-theme="light"] .tweet-preview-shell,
+    html.is-android[data-theme="light"] header,
+    html.is-android[data-theme="light"] #bottomTabBar,
+    html.is-android[data-theme="light"] .bottom-tab-bar,
+    html.is-android[data-theme="light"] .mf-search-wrap,
+    html.is-android[data-theme="light"] #toast,
+    html.is-android[data-theme="light"] #manageDrawer,
+    html.is-android[data-theme="light"] #glossarySheet {
+      background: #FFFFFF !important;
+      border-color: rgba(15, 23, 42, 0.08) !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+      will-change: auto !important;
+    }
+    html.is-android .mf-source-bar {
+      background: rgba(255, 255, 255, 0.05) !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      box-shadow: none !important;
+    }
+    html.is-android[data-theme="light"] .mf-source-bar {
+      background: #F1F3F6 !important;
+      border: 1px solid rgba(15, 23, 42, 0.07) !important;
+      box-shadow: none !important;
+    }
+    html.is-android .mf-source-bar .mf-source-glass {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      box-shadow: none !important;
+    }
+    html.is-android[data-theme="light"] .mf-source-bar .mf-source-glass {
+      background: #FFFFFF !important;
+      border: 1px solid rgba(15, 23, 42, 0.10) !important;
+      box-shadow: none !important;
+    }
+    html.is-android #feedContainer article.glass-surface {
+      content-visibility: auto;
+      contain-intrinsic-size: 320px;
+    }
   </style>
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
@@ -3704,7 +3771,6 @@
   </div>
 
   <script>
-    if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add('is-android');
     (function () {
       const SUPABASE_URL = 'https://izhrdqfbfgzjrtvweufs.supabase.co';
       const SUPABASE_KEY = 'sb_publishable_7BkakYehiA9g-2ynvMgJMw_gx3X_7w_';
