@@ -4862,9 +4862,9 @@
       }
 
       function parseSafeDateIso(val) {
-        if (!val) return new Date().toISOString();
+        if (!val) return '';
         const raw = String(val).trim();
-        if (!raw) return new Date().toISOString();
+        if (!raw) return '';
         // Handle rss2json "YYYY-MM-DD HH:MM:SS" as UTC
         let candidate = raw;
         if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(:\d{2})?$/.test(raw)) {
@@ -4874,12 +4874,13 @@
         if (Number.isNaN(d.getTime())) {
           d = new Date(raw);
         }
-        return Number.isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
+        return Number.isNaN(d.getTime()) ? '' : d.toISOString();
       }
 
       function formatFullPersianDateTime(dateInput) {
         if (!dateInput) return '';
         const iso = parseSafeDateIso(dateInput);
+        if (!iso) return '';
         const d = new Date(iso);
         if (Number.isNaN(d.getTime())) return '';
         try {
@@ -7575,7 +7576,7 @@
           const ts = Date.parse(item.publishedAt);
           if (!Number.isNaN(ts)) return ts;
         }
-        return 1797400000000 - (fallbackIdx * 60000);
+        return -1 - (fallbackIdx || 0);
       }
 
       function isOnchainItem(item) {
@@ -12197,13 +12198,18 @@ Summary: ${srcSummary}`;
       }
 
       async function callGeminiBatchTranslate(apiKey, batchItems) {
-        const compactPayload = batchItems.map((it, idx) => ({
-          id: String(idx),
-          cacheId: String(it.id || ''),
-          source: String(it.source || 'News'),
-          title: String(it.originalTitle || it.title || '').slice(0, 260),
-          summary: String(it.originalSummary || it.summary || '').slice(0, 420)
-        }));
+        const compactPayload = batchItems.map((it, idx) => {
+          const rawId = String(it.id || '').trim();
+          const stableCacheId = /^ptr-\d+/i.test(rawId) ? '' : rawId;
+          return {
+            id: String(idx),
+            cacheId: stableCacheId,
+            url: canonicalizeUrl(it.sourceUrl || it.link || '') || '',
+            source: String(it.source || 'News'),
+            title: String(it.originalTitle || it.title || '').slice(0, 260),
+            summary: String(it.originalSummary || it.summary || '').slice(0, 420)
+          };
+        });
 
         const wCfgTr = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { mode: 'personal', url: '' };
         if (wCfgTr.mode === 'worker' && wCfgTr.url) {
@@ -12573,12 +12579,17 @@ ${JSON.stringify(compactPayload)}`;
         _isHydratingKvTranslations = true;
         setTranslatingIndicator(true);
         try {
-          const payloadItems = candidates.map(it => ({
-            id: String(it.id),
-            cacheId: String(it.id),
-            title: String(it.originalTitle || it.title || '').slice(0, 280),
-            summary: String(it.originalSummary || it.summary || '').slice(0, 480)
-          }));
+          const payloadItems = candidates.map(it => {
+            const rawId = String(it.id || '').trim();
+            const stableCacheId = /^ptr-\d+/i.test(rawId) ? '' : rawId;
+            return {
+              id: rawId,
+              cacheId: stableCacheId,
+              url: canonicalizeUrl(it.sourceUrl || it.link || '') || '',
+              title: String(it.originalTitle || it.title || '').slice(0, 280),
+              summary: String(it.originalSummary || it.summary || '').slice(0, 480)
+            };
+          });
           const res = await fetchWithTimeout(`${wCfg.url}/api/translations/lookup`, {
             method: 'POST',
             headers: buildWorkerHeaders(wCfg.token),
@@ -13376,7 +13387,7 @@ ${JSON.stringify(compactPayload)}`;
       function deduplicateItems(items) {
         if (!Array.isArray(items)) return [];
         applyLocalTranslationCache(items);
-        const seen = new Set();
+        const seenMap = new Map();
         const result = [];
         items.forEach(raw => {
           if (!raw || typeof raw !== 'object') return;
@@ -13390,15 +13401,24 @@ ${JSON.stringify(compactPayload)}`;
           if (nt) titleKeys.push('t:' + nt);
           if (no && no !== nt) titleKeys.push('t:' + no);
 
-          const isDup =
-            (idKey && seen.has(idKey)) ||
-            urlKeys.some(k => seen.has(k)) ||
-            titleKeys.some(k => seen.has(k));
-          if (isDup) return;
+          const existing =
+            (idKey && seenMap.get(idKey)) ||
+            urlKeys.map(k => seenMap.get(k)).find(Boolean) ||
+            titleKeys.map(k => seenMap.get(k)).find(Boolean) ||
+            null;
+          if (existing) {
+            const existingValid = existing.publishedAt && !Number.isNaN(Date.parse(existing.publishedAt));
+            const incomingValid = item.publishedAt && !Number.isNaN(Date.parse(item.publishedAt));
+            if (!existingValid && incomingValid) {
+              existing.publishedAt = item.publishedAt;
+              if (item.time) existing.time = item.time;
+            }
+            return;
+          }
 
-          if (idKey) seen.add(idKey);
-          urlKeys.forEach(k => seen.add(k));
-          titleKeys.forEach(k => seen.add(k));
+          if (idKey) seenMap.set(idKey, item);
+          urlKeys.forEach(k => seenMap.set(k, item));
+          titleKeys.forEach(k => seenMap.set(k, item));
           result.push(item);
         });
         return result;
