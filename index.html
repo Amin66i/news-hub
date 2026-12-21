@@ -12005,7 +12005,32 @@
         throw lastErr;
       }
 
-      async function enrichWithGeminiApi(apiKey, rawTitle, rawDesc, sourceName) {
+      async function enrichWithGeminiApi(apiKey, rawTitle, rawDesc, sourceName, meta = {}) {
+        const wCfgSingle = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { mode: 'personal', url: '' };
+        if (wCfgSingle.mode === 'worker' && wCfgSingle.url) {
+          const rawId = String((meta && meta.id) || '').trim();
+          const stableCacheId = /^(ptr|rss|shared|json|custom|pub|briefing|tw|x|item|card)[-_]?\d+/i.test(rawId) ? '' : rawId;
+          const canonUrl = canonicalizeUrl((meta && meta.url) || '') || '';
+          const payload = {
+            cacheId: stableCacheId,
+            url: canonUrl,
+            source: String(sourceName || 'News'),
+            category: String((meta && meta.category) || ''),
+            title: String(rawTitle || '').slice(0, 260),
+            summary: String((meta && meta.rawSummary) || rawDesc || '').slice(0, 420)
+          };
+          const resSingle = await fetchWithTimeout(`${wCfgSingle.url}/api/translate`, {
+            method: 'POST',
+            headers: buildWorkerHeaders(wCfgSingle.token),
+            body: JSON.stringify(payload)
+          }, 22000);
+          const jsonSingle = await resSingle.json().catch(() => null);
+          if (!resSingle.ok || !jsonSingle || !jsonSingle.ok || !jsonSingle.result) {
+            throw new Error((jsonSingle && jsonSingle.error) || `خطای ترجمه Worker (HTTP ${resSingle.status})`);
+          }
+          console.info('[myFeed single translate]', jsonSingle.model || 'worker', jsonSingle.cached ? 'KV-HIT' : 'KV-WRITE', `${jsonSingle.durationMs || 0}ms`);
+          return jsonSingle.result;
+        }
         const promptText = `You are a brilliant, warm crypto, on-chain, and macroeconomics professor explaining breaking news clearly to a smart beginner in Persian.
 Translate this English news item from ${sourceName} with FULL technical accuracy (never shallow or wrong), using short, crystal-clear, natural, respectful sentences with zero stiff/robotic phrasing — so even a newcomer grasps the exact point on the very first read.
 
@@ -12984,7 +13009,7 @@ ${JSON.stringify(compactPayload)}`;
       let _geminiBackoffUntil = 0;
       let _lastGeminiErrorMsg = '';
 
-      async function translateItemSequentially({ rawTitle, rawSummary, cleanDesc, sourceLabel, useGemini, geminiKey, shouldTranslate, prefixTag }) {
+      async function translateItemSequentially({ rawTitle, rawSummary, cleanDesc, sourceLabel, useGemini, geminiKey, shouldTranslate, prefixTag, itemId, itemUrl, itemCategory }) {
         let finalTitle = rawTitle;
         let finalSummary = rawSummary;
         let wasTranslated = false;
@@ -13010,7 +13035,7 @@ ${JSON.stringify(compactPayload)}`;
         }
 
         try {
-          const aiResult = await enrichWithGeminiApi(key, rawTitle, cleanDesc || rawSummary || rawTitle, sourceLabel);
+          const aiResult = await enrichWithGeminiApi(key, rawTitle, cleanDesc || rawSummary || rawTitle, sourceLabel, { id: itemId || '', url: itemUrl || '', category: itemCategory || '', rawSummary: rawSummary || '' });
           const _singleFaTitle = aiResult && aiResult.title ? sanitizePersianTranslation(String(aiResult.title).trim()) : '';
           if (_singleFaTitle && (!/[A-Za-z]/.test(rawTitle) || hasPersianChars(_singleFaTitle))) {
             _lastGeminiErrorMsg = '';
@@ -13111,7 +13136,10 @@ ${JSON.stringify(compactPayload)}`;
             useGemini,
             geminiKey,
             shouldTranslate: true,
-            prefixTag
+            prefixTag,
+            itemId: item.id,
+            itemUrl: item.sourceUrl || item.link || '',
+            itemCategory: item.category || ''
           });
 
           if (res.wasTranslated) {
