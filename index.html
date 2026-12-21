@@ -1329,6 +1329,49 @@
       background: rgba(255, 252, 248, 0.94) !important;
     }
 
+    /* Frosted-glass source-bar capsule (myTSE-inspired) */
+    .mf-source-bar {
+      background: rgba(255, 255, 255, 0.075);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 18px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(20px) saturate(145%);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
+    }
+    html[data-theme="light"] .mf-source-bar {
+      background: rgba(255, 255, 255, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 8px 20px rgba(45, 52, 82, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.90), inset 0 -1px 0 rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(20px) saturate(145%);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
+    }
+    .mf-source-bar .mf-source-glass {
+      background: rgba(255, 255, 255, 0.09) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 6px rgba(0, 0, 0, 0.12) !important;
+    }
+    html[data-theme="light"] .mf-source-bar .mf-source-glass {
+      background: rgba(255, 255, 255, 0.62) !important;
+      border: 1px solid rgba(255, 255, 255, 0.90) !important;
+      box-shadow: 0 2px 8px rgba(45, 52, 82, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+    }
+    .mf-source-bar .mf-source-glass:hover {
+      background: rgba(255, 255, 255, 0.15) !important;
+    }
+    html[data-theme="light"] .mf-source-bar .mf-source-glass:hover {
+      background: rgba(255, 255, 255, 0.88) !important;
+    }
+    /* Android Chrome/Firefox 60fps: no per-card backdrop-filter blur on source bar */
+    html.is-android .mf-source-bar {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: rgba(255, 255, 255, 0.08) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    }
+    html.is-android[data-theme="light"] .mf-source-bar {
+      background: rgba(255, 255, 255, 0.72) !important;
+      border: 1px solid rgba(255, 255, 255, 0.88) !important;
+    }
+
     .mf-sent-dot {
       display: inline-block;
       width: 5px;
@@ -8847,7 +8890,7 @@
                     ? '<path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-5.197-3.028A1 1 0 008 9.028v5.944a1 1 0 001.555.832l5.197-3.028a1 1 0 000-1.608z" /><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />'
                     : '<path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" />';
                 return `
-                  <div class="mt-2.5 rounded-xl px-2.5 py-1.5 bg-white/[0.05] border border-white/12 flex items-center justify-between gap-2">
+                  <div class="mf-source-bar mt-2.5 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5 min-w-0">
                       <span class="mf-globe-glass w-5 h-5 rounded-full flex items-center justify-center shrink-0 overflow-hidden">
                         ${favDomain ? `<img decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(favDomain)}&sz=64" alt="" class="w-3.5 h-3.5 rounded-sm object-contain" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" /><svg class="hidden w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">${iconSvg}</svg>` : `<svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">${iconSvg}</svg>`}
@@ -11659,7 +11702,7 @@
           setStatus(workerStatusEl, 'در حال بررسی سلامت Worker...', 'info');
           try {
             const _t0 = Date.now();
-            const res = await fetchWithTimeout(`${urlVal}/api/health?t=${Date.now()}`, { method: 'GET', cache: 'no-store' }, 10000);
+            const res = await fetchWithTimeout(`${urlVal}/api/health?t=${Date.now()}`, { method: 'GET', cache: 'no-store' }, 18000);
             const _ms = Math.max(1, Date.now() - _t0);
             const data = await res.json().catch(() => null);
             if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || `HTTP ${res.status}`);
@@ -11671,9 +11714,12 @@
             }
           } catch (err) {
             const rawMsg = String((err && err.message) || '');
-            const friendly = /load failed|failed to fetch|network/i.test(rawMsg)
-              ? 'ارتباط با Worker برقرار نشد (اینترنت را بررسی کنید).'
-              : rawMsg;
+            const isAbort = (err && err.name === 'AbortError') || /aborted|timeout/i.test(rawMsg);
+            const friendly = isAbort
+              ? 'پاسخ Worker بیش از حد طول کشید (مهلت تمام شد).'
+              : (/load failed|failed to fetch|network/i.test(rawMsg)
+                ? 'ارتباط با Worker برقرار نشد (اینترنت را بررسی کنید).'
+                : rawMsg);
             if (workerStatusEl) {
               workerStatusEl.className = 'text-[10.5px] font-bold text-rose-300 leading-snug px-0.5';
               const wrap = document.createElement('span');
@@ -12023,7 +12069,7 @@
             method: 'POST',
             headers: buildWorkerHeaders(wCfgSingle.token),
             body: JSON.stringify(payload)
-          }, 22000);
+          }, 30000);
           const jsonSingle = await resSingle.json().catch(() => null);
           if (!resSingle.ok || !jsonSingle || !jsonSingle.ok || !jsonSingle.result) {
             throw new Error((jsonSingle && jsonSingle.error) || `خطای ترجمه Worker (HTTP ${resSingle.status})`);
@@ -12400,7 +12446,7 @@ Summary: ${srcSummary}`;
             method: 'POST',
             headers: buildWorkerHeaders(wCfgTr.token),
             body: JSON.stringify({ items: compactPayload })
-          }, 22000);
+          }, 30000);
           const jsonTr = await resTr.json().catch(() => null);
           if (!resTr.ok || !jsonTr || !jsonTr.ok || !Array.isArray(jsonTr.rows)) {
             throw new Error((jsonTr && jsonTr.error) || `خطای ترجمه Worker (HTTP ${resTr.status})`);
@@ -12897,7 +12943,7 @@ ${JSON.stringify(compactPayload)}`;
             method: 'POST',
             headers: buildWorkerHeaders(wCfg.token),
             body: JSON.stringify({ items: payloadItems })
-          }, 8000);
+          }, 15000);
           if (!res || !res.ok) return 0;
           const json = await res.json().catch(() => null);
           if (!json || !json.ok || !json.translations || typeof json.translations !== 'object') return 0;
@@ -14452,26 +14498,31 @@ ${JSON.stringify(compactPayload)}`;
       renderAll();
       hydrateTranslationsFromWorkerCache(state.items);
       fetchCryptoWatchlist(false);
-      // One-time safe repair: clear stale pre-date-fix RSS cache ONLY (never touches bookmarks, settings, Worker URL, push subscription, notification prefs, breakingOnly, theme, watchlist, or disabled sources)
+      // Safe non-destructive feed repair & empty-state self-heal:
+      // NEVER wipe cached items before confirming fresh live RSS items actually arrived!
       const STORAGE_KEY_FEED_REPAIR_V1 = 'mf_feed_date_fix_v1';
-      let _didRunFeedRepairV1 = false;
+      let _needsSafeLiveRefresh = false;
       try {
-        if (localStorage.getItem(STORAGE_KEY_FEED_REPAIR_V1) !== '1') {
-          const bmSet = (state && state.bookmarks instanceof Set) ? state.bookmarks : new Set();
-          state.items = (state.items || []).filter(it => it && bmSet.has(it.id));
-          localStorage.setItem(STORAGE_KEY_FEED_REPAIR_V1, '1');
-          persistItems();
-          renderAll();
-          _didRunFeedRepairV1 = true;
+        const repairedFlag = localStorage.getItem(STORAGE_KEY_FEED_REPAIR_V1) === '1';
+        const nonBmCount = (state.items || []).filter(it => it && !(state.bookmarks instanceof Set && state.bookmarks.has(it.id))).length;
+        if (!repairedFlag || (state.items || []).length <= 5 || nonBmCount === 0) {
+          _needsSafeLiveRefresh = true;
         }
       } catch (_migErr) {}
 
       fetchSupabasePosts();
       fetchSharedNewsJson();
-      if (_didRunFeedRepairV1) {
-        setTimeout(() => {
-          if (typeof refreshAllLiveFeeds === 'function') refreshAllLiveFeeds();
-        }, 120);
+      if (_needsSafeLiveRefresh) {
+        setTimeout(async () => {
+          if (typeof refreshAllLiveFeeds !== 'function') return;
+          try {
+            await refreshAllLiveFeeds();
+            const postCount = (state.items || []).length;
+            if (postCount > 5) {
+              try { localStorage.setItem(STORAGE_KEY_FEED_REPAIR_V1, '1'); } catch (_e) {}
+            }
+          } catch (_e) {}
+        }, 180);
       }
       requestAnimationFrame(positionTabActivePill);
       // Heal any legacy cached translation typos/duplicates immediately on load
