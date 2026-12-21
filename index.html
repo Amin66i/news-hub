@@ -12412,8 +12412,8 @@ ${JSON.stringify(compactPayload)}`;
             Array.from(document.querySelectorAll('#feedContainer article[data-card-id]')).map(el => el.getAttribute('data-card-id'))
           );
           remaining.sort((a, b) => {
-            const va = visibleIds.has(a.id) ? 0 : 1;
-            const vb = visibleIds.has(b.id) ? 0 : 1;
+            const va = visibleIds.has(String(a.id)) ? 0 : 1;
+            const vb = visibleIds.has(String(b.id)) ? 0 : 1;
             if (va !== vb) return va - vb;
             const pa = getTranslationTabPriority(a);
             const pb = getTranslationTabPriority(b);
@@ -12617,8 +12617,8 @@ ${JSON.stringify(compactPayload)}`;
             return true;
           })
           .sort((a, b) => {
-            const va = visibleIds.has(a.id) ? 0 : 1;
-            const vb = visibleIds.has(b.id) ? 0 : 1;
+            const va = visibleIds.has(String(a.id)) ? 0 : 1;
+            const vb = visibleIds.has(String(b.id)) ? 0 : 1;
             if (va !== vb) return va - vb;
             const ta = a.category === state.activeTab ? 0 : 1;
             const tb = b.category === state.activeTab ? 0 : 1;
@@ -13850,7 +13850,22 @@ ${JSON.stringify(compactPayload)}`;
                 translatedCount = kvHits;
                 if (statsText) statsText.textContent = `${toPersianDigits(newCountFixed)} جدید | ${toPersianDigits(kvHits)} ترجمه`;
 
-                const remaining = freshAndCachedUntranslated.filter(it => !isLowQualityStubItem(it) && isCardUntranslatedEnglish(it));
+                // Re-read fresh state.items (identical to Settings button Path A) and prioritize visible active-tab cards first
+                const curVisibleIds = new Set(
+                  Array.from(document.querySelectorAll('#feedContainer article.glass-surface[data-card-id]'))
+                    .map(el => el.getAttribute('data-card-id'))
+                );
+                const remaining = (state.items || [])
+                  .filter(it => !isLowQualityStubItem(it) && isCardUntranslatedEnglish(it))
+                  .sort((a, b) => {
+                    const va = curVisibleIds.has(String(a.id)) ? 0 : 1;
+                    const vb = curVisibleIds.has(String(b.id)) ? 0 : 1;
+                    if (va !== vb) return va - vb;
+                    const ta = a.category === state.activeTab ? 0 : 1;
+                    const tb = b.category === state.activeTab ? 0 : 1;
+                    if (ta !== tb) return ta - tb;
+                    return getItemSortTimestamp(b, 0) - getItemSortTimestamp(a, 0);
+                  });
                 const batchTarget = Math.min(50, remaining.length);
                 const overallTotal = kvHits + batchTarget;
 
