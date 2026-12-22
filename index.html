@@ -4298,6 +4298,301 @@
     .wl-mode-seg {
       grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     }
+
+    /* === Analysis Modals: Extra Frosted Translucent Glass (Android stays flat opaque) === */
+    #mpModalSheet.is-etf-tall {
+      min-height: 78dvh !important;
+      max-height: 92dvh !important;
+    }
+    #mpModalSheet {
+      background: rgba(16, 18, 24, 0.76) !important;
+      backdrop-filter: blur(26px) saturate(1.4) !important;
+      -webkit-backdrop-filter: blur(26px) saturate(1.4) !important;
+    }
+    html[data-theme="light"] #mpModalSheet {
+      background: linear-gradient(175deg, rgba(255, 255, 255, 0.74) 0%, rgba(242, 245, 250, 0.76) 100%) !important;
+      backdrop-filter: blur(26px) saturate(1.4) !important;
+      -webkit-backdrop-filter: blur(26px) saturate(1.4) !important;
+    }
+    html.is-android #mpModalSheet {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: #14171f !important;
+    }
+    html.is-android[data-theme="light"] #mpModalSheet {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: #f4f5f7 !important;
+    }
+    .mp-stat-card, .mp-chart-wrap {
+      background: rgba(255, 255, 255, 0.06) !important;
+    }
+    html[data-theme="light"] .mp-stat-card,
+    html[data-theme="light"] .mp-chart-wrap {
+      background: rgba(255, 255, 255, 0.62) !important;
+    }
+    html.is-android .mp-stat-card,
+    html.is-android .mp-chart-wrap {
+      background: #1c202a !important;
+    }
+    html.is-android[data-theme="light"] .mp-stat-card,
+    html.is-android[data-theme="light"] .mp-chart-wrap {
+      background: #ffffff !important;
+    }
+
+    /* === Dynamic Logo-Only Source Capsules in Settings === */
+    #rssPresetGrid_crypto,
+    #rssPresetGrid_analysts,
+    #rssPresetGrid_fundamental,
+    #rssPresetGrid_ai,
+    #socialRssGroupGrid {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      gap: 8px !important;
+    }
+    .mf-logo-capsule {
+      position: relative !important;
+      width: 44px !important;
+      height: 44px !important;
+      padding: 0 !important;
+      border-radius: 14px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex: 0 0 auto !important;
+      grid-column: auto !important;
+    }
+    .mf-logo-capsule .mf-cap-label,
+    .mf-logo-capsule span.ltr-inline.truncate,
+    .mf-logo-capsule #fetchTwitterAnalystsLabel,
+    .mf-logo-capsule #fetchTelegramSocialLabel {
+      display: none !important;
+    }
+    .mf-logo-capsule img,
+    .mf-logo-capsule svg {
+      width: 22px !important;
+      height: 22px !important;
+      border-radius: 6px !important;
+      object-fit: contain !important;
+    }
+    .mf-logo-capsule .rss-pill-dot {
+      position: absolute !important;
+      bottom: 4px !important;
+      left: 4px !important;
+      width: 6px !important;
+      height: 6px !important;
+    }
+    .mf-floating-logo-tip {
+      position: fixed;
+      z-index: 9999;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 800;
+      pointer-events: none;
+      white-space: nowrap;
+      transform: translate(-50%, -100%);
+      background: rgba(18, 22, 32, 0.90);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    html[data-theme="light"] .mf-floating-logo-tip {
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      border-color: rgba(15, 23, 42, 0.10);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+    }
+    html.is-android .mf-floating-logo-tip {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .fng-zone-bar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .fng-zone-seg {
+      border-radius: 9999px;
+      padding: 3px 2px;
+      font-size: 8.5px;
+      font-weight: 700;
+      text-align: center;
+      opacity: 0.48;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+    }
+    .fng-zone-seg.is-active {
+      opacity: 1;
+      font-weight: 900;
+      transform: scale(1.03);
+    }
+  
+    /* === Liquid Glass Compact Gauges, Slim Metric Rows & Subtle iOS Glass Lift === */
+    .mp-gauge-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-radius: 18px;
+      padding: 9px 10px 8px;
+      min-width: 0;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-top-color: rgba(255,255,255,0.20);
+      background: linear-gradient(180deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 100%), rgba(16, 20, 30, 0.58);
+      backdrop-filter: blur(24px) saturate(1.38);
+      -webkit-backdrop-filter: blur(24px) saturate(1.38);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.20), inset 0 1px 0 rgba(255,255,255,0.12);
+      color: #F8FAFC;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html[data-theme="light"] .mp-gauge-card {
+      border-color: rgba(15,23,42,0.065);
+      border-top-color: rgba(255,255,255,0.82);
+      background: linear-gradient(180deg, rgba(255,255,255,0.78) 0%, rgba(252,249,244,0.66) 100%);
+      box-shadow: 0 5px 16px rgba(15,23,42,0.05), inset 0 1px 0 rgba(255,255,255,0.88);
+      color: #18181B;
+    }
+
+    .mp-status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-top: 2px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .mp-metric-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      min-height: 44px;
+      padding: 7px 11px;
+      border-radius: 15px;
+      text-align: right;
+      min-width: 0;
+      border: 1px solid rgba(255,255,255,0.10);
+      border-top-color: rgba(255,255,255,0.16);
+      background: linear-gradient(180deg, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.02) 100%), rgba(16, 20, 30, 0.50);
+      backdrop-filter: blur(22px) saturate(1.35);
+      -webkit-backdrop-filter: blur(22px) saturate(1.35);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.10);
+      color: #F8FAFC;
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mp-metric-row:active { transform: scale(0.985); }
+    html[data-theme="light"] .mp-metric-row {
+      border-color: rgba(15,23,42,0.06);
+      border-top-color: rgba(255,255,255,0.80);
+      background: linear-gradient(180deg, rgba(255,255,255,0.78) 0%, rgba(252,249,244,0.64) 100%);
+      box-shadow: 0 4px 14px rgba(15,23,42,0.045), inset 0 1px 0 rgba(255,255,255,0.85);
+      color: #18181B;
+    }
+
+    .mp-metric-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.10);
+      color: #E2E8F0;
+    }
+    html[data-theme="light"] .mp-metric-icon {
+      background: rgba(15,23,42,0.04);
+      border-color: rgba(15,23,42,0.06);
+      color: #B45309;
+    }
+
+    .mp-metric-spark {
+      width: 56px;
+      height: 20px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .mp-slim-pill-compact {
+      min-height: 40px !important;
+      padding: 6px 11px !important;
+      border-radius: 15px !important;
+    }
+
+    .mp-etf-strip-compact {
+      padding: 8px 11px !important;
+      border-radius: 16px !important;
+    }
+
+    /* Gentle glassier iOS main theme (preserving Golden Sunset Glow & Warm Obsidian Sunset!) */
+    html:not(.is-android) .glass-card,
+    html:not(.is-android) .glass-header,
+    html:not(.is-android) .glass-search,
+    html:not(.is-android) .glass-refresh-btn,
+    html:not(.is-android) .glass-tabbar,
+    html:not(.is-android) .glass-surface {
+      backdrop-filter: blur(23px) saturate(1.35);
+      -webkit-backdrop-filter: blur(23px) saturate(1.35);
+    }
+    html:not(.is-android)[data-theme="light"] .glass-card,
+    html:not(.is-android)[data-theme="light"] .glass-header,
+    html:not(.is-android)[data-theme="light"] .glass-tabbar {
+      border-top-color: rgba(255,255,255,0.72);
+      box-shadow: 0 8px 24px rgba(15,23,42,0.055), inset 0 1px 0 rgba(255,255,255,0.70);
+    }
+    html:not(.is-android)[data-theme="dark"] .glass-card,
+    html:not(.is-android)[data-theme="dark"] .glass-header,
+    html:not(.is-android)[data-theme="dark"] .glass-tabbar {
+      border-top-color: rgba(255,255,255,0.14);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.11);
+    }
+
+    /* Android STRICT: flat opaque crisp, ZERO backdrop-filter */
+    html.is-android .mp-gauge-card,
+    html.is-android .mp-metric-row,
+    html.is-android .mp-metric-icon,
+    html.is-android .mp-slim-pill,
+    html.is-android .mp-etf-strip {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: none !important;
+      transition: none !important;
+    }
+    html.is-android .mp-gauge-card,
+    html.is-android .mp-metric-row {
+      background: #141820 !important;
+      border: 1px solid rgba(255,255,255,0.09) !important;
+      color: #F8FAFC !important;
+    }
+    html.is-android[data-theme="light"] .mp-gauge-card,
+    html.is-android[data-theme="light"] .mp-metric-row {
+      background: #FFFFFF !important;
+      border: 1px solid rgba(15,23,42,0.09) !important;
+      color: #18181B !important;
+    }
+    html.is-android .mp-metric-icon {
+      background: #1E2430 !important;
+      border-color: rgba(255,255,255,0.08) !important;
+    }
+    html.is-android[data-theme="light"] .mp-metric-icon {
+      background: #F4F5F7 !important;
+      border-color: rgba(15,23,42,0.07) !important;
+    }
+
   </style>
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
@@ -15988,18 +16283,63 @@ ${JSON.stringify(compactPayload)}`;
             const beforeCount = (state.items || []).length;
             const ok = await fetchLiveRss(fullUrl, cat, editedName);
             if (ok) {
+              const wCfg = typeof getMyFeedWorkerConfig === 'function'
+                ? getMyFeedWorkerConfig()
+                : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+              const headers = { 'Content-Type': 'application/json' };
+              if (wCfg.token) headers['x-myfeed-token'] = wCfg.token;
+              let srvOk = false;
+              let srvData = null;
               try {
-                if (editedName) saveCustomRssSource(editedName, fullUrl, cat);
+                const srvRes = await fetch(`${wCfg.url}/api/rss-sources`, {
+                  method: 'POST',
+                  headers,
+                  body: JSON.stringify({ name: editedName, url: normUrl, targetTab: cat })
+                });
+                if (srvRes.status === 401 || srvRes.status === 403) {
+                  setRssStatus('برای ذخیره دائمی فید روی سرور، رمز ادمین معتبر لازم است (۴۰۱/۴۰۳).', 'error');
+                  showToast('رمز ادمین برای ذخیره روی سرور لازم است', 'error');
+                  return;
+                }
+                if (!srvRes.ok) {
+                  const errJ = await srvRes.json().catch(() => null);
+                  setRssStatus((errJ && errJ.error) || `خطا در ذخیره فید روی سرور (${srvRes.status}).`, 'error');
+                  showToast('خطا در ذخیره فید روی سرور', 'error');
+                  return;
+                }
+                srvData = await srvRes.json().catch(() => null);
+                srvOk = Boolean(srvData && srvData.ok);
+              } catch {
+                setRssStatus('ارتباط با سرور برای ذخیره دائمی فید برقرار نشد.', 'error');
+                showToast('ارتباط با سرور برقرار نشد', 'error');
+                return;
+              }
+              if (!srvOk) {
+                setRssStatus('پاسخ سرور برای ذخیره فید نامعتبر بود.', 'error');
+                return;
+              }
+              try {
+                const savedName = (srvData && srvData.source && srvData.source.name) ? srvData.source.name : editedName;
+                const savedUrl = (srvData && srvData.source && srvData.source.url) ? srvData.source.url : normUrl;
+                const savedTab = (srvData && srvData.source && srvData.source.targetTab) ? srvData.source.targetTab : cat;
+                if (Array.isArray(srvData && srvData.sources)) {
+                  mergeServerRssSourcesIntoLocal(srvData.sources, true);
+                } else {
+                  saveCustomRssSource(savedName, savedUrl, savedTab);
+                }
               } catch {}
               const addedDelta = Math.max(0, (state.items || []).length - beforeCount);
               const catFa = TARGET_TAB_FA_MAP[cat] || 'کریپتو';
+              const isDup = Boolean(srvData && srvData.duplicate);
               setRssStatus(
-                addedDelta > 0
-                  ? `منبع «${editedName}» در ${catFa} ذخیره شد (${toPersianDigits(addedDelta)} خبر تازه).`
-                  : `منبع «${editedName}» در ${catFa} ذخیره شد.`,
+                isDup
+                  ? `منبع «${editedName}» قبلاً روی سرور ذخیره شده بود و همگام‌سازی شد.`
+                  : (addedDelta > 0
+                      ? `منبع «${editedName}» در ${catFa} روی سرور ذخیره شد (${toPersianDigits(addedDelta)} خبر تازه).`
+                      : `منبع «${editedName}» در ${catFa} روی سرور ذخیره شد.`),
                 'success'
               );
-              showToast(`منبع «${editedName}» در ${catFa} ذخیره شد`, 'success');
+              showToast(`منبع «${editedName}» روی سرور ذخیره شد`, 'success');
               _unifiedInput.value = '';
               _customNameDirty = false;
               if (_unifiedCustomName) _unifiedCustomName.value = '';
@@ -16110,14 +16450,71 @@ ${JSON.stringify(compactPayload)}`;
         return arr;
       }
 
+      function mergeServerRssSourcesIntoLocal(serverSources, replace = false) {
+        if (!Array.isArray(serverSources)) return false;
+        const map = new Map();
+        if (!replace) {
+          const localList = loadCustomRssSources();
+          localList.forEach(item => {
+            if (!item || !item.url) return;
+            const norm = normalizeRssUrl(item.url);
+            if (!norm) return;
+            map.set(norm.toLowerCase(), {
+              id: item.id || '',
+              name: String(item.name || '').trim() || cleanWebsiteBrandName('', norm),
+              url: norm,
+              category: item.category || item.targetTab || 'crypto',
+              targetTab: item.targetTab || item.category || 'crypto',
+              addedAt: item.addedAt || ''
+            });
+          });
+        }
+        serverSources.forEach(item => {
+          if (!item || !item.url) return;
+          const norm = normalizeRssUrl(item.url);
+          if (!norm) return;
+          const tab = item.targetTab || item.category || 'crypto';
+          map.set(norm.toLowerCase(), {
+            id: item.id || '',
+            name: String(item.name || '').trim() || cleanWebsiteBrandName('', norm),
+            url: norm,
+            category: tab,
+            targetTab: tab,
+            addedAt: item.addedAt || ''
+          });
+        });
+        safeSetStorage(STORAGE_KEY_CUSTOM_RSS_SOURCES, Array.from(map.values()));
+        return true;
+      }
+
+      async function syncCustomRssSourcesFromServer() {
+        const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+        try {
+          const res = await fetch(`${wCfg.url}/api/rss-sources`, { cache: 'no-store' });
+          if (!res.ok) return false;
+          const j = await res.json().catch(() => null);
+          if (j && j.ok && Array.isArray(j.sources)) {
+            mergeServerRssSourcesIntoLocal(j.sources, false);
+            renderSourceFilters();
+            renderSettingsCustomRssPills();
+            if (typeof renderManagedSourcesList === 'function') renderManagedSourcesList();
+            return true;
+          }
+        } catch {}
+        return false;
+      }
+      window.syncCustomRssSourcesFromServer = syncCustomRssSourcesFromServer;
+      setTimeout(() => { syncCustomRssSourcesFromServer(); }, 250);
+
       async function loadManagedSocialLists() {
         const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
         const tgOut = [];
         const xOut = [];
         try {
-          const [tgRes, xRes] = await Promise.allSettled([
+          const [tgRes, xRes, rssRes] = await Promise.allSettled([
             fetch(`${wCfg.url}/api/social-channels`),
-            fetch(`${wCfg.url}/api/x-accounts`)
+            fetch(`${wCfg.url}/api/x-accounts`),
+            fetch(`${wCfg.url}/api/rss-sources`, { cache: 'no-store' })
           ]);
           if (tgRes.status === 'fulfilled' && tgRes.value.ok) {
             const j = await tgRes.value.json().catch(() => null);
@@ -16136,6 +16533,14 @@ ${JSON.stringify(compactPayload)}`;
               const tab = (it && typeof it === 'object' && it.targetTab) ? it.targetTab : 'crypto';
               if (h) xOut.push({ handle: String(h), targetTab: String(tab) });
             });
+          }
+          if (rssRes.status === 'fulfilled' && rssRes.value.ok) {
+            const j = await rssRes.value.json().catch(() => null);
+            if (j && j.ok && Array.isArray(j.sources)) {
+              mergeServerRssSourcesIntoLocal(j.sources, false);
+              renderSourceFilters();
+              renderSettingsCustomRssPills();
+            }
           }
         } catch {}
         _managedSocialCache = { tg: tgOut, x: xOut, loaded: true };
@@ -16232,9 +16637,10 @@ ${JSON.stringify(compactPayload)}`;
       if (_tabListBtn) _tabListBtn.addEventListener('click', () => setManagedSourceCardTab('list'));
 
       if (_undoBtn) {
-        _undoBtn.addEventListener('click', () => {
+        _undoBtn.addEventListener('click', async () => {
           if (!_lastDeletedRss) return;
-          const restored = restoreCustomRssToArray(loadCustomRssSources(), _lastDeletedRss.entry || _lastDeletedRss);
+          const entry = _lastDeletedRss.entry || _lastDeletedRss;
+          const restored = restoreCustomRssToArray(loadCustomRssSources(), entry);
           safeSetStorage(STORAGE_KEY_CUSTOM_RSS_SOURCES, restored);
           if (Array.isArray(_lastDeletedRss.items) && _lastDeletedRss.items.length > 0) {
             const existingIds = new Set((state.items || []).map(it => it && it.id));
@@ -16252,6 +16658,21 @@ ${JSON.stringify(compactPayload)}`;
           renderFeed();
           renderSettingsCustomRssPills();
           renderManagedSourcesList();
+          // Re-POST to server so global KV stays in sync
+          try {
+            const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+            const headers = { 'Content-Type': 'application/json' };
+            if (wCfg.token) headers['x-myfeed-token'] = wCfg.token;
+            await fetch(`${wCfg.url}/api/rss-sources`, {
+              method: 'POST',
+              headers,
+              body: JSON.stringify({
+                name: entry && entry.name || '',
+                url: entry && entry.url || '',
+                targetTab: (entry && (entry.targetTab || entry.category)) || 'crypto'
+              })
+            });
+          } catch {}
         });
       }
 
@@ -16277,6 +16698,31 @@ ${JSON.stringify(compactPayload)}`;
           clearPendingDelete();
 
           if (kind === 'rss') {
+            const wCfgRss = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+            const headersRss = { 'Content-Type': 'application/json' };
+            if (wCfgRss.token) headersRss['x-myfeed-token'] = wCfgRss.token;
+            try {
+              const delRes = await fetch(`${wCfgRss.url}/api/rss-sources`, {
+                method: 'DELETE',
+                headers: headersRss,
+                body: JSON.stringify({ url: targetId })
+              });
+              if (delRes.status === 401 || delRes.status === 403) {
+                if (statusEl) { statusEl.textContent = 'رمز ادمین برای حذف این منبع معتبر نیست (۴۰۱/۴۰۳).'; statusEl.style.color = '#fb7185'; }
+                showToast('رمز ادمین برای حذف منبع لازم است', 'error');
+                renderManagedSourcesList();
+                return;
+              }
+              if (!delRes.ok) {
+                if (statusEl) { statusEl.textContent = `خطا در حذف منبع از سرور (${delRes.status}).`; statusEl.style.color = '#fb7185'; }
+                renderManagedSourcesList();
+                return;
+              }
+            } catch {
+              if (statusEl) { statusEl.textContent = 'ارتباط با سرور برای حذف منبع برقرار نشد.'; statusEl.style.color = '#fb7185'; }
+              renderManagedSourcesList();
+              return;
+            }
             const { next, removed } = removeCustomRssFromArray(loadCustomRssSources(), targetId);
             safeSetStorage(STORAGE_KEY_CUSTOM_RSS_SOURCES, next);
             const removedHost = (() => {
@@ -18906,6 +19352,10 @@ ${JSON.stringify(compactPayload)}`;
   let currentSheetKind = null;
   let currentHrRange = 30;
   let currentEtfFilter = 'all';
+  let currentEtfRange = '30';
+  let currentEtfOverlay = 'ma7';
+  let currentEtfSelectedIdx = -1;
+  let currentFngRange = 90;
   let lastFngFallback = null;
 
   const FNG_FA = {
@@ -18988,90 +19438,139 @@ ${JSON.stringify(compactPayload)}`;
     return plain && plain !== '—' ? plain : '';
   }
 
-  function renderMarketPulseInlineHtml({ feesValHtml = '', fngFallback = null } = {}) {
-    const cx = 80, cy = 80, r = 64;
-    const semiLen = Math.PI * r; // ~201.06
+  function buildMiniSparklineSvg(values, strokeColor) {
+    if (!Array.isArray(values)) return '';
+    const nums = values.map(v => Number(v)).filter(v => Number.isFinite(v));
+    if (nums.length < 2) return '';
+    const min = Math.min(...nums);
+    const max = Math.max(...nums);
+    const range = (max - min) || 1;
+    const w = 56, h = 20, pad = 2.2;
+    const pts = nums.map((v, i) => {
+      const x = pad + (i / (nums.length - 1)) * (w - pad * 2);
+      const y = pad + (1 - (v - min) / range) * (h - pad * 2);
+      return [x, y];
+    });
+    let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const mx = (pts[i][0] + pts[i + 1][0]) / 2;
+      const my = (pts[i][1] + pts[i + 1][1]) / 2;
+      d += ` Q${pts[i][0].toFixed(1)},${pts[i][1].toFixed(1)} ${mx.toFixed(1)},${my.toFixed(1)}`;
+    }
+    const last = pts[pts.length - 1];
+    d += ` L${last[0].toFixed(1)},${last[1].toFixed(1)}`;
+    return `<svg viewBox="0 0 ${w} ${h}" class="mp-metric-spark" dir="ltr" aria-hidden="true">
+      <path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`;
+  }
 
-    // Tile 1: Fear & Greed (dead-center 180° semicircular progress arc)
+  function renderMarketPulseInlineHtml({ feesValHtml = '', fngFallback = null } = {}) {
+    // Compact semicircular arc geometry (156 x 80)
+    const cx = 78, cy = 72, r = 54;
+    const semiLen = Math.PI * r; // ~169.65
+    const arcPath = `M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`;
+
+    const pillBgForHex = (hex) => {
+      const map = {
+        '#DC2626': { bg: 'rgba(220,38,38,0.13)', bd: 'rgba(220,38,38,0.22)', fg: '#DC2626' },
+        '#EA580C': { bg: 'rgba(234,88,12,0.13)', bd: 'rgba(234,88,12,0.22)', fg: '#EA580C' },
+        '#D97706': { bg: 'rgba(217,119,6,0.13)', bd: 'rgba(217,119,6,0.22)', fg: '#D97706' },
+        '#16A34A': { bg: 'rgba(22,163,74,0.13)', bd: 'rgba(22,163,74,0.22)', fg: '#16A34A' },
+        '#059669': { bg: 'rgba(5,150,105,0.13)', bd: 'rgba(5,150,105,0.22)', fg: '#059669' },
+        '#64748B': { bg: 'rgba(100,116,139,0.12)', bd: 'rgba(100,116,139,0.20)', fg: '#64748B' }
+      };
+      return map[hex] || { bg: 'rgba(100,116,139,0.12)', bd: 'rgba(100,116,139,0.20)', fg: hex || '#64748B' };
+    };
+
+    // Tile 1: Fear & Greed (progress-arc gauge: subtle track + zone-colored active arc + glowing ringed dot)
     if (fngFallback && Number.isFinite(Number(fngFallback.value))) {
       lastFngFallback = { value: Number(fngFallback.value), classification: fngFallback.classification || '' };
     }
     const fg = (pulseCache && pulseCache.fearGreed) || lastFngFallback;
     const fgVal = fg && Number.isFinite(fg.value) ? Math.max(0, Math.min(100, fg.value)) : null;
     const fgCol = fgVal !== null ? fngColor(fgVal) : '#64748B';
+    const fgPillTone = pillBgForHex(fgCol);
     const fgFrac = fgVal !== null ? fgVal / 100 : 0;
     const fgOffset = semiLen * (1 - fgFrac);
-    const fgTipAng = Math.PI * (1 - fgFrac); // pi (left) -> 0 (right)
+    const fgTipAng = Math.PI * (1 - fgFrac);
     const fgTipX = cx + r * Math.cos(fgTipAng);
     const fgTipY = cy - r * Math.sin(fgTipAng);
-    const fgPath = `M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`;
+    const fgCmpParts = [];
+    if (fg && Number.isFinite(Number(fg.yesterday))) fgCmpParts.push(`دیروز: ${fg.yesterday}`);
+    if (fg && Number.isFinite(Number(fg.d7))) fgCmpParts.push(`هفته پیش: ${fg.d7}`);
+    const fgCmpHtml = fgCmpParts.length
+      ? `<span class="text-[9px] opacity-60 mt-1 leading-none whitespace-nowrap">${fgCmpParts.join(' · ')}</span>`
+      : '';
 
-    // Tile 2: Funding Rate (symmetric diverging arc growing from center 0%)
+    // Tile 2: Funding Rate (smooth gradient arc crimson -> neutral slate -> emerald + glowing ringed dot)
     const fu = pulseCache && pulseCache.funding;
     const fuVal = fu && Number.isFinite(fu.ratePct) ? fu.ratePct : null;
-    const fuAbsFrac = fuVal !== null ? Math.min(1, Math.abs(fuVal) / 0.05) : 0;
-    const fuHalfLen = semiLen / 2;
-    const fuStrokeLen = fuAbsFrac * fuHalfLen;
-    const fuCol = fuVal === null ? '#64748B' : (fuVal < 0 ? '#059669' : (fuVal > 0.02 ? '#DC2626' : '#D97706'));
+    const fuCol = fuVal === null ? '#64748B' : (fuVal < -0.005 ? '#DC2626' : (fuVal > 0.015 ? '#059669' : '#059669'));
+    const fuBadgeHex = fuVal === null ? '#64748B' : (fuVal < -0.005 ? '#DC2626' : (fuVal > 0.02 ? '#D97706' : '#059669'));
+    const fuPillTone = pillBgForHex(fuBadgeHex);
     const fuStatus = fuVal === null
       ? (pulseAttempted ? 'در دسترس نیست' : 'در حال دریافت')
-      : (fuVal < -0.005 ? 'فشار شورت' : (fuVal > 0.015 ? 'داغی لانگ' : 'متعادل'));
-    const fuTipAng = fuVal === null ? Math.PI / 2 : (Math.PI / 2 - (Math.max(-0.05, Math.min(0.05, fuVal)) / 0.05) * (Math.PI / 2));
+      : (fuVal < -0.005 ? 'مایل به شورت' : (fuVal > 0.02 ? 'داغی لانگ' : (fuVal > 0 ? 'متعادل / مایل به لانگ' : 'متعادل')));
+    const fuNorm = fuVal === null ? 0 : Math.max(-0.05, Math.min(0.05, fuVal)) / 0.05; // -1..+1
+    const fuTipAng = Math.PI / 2 - fuNorm * (Math.PI / 2);
     const fuTipX = cx + r * Math.cos(fuTipAng);
     const fuTipY = cy - r * Math.sin(fuTipAng);
-    const fuArcSvg = fuVal === null ? '' : `<circle class="mp-beacon-halo" cx="${fuTipX.toFixed(2)}" cy="${fuTipY.toFixed(2)}" r="5.5"/>
-      <circle class="mp-beacon-core" cx="${fuTipX.toFixed(2)}" cy="${fuTipY.toFixed(2)}" r="5"/>`;
+    const fuDotSvg = fuVal === null ? '' : `
+      <circle cx="${fuTipX.toFixed(2)}" cy="${fuTipY.toFixed(2)}" r="7.5" fill="${fuBadgeHex}" opacity="0.22"/>
+      <circle cx="${fuTipX.toFixed(2)}" cy="${fuTipY.toFixed(2)}" r="4.6" fill="${fuBadgeHex}" stroke="#FFFFFF" stroke-width="1.8"/>`;
     const fuText = fuVal !== null ? `${fuVal > 0 ? '+' : ''}${fuVal.toFixed(2)}%` : '';
+    const fuSrc = fu && fu.source ? String(fu.source).charAt(0).toUpperCase() + String(fu.source).slice(1) : '';
+    const fuSubHtml = fuSrc
+      ? `<span class="text-[9px] opacity-60 mt-1 leading-none whitespace-nowrap" dir="ltr">${fuSrc}</span>`
+      : '';
 
-    // Row 2: Slim 2-column pills (قراردادهای باز / هش‌ریت شبکه)
+    // Row 2: Slim Metric Row — Open Interest (real value + real 24h delta + real sparkline if series >= 2)
     const oi = pulseCache && pulseCache.openInterest;
     const oiDelta = oi && Number.isFinite(oi.change24hPct) ? oi.change24hPct : null;
-    const oiValHtml = oi && Number.isFinite(oi.usd)
-      ? `<span class="inline-flex items-baseline gap-1" dir="ltr">
-          <span class="mp-slim-val">${fmtUsdShort(oi.usd)}</span>
-          ${oiDelta !== null ? `<span class="text-[10px] font-bold ${oiDelta >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${oiDelta >= 0 ? '+' : ''}${oiDelta.toFixed(1)}%</span>` : ''}
-         </span>`
-      : (pulseAttempted ? '<span class="text-[10.5px] font-semibold opacity-55">در دسترس نیست</span>' : '<span class="mp-shimmer" aria-label="در حال بارگذاری"></span>');
+    const oiSeriesVals = oi && Array.isArray(oi.series) ? oi.series.slice(-24).map(p => Number(p.usd ?? p.v)).filter(Number.isFinite) : [];
+    const oiSparkColor = oiDelta !== null ? (oiDelta >= 0 ? '#059669' : '#DC2626') : '#059669';
+    const oiSparkSvg = buildMiniSparklineSvg(oiSeriesVals, oiSparkColor);
+    const oiRightHtml = oi && Number.isFinite(oi.usd)
+      ? `<div class="flex flex-col items-end leading-tight shrink-0" dir="ltr">
+          <span class="text-[12.5px] font-black tabular-nums">${fmtUsdShort(oi.usd)}</span>
+          ${oiDelta !== null ? `<span class="text-[9.5px] font-bold tabular-nums ${oiDelta >= 0 ? 'text-emerald-600' : 'text-red-600'}">${oiDelta >= 0 ? '+' : ''}${oiDelta.toFixed(1)}%</span>` : ''}
+         </div>`
+      : (pulseAttempted ? '<span class="text-[10px] font-semibold opacity-55 shrink-0">در دسترس نیست</span>' : '<span class="mp-shimmer shrink-0" aria-label="در حال بارگذاری"></span>');
 
+    // Row 3: Slim Metric Row — Network Hash (real value + real 7d delta + real sparkline if series >= 2)
     const hr = pulseCache && pulseCache.hashrate;
     const hrDelta = hr && Number.isFinite(hr.change7dPct) ? hr.change7dPct : null;
-    const hrValHtml = hr && Number.isFinite(hr.currentEh)
-      ? `<span class="inline-flex items-baseline gap-1" dir="ltr">
-          <span class="mp-slim-val">${Math.round(hr.currentEh)} EH/s</span>
-          ${hrDelta !== null ? `<span class="text-[10px] font-bold ${hrDelta >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${hrDelta >= 0 ? '↑' : '↓'}</span>` : ''}
-         </span>`
-      : (pulseAttempted ? '<span class="text-[10.5px] font-semibold opacity-55">در دسترس نیست</span>' : '<span class="mp-shimmer" aria-label="در حال بارگذاری"></span>');
+    const hrSeriesVals = hr && Array.isArray(hr.series) ? hr.series.slice(-24).map(p => Number(p.eh ?? p.v)).filter(Number.isFinite) : [];
+    const hrSparkColor = hrDelta !== null ? (hrDelta >= 0 ? '#059669' : '#DC2626') : '#059669';
+    const hrSparkSvg = buildMiniSparklineSvg(hrSeriesVals, hrSparkColor);
+    const hrRightHtml = hr && Number.isFinite(hr.currentEh)
+      ? `<div class="flex flex-col items-end leading-tight shrink-0" dir="ltr">
+          <span class="text-[12.5px] font-black tabular-nums">${Math.round(hr.currentEh)} EH/s</span>
+          ${hrDelta !== null ? `<span class="text-[9.5px] font-bold tabular-nums ${hrDelta >= 0 ? 'text-emerald-600' : 'text-red-600'}">${hrDelta >= 0 ? '+' : ''}${hrDelta.toFixed(1)}%</span>` : ''}
+         </div>`
+      : (pulseAttempted ? '<span class="text-[10px] font-semibold opacity-55 shrink-0">در دسترس نیست</span>' : '<span class="mp-shimmer shrink-0" aria-label="در حال بارگذاری"></span>');
 
-    // Row 3: Slim utility pills (کارمزد شبکه / دامیننس BTC)
+    // Row 4: Slim Metric Row — BTC Dominance (real value only, NO fake sparkline/change%)
+    const dom = pulseCache && pulseCache.dominance;
+    const domRightHtml = dom && Number.isFinite(dom.btcDominance)
+      ? `<div class="flex flex-col items-end leading-tight shrink-0" dir="ltr">
+          <span class="text-[12.5px] font-black tabular-nums">${dom.btcDominance.toFixed(1)}%</span>
+         </div>`
+      : (pulseAttempted ? '<span class="text-[10px] font-semibold opacity-55 shrink-0">در دسترس نیست</span>' : '<span class="mp-shimmer shrink-0" aria-label="در حال بارگذاری"></span>');
+
+    // Compact Network Fees strip (BTC / ETH)
     const feeLine = extractCleanFeeLine(feesValHtml);
     const btcFeeInner = feeLine
-      ? `<span class="mp-slim-val text-[11px] leading-tight whitespace-nowrap" dir="ltr">${feeLine}</span>`
-      : '<span class="mp-shimmer" style="width:42px;height:12px" aria-label="در حال بارگذاری"></span>';
+      ? `<span class="mp-slim-val text-[10.5px] leading-tight whitespace-nowrap" dir="ltr">${feeLine}</span>`
+      : '<span class="mp-shimmer" style="width:40px;height:11px" aria-label="در حال بارگذاری"></span>';
     const ethGasRaw = pulseCache && Number.isFinite(pulseCache.ethGasGwei) ? pulseCache.ethGasGwei : null;
     const ethFeeInner = ethGasRaw !== null
-      ? `<span class="mp-slim-val text-[11px] leading-tight whitespace-nowrap" dir="ltr">${ethGasRaw >= 10 ? ethGasRaw.toFixed(1) : ethGasRaw.toFixed(2).replace(/\.?0+$/, '')} Gwei</span>`
+      ? `<span class="mp-slim-val text-[10.5px] leading-tight whitespace-nowrap" dir="ltr">${ethGasRaw >= 10 ? ethGasRaw.toFixed(1) : ethGasRaw.toFixed(2).replace(/\.?0+$/, '')} Gwei</span>`
       : (pulseCache
-          ? '<span class="mp-slim-val text-[11px] leading-tight opacity-55" dir="ltr">—</span>'
-          : '<span class="mp-shimmer" style="width:42px;height:12px" aria-label="در حال بارگذاری"></span>');
-    const feeValHtml = `<div class="flex flex-col items-end gap-0.5 min-w-0 shrink-0" dir="ltr">
-              <div class="inline-flex items-center gap-1 min-w-0">
-                <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:#F7931A"></span>
-                <span class="text-[9.5px] font-bold opacity-60 leading-none">BTC</span>
-                ${btcFeeInner}
-              </div>
-              <div class="inline-flex items-center gap-1 min-w-0">
-                <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:#2563EB"></span>
-                <span class="text-[9.5px] font-bold opacity-60 leading-none">ETH</span>
-                ${ethFeeInner}
-              </div>
-            </div>`;
+          ? '<span class="mp-slim-val text-[10.5px] leading-tight opacity-55" dir="ltr">—</span>'
+          : '<span class="mp-shimmer" style="width:40px;height:11px" aria-label="در حال بارگذاری"></span>');
 
-    const dom = pulseCache && pulseCache.dominance;
-    const domValHtml = dom && Number.isFinite(dom.btcDominance)
-      ? `<span class="mp-slim-val" dir="ltr">${dom.btcDominance.toFixed(1)}%</span>`
-      : (pulseAttempted ? '<span class="text-[10.5px] font-semibold opacity-55">در دسترس نیست</span>' : '<span class="mp-shimmer" aria-label="در حال بارگذاری"></span>');
-
-    // Row 4: Compact ETF Trackers strip
+    // Compact ETF Trackers strip
     const etfOk = etfCache && etfCache.ok && Array.isArray(etfCache.rows) && etfCache.rows.length > 0;
     let etfLatest = etfOk ? (etfCache.latestSummary || etfCache.rows[etfCache.rows.length - 1]) : null;
     if (etfOk && !etfCache.latestSummary) {
@@ -19082,109 +19581,135 @@ ${JSON.stringify(compactPayload)}`;
     }
     const etfRightHtml = etfLatest
       ? `<div class="min-w-0 flex-1">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-[11.5px] font-bold" dir="ltr">ETF Trackers</span>
-            <span class="inline-flex items-center gap-1 text-[10px] font-semibold opacity-75" dir="ltr"><span class="w-1.5 h-1.5 rounded-full" style="background:#F7931A"></span>BTC</span>
-            <span class="inline-flex items-center gap-1 text-[10px] font-semibold opacity-75" dir="ltr"><span class="w-1.5 h-1.5 rounded-full" style="background:#2563EB"></span>ETH</span>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-[11px] font-bold" dir="ltr">ETF Trackers</span>
+            <span class="inline-flex items-center gap-1 text-[9.5px] font-semibold opacity-75" dir="ltr"><span class="w-1.5 h-1.5 rounded-full" style="background:#F7931A"></span>BTC</span>
+            <span class="inline-flex items-center gap-1 text-[9.5px] font-semibold opacity-75" dir="ltr"><span class="w-1.5 h-1.5 rounded-full" style="background:#2563EB"></span>ETH</span>
           </div>
-          <div class="flex items-baseline gap-2 mt-1" dir="ltr">
-            <span class="text-[15px] font-bold tabular-nums ${(Number(etfLatest.total) || 0) === 0 ? 'text-slate-400' : ((Number(etfLatest.total) || 0) > 0 ? 'text-emerald-600' : 'text-red-600')}">${fmtEtfM(Number(etfLatest.total) || 0, true)}</span>
-            <span class="text-[10px] opacity-60">Daily Total</span>
+          <div class="flex items-baseline gap-1.5 mt-0.5" dir="ltr">
+            <span class="text-[13.5px] font-black tabular-nums ${(Number(etfLatest.total) || 0) === 0 ? 'text-slate-400' : ((Number(etfLatest.total) || 0) > 0 ? 'text-emerald-600' : 'text-red-600')}">${fmtEtfM(Number(etfLatest.total) || 0, true)}</span>
+            <span class="text-[9.5px] opacity-60">Daily Total</span>
           </div>
          </div>
          ${buildMiniEtfBars()}`
       : `<div class="min-w-0 flex-1 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="text-[11.5px] font-bold" dir="ltr">ETF Trackers</span>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[11px] font-bold" dir="ltr">ETF Trackers</span>
             <span class="w-1.5 h-1.5 rounded-full" style="background:#F7931A"></span>
             <span class="w-1.5 h-1.5 rounded-full" style="background:#2563EB"></span>
           </div>
-          <span class="text-[10.5px] opacity-60">داده لحظه‌ای ETF فعلاً در دسترس نیست</span>
+          <span class="text-[9.5px] opacity-60">داده لحظه‌ای ETF فعلاً در دسترس نیست</span>
          </div>`;
 
     return `
-      <div class="space-y-2">
-        <!-- Row 1: Two Dead-Center 180° Semicircular Arc Gauges -->
-        <div class="grid grid-cols-2 gap-2">
+      <div class="space-y-1.5">
+        <!-- Row 1: Two Compact Liquid-Glass Semicircular Arc Gauges -->
+        <div class="grid grid-cols-2 gap-1.5">
           <button type="button" class="mp-gauge-card" data-mp-open="fng">
-            <span class="mp-gauge-label mb-1" dir="ltr">Fear and Greed</span>
-            <div class="relative w-full max-w-[160px]" style="aspect-ratio: 160 / 92;">
-              <svg viewBox="0 0 160 92" class="w-full h-full block" dir="ltr">
-                <defs>
-                  <linearGradient id="mpFngGradInl" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#DC2626"/>
-                    <stop offset="25%" stop-color="#EA580C"/>
-                    <stop offset="50%" stop-color="#D97706"/>
-                    <stop offset="75%" stop-color="#16A34A"/>
-                    <stop offset="100%" stop-color="#059669"/>
-                  </linearGradient>
-                </defs>
-                <path d="${fgPath}" fill="none" stroke="url(#mpFngGradInl)" stroke-width="10" stroke-linecap="round" opacity="0.95"/>
-                ${fgVal !== null ? `<circle class="mp-beacon-halo" cx="${fgTipX.toFixed(2)}" cy="${fgTipY.toFixed(2)}" r="5.5"/>
-                <circle class="mp-beacon-core" cx="${fgTipX.toFixed(2)}" cy="${fgTipY.toFixed(2)}" r="5"/>` : ''}
+            <span class="mp-gauge-label text-[10px] mb-0.5" dir="ltr">Fear and Greed</span>
+            <div class="relative w-full max-w-[132px]" style="aspect-ratio: 156 / 80;">
+              <svg viewBox="0 0 156 80" class="w-full h-full block" dir="ltr">
+                <path class="mp-gauge-track" d="${arcPath}" fill="none" stroke-width="9.5" stroke-linecap="round"/>
+                ${fgVal !== null ? `<path class="mp-arc-anim" d="${arcPath}" fill="none" stroke="${fgCol}" stroke-width="9.5" stroke-linecap="round" stroke-dasharray="${semiLen.toFixed(2)}" stroke-dashoffset="${fgOffset.toFixed(2)}"/>
+                <circle cx="${fgTipX.toFixed(2)}" cy="${fgTipY.toFixed(2)}" r="7.5" fill="${fgCol}" opacity="0.22"/>
+                <circle cx="${fgTipX.toFixed(2)}" cy="${fgTipY.toFixed(2)}" r="4.6" fill="${fgCol}" stroke="#FFFFFF" stroke-width="1.8"/>` : ''}
               </svg>
-              <div class="absolute inset-0 flex flex-col items-center justify-end pb-1 pointer-events-none">
+              <div class="absolute inset-0 flex flex-col items-center justify-end pb-0.5 pointer-events-none">
                 ${fgVal !== null
-                  ? `<span class="mp-gauge-hero text-[28px]" dir="ltr">${fgVal}</span>`
-                  : (pulseAttempted ? `<span class="text-sm font-bold opacity-55 mb-1">—</span>` : `<span class="mp-shimmer mb-1"></span>`)}
+                  ? `<span class="mp-gauge-hero text-[22px] leading-none tabular-nums" dir="ltr">${fgVal}</span>`
+                  : (pulseAttempted ? `<span class="text-xs font-bold opacity-55 mb-0.5">—</span>` : `<span class="mp-shimmer mb-0.5"></span>`)}
               </div>
             </div>
-            <span class="text-[11px] font-bold mt-0.5" style="color:${fgCol}">${fgVal !== null ? fngLabelFa(fgVal, fg.classification) : (pulseAttempted ? 'در دسترس نیست' : 'در حال دریافت')}</span>
+            <span class="mp-status-pill" style="background:${fgPillTone.bg};border-color:${fgPillTone.bd};color:${fgPillTone.fg};">${fgVal !== null ? fngLabelFa(fgVal, fg.classification) : (pulseAttempted ? 'در دسترس نیست' : 'در حال دریافت')}</span>
+            ${fgCmpHtml}
           </button>
 
           <button type="button" class="mp-gauge-card" data-mp-open="funding">
-            <span class="mp-gauge-label mb-1" dir="ltr">Funding Rate</span>
-            <div class="relative w-full max-w-[160px]" style="aspect-ratio: 160 / 92;">
-              <svg viewBox="0 0 160 92" class="w-full h-full block" dir="ltr">
+            <span class="mp-gauge-label text-[10px] mb-0.5" dir="ltr">Funding Rate</span>
+            <div class="relative w-full max-w-[132px]" style="aspect-ratio: 156 / 80;">
+              <svg viewBox="0 0 156 80" class="w-full h-full block" dir="ltr">
                 <defs>
-                  <linearGradient id="mpFundGradInl" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#059669"/>
-                    <stop offset="46%" stop-color="#94A3B8"/>
-                    <stop offset="54%" stop-color="#94A3B8"/>
-                    <stop offset="78%" stop-color="#D97706"/>
-                    <stop offset="100%" stop-color="#DC2626"/>
+                  <linearGradient id="mpFundGradLG" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#DC2626"/>
+                    <stop offset="50%" stop-color="#94A3B8"/>
+                    <stop offset="100%" stop-color="#059669"/>
                   </linearGradient>
                 </defs>
-                <path d="${fgPath}" fill="none" stroke="url(#mpFundGradInl)" stroke-width="10" stroke-linecap="round" opacity="0.95"/>
-                <line x1="${cx}" y1="${cy - r - 7}" x2="${cx}" y2="${cy - r + 7}" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
-                ${fuArcSvg}
+                <path d="${arcPath}" fill="none" stroke="url(#mpFundGradLG)" stroke-width="9.5" stroke-linecap="round" opacity="0.95"/>
+                ${fuDotSvg}
               </svg>
-              <div class="absolute inset-0 flex flex-col items-center justify-end pb-1 pointer-events-none">
+              <div class="absolute inset-0 flex flex-col items-center justify-end pb-0.5 pointer-events-none">
                 ${fuVal !== null
-                  ? `<span class="mp-gauge-hero text-[20px]" dir="ltr">${fuText}</span>`
-                  : (pulseAttempted ? `<span class="text-xs font-bold opacity-55 mb-1">—</span>` : `<span class="mp-shimmer mb-1"></span>`)}
+                  ? `<span class="mp-gauge-hero text-[17px] leading-none tabular-nums" dir="ltr">${fuText}</span>`
+                  : (pulseAttempted ? `<span class="text-xs font-bold opacity-55 mb-0.5">—</span>` : `<span class="mp-shimmer mb-0.5"></span>`)}
               </div>
             </div>
-            <span class="text-[11px] font-bold mt-0.5" style="color:${fuCol}">${fuStatus}</span>
+            <span class="mp-status-pill" style="background:${fuPillTone.bg};border-color:${fuPillTone.bd};color:${fuPillTone.fg};">${fuStatus}</span>
+            ${fuSubHtml}
           </button>
         </div>
 
-        <!-- Row 2: Slim 2-Column Metric Pills -->
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" class="mp-slim-pill" data-mp-open="oi">
-            <span class="mp-slim-label" dir="ltr">Open Interest</span>
-            ${oiValHtml}
-          </button>
-          <button type="button" class="mp-slim-pill" data-mp-open="hashrate">
-            <span class="mp-slim-label" dir="ltr">Network Hash</span>
-            ${hrValHtml}
-          </button>
-        </div>
-
-        <!-- Row 3: Slim 2-Column Utility Pills -->
-        <div class="grid grid-cols-2 gap-2 items-stretch">
-          <div class="mp-slim-pill h-full py-2">
-            <span class="mp-slim-label whitespace-nowrap">کارمزد شبکه</span>
-            ${feeValHtml}
+        <!-- Row 2-4: 3 Slim Full-Width Liquid-Glass Metric Rows -->
+        <button type="button" class="mp-metric-row" data-mp-open="oi">
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <span class="mp-metric-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            </span>
+            <div class="flex flex-col min-w-0 text-right leading-tight">
+              <span class="text-[11.5px] font-bold truncate" dir="ltr">Open Interest</span>
+              <span class="text-[9px] opacity-55 truncate">قراردادهای باز آتی BTC</span>
+            </div>
           </div>
-          <div class="mp-slim-pill h-full py-2">
-            <span class="mp-slim-label whitespace-nowrap">دامیننس BTC</span>
-            ${domValHtml}
+          ${oiSparkSvg}
+          ${oiRightHtml}
+        </button>
+
+        <button type="button" class="mp-metric-row" data-mp-open="hashrate">
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <span class="mp-metric-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+            </span>
+            <div class="flex flex-col min-w-0 text-right leading-tight">
+              <span class="text-[11.5px] font-bold truncate" dir="ltr">Network Hash</span>
+              <span class="text-[9px] opacity-55 truncate">قدرت پردازش شبکه BTC</span>
+            </div>
+          </div>
+          ${hrSparkSvg}
+          ${hrRightHtml}
+        </button>
+
+        <div class="mp-metric-row">
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <span class="mp-metric-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+            </span>
+            <div class="flex flex-col min-w-0 text-right leading-tight">
+              <span class="text-[11.5px] font-bold truncate">دامیننس BTC</span>
+              <span class="text-[9px] opacity-55 truncate">سهم از کل مارکت‌کپ کریپتو</span>
+            </div>
+          </div>
+          ${domRightHtml}
+        </div>
+
+        <!-- Compact Network Fees Strip -->
+        <div class="mp-slim-pill mp-slim-pill-compact">
+          <span class="mp-slim-label text-[10.5px] whitespace-nowrap">کارمزد شبکه</span>
+          <div class="flex items-center gap-3 shrink-0" dir="ltr">
+            <span class="inline-flex items-center gap-1 min-w-0">
+              <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:#F7931A"></span>
+              <span class="text-[9.5px] font-bold opacity-60 leading-none">BTC</span>
+              ${btcFeeInner}
+            </span>
+            <span class="inline-flex items-center gap-1 min-w-0">
+              <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:#2563EB"></span>
+              <span class="text-[9.5px] font-bold opacity-60 leading-none">ETH</span>
+              ${ethFeeInner}
+            </span>
           </div>
         </div>
 
-        <!-- Row 4: Compact ETF Trackers Strip -->
-        <button type="button" class="mp-etf-strip" data-mp-open="etf">
+        <!-- Compact ETF Trackers Strip -->
+        <button type="button" class="mp-etf-strip mp-etf-strip-compact" data-mp-open="etf">
           ${etfRightHtml}
         </button>
       </div>`;
@@ -19355,48 +19880,67 @@ ${JSON.stringify(compactPayload)}`;
     const tipA = Math.PI * (1 - frac);
     const tipX = cx + r * Math.cos(tipA);
     const tipY = cy - r * Math.sin(tipA);
-    const hasHist = Boolean(pulseCache && pulseCache.fearGreed && Array.isArray(pulseCache.fearGreed.series) && pulseCache.fearGreed.series.length > 1);
-    const pts = hasHist ? pulseCache.fearGreed.series.map(p => ({ v: p.v, t: p.t })) : [];
+    const fullSeries = (pulseCache && pulseCache.fearGreed && Array.isArray(pulseCache.fearGreed.series)) ? pulseCache.fearGreed.series : [];
+    const sliceLen = currentFngRange === 7 ? 7 : (currentFngRange === 30 ? 30 : (currentFngRange === 365 ? 365 : 90));
+    const pts = fullSeries.slice(-sliceLen).map(p => ({ v: p.v, t: p.t }));
+    const hasHist = pts.length > 1;
+    const zoneOf = (v) => v <= 24 ? 0 : (v <= 44 ? 1 : (v <= 55 ? 2 : (v <= 74 ? 3 : 4)));
+    const activeZone = fgVal !== null ? zoneOf(fgVal) : -1;
+    const zones = [
+      { lbl: 'ترس شدید', c: '#DC2626' },
+      { lbl: 'ترس', c: '#EA580C' },
+      { lbl: 'خنثی', c: '#D97706' },
+      { lbl: 'طمع', c: '#16A34A' },
+      { lbl: 'طمع شدید', c: '#059669' }
+    ];
+    const histTile = (label, rawV) => {
+      const has = rawV !== null && rawV !== undefined && Number.isFinite(Number(rawV));
+      const v = has ? Number(rawV) : null;
+      const zc = v !== null ? fngColor(v) : '#94A3B8';
+      return `<div class="mp-stat-card text-center" style="${v !== null ? `border-color:${zc}33;background:${zc}12;` : ''}">
+        <div class="inline-flex items-center justify-center gap-1 text-[10px] opacity-75">
+          ${v !== null ? `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${zc}"></span>` : ''}
+          <span>${label}</span>
+        </div>
+        <div class="text-sm font-black mt-0.5 tabular-nums" style="${v !== null ? `color:${zc}` : ''}" dir="ltr">${v !== null ? v : (pulseAttempted ? '<span class="text-[11px] font-semibold opacity-55">—</span>' : '<span class="mp-shimmer"></span>')}</div>
+      </div>`;
+    };
 
     body.innerHTML = `
-      <div class="flex flex-col items-center pt-1">
-        <div class="relative w-full max-w-[290px]" style="aspect-ratio: 280 / 150;">
-          <svg viewBox="0 0 280 150" class="w-full h-full block" dir="ltr">
-            <defs>
-              <linearGradient id="mpFngGradMod" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#DC2626"/>
-                <stop offset="25%" stop-color="#EA580C"/>
-                <stop offset="50%" stop-color="#D97706"/>
-                <stop offset="75%" stop-color="#16A34A"/>
-                <stop offset="100%" stop-color="#059669"/>
-              </linearGradient>
-            </defs>
-            <path d="${arcPath}" fill="none" stroke="url(#mpFngGradMod)" stroke-width="14" stroke-linecap="round"/>
-            ${fgVal !== null ? `<circle class="mp-beacon-halo" cx="${tipX.toFixed(2)}" cy="${tipY.toFixed(2)}" r="8"/>
-            <circle class="mp-beacon-core" cx="${tipX.toFixed(2)}" cy="${tipY.toFixed(2)}" r="6.5"/>` : ''}
-          </svg>
-          <div class="absolute inset-0 flex flex-col items-center justify-end pb-3 pointer-events-none">
-            ${fgVal !== null ? `<div class="mp-gauge-hero text-[46px]" dir="ltr">${fgVal}</div>` : (pulseAttempted ? '<span class="text-xs font-bold opacity-55 mb-2">در دسترس نیست</span>' : '<span class="mp-shimmer mb-2"></span>')}
-            <div class="text-sm font-bold mt-1" style="color:${col}">${fgVal !== null ? fngLabelFa(fgVal, fg.classification) : (pulseAttempted ? 'در دسترس نیست' : 'در حال دریافت')}</div>
+      <div class="mp-stat-card space-y-2" style="${fgVal !== null ? `box-shadow:0 0 28px ${col}24;border-color:${col}38;` : ''}">
+        <div class="flex flex-col items-center pt-1">
+          <div class="relative w-full max-w-[290px]" style="aspect-ratio: 280 / 150;">
+            <svg viewBox="0 0 280 150" class="w-full h-full block" dir="ltr">
+              <defs>
+                <linearGradient id="mpFngGradMod" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#DC2626"/>
+                  <stop offset="25%" stop-color="#EA580C"/>
+                  <stop offset="50%" stop-color="#D97706"/>
+                  <stop offset="75%" stop-color="#16A34A"/>
+                  <stop offset="100%" stop-color="#059669"/>
+                </linearGradient>
+              </defs>
+              <path d="${arcPath}" fill="none" stroke="url(#mpFngGradMod)" stroke-width="14" stroke-linecap="round"/>
+              ${fgVal !== null ? `<circle class="mp-beacon-halo" cx="${tipX.toFixed(2)}" cy="${tipY.toFixed(2)}" r="8"/>
+              <circle class="mp-beacon-core" cx="${tipX.toFixed(2)}" cy="${tipY.toFixed(2)}" r="6.5"/>` : ''}
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-end pb-3 pointer-events-none">
+              ${fgVal !== null ? `<div class="mp-gauge-hero text-[46px]" dir="ltr">${fgVal}</div>` : (pulseAttempted ? '<span class="text-xs font-bold opacity-55 mb-2">در دسترس نیست</span>' : '<span class="mp-shimmer mb-2"></span>')}
+              <div class="text-sm font-bold mt-1" style="color:${col}">${fgVal !== null ? fngLabelFa(fgVal, fg.classification) : (pulseAttempted ? 'در دسترس نیست' : 'در حال دریافت')}</div>
+            </div>
           </div>
+        </div>
+        <div class="fng-zone-bar">
+          ${zones.map((z, i) => `<div class="fng-zone-seg ${i === activeZone ? 'is-active' : ''}" style="color:${z.c};${i === activeZone ? `background:${z.c}1F;border-color:${z.c}55;` : ''}">${z.lbl}</div>`).join('')}
         </div>
       </div>
 
       <div class="space-y-1.5">
         <div class="text-[11px] font-bold opacity-70 px-0.5">مقایسه تاریخی</div>
         <div class="grid grid-cols-3 gap-2">
-          <div class="mp-stat-card text-center">
-            <div class="text-[10px] opacity-65">دیروز</div>
-            <div class="text-sm font-black mt-0.5" dir="ltr">${(pulseCache && pulseCache.fearGreed && pulseCache.fearGreed.yesterday !== null && pulseCache.fearGreed.yesterday !== undefined) ? pulseCache.fearGreed.yesterday : (pulseAttempted ? '<span class="text-[11px] font-semibold opacity-55">—</span>' : '<span class="mp-shimmer"></span>')}</div>
-          </div>
-          <div class="mp-stat-card text-center">
-            <div class="text-[10px] opacity-65">۷ روز قبل</div>
-            <div class="text-sm font-black mt-0.5" dir="ltr">${(pulseCache && pulseCache.fearGreed && pulseCache.fearGreed.d7 !== null && pulseCache.fearGreed.d7 !== undefined) ? pulseCache.fearGreed.d7 : (pulseAttempted ? '<span class="text-[11px] font-semibold opacity-55">—</span>' : '<span class="mp-shimmer"></span>')}</div>
-          </div>
-          <div class="mp-stat-card text-center">
-            <div class="text-[10px] opacity-65">۳۰ روز قبل</div>
-            <div class="text-sm font-black mt-0.5" dir="ltr">${(pulseCache && pulseCache.fearGreed && pulseCache.fearGreed.d30 !== null && pulseCache.fearGreed.d30 !== undefined) ? pulseCache.fearGreed.d30 : (pulseAttempted ? '<span class="text-[11px] font-semibold opacity-55">—</span>' : '<span class="mp-shimmer"></span>')}</div>
-          </div>
+          ${histTile('دیروز', pulseCache && pulseCache.fearGreed ? pulseCache.fearGreed.yesterday : null)}
+          ${histTile('۷ روز قبل', pulseCache && pulseCache.fearGreed ? pulseCache.fearGreed.d7 : null)}
+          ${histTile('۳۰ روز قبل', pulseCache && pulseCache.fearGreed ? pulseCache.fearGreed.d30 : null)}
         </div>
       </div>
 
@@ -19416,9 +19960,14 @@ ${JSON.stringify(compactPayload)}`;
         </div>
       </div>
 
-      <div class="mp-chart-wrap">
-        <div class="text-[10.5px] font-bold opacity-70 mb-1 px-1">روند ۹۰ روز اخیر</div>
-        ${hasHist ? buildAreaSvg(pts, col, v => Math.round(v), 124) : '<div class="text-center text-[11px] opacity-60 py-6">داده‌های تاریخی از سرور در دسترس نیست یا در حال دریافت است.</div>'}
+      <div class="mp-chart-wrap space-y-2">
+        <div class="flex items-center justify-between gap-2 px-1">
+          <div class="text-[10.5px] font-bold opacity-70">روند تاریخی</div>
+          <div class="flex items-center gap-1" dir="ltr">
+            ${[7, 30, 90, 365].map(d => `<button type="button" class="mp-chip-btn px-2 py-0.5 text-[9.5px] ${currentFngRange === d ? 'is-active' : ''}" data-fng-range="${d}">${d === 365 ? '1Y' : d + 'D'}</button>`).join('')}
+          </div>
+        </div>
+        ${hasHist ? buildAreaSvg(pts, col, v => Math.round(v), 128) : '<div class="text-center text-[11px] opacity-60 py-6">داده‌های تاریخی از سرور در دسترس نیست.</div>'}
       </div>`;
   }
 
@@ -19539,6 +20088,30 @@ ${JSON.stringify(compactPayload)}`;
       </div>`;
   }
 
+  function computeEtfStats(rowsSlice, valFn) {
+    if (!Array.isArray(rowsSlice) || !rowsSlice.length) {
+      return { net: 0, avg: 0, peakIn: null, peakOut: null, posDays: 0, negDays: 0 };
+    }
+    let net = 0, posDays = 0, negDays = 0;
+    let peakIn = null, peakOut = null;
+    for (const r of rowsSlice) {
+      const v = Number(valFn(r)) || 0;
+      net += v;
+      if (v > 0) posDays++;
+      else if (v < 0) negDays++;
+      if (!peakIn || v > peakIn.val) peakIn = { val: v, date: r.date };
+      if (!peakOut || v < peakOut.val) peakOut = { val: v, date: r.date };
+    }
+    return {
+      net: Math.round(net * 10) / 10,
+      avg: Math.round((net / rowsSlice.length) * 10) / 10,
+      peakIn,
+      peakOut,
+      posDays,
+      negDays
+    };
+  }
+
   function renderEtfSheet(body, titleEl, subEl) {
     titleEl.textContent = 'جریان سرمایه ETFها';
     subEl.textContent = 'Daily Spot ETF Net Flows (Farside Investors)';
@@ -19553,64 +20126,205 @@ ${JSON.stringify(compactPayload)}`;
     const assets = etfCache.availableAssets || ['btc', 'eth'];
     const colors = { btc: '#f7931a', eth: '#3b82f6', sol: '#a855f7', hyp: '#10b981', zec: '#eab308', xrp: '#06b6d4' };
     const tickers = { btc: 'BTC', eth: 'ETH', sol: 'SOL', hyp: 'HYPE', zec: 'ZEC', xrp: 'XRP' };
-    const rows = etfCache.rows;
-    let latest = etfCache.latestSummary || rows[rows.length - 1];
+    const allRows = etfCache.rows;
+    let latest = etfCache.latestSummary || allRows[allRows.length - 1];
     if (!etfCache.latestSummary) {
-      for (let i = rows.length - 1; i >= 0; i--) {
-        if (assets.some(a => Number(rows[i][a]) !== 0)) { latest = rows[i]; break; }
+      for (let i = allRows.length - 1; i >= 0; i--) {
+        if (assets.some(a => Number(allRows[i][a]) !== 0)) { latest = allRows[i]; break; }
       }
     }
-    const flowTone = (v) => v === 0 ? 'text-slate-400' : (v > 0 ? 'text-emerald-500' : 'text-red-600');
+    const rows = currentEtfRange === 'all' ? allRows : allRows.slice(-(Number(currentEtfRange) || 30));
+    const getVal = (r) => currentEtfFilter === 'all' ? (Number(r.total) || 0) : (Number(r[currentEtfFilter]) || 0);
+    const stats = computeEtfStats(rows, getVal);
+    const flowTone = (v) => v === 0 ? 'text-slate-400' : (v > 0 ? 'text-emerald-600' : 'text-red-600');
 
-    const getVal = (r) => currentEtfFilter === 'all' ? r.total : (Number(r[currentEtfFilter]) || 0);
-    let maxPos = 10, maxNeg = -10;
-    for (const r of rows) {
-      if (currentEtfFilter === 'all') {
-        let pSum = 0, nSum = 0;
-        for (const a of assets) {
-          const v = Number(r[a]) || 0;
-          if (v > 0) pSum += v; else nSum += v;
-        }
-        if (pSum > maxPos) maxPos = pSum;
-        if (nSum < maxNeg) maxNeg = nSum;
-      } else {
-        const v = getVal(r);
-        if (v > maxPos) maxPos = v;
-        if (v < maxNeg) maxNeg = v;
+    // Real daily, 7D MA, and cumulative series (zero mock data)
+    const dailyVals = rows.map(r => getVal(r));
+    const ma7Vals = dailyVals.map((_, i) => {
+      const from = Math.max(0, i - 6);
+      let s = 0, c = 0;
+      for (let j = from; j <= i; j++) { s += dailyVals[j]; c++; }
+      return c ? s / c : 0;
+    });
+    let runningCum = 0;
+    const cumVals = dailyVals.map(v => {
+      runningCum = Math.round((runningCum + v) * 10) / 10;
+      return runningCum;
+    });
+
+    const showMa7 = currentEtfOverlay === 'ma7' && rows.length > 1;
+    const showCum = currentEtfOverlay === 'cum' && rows.length > 1;
+
+    // Daily bar Y-scale (also fits 7D MA when active)
+    let rawMax = 10, rawMin = -10;
+    for (let i = 0; i < dailyVals.length; i++) {
+      const v = dailyVals[i];
+      if (v > rawMax) rawMax = v;
+      if (v < rawMin) rawMin = v;
+      if (showMa7) {
+        if (ma7Vals[i] > rawMax) rawMax = ma7Vals[i];
+        if (ma7Vals[i] < rawMin) rawMin = ma7Vals[i];
       }
     }
+    const maxPos = rawMax * 1.08;
+    const maxNeg = rawMin * 1.08;
     const span = (maxPos - maxNeg) || 1;
-    const w = 340, h = 184, padL = 44, padR = 12, padT = 12, padB = 28;
+
+    const w = 368, h = 218;
+    const padL = 54;
+    const padR = showCum ? 46 : 14;
+    const padT = 14, padB = 30;
     const plotW = w - padL - padR;
     const plotH = h - padT - padB;
-    const yZero = padT + (maxPos / span) * plotH;
-    const barSlot = plotW / rows.length;
-    const barW = Math.max(3, Math.min(11, barSlot * 0.68));
+    const yOf = (val) => padT + ((maxPos - val) / span) * plotH;
+    const yZero = yOf(0);
+    const barSlot = plotW / Math.max(1, rows.length);
+    const barW = Math.max(1.2, Math.min(8, barSlot * 0.56));
+    const cxOf = (i) => padL + i * barSlot + barSlot / 2;
 
-    const barsSvg = rows.map((r, i) => {
-      const x = padL + i * barSlot + (barSlot - barW) / 2;
-      if (currentEtfFilter !== 'all') {
-        const v = getVal(r);
-        const bh = (Math.abs(v) / span) * plotH;
-        const y = v >= 0 ? yZero - bh : yZero;
-        return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1, bh).toFixed(1)}" rx="1.5" fill="${colors[currentEtfFilter] || '#f7931a'}"/>`;
+    // Secondary Y-scale for cumulative line
+    let cumMin = 0, cumMax = 10;
+    if (showCum) {
+      cumMin = Math.min(0, ...cumVals);
+      cumMax = Math.max(0, ...cumVals);
+      if (cumMax === cumMin) { cumMax = cumMin + 10; }
+      const cPad = (cumMax - cumMin) * 0.08;
+      cumMin -= cPad;
+      cumMax += cPad;
+    }
+    const cumSpan = (cumMax - cumMin) || 1;
+    const yCumOf = (val) => padT + ((cumMax - val) / cumSpan) * plotH;
+
+    const selIdx = (currentEtfSelectedIdx >= 0 && currentEtfSelectedIdx < rows.length) ? currentEtfSelectedIdx : -1;
+    const readIdx = selIdx >= 0 ? selIdx : (rows.length - 1);
+    const readRow = rows[readIdx];
+    const readVal = dailyVals[readIdx] || 0;
+    const readCum = cumVals[readIdx] || 0;
+
+    // Build smooth SVG path using monotone-like midpoint quadratic curves
+    const buildSmoothPath = (pts) => {
+      if (!pts.length) return '';
+      if (pts.length === 1) return `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+      let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+      for (let i = 1; i < pts.length - 1; i++) {
+        const mx = (pts[i][0] + pts[i + 1][0]) / 2;
+        const my = (pts[i][1] + pts[i + 1][1]) / 2;
+        d += ` Q${pts[i][0].toFixed(1)},${pts[i][1].toFixed(1)} ${mx.toFixed(1)},${my.toFixed(1)}`;
       }
-      let pOff = 0, nOff = 0;
-      return assets.map(a => {
-        const v = Number(r[a]) || 0;
-        if (!v) return '';
-        const bh = (Math.abs(v) / span) * plotH;
-        let y;
-        if (v > 0) {
-          pOff += bh;
-          y = yZero - pOff;
-        } else {
-          y = yZero + nOff;
-          nOff += bh;
-        }
-        return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1, bh).toFixed(1)}" fill="${colors[a] || '#64748b'}"/>`;
-      }).join('');
+      const last = pts[pts.length - 1];
+      d += ` L${last[0].toFixed(1)},${last[1].toFixed(1)}`;
+      return d;
+    };
+
+    const fmtTick = (n) => {
+      const abs = Math.abs(n);
+      if (abs < 0.05) return '0';
+      const sign = n > 0 ? '+' : '-';
+      if (abs >= 1000) return `${sign}${(abs / 1000).toFixed(abs >= 10000 ? 0 : 1)}B`;
+      return `${sign}${Math.round(abs)}M`;
+    };
+
+    const fmtDateTick = (dStr) => {
+      if (!dStr) return '';
+      const s = String(dStr);
+      if (rows.length > 160) return s.slice(0, 7);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return `${s.slice(5, 7)}/${s.slice(8, 10)}`;
+      return s;
+    };
+
+    // Gridlines at maxPos, midPos, 0, midNeg, maxNeg
+    const yTicks = [maxPos, maxPos / 2, 0, maxNeg / 2, maxNeg].filter((v, i, arr) => {
+      if (v === 0) return true;
+      if (Math.abs(v) < span * 0.08) return false;
+      return i === 0 || i === arr.length - 1 || Math.abs(yOf(v) - yZero) > 20;
+    });
+
+    const gridSvg = yTicks.map(v => {
+      const y = yOf(v);
+      const isZero = Math.abs(v) < 1e-6;
+      const lbl = isZero ? '0' : fmtTick(v);
+      return `
+        <line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}"
+          stroke="currentColor" stroke-width="${isZero ? '1' : '0.8'}"
+          stroke-opacity="${isZero ? '0.40' : '0.10'}" ${isZero ? '' : 'stroke-dasharray="2.5 3"'}/>
+        <text x="${padL - 7}" y="${(y + 3).toFixed(1)}" font-size="8.2" text-anchor="end"
+          fill="currentColor" opacity="${isZero ? '0.78' : '0.58'}" style="font-variant-numeric:tabular-nums;">${lbl}</text>`;
     }).join('');
+
+    const rightAxisSvg = showCum ? [cumMax, (cumMax + cumMin) / 2, cumMin].map(v => {
+      const y = yCumOf(v);
+      return `<text x="${w - padR + 6}" y="${(y + 3).toFixed(1)}" font-size="7.8" text-anchor="start"
+        fill="#0EA5E9" opacity="0.88" style="font-variant-numeric:tabular-nums;">${fmtTick(v)}</text>`;
+    }).join('') : '';
+
+    // Crosshair line behind selected bar
+    const crosshairSvg = selIdx >= 0
+      ? `<line x1="${cxOf(selIdx).toFixed(1)}" y1="${padT}" x2="${cxOf(selIdx).toFixed(1)}" y2="${(h - padB).toFixed(1)}" stroke="currentColor" stroke-width="1" stroke-opacity="0.42" stroke-dasharray="2.5 2.5"/>`
+      : '';
+
+    // Slim Glassnode-style bars + generous tap targets
+    const barsSvg = rows.map((r, i) => {
+      const x = cxOf(i) - barW / 2;
+      const v = dailyVals[i];
+      const bh = (Math.abs(v) / span) * plotH;
+      const y = v >= 0 ? yZero - bh : yZero;
+      const fill = v === 0 ? '#94A3B8' : (v > 0 ? '#059669' : '#DC2626');
+      const isSel = i === selIdx;
+      const op = selIdx === -1 ? '0.94' : (isSel ? '1' : '0.36');
+      const hitX = padL + i * barSlot;
+      return `
+        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1.2, bh).toFixed(1)}" rx="0.8" fill="${fill}" opacity="${op}" style="pointer-events:none;"/>
+        <rect data-etf-bar="${i}" x="${hitX.toFixed(1)}" y="${padT}" width="${barSlot.toFixed(1)}" height="${plotH}" fill="transparent" style="cursor:pointer;"/>`;
+    }).join('');
+
+    // Overlay trendline path (7D MA or Cumulative Net Flow)
+    let overlaySvg = '';
+    if (showMa7) {
+      const maPts = ma7Vals.map((v, i) => [cxOf(i), yOf(v)]);
+      const d = buildSmoothPath(maPts);
+      overlaySvg = `<path d="${d}" fill="none" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.88" style="pointer-events:none;"/>`;
+      if (selIdx >= 0) {
+        const pt = maPts[selIdx];
+        overlaySvg += `<circle cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="3.2" fill="#2563EB" stroke="#ffffff" stroke-width="1.2" style="pointer-events:none;"/>`;
+      }
+    } else if (showCum) {
+      const cumPts = cumVals.map((v, i) => [cxOf(i), yCumOf(v)]);
+      const d = buildSmoothPath(cumPts);
+      overlaySvg = `<path d="${d}" fill="none" stroke="#0EA5E9" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" style="pointer-events:none;"/>`;
+      if (selIdx >= 0) {
+        const pt = cumPts[selIdx];
+        overlaySvg += `<circle cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="3.4" fill="#0EA5E9" stroke="#ffffff" stroke-width="1.2" style="pointer-events:none;"/>`;
+      }
+    }
+
+    // Bottom date ticks (up to 4 clean non-overlapping ticks)
+    const tickIndices = [];
+    if (rows.length === 1) {
+      tickIndices.push(0);
+    } else if (rows.length <= 7) {
+      tickIndices.push(0, Math.floor((rows.length - 1) / 2), rows.length - 1);
+    } else {
+      tickIndices.push(0, Math.round((rows.length - 1) / 3), Math.round(((rows.length - 1) * 2) / 3), rows.length - 1);
+    }
+    const uniqTicks = [...new Set(tickIndices)];
+    const xTicksSvg = uniqTicks.map((idx, pos) => {
+      const anchor = pos === 0 ? 'start' : (pos === uniqTicks.length - 1 ? 'end' : 'middle');
+      return `<text x="${cxOf(idx).toFixed(1)}" y="${h - 10}" font-size="8.0" text-anchor="${anchor}" fill="currentColor" opacity="0.62" style="font-variant-numeric:tabular-nums;">${fmtDateTick(rows[idx].date)}</text>`;
+    }).join('');
+
+    const rangePills = [
+      { k: '7', lbl: '۷روز' },
+      { k: '30', lbl: '۱ماه' },
+      { k: '90', lbl: '۳ماه' },
+      { k: '180', lbl: '۶ماه' },
+      { k: '365', lbl: '۱سال' },
+      { k: 'all', lbl: 'کل' }
+    ];
+    const overlayPills = [
+      { k: 'ma7', lbl: '7D MA', dot: '#2563EB' },
+      { k: 'cum', lbl: 'Cumulative', dot: '#0EA5E9' },
+      { k: 'none', lbl: 'فقط میله', dot: '' }
+    ];
 
     body.innerHTML = `
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -19632,22 +20346,80 @@ ${JSON.stringify(compactPayload)}`;
           </div>`;
         }).join('')}
       </div>
+
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
         <button type="button" class="mp-chip-btn ${currentEtfFilter === 'all' ? 'is-active' : ''}" data-etf-filter="all">همه</button>
         ${assets.map(a => `<button type="button" class="mp-chip-btn inline-flex items-center gap-1.5 ${currentEtfFilter === a ? 'is-active' : ''}" data-etf-filter="${a}" dir="ltr"><span class="w-2 h-2 rounded-full shrink-0" style="background:${colors[a] || '#64748b'}"></span>${tickers[a] || a.toUpperCase()}</button>`).join('')}
       </div>
-      <div class="mp-chart-wrap">
+
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+          ${rangePills.map(p => `<button type="button" class="mp-chip-btn ${currentEtfRange === p.k ? 'is-active' : ''}" data-etf-range="${p.k}">${p.lbl}</button>`).join('')}
+        </div>
+        <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+          ${overlayPills.map(o => `<button type="button" class="mp-chip-btn inline-flex items-center gap-1 ${currentEtfOverlay === o.k ? 'is-active' : ''}" data-etf-overlay="${o.k}" dir="ltr">${o.dot ? `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${o.dot}"></span>` : ''}${o.lbl}</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="mp-chart-wrap space-y-2">
+        <div class="flex items-center justify-between gap-2 text-[10px] px-1 min-h-[26px] border-b border-black/5 dark:border-white/10 pb-1.5">
+          <div class="flex flex-col leading-tight">
+            <span class="opacity-55 text-[9px]">${selIdx >= 0 ? 'تاریخ انتخابی' : 'آخرین روز بازه'}</span>
+            <span class="font-bold opacity-85" dir="ltr" style="font-variant-numeric:tabular-nums;">${readRow ? readRow.date : '—'}</span>
+          </div>
+          <div class="flex items-center gap-3" dir="ltr">
+            <div class="flex flex-col items-end leading-tight">
+              <span class="opacity-55 text-[9px]">Daily Net</span>
+              <span class="font-black text-[11px] ${flowTone(readVal)}" style="font-variant-numeric:tabular-nums;">${fmtEtfM(readVal, true)}</span>
+            </div>
+            <div class="flex flex-col items-end leading-tight">
+              <span class="opacity-55 text-[9px]">Cumulative</span>
+              <span class="font-black text-[11px] ${flowTone(readCum)}" style="font-variant-numeric:tabular-nums;">${fmtEtfM(readCum, true)}</span>
+            </div>
+          </div>
+        </div>
         <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto block" dir="ltr">
-          <line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="3 3"/>
-          <line x1="${padL}" y1="${yZero.toFixed(1)}" x2="${w - padR}" y2="${yZero.toFixed(1)}" stroke="currentColor" stroke-opacity="0.28"/>
-          <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="3 3"/>
-          <text x="${padL - 4}" y="${padT + 4}" font-size="8.5" text-anchor="end" fill="currentColor" opacity="0.55">+${Math.round(maxPos)}M</text>
-          <text x="${padL - 4}" y="${(yZero + 3).toFixed(1)}" font-size="8.5" text-anchor="end" fill="currentColor" opacity="0.55">0</text>
-          <text x="${padL - 4}" y="${h - padB + 3}" font-size="8.5" text-anchor="end" fill="currentColor" opacity="0.55">${Math.round(maxNeg)}M</text>
+          ${gridSvg}
+          ${rightAxisSvg}
+          ${crosshairSvg}
           ${barsSvg}
-          <text x="${padL}" y="${h - 9}" font-size="8.5" text-anchor="start" fill="currentColor" opacity="0.6">${rows[0].date}</text>
-          <text x="${w - padR}" y="${h - 9}" font-size="8.5" text-anchor="end" fill="currentColor" opacity="0.6">${latest.date}</text>
+          ${overlaySvg}
+          ${xTicksSvg}
         </svg>
+        <div class="flex items-center justify-between text-[9px] opacity-55 px-1">
+          <span>برای قفل خط راهنما، روی هر میله ضربه بزنید</span>
+          <span class="flex items-center gap-2" dir="ltr">
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-sm" style="background:#059669"></span>Inflow</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-sm" style="background:#DC2626"></span>Outflow</span>
+            ${showMa7 ? '<span class="inline-flex items-center gap-1"><span class="w-2.5 h-0.5 rounded-full" style="background:#2563EB"></span>7D MA</span>' : ''}
+            ${showCum ? '<span class="inline-flex items-center gap-1"><span class="w-2.5 h-0.5 rounded-full" style="background:#0EA5E9"></span>Cum</span>' : ''}
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <div class="mp-stat-card">
+          <div class="text-[10px] opacity-65">جمع خالص بازه</div>
+          <div class="text-sm font-black mt-0.5 ${flowTone(stats.net)}" dir="ltr">${fmtEtfM(stats.net, true)}</div>
+        </div>
+        <div class="mp-stat-card">
+          <div class="text-[10px] opacity-65">میانگین روزانه</div>
+          <div class="text-sm font-black mt-0.5 ${flowTone(stats.avg)}" dir="ltr">${fmtEtfM(stats.avg, true)}</div>
+        </div>
+        <div class="mp-stat-card">
+          <div class="text-[10px] opacity-65">بیشترین ورود</div>
+          <div class="text-xs font-black text-emerald-600 mt-0.5" dir="ltr">${stats.peakIn ? fmtEtfM(stats.peakIn.val, true) : '—'}</div>
+          <div class="text-[9px] opacity-55" dir="ltr">${stats.peakIn ? stats.peakIn.date : ''}</div>
+        </div>
+        <div class="mp-stat-card">
+          <div class="text-[10px] opacity-65">بیشترین خروج</div>
+          <div class="text-xs font-black text-red-600 mt-0.5" dir="ltr">${stats.peakOut ? fmtEtfM(stats.peakOut.val, true) : '—'}</div>
+          <div class="text-[9px] opacity-55" dir="ltr">${stats.peakOut ? stats.peakOut.date : ''}</div>
+        </div>
+        <div class="mp-stat-card col-span-2 flex items-center justify-between text-[11px] font-bold">
+          <span class="opacity-70">روزهای مثبت / منفی</span>
+          <span dir="ltr"><span class="text-emerald-600">${stats.posDays}+</span> / <span class="text-red-600">${stats.negDays}-</span></span>
+        </div>
       </div>`;
   }
 
@@ -19668,6 +20440,7 @@ ${JSON.stringify(compactPayload)}`;
     const sheet = document.getElementById('mpModalSheet');
     const bd = document.getElementById('mpModalBackdrop');
     if (!sheet || !bd) return;
+    sheet.classList.toggle('is-etf-tall', kind === 'etf');
     renderSheet(kind);
     bd.classList.add('is-open');
     sheet.classList.add('is-open');
@@ -19700,14 +20473,91 @@ ${JSON.stringify(compactPayload)}`;
       renderSheet('hashrate');
       return;
     }
+    const fngRngBtn = e.target.closest && e.target.closest('[data-fng-range]');
+    if (fngRngBtn) {
+      currentFngRange = Number(fngRngBtn.getAttribute('data-fng-range')) || 90;
+      renderSheet('fng');
+      return;
+    }
     const etfBtn = e.target.closest && e.target.closest('[data-etf-filter]');
     if (etfBtn) {
       currentEtfFilter = etfBtn.getAttribute('data-etf-filter') || 'all';
+      currentEtfSelectedIdx = -1;
+      renderSheet('etf');
+      return;
+    }
+    const etfRngBtn = e.target.closest && e.target.closest('[data-etf-range]');
+    if (etfRngBtn) {
+      currentEtfRange = etfRngBtn.getAttribute('data-etf-range') || '30';
+      currentEtfSelectedIdx = -1;
+      renderSheet('etf');
+      return;
+    }
+    const etfOvBtn = e.target.closest && e.target.closest('[data-etf-overlay]');
+    if (etfOvBtn) {
+      currentEtfOverlay = etfOvBtn.getAttribute('data-etf-overlay') || 'ma7';
+      renderSheet('etf');
+      return;
+    }
+    const etfBar = e.target.closest && e.target.closest('[data-etf-bar]');
+    if (etfBar) {
+      const idx = Number(etfBar.getAttribute('data-etf-bar'));
+      currentEtfSelectedIdx = (currentEtfSelectedIdx === idx) ? -1 : idx;
       renderSheet('etf');
       return;
     }
   });
 })();
+</script>
+<script>
+  // === Settings Logo-Only Capsules + Floating Tooltip ===
+  (function initLogoCapsules() {
+    let tipEl = null;
+    let activeCap = null;
+    function hideTip() {
+      if (tipEl) { tipEl.style.opacity = '0'; }
+      activeCap = null;
+    }
+    function showTip(el) {
+      const label = el.getAttribute('data-rss-label') || el.getAttribute('aria-label') || (el.id === 'fetchTwitterAnalystsBtn' ? 'X' : (el.id === 'fetchTelegramSocialBtn' ? 'Telegram' : ''));
+      if (!label) return;
+      if (!tipEl) {
+        tipEl = document.createElement('div');
+        tipEl.className = 'mf-floating-logo-tip';
+        tipEl.style.opacity = '0';
+        document.body.appendChild(tipEl);
+      }
+      tipEl.textContent = label.replace(/\s*\(@[^)]+\)/g, '').trim();
+      const rect = el.getBoundingClientRect();
+      tipEl.style.left = `${rect.left + rect.width / 2}px`;
+      tipEl.style.top = `${Math.max(12, rect.top - 6)}px`;
+      tipEl.style.opacity = '1';
+      activeCap = el;
+    }
+    function applyCapsules() {
+      document.querySelectorAll('#rssPresetGrid_crypto button, #rssPresetGrid_analysts button, #rssPresetGrid_fundamental button, #rssPresetGrid_ai button, #socialRssGroupGrid button').forEach(btn => {
+        btn.classList.add('mf-logo-capsule');
+        const lbl = btn.getAttribute('data-rss-label') || (btn.id === 'fetchTwitterAnalystsBtn' ? 'X' : (btn.id === 'fetchTelegramSocialBtn' ? 'Telegram' : ''));
+        if (lbl) btn.setAttribute('aria-label', lbl.replace(/\s*\(@[^)]+\)/g, '').trim());
+      });
+    }
+    applyCapsules();
+    const obs = new MutationObserver(applyCapsules);
+    ['rssPresetGrid_crypto', 'rssPresetGrid_analysts', 'rssPresetGrid_fundamental', 'rssPresetGrid_ai', 'socialRssGroupGrid'].forEach(id => {
+      const g = document.getElementById(id);
+      if (g) obs.observe(g, { childList: true });
+    });
+    document.addEventListener('click', (ev) => {
+      const cap = ev.target && ev.target.closest ? ev.target.closest('.mf-logo-capsule') : null;
+      if (cap) {
+        if (activeCap === cap) hideTip();
+        else showTip(cap);
+      } else {
+        hideTip();
+      }
+    }, true);
+    window.addEventListener('scroll', hideTip, { passive: true });
+  })();
 </script>
 
   <script>
