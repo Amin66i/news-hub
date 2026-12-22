@@ -3082,6 +3082,450 @@
       border: 1px solid rgba(15, 23, 42, 0.12) !important;
       color: #334155 !important;
     }
+
+    /* === Social Media Multi-Photo Gallery & Fullscreen Lightbox === */
+    .tg-gallery {
+      display: grid;
+      gap: 6px;
+      margin-top: 12px;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .tg-gallery-1 { grid-template-columns: 1fr; }
+    .tg-gallery-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tg-gallery-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tg-gallery-3 .tg-gallery-item:first-child { grid-column: span 2; }
+    .tg-gallery-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tg-gallery-item {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.25);
+      cursor: zoom-in;
+      appearance: none;
+    }
+    .tg-gallery-1 .tg-gallery-item img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+    .tg-gallery-2 .tg-gallery-item img,
+    .tg-gallery-3 .tg-gallery-item:not(:first-child) img,
+    .tg-gallery-4 .tg-gallery-item img {
+      width: 100%;
+      height: 156px;
+      object-fit: cover;
+      display: block;
+    }
+    .tg-gallery-3 .tg-gallery-item:first-child img {
+      width: 100%;
+      height: 196px;
+      object-fit: cover;
+      display: block;
+    }
+    .tg-gallery-more {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(2, 6, 23, 0.62);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      direction: ltr;
+    }
+    .tg-lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      display: none;
+      flex-direction: column;
+      background: rgba(2, 6, 23, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .tg-lightbox-modal.is-open { display: flex; }
+    .tg-lightbox-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      color: #f8fafc;
+      flex-shrink: 0;
+    }
+    .tg-lightbox-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tg-lightbox-stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y pinch-zoom;
+      padding: 8px 14px 20px;
+    }
+    .tg-lightbox-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+      transition: transform 0.2s ease;
+      cursor: zoom-in;
+      user-select: none;
+    }
+    .tg-lightbox-img.is-zoomed {
+      max-width: none;
+      max-height: none;
+      width: 190vw;
+      cursor: zoom-out;
+    }
+    .tg-lightbox-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 96;
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 23, 42, 0.68);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .tg-lightbox-prev { left: 12px; }
+    .tg-lightbox-next { right: 12px; }
+    .social-ch-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: inherit;
+    }
+    [data-theme="light"] .social-ch-chip {
+      background: rgba(15, 23, 42, 0.05);
+      border-color: rgba(15, 23, 42, 0.14);
+      color: #0f172a;
+    }
+    html.is-android .tg-lightbox-modal {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: #020617 !important;
+    }
+    html.is-android .tg-lightbox-btn,
+    html.is-android .tg-lightbox-nav,
+    html.is-android .social-ch-chip {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: none !important;
+    }
+    html.is-android .tg-lightbox-btn,
+    html.is-android .tg-lightbox-nav {
+      background: #1e293b !important;
+      border-color: rgba(255, 255, 255, 0.2) !important;
+    }
+    html.is-android #manageDrawer #socialChannelsCard .social-ch-chip {
+      background: #1e293b !important;
+      color: #f8fafc !important;
+    }
+    html.is-android[data-theme="light"] #manageDrawer #socialChannelsCard .social-ch-chip {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+
+
+    /* === Notification Center Sheet & Bell Button (Exact #manageDrawer Golden-Sunset Glass) === */
+    .mf-notif-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(2, 6, 23, 0.38);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    html[data-theme="light"] .mf-notif-backdrop {
+      background: rgba(15, 23, 42, 0.22);
+    }
+    .mf-notif-backdrop.is-open { display: flex; }
+
+    /* Dark Mode: Refined Obsidian Liquid Glass (verbatim match with #manageDrawer) */
+    #notifCenterSheet .mf-notif-sheet {
+      width: 100%;
+      max-width: 36rem;
+      height: calc(100dvh - env(safe-area-inset-top, 0px) - 8px);
+      max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 8px);
+      display: flex;
+      flex-direction: column;
+      border-radius: 32px 32px 0 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 86% 4%, rgba(255, 200, 140, 0.08), transparent 44%),
+        radial-gradient(circle at 14% 6%, rgba(125, 211, 252, 0.07), transparent 42%),
+        rgba(16, 18, 24, 0.88);
+      backdrop-filter: blur(34px) saturate(150%);
+      -webkit-backdrop-filter: blur(34px) saturate(150%);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 -20px 56px rgba(0, 0, 0, 0.56),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+    }
+
+    /* Light Mode: Exact Main-Page Subtle Golden Sunset Glass (verbatim match with #manageDrawer) */
+    html[data-theme="light"] #notifCenterSheet .mf-notif-sheet {
+      background:
+        radial-gradient(circle at 88% 4%, rgba(255, 205, 145, 0.16), transparent 46%),
+        radial-gradient(circle at 12% 8%, rgba(125, 211, 252, 0.12), transparent 44%),
+        linear-gradient(175deg, rgba(247, 245, 242, 0.94) 0%, rgba(240, 243, 248, 0.94) 100%);
+      backdrop-filter: blur(34px) saturate(145%);
+      -webkit-backdrop-filter: blur(34px) saturate(145%);
+      border-top: 1px solid rgba(255, 255, 255, 0.90);
+      box-shadow:
+        0 -16px 48px rgba(15, 23, 42, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.98);
+      color: #0f172a;
+    }
+
+    #notifCenterSheet .mf-drag-handle {
+      background: rgba(255, 255, 255, 0.22);
+    }
+    html[data-theme="light"] #notifCenterSheet .mf-drag-handle {
+      background: rgba(15, 23, 42, 0.16);
+    }
+    #notifCenterSheet .mf-title { color: #f8fafc; }
+    #notifCenterSheet .mf-sub { color: #94a3b8; }
+    html[data-theme="light"] #notifCenterSheet .mf-title { color: #0f172a; }
+    html[data-theme="light"] #notifCenterSheet .mf-sub { color: #64748b; }
+
+    #notifCenterSheet .mf-notif-header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    html[data-theme="light"] #notifCenterSheet .mf-notif-header {
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+    }
+
+    /* Action buttons row: clean, airy, NO flat gray strip */
+    #notifCenterSheet .mf-notif-actions {
+      background: transparent;
+      border-bottom: none;
+    }
+
+    /* Crisp capsule glass buttons matching myFeed button language */
+    #notifCenterSheet .mf-notif-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    #notifCenterSheet .mf-notif-pill-btn:active {
+      transform: scale(0.96);
+      background: rgba(255, 255, 255, 0.14);
+    }
+    html[data-theme="light"] #notifCenterSheet .mf-notif-pill-btn {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      color: #1e293b;
+      box-shadow:
+        0 4px 12px rgba(15, 23, 42, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    }
+    html[data-theme="light"] #notifCenterSheet .mf-notif-pill-btn:active {
+      transform: scale(0.96);
+      background: #ffffff;
+    }
+
+    #notifCenterCloseBtn {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f1f5f9;
+    }
+    html[data-theme="light"] #notifCenterCloseBtn {
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      color: #0f172a;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    #notifCenterList {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+    }
+
+    /* Cards matching #manageDrawer .mf-set-card verbatim */
+    .mf-notif-item {
+      width: 100%;
+      text-align: right;
+      border-radius: 20px;
+      padding: 13px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      color: #f1f5f9;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .mf-notif-item.is-unread {
+      background: rgba(255, 255, 255, 0.095);
+      border-color: rgba(255, 255, 255, 0.20);
+    }
+    html[data-theme="light"] .mf-notif-item {
+      background: rgba(252, 253, 255, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 8px 22px rgba(15, 23, 42, 0.05),
+        0 1px 3px rgba(15, 23, 42, 0.03),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      color: #0f172a;
+    }
+    html[data-theme="light"] .mf-notif-item.is-unread {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      box-shadow:
+        0 10px 26px rgba(15, 23, 42, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .mf-notif-unread-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    html[data-theme="light"] .mf-notif-unread-dot {
+      background: #1a1a20;
+    }
+    .mf-notif-unread-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 9999px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 9px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid rgba(15, 23, 42, 0.85);
+      line-height: 1;
+    }
+    html[data-theme="light"] .mf-notif-unread-badge {
+      background: #1a1a20;
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+    .mf-card-flash {
+      outline: 2px solid rgba(148, 163, 184, 0.85) !important;
+      outline-offset: 2px;
+    }
+
+    /* Android flat/opaque bright neutral overrides (zero backdrop-filter, zero muddy gray) */
+    html.is-android .mf-notif-backdrop {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: rgba(2, 6, 23, 0.56) !important;
+    }
+    html.is-android[data-theme="light"] .mf-notif-backdrop {
+      background: rgba(15, 23, 42, 0.36) !important;
+    }
+    html.is-android #notifCenterSheet .mf-notif-sheet {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: #0e1117 !important;
+      box-shadow: none !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.10) !important;
+    }
+    html.is-android[data-theme="light"] #notifCenterSheet .mf-notif-sheet {
+      background: #f7f5f2 !important;
+      border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+      box-shadow: none !important;
+    }
+    html.is-android #notifCenterSheet .mf-notif-pill-btn,
+    html.is-android #notifCenterCloseBtn {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: none !important;
+      background: #1c222e !important;
+      border-color: rgba(255, 255, 255, 0.12) !important;
+    }
+    html.is-android[data-theme="light"] #notifCenterSheet .mf-notif-pill-btn,
+    html.is-android[data-theme="light"] #notifCenterCloseBtn {
+      background: #ffffff !important;
+      border-color: rgba(15, 23, 42, 0.10) !important;
+      color: #0f172a !important;
+      box-shadow: none !important;
+    }
+    html.is-android .mf-notif-item,
+    html.is-android .mf-notif-item.is-unread {
+      background: #171c26 !important;
+      border-color: rgba(255, 255, 255, 0.10) !important;
+      box-shadow: none !important;
+    }
+    html.is-android .mf-notif-item.is-unread {
+      border-color: rgba(255, 255, 255, 0.22) !important;
+    }
+    html.is-android[data-theme="light"] .mf-notif-item,
+    html.is-android[data-theme="light"] .mf-notif-item.is-unread {
+      background: #ffffff !important;
+      border-color: rgba(15, 23, 42, 0.08) !important;
+      box-shadow: none !important;
+    }
+    html.is-android[data-theme="light"] .mf-notif-item.is-unread {
+      border-color: rgba(15, 23, 42, 0.18) !important;
+    }
   </style>
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
@@ -3138,13 +3582,20 @@
             </svg>
           </button>
 
-          <!-- Bookmarks Toggle -->
-          <button id="bookmarkFilterBtn" type="button" aria-label="نشان‌شده‌ها" class="ios-press relative h-9 sm:h-10 px-2.5 sm:px-3 rounded-2xl glass-surface flex items-center gap-1 text-xs font-semibold text-slate-200 hover:border-white/20">
+          <!-- Bookmarks Toggle (saved-news filter intact, ۰ counter circle replaced by Notification Center bell) -->
+          <button id="bookmarkFilterBtn" type="button" aria-label="نشان‌شده‌ها" class="ios-press relative h-9 sm:h-10 w-9 sm:w-auto sm:px-3 rounded-2xl glass-surface flex items-center justify-center gap-1 text-xs font-semibold text-slate-200 hover:border-white/20">
             <svg id="bookmarkFilterIcon" class="w-4 h-4 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
             </svg>
             <span class="hidden sm:inline">ذخیره‌ها</span>
-            <span id="bookmarkCountBadge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold flex items-center justify-center">۰</span>
+          </button>
+
+          <!-- Notification Center Bell Button -->
+          <button id="notifCenterBtn" type="button" aria-label="مرکز اعلان‌ها" title="مرکز اعلان‌ها" class="ios-press relative h-9 sm:h-10 w-9 sm:w-10 rounded-2xl glass-surface flex items-center justify-center text-slate-200 hover:border-white/20 shrink-0">
+            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+            </svg>
+            <span id="notifUnreadBadge" class="mf-notif-unread-badge hidden" aria-hidden="true"></span>
           </button>
 
           <!-- Settings Drawer Button (Harmonized Neutral Liquid Glass) -->
@@ -3226,7 +3677,7 @@
   <!-- Floating iOS Glass Bottom Tab Bar -->
   <nav aria-label="دسته‌بندی اخبار" class="bottom-nav-wrap fixed bottom-0 inset-x-0 z-30 px-3 pt-2 pointer-events-none">
     <div class="max-w-xl mx-auto pointer-events-auto">
-      <div id="bottomTabBar" class="glass-tabbar rounded-[24px] p-1 grid grid-cols-5 gap-0.5">
+      <div id="bottomTabBar" class="glass-tabbar rounded-[24px] p-1 grid grid-cols-6 gap-0.5">
         <span id="tabActivePill" class="tab-active-pill" aria-hidden="true"></span>
         <button type="button" data-tab="crypto" class="tab-btn ios-press min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-[18px] transition-all">
           <svg class="w-[18px] h-[18px] mb-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -3242,6 +3693,13 @@
           </svg>
           <span class="text-[10px] font-bold leading-tight whitespace-nowrap">تحلیل</span>
           <span class="text-[8.5px] opacity-75 leading-tight mt-0.5 whitespace-nowrap ltr-inline" lang="en">Analysis</span>
+        </button>
+
+        <button type="button" data-tab="social" class="tab-btn ios-press min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-[18px] transition-all">
+          <svg class="w-[18px] h-[18px] mb-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+          </svg>
+          <span class="text-[8.5px] sm:text-[9.5px] font-bold leading-tight whitespace-nowrap ltr-inline" lang="en">Social Media</span>
         </button>
 
         <button type="button" data-tab="fundamental" class="tab-btn ios-press min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-[18px] transition-all">
@@ -3463,6 +3921,23 @@
             </label>
           </div>
 
+
+          <!-- 5) CARD: افزودن کانال تلگرام (Social Media) -->
+          <div id="socialChannelsCard" class="mf-set-card p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="mf-title text-[13px] font-extrabold">افزودن کانال</div>
+                <div class="mf-sub text-[10px] font-medium mt-0.5">کانال‌های عمومی تلگرام برای تب <bdi dir="ltr">Social Media</bdi></div>
+              </div>
+              <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full mf-pill-neutral shrink-0 whitespace-nowrap" dir="ltr">t.me/s/</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input id="socialChannelInput" type="text" dir="ltr" autocomplete="off" placeholder="https://t.me/channel یا @username" class="flex-1 min-w-0 h-10 px-3 text-[12px]" />
+              <button id="addSocialChannelBtn" type="button" class="mf-btn-sunset ios-press h-10 px-3.5 rounded-xl text-[11.5px] font-extrabold shrink-0 whitespace-nowrap">افزودن</button>
+            </div>
+            <div id="socialChannelStatus" class="text-[10.5px] font-medium mf-sub px-0.5"></div>
+          </div>
+
           <!-- 4) CARD: فید زنده RSS -->
           <div class="mf-set-card p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
@@ -3559,15 +4034,6 @@
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
-                  <button type="button" id="fetchTwitterAnalystsBtn" data-feed-key="twitter_all" class="rss-preset-btn ios-press col-span-2 w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
-                    <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                      </svg>
-                      <span id="fetchTwitterAnalystsLabel" class="truncate">توییتر (۲۳ تحلیلگر)</span>
-                    </span>
-                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
-                  </button>
                 </div>
               </div>
 
@@ -3652,6 +4118,23 @@
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
+                </div>
+              </div>
+
+              <!-- شبکه‌های اجتماعی -->
+              <div class="space-y-1.5">
+                <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">شبکه‌های اجتماعی</div>
+                <div id="socialRssGroupGrid" class="grid grid-cols-2 gap-2">
+                  <button type="button" id="fetchTwitterAnalystsBtn" data-feed-key="twitter_all" class="rss-preset-btn ios-press col-span-2 w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
+                    <span class="inline-flex items-center gap-1.5 min-w-0">
+                      <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                      </svg>
+                      <span id="fetchTwitterAnalystsLabel" class="truncate">توییتر (۲۳ تحلیلگر)</span>
+                    </span>
+                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
+                  </button>
+                  <div id="socialTelegramPills" class="contents"></div>
                 </div>
               </div>
             </div>
@@ -3958,6 +4441,14 @@
           dotClass: 'bg-amber-400 shadow-[0_0_10px_rgba(245,158,11,0.85)]',
           activeTabClass: 'bg-amber-500/20 text-amber-300 border border-amber-400/30',
           quickFilters: ['All', 'Breaking', 'L1/L2', 'ETF & Flows', 'Whales', 'Derivatives', 'Regulation', 'Security', 'Stablecoins', 'Narratives', 'RWA']
+        },
+        social: {
+          title: 'Social Media',
+          desc: 'پست‌های عمومی تلگرام و توییت‌های تحلیلی X در یک فید مستقل',
+          accentGlow: 'rgba(14, 165, 233, 0.23)',
+          dotClass: 'bg-sky-400 shadow-[0_0_10px_rgba(14,165,233,0.85)]',
+          activeTabClass: 'bg-sky-500/20 text-sky-300 border border-sky-400/30',
+          quickFilters: ['All', 'Telegram', 'X / Twitter']
         },
         analysts: {
           title: 'تحلیلگران (Analysts)',
@@ -7977,6 +8468,12 @@
             } else if (state.activeTab === 'crypto') {
               // Strictly exclude all On-Chain / Glassnode / CryptoQuant items from Crypto tab
               if (item.category !== 'crypto' || isOnchainItem(item)) return false;
+            } else if (state.activeTab === 'social') {
+              const _isTg = isTelegramPostItem(item);
+              const _isTw = isSocialTwitterItem(item);
+              if (item.category !== 'social' && !_isTg && !_isTw) return false;
+              if (state.activeFilter === 'Telegram' && !_isTg) return false;
+              if (state.activeFilter === 'X / Twitter' && !_isTw) return false;
             } else if (state.activeTab === 'analysts') {
               // Route all Analysts + all On-Chain / Glassnode / CryptoQuant items to Analysts tab
               if (item.category !== 'analysts' && !isOnchainItem(item)) return false;
@@ -8009,7 +8506,7 @@
               }
             }
 
-            if (state.activeFilter && state.activeFilter !== 'All') {
+            if (state.activeFilter && state.activeFilter !== 'All' && !(state.activeTab === 'social' && (state.activeFilter === 'Telegram' || state.activeFilter === 'X / Twitter'))) {
               const hay = `${item.tag || ''} ${item.source || ''} ${item.title || ''} ${item.summary || ''} ${item.analysis || ''}`;
               const hayLower = hay.toLowerCase();
               const fLower = state.activeFilter.toLowerCase();
@@ -8051,6 +8548,10 @@
         analysts: {
           grad: 'from-sky-400/90 to-indigo-600/90 shadow-sky-500/20',
           path: 'M3 17l5-5 4 4 9-9M15 7h6v6'
+        },
+        social: {
+          grad: 'from-sky-400/95 to-cyan-500/95 shadow-sky-500/25',
+          path: 'M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z'
         },
         fundamental: {
           grad: 'from-emerald-400/95 to-teal-600/95 shadow-emerald-500/20',
@@ -8097,7 +8598,7 @@
           bookmarkFilterIcon.setAttribute('fill', 'none');
         }
 
-        bookmarkCountBadge.textContent = toPersianDigits(state.bookmarks.size);
+        if (bookmarkCountBadge) bookmarkCountBadge.textContent = toPersianDigits(state.bookmarks.size);
         liveCountBadge.textContent = `${toPersianDigits(state.items.length)} خبر`;
         document.body.classList.toggle('is-watchlist-tab', !state.onlyBookmarks && state.activeTab === 'watchlist');
         positionTabActivePill();
@@ -9002,7 +9503,7 @@
           const hideBreakingPill = item.sentiment === 'important' && (state.activeTab === 'analysts' || item.category === 'analysts');
           const hasMetrics = Array.isArray(item.metrics) && item.metrics.length > 0;
           const hasPoints = Array.isArray(item.keyPoints) && item.keyPoints.length > 0;
-          const catLabelMap = { analysts: 'تحلیلگران', crypto: 'کریپتو', fundamental: 'فاندامنتال', ai: 'هوش مصنوعی' };
+          const catLabelMap = { analysts: 'تحلیلگران', social: 'Social Media', crypto: 'کریپتو', fundamental: 'فاندامنتال', ai: 'هوش مصنوعی' };
           const _rawTopic = String(item.tag || catLabelMap[item.category] || '')
             .replace(/\s*[•·|\-]\s*(انگلیسی|ترجمه\s*سریع|ترجمه\s*AI|تحلیل\s*AI|English)\s*$/i, '')
             .replace(/^(انگلیسی|ترجمه\s*سریع|ترجمه\s*AI|تحلیل\s*AI)$/i, '')
@@ -9053,12 +9554,31 @@
                 ${isSummaryLtr ? escapeHtml(decodeHtmlEntities(displaySummary)) : formatBidi(displaySummary)}
               </p>
 
-              <!-- Editorial News / Chart Image Preview -->
-              ${sanitizeImageUrl(item.image) ? `
-                <div class="card-media-wrap mt-3 rounded-2xl overflow-hidden border border-white/15 bg-black/10 shadow-sm">
-                  <img decoding="async" src="${escapeHtml(sanitizeImageUrl(item.image))}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" class="card-media-img w-full max-h-64 object-cover block" />
-                </div>
-              ` : ''}
+              <!-- Editorial News / Chart Image Preview (multi-photo aware for Telegram) -->
+              ${(() => {
+                const rawImgs = Array.isArray(item.images) ? item.images.map(u => sanitizeImageUrl(u)).filter(Boolean) : [];
+                const uniqImgs = [...new Set(rawImgs)];
+                if (uniqImgs.length >= 2) {
+                  const showImgs = uniqImgs.slice(0, 4);
+                  const extraCount = uniqImgs.length - showImgs.length;
+                  const gridCls = showImgs.length === 2 ? 'tg-gallery-2' : (showImgs.length === 3 ? 'tg-gallery-3' : 'tg-gallery-4');
+                  const encodedList = escapeHtml(JSON.stringify(uniqImgs));
+                  return `<div class="tg-gallery ${gridCls}" data-tg-gallery="${encodedList}">${showImgs.map((u, i) => `
+                    <button type="button" class="tg-gallery-item ios-press" data-tg-open-idx="${i}" aria-label="مشاهده تصویر ${i + 1}">
+                      <img decoding="async" src="${escapeHtml(u)}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" />
+                      ${extraCount > 0 && i === showImgs.length - 1 ? `<span class="tg-gallery-more">+${extraCount}</span>` : ''}
+                    </button>`).join('')}</div>`;
+                }
+                const singleImg = uniqImgs[0] || sanitizeImageUrl(item.image);
+                if (!singleImg) return '';
+                const encodedOne = escapeHtml(JSON.stringify([singleImg]));
+                return `
+                  <div class="card-media-wrap mt-3 rounded-2xl overflow-hidden border border-white/15 bg-black/10 shadow-sm">
+                    <button type="button" class="block w-full p-0 border-0 bg-transparent cursor-zoom-in" data-tg-gallery="${encodedOne}" data-tg-open-idx="0" aria-label="بزرگ‌نمایی تصویر">
+                      <img decoding="async" src="${escapeHtml(singleImg)}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" class="card-media-img w-full max-h-64 object-cover block" />
+                    </button>
+                  </div>`;
+              })()}
 
               <!-- Smart Link Preview Block (X/Tweet Embed OR Frosted Website Preview) -->
               ${(() => {
@@ -10165,7 +10685,8 @@
           (manageModal && manageModal.classList.contains('open')) ||
           (wlChartSheet && wlChartSheet.classList.contains('open')) ||
           (glossarySheet && glossarySheet.classList.contains('open')) ||
-          (typeof desktopMenuDrawer !== 'undefined' && desktopMenuDrawer && desktopMenuDrawer.classList.contains('open'))
+          (typeof desktopMenuDrawer !== 'undefined' && desktopMenuDrawer && desktopMenuDrawer.classList.contains('open')) ||
+          Boolean(document.getElementById('notifCenterSheet') && document.getElementById('notifCenterSheet').classList.contains('is-open'))
         );
         if (anyOpen && !_isBodyScrollLocked) {
           _savedBodyScrollY = window.scrollY || window.pageYOffset || 0;
@@ -12775,8 +13296,8 @@ ${JSON.stringify(compactPayload)}`;
         return { rows: parsed, model };
       }
 
-      const TAB_READING_ORDER = ['crypto', 'analysts', 'fundamental', 'ai'];
-      const TAB_FA_NAMES = { crypto: 'کریپتو', analysts: 'تحلیل', fundamental: 'فاندامنتال', ai: 'هوش مصنوعی' };
+      const TAB_READING_ORDER = ['crypto', 'analysts', 'social', 'fundamental', 'ai'];
+      const TAB_FA_NAMES = { crypto: 'کریپتو', analysts: 'تحلیل', social: 'Social Media', fundamental: 'فاندامنتال', ai: 'هوش مصنوعی' };
       function getTranslationTabPriority(card) {
         if (!card) return 99;
         if (card.category === state.activeTab) return 0;
@@ -14095,6 +14616,12 @@ ${JSON.stringify(compactPayload)}`;
           /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\//i.test(candidateTweetUrl)
         );
         if (isTweetItem) return false;
+        const isTgItem = Boolean(
+          item.sourceType === 'telegram' ||
+          String(item.id || '').startsWith('tg:') ||
+          (Array.isArray(item.images) && item.images.length > 0 && item.category === 'social')
+        );
+        if (isTgItem && (rawTitle.length >= 4 || (Array.isArray(item.images) && item.images.length > 0))) return false;
 
         // 2. Placeholder / empty Google News stub
         const rawSummary = _normalizeStubText(item.originalSummary || item.summary || item.desc || item.content || '');
@@ -14527,7 +15054,14 @@ ${JSON.stringify(compactPayload)}`;
             }
           });
 
-          const [, , twOutcomeResult] = await Promise.all([sharedPromise, newsPromise, twitterPromise]);
+          // 3b) Public Telegram channels (Social Media) in parallel (non-blocking)
+          const socialPromise = fetchTelegramSocialPosts().catch(() => ({ added: 0, addedCards: [] }));
+
+          const [, , twOutcomeResult, socialOutcomeResult] = await Promise.all([sharedPromise, newsPromise, twitterPromise, socialPromise]);
+          if (socialOutcomeResult && socialOutcomeResult.added > 0) {
+            sharedAdded += socialOutcomeResult.added;
+            succeededFeeds++;
+          }
           if (twOutcomeResult && twOutcomeResult.added > 0) {
             sharedAdded += twOutcomeResult.added;
             succeededFeeds++;
@@ -14558,6 +15092,7 @@ ${JSON.stringify(compactPayload)}`;
             const freshAndCachedUntranslated = [
               ...newCards,
               ...twCards,
+              ...((socialOutcomeResult && Array.isArray(socialOutcomeResult.addedCards)) ? socialOutcomeResult.addedCards : []),
               ...state.items.filter(it => isCardUntranslatedEnglish(it))
             ].filter(it => {
               if (!it || !it.id || seenTr.has(it.id) || isLowQualityStubItem(it)) return false;
@@ -15034,6 +15569,19 @@ ${JSON.stringify(compactPayload)}`;
       })();
       requestAnimationFrame(positionTabActivePill);
       // Heal any legacy cached translation typos/duplicates immediately on load
+      window.__myFeedSocialBridge = {
+        getState: () => state,
+        getWorkerConfig: () => getMyFeedWorkerConfig(),
+        canonicalizeUrl: (u) => canonicalizeUrl(u),
+        getItemCanonicalUrls: (it) => getItemCanonicalUrls(it),
+        formatFullPersianDateTime: (iso) => formatFullPersianDateTime(iso),
+        applyLocalTranslationCache: (arr) => applyLocalTranslationCache(arr),
+        deduplicateItems: (arr) => deduplicateItems(arr),
+        persistItems: () => persistItems(),
+        renderAll: () => renderAll(),
+        syncBodyScrollLock: () => syncBodyScrollLock()
+      };
+
       (function sanitizeCachedTranslationsOnce() {
         let fixedAny = false;
         (state.items || []).forEach(it => {
@@ -15347,6 +15895,626 @@ ${JSON.stringify(compactPayload)}`;
       myFeed • Idea by Amin Mehri
     </div>
   </aside>
+
+
+  <!-- Fullscreen Zoom Lightbox for Multi-Photo Telegram / Chart Posts -->
+  <div id="tgLightboxModal" class="tg-lightbox-modal" role="dialog" aria-modal="true" aria-label="نمایش بزرگ تصویر">
+    <div class="tg-lightbox-header">
+      <button id="tgLightboxCloseBtn" type="button" class="tg-lightbox-btn" aria-label="بستن">✕</button>
+      <span id="tgLightboxCounter" class="text-xs font-bold tracking-wide" dir="ltr">1 / 1</span>
+      <button id="tgLightboxZoomBtn" type="button" class="tg-lightbox-btn" aria-label="بزرگ‌نمایی">＋</button>
+    </div>
+    <div id="tgLightboxStage" class="tg-lightbox-stage">
+      <img id="tgLightboxImg" class="tg-lightbox-img" src="" alt="" referrerpolicy="no-referrer" />
+    </div>
+    <button id="tgLightboxPrevBtn" type="button" class="tg-lightbox-nav tg-lightbox-prev" aria-label="قبلی">‹</button>
+    <button id="tgLightboxNextBtn" type="button" class="tg-lightbox-nav tg-lightbox-next" aria-label="بعدی">›</button>
+  </div>
+
+  <script>
+    (function () {
+      const DEFAULT_TG_CHANNELS = ['DecryptNews', 'dlnewsinfo', 'bloombergcrypto', 'glassnode', 'cryptoquant_official'];
+      const STORAGE_KEY_SOCIAL_LOCAL_CHANNELS = 'myfeed_social_local_channels_v1';
+      const TG_USER_RE = /^[a-zA-Z][a-zA-Z0-9_]{3,31}$/;
+
+      function normalizeTelegramChannelClient(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return '';
+        let candidate = s;
+        if (/^https?:\/\//i.test(candidate)) {
+          try {
+            const u = new URL(candidate);
+            if (!/^(?:www\.)?(?:t\.me|telegram\.me)$/i.test(u.hostname)) return '';
+            const parts = u.pathname.replace(/^\/+/, '').split('/').filter(Boolean);
+            if (!parts.length) return '';
+            candidate = parts[0] === 's' ? (parts[1] || '') : parts[0];
+          } catch {
+            return '';
+          }
+        } else if (/^(?:www\.)?(?:t\.me|telegram\.me)\//i.test(candidate)) {
+          const stripped = candidate.replace(/^(?:www\.)?(?:t\.me|telegram\.me)\//i, '').split(/[/?#]/).filter(Boolean);
+          candidate = stripped[0] === 's' ? (stripped[1] || '') : (stripped[0] || '');
+        }
+        candidate = candidate.replace(/^@+/, '').split(/[/?#]/)[0].trim();
+        return TG_USER_RE.test(candidate) ? candidate : '';
+      }
+
+      function isTelegramPostItem(item) {
+        if (!item || typeof item !== 'object') return false;
+        if (item.sourceType === 'telegram') return true;
+        const idStr = String(item.id || '');
+        if (idStr.startsWith('tg:')) return true;
+        const u = String(item.sourceUrl || item.url || item.link || '');
+        return /^https?:\/\/(?:www\.)?(?:t\.me|telegram\.me)\/[a-zA-Z][a-zA-Z0-9_]{3,31}\/\d+/i.test(u);
+      }
+      window.isTelegramPostItem = isTelegramPostItem;
+
+      function isSocialTwitterItem(item) {
+        if (!item || typeof item !== 'object') return false;
+        if (item.isTweet || item.sourceType === 'twitter' || item.category === 'twitter') return true;
+        const u = String(item.tweetUrl || item.sourceUrl || item.url || item.link || '');
+        return /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\//i.test(u);
+      }
+      window.isSocialTwitterItem = isSocialTwitterItem;
+
+      function tokenizeForSim(text) {
+        return new Set(
+          String(text || '')
+            .toLowerCase()
+            .replace(/[^\p{L}\p{N}\s]+/gu, ' ')
+            .split(/\s+/)
+            .filter(w => w.length >= 3)
+        );
+      }
+
+      function titleSimilarityScore(a, b) {
+        const sa = tokenizeForSim(a);
+        const sb = tokenizeForSim(b);
+        if (sa.size === 0 || sb.size === 0) return 0;
+        let inter = 0;
+        sa.forEach(w => { if (sb.has(w)) inter++; });
+        const union = sa.size + sb.size - inter;
+        return union > 0 ? inter / union : 0;
+      }
+
+      function shouldDropTelegramAsDuplicate(tgPost, existingItems) {
+        if (!tgPost) return true;
+        const imgs = Array.isArray(tgPost.images) ? tgPost.images.filter(Boolean) : [];
+        if (imgs.length >= 2) return false;
+        const extUrl = String(tgPost.externalUrl || '').trim();
+        const _b = window.__myFeedSocialBridge; const canonExt = (_b && _b.canonicalizeUrl && extUrl) ? _b.canonicalizeUrl(extUrl) : extUrl.toLowerCase();
+        const tgTitle = String(tgPost.title || tgPost.text || '').slice(0, 180);
+        const list = Array.isArray(existingItems) ? existingItems : [];
+        for (const it of list) {
+          if (!it || isTelegramPostItem(it) || isSocialTwitterItem(it)) continue;
+          if (canonExt) {
+            const urls = (_b && _b.getItemCanonicalUrls)
+              ? _b.getItemCanonicalUrls(it)
+              : [String(it.sourceUrl || it.url || it.link || '').toLowerCase()];
+            if (urls.includes(canonExt)) return true;
+          }
+          const t1 = String(it.originalTitle || '');
+          const t2 = String(it.title || '');
+          if (t1 && titleSimilarityScore(tgTitle, t1) >= 0.78) return true;
+          if (t2 && titleSimilarityScore(tgTitle, t2) >= 0.78) return true;
+        }
+        return false;
+      }
+      window.shouldDropTelegramAsDuplicate = shouldDropTelegramAsDuplicate;
+
+      function getLocalCustomChannels() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_SOCIAL_LOCAL_CHANNELS);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed.map(normalizeTelegramChannelClient).filter(Boolean) : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveLocalCustomChannels(list) {
+        try {
+          const clean = [...new Set((Array.isArray(list) ? list : []).map(normalizeTelegramChannelClient).filter(Boolean))];
+          localStorage.setItem(STORAGE_KEY_SOCIAL_LOCAL_CHANNELS, JSON.stringify(clean));
+        } catch {}
+      }
+
+      async function loadSocialChannelsList() {
+        const _b = window.__myFeedSocialBridge; const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev' };
+        let remoteList = [];
+        try {
+          const res = await fetch(`${wCfg.url}/api/social-channels`, { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && Array.isArray(data.channels)) {
+              remoteList = data.channels.map(normalizeTelegramChannelClient).filter(Boolean);
+            }
+          }
+        } catch {}
+        const localOnly = getLocalCustomChannels();
+        const merged = [...new Set([...(remoteList.length ? remoteList : DEFAULT_TG_CHANNELS), ...localOnly])];
+        return { channels: merged, remote: remoteList.length ? remoteList : [...DEFAULT_TG_CHANNELS], localOnly };
+      }
+
+      async function renderSocialChannelChips() {
+        const wrap = document.getElementById('socialTelegramPills');
+        if (!wrap) return;
+        const { channels, localOnly } = await loadSocialChannelsList();
+        const defaultSet = new Set(DEFAULT_TG_CHANNELS.map(c => c.toLowerCase()));
+        const localSet = new Set(localOnly.map(c => c.toLowerCase()));
+        wrap.innerHTML = channels.map(ch => {
+          const isDef = defaultSet.has(ch.toLowerCase());
+          const isLocal = localSet.has(ch.toLowerCase());
+          return `<div class="rss-preset-btn w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
+            <span class="inline-flex items-center gap-1.5 min-w-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" aria-hidden="true"></span>
+              <span class="ltr-inline truncate" lang="en">@${ch}</span>
+              ${isLocal ? '<span class="text-[9px] opacity-65 shrink-0">(محلی)</span>' : ''}
+            </span>
+            ${!isDef ? `<button type="button" data-remove-social-ch="${ch}" class="ios-press opacity-75 hover:opacity-100 leading-none px-1 text-xs shrink-0" aria-label="حذف @${ch}">×</button>` : ''}
+          </div>`;
+        }).join('');
+      }
+
+      function setSocialStatus(msg, isError = false) {
+        const el = document.getElementById('socialChannelStatus');
+        if (!el) return;
+        el.textContent = msg;
+        el.style.color = isError ? '#fb7185' : '';
+      }
+
+      async function handleAddSocialChannel() {
+        const input = document.getElementById('socialChannelInput');
+        if (!input) return;
+        const ch = normalizeTelegramChannelClient(input.value);
+        if (!ch) {
+          setSocialStatus('آدرس یا نام کاربری تلگرام معتبر نیست (مثال: @DecryptNews یا https://t.me/glassnode).', true);
+          return;
+        }
+        const _b = window.__myFeedSocialBridge; const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+        const headers = { 'Content-Type': 'application/json' };
+        if (wCfg.token) headers['x-myfeed-token'] = wCfg.token;
+        setSocialStatus(`در حال افزودن @${ch}...`);
+        try {
+          const res = await fetch(`${wCfg.url}/api/social-channels`, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ urlOrUsername: ch })
+          });
+          if (res.ok) {
+            setSocialStatus(`کانال @${ch} در سرور (KV) ذخیره شد و برای همه دستگاه‌ها فعال است.`);
+            input.value = '';
+          } else if (res.status === 401 || res.status === 403) {
+            const localList = getLocalCustomChannels();
+            if (!localList.some(x => x.toLowerCase() === ch.toLowerCase())) localList.push(ch);
+            saveLocalCustomChannels(localList);
+            setSocialStatus(`رمز دسترسی تنظیم یا تایید نشد (${res.status})؛ کانال @${ch} فقط روی این دستگاه ذخیره شد (محلی).`, true);
+            input.value = '';
+          } else {
+            const errData = await res.json().catch(() => ({}));
+            setSocialStatus(errData.error || `خطا در افزودن @${ch} (${res.status})`, true);
+            return;
+          }
+        } catch {
+          const localList = getLocalCustomChannels();
+          if (!localList.some(x => x.toLowerCase() === ch.toLowerCase())) localList.push(ch);
+          saveLocalCustomChannels(localList);
+          setSocialStatus(`اتصال به سرور برقرار نشد؛ کانال @${ch} فقط روی این دستگاه ذخیره شد (محلی).`, true);
+          input.value = '';
+        }
+        await renderSocialChannelChips();
+        fetchTelegramSocialPosts().catch(() => {});
+      }
+
+      async function handleRemoveSocialChannel(ch) {
+        const clean = normalizeTelegramChannelClient(ch);
+        if (!clean) return;
+        const localList = getLocalCustomChannels().filter(x => x.toLowerCase() !== clean.toLowerCase());
+        saveLocalCustomChannels(localList);
+        const _b = window.__myFeedSocialBridge; const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+        const headers = {};
+        if (wCfg.token) headers['x-myfeed-token'] = wCfg.token;
+        try {
+          const res = await fetch(`${wCfg.url}/api/social-channels?channel=${encodeURIComponent(clean)}`, {
+            method: 'DELETE',
+            headers
+          });
+          if (res.ok) {
+            setSocialStatus(`کانال @${clean} حذف شد.`);
+          } else if (res.status === 401 || res.status === 403) {
+            setSocialStatus(`کانال @${clean} از لیست محلی حذف شد (حذف از سرور نیازمند رمز دسترسی است).`, true);
+          }
+        } catch {
+          setSocialStatus(`کانال @${clean} از لیست محلی حذف شد.`);
+        }
+        await renderSocialChannelChips();
+      }
+
+      async function fetchTelegramSocialPosts() {
+        const _b = window.__myFeedSocialBridge; const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev' };
+        if (!wCfg.url) return { added: 0, addedCards: [] };
+        const { channels } = await loadSocialChannelsList();
+        if (!channels.length) return { added: 0, addedCards: [] };
+
+        const chunks = [];
+        for (let i = 0; i < channels.length; i += 12) chunks.push(channels.slice(i, i + 12));
+
+        const fetchedItems = [];
+        await Promise.allSettled(chunks.map(async (chunk) => {
+          const res = await fetch(`${wCfg.url}/api/telegram?channels=${encodeURIComponent(chunk.join(','))}`);
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && Array.isArray(data.items)) fetchedItems.push(...data.items);
+        }));
+
+        if (!fetchedItems.length) return { added: 0, addedCards: [] };
+        const _st = _b && _b.getState ? _b.getState() : null;
+        const currentItems = (_st && Array.isArray(_st.items)) ? _st.items : [];
+        const existingSet = new Set(currentItems.map(it => String(it.id || '')));
+        const newTgCards = [];
+
+        for (const p of fetchedItems) {
+          if (!p || !p.id || existingSet.has(String(p.id))) continue;
+          const text = String(p.text || '').trim();
+          const images = Array.isArray(p.images) ? p.images.filter(u => /^https:\/\//i.test(String(u || ''))) : [];
+          if (!text && !images.length) continue;
+          if (shouldDropTelegramAsDuplicate({ title: text, text, externalUrl: p.externalUrl, images }, currentItems)) continue;
+
+          const firstLine = (text.split(/\n+/).find(Boolean) || `@${p.channel}`).slice(0, 140);
+          const restText = text.length > firstLine.length ? text.slice(firstLine.length).trim() : text;
+          const pubIso = p.publishedAt || new Date().toISOString();
+          const card = {
+            id: String(p.id),
+            category: 'social',
+            sourceType: 'telegram',
+            tag: 'Telegram • انگلیسی',
+            sentiment: 'neutral',
+            source: `@${p.channel}`,
+            time: (_b && _b.formatFullPersianDateTime) ? (_b.formatFullPersianDateTime(pubIso) || 'لحظاتی پیش') : 'لحظاتی پیش',
+            publishedAt: pubIso,
+            title: firstLine,
+            summary: restText.slice(0, 420),
+            originalTitle: '',
+            originalSummary: '',
+            image: images[0] || '',
+            images,
+            externalUrl: p.externalUrl || '',
+            sourceUrl: p.url || '',
+            link: p.url || '',
+            isCustom: true
+          };
+          existingSet.add(card.id);
+          newTgCards.push(card);
+        }
+
+        if (newTgCards.length > 0 && _st && Array.isArray(_st.items)) {
+          if (_b && _b.applyLocalTranslationCache) _b.applyLocalTranslationCache(newTgCards);
+          newTgCards.slice().reverse().forEach(c => _st.items.unshift(c));
+          if (_b && _b.deduplicateItems) _st.items = _b.deduplicateItems(_st.items);
+          if (_b && _b.persistItems) _b.persistItems();
+          if (_b && _b.renderAll) _b.renderAll();
+        }
+        return { added: newTgCards.length, addedCards: newTgCards };
+      }
+      window.fetchTelegramSocialPosts = fetchTelegramSocialPosts;
+
+      // Fullscreen Zoom Lightbox controller
+      let lbImages = [];
+      let lbIdx = 0;
+      let lbZoomed = false;
+
+      function updateLightboxUi() {
+        const modal = document.getElementById('tgLightboxModal');
+        const img = document.getElementById('tgLightboxImg');
+        const counter = document.getElementById('tgLightboxCounter');
+        const prevBtn = document.getElementById('tgLightboxPrevBtn');
+        const nextBtn = document.getElementById('tgLightboxNextBtn');
+        const zoomBtn = document.getElementById('tgLightboxZoomBtn');
+        if (!modal || !img || !lbImages.length) return;
+        img.src = lbImages[lbIdx] || '';
+        img.classList.toggle('is-zoomed', lbZoomed);
+        if (zoomBtn) zoomBtn.textContent = lbZoomed ? '－' : '＋';
+        if (counter) counter.textContent = `${lbIdx + 1} / ${lbImages.length}`;
+        const showNav = lbImages.length > 1;
+        if (prevBtn) prevBtn.style.display = showNav ? 'inline-flex' : 'none';
+        if (nextBtn) nextBtn.style.display = showNav ? 'inline-flex' : 'none';
+      }
+
+      function openTgLightbox(images, startIdx = 0) {
+        const modal = document.getElementById('tgLightboxModal');
+        if (!modal || !Array.isArray(images) || !images.length) return;
+        lbImages = images.filter(Boolean);
+        lbIdx = Math.max(0, Math.min(lbImages.length - 1, Number(startIdx) || 0));
+        lbZoomed = false;
+        updateLightboxUi();
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeTgLightbox() {
+        const modal = document.getElementById('tgLightboxModal');
+        if (!modal) return;
+        modal.classList.remove('is-open');
+        lbZoomed = false;
+        document.body.style.overflow = '';
+      }
+
+      document.addEventListener('click', (e) => {
+        const openBtn = e.target.closest('[data-tg-open-idx]');
+        if (openBtn) {
+          const holder = openBtn.closest('[data-tg-gallery]') || openBtn;
+          const rawJson = holder.getAttribute('data-tg-gallery') || '';
+          try {
+            const imgs = JSON.parse(rawJson);
+            if (Array.isArray(imgs) && imgs.length) {
+              openTgLightbox(imgs, Number(openBtn.getAttribute('data-tg-open-idx')) || 0);
+            }
+          } catch {}
+          return;
+        }
+        const remBtn = e.target.closest('[data-remove-social-ch]');
+        if (remBtn) {
+          handleRemoveSocialChannel(remBtn.getAttribute('data-remove-social-ch'));
+          return;
+        }
+        if (e.target.id === 'addSocialChannelBtn') {
+          handleAddSocialChannel();
+          return;
+        }
+        if (e.target.id === 'tgLightboxCloseBtn' || e.target.id === 'tgLightboxStage') {
+          closeTgLightbox();
+          return;
+        }
+        if (e.target.id === 'tgLightboxZoomBtn' || e.target.id === 'tgLightboxImg') {
+          lbZoomed = !lbZoomed;
+          updateLightboxUi();
+          return;
+        }
+        if (e.target.id === 'tgLightboxPrevBtn' && lbImages.length > 1) {
+          lbIdx = (lbIdx - 1 + lbImages.length) % lbImages.length;
+          lbZoomed = false;
+          updateLightboxUi();
+          return;
+        }
+        if (e.target.id === 'tgLightboxNextBtn' && lbImages.length > 1) {
+          lbIdx = (lbIdx + 1) % lbImages.length;
+          lbZoomed = false;
+          updateLightboxUi();
+          return;
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const modal = document.getElementById('tgLightboxModal');
+        if (!modal || !modal.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeTgLightbox();
+        if (e.key === 'ArrowLeft' && lbImages.length > 1) {
+          lbIdx = (lbIdx - 1 + lbImages.length) % lbImages.length;
+          lbZoomed = false;
+          updateLightboxUi();
+        }
+        if (e.key === 'ArrowRight' && lbImages.length > 1) {
+          lbIdx = (lbIdx + 1) % lbImages.length;
+          lbZoomed = false;
+          updateLightboxUi();
+        }
+      });
+
+      renderSocialChannelChips();
+    })();
+  </script>
+
+
+  <!-- Notification Center Sheet (localStorage-backed, zero extra KV writes) -->
+  <div id="notifCenterSheet" class="mf-notif-backdrop" role="dialog" aria-modal="true" aria-label="مرکز اعلان‌ها">
+    <div class="mf-notif-sheet">
+      <div class="pt-2 pb-0.5 flex justify-center shrink-0">
+        <div class="mf-drag-handle w-10 h-1 rounded-full"></div>
+      </div>
+      <div class="mf-notif-header px-5 py-2.5 flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <h3 class="mf-title text-[16px] font-extrabold tracking-tight">مرکز اعلان‌ها</h3>
+          <p id="notifCenterSubtitle" class="mf-sub text-[10.5px] font-medium mt-0.5">خبرهای فوری و هشدارهای اخیر روی این دستگاه</p>
+        </div>
+        <button id="notifCenterCloseBtn" type="button" aria-label="بستن" class="ios-press w-9 h-9 rounded-full flex items-center justify-center text-sm shrink-0">✕</button>
+      </div>
+      <div class="mf-notif-actions px-5 pt-3 pb-1 flex items-center gap-2 shrink-0">
+        <button id="notifMarkAllReadBtn" type="button" class="mf-notif-pill-btn ios-press">خواندن همه</button>
+        <button id="notifClearAllBtn" type="button" class="mf-notif-pill-btn ios-press">پاک کردن همه</button>
+      </div>
+      <div id="notifCenterList" class="px-4 py-3 overflow-y-auto flex-1 space-y-2"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY_NOTIF_CENTER = 'myfeed_notif_center_v1';
+      const MAX_NOTIF_ITEMS = 60;
+
+      function readNotifStore() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_NOTIF_CENTER);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function writeNotifStore(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY_NOTIF_CENTER, JSON.stringify((Array.isArray(list) ? list : []).slice(0, MAX_NOTIF_ITEMS)));
+        } catch {}
+      }
+
+      function toFaNum(n) {
+        const map = '۰۱۲۳۴۵۶۷۸۹';
+        return String(n).replace(/\d/g, d => map[Number(d)] || d);
+      }
+
+      function syncBreakingIntoNotifCenter() {
+        const bridge = window.__myFeedSocialBridge;
+        const st = bridge && bridge.getState ? bridge.getState() : null;
+        if (!st || !Array.isArray(st.items)) return readNotifStore();
+
+        const existing = readNotifStore();
+        const seenIds = new Set(existing.map(x => String(x && x.id || '')));
+        let changed = false;
+
+        const breakingCandidates = st.items
+          .filter(it => it && it.id && (it.sentiment === 'important' || /breaking|فوری/i.test(String(it.tag || ''))))
+          .slice(0, 25);
+
+        for (const it of breakingCandidates) {
+          const idStr = String(it.id);
+          if (seenIds.has(idStr)) continue;
+          seenIds.add(idStr);
+          existing.unshift({
+            id: idStr,
+            title: String(it.title || '').trim(),
+            source: String(it.source || 'myFeed').trim(),
+            category: String(it.category || 'crypto'),
+            publishedAt: String(it.publishedAt || new Date().toISOString()),
+            timeLabel: String(it.time || 'هم‌اکنون'),
+            url: String(it.sourceUrl || it.url || it.link || ''),
+            read: false
+          });
+          changed = true;
+        }
+
+        if (changed) {
+          existing.sort((a, b) => (Date.parse(b.publishedAt || '') || 0) - (Date.parse(a.publishedAt || '') || 0));
+          writeNotifStore(existing);
+        }
+        return existing.slice(0, MAX_NOTIF_ITEMS);
+      }
+
+      function updateNotifBadge(items) {
+        const badge = document.getElementById('notifUnreadBadge');
+        if (!badge) return;
+        const list = Array.isArray(items) ? items : readNotifStore();
+        const unread = list.filter(x => x && !x.read).length;
+        if (unread > 0) {
+          badge.textContent = unread > 99 ? '۹۹+' : toFaNum(unread);
+          badge.classList.remove('hidden');
+        } else {
+          badge.textContent = '';
+          badge.classList.add('hidden');
+        }
+      }
+
+      function escapeSimple(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function renderNotifCenter() {
+        const listEl = document.getElementById('notifCenterList');
+        const subEl = document.getElementById('notifCenterSubtitle');
+        if (!listEl) return;
+        const items = syncBreakingIntoNotifCenter();
+        updateNotifBadge(items);
+        const unread = items.filter(x => !x.read).length;
+        if (subEl) {
+          subEl.textContent = items.length === 0
+            ? 'اعلانی ثبت نشده است'
+            : `${toFaNum(unread)} خوانده‌نشده از ${toFaNum(items.length)} اعلان اخیر`;
+        }
+        if (!items.length) {
+          listEl.innerHTML = '<div class="py-10 text-center text-xs mf-sub">هنوز اعلان فوری جدیدی ندارید.</div>';
+          return;
+        }
+        listEl.innerHTML = items.map(n => `
+          <button type="button" class="mf-notif-item ios-press ${n.read ? '' : 'is-unread'}" data-notif-open-id="${escapeSimple(n.id)}" data-notif-cat="${escapeSimple(n.category)}">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[10.5px] font-bold mf-sub truncate">${escapeSimple(n.source)}</span>
+              <span class="flex items-center gap-1.5 shrink-0">
+                ${n.read ? '' : '<span class="mf-notif-unread-dot" aria-hidden="true"></span>'}
+                <span class="text-[9.5px] mf-sub">${escapeSimple(n.timeLabel || '')}</span>
+              </span>
+            </div>
+            <div class="text-[12.5px] font-bold leading-snug line-clamp-2" dir="auto">${escapeSimple(n.title)}</div>
+          </button>
+        `).join('');
+      }
+
+      function openNotifSheet() {
+        const sheet = document.getElementById('notifCenterSheet');
+        if (!sheet) return;
+        renderNotifCenter();
+        sheet.classList.add('is-open');
+        const bridge = window.__myFeedSocialBridge;
+        if (bridge && bridge.syncBodyScrollLock) bridge.syncBodyScrollLock();
+        else document.body.style.overflow = 'hidden';
+      }
+
+      function closeNotifSheet() {
+        const sheet = document.getElementById('notifCenterSheet');
+        if (!sheet) return;
+        sheet.classList.remove('is-open');
+        const bridge = window.__myFeedSocialBridge;
+        if (bridge && bridge.syncBodyScrollLock) bridge.syncBodyScrollLock();
+        else document.body.style.overflow = '';
+      }
+
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('#notifCenterBtn')) {
+          openNotifSheet();
+          return;
+        }
+        if (e.target.closest('#notifCenterCloseBtn') || e.target.id === 'notifCenterSheet') {
+          closeNotifSheet();
+          return;
+        }
+        if (e.target.closest('#notifMarkAllReadBtn')) {
+          const items = readNotifStore().map(x => ({ ...x, read: true }));
+          writeNotifStore(items);
+          renderNotifCenter();
+          return;
+        }
+        if (e.target.closest('#notifClearAllBtn')) {
+          writeNotifStore([]);
+          renderNotifCenter();
+          return;
+        }
+        const openItem = e.target.closest('[data-notif-open-id]');
+        if (openItem) {
+          const id = openItem.getAttribute('data-notif-open-id');
+          const cat = openItem.getAttribute('data-notif-cat') || 'crypto';
+          const items = readNotifStore().map(x => String(x.id) === String(id) ? { ...x, read: true } : x);
+          writeNotifStore(items);
+          updateNotifBadge(items);
+          closeNotifSheet();
+
+          const bridge = window.__myFeedSocialBridge;
+          const st = bridge && bridge.getState ? bridge.getState() : null;
+          if (st && st.activeTab !== cat) {
+            const tabBtn = document.querySelector(`[data-tab="${cat}"]`);
+            if (tabBtn) tabBtn.click();
+          }
+          setTimeout(() => {
+            const safeAttr = String(id).replace(/"/g, '\"');
+            const card = document.querySelector(`#feedContainer article[data-card-id="${safeAttr}"]`);
+            if (card) {
+              card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              card.classList.add('mf-card-flash');
+              setTimeout(() => card.classList.remove('mf-card-flash'), 1800);
+            }
+          }, 120);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const sheet = document.getElementById('notifCenterSheet');
+        if (e.key === 'Escape' && sheet && sheet.classList.contains('is-open')) {
+          closeNotifSheet();
+        }
+      });
+
+      // Initial badge sync (delayed slightly so main state is populated)
+      setTimeout(() => updateNotifBadge(syncBreakingIntoNotifCenter()), 600);
+      setInterval(() => updateNotifBadge(syncBreakingIntoNotifCenter()), 45000);
+    })();
+  </script>
 
 </body>
 </html>
