@@ -2871,6 +2871,20 @@
       background: #0E1117 !important;
       background-image: none !important;
     }
+    html.is-android #saveWorkerCfgBtn,
+    html.is-android #testWorkerHealthBtn {
+      min-height: 40px;
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+    html.is-android #myfeedWorkerStatus {
+      margin-top: 8px;
+      padding: 4px 2px 2px;
+      line-height: 1.55;
+    }
+    html.is-android #myfeedWorkerFields .grid {
+      gap: 10px;
+    }
     html.is-android[data-theme="light"],
     html.is-android[data-theme="light"] body {
       background: #F4F5F8 !important;
@@ -3585,6 +3599,371 @@
       box-shadow: none !important;
     }
 
+
+
+    /* === On-Chain Precision Semicircular Gauges & Compact Tiles === */
+    .mp-gauge-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-radius: 20px;
+      padding: 12px 10px 11px;
+      min-width: 0;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-top-color: rgba(255,255,255,0.20);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%), rgba(15, 20, 30, 0.62);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.10);
+      color: #F8FAFC;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mp-gauge-card:active { transform: scale(0.975); }
+    html[data-theme="light"] .mp-gauge-card {
+      border-color: rgba(15,23,42,0.07);
+      border-top-color: rgba(255,255,255,0.78);
+      background: linear-gradient(180deg, rgba(255,255,255,0.90) 0%, rgba(252,249,244,0.76) 100%);
+      box-shadow: 0 6px 20px rgba(15,23,42,0.055), inset 0 1px 0 rgba(255,255,255,0.90);
+      color: #18181B;
+    }
+
+    .mp-slim-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      min-height: 54px;
+      padding: 10px 13px;
+      border-radius: 16px;
+      text-align: right;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.10);
+      border-top-color: rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.045);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      color: #F8FAFC;
+      transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mp-slim-pill:active { transform: scale(0.98); }
+    .mf-expand-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      padding: 2px 2px;
+      background: transparent;
+      border: 0;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #38BDF8;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .mf-expand-btn:hover { opacity: 0.8; }
+    .mf-expand-btn:disabled { opacity: 0.55; cursor: default; }
+    html[data-theme="light"] .mf-expand-btn { color: #0284C7; }
+    html.is-android .mf-expand-btn { transition: none !important; }
+    html[data-theme="light"] .mp-slim-pill {
+      border-color: rgba(15,23,42,0.07);
+      border-top-color: rgba(255,255,255,0.78);
+      background: rgba(255,255,255,0.82);
+      box-shadow: 0 3px 12px rgba(15,23,42,0.04);
+      color: #18181B;
+    }
+
+    .mp-etf-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      min-height: 68px;
+      padding: 11px 14px;
+      border-radius: 18px;
+      text-align: right;
+      border: 1px solid rgba(255,255,255,0.11);
+      border-top-color: rgba(255,255,255,0.18);
+      background: linear-gradient(180deg, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.02) 100%), rgba(15, 20, 30, 0.56);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      color: #F8FAFC;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mp-etf-strip:active { transform: scale(0.985); }
+    html[data-theme="light"] .mp-etf-strip {
+      border-color: rgba(15,23,42,0.07);
+      border-top-color: rgba(255,255,255,0.78);
+      background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(250,247,242,0.76) 100%);
+      box-shadow: 0 4px 16px rgba(15,23,42,0.045);
+      color: #18181B;
+    }
+
+    /* Android: ultra-clean flat opaque zero-backdrop-filter */
+    html.is-android .mp-gauge-card,
+    html.is-android .mp-slim-pill,
+    html.is-android .mp-etf-strip {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: none !important;
+      background: #141820 !important;
+      border: 1px solid rgba(255,255,255,0.09) !important;
+      color: #F8FAFC !important;
+    }
+    html.is-android[data-theme="light"] .mp-gauge-card,
+    html.is-android[data-theme="light"] .mp-slim-pill,
+    html.is-android[data-theme="light"] .mp-etf-strip {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: none !important;
+      background: #FFFFFF !important;
+      border: 1px solid rgba(15,23,42,0.09) !important;
+      color: #18181B !important;
+    }
+
+    .mp-gauge-track { stroke: rgba(255,255,255,0.10); }
+    html[data-theme="light"] .mp-gauge-track { stroke: rgba(15,23,42,0.08); }
+    .mp-arc-anim {
+      transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
+    }
+    .mp-gauge-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #94A3B8;
+      line-height: 1.2;
+    }
+    html[data-theme="light"] .mp-gauge-label { color: #64748B; }
+    .mp-gauge-hero {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: #F8FAFC;
+    }
+    html[data-theme="light"] .mp-gauge-hero { color: #18181B; }
+    .mp-slim-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #94A3B8;
+      white-space: nowrap;
+    }
+    html[data-theme="light"] .mp-slim-label { color: #64748B; }
+    .mp-slim-val {
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: #F8FAFC;
+    }
+    html[data-theme="light"] .mp-slim-val { color: #18181B; }
+    .mp-shimmer {
+      display: inline-block;
+      width: 44px;
+      height: 11px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(148,163,184,0.16) 25%, rgba(148,163,184,0.32) 50%, rgba(148,163,184,0.16) 75%);
+      background-size: 200% 100%;
+      animation: mpShimmer 1.4s ease-in-out infinite;
+    }
+    @keyframes mpShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mp-arc-anim { transition: none !important; }
+      .mp-shimmer { animation: none !important; }
+      .mp-gauge-card, .mp-slim-pill, .mp-etf-strip { transition: none !important; }
+    }
+
+
+    .mp-beacon-halo {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: mfPulseBeacon 2.2s ease-in-out infinite;
+      will-change: transform, opacity;
+      fill: #18181B;
+      opacity: 0.22;
+    }
+    .mp-beacon-core {
+      fill: #18181B;
+      stroke: #FFFFFF;
+      stroke-width: 2.5;
+    }
+    html:not([data-theme="light"]) .mp-beacon-halo { fill: #FFFFFF; opacity: 0.28; }
+    html:not([data-theme="light"]) .mp-beacon-core { fill: #FFFFFF; stroke: #0F172A; }
+    @keyframes mfPulseBeacon {
+      0%, 100% { transform: scale(1); opacity: 0.28; }
+      50% { transform: scale(1.95); opacity: 0.04; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mp-beacon-halo { animation: none !important; opacity: 0.16; }
+    }
+
+    /* === Market Pulse Modal Sheet === */
+    #marketPulseStrip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 6px 16px 2px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    #marketPulseStrip::-webkit-scrollbar { display: none; }
+    #marketPulseStrip.hidden { display: none !important; }
+    .mp-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      color: #f1f5f9;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.14s ease, background 0.15s ease;
+    }
+    .mp-pill:active { transform: scale(0.96); }
+    .mp-pill-label { font-size: 10px; font-weight: 600; opacity: 0.72; }
+    .mp-pill-val { font-variant-numeric: tabular-nums; font-weight: 800; }
+    .mp-dot { width: 6px; height: 6px; border-radius: 9999px; flex-shrink: 0; }
+    html[data-theme="light"] .mp-pill {
+      background: rgba(255,252,247,0.82);
+      border-color: rgba(15,23,42,0.09);
+      color: #18181b;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    }
+    html.is-android .mp-pill {
+      background: #171c26 !important;
+      border-color: rgba(255,255,255,0.12) !important;
+      box-shadow: none !important;
+    }
+    html.is-android[data-theme="light"] .mp-pill {
+      background: #ffffff !important;
+      border-color: rgba(15,23,42,0.11) !important;
+      box-shadow: none !important;
+    }
+
+    #mpModalBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(4, 6, 12, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    #mpModalBackdrop.is-open { opacity: 1; pointer-events: auto; }
+    html[data-theme="light"] #mpModalBackdrop { background: rgba(15, 23, 42, 0.28); }
+    html.is-android #mpModalBackdrop { background: rgba(0, 0, 0, 0.64) !important; }
+
+    #mpModalSheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 91;
+      max-width: 600px;
+      margin: 0 auto;
+      min-height: 56dvh;
+      max-height: 82dvh;
+      display: flex;
+      flex-direction: column;
+      border-radius: 28px 28px 0 0;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-bottom: none;
+      background: linear-gradient(180deg, rgba(19, 23, 34, 0.94) 0%, rgba(12, 15, 22, 0.97) 100%);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      color: #f8fafc;
+      transform: translateY(104%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      padding-bottom: max(18px, env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -18px 44px rgba(0,0,0,0.45);
+    }
+    #mpModalSheet.is-open { transform: translateY(0); }
+    html[data-theme="light"] #mpModalSheet {
+      background: linear-gradient(180deg, rgba(255, 251, 244, 0.96) 0%, rgba(252, 245, 232, 0.98) 100%);
+      border-color: rgba(180, 140, 80, 0.22);
+      color: #18181b;
+      box-shadow: 0 -14px 36px rgba(120, 90, 40, 0.14);
+    }
+    html.is-android #mpModalSheet {
+      background: #131720 !important;
+      border-color: rgba(255,255,255,0.12) !important;
+    }
+    html.is-android[data-theme="light"] #mpModalSheet {
+      background: #fbf7ef !important;
+      border-color: rgba(15,23,42,0.12) !important;
+    }
+    .mp-sheet-body {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 4px 18px 18px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .mp-stat-card {
+      border-radius: 16px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255,255,255,0.09);
+      background: rgba(255,255,255,0.045);
+    }
+    html[data-theme="light"] .mp-stat-card {
+      background: rgba(255,255,255,0.78);
+      border-color: rgba(15,23,42,0.07);
+    }
+    html.is-android .mp-stat-card { background: #1a202c !important; }
+    html.is-android[data-theme="light"] .mp-stat-card { background: #ffffff !important; }
+    .mp-chip-btn {
+      padding: 5px 12px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      color: inherit;
+      opacity: 0.78;
+      transition: all 0.14s ease;
+    }
+    .mp-chip-btn.is-active {
+      opacity: 1;
+      background: rgba(245, 158, 11, 0.22);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fbbf24;
+    }
+    html[data-theme="light"] .mp-chip-btn {
+      border-color: rgba(15,23,42,0.10);
+      background: rgba(255,255,255,0.72);
+    }
+    html[data-theme="light"] .mp-chip-btn.is-active {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(217, 119, 6, 0.42);
+      color: #b45309;
+    }
+    .mp-chart-wrap {
+      border-radius: 18px;
+      padding: 12px 10px 8px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+    }
+    html[data-theme="light"] .mp-chart-wrap {
+      background: rgba(255,255,255,0.72);
+      border-color: rgba(15,23,42,0.07);
+    }
+
   </style>
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
@@ -3743,7 +4122,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
           </svg>
           <span class="text-[10px] font-bold leading-tight whitespace-nowrap">کریپتو</span>
-          <span class="text-[8.5px] opacity-75 leading-tight mt-0.5 whitespace-nowrap">نبض بازار</span>
+          <span class="text-[8.5px] opacity-75 leading-tight mt-0.5 whitespace-nowrap ltr-inline" lang="en">News</span>
         </button>
 
         <button type="button" data-tab="analysts" class="tab-btn ios-press min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-[18px] transition-all">
@@ -3767,8 +4146,8 @@
           <svg class="w-[18px] h-[18px] mb-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
           </svg>
-          <span class="text-[10px] font-bold leading-tight whitespace-nowrap">هوش مصنوعی</span>
-          <span class="text-[8.5px] opacity-75 leading-tight mt-0.5 whitespace-nowrap ltr-inline" lang="en">AI News</span>
+          <span class="text-[10px] font-bold leading-tight whitespace-nowrap">فناوری و AI</span>
+          <span class="text-[8.5px] opacity-75 leading-tight mt-0.5 whitespace-nowrap ltr-inline" lang="en">Tech &amp; AI</span>
         </button>
 
         <button type="button" data-tab="watchlist" class="tab-btn ios-press min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-[18px] transition-all">
@@ -3975,43 +4354,53 @@
           </div>
 
 
-          <!-- 5) CARD: افزودن منبع اجتماعی (تلگرام + ایکس) -->
+          <!-- 5) CARD: افزودن منبع خبری (فقط ادمین) -->
           <div id="socialChannelsCard" class="mf-set-card p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <div class="mf-title text-[13px] font-extrabold">افزودن منبع اجتماعی</div>
-                <div class="mf-sub text-[10px] font-medium mt-0.5">کانال عمومی تلگرام و اکانت ایکس در فید اصلی</div>
+                <div class="mf-title text-[13px] font-extrabold">افزودن منبع خبری <span class="text-[10.5px] font-medium opacity-60">(فقط ادمین)</span></div>
               </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="space-y-3">
+              <!-- 1) افزودن وبسایت خبری -->
               <div class="space-y-1.5">
-                <div class="flex items-center justify-between gap-2 px-0.5">
-                  <label for="socialChannelInput" class="mf-label text-[10.5px] font-bold">افزودن کانال تلگرام</label>
-                  <div id="tgTargetTabToggle" class="mf-dest-toggle" role="group" aria-label="تب مقصد تلگرام" data-target-tab="crypto">
-                    <button type="button" class="mf-dest-opt is-active" data-dest-value="crypto">خبر</button>
-                    <button type="button" class="mf-dest-opt" data-dest-value="analysts">تحلیل</button>
-                  </div>
+                <label for="rssUrlInput" class="block mf-label text-[10.5px] font-bold px-0.5">افزودن وبسایت خبری</label>
+                <div class="flex items-center gap-1.5">
+                  <input id="rssUrlInput" type="url" dir="ltr" placeholder="https://example.com/feed.xml" class="flex-1 min-w-0 h-10 px-3 text-[12px]" />
+                  <button id="fetchRssBtn" type="button" class="mf-btn-sunset ios-press h-10 px-3 rounded-xl text-[11.5px] font-extrabold shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-1.5">
+                    <span id="fetchRssSpinner" class="hidden w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+                    <span id="fetchRssBtnText">دریافت فید زنده</span>
+                  </button>
                 </div>
+              </div>
+              <!-- 2) افزودن کانال تلگرام -->
+              <div class="space-y-1.5">
+                <label for="socialChannelInput" class="block mf-label text-[10.5px] font-bold px-0.5">افزودن کانال تلگرام</label>
                 <div class="flex items-center gap-1.5">
                   <input id="socialChannelInput" type="text" dir="ltr" autocomplete="off" placeholder="t.me/channel یا @id" class="flex-1 min-w-0 h-10 px-3 text-[12px]" />
                   <button id="addSocialChannelBtn" type="button" class="mf-btn-sunset ios-press h-10 px-3 rounded-xl text-[11.5px] font-extrabold shrink-0 whitespace-nowrap">افزودن</button>
                 </div>
               </div>
+              <!-- 3) افزودن اکانت X -->
               <div class="space-y-1.5">
-                <div class="flex items-center justify-between gap-2 px-0.5">
-                  <label for="socialXInput" class="mf-label text-[10.5px] font-bold">افزودن اکانت ایکس</label>
-                  <div id="xTargetTabToggle" class="mf-dest-toggle" role="group" aria-label="تب مقصد ایکس" data-target-tab="crypto">
-                    <button type="button" class="mf-dest-opt is-active" data-dest-value="crypto">خبر</button>
-                    <button type="button" class="mf-dest-opt" data-dest-value="analysts">تحلیل</button>
-                  </div>
-                </div>
+                <label for="socialXInput" class="block mf-label text-[10.5px] font-bold px-0.5">افزودن اکانت <bdi dir="ltr">X</bdi></label>
                 <div class="flex items-center gap-1.5">
                   <input id="socialXInput" type="text" dir="ltr" autocomplete="off" placeholder="x.com/handle یا @id" class="flex-1 min-w-0 h-10 px-3 text-[12px]" />
                   <button id="addSocialXBtn" type="button" class="mf-btn-sunset ios-press h-10 px-3 rounded-xl text-[11.5px] font-extrabold shrink-0 whitespace-nowrap">افزودن</button>
                 </div>
               </div>
+              <!-- Shared Destination Dropdown -->
+              <div class="mf-set-divider pt-2.5 space-y-1.5">
+                <label for="rssTargetCategory" class="block mf-label text-[10.5px] font-bold px-0.5">مقصد ذخیره برای همه موارد بالا</label>
+                <select id="rssTargetCategory" class="w-full h-10 px-3 text-xs">
+                  <option value="crypto">ذخیره در کریپتو</option>
+                  <option value="analysts">ذخیره در تحلیل</option>
+                  <option value="fundamental">ذخیره در فاندامنتال</option>
+                  <option value="ai">ذخیره در فناوری و AI</option>
+                </select>
+              </div>
             </div>
-            <div class="mf-sub text-[9.5px] px-0.5">اکانت‌های ایکس از طریق پل فید موجود (<bdi dir="ltr">fxtwitter</bdi>) دریافت می‌شوند.</div>
+            <div id="rssStatusBox" class="hidden p-3 rounded-xl text-[11px] leading-relaxed border"></div>
             <div id="socialChannelStatus" class="text-[10.5px] font-medium mf-sub px-0.5"></div>
           </div>
 
@@ -4202,39 +4591,30 @@
               <div class="space-y-1.5">
                 <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">از شبکه‌های اجتماعی</div>
                 <div id="socialRssGroupGrid" class="grid grid-cols-2 gap-2">
-                  <button type="button" id="fetchTwitterAnalystsBtn" data-feed-key="twitter_all" class="rss-preset-btn ios-press col-span-2 w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
+                  <button type="button" id="fetchTwitterAnalystsBtn" data-feed-key="twitter_all" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
                       <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                       </svg>
-                      <span id="fetchTwitterAnalystsLabel" class="truncate">ایکس</span>
+                      <span id="fetchTwitterAnalystsLabel" class="truncate ltr-inline" lang="en">X</span>
                     </span>
-                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
+                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
                   </button>
-                  <div id="socialTelegramPills" class="contents"></div>
-                  <div id="socialCustomXPills" class="contents"></div>
+                  <button type="button" id="fetchTelegramSocialBtn" data-feed-key="telegram_all" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
+                    <span class="inline-flex items-center gap-1.5 min-w-0">
+                      <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+                      </svg>
+                      <span id="fetchTelegramSocialLabel" class="truncate ltr-inline" lang="en">Telegram</span>
+                    </span>
+                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+                  </button>
                 </div>
               </div>
             </div>
           </div>
 
-            <div class="mf-set-divider pt-3 space-y-2.5">
-              <label class="block text-[11px] font-bold mf-label">یا آدرس دلخواه RSS را وارد کنید:</label>
-              <input id="rssUrlInput" type="url" dir="ltr" placeholder="https://example.com/feed.xml" class="w-full h-10 px-3 text-xs" />
-              <div class="grid grid-cols-2 gap-2">
-                <select id="rssTargetCategory" class="h-10 px-3 text-xs">
-                  <option value="crypto">ذخیره در کریپتو</option>
-                  <option value="analysts">ذخیره در تحلیلگران (Analysts)</option>
-                  <option value="fundamental">ذخیره در فاندامنتال</option>
-                  <option value="ai">ذخیره در هوش مصنوعی</option>
-                </select>
-                <button id="fetchRssBtn" type="button" class="mf-btn-sunset ios-press h-10 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5">
-                  <span id="fetchRssSpinner" class="hidden w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
-                  <span id="fetchRssBtnText">دریافت فید زنده</span>
-                </button>
-              </div>
-              <div id="rssStatusBox" class="hidden p-3 rounded-xl text-[11px] leading-relaxed border"></div>
-            </div>
+
           </div>
         </div>
 
@@ -7738,6 +8118,8 @@ function normalizePersianGlossaryTerms(rawText) {
         deepenErrors: new Map(),
         analystGroup: 'all',
         expandedIds: new Set(),
+        fullExpandedIds: new Set(),
+        fullTranslatingIds: new Set(),
         showOriginalIds: new Set(),
         translatingIds: new Set(),
         sheetTab: 'rss',
@@ -8519,10 +8901,50 @@ function normalizePersianGlossaryTerms(rawText) {
         const tag = String(item.tag || '').toLowerCase();
         const cat = String(item.category || '').toLowerCase();
         const tab = String(item.tab || '').toLowerCase();
-        if (/glassnode|cryptoquant/i.test(src)) return true;
-        if (/on-?chain|آنچین/.test(cat) || /on-?chain|آنچین/.test(tab)) return true;
-        if (/\bon-?chain\b|آنچین/.test(tag)) return true;
+        const target = String(item.targetTab || '').toLowerCase();
+        const link = String(item.sourceUrl || item.link || item.url || '').toLowerCase();
+        if (/glassnode|cryptoquant|cryptoquant_official/i.test(src + ' ' + link)) return true;
+        if (/on-?chain|آن[\s‌]?چین/.test(cat) || /on-?chain|آن[\s‌]?چین/.test(tab) || /on-?chain|آن[\s‌]?چین/.test(target)) return true;
+        if (/\bon-?chain\b|آن[\s‌]?چین/.test(tag)) return true;
         return false;
+      }
+      function getOnchainSearchHaystack(item) {
+        if (!item || typeof item !== 'object') return '';
+        const kps = Array.isArray(item.keyPoints) ? item.keyPoints.join(' ') : '';
+        const kms = Array.isArray(item.keyMetrics)
+          ? item.keyMetrics.map(m => `${(m && m.label) || ''} ${(m && m.value) || ''}`).join(' ')
+          : '';
+        return [
+          item.title,
+          item.originalTitle,
+          item.translatedTitle,
+          item.summary,
+          item.originalSummary,
+          item.translatedSummary,
+          item.analysis,
+          item.originalAnalysis,
+          item.text,
+          item.rawText,
+          item.tag,
+          item.topic,
+          item.source,
+          kps,
+          kms
+        ].filter(Boolean).join(' ');
+      }
+      function hasExpandableText(item) {
+        if (!item || typeof item !== 'object') return false;
+        const raw = String(item.rawText || '').trim();
+        if (raw.length <= 420) return false;
+        const shortBase = String(item.originalSummary || item.summary || '').trim();
+        const shortLen = Math.min(420, shortBase.length || 0);
+        return raw.length > shortLen + 25;
+      }
+      function isOnchainEligibleItem(item) {
+        if (!item || typeof item !== 'object') return false;
+        if (item.category === 'analysts' || item.targetTab === 'analysts') return true;
+        if (isOnchainItem(item)) return true;
+        return /glassnode|cryptoquant/i.test(`${item.source || ''} ${item.tag || ''} ${item.sourceUrl || item.link || ''}`);
       }
 
       const STORAGE_KEY_FILTER_NOISE = 'persian_news_hub_filter_analyst_noise_v1';
@@ -8567,12 +8989,13 @@ function normalizePersianGlossaryTerms(rawText) {
             if (state.onlyBookmarks) {
               if (!state.bookmarks.has(item.id)) return false;
             } else if (state.activeTab === 'crypto') {
-              // Home tab shows Crypto RSS + Telegram + X/Twitter posts together (On-Chain stays in Analysts)
+              // Home tab shows Crypto RSS + Telegram + X/Twitter posts assigned to crypto (not analysts/fundamental/ai or On-Chain)
               const _isTg = typeof isTelegramPostItem === 'function' && isTelegramPostItem(item);
               const _isTw = typeof isSocialTwitterItem === 'function' && isSocialTwitterItem(item);
-              const _isAssignedAnalysts = item.targetTab === 'analysts' || item.category === 'analysts';
-              const _isHomeSocial = (item.category === 'social' || _isTg || _isTw) && !_isAssignedAnalysts;
-              if (!_isHomeSocial && (item.category !== 'crypto' || isOnchainItem(item) || _isAssignedAnalysts)) return false;
+              const _dest = item.targetTab || '';
+              const _isAssignedOther = (_dest && _dest !== 'crypto') || item.category === 'analysts' || item.category === 'fundamental' || item.category === 'ai';
+              const _isHomeSocial = (item.category === 'social' || _isTg || _isTw) && !_isAssignedOther;
+              if (!_isHomeSocial && (item.category !== 'crypto' || isOnchainItem(item) || _isAssignedOther)) return false;
             } else if (state.activeTab === 'analysts') {
               // Route all Analysts + all On-Chain / Glassnode / CryptoQuant items to Analysts tab
               if (item.category !== 'analysts' && item.targetTab !== 'analysts' && !isOnchainItem(item)) return false;
@@ -8581,7 +9004,7 @@ function normalizePersianGlossaryTerms(rawText) {
                 if (!_showFilteredAnalystNoise) return false;
               }
             } else {
-              if (item.category !== state.activeTab) return false;
+              if (item.category !== state.activeTab && item.targetTab !== state.activeTab) return false;
             }
 
             if (!state.onlyBookmarks && state.activeTab === 'analysts' && state.analystGroup !== 'all') {
@@ -8600,7 +9023,7 @@ function normalizePersianGlossaryTerms(rawText) {
             if (!state.onlyBookmarks && state.activeTab === 'analysts' && state.activeOnchainMetric && state.activeOnchainMetric !== 'all') {
               const ocMeta = ONCHAIN_INDICATORS.find(m => m.key === state.activeOnchainMetric);
               if (ocMeta) {
-                const ocHay = `${item.title || ''} ${item.originalTitle || ''} ${item.summary || ''} ${item.originalSummary || ''} ${item.tag || ''} ${item.source || ''}`;
+                const ocHay = getOnchainSearchHaystack(item);
                 if (!ocMeta.regex.test(ocHay)) return false;
               }
             }
@@ -8700,6 +9123,9 @@ function normalizePersianGlossaryTerms(rawText) {
         if (bookmarkCountBadge) bookmarkCountBadge.textContent = toPersianDigits(state.bookmarks.size);
         liveCountBadge.textContent = `${toPersianDigits(state.items.length)} خبر`;
         document.body.classList.toggle('is-watchlist-tab', !state.onlyBookmarks && state.activeTab === 'watchlist');
+        if (!state.onlyBookmarks && state.activeTab === 'analysts' && typeof window.ensureMarketPulseLoaded === 'function') {
+          window.ensureMarketPulseLoaded(false);
+        }
         positionTabActivePill();
       }
 
@@ -9655,9 +10081,27 @@ function normalizePersianGlossaryTerms(rawText) {
               <h3 class="mt-3 text-[15px] sm:text-base font-extrabold text-white leading-snug ${isTitleLtr ? 'text-left' : 'text-right'}" dir="${isTitleLtr ? 'ltr' : 'rtl'}" ${isTitleLtr ? 'lang="en"' : ''} style="unicode-bidi: isolate;">
                 ${isTitleLtr ? escapeHtml(decodeHtmlEntities(displayTitle)) : formatBidi(displayTitle)}
               </h3>
-              <p class="mt-2 text-xs sm:text-[13px] text-slate-300/90 leading-relaxed ${isSummaryLtr ? 'text-left' : 'text-right'}" dir="${isSummaryLtr ? 'ltr' : 'rtl'}" ${isSummaryLtr ? 'lang="en"' : ''}>
-                ${isSummaryLtr ? escapeHtml(decodeHtmlEntities(displaySummary)) : formatBidi(displaySummary)}
-              </p>
+              ${(() => {
+                const _canExpand = hasExpandableText(item);
+                const _isFullExp = _canExpand && state.fullExpandedIds.has(item.id);
+                const _isFullTr = _canExpand && state.fullTranslatingIds.has(item.id);
+                const _fullTextRaw = String(item.rawText || '').trim();
+                const _fullTextFa = String(item.fullTranslatedSummary || '').trim();
+                const _bodyText = _isFullExp
+                  ? ((showingOriginal || !_fullTextFa) ? _fullTextRaw : _fullTextFa)
+                  : displaySummary;
+                const _bodyIsLtr = _isFullExp
+                  ? ((showingOriginal || !_fullTextFa) ? isMostlyEnglishText(_bodyText) : false)
+                  : isSummaryLtr;
+                const _formattedBody = _bodyIsLtr
+                  ? escapeHtml(decodeHtmlEntities(_bodyText)).replace(/\n/g, '<br>')
+                  : formatBidi(_bodyText).replace(/\n/g, '<br>');
+                const _btnLabel = _isFullTr ? 'در حال ترجمه ادامه...' : (_isFullExp ? 'نمایش کمتر' : 'نمایش بیشتر');
+                return `<p class="mt-2 text-xs sm:text-[13px] text-slate-300/90 leading-relaxed ${_bodyIsLtr ? 'text-left' : 'text-right'}" dir="${_bodyIsLtr ? 'ltr' : 'rtl'}" ${_bodyIsLtr ? 'lang="en"' : ''}>
+                  ${_formattedBody}
+                </p>
+                ${_canExpand ? `<div class="${_bodyIsLtr ? 'text-left' : 'text-right'}"><button type="button" data-action="toggle-full-text" data-id="${escapeHtml(item.id)}" class="mf-expand-btn" ${_isFullTr ? 'disabled' : ''}>${_isFullTr ? '<span class="inline-block w-3 h-3 rounded-full border-2 border-current border-t-transparent animate-spin" aria-hidden="true"></span>' : ''}<span>${_btnLabel}</span></button></div>` : ''}`;
+              })()}
 
               <!-- Editorial News / Chart Image Preview (multi-photo aware for Telegram) -->
               ${(() => {
@@ -10023,7 +10467,7 @@ function normalizePersianGlossaryTerms(rawText) {
           subtitle: 'نسبت ارزش بازار به ارزش تحقق‌یافته (Market Value to Realized Value)',
           showInTopStrip: true,
           filterable: true,
-          regex: /\b(mvrv|market\s*value\s*to\s*realized)\b/i,
+          regex: /\bmvrv(?:\s*[-–]?\s*z(?:\s*[-–]?\s*score)?)?\b|market\s*value\s*to\s*realized|realized\s*value|(?:ام[\s‌-]?وی[\s‌-]?آر[\s‌-]?وی|ارزش\s*بازار\s*به\s*ارزش\s*(?:واقعی|تحقق[\s‌]?یافته))/i,
           behavior: 'این شاخص می‌سنجد که دارندگان بیت‌کوین به‌طور میانگین روی چه میزان سود یا زیانِ تحقق‌نیافته (روی کاغذ) نشسته‌اند. فلسفه اصلی‌اش این است که بفهمیم قیمت فعلی بازار چقدر از میانگین قیمت خرید واقعی همه سکه‌ها روی شبکه فاصله گرفته و آیا انگیزه فروش و سیو سود در حال داغ‌شدن است یا بازار به نقطه تسلیم و کف ارزش‌گذاری نزدیک شده است.',
           formula: 'MVRV حاصل تقسیم Market Cap (تعداد کل سکه‌ها × قیمت لحظه‌ای بازار) بر Realized Cap (مجموع ارزش هر سکه بر اساس قیمتی که آخرین‌بار در شبکه جابه‌جا شده) است. پس اگر MVRV برابر ۲.۰ باشد، یعنی ارزش بازار دقیقاً دو برابر بهای تمام‌شده میانگین شبکه است.',
           zones: 'زیر ۱.۰ (ناحیه تسلیم و کف تاریخی): میانگین کل شبکه در ضرر است و معمولاً بهترین نواحی انباشت میان‌مدت/بلندمدت را می‌سازد. بین ۱.۰ تا ۲.۴ (متعادل/سالم): رشد طبیعی در چرخه صعودی بدون حباب شدید. بالای ۳.۰ تا ۳.۵ (ناحیه داغ): سودهای کاغذی بسیار بزرگ شده‌اند و احتمال توزیع سنگین توسط هولدرهای قدیمی بالا می‌رود.',
@@ -10037,7 +10481,7 @@ function normalizePersianGlossaryTerms(rawText) {
           subtitle: 'سود/زیان خالص تحقق‌نیافته شبکه (Net Unrealized Profit/Loss)',
           showInTopStrip: true,
           filterable: true,
-          regex: /\b(nupl|net\s*unrealized\s*profit|unrealized\s*profit|unrealized\s*loss)\b/i,
+          regex: /\bnupl\b|net\s*unrealized\s*profit|unrealized\s*profit|unrealized\s*loss|(?:ان[\s‌-]?یو[\s‌-]?پی[\s‌-]?ال|سود\s*(?:و\s*زیان\s*)?تحقق[\s‌]?نیافته|زیان\s*تحقق[\s‌]?نیافته)/i,
           behavior: 'NUPL دماسنج روان‌شناسی جمعی کل بازار است؛ نشان می‌دهد اگر همین الان همه سکه‌های شبکه فروخته می‌شدند، چه درصدی از ارزش بازار سود خالص و چه درصدی ضرر خالص بود. این شاخص کمک می‌کند فازهای احساسی چرخه (از تسلیم و ترس تا خوش‌بینی و طمع شدید) را از روی داده واقعی بلاک‌چین ببینید.',
           formula: 'فرمول ساده آن (Market Cap − Realized Cap) ÷ Market Cap است. یعنی ابتدا سود یا زیان دلاری کل شبکه را حساب می‌کند و سپس نسبت به کل ارزش بازار نرمال‌سازی می‌کند تا عددی بین منفی بی‌نهایت (معمولاً تا حدود ۰.۴-) و مثبت ۱.۰ بدهد.',
           zones: 'زیر ۰ (تسلیم / Capitulation): اکثریت بازار در ضرر هستند. ۰ تا ۰.۲۵ (امید/ترس): شروع بهبود از کف. ۰.۲۵ تا ۰.۵ (خوش‌بینی/اضطراب): فاز میانی روند صعودی. ۰.۵ تا ۰.۷۵ (باور/انکار): قدرت روند بالاست. بالای ۰.۷۵ (طمع شدید / Euphoria): تاریخی‌ترین ناحیه هشدار برای سقف چرخه.',
@@ -10051,7 +10495,7 @@ function normalizePersianGlossaryTerms(rawText) {
           subtitle: 'نسبت سود خروجی‌های خرج‌شده (Spent Output Profit Ratio)',
           showInTopStrip: true,
           filterable: true,
-          regex: /\b(sopr|spent\s*output\s*profit\s*ratio|realized\s*profit|realized\s*loss)\b/i,
+          regex: /(?:^|[^a-zA-Z])(?:a|sth[- ]?|lth[- ]?)?sopr\b|spent\s*output\s*profit\s*ratio|realized\s*profit|realized\s*loss|(?:اس[\s‌-]?او[\s‌-]?پی[\s‌-]?آر|نسبت\s*سود\s*خروجی|سود\s*محقق[\s‌]?شده|زیان\s*محقق[\s‌]?شده)/i,
           behavior: 'برخلاف MVRV و NUPL که سود روی کاغذ را می‌سنجند، SOPR رفتار واقعیِ «فروش» را رصد می‌کند: یعنی سکه‌هایی که همین امروز در شبکه جابه‌جا شده‌اند، نسبت به زمانی که قبلاً دریافت شده بودند با سود خرج شده‌اند یا با ضرر؟',
           formula: 'ارزش دلاری سکه در لحظه خرج‌شدن (فروش یا انتقال جدید) تقسیم بر ارزش دلاری همان سکه در لحظه دریافت قبلی. خط ۱.۰ مرز سر‌به‌سر (Break-even) است.',
           zones: 'بالای ۱.۰: فروشندگان در حال نقد کردن سود هستند. زیر ۱.۰: سکه‌ها با ضرر جابه‌جا می‌شوند. در بازار صعودی، سطح ۱.۰ مثل «حمایت» عمل می‌کند (مردم در سر‌به‌سر نمی‌فروشند و دوباره می‌خرند). در بازار نزولی، سطح ۱.۰ مثل «مقاومت» است (هر بار قیمت به سر‌به‌سر می‌رسد، گرفتارهای قبلی می‌فروشند تا از ضرر خارج شوند).',
@@ -10065,7 +10509,7 @@ function normalizePersianGlossaryTerms(rawText) {
           subtitle: 'جریان خالص ورود و خروج کوین به صرافی‌ها (Exchange Netflow)',
           showInTopStrip: true,
           filterable: true,
-          regex: /\b(netflow|exchange\s*netflow|exchange\s*outflow|exchange\s*inflow|left\s*exchanges|deposits\s*on)\b/i,
+          regex: /\b(?:exchange\s*)?net[\s-]?flows?\b|\bexchange\s*(?:out|in)flows?\b|\bleft\s*exchanges\b|\bdeposits?\s*on\b|\b(?:in|out)flows?\s*(?:to|from)\s*exchanges?\b|(?:جریان\s*خالص\s*صرافی|ورود\s*به\s*صرافی|خروج\s*از\s*صرافی|نت[\s‌-]?فلو)/i,
           behavior: 'Netflow نشان می‌دهد آیا فشار عرضه قابل فروش در صرافی‌ها در حال افزایش است یا کاهش. ورود سکه به صرافی معمولاً نیت فروش (یا تأمین وثیقه معاملات مشتقه) را نشان می‌دهد و خروج سکه به کیف‌پول شخصی نشان‌دهنده انباشت و نگهداری میان‌مدت است.',
           formula: 'مجموع ورودی سکه‌ها به کیف‌پول‌های شناخته‌شده صرافی‌ها (Inflow) منهای مجموع خروجی سکه‌ها از صرافی‌ها (Outflow). عدد مثبت یعنی ورود خالص به صرافی؛ عدد منفی یعنی خروج خالص از صرافی.',
           zones: 'Netflow منفی پیوسته (ستون‌های قرمز/خروجی): کاهش عرضه در دسترس بازار و نشانه انباشت (حمایتی برای قیمت). جهش‌های مثبت شدید (ستون‌های سبز/ورودی سنگین): هشدار احتمال فشار فروش کوتاه‌مدت یا نوسان شدید.',
@@ -10079,7 +10523,7 @@ function normalizePersianGlossaryTerms(rawText) {
           subtitle: 'عرضه هولدرهای کوتاه‌مدت و بلندمدت (Short/Long-Term Holder Supply)',
           showInTopStrip: true,
           filterable: true,
-          regex: /\b(sth|lth|short-term\s*holder|long-term\s*holder|supply\s*in\s*profit|realized\s*price|on-chain)\b/i,
+          regex: /\b(?:sth|lth)\b|\b(?:short|long)[\s-]*term\s*holders?\b|\bsupply\s*in\s*profit\b|\brealized\s*price\b|\bon[\s-]?chain\b|(?:هولدر(?:های)?\s*کوتاه[\s‌]?مدت|هولدر(?:های)?\s*بلند[\s‌]?مدت|عرضه\s*در\s*سود|قیمت\s*تحقق[\s‌]?یافته|آن[\s‌]?چین)/i,
           behavior: 'این شاخص بازار را به دو گروه کاملاً متفاوت تقسیم می‌کند: «دست‌های قوی» (LTH: سکه‌هایی که بیش از ۱۵۵ روز تکان نخورده‌اند) و «معامله‌گران حساس به نوسان» (STH: سکه‌های کمتر از ۱۵۵ روز). بررسی چرخش سکه بین این دو گروه، نبض اصلی چرخه توزیع و انباشت است.',
           formula: 'با محاسبه عمر هر UTXO (مدت‌زمان جابه‌جا نشدن هر سکه)، اگر از مرز ۱۵۵ روز عبور کرده باشد در سبد LTH و در غیر این صورت در سبد STH قرار می‌گیرد. میانگین قیمت خرید هر گروه نیز STH Cost Basis و LTH Cost Basis را می‌سازد.',
           zones: 'در کف بازار نزولی: عرضه LTH اوج می‌گیرد (قدیمی‌ها جمع می‌کنند) و STH کاهش می‌یابد. در اوج بازار گاوی: LTHها شروع به توزیع و فروش می‌کنند و سکه‌ها به دست STHهای جدید می‌رسد. در روند صعودی، خط STH Realized Price معمولاً مهم‌ترین حمایت داینامیک چرخه است.',
@@ -10093,7 +10537,7 @@ function normalizePersianGlossaryTerms(rawText) {
           subtitle: 'ارزش بازار تحقق‌یافته (بهای تمام‌شده کل شبکه)',
           showInTopStrip: false,
           filterable: false,
-          regex: /\b(realized\s*cap|realized\s*value)\b/i,
+          regex: /\b(realized\s*cap|realized\s*value)\b|(?:ارزش\s*تحقق[\s‌]?یافته|کپ\s*تحقق[\s‌]?یافته)/i,
           behavior: 'Realized Cap واقعی‌ترین تخمین از «میزان پول واقعی که تاکنون به شبکه سرازیر و در آن ذخیره شده» است. برخلاف Market Cap که با یک معامله کوچک در سقف می‌تواند میلیاردها دلار جهش کند، Realized Cap فقط وقتی تغییر می‌کند که سکه‌ها واقعاً با قیمت جدید دست‌به‌دست شوند.',
           formula: 'هر سکه به‌جای ضرب در قیمت لحظه‌ای، در قیمتی ضرب می‌شود که آخرین‌بار در بلاک‌چین منتقل شده و در نهایت همه با هم جمع می‌شوند.',
           zones: 'رشد پیوسته Realized Cap نشانه ورود سرمایه واقعی و جدید به شبکه است. کاهش یا تخت‌شدن آن نشانه خروج سرمایه و فاز تسلیم در بازار نزولی است. تغییر ناگهانی صعودی معمولاً در فاز کشف قیمت رخ می‌دهد.',
@@ -10107,7 +10551,7 @@ function normalizePersianGlossaryTerms(rawText) {
           subtitle: 'موجودی کل صرافی‌ها (Exchange Reserve)',
           showInTopStrip: false,
           filterable: false,
-          regex: /\b(exchange\s*reserve|reserves?\s*on\s*exchanges|exchange\s*balances?)\b/i,
+          regex: /\b(exchange\s*reserve|reserves?\s*on\s*exchanges|exchange\s*balances?)\b|(?:ذخایر\s*صرافی|ذخیره\s*صرافی)/i,
           behavior: 'کل حجم سکه‌هایی را نشان می‌دهد که در کیف‌پول‌های گرم و سرد صرافی‌های متمرکز نگهداری می‌شوند. این شاخص یک تصویر کلان از «مقدار نقدینگی آماده فروش در بازار» می‌دهد.',
           formula: 'مجموع موجودی تمام آدرس‌های برچسب‌گذاری‌شده متعلق به صرافی‌های متمرکز (مثل Binance، Coinbase و غیره) در یک لحظه.',
           zones: 'روند نزولی بلندمدت Reserve (خروج مداوم به کیف‌پول‌های سرد و ETFها) ساختار عرضه را محدود می‌کند و زمینه‌ساز شوک عرضه در تقاضای بالا می‌شود. رشد مداوم Reserve نشانه افزایش فشار فروش بالقوه است.',
@@ -10121,7 +10565,7 @@ function normalizePersianGlossaryTerms(rawText) {
           subtitle: 'نرخ تأمین مالی قراردادهای پرپچوال (Funding Rate)',
           showInTopStrip: false,
           filterable: false,
-          regex: /\b(funding\s*rate|funding\s*rates|perpetual\s*funding)\b/i,
+          regex: /\b(funding\s*rate|funding\s*rates|perpetual\s*funding)\b|(?:فاندینگ\s*ریت|نرخ\s*ت[اأ]مین\s*مالی)/i,
           behavior: 'میزان اهرم و هیجان خریداران یا فروشندگان در بازار فیوچرز دائمی (Perpetual) را می‌سنجد. این نرخ سازوکاری است تا قیمت قرارداد فیوچرز را به قیمت واقعی اسپات نزدیک نگه دارد.',
           formula: 'معمولاً هر ۸ ساعت یک‌بار بر اساس اختلاف قیمت Perpetual و Spot محاسبه می‌شود. وقتی مثبت است، لانگ‌ها به شورت‌ها کارمزد می‌دهند؛ وقتی منفی است، شورت‌ها به لانگ‌ها می‌پردازند.',
           zones: 'مثبت بسیار بالا (مثلاً بالای ۰.۰۵٪ تا ۰.۱٪): اهرم لانگ بیش از حد شلوغ شده و خطر ریزش تصفیه‌ای (Long Squeeze) بالاست. منفی شدید: بازار بیش از حد شورت گرفته و آماده جهش غافلگیرکننده (Short Squeeze) است. حوالی ۰.۰۱٪: وضعیت خنثی و سالم.',
@@ -10135,7 +10579,7 @@ function normalizePersianGlossaryTerms(rawText) {
           subtitle: 'ارزش قراردادهای باز در بازار مشتقات (Open Interest)',
           showInTopStrip: false,
           filterable: false,
-          regex: /\b(open\s*interest)\b/i,
+          regex: /\b(open\s*interest)\b|(?:قراردادهای\s*باز|بهره\s*باز)/i,
           behavior: 'مجموع تمام قراردادهای فعال فیوچرز و آپشن را نشان می‌دهد که هنوز بسته نشده‌اند. به زبان ساده می‌سنجد که چقدر «پول اهرمی و سوخت نوسان» در حال حاضر داخل بازار مشتقات پارک شده است.',
           formula: 'هر زمان یک خریدار و یک فروشنده قرارداد جدیدی باز کنند، ۱ واحد به OI اضافه می‌شود؛ هر زمان هر دو موقعیت را ببندند، ۱ واحد کم می‌شود.',
           zones: 'رشد قیمت + رشد سریع OI: حرکت اهرمی و داغ (احتمال نوسان ناگهانی). رشد قیمت + کاهش OI: بسته شدن شورت‌ها (Short Squeeze). ریزش قیمت + ریزش تند OI: تخلیه اهرم‌ها (Flush) که اغلب بازار را برای حرکت سالم بعدی سبک می‌کند.',
@@ -10149,7 +10593,7 @@ function normalizePersianGlossaryTerms(rawText) {
           subtitle: 'روز-سکه‌های نابودشده (Coin Days Destroyed)',
           showInTopStrip: false,
           filterable: false,
-          regex: /\b(cdd|coin\s*days?\s*destroyed)\b/i,
+          regex: /\b(cdd|coin\s*days?\s*destroyed)\b|(?:روزهای\s*کوین\s*نابودشده|کوین\s*دیز\s*دستروید)/i,
           behavior: 'نشان می‌دهد آیا سکه‌های «بسیار قدیمی و باتجربه» دوباره بیدار شده و در حال جابه‌جایی هستند یا فقط معامله‌گران کوتاه‌مدت در حال خریدوفروش‌اند. وزن واقعی را به دست‌های قدیمی می‌دهد.',
           formula: 'مقدار سکه جابه‌جاشده × تعداد روزهایی که آن سکه بی‌حرکت مانده بود. وقتی سکه قدیمی منتقل می‌شود، روزهای ذخیره‌شده‌اش «نابود» و شمارنده‌اش صفر می‌شود.',
           zones: 'پایین و آرام: هولدرهای قدیمی دست به فروش نمی‌زنند. اسپایک‌های ناگهانی بسیار بلند: هشدار توزیع توسط نهنگ‌های قدیمی (اگر در سقف رخ دهد) یا تسلیم تاریخی/جابه‌جایی نهادی.',
@@ -10163,7 +10607,7 @@ function normalizePersianGlossaryTerms(rawText) {
           subtitle: 'ضریب پوئل — اقتصاد ماینرها (Puell Multiple)',
           showInTopStrip: false,
           filterable: false,
-          regex: /\b(puell\s*multiple|puell)\b/i,
+          regex: /\b(puell\s*multiple|puell)\b|(?:مولتیپل\s*پوئل|شاخص\s*پوئل)/i,
           behavior: 'این شاخص سلامت اقتصادی و انگیزه فروش ماینرهای بیت‌کوین را می‌سنجد: یعنی درآمد روزانه امروزِ ماینرها نسبت به میانگین یک سال اخیرشان چقدر سودآور یا تحت فشار است.',
           formula: 'ارزش دلاری سکه‌های تازه استخراج‌شده امروز تقسیم بر میانگین متحرک ۳۶۵ روزه ارزش دلاری سکه‌های استخراج‌شده روزانه.',
           zones: 'زیر ۰.۵ (منطقه سبز): درآمد ماینرها به‌شدت افت کرده و بسیاری خاموش/تسلیم می‌شوند؛ از نظر تاریخی بهترین ناحیه انباشت بلندمدت بوده است. بالای ۲.۵ تا ۴.۰ (منطقه قرمز): درآمد ماینرها بسیار بالاست و انگیزه فروش برای تثبیت سود افزایش می‌یابد.',
@@ -10177,7 +10621,7 @@ function normalizePersianGlossaryTerms(rawText) {
           subtitle: 'شاخص ترس و طمع بازار کریپتو (۰ تا ۱۰۰)',
           showInTopStrip: false,
           filterable: false,
-          regex: /\b(fear\s*(?:&|and)\s*greed|extreme\s*fear|extreme\s*greed)\b/i,
+          regex: /\b(fear\s*(?:&|and)\s*greed|extreme\s*fear|extreme\s*greed)\b|(?:ترس\s*و\s*طمع|ترس\s*شدید|طمع\s*شدید)/i,
           behavior: 'یک دماسنج ترکیبی از احساسات و روان‌شناسی کوتاه‌مدت بازار است که نشان می‌دهد آیا معامله‌گران دچار ترس هیجانی و فروش دسته‌جمعی شده‌اند یا طمع و FOMO بر بازار مسلط است.',
           formula: 'میانگین وزنی چند عامل زنده است: نوسان‌پذیری (Volatility)، مومنتوم و حجم معاملات، احساسات شبکه‌های اجتماعی، دامیننس بیت‌کوین و روند جست‌وجوها در گوگل.',
           zones: '۰ تا ۲۵ (ترس شدید): فشار احساسی بالاست؛ فرصت‌های پله‌ای میان‌مدت معمولاً این‌جا شکل می‌گیرند. ۲۵ تا ۴۵ (ترس). ۴۵ تا ۵۵ (خنثی). ۵۵ تا ۷۵ (طمع). ۷۵ تا ۱۰۰ (طمع شدید): هشدار داغ‌شدن هیجانات و احتمال اصلاح کوتاه‌مدت.',
@@ -10657,16 +11101,10 @@ function normalizePersianGlossaryTerms(rawText) {
           ? `<bdi dir="ltr" class="text-xs font-extrabold text-sky-300" style="unicode-bidi:isolate;">${escapeHtml(String(fees.fastest))} sat/vB</bdi> <bdi dir="ltr" class="text-[10px] text-slate-400" style="unicode-bidi:isolate;">(30m: ${escapeHtml(String(fees.halfHour))})</bdi>`
           : `<span class="text-[10.5px] text-slate-400">${onchainLoading ? 'در حال دریافت...' : 'نامشخص'}</span>`;
 
-        const onchainItems = state.items.filter(it =>
-          it.category === 'analysts' ||
-          /glassnode|cryptoquant/i.test(`${it.source || ''} ${it.tag || ''}`)
-        );
+        const onchainItems = state.items.filter(isOnchainEligibleItem);
 
         const indicatorCards = ONCHAIN_INDICATORS.map(ind => {
-          const matched = onchainItems.filter(it => {
-            const hay = `${it.title || ''} ${it.originalTitle || ''} ${it.summary || ''} ${it.originalSummary || ''} ${it.tag || ''}`;
-            return ind.regex.test(hay);
-          });
+          const matched = onchainItems.filter(it => ind.regex.test(getOnchainSearchHaystack(it)));
           const active = state.activeOnchainMetric === ind.key;
           const chipCls = active
             ? 'mf-sem-info font-extrabold'
@@ -10709,8 +11147,7 @@ function normalizePersianGlossaryTerms(rawText) {
           <div class="glass-surface rounded-[22px] p-3 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5 min-w-0">
-                <span class="mf-sem-info px-2.5 py-0.5 rounded-full text-[10px] font-extrabold shrink-0">شاخص‌های آنچین (On-Chain)</span>
-                <span class="text-[10px] text-slate-400 truncate ltr-inline" lang="en">Glassnode & CryptoQuant</span>
+                <span class="text-[13.5px] font-bold tracking-tight truncate">شاخص‌های آن‌چین</span>
               </div>
               <div class="flex items-center gap-1 shrink-0">
                 <button type="button" id="refreshOnchainBtn" ${onchainLoading ? 'disabled' : ''} title="بروزرسانی شاخص‌های زنده" class="ios-press mf-glass-pill w-7 h-7 rounded-full inline-flex items-center justify-center">
@@ -10725,16 +11162,7 @@ function normalizePersianGlossaryTerms(rawText) {
             </div>
 
             ${state.onchainExpanded ? `
-              <div class="grid grid-cols-2 gap-2">
-                <div class="mf-glass-pill rounded-2xl px-3 py-2.5">
-                  <button type="button" data-open-glossary="fear_greed" class="onchain-glossary-trigger text-[10px] text-slate-500 font-medium onchain-term-link text-right inline-flex items-center gap-1"><span>شاخص ترس و طمع (زنده)</span></button>
-                  <div class="mt-1 flex items-baseline gap-1 flex-wrap tabular-nums">${fngValHtml}</div>
-                </div>
-                <div class="mf-glass-pill rounded-2xl px-3 py-2.5">
-                  <div class="text-[10px] text-slate-500 font-medium">کارمزد شبکه بیت‌کوین (Mempool)</div>
-                  <div class="mt-1 flex items-baseline gap-1 flex-wrap tabular-nums">${feesValHtml}</div>
-                </div>
-              </div>
+              <div id="mpInlineDashboardMount">${(() => { try { return typeof window.renderMarketPulseInlineHtml === 'function' ? window.renderMarketPulseInlineHtml({ feesValHtml, fngFallback: fng || null }) : ''; } catch (_mpErr) { return ''; } })()}</div>
 
               <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
                 <button type="button" data-onchain-key="all" class="onchain-ind-pill ios-press shrink-0 px-2.5 py-1 rounded-full text-[10.5px] transition-all ${state.activeOnchainMetric === 'all' ? 'mf-sem-info font-extrabold' : 'mf-glass-pill font-semibold'}">همه شاخص‌ها</button>
@@ -10746,7 +11174,7 @@ function normalizePersianGlossaryTerms(rawText) {
         `;
 
         const refBtn = document.getElementById('refreshOnchainBtn');
-        if (refBtn) refBtn.addEventListener('click', () => fetchLiveOnchainStats(true));
+        if (refBtn) refBtn.addEventListener('click', () => { fetchLiveOnchainStats(true); if (typeof window.ensureMarketPulseLoaded === 'function') window.ensureMarketPulseLoaded(true); });
         const togBtn = document.getElementById('toggleOnchainPanelBtn');
         if (togBtn) togBtn.addEventListener('click', () => { state.onchainExpanded = !state.onchainExpanded; renderOnchainMetrics(); });
         const clrBtn = document.getElementById('clearOnchainMetricBtn');
@@ -10768,13 +11196,80 @@ function normalizePersianGlossaryTerms(rawText) {
         });
       }
 
+      window.renderOnchainMetrics = renderOnchainMetrics;
+      async function toggleFullTextOnDemand(id) {
+        if (!id) return;
+        if (state.fullExpandedIds.has(id)) {
+          state.fullExpandedIds.delete(id);
+          renderFeed();
+          return;
+        }
+        const item = state.items.find(x => x.id === id);
+        if (!item || !hasExpandableText(item)) return;
+        state.fullExpandedIds.add(id);
+
+        const showingOriginal = state.showOriginalIds.has(id);
+        const raw = String(item.rawText || '').trim();
+        const rawNeedsFa = !hasPersianText(raw) && /[A-Za-z]/.test(raw);
+        if (showingOriginal || !rawNeedsFa || item.fullTranslatedSummary) {
+          renderFeed();
+          return;
+        }
+
+        const wCfgTr = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { mode: 'personal', url: '' };
+        if (wCfgTr.mode !== 'worker' || !wCfgTr.url) {
+          renderFeed();
+          return;
+        }
+
+        state.fullTranslatingIds.add(id);
+        renderFeed();
+        try {
+          const resTr = await fetchWithTimeout(`${wCfgTr.url}/api/translate`, {
+            method: 'POST',
+            headers: buildWorkerHeaders(wCfgTr.token),
+            body: JSON.stringify({
+              items: [{
+                id: '0',
+                cacheId: '',
+                url: '',
+                source: String(item.source || 'Post'),
+                title: '',
+                summary: raw.slice(0, 1200)
+              }]
+            })
+          }, 30000);
+          if (resTr && resTr.status === 401) notifyWorkerAuth401();
+          const jsonTr = await resTr.json().catch(() => null);
+          const row = jsonTr && jsonTr.ok && Array.isArray(jsonTr.rows) ? jsonTr.rows[0] : null;
+          if (!resTr.ok || !row || (!row.summary && !row.title)) {
+            throw new Error((jsonTr && jsonTr.error) || `HTTP ${resTr.status}`);
+          }
+          const rawOut = String(row.summary || row.title || '').trim();
+          const cleanFa = typeof sanitizePersianTranslation === 'function'
+            ? sanitizePersianTranslation(rawOut, { title: '', summary: raw.slice(0, 1200) })
+            : rawOut;
+          const normalizedFa = typeof normalizePersianGlossaryTerms === 'function'
+            ? normalizePersianGlossaryTerms(cleanFa)
+            : cleanFa;
+          if (normalizedFa) {
+            item.fullTranslatedSummary = normalizedFa;
+            persistItems();
+          }
+        } catch (_err) {
+          showToast('ترجمه کامل در دسترس نیست؛ متن اصلی نمایش داده شد', 'warn');
+        } finally {
+          state.fullTranslatingIds.delete(id);
+          renderFeed();
+        }
+      }
       function renderAll() {
         renderTabs();
         renderQuickFilters();
         renderSourceFilters();
         renderCryptoWatchlist();
         renderMacroBriefing();
-        renderOnchainMetrics();
+        try { renderOnchainMetrics(); } catch (_ocErr) { console.warn('[onchain]', _ocErr); }
         if (state.onlyBookmarks || state.activeTab !== 'watchlist') {
           renderFeed();
         }
@@ -10791,7 +11286,8 @@ function normalizePersianGlossaryTerms(rawText) {
           (wlChartSheet && wlChartSheet.classList.contains('open')) ||
           (glossarySheet && glossarySheet.classList.contains('open')) ||
           (typeof desktopMenuDrawer !== 'undefined' && desktopMenuDrawer && desktopMenuDrawer.classList.contains('open')) ||
-          Boolean(document.getElementById('notifCenterSheet') && document.getElementById('notifCenterSheet').classList.contains('is-open'))
+          Boolean(document.getElementById('notifCenterSheet') && document.getElementById('notifCenterSheet').classList.contains('is-open')) ||
+          Boolean(document.getElementById('mpModalSheet') && document.getElementById('mpModalSheet').classList.contains('is-open'))
         );
         if (anyOpen && !_isBodyScrollLocked) {
           _savedBodyScrollY = window.scrollY || window.pageYOffset || 0;
@@ -11030,6 +11526,8 @@ function normalizePersianGlossaryTerms(rawText) {
             state.showOriginalIds.add(id);
           }
           renderFeed();
+        } else if (action === 'toggle-full-text') {
+          toggleFullTextOnDemand(id);
         } else if (action === 'bookmark') {
           if (state.bookmarks.has(id)) {
             state.bookmarks.delete(id);
@@ -14527,8 +15025,8 @@ ${JSON.stringify(compactPayload)}`;
             .map(entry => ({
               handle: entry.handle,
               label: `@${entry.handle}`,
-              topic: entry.targetTab === 'analysts' ? 'Analysis' : 'Social',
-              targetTab: entry.targetTab === 'analysts' ? 'analysts' : 'crypto'
+              topic: entry.targetTab === 'analysts' ? 'Analysis' : (entry.targetTab === 'fundamental' ? 'Macro' : (entry.targetTab === 'ai' ? 'AI' : 'Social')),
+              targetTab: normalizeTargetTabClient(entry.targetTab)
             }))
         ];
         const total = mergedTwitterList.length;
@@ -14569,9 +15067,11 @@ ${JSON.stringify(compactPayload)}`;
                     const pubIso = parseSafeDateIso(entry.pubDate);
                     const pubDate = formatFullPersianDateTime(pubIso) || 'لحظاتی پیش';
                     const cardId = `tw-${baseTs}-${i}-${idx}`;
+                    const _twDest = acc.targetTab ? normalizeTargetTabClient(acc.targetTab) : 'analysts';
                     const card = {
                       id: cardId,
-                      category: 'analysts',
+                      category: _twDest,
+                      targetTab: _twDest,
                       tag: `${acc.topic} • انگلیسی`,
                       sentiment: 'important',
                       source: acc.label,
@@ -14624,7 +15124,7 @@ ${JSON.stringify(compactPayload)}`;
             }
 
             const progressLabel = `توییتر: ${toPersianDigits(completedCount)}/${toPersianDigits(total)}...`;
-            if (fetchTwitterAnalystsLabel) fetchTwitterAnalystsLabel.textContent = `توییتر: ${toPersianDigits(completedCount)}/${toPersianDigits(total)}`;
+            if (fetchTwitterAnalystsLabel) fetchTwitterAnalystsLabel.textContent = 'X';
             if (typeof onProgress === 'function') {
               onProgress(progressLabel, completedCount, total, addedEntries.length);
             } else if (!silent) {
@@ -14648,7 +15148,7 @@ ${JSON.stringify(compactPayload)}`;
         } finally {
           isRefreshingTwitter = false;
           if (fetchTwitterAnalystsBtn) fetchTwitterAnalystsBtn.disabled = false;
-          if (fetchTwitterAnalystsLabel) fetchTwitterAnalystsLabel.textContent = 'ایکس';
+          if (fetchTwitterAnalystsLabel) fetchTwitterAnalystsLabel.textContent = 'X';
           if (!silent && !isRefreshingFeeds) setSearchRefreshStatus(false);
         }
       }
@@ -15937,7 +16437,7 @@ ${JSON.stringify(compactPayload)}`;
             <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
             <span>کریپتو</span>
           </span>
-          <span class="text-[10px] opacity-60">نبض بازار</span>
+          <span class="text-[10px] opacity-60" dir="ltr" lang="en">News</span>
         </button>
         <button type="button" data-dmenu-tab="analysts" class="desktop-drawer-item">
           <span class="flex items-center gap-2.5">
@@ -15956,9 +16456,9 @@ ${JSON.stringify(compactPayload)}`;
         <button type="button" data-dmenu-tab="ai" class="desktop-drawer-item">
           <span class="flex items-center gap-2.5">
             <svg class="w-4 h-4 text-violet-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
-            <span>هوش مصنوعی</span>
+            <span>فناوری و AI</span>
           </span>
-          <span class="text-[10px] opacity-60" dir="ltr" lang="en">AI News</span>
+          <span class="text-[10px] opacity-60" dir="ltr" lang="en">Tech &amp; AI</span>
         </button>
         <button type="button" data-dmenu-tab="watchlist" class="desktop-drawer-item">
           <span class="flex items-center gap-2.5">
@@ -16135,8 +16635,15 @@ ${JSON.stringify(compactPayload)}`;
       }
       window.shouldDropTelegramAsDuplicate = shouldDropTelegramAsDuplicate;
 
+      const ALLOWED_TARGET_TABS_CLIENT = new Set(['crypto', 'analysts', 'fundamental', 'ai']);
+      const TARGET_TAB_LABELS_FA = { crypto: 'کریپتو', analysts: 'تحلیل', fundamental: 'فاندامنتال', ai: 'فناوری و AI' };
       function normalizeTargetTabClient(raw) {
-        return String(raw || '').trim().toLowerCase() === 'analysts' ? 'analysts' : 'crypto';
+        const val = String(raw || '').trim().toLowerCase();
+        return ALLOWED_TARGET_TABS_CLIENT.has(val) ? val : 'crypto';
+      }
+      function getSharedSourceTargetTab() {
+        const sel = document.getElementById('rssTargetCategory');
+        return normalizeTargetTabClient(sel ? sel.value : 'crypto');
       }
 
       function normalizeTgEntryClient(entry) {
@@ -16236,9 +16743,8 @@ ${JSON.stringify(compactPayload)}`;
           setSocialStatus('آدرس یا نام کاربری تلگرام معتبر نیست (مثال: @DecryptNews یا https://t.me/glassnode).', true);
           return;
         }
-        const tgToggle = document.getElementById('tgTargetTabToggle');
-        const targetTab = normalizeTargetTabClient(tgToggle ? tgToggle.getAttribute('data-target-tab') : 'crypto');
-        const destLabel = targetTab === 'analysts' ? 'تحلیل' : 'خبر';
+        const targetTab = getSharedSourceTargetTab();
+        const destLabel = TARGET_TAB_LABELS_FA[targetTab] || 'کریپتو';
         const _b = window.__myFeedSocialBridge; const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
         const headers = { 'Content-Type': 'application/json' };
         if (wCfg.token) headers['x-myfeed-token'] = wCfg.token;
@@ -16331,21 +16837,26 @@ ${JSON.stringify(compactPayload)}`;
           const firstLine = (text.split(/\n+/).find(Boolean) || `@${p.channel}`).slice(0, 140);
           const restText = text.length > firstLine.length ? text.slice(firstLine.length).trim() : text;
           const pubIso = p.publishedAt || new Date().toISOString();
-          const _tgDest = (targetTabMap && targetTabMap[String(p.channel || '').toLowerCase()]) === 'analysts' ? 'analysts' : 'crypto';
+          const _chLow = String(p.channel || '').toLowerCase();
+          const _rawMappedTab = targetTabMap && targetTabMap[_chLow];
+          const _tgDest = _rawMappedTab
+            ? normalizeTargetTabClient(_rawMappedTab)
+            : (/^(glassnode|cryptoquant_official|cryptoquant)$/i.test(_chLow) ? 'analysts' : normalizeTargetTabClient(''));
           const card = {
             id: String(p.id),
-            category: _tgDest === 'analysts' ? 'analysts' : 'social',
+            category: _tgDest === 'crypto' ? 'social' : _tgDest,
             targetTab: _tgDest,
             sourceType: 'telegram',
-            tag: 'Telegram • انگلیسی',
+            tag: /^(glassnode|cryptoquant_official|cryptoquant)$/i.test(_chLow) ? 'On-Chain • Telegram' : 'Telegram • انگلیسی',
             sentiment: 'neutral',
             source: `@${p.channel}`,
             time: (_b && _b.formatFullPersianDateTime) ? (_b.formatFullPersianDateTime(pubIso) || 'لحظاتی پیش') : 'لحظاتی پیش',
             publishedAt: pubIso,
             title: firstLine,
             summary: restText.slice(0, 420),
-            originalTitle: '',
-            originalSummary: '',
+            originalTitle: firstLine,
+            originalSummary: restText.slice(0, 420),
+            rawText: text.slice(0, 1200),
             image: images[0] || '',
             images,
             externalUrl: p.externalUrl || '',
@@ -16438,6 +16949,21 @@ ${JSON.stringify(compactPayload)}`;
         }
         if (e.target.id === 'addSocialXBtn') {
           handleAddSocialX();
+          return;
+        }
+        if (e.target.closest && e.target.closest('#fetchTelegramSocialBtn')) {
+          const tgBtn = e.target.closest('#fetchTelegramSocialBtn');
+          if (tgBtn) tgBtn.disabled = true;
+          fetchTelegramSocialPosts()
+            .then(r => {
+              if (r && r.added > 0 && typeof window.showToast === 'function') {
+                window.showToast(`${r.added} پست جدید از تلگرام دریافت شد`, 'success');
+              } else {
+                setSocialStatus('پست‌های تلگرام به‌روز است.');
+              }
+            })
+            .catch(() => setSocialStatus('خطا در دریافت پست‌های تلگرام', true))
+            .finally(() => { if (tgBtn) tgBtn.disabled = false; });
           return;
         }
         const destOpt = e.target.closest('.mf-dest-opt');
@@ -16612,9 +17138,8 @@ ${JSON.stringify(compactPayload)}`;
           setSocialStatus('آدرس یا نام کاربری ایکس معتبر نیست (مثال: @handle یا https://x.com/handle).', true);
           return;
         }
-        const xToggle = document.getElementById('xTargetTabToggle');
-        const targetTab = normalizeTargetTabClient(xToggle ? xToggle.getAttribute('data-target-tab') : 'crypto');
-        const destLabel = targetTab === 'analysts' ? 'تحلیل' : 'خبر';
+        const targetTab = getSharedSourceTargetTab();
+        const destLabel = TARGET_TAB_LABELS_FA[targetTab] || 'کریپتو';
         const _b = window.__myFeedSocialBridge;
         const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
         const headers = { 'Content-Type': 'application/json' };
@@ -16891,6 +17416,796 @@ ${JSON.stringify(compactPayload)}`;
       setInterval(() => updateNotifBadge(syncBreakingIntoNotifCenter()), 45000);
     })();
   </script>
+
+
+  <!-- Market Pulse Gauges & ETF Trackers Bottom Sheet -->
+  <div id="mpModalBackdrop" aria-hidden="true"></div>
+  <section id="mpModalSheet" role="dialog" aria-modal="true" aria-labelledby="mpModalTitle">
+    <div class="flex items-center justify-between px-4 pt-3 pb-2 shrink-0">
+      <div class="min-w-0">
+        <div id="mpModalTitle" class="text-[14.5px] font-black leading-tight truncate">شاخص بازار</div>
+        <div id="mpModalSub" class="text-[10.5px] opacity-65 mt-0.5 truncate" dir="ltr"></div>
+      </div>
+      <button id="mpModalCloseBtn" type="button" aria-label="بستن" class="ios-press wl-close-glass w-8 h-8 rounded-full flex items-center justify-center text-base leading-none shrink-0">×</button>
+    </div>
+    <div id="mpModalBody" class="mp-sheet-body space-y-3"></div>
+  </section>
+
+
+<script>
+(function initMarketPulseModule() {
+  const WORKER_BASE = 'https://myfeed-api.aminmhr87.workers.dev';
+  let pulseCache = null;
+  let pulseFetchedAt = 0;
+  let etfCache = null;
+  let etfFetchedAt = 0;
+  let currentSheetKind = null;
+  let currentHrRange = 30;
+  let currentEtfFilter = 'all';
+  let lastFngFallback = null;
+
+  const FNG_FA = {
+    'Extreme Fear': 'ترس شدید',
+    'Fear': 'ترس',
+    'Neutral': 'خنثی',
+    'Greed': 'طمع',
+    'Extreme Greed': 'طمع شدید'
+  };
+
+  function fngColor(v) {
+    if (v <= 25) return '#DC2626';
+    if (v <= 45) return '#EA580C';
+    if (v <= 55) return '#D97706';
+    if (v <= 75) return '#16A34A';
+    return '#059669';
+  }
+
+  function fngLabelFa(v, cls) {
+    if (cls && FNG_FA[cls]) return FNG_FA[cls];
+    if (v <= 24) return 'ترس شدید';
+    if (v <= 44) return 'ترس';
+    if (v <= 55) return 'خنثی';
+    if (v <= 74) return 'طمع';
+    return 'طمع شدید';
+  }
+
+  function clampGaugeAngle(val, min, max) {
+    const t = Math.max(0, Math.min(1, (Number(val) - min) / (max - min || 1)));
+    return -90 + t * 180;
+  }
+
+  function fmtUsdShort(n) {
+    const v = Number(n);
+    if (!Number.isFinite(v)) return '—';
+    const abs = Math.abs(v);
+    const sign = v < 0 ? '-' : '';
+    if (abs >= 1e9) return `${sign}$${(abs / 1e9).toFixed(2)}B`;
+    if (abs >= 1e6) return `${sign}$${(abs / 1e6).toFixed(1)}M`;
+    return `${sign}$${Math.round(abs)}`;
+  }
+
+  function fmtEtfM(n, withPlus = true) {
+    const v = Number(n);
+    if (!Number.isFinite(v)) return '—';
+    const sign = v < 0 ? '-' : (withPlus && v > 0 ? '+' : '');
+    return `${sign}$${Math.abs(v).toFixed(1)}M`;
+  }
+
+
+  function buildMiniEtfBars() {
+    if (!etfCache || !etfCache.ok || !Array.isArray(etfCache.rows) || !etfCache.rows.length) {
+      return '';
+    }
+    const recent = etfCache.rows.slice(-14);
+    let maxAbs = 10;
+    for (const r of recent) {
+      const a = Math.abs(Number(r.total) || 0);
+      if (a > maxAbs) maxAbs = a;
+    }
+    const slot = 108 / recent.length;
+    const bw = Math.max(3, slot * 0.58);
+    const bars = recent.map((r, i) => {
+      const v = Number(r.total) || 0;
+      const bh = Math.max(2, (Math.abs(v) / maxAbs) * 14);
+      const x = 2 + i * slot + (slot - bw) / 2;
+      const y = v >= 0 ? 17 - bh : 17;
+      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${v >= 0 ? '#059669' : '#DC2626'}"/>`;
+    }).join('');
+    return `<svg viewBox="0 0 112 34" class="w-[100px] h-[34px] shrink-0" dir="ltr">
+      <line x1="2" y1="17" x2="110" y2="17" stroke="currentColor" stroke-opacity="0.2" stroke-width="1"/>
+      ${bars}
+    </svg>`;
+  }
+
+  function extractCleanFeeLine(feesValHtml) {
+    const plain = String(feesValHtml || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    const m = plain.match(/(\d+\s*sat\/vB)/i);
+    if (m) return m[1].replace(/\s+/g, ' ');
+    return plain && plain !== '—' ? plain : '';
+  }
+
+  function renderMarketPulseInlineHtml({ feesValHtml = '', fngFallback = null } = {}) {
+    const cx = 80, cy = 80, r = 64;
+    const semiLen = Math.PI * r; // ~201.06
+
+    // Tile 1: Fear & Greed (dead-center 180° semicircular progress arc)
+    if (fngFallback && Number.isFinite(Number(fngFallback.value))) {
+      lastFngFallback = { value: Number(fngFallback.value), classification: fngFallback.classification || '' };
+    }
+    const fg = (pulseCache && pulseCache.fearGreed) || lastFngFallback;
+    const fgVal = fg && Number.isFinite(fg.value) ? Math.max(0, Math.min(100, fg.value)) : null;
+    const fgCol = fgVal !== null ? fngColor(fgVal) : '#64748B';
+    const fgFrac = fgVal !== null ? fgVal / 100 : 0;
+    const fgOffset = semiLen * (1 - fgFrac);
+    const fgTipAng = Math.PI * (1 - fgFrac); // pi (left) -> 0 (right)
+    const fgTipX = cx + r * Math.cos(fgTipAng);
+    const fgTipY = cy - r * Math.sin(fgTipAng);
+    const fgPath = `M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`;
+
+    // Tile 2: Funding Rate (symmetric diverging arc growing from center 0%)
+    const fu = pulseCache && pulseCache.funding;
+    const fuVal = fu && Number.isFinite(fu.ratePct) ? fu.ratePct : null;
+    const fuAbsFrac = fuVal !== null ? Math.min(1, Math.abs(fuVal) / 0.05) : 0;
+    const fuHalfLen = semiLen / 2;
+    const fuStrokeLen = fuAbsFrac * fuHalfLen;
+    const fuCol = fuVal === null ? '#64748B' : (fuVal < 0 ? '#059669' : (fuVal > 0.02 ? '#DC2626' : '#D97706'));
+    const fuStatus = fuVal === null
+      ? 'در حال دریافت'
+      : (fuVal < -0.005 ? 'فشار شورت' : (fuVal > 0.015 ? 'داغی لانگ' : 'متعادل'));
+    const fuTipAng = fuVal === null ? Math.PI / 2 : (Math.PI / 2 - (Math.max(-0.05, Math.min(0.05, fuVal)) / 0.05) * (Math.PI / 2));
+    const fuTipX = cx + r * Math.cos(fuTipAng);
+    const fuTipY = cy - r * Math.sin(fuTipAng);
+    const fuArcSvg = fuVal === null ? '' : `<circle class="mp-beacon-halo" cx="${fuTipX.toFixed(2)}" cy="${fuTipY.toFixed(2)}" r="5.5"/>
+      <circle class="mp-beacon-core" cx="${fuTipX.toFixed(2)}" cy="${fuTipY.toFixed(2)}" r="5"/>`;
+    const fuText = fuVal !== null ? `${fuVal > 0 ? '+' : ''}${fuVal.toFixed(2)}%` : '';
+
+    // Row 2: Slim 2-column pills (قراردادهای باز / هش‌ریت شبکه)
+    const oi = pulseCache && pulseCache.openInterest;
+    const oiDelta = oi && Number.isFinite(oi.change24hPct) ? oi.change24hPct : null;
+    const oiValHtml = oi && Number.isFinite(oi.usd)
+      ? `<span class="inline-flex items-baseline gap-1" dir="ltr">
+          <span class="mp-slim-val">${fmtUsdShort(oi.usd)}</span>
+          ${oiDelta !== null ? `<span class="text-[10px] font-bold ${oiDelta >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${oiDelta >= 0 ? '+' : ''}${oiDelta.toFixed(1)}%</span>` : ''}
+         </span>`
+      : '<span class="mp-shimmer" aria-label="در حال بارگذاری"></span>';
+
+    const hr = pulseCache && pulseCache.hashrate;
+    const hrDelta = hr && Number.isFinite(hr.change7dPct) ? hr.change7dPct : null;
+    const hrValHtml = hr && Number.isFinite(hr.currentEh)
+      ? `<span class="inline-flex items-baseline gap-1" dir="ltr">
+          <span class="mp-slim-val">${Math.round(hr.currentEh)} EH/s</span>
+          ${hrDelta !== null ? `<span class="text-[10px] font-bold ${hrDelta >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${hrDelta >= 0 ? '↑' : '↓'}</span>` : ''}
+         </span>`
+      : '<span class="mp-shimmer" aria-label="در حال بارگذاری"></span>';
+
+    // Row 3: Slim utility pills (کارمزد شبکه / دامیننس BTC)
+    const feeLine = extractCleanFeeLine(feesValHtml);
+    const btcFeeInner = feeLine
+      ? `<span class="mp-slim-val text-[11px] leading-tight whitespace-nowrap" dir="ltr">${feeLine}</span>`
+      : '<span class="mp-shimmer" style="width:42px;height:12px" aria-label="در حال بارگذاری"></span>';
+    const ethGasRaw = pulseCache && Number.isFinite(pulseCache.ethGasGwei) ? pulseCache.ethGasGwei : null;
+    const ethFeeInner = ethGasRaw !== null
+      ? `<span class="mp-slim-val text-[11px] leading-tight whitespace-nowrap" dir="ltr">${ethGasRaw >= 10 ? ethGasRaw.toFixed(1) : ethGasRaw.toFixed(2).replace(/\.?0+$/, '')} Gwei</span>`
+      : (pulseCache
+          ? '<span class="mp-slim-val text-[11px] leading-tight opacity-55" dir="ltr">—</span>'
+          : '<span class="mp-shimmer" style="width:42px;height:12px" aria-label="در حال بارگذاری"></span>');
+    const feeValHtml = `<div class="flex flex-col items-end gap-0.5 min-w-0 shrink-0" dir="ltr">
+              <div class="inline-flex items-center gap-1 min-w-0">
+                <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:#F7931A"></span>
+                <span class="text-[9.5px] font-bold opacity-60 leading-none">BTC</span>
+                ${btcFeeInner}
+              </div>
+              <div class="inline-flex items-center gap-1 min-w-0">
+                <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:#2563EB"></span>
+                <span class="text-[9.5px] font-bold opacity-60 leading-none">ETH</span>
+                ${ethFeeInner}
+              </div>
+            </div>`;
+
+    const dom = pulseCache && pulseCache.dominance;
+    const domValHtml = dom && Number.isFinite(dom.btcDominance)
+      ? `<span class="mp-slim-val" dir="ltr">${dom.btcDominance.toFixed(1)}%</span>`
+      : '<span class="mp-shimmer" aria-label="در حال بارگذاری"></span>';
+
+    // Row 4: Compact ETF Trackers strip
+    const etfOk = etfCache && etfCache.ok && Array.isArray(etfCache.rows) && etfCache.rows.length > 0;
+    const etfLatest = etfOk ? etfCache.rows[etfCache.rows.length - 1] : null;
+    const etfRightHtml = etfLatest
+      ? `<div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-[11.5px] font-bold" dir="ltr">ETF Trackers</span>
+            <span class="inline-flex items-center gap-1 text-[10px] font-semibold opacity-75" dir="ltr"><span class="w-1.5 h-1.5 rounded-full" style="background:#F7931A"></span>BTC</span>
+            <span class="inline-flex items-center gap-1 text-[10px] font-semibold opacity-75" dir="ltr"><span class="w-1.5 h-1.5 rounded-full" style="background:#2563EB"></span>ETH</span>
+          </div>
+          <div class="flex items-baseline gap-2 mt-1" dir="ltr">
+            <span class="text-[15px] font-bold tabular-nums ${etfLatest.total >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${fmtEtfM(etfLatest.total, true)}</span>
+            <span class="text-[10px] opacity-60">Daily Total</span>
+          </div>
+         </div>
+         ${buildMiniEtfBars()}`
+      : `<div class="min-w-0 flex-1 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-[11.5px] font-bold" dir="ltr">ETF Trackers</span>
+            <span class="w-1.5 h-1.5 rounded-full" style="background:#F7931A"></span>
+            <span class="w-1.5 h-1.5 rounded-full" style="background:#2563EB"></span>
+          </div>
+          <span class="text-[10.5px] opacity-60">داده لحظه‌ای ETF فعلاً در دسترس نیست</span>
+         </div>`;
+
+    return `
+      <div class="space-y-2">
+        <!-- Row 1: Two Dead-Center 180° Semicircular Arc Gauges -->
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" class="mp-gauge-card" data-mp-open="fng">
+            <span class="mp-gauge-label mb-1" dir="ltr">Fear and Greed</span>
+            <div class="relative w-full max-w-[160px]" style="aspect-ratio: 160 / 92;">
+              <svg viewBox="0 0 160 92" class="w-full h-full block" dir="ltr">
+                <defs>
+                  <linearGradient id="mpFngGradInl" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#DC2626"/>
+                    <stop offset="25%" stop-color="#EA580C"/>
+                    <stop offset="50%" stop-color="#D97706"/>
+                    <stop offset="75%" stop-color="#16A34A"/>
+                    <stop offset="100%" stop-color="#059669"/>
+                  </linearGradient>
+                </defs>
+                <path d="${fgPath}" fill="none" stroke="url(#mpFngGradInl)" stroke-width="10" stroke-linecap="round" opacity="0.95"/>
+                ${fgVal !== null ? `<circle class="mp-beacon-halo" cx="${fgTipX.toFixed(2)}" cy="${fgTipY.toFixed(2)}" r="5.5"/>
+                <circle class="mp-beacon-core" cx="${fgTipX.toFixed(2)}" cy="${fgTipY.toFixed(2)}" r="5"/>` : ''}
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-end pb-1 pointer-events-none">
+                ${fgVal !== null
+                  ? `<span class="mp-gauge-hero text-[28px]" dir="ltr">${fgVal}</span>`
+                  : `<span class="mp-shimmer mb-1"></span>`}
+              </div>
+            </div>
+            <span class="text-[11px] font-bold mt-0.5" style="color:${fgCol}">${fgVal !== null ? fngLabelFa(fgVal, fg.classification) : 'در حال دریافت'}</span>
+          </button>
+
+          <button type="button" class="mp-gauge-card" data-mp-open="funding">
+            <span class="mp-gauge-label mb-1" dir="ltr">Funding Rate</span>
+            <div class="relative w-full max-w-[160px]" style="aspect-ratio: 160 / 92;">
+              <svg viewBox="0 0 160 92" class="w-full h-full block" dir="ltr">
+                <defs>
+                  <linearGradient id="mpFundGradInl" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#059669"/>
+                    <stop offset="46%" stop-color="#94A3B8"/>
+                    <stop offset="54%" stop-color="#94A3B8"/>
+                    <stop offset="78%" stop-color="#D97706"/>
+                    <stop offset="100%" stop-color="#DC2626"/>
+                  </linearGradient>
+                </defs>
+                <path d="${fgPath}" fill="none" stroke="url(#mpFundGradInl)" stroke-width="10" stroke-linecap="round" opacity="0.95"/>
+                <line x1="${cx}" y1="${cy - r - 7}" x2="${cx}" y2="${cy - r + 7}" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
+                ${fuArcSvg}
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-end pb-1 pointer-events-none">
+                ${fuVal !== null
+                  ? `<span class="mp-gauge-hero text-[20px]" dir="ltr">${fuText}</span>`
+                  : `<span class="mp-shimmer mb-1"></span>`}
+              </div>
+            </div>
+            <span class="text-[11px] font-bold mt-0.5" style="color:${fuCol}">${fuStatus}</span>
+          </button>
+        </div>
+
+        <!-- Row 2: Slim 2-Column Metric Pills -->
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" class="mp-slim-pill" data-mp-open="oi">
+            <span class="mp-slim-label" dir="ltr">Open Interest</span>
+            ${oiValHtml}
+          </button>
+          <button type="button" class="mp-slim-pill" data-mp-open="hashrate">
+            <span class="mp-slim-label" dir="ltr">Network Hash</span>
+            ${hrValHtml}
+          </button>
+        </div>
+
+        <!-- Row 3: Slim 2-Column Utility Pills -->
+        <div class="grid grid-cols-2 gap-2 items-stretch">
+          <div class="mp-slim-pill h-full py-2">
+            <span class="mp-slim-label whitespace-nowrap">کارمزد شبکه</span>
+            ${feeValHtml}
+          </div>
+          <div class="mp-slim-pill h-full py-2">
+            <span class="mp-slim-label whitespace-nowrap">دامیننس BTC</span>
+            ${domValHtml}
+          </div>
+        </div>
+
+        <!-- Row 4: Compact ETF Trackers Strip -->
+        <button type="button" class="mp-etf-strip" data-mp-open="etf">
+          ${etfRightHtml}
+        </button>
+      </div>`;
+  }
+  window.renderMarketPulseInlineHtml = renderMarketPulseInlineHtml;
+
+  function updateStripUi() {
+    if (pulseCache) {
+      const fg = pulseCache.fearGreed;
+      const fgEl = document.getElementById('mpFngVal');
+      const fgDot = document.getElementById('mpFngDot');
+      if (fg && Number.isFinite(fg.value)) {
+        if (fgEl) fgEl.textContent = String(fg.value);
+        if (fgDot) fgDot.style.background = fngColor(fg.value);
+      }
+      const fu = pulseCache.funding;
+      const fuEl = document.getElementById('mpFundingVal');
+      const fuDot = document.getElementById('mpFundingDot');
+      if (fu && Number.isFinite(fu.ratePct)) {
+        const sign = fu.ratePct > 0 ? '+' : '';
+        if (fuEl) fuEl.textContent = `${sign}${fu.ratePct.toFixed(4)}%`;
+        if (fuDot) fuDot.style.background = fu.ratePct < 0 ? '#10b981' : (fu.ratePct > 0.02 ? '#f97316' : '#eab308');
+      }
+      const oi = pulseCache.openInterest;
+      const oiEl = document.getElementById('mpOiVal');
+      const oiDelta = document.getElementById('mpOiDelta');
+      if (oi && Number.isFinite(oi.usd)) {
+        if (oiEl) oiEl.textContent = fmtUsdShort(oi.usd);
+        if (oiDelta && Number.isFinite(oi.change24hPct)) {
+          const pos = oi.change24hPct >= 0;
+          oiDelta.textContent = `${pos ? '+' : ''}${oi.change24hPct.toFixed(1)}%`;
+          oiDelta.style.color = pos ? '#10b981' : '#f43f5e';
+        }
+      }
+      const hr = pulseCache.hashrate;
+      const hrEl = document.getElementById('mpHrVal');
+      const hrDot = document.getElementById('mpHrDot');
+      if (hr && Number.isFinite(hr.currentEh)) {
+        const arrow = Number.isFinite(hr.change7dPct) ? (hr.change7dPct >= 0 ? ' ↑' : ' ↓') : '';
+        if (hrEl) hrEl.textContent = `${Math.round(hr.currentEh)} EH/s${arrow}`;
+        if (hrDot) hrDot.style.background = (hr.change7dPct ?? 0) >= 0 ? '#10b981' : '#f43f5e';
+      }
+      const dom = pulseCache.dominance;
+      const domEl = document.getElementById('mpDomVal');
+      if (dom && Number.isFinite(dom.btcDominance) && domEl) {
+        domEl.textContent = `${dom.btcDominance.toFixed(1)}%`;
+      }
+    }
+    const etfEl = document.getElementById('mpEtfVal');
+    const etfDot = document.getElementById('mpEtfDot');
+    if (etfCache && etfCache.ok && Array.isArray(etfCache.rows) && etfCache.rows.length) {
+      const latest = etfCache.rows[etfCache.rows.length - 1];
+      if (etfEl) etfEl.textContent = fmtEtfM(latest.total, true);
+      if (etfDot) etfDot.style.background = latest.total >= 0 ? '#10b981' : '#f43f5e';
+    } else if (etfEl) {
+      etfEl.textContent = 'Trackers';
+    }
+    const mount = document.getElementById('mpInlineDashboardMount');
+    if (mount && typeof window.renderOnchainMetrics === 'function') {
+      window.renderOnchainMetrics();
+    }
+  }
+
+  async function ensureMarketPulseLoaded(force = false) {
+    const now = Date.now();
+    if (force || !pulseCache || now - pulseFetchedAt > 300000) {
+      fetch(`${WORKER_BASE}/api/market-pulse`)
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+          if (d && d.ok) {
+            pulseCache = d;
+            pulseFetchedAt = Date.now();
+            updateStripUi();
+            if (currentSheetKind && currentSheetKind !== 'etf') renderSheet(currentSheetKind);
+          }
+        })
+        .catch(() => {});
+    }
+    if (force || !etfCache || now - etfFetchedAt > 1800000) {
+      fetch(`${WORKER_BASE}/api/etf-flows`)
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+          if (d) {
+            etfCache = d;
+            etfFetchedAt = Date.now();
+            updateStripUi();
+            if (currentSheetKind === 'etf') renderSheet('etf');
+          }
+        })
+        .catch(() => {});
+    }
+  }
+  window.ensureMarketPulseLoaded = ensureMarketPulseLoaded;
+
+  function buildArcPath(cx, cy, r, startDeg, endDeg) {
+    const rad = (d) => ((d - 90) * Math.PI) / 180;
+    const x1 = cx + r * Math.cos(rad(startDeg));
+    const y1 = cy + r * Math.sin(rad(startDeg));
+    const x2 = cx + r * Math.cos(rad(endDeg));
+    const y2 = cy + r * Math.sin(rad(endDeg));
+    const large = Math.abs(endDeg - startDeg) > 180 ? 1 : 0;
+    return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+  }
+
+  function buildAreaSvg(points, color, valueFmt, height = 132) {
+    if (!Array.isArray(points) || points.length < 2) {
+      return '<div class="text-center text-xs opacity-60 py-6">داده تاریخی کافی در دسترس نیست</div>';
+    }
+    const w = 320, padL = 8, padR = 8, padT = 12, padB = 22;
+    const vals = points.map(p => p.v);
+    let minV = Math.min(...vals), maxV = Math.max(...vals);
+    if (minV === maxV) { minV -= 1; maxV += 1; }
+    const xOf = (i) => padL + (i / (points.length - 1)) * (w - padL - padR);
+    const yOf = (v) => padT + (1 - (v - minV) / (maxV - minV)) * (height - padT - padB);
+    const lineD = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${xOf(i).toFixed(1)} ${yOf(p.v).toFixed(1)}`).join(' ');
+    const areaD = `${lineD} L ${xOf(points.length - 1).toFixed(1)} ${(height - padB).toFixed(1)} L ${xOf(0).toFixed(1)} ${(height - padB).toFixed(1)} Z`;
+    const gid = `mpg_${Math.random().toString(36).slice(2, 8)}`;
+    return `<svg viewBox="0 0 ${w} ${height}" class="w-full h-auto block" dir="ltr">
+      <defs>
+        <linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${color}" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="${color}" stop-opacity="0.01"/>
+        </linearGradient>
+      </defs>
+      <line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="3 3"/>
+      <line x1="${padL}" y1="${height - padB}" x2="${w - padR}" y2="${height - padB}" stroke="currentColor" stroke-opacity="0.12"/>
+      <path d="${areaD}" fill="url(#${gid})"/>
+      <path d="${lineD}" fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="${xOf(points.length - 1).toFixed(1)}" cy="${yOf(points[points.length - 1].v).toFixed(1)}" r="3.5" fill="${color}"/>
+      <text x="${padL + 2}" y="${height - 6}" font-size="9.5" fill="currentColor" opacity="0.55">${valueFmt(minV)}</text>
+      <text x="${w - padR - 2}" y="${height - 6}" font-size="9.5" text-anchor="end" fill="currentColor" opacity="0.55">${valueFmt(maxV)}</text>
+    </svg>`;
+  }
+
+  function renderFngSheet(body, titleEl, subEl) {
+    titleEl.textContent = 'Fear and Greed';
+    subEl.textContent = 'Crypto Fear & Greed Index';
+    const fg = (pulseCache && pulseCache.fearGreed) || lastFngFallback;
+    const hasVal = fg && Number.isFinite(Number(fg.value));
+    const fgVal = hasVal ? Math.max(0, Math.min(100, Number(fg.value))) : null;
+    const col = fgVal !== null ? fngColor(fgVal) : '#64748B';
+    const cx = 140, cy = 132, r = 104;
+    const arcPath = `M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`;
+    const frac = fgVal !== null ? fgVal / 100 : 0.5;
+    const tipA = Math.PI * (1 - frac);
+    const tipX = cx + r * Math.cos(tipA);
+    const tipY = cy - r * Math.sin(tipA);
+    const hasHist = Boolean(pulseCache && pulseCache.fearGreed && Array.isArray(pulseCache.fearGreed.series) && pulseCache.fearGreed.series.length > 1);
+    const pts = hasHist ? pulseCache.fearGreed.series.map(p => ({ v: p.v, t: p.t })) : [];
+
+    body.innerHTML = `
+      <div class="flex flex-col items-center pt-1">
+        <div class="relative w-full max-w-[290px]" style="aspect-ratio: 280 / 150;">
+          <svg viewBox="0 0 280 150" class="w-full h-full block" dir="ltr">
+            <defs>
+              <linearGradient id="mpFngGradMod" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#DC2626"/>
+                <stop offset="25%" stop-color="#EA580C"/>
+                <stop offset="50%" stop-color="#D97706"/>
+                <stop offset="75%" stop-color="#16A34A"/>
+                <stop offset="100%" stop-color="#059669"/>
+              </linearGradient>
+            </defs>
+            <path d="${arcPath}" fill="none" stroke="url(#mpFngGradMod)" stroke-width="14" stroke-linecap="round"/>
+            ${fgVal !== null ? `<circle class="mp-beacon-halo" cx="${tipX.toFixed(2)}" cy="${tipY.toFixed(2)}" r="8"/>
+            <circle class="mp-beacon-core" cx="${tipX.toFixed(2)}" cy="${tipY.toFixed(2)}" r="6.5"/>` : ''}
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-end pb-3 pointer-events-none">
+            ${fgVal !== null ? `<div class="mp-gauge-hero text-[46px]" dir="ltr">${fgVal}</div>` : '<span class="mp-shimmer mb-2"></span>'}
+            <div class="text-sm font-bold mt-1" style="color:${col}">${fgVal !== null ? fngLabelFa(fgVal, fg.classification) : 'در حال دریافت'}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="text-[11px] font-bold opacity-70 px-0.5">مقایسه تاریخی</div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="mp-stat-card text-center">
+            <div class="text-[10px] opacity-65">دیروز</div>
+            <div class="text-sm font-black mt-0.5" dir="ltr">${(pulseCache && pulseCache.fearGreed && pulseCache.fearGreed.yesterday !== null && pulseCache.fearGreed.yesterday !== undefined) ? pulseCache.fearGreed.yesterday : '<span class="mp-shimmer"></span>'}</div>
+          </div>
+          <div class="mp-stat-card text-center">
+            <div class="text-[10px] opacity-65">۷ روز قبل</div>
+            <div class="text-sm font-black mt-0.5" dir="ltr">${(pulseCache && pulseCache.fearGreed && pulseCache.fearGreed.d7 !== null && pulseCache.fearGreed.d7 !== undefined) ? pulseCache.fearGreed.d7 : '<span class="mp-shimmer"></span>'}</div>
+          </div>
+          <div class="mp-stat-card text-center">
+            <div class="text-[10px] opacity-65">۳۰ روز قبل</div>
+            <div class="text-sm font-black mt-0.5" dir="ltr">${(pulseCache && pulseCache.fearGreed && pulseCache.fearGreed.d30 !== null && pulseCache.fearGreed.d30 !== undefined) ? pulseCache.fearGreed.d30 : '<span class="mp-shimmer"></span>'}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="text-[11px] font-bold opacity-70 px-0.5">آمار سال</div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="mp-stat-card">
+            <div class="text-[10px] opacity-65">سقف سال</div>
+            <div class="text-base font-black text-emerald-600 mt-0.5" dir="ltr">${(pulseCache && pulseCache.fearGreed && pulseCache.fearGreed.yearHigh) ? pulseCache.fearGreed.yearHigh.value : '<span class="mp-shimmer"></span>'}</div>
+            <div class="text-[9.5px] opacity-60" dir="ltr">${(pulseCache && pulseCache.fearGreed && pulseCache.fearGreed.yearHigh) ? pulseCache.fearGreed.yearHigh.date : ''}</div>
+          </div>
+          <div class="mp-stat-card">
+            <div class="text-[10px] opacity-65">کف سال</div>
+            <div class="text-base font-black text-rose-600 mt-0.5" dir="ltr">${(pulseCache && pulseCache.fearGreed && pulseCache.fearGreed.yearLow) ? pulseCache.fearGreed.yearLow.value : '<span class="mp-shimmer"></span>'}</div>
+            <div class="text-[9.5px] opacity-60" dir="ltr">${(pulseCache && pulseCache.fearGreed && pulseCache.fearGreed.yearLow) ? pulseCache.fearGreed.yearLow.date : ''}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mp-chart-wrap">
+        <div class="text-[10.5px] font-bold opacity-70 mb-1 px-1">روند ۹۰ روز اخیر</div>
+        ${hasHist ? buildAreaSvg(pts, col, v => Math.round(v), 124) : '<div class="text-center text-[11px] opacity-60 py-6">داده‌های تاریخی از سرور در دسترس نیست یا در حال دریافت است.</div>'}
+      </div>`;
+  }
+
+  function renderFundingSheet(body, titleEl, subEl) {
+    titleEl.textContent = 'Funding Rate';
+    subEl.textContent = `BTCUSDT Perpetual Funding Rate${pulseCache && pulseCache.derivSource ? ' · ' + pulseCache.derivSource : ''}`;
+    const fu = pulseCache && pulseCache.funding;
+    const hasVal = fu && Number.isFinite(fu.ratePct);
+    const fuVal = hasVal ? fu.ratePct : null;
+    const col = fuVal === null ? '#64748B' : (fuVal < 0 ? '#059669' : (fuVal > 0.02 ? '#DC2626' : '#D97706'));
+    const cx = 140, cy = 132, r = 104;
+    const arcPath = `M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`;
+    const tipA = fuVal === null ? Math.PI / 2 : (Math.PI / 2 - (Math.max(-0.05, Math.min(0.05, fuVal)) / 0.05) * (Math.PI / 2));
+    const tipX = cx + r * Math.cos(tipA);
+    const tipY = cy - r * Math.sin(tipA);
+    const statusText = fuVal === null ? 'در حال دریافت / آفلاین' : (fuVal < -0.005 ? 'فشار شورت' : (fuVal > 0.015 ? 'داغی لانگ' : 'متعادل'));
+    const sign = fuVal !== null && fuVal > 0 ? '+' : '';
+    const annSign = fu && (fu.annualizedPct || 0) > 0 ? '+' : '';
+    const pts = (fu && Array.isArray(fu.series)) ? fu.series.map(p => ({ v: p.pct, t: p.t })) : [];
+
+    body.innerHTML = `
+      <div class="flex flex-col items-center pt-1">
+        <div class="relative w-full max-w-[290px]" style="aspect-ratio: 280 / 154;">
+          <svg viewBox="0 0 280 154" class="w-full h-full block" dir="ltr">
+            <defs>
+              <linearGradient id="mpFundGradMod" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#059669"/>
+                <stop offset="46%" stop-color="#94A3B8"/>
+                <stop offset="54%" stop-color="#94A3B8"/>
+                <stop offset="78%" stop-color="#D97706"/>
+                <stop offset="100%" stop-color="#DC2626"/>
+              </linearGradient>
+            </defs>
+            <path d="${arcPath}" fill="none" stroke="url(#mpFundGradMod)" stroke-width="14" stroke-linecap="round"/>
+            <line x1="${cx}" y1="${cy - r - 9}" x2="${cx}" y2="${cy - r + 9}" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>
+            <text x="26" y="148" font-size="9.5" fill="currentColor" opacity="0.58">فشار شورت</text>
+            <text x="140" y="18" font-size="9.5" text-anchor="middle" fill="currentColor" opacity="0.58">0%</text>
+            <text x="254" y="148" font-size="9.5" text-anchor="end" fill="currentColor" opacity="0.58">داغی لانگ</text>
+            ${fuVal !== null ? `<circle class="mp-beacon-halo" cx="${tipX.toFixed(2)}" cy="${tipY.toFixed(2)}" r="8"/>
+            <circle class="mp-beacon-core" cx="${tipX.toFixed(2)}" cy="${tipY.toFixed(2)}" r="6.5"/>` : ''}
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-end pb-5 pointer-events-none">
+            ${fuVal !== null ? `<div class="mp-gauge-hero text-[30px]" dir="ltr">${sign}${fuVal.toFixed(4)}%</div>` : '<span class="mp-shimmer mb-2"></span>'}
+            <div class="text-xs font-bold mt-1" style="color:${col}">${statusText}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <div class="mp-stat-card">
+          <div class="text-[10px] opacity-65">نرخ سالانه‌شده</div>
+          <div class="text-sm font-black mt-0.5" dir="ltr">${fu ? `${annSign}${Number(fu.annualizedPct || 0).toFixed(2)}%` : '<span class="mp-shimmer"></span>'}</div>
+        </div>
+        <div class="mp-stat-card">
+          <div class="text-[10px] opacity-65">وضعیت تعادل</div>
+          <div class="text-xs font-extrabold mt-0.5">${statusText}</div>
+        </div>
+      </div>
+
+      <div class="mp-stat-card text-[11px] leading-relaxed opacity-80">
+        فاندینگ مثبت یعنی خریداران (لانگ) به فروشندگان کارمزد می‌دهند که نشان‌دهنده خوش‌بینی یا داغ‌شدن بازار است. فاندینگ منفی یعنی غلبه فشار فروش (شورت) و پتانسیل شورت‌اسکوییز.
+      </div>
+
+      <div class="mp-chart-wrap">
+        <div class="text-[10.5px] font-bold opacity-70 mb-1 px-1">تاریخچه فاندینگ ریت</div>
+        ${pts.length > 1 ? buildAreaSvg(pts, col, v => `${v.toFixed(4)}%`, 118) : '<div class="text-center text-[11px] opacity-60 py-6">داده لحظه‌ای فاندینگ در حال حاضر از سرور در دسترس نیست.</div>'}
+      </div>`;
+  }
+
+  function renderOiSheet(body, titleEl, subEl) {
+    titleEl.textContent = 'Open Interest';
+    subEl.textContent = 'BTC Open Interest (USD)';
+    const oi = pulseCache && pulseCache.openInterest;
+    const pos = oi ? (oi.change24hPct ?? 0) >= 0 : true;
+    const pts = (oi && Array.isArray(oi.series)) ? oi.series.map(p => ({ v: p.usd / 1e9, t: p.t })) : [];
+    body.innerHTML = `
+      <div class="mp-stat-card flex items-center justify-between gap-2">
+        <div>
+          <div class="text-[10.5px] opacity-65">ارزش کل قراردادهای باز</div>
+          <div class="text-3xl font-black mt-0.5 tabular-nums" dir="ltr">${oi && Number.isFinite(oi.usd) ? fmtUsdShort(oi.usd) : '<span class="mp-shimmer"></span>'}</div>
+        </div>
+        ${oi && Number.isFinite(oi.change24hPct) ? `<span class="px-3 py-1 rounded-full text-xs font-extrabold ${pos ? 'bg-emerald-500/15 text-emerald-600' : 'bg-rose-500/15 text-rose-600'}" dir="ltr">${pos ? '+' : ''}${oi.change24hPct.toFixed(2)}%</span>` : ''}
+      </div>
+      <div class="mp-stat-card text-[11px] leading-relaxed opacity-80">
+        رشد هم‌زمان قیمت و قراردادهای باز نشان‌دهنده ورود نقدینگی و اهرم تازه است؛ افت ناگهانی آن معمولاً نشانه لیکوییدشدن یا بسته شدن پوزیشن‌هاست.
+      </div>
+      <div class="mp-chart-wrap">
+        <div class="text-[10.5px] font-bold opacity-70 mb-1 px-1">روند ۳۰ روز اخیر (میلیارد دلار)</div>
+        ${pts.length > 1 ? buildAreaSvg(pts, '#2563EB', v => `$${v.toFixed(2)}B`, 148) : '<div class="text-center text-[11px] opacity-60 py-8">داده لحظه‌ای قراردادهای باز در حال حاضر در دسترس نیست.</div>'}
+      </div>`;
+  }
+
+  function renderHashrateSheet(body, titleEl, subEl) {
+    titleEl.textContent = 'Network Hash';
+    subEl.textContent = 'Bitcoin Mining Hashrate (EH/s)';
+    const hr = pulseCache && pulseCache.hashrate;
+    const cutoff = Date.now() - currentHrRange * 86400 * 1000;
+    const filtered = (hr && Array.isArray(hr.series)) ? hr.series.filter(p => p.t >= cutoff) : [];
+    const pts = (filtered.length >= 2 ? filtered : (hr && hr.series ? hr.series : [])).map(p => ({ v: p.eh, t: p.t }));
+    const col = hr && (hr.change7dPct ?? 0) < 0 ? '#DC2626' : '#059669';
+    const fmtPct = (v) => Number.isFinite(v) ? `${v >= 0 ? '+' : ''}${v.toFixed(2)}%` : '—';
+    body.innerHTML = `
+      <div class="mp-stat-card flex items-center justify-between gap-2">
+        <div>
+          <div class="text-[10.5px] opacity-65">قدرت فعلی شبکه</div>
+          <div class="text-3xl font-black mt-0.5 tabular-nums" dir="ltr">${hr && Number.isFinite(hr.currentEh) ? `${hr.currentEh.toFixed(1)} EH/s` : '<span class="mp-shimmer"></span>'}</div>
+        </div>
+        <div class="text-left space-y-1">
+          <div class="text-[10px] font-bold ${hr && (hr.change7dPct ?? 0) >= 0 ? 'text-emerald-600' : 'text-rose-600'}" dir="ltr">7D: ${hr ? fmtPct(hr.change7dPct) : '—'}</div>
+          <div class="text-[10px] font-bold ${hr && (hr.change30dPct ?? 0) >= 0 ? 'text-emerald-600' : 'text-rose-600'}" dir="ltr">30D: ${hr ? fmtPct(hr.change30dPct) : '—'}</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        ${[7, 30, 90].map(r => `<button type="button" class="mp-chip-btn ${currentHrRange === r ? 'is-active' : ''}" data-hr-range="${r}" dir="ltr">${r}D</button>`).join('')}
+      </div>
+      <div class="mp-chart-wrap">
+        ${pts.length > 1 ? buildAreaSvg(pts, col, v => `${Math.round(v)} EH/s`, 156) : '<div class="text-center text-[11px] opacity-60 py-8">داده لحظه‌ای هش‌ریت در حال حاضر در دسترس نیست.</div>'}
+      </div>`;
+  }
+
+  function renderEtfSheet(body, titleEl, subEl) {
+    titleEl.textContent = 'جریان سرمایه ETFها';
+    subEl.textContent = 'Daily Spot ETF Net Flows (Farside Investors)';
+    if (!etfCache || !etfCache.ok || !Array.isArray(etfCache.rows) || !etfCache.rows.length) {
+      body.innerHTML = `
+        <div class="mp-stat-card text-center py-8 space-y-2">
+          <div class="text-sm font-extrabold">داده لحظه‌ای ETF در حال حاضر در دسترس نیست</div>
+          <div class="text-[11px] opacity-65">درخواست به منبع عمومی Farside Investors مسدود یا موقتاً غیرقابل دسترس بود. هیچ عدد فرضی نمایش داده نمی‌شود.</div>
+        </div>`;
+      return;
+    }
+    const assets = etfCache.availableAssets || ['btc', 'eth'];
+    const colors = { btc: '#f7931a', eth: '#3b82f6', sol: '#a855f7', xrp: '#06b6d4' };
+    const labels = { btc: 'Bitcoin ETF', eth: 'Ethereum ETF', sol: 'Solana ETF', xrp: 'XRP ETF' };
+    const rows = etfCache.rows;
+    const latest = rows[rows.length - 1];
+
+    const getVal = (r) => currentEtfFilter === 'all' ? r.total : (Number(r[currentEtfFilter]) || 0);
+    let maxPos = 10, maxNeg = -10;
+    for (const r of rows) {
+      if (currentEtfFilter === 'all') {
+        let pSum = 0, nSum = 0;
+        for (const a of assets) {
+          const v = Number(r[a]) || 0;
+          if (v > 0) pSum += v; else nSum += v;
+        }
+        if (pSum > maxPos) maxPos = pSum;
+        if (nSum < maxNeg) maxNeg = nSum;
+      } else {
+        const v = getVal(r);
+        if (v > maxPos) maxPos = v;
+        if (v < maxNeg) maxNeg = v;
+      }
+    }
+    const span = (maxPos - maxNeg) || 1;
+    const w = 340, h = 176, padL = 40, padR = 8, padT = 10, padB = 22;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+    const yZero = padT + (maxPos / span) * plotH;
+    const barSlot = plotW / rows.length;
+    const barW = Math.max(3, Math.min(11, barSlot * 0.68));
+
+    const barsSvg = rows.map((r, i) => {
+      const x = padL + i * barSlot + (barSlot - barW) / 2;
+      if (currentEtfFilter !== 'all') {
+        const v = getVal(r);
+        const bh = (Math.abs(v) / span) * plotH;
+        const y = v >= 0 ? yZero - bh : yZero;
+        return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1, bh).toFixed(1)}" rx="1.5" fill="${colors[currentEtfFilter] || '#f7931a'}"/>`;
+      }
+      let pOff = 0, nOff = 0;
+      return assets.map(a => {
+        const v = Number(r[a]) || 0;
+        if (!v) return '';
+        const bh = (Math.abs(v) / span) * plotH;
+        let y;
+        if (v > 0) {
+          pOff += bh;
+          y = yZero - pOff;
+        } else {
+          y = yZero + nOff;
+          nOff += bh;
+        }
+        return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1, bh).toFixed(1)}" fill="${colors[a] || '#64748b'}"/>`;
+      }).join('');
+    }).join('');
+
+    body.innerHTML = `
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <div class="mp-stat-card">
+          <div class="text-[10px] opacity-65" dir="ltr">Daily Total</div>
+          <div class="text-base font-black mt-0.5 ${latest.total >= 0 ? 'text-emerald-500' : 'text-rose-500'}" dir="ltr">${fmtEtfM(latest.total, true)}</div>
+          <div class="text-[9px] opacity-55" dir="ltr">${latest.date}</div>
+        </div>
+        ${assets.map(a => `
+          <div class="mp-stat-card">
+            <div class="flex items-center gap-1.5 text-[10px] opacity-75" dir="ltr">
+              <span class="w-2 h-2 rounded-full shrink-0" style="background:${colors[a] || '#64748b'}"></span>
+              <span>${labels[a] || a.toUpperCase()}</span>
+            </div>
+            <div class="text-base font-black mt-0.5 ${(Number(latest[a]) || 0) >= 0 ? 'text-emerald-500' : 'text-rose-500'}" dir="ltr">${fmtEtfM(Number(latest[a]) || 0, true)}</div>
+          </div>`).join('')}
+      </div>
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" class="mp-chip-btn ${currentEtfFilter === 'all' ? 'is-active' : ''}" data-etf-filter="all" dir="ltr">All ETFs</button>
+        ${assets.map(a => `<button type="button" class="mp-chip-btn ${currentEtfFilter === a ? 'is-active' : ''}" data-etf-filter="${a}" dir="ltr">${labels[a] || a.toUpperCase()}</button>`).join('')}
+      </div>
+      <div class="mp-chart-wrap">
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto block" dir="ltr">
+          <line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="3 3"/>
+          <line x1="${padL}" y1="${yZero.toFixed(1)}" x2="${w - padR}" y2="${yZero.toFixed(1)}" stroke="currentColor" stroke-opacity="0.28"/>
+          <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="3 3"/>
+          <text x="${padL - 4}" y="${padT + 4}" font-size="8.5" text-anchor="end" fill="currentColor" opacity="0.55">+${Math.round(maxPos)}M</text>
+          <text x="${padL - 4}" y="${(yZero + 3).toFixed(1)}" font-size="8.5" text-anchor="end" fill="currentColor" opacity="0.55">0</text>
+          <text x="${padL - 4}" y="${h - padB + 3}" font-size="8.5" text-anchor="end" fill="currentColor" opacity="0.55">${Math.round(maxNeg)}M</text>
+          ${barsSvg}
+          <text x="${padL}" y="${h - 6}" font-size="8.5" fill="currentColor" opacity="0.55">${rows[0].date}</text>
+          <text x="${w - padR}" y="${h - 6}" font-size="8.5" text-anchor="end" fill="currentColor" opacity="0.55">${latest.date}</text>
+        </svg>
+      </div>`;
+  }
+
+  function renderSheet(kind) {
+    const body = document.getElementById('mpModalBody');
+    const titleEl = document.getElementById('mpModalTitle');
+    const subEl = document.getElementById('mpModalSub');
+    if (!body || !titleEl || !subEl) return;
+    if (kind === 'fng') renderFngSheet(body, titleEl, subEl);
+    else if (kind === 'funding') renderFundingSheet(body, titleEl, subEl);
+    else if (kind === 'oi') renderOiSheet(body, titleEl, subEl);
+    else if (kind === 'hashrate') renderHashrateSheet(body, titleEl, subEl);
+    else if (kind === 'etf') renderEtfSheet(body, titleEl, subEl);
+  }
+
+  function openSheet(kind) {
+    currentSheetKind = kind;
+    const sheet = document.getElementById('mpModalSheet');
+    const bd = document.getElementById('mpModalBackdrop');
+    if (!sheet || !bd) return;
+    renderSheet(kind);
+    bd.classList.add('is-open');
+    sheet.classList.add('is-open');
+    if (typeof syncBodyScrollLock === 'function') syncBodyScrollLock();
+    ensureMarketPulseLoaded(false);
+  }
+
+  function closeSheet() {
+    currentSheetKind = null;
+    const sheet = document.getElementById('mpModalSheet');
+    const bd = document.getElementById('mpModalBackdrop');
+    if (bd) bd.classList.remove('is-open');
+    if (sheet) sheet.classList.remove('is-open');
+    if (typeof syncBodyScrollLock === 'function') syncBodyScrollLock();
+  }
+
+  document.addEventListener('click', (e) => {
+    const openBtn = e.target.closest && e.target.closest('[data-mp-open]');
+    if (openBtn) {
+      openSheet(openBtn.getAttribute('data-mp-open'));
+      return;
+    }
+    if (e.target.id === 'mpModalBackdrop' || e.target.id === 'mpModalCloseBtn') {
+      closeSheet();
+      return;
+    }
+    const hrBtn = e.target.closest && e.target.closest('[data-hr-range]');
+    if (hrBtn) {
+      currentHrRange = Number(hrBtn.getAttribute('data-hr-range')) || 30;
+      renderSheet('hashrate');
+      return;
+    }
+    const etfBtn = e.target.closest && e.target.closest('[data-etf-filter]');
+    if (etfBtn) {
+      currentEtfFilter = etfBtn.getAttribute('data-etf-filter') || 'all';
+      renderSheet('etf');
+      return;
+    }
+  });
+})();
+</script>
 
 </body>
 </html>
