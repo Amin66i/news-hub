@@ -3677,7 +3677,7 @@
   <!-- Floating iOS Glass Bottom Tab Bar -->
   <nav aria-label="دسته‌بندی اخبار" class="bottom-nav-wrap fixed bottom-0 inset-x-0 z-30 px-3 pt-2 pointer-events-none">
     <div class="max-w-xl mx-auto pointer-events-auto">
-      <div id="bottomTabBar" class="glass-tabbar rounded-[24px] p-1 grid grid-cols-6 gap-0.5">
+      <div id="bottomTabBar" class="glass-tabbar rounded-[24px] p-1 grid grid-cols-5 gap-0.5">
         <span id="tabActivePill" class="tab-active-pill" aria-hidden="true"></span>
         <button type="button" data-tab="crypto" class="tab-btn ios-press min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-[18px] transition-all">
           <svg class="w-[18px] h-[18px] mb-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -3695,12 +3695,6 @@
           <span class="text-[8.5px] opacity-75 leading-tight mt-0.5 whitespace-nowrap ltr-inline" lang="en">Analysis</span>
         </button>
 
-        <button type="button" data-tab="social" class="tab-btn ios-press min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-[18px] transition-all">
-          <svg class="w-[18px] h-[18px] mb-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-          </svg>
-          <span class="text-[8.5px] sm:text-[9.5px] font-bold leading-tight whitespace-nowrap ltr-inline" lang="en">Social Media</span>
-        </button>
 
         <button type="button" data-tab="fundamental" class="tab-btn ios-press min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-[18px] transition-all">
           <svg class="w-[18px] h-[18px] mb-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -3922,19 +3916,31 @@
           </div>
 
 
-          <!-- 5) CARD: افزودن کانال تلگرام (Social Media) -->
+          <!-- 5) CARD: افزودن منبع اجتماعی (تلگرام + ایکس) -->
           <div id="socialChannelsCard" class="mf-set-card p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <div class="mf-title text-[13px] font-extrabold">افزودن کانال</div>
-                <div class="mf-sub text-[10px] font-medium mt-0.5">کانال‌های عمومی تلگرام برای تب <bdi dir="ltr">Social Media</bdi></div>
+                <div class="mf-title text-[13px] font-extrabold">افزودن منبع اجتماعی</div>
+                <div class="mf-sub text-[10px] font-medium mt-0.5">کانال عمومی تلگرام و اکانت ایکس در فید اصلی</div>
               </div>
-              <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full mf-pill-neutral shrink-0 whitespace-nowrap" dir="ltr">t.me/s/</span>
             </div>
-            <div class="flex items-center gap-1.5">
-              <input id="socialChannelInput" type="text" dir="ltr" autocomplete="off" placeholder="https://t.me/channel یا @username" class="flex-1 min-w-0 h-10 px-3 text-[12px]" />
-              <button id="addSocialChannelBtn" type="button" class="mf-btn-sunset ios-press h-10 px-3.5 rounded-xl text-[11.5px] font-extrabold shrink-0 whitespace-nowrap">افزودن</button>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="space-y-1">
+                <label for="socialChannelInput" class="mf-label text-[10.5px] font-bold px-0.5">افزودن کانال تلگرام</label>
+                <div class="flex items-center gap-1.5">
+                  <input id="socialChannelInput" type="text" dir="ltr" autocomplete="off" placeholder="t.me/channel یا @id" class="flex-1 min-w-0 h-10 px-3 text-[12px]" />
+                  <button id="addSocialChannelBtn" type="button" class="mf-btn-sunset ios-press h-10 px-3 rounded-xl text-[11.5px] font-extrabold shrink-0 whitespace-nowrap">افزودن</button>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <label for="socialXInput" class="mf-label text-[10.5px] font-bold px-0.5">افزودن اکانت ایکس</label>
+                <div class="flex items-center gap-1.5">
+                  <input id="socialXInput" type="text" dir="ltr" autocomplete="off" placeholder="x.com/handle یا @id" class="flex-1 min-w-0 h-10 px-3 text-[12px]" />
+                  <button id="addSocialXBtn" type="button" class="mf-btn-sunset ios-press h-10 px-3 rounded-xl text-[11.5px] font-extrabold shrink-0 whitespace-nowrap">افزودن</button>
+                </div>
+              </div>
             </div>
+            <div class="mf-sub text-[9.5px] px-0.5">اکانت‌های ایکس از طریق پل فید موجود (<bdi dir="ltr">fxtwitter</bdi>) دریافت می‌شوند.</div>
             <div id="socialChannelStatus" class="text-[10.5px] font-medium mf-sub px-0.5"></div>
           </div>
 
@@ -4121,20 +4127,21 @@
                 </div>
               </div>
 
-              <!-- شبکه‌های اجتماعی -->
+              <!-- از شبکه‌های اجتماعی -->
               <div class="space-y-1.5">
-                <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">شبکه‌های اجتماعی</div>
+                <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">از شبکه‌های اجتماعی</div>
                 <div id="socialRssGroupGrid" class="grid grid-cols-2 gap-2">
                   <button type="button" id="fetchTwitterAnalystsBtn" data-feed-key="twitter_all" class="rss-preset-btn ios-press col-span-2 w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
                       <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                       </svg>
-                      <span id="fetchTwitterAnalystsLabel" class="truncate">توییتر (۲۳ تحلیلگر)</span>
+                      <span id="fetchTwitterAnalystsLabel" class="truncate">ایکس</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <div id="socialTelegramPills" class="contents"></div>
+                  <div id="socialCustomXPills" class="contents"></div>
                 </div>
               </div>
             </div>
@@ -4452,7 +4459,7 @@
         },
         analysts: {
           title: 'تحلیلگران (Analysts)',
-          desc: '۲۳ تحلیلگر معتبر در حوزه‌های On-Chain، تکنیکال (TA) و اقتصاد کلان',
+          desc: 'تحلیلگران منتخب در حوزه‌های On-Chain، تکنیکال (TA) و اقتصاد کلان',
           accentGlow: 'rgba(56, 189, 248, 0.24)',
           dotClass: 'bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.85)]',
           activeTabClass: 'bg-sky-500/20 text-sky-300 border border-sky-400/30',
@@ -8466,14 +8473,11 @@
             if (state.onlyBookmarks) {
               if (!state.bookmarks.has(item.id)) return false;
             } else if (state.activeTab === 'crypto') {
-              // Strictly exclude all On-Chain / Glassnode / CryptoQuant items from Crypto tab
-              if (item.category !== 'crypto' || isOnchainItem(item)) return false;
-            } else if (state.activeTab === 'social') {
-              const _isTg = isTelegramPostItem(item);
-              const _isTw = isSocialTwitterItem(item);
-              if (item.category !== 'social' && !_isTg && !_isTw) return false;
-              if (state.activeFilter === 'Telegram' && !_isTg) return false;
-              if (state.activeFilter === 'X / Twitter' && !_isTw) return false;
+              // Home tab shows Crypto RSS + Telegram + X/Twitter posts together (On-Chain stays in Analysts)
+              const _isTg = typeof isTelegramPostItem === 'function' && isTelegramPostItem(item);
+              const _isTw = typeof isSocialTwitterItem === 'function' && isSocialTwitterItem(item);
+              const _isHomeSocial = item.category === 'social' || _isTg || _isTw;
+              if (!_isHomeSocial && (item.category !== 'crypto' || isOnchainItem(item))) return false;
             } else if (state.activeTab === 'analysts') {
               // Route all Analysts + all On-Chain / Glassnode / CryptoQuant items to Analysts tab
               if (item.category !== 'analysts' && !isOnchainItem(item)) return false;
@@ -8506,7 +8510,7 @@
               }
             }
 
-            if (state.activeFilter && state.activeFilter !== 'All' && !(state.activeTab === 'social' && (state.activeFilter === 'Telegram' || state.activeFilter === 'X / Twitter'))) {
+            if (state.activeFilter && state.activeFilter !== 'All') {
               const hay = `${item.tag || ''} ${item.source || ''} ${item.title || ''} ${item.summary || ''} ${item.analysis || ''}`;
               const hayLower = hay.toLowerCase();
               const fLower = state.activeFilter.toLowerCase();
@@ -9527,7 +9531,13 @@
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center justify-between gap-2 min-h-[24px]">
                     <div class="flex items-center gap-1.5 min-w-0">
-                      <div class="text-xs font-bold text-slate-200 truncate inline-flex items-center min-w-0 flex-1"><span class="${isTwitterSourceName(item.source, item) ? 'ltr-inline' : ''} truncate" ${isTwitterSourceName(item.source, item) ? 'lang="en"' : ''}>${isTwitterSourceName(item.source, item) ? escapeHtml(cleanSourceDisplayName(item.source || 'X')) : formatBidi(cleanSourceDisplayName(item.source || 'فید شخصی'))}</span></div>
+                      <div class="text-xs font-bold text-slate-200 truncate inline-flex items-center gap-1 min-w-0 flex-1"><span class="${isTwitterSourceName(item.source, item) ? 'ltr-inline' : ''} truncate" ${isTwitterSourceName(item.source, item) ? 'lang="en"' : ''}>${isTwitterSourceName(item.source, item) ? escapeHtml(cleanSourceDisplayName(item.source || 'X')) : formatBidi(cleanSourceDisplayName(item.source || 'فید شخصی'))}</span>${(() => {
+                        const _isTgBadge = typeof isTelegramPostItem === 'function' && isTelegramPostItem(item);
+                        const _isXBadge = !_isTgBadge && ((typeof isSocialTwitterItem === 'function' && isSocialTwitterItem(item)) || isTwitterSourceName(item.source, item));
+                        if (_isTgBadge) return '<svg class="w-3 h-3 shrink-0 opacity-65" viewBox="0 0 24 24" fill="currentColor" aria-label="Telegram"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>';
+                        if (_isXBadge) return '<svg class="w-3 h-3 shrink-0 opacity-65" viewBox="0 0 24 24" fill="currentColor" aria-label="X"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+                        return '';
+                      })()}</div>
                       ${cleanTopicTag ? `<span class="mf-tag-quiet mf-header-pill">${formatBidi(cleanTopicTag)}</span>` : ''}
                     </div>
                     ${hideBreakingPill ? '' : `<span class="mf-header-pill ${sentiment.cls}"><span class="${sentiment.dotCls || 'mf-sent-dot is-neutral'}" aria-hidden="true"></span><span>${sentiment.label}</span></span>`}
@@ -14398,14 +14408,22 @@ ${JSON.stringify(compactPayload)}`;
         let addedEntries = [];
         let failedCount = 0;
         let completedCount = 0;
-        const total = TWITTER_ANALYSTS_23.length;
+        const customXHandles = (typeof window.getActiveCustomXHandles === 'function') ? window.getActiveCustomXHandles() : [];
+        const baseHandleSet = new Set(TWITTER_ANALYSTS_23.map(a => a.handle.toLowerCase()));
+        const mergedTwitterList = [
+          ...TWITTER_ANALYSTS_23,
+          ...customXHandles
+            .filter(h => h && !baseHandleSet.has(h.toLowerCase()))
+            .map(h => ({ handle: h, label: `@${h}`, topic: 'Social' }))
+        ];
+        const total = mergedTwitterList.length;
         const BATCH_SIZE = 5;
 
         try {
-          if (!silent) setSearchRefreshStatus(true, `توییتر: ۰/${toPersianDigits(total)}...`);
+          if (!silent) setSearchRefreshStatus(true, `ایکس: ۰/${toPersianDigits(total)}...`);
 
           for (let start = 0; start < total; start += BATCH_SIZE) {
-            const batch = TWITTER_ANALYSTS_23.slice(start, start + BATCH_SIZE);
+            const batch = mergedTwitterList.slice(start, start + BATCH_SIZE);
             const batchNewCards = [];
 
             const settled = await Promise.allSettled(
@@ -14515,7 +14533,7 @@ ${JSON.stringify(compactPayload)}`;
         } finally {
           isRefreshingTwitter = false;
           if (fetchTwitterAnalystsBtn) fetchTwitterAnalystsBtn.disabled = false;
-          if (fetchTwitterAnalystsLabel) fetchTwitterAnalystsLabel.textContent = 'توییتر (۲۳ تحلیلگر)';
+          if (fetchTwitterAnalystsLabel) fetchTwitterAnalystsLabel.textContent = 'ایکس';
           if (!silent && !isRefreshingFeeds) setSearchRefreshStatus(false);
         }
       }
@@ -16261,6 +16279,15 @@ ${JSON.stringify(compactPayload)}`;
           handleAddSocialChannel();
           return;
         }
+        const remXBtn = e.target.closest('[data-remove-social-x]');
+        if (remXBtn) {
+          handleRemoveSocialX(remXBtn.getAttribute('data-remove-social-x'));
+          return;
+        }
+        if (e.target.id === 'addSocialXBtn') {
+          handleAddSocialX();
+          return;
+        }
         if (e.target.id === 'tgLightboxCloseBtn' || e.target.id === 'tgLightboxStage') {
           closeTgLightbox();
           return;
@@ -16300,7 +16327,163 @@ ${JSON.stringify(compactPayload)}`;
         }
       });
 
+
+      const STORAGE_KEY_SOCIAL_LOCAL_X = 'myfeed_social_local_x_v1';
+      const X_HANDLE_RE = /^[a-zA-Z0-9_]{1,15}$/;
+      let _cachedRemoteXHandles = [];
+
+      function normalizeXHandleClient(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return '';
+        let candidate = s;
+        if (/^https?:\/\//i.test(candidate)) {
+          try {
+            const u = new URL(candidate);
+            if (!/^(?:www\.|mobile\.)?(?:x\.com|twitter\.com)$/i.test(u.hostname)) return '';
+            const parts = u.pathname.replace(/^\/+/, '').split('/').filter(Boolean);
+            if (!parts.length) return '';
+            const blocked = new Set(['home', 'explore', 'search', 'notifications', 'messages', 'i', 'settings', 'intent', 'share']);
+            if (blocked.has(parts[0].toLowerCase())) return '';
+            candidate = parts[0];
+          } catch {
+            return '';
+          }
+        } else if (/^(?:www\.|mobile\.)?(?:x\.com|twitter\.com)\//i.test(candidate)) {
+          const parts = candidate.replace(/^(?:www\.|mobile\.)?(?:x\.com|twitter\.com)\//i, '').split(/[/?#]/).filter(Boolean);
+          candidate = parts[0] || '';
+        }
+        candidate = candidate.replace(/^@+/, '').split(/[/?#]/)[0].trim();
+        return X_HANDLE_RE.test(candidate) ? candidate : '';
+      }
+
+      function getLocalCustomXHandles() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_SOCIAL_LOCAL_X);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed.map(normalizeXHandleClient).filter(Boolean) : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveLocalCustomXHandles(list) {
+        try {
+          const clean = [...new Set((Array.isArray(list) ? list : []).map(normalizeXHandleClient).filter(Boolean))];
+          localStorage.setItem(STORAGE_KEY_SOCIAL_LOCAL_X, JSON.stringify(clean));
+        } catch {}
+      }
+
+      window.getActiveCustomXHandles = function () {
+        return [...new Set([..._cachedRemoteXHandles, ...getLocalCustomXHandles()])];
+      };
+
+      async function loadSocialXHandlesList() {
+        const _b = window.__myFeedSocialBridge;
+        const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev' };
+        let remoteList = [];
+        try {
+          const res = await fetch(`${wCfg.url}/api/x-accounts`, { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && Array.isArray(data.handles)) {
+              remoteList = data.handles.map(normalizeXHandleClient).filter(Boolean);
+            }
+          }
+        } catch {}
+        _cachedRemoteXHandles = remoteList;
+        const localOnly = getLocalCustomXHandles();
+        return { handles: [...new Set([...remoteList, ...localOnly])], localOnly };
+      }
+
+      async function renderSocialCustomXPills() {
+        const wrap = document.getElementById('socialCustomXPills');
+        if (!wrap) return;
+        const { handles, localOnly } = await loadSocialXHandlesList();
+        const localSet = new Set(localOnly.map(h => h.toLowerCase()));
+        wrap.innerHTML = handles.map(h => {
+          const isLocal = localSet.has(h.toLowerCase());
+          return `<div class="rss-preset-btn w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
+            <span class="inline-flex items-center gap-1.5 min-w-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" aria-hidden="true"></span>
+              <svg class="w-3 h-3 shrink-0 opacity-75" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              <span class="ltr-inline truncate" lang="en">@${h}</span>
+              ${isLocal ? '<span class="text-[9px] opacity-65 shrink-0">(محلی)</span>' : ''}
+            </span>
+            <button type="button" data-remove-social-x="${h}" class="ios-press opacity-75 hover:opacity-100 leading-none px-1 text-xs shrink-0" aria-label="حذف @${h}">×</button>
+          </div>`;
+        }).join('');
+      }
+
+      async function handleAddSocialX() {
+        const input = document.getElementById('socialXInput');
+        if (!input) return;
+        const handle = normalizeXHandleClient(input.value);
+        if (!handle) {
+          setSocialStatus('آدرس یا نام کاربری ایکس معتبر نیست (مثال: @handle یا https://x.com/handle).', true);
+          return;
+        }
+        const _b = window.__myFeedSocialBridge;
+        const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+        const headers = { 'Content-Type': 'application/json' };
+        if (wCfg.token) headers['x-myfeed-token'] = wCfg.token;
+        setSocialStatus(`در حال افزودن @${handle}...`);
+        try {
+          const res = await fetch(`${wCfg.url}/api/x-accounts`, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({ urlOrHandle: handle })
+          });
+          if (res.ok) {
+            setSocialStatus(`اکانت ایکس @${handle} در سرور (KV) ذخیره شد و از طریق پل فید دریافت می‌شود.`);
+            input.value = '';
+          } else if (res.status === 401 || res.status === 403) {
+            const localList = getLocalCustomXHandles();
+            if (!localList.some(x => x.toLowerCase() === handle.toLowerCase())) localList.push(handle);
+            saveLocalCustomXHandles(localList);
+            setSocialStatus(`رمز دسترسی تنظیم یا تایید نشد (${res.status})؛ اکانت @${handle} فقط روی این دستگاه ذخیره شد (محلی).`, true);
+            input.value = '';
+          } else {
+            const errData = await res.json().catch(() => ({}));
+            setSocialStatus(errData.error || `خطا در افزودن @${handle} (${res.status})`, true);
+            return;
+          }
+        } catch {
+          const localList = getLocalCustomXHandles();
+          if (!localList.some(x => x.toLowerCase() === handle.toLowerCase())) localList.push(handle);
+          saveLocalCustomXHandles(localList);
+          setSocialStatus(`اتصال به سرور برقرار نشد؛ اکانت @${handle} فقط روی این دستگاه ذخیره شد (محلی).`, true);
+          input.value = '';
+        }
+        await renderSocialCustomXPills();
+      }
+
+      async function handleRemoveSocialX(rawHandle) {
+        const handle = normalizeXHandleClient(rawHandle);
+        if (!handle) return;
+        const localList = getLocalCustomXHandles().filter(x => x.toLowerCase() !== handle.toLowerCase());
+        saveLocalCustomXHandles(localList);
+        const _b = window.__myFeedSocialBridge;
+        const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+        const headers = {};
+        if (wCfg.token) headers['x-myfeed-token'] = wCfg.token;
+        try {
+          const res = await fetch(`${wCfg.url}/api/x-accounts?handle=${encodeURIComponent(handle)}`, {
+            method: 'DELETE',
+            headers
+          });
+          if (res.ok) {
+            setSocialStatus(`اکانت ایکس @${handle} حذف شد.`);
+          } else if (res.status === 401 || res.status === 403) {
+            setSocialStatus(`اکانت @${handle} از لیست محلی حذف شد (حذف از سرور نیازمند رمز دسترسی است).`, true);
+          }
+        } catch {
+          setSocialStatus(`اکانت @${handle} از لیست محلی حذف شد.`);
+        }
+        await renderSocialCustomXPills();
+      }
+
       renderSocialChannelChips();
+      renderSocialCustomXPills();
     })();
   </script>
 
