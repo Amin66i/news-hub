@@ -852,10 +852,10 @@
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
       touch-action: pan-y;
-      background: rgba(18, 22, 34, 0.86);
-      backdrop-filter: blur(26px) saturate(140%);
-      -webkit-backdrop-filter: blur(26px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(20, 22, 28, 0.95);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.10);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
       transform-origin: top right;
       opacity: 0;
@@ -873,14 +873,14 @@
       transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.34, 1.32, 0.64, 1), visibility 0s linear 0s;
     }
     html[data-theme="light"] .source-popover {
-      background: rgba(255, 255, 255, 0.90);
-      border-color: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.95);
+      border-color: rgba(15, 23, 42, 0.08);
       box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.98);
     }
     html.is-android .source-popover {
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
-      background: #141926 !important;
+      background: #14161C !important;
     }
     html.is-android[data-theme="light"] .source-popover {
       background: #FFFFFF !important;
@@ -2839,7 +2839,7 @@
       z-index: 0;
     }
     html[data-theme="light"] #manageDrawer .mf-slide-thumb {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.95);
       border: 1px solid rgba(15, 23, 42, 0.06);
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff;
     }
@@ -3567,7 +3567,7 @@
       color: #0f172a;
     }
     html[data-theme="light"] .mf-notif-item.is-unread {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.95);
       border: 1px solid rgba(15, 23, 42, 0.10);
       box-shadow:
         0 10px 26px rgba(15, 23, 42, 0.07),
@@ -4164,31 +4164,56 @@
     }
     html.is-android .mp-stat-card { background: #1c202a !important; }
     html.is-android[data-theme="light"] .mp-stat-card { background: #ffffff !important; }
+    .mp-seg-track {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .mp-seg-track::-webkit-scrollbar { display: none; }
+    html[data-theme="light"] .mp-seg-track {
+      background: rgba(15, 23, 42, 0.055);
+      border-color: rgba(15, 23, 42, 0.06);
+    }
     .mp-chip-btn {
-      padding: 5px 12px;
-      border-radius: 9999px;
-      font-size: 11px;
+      flex: 1 0 auto;
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 10.5px;
       font-weight: 700;
-      border: 1px solid rgba(255,255,255,0.12);
-      background: rgba(255,255,255,0.05);
+      border: 1px solid transparent;
+      background: transparent;
       color: inherit;
-      opacity: 0.78;
-      transition: all 0.14s ease;
+      opacity: 0.72;
+      white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease, opacity 0.14s ease, box-shadow 0.14s ease;
     }
     .mp-chip-btn.is-active {
       opacity: 1;
-      background: rgba(245, 158, 11, 0.22);
-      border-color: rgba(245, 158, 11, 0.45);
-      color: #fbbf24;
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
     }
     html[data-theme="light"] .mp-chip-btn {
-      border-color: rgba(15,23,42,0.10);
-      background: rgba(255,255,255,0.72);
+      color: #475569;
+      background: transparent;
     }
     html[data-theme="light"] .mp-chip-btn.is-active {
-      background: rgba(245, 158, 11, 0.16);
-      border-color: rgba(217, 119, 6, 0.42);
-      color: #b45309;
+      background: #FFFFFF;
+      border-color: rgba(15, 23, 42, 0.06);
+      color: #0F172A;
+      box-shadow: 0 2px 7px rgba(15, 23, 42, 0.08);
+    }
+    html.is-android .mp-seg-track,
+    html.is-android .mp-chip-btn.is-active {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
     }
     .mp-chart-wrap {
       border-radius: 18px;
@@ -4452,10 +4477,10 @@
       transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
     }
     html[data-theme="light"] .mp-gauge-card {
-      border-color: rgba(15,23,42,0.065);
-      border-top-color: rgba(255,255,255,0.82);
-      background: linear-gradient(180deg, rgba(255,255,255,0.78) 0%, rgba(252,249,244,0.66) 100%);
-      box-shadow: 0 5px 16px rgba(15,23,42,0.05), inset 0 1px 0 rgba(255,255,255,0.88);
+      border-color: rgba(15,23,42,0.055);
+      border-top-color: rgba(255,255,255,0.92);
+      background: linear-gradient(180deg, rgba(255,255,255,0.84) 0%, rgba(255,253,249,0.78) 100%);
+      box-shadow: 0 5px 16px rgba(15,23,42,0.045), inset 0 1px 0 rgba(255,255,255,0.94);
       color: #18181B;
     }
 
@@ -4495,10 +4520,10 @@
     }
     .mp-metric-row:active { transform: scale(0.985); }
     html[data-theme="light"] .mp-metric-row {
-      border-color: rgba(15,23,42,0.06);
-      border-top-color: rgba(255,255,255,0.80);
-      background: linear-gradient(180deg, rgba(255,255,255,0.78) 0%, rgba(252,249,244,0.64) 100%);
-      box-shadow: 0 4px 14px rgba(15,23,42,0.045), inset 0 1px 0 rgba(255,255,255,0.85);
+      border-color: rgba(15,23,42,0.055);
+      border-top-color: rgba(255,255,255,0.92);
+      background: linear-gradient(180deg, rgba(255,255,255,0.84) 0%, rgba(255,253,249,0.78) 100%);
+      box-shadow: 0 4px 14px rgba(15,23,42,0.04), inset 0 1px 0 rgba(255,255,255,0.92);
       color: #18181B;
     }
 
@@ -4538,9 +4563,14 @@
       border-radius: 16px !important;
     }
 
+    /* Seamless sticky header — zero hard seam line underneath filter strip */
+    .glass-header {
+      border-bottom: none !important;
+      box-shadow: none !important;
+    }
+
     /* Gentle glassier iOS main theme (preserving Golden Sunset Glow & Warm Obsidian Sunset!) */
     html:not(.is-android) .glass-card,
-    html:not(.is-android) .glass-header,
     html:not(.is-android) .glass-search,
     html:not(.is-android) .glass-refresh-btn,
     html:not(.is-android) .glass-tabbar,
@@ -4549,13 +4579,11 @@
       -webkit-backdrop-filter: blur(23px) saturate(1.35);
     }
     html:not(.is-android)[data-theme="light"] .glass-card,
-    html:not(.is-android)[data-theme="light"] .glass-header,
     html:not(.is-android)[data-theme="light"] .glass-tabbar {
       border-top-color: rgba(255,255,255,0.72);
       box-shadow: 0 8px 24px rgba(15,23,42,0.055), inset 0 1px 0 rgba(255,255,255,0.70);
     }
     html:not(.is-android)[data-theme="dark"] .glass-card,
-    html:not(.is-android)[data-theme="dark"] .glass-header,
     html:not(.is-android)[data-theme="dark"] .glass-tabbar {
       border-top-color: rgba(255,255,255,0.14);
       box-shadow: 0 8px 24px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.11);
@@ -10377,7 +10405,7 @@ function normalizePersianGlossaryTerms(rawText) {
         if (!cleanName && !cleanUrl) return;
         const list = loadCustomRssSources();
         const idx = list.findIndex(x => (cleanUrl && normalizeRssUrl(x.url) === cleanUrl) || (!cleanUrl && x.name && x.name.toLowerCase() === cleanName.toLowerCase()));
-        const entry = { name: cleanName, url: cleanUrl, category: cleanCat };
+        const entry = { name: cleanName, url: cleanUrl, category: cleanCat, targetTab: cleanCat };
         if (idx >= 0) list[idx] = entry;
         else list.push(entry);
         safeSetStorage(STORAGE_KEY_CUSTOM_RSS_SOURCES, list);
@@ -10483,7 +10511,15 @@ function normalizePersianGlossaryTerms(rawText) {
           addSite('Cryptoquant');
         }
         (Array.isArray(customSourcesList) ? customSourcesList : []).forEach(cs => {
-          if (cs && cs.name && (!cs.category || cs.category === tab)) addSite(cs.name);
+          if (!cs) return;
+          const csTab = String(cs.targetTab || cs.category || 'crypto').trim().toLowerCase() || 'crypto';
+          if (csTab !== tab) return;
+          const csName = String(cs.name || '').trim() || (cs.url && typeof cleanWebsiteBrandName === 'function' ? cleanWebsiteBrandName('', cs.url) : '');
+          if (!csName) return;
+          const k = csName.toLowerCase();
+          if (seen.has(k)) return;
+          seen.add(k);
+          sites.push(csName);
         });
         return sites;
       }
@@ -16453,7 +16489,7 @@ ${JSON.stringify(compactPayload)}`;
       function mergeServerRssSourcesIntoLocal(serverSources, replace = false) {
         if (!Array.isArray(serverSources)) return false;
         const map = new Map();
-        if (!replace) {
+        if (!replace || serverSources.length === 0) {
           const localList = loadCustomRssSources();
           localList.forEach(item => {
             if (!item || !item.url) return;
@@ -17874,17 +17910,18 @@ ${JSON.stringify(compactPayload)}`;
       const PTR_THRESHOLD = 56;
       const getCurrentTopScroll = () => Math.max(
         window.scrollY || 0,
-        document.documentElement.scrollTop || 0,
+        (document.documentElement && document.documentElement.scrollTop) || 0,
+        (document.body && document.body.scrollTop) || 0,
         (document.scrollingElement && document.scrollingElement.scrollTop) || 0
       );
 
       function isPtrBlockedTarget(target) {
         if (!target || !target.closest) return false;
-        return Boolean(target.closest('.source-popover, #mpModalSheet, #manageModal, .wl-chart-sheet, #toast, .overflow-x-auto, .overflow-y-auto, .no-scrollbar, input, textarea, select, [contenteditable="true"]'));
+        return Boolean(target.closest('#manageDrawer.is-open, #manageModal.open, #mpModalSheet.is-open, #notifCenterSheet.is-open, .source-popover.is-open, .wl-chart-sheet.is-open, input, textarea, select, [contenteditable="true"]'));
       }
 
       document.addEventListener('touchstart', (e) => {
-        if (isRefreshingFeeds || manageModal.classList.contains('open') || document.body.classList.contains('sheet-open')) {
+        if (isRefreshingFeeds || (manageModal && manageModal.classList.contains('open')) || document.body.classList.contains('sheet-open')) {
           ptrActive = false;
           return;
         }
@@ -17892,7 +17929,7 @@ ${JSON.stringify(compactPayload)}`;
           ptrActive = false;
           return;
         }
-        if (getCurrentTopScroll() <= 2 && e.touches.length === 1) {
+        if (getCurrentTopScroll() <= 4 && e.touches.length === 1) {
           ptrStartX = e.touches[0].clientX;
           ptrStartY = e.touches[0].clientY;
           ptrPullDist = 0;
@@ -17903,7 +17940,7 @@ ${JSON.stringify(compactPayload)}`;
       }, { passive: true });
 
       document.addEventListener('touchmove', (e) => {
-        if (!ptrActive || isRefreshingFeeds || manageModal.classList.contains('open') || document.body.classList.contains('sheet-open')) return;
+        if (!ptrActive || isRefreshingFeeds || (manageModal && manageModal.classList.contains('open')) || document.body.classList.contains('sheet-open')) return;
         if (getCurrentTopScroll() > 4) {
           ptrActive = false;
           setTopRefreshIndicator('hide');
@@ -17919,7 +17956,7 @@ ${JSON.stringify(compactPayload)}`;
           ptrPullDist = 0;
           return;
         }
-        if (dy > 16 && Math.abs(dy) > Math.abs(dx) * 1.5 && getCurrentTopScroll() === 0) {
+        if (dy >= 12 && Math.abs(dy) > Math.abs(dx) && getCurrentTopScroll() <= 4) {
           ptrPullDist = Math.min(104, dy * 0.58);
           if (typeof setTopRefreshIndicator === 'function') {
             setTopRefreshIndicator(ptrPullDist >= PTR_THRESHOLD ? 'release' : 'pull', ptrPullDist);
@@ -19420,13 +19457,13 @@ ${JSON.stringify(compactPayload)}`;
     const bw = Math.max(3, slot * 0.58);
     const bars = recent.map((r, i) => {
       const v = Number(r.total) || 0;
-      const bh = Math.max(2, (Math.abs(v) / maxAbs) * 14);
+      const bh = Math.max(2.5, (Math.abs(v) / maxAbs) * 19);
       const x = 2 + i * slot + (slot - bw) / 2;
-      const y = v >= 0 ? 17 - bh : 17;
-      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${v >= 0 ? '#059669' : '#DC2626'}"/>`;
+      const y = v >= 0 ? 22 - bh : 22;
+      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="1.8" fill="${v >= 0 ? '#059669' : '#DC2626'}"/>`;
     }).join('');
-    return `<svg viewBox="0 0 112 34" class="w-[100px] h-[34px] shrink-0" dir="ltr">
-      <line x1="2" y1="17" x2="110" y2="17" stroke="currentColor" stroke-opacity="0.2" stroke-width="1"/>
+    return `<svg viewBox="0 0 128 44" class="w-[122px] h-[44px] shrink-0" dir="ltr">
+      <line x1="2" y1="22" x2="126" y2="22" stroke="currentColor" stroke-opacity="0.22" stroke-width="1"/>
       ${bars}
     </svg>`;
   }
@@ -19550,14 +19587,6 @@ ${JSON.stringify(compactPayload)}`;
          </div>`
       : (pulseAttempted ? '<span class="text-[10px] font-semibold opacity-55 shrink-0">در دسترس نیست</span>' : '<span class="mp-shimmer shrink-0" aria-label="در حال بارگذاری"></span>');
 
-    // Row 4: Slim Metric Row — BTC Dominance (real value only, NO fake sparkline/change%)
-    const dom = pulseCache && pulseCache.dominance;
-    const domRightHtml = dom && Number.isFinite(dom.btcDominance)
-      ? `<div class="flex flex-col items-end leading-tight shrink-0" dir="ltr">
-          <span class="text-[12.5px] font-black tabular-nums">${dom.btcDominance.toFixed(1)}%</span>
-         </div>`
-      : (pulseAttempted ? '<span class="text-[10px] font-semibold opacity-55 shrink-0">در دسترس نیست</span>' : '<span class="mp-shimmer shrink-0" aria-label="در حال بارگذاری"></span>');
-
     // Compact Network Fees strip (BTC / ETH)
     const feeLine = extractCleanFeeLine(feesValHtml);
     const btcFeeInner = feeLine
@@ -19582,14 +19611,15 @@ ${JSON.stringify(compactPayload)}`;
     const etfRightHtml = etfLatest
       ? `<div class="min-w-0 flex-1">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="text-[11px] font-bold" dir="ltr">ETF Trackers</span>
+            <span class="text-[12px] font-bold" dir="ltr">ETF Trackers</span>
             <span class="inline-flex items-center gap-1 text-[9.5px] font-semibold opacity-75" dir="ltr"><span class="w-1.5 h-1.5 rounded-full" style="background:#F7931A"></span>BTC</span>
             <span class="inline-flex items-center gap-1 text-[9.5px] font-semibold opacity-75" dir="ltr"><span class="w-1.5 h-1.5 rounded-full" style="background:#2563EB"></span>ETH</span>
           </div>
-          <div class="flex items-baseline gap-1.5 mt-0.5" dir="ltr">
-            <span class="text-[13.5px] font-black tabular-nums ${(Number(etfLatest.total) || 0) === 0 ? 'text-slate-400' : ((Number(etfLatest.total) || 0) > 0 ? 'text-emerald-600' : 'text-red-600')}">${fmtEtfM(Number(etfLatest.total) || 0, true)}</span>
+          <div class="flex items-baseline gap-1.5 mt-1" dir="ltr">
+            <span class="text-[16px] font-black tabular-nums ${(Number(etfLatest.total) || 0) === 0 ? 'text-slate-400' : ((Number(etfLatest.total) || 0) > 0 ? 'text-emerald-600' : 'text-red-600')}">${fmtEtfM(Number(etfLatest.total) || 0, true)}</span>
             <span class="text-[9.5px] opacity-60">Daily Total</span>
           </div>
+          ${etfLatest.date ? `<div class="text-[9px] opacity-55 mt-0.5 leading-none" dir="ltr">${etfLatest.date}</div>` : ''}
          </div>
          ${buildMiniEtfBars()}`
       : `<div class="min-w-0 flex-1 flex items-center justify-between gap-2">
@@ -19649,7 +19679,12 @@ ${JSON.stringify(compactPayload)}`;
           </button>
         </div>
 
-        <!-- Row 2-4: 3 Slim Full-Width Liquid-Glass Metric Rows -->
+        <!-- Row 2: Elevated ETF Trackers Card (right below the 2 gauges) -->
+        <button type="button" class="mp-etf-strip py-2.5 px-3" style="border-radius:17px;" data-mp-open="etf">
+          ${etfRightHtml}
+        </button>
+
+        <!-- Row 3-4: Slim Full-Width Liquid-Glass Metric Rows -->
         <button type="button" class="mp-metric-row" data-mp-open="oi">
           <div class="flex items-center gap-2 min-w-0 flex-1">
             <span class="mp-metric-icon" aria-hidden="true">
@@ -19678,20 +19713,7 @@ ${JSON.stringify(compactPayload)}`;
           ${hrRightHtml}
         </button>
 
-        <div class="mp-metric-row">
-          <div class="flex items-center gap-2 min-w-0 flex-1">
-            <span class="mp-metric-icon" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
-            </span>
-            <div class="flex flex-col min-w-0 text-right leading-tight">
-              <span class="text-[11.5px] font-bold truncate">دامیننس BTC</span>
-              <span class="text-[9px] opacity-55 truncate">سهم از کل مارکت‌کپ کریپتو</span>
-            </div>
-          </div>
-          ${domRightHtml}
-        </div>
-
-        <!-- Compact Network Fees Strip -->
+        <!-- Row 5: Compact Network Fees Strip -->
         <div class="mp-slim-pill mp-slim-pill-compact">
           <span class="mp-slim-label text-[10.5px] whitespace-nowrap">کارمزد شبکه</span>
           <div class="flex items-center gap-3 shrink-0" dir="ltr">
@@ -19707,11 +19729,6 @@ ${JSON.stringify(compactPayload)}`;
             </span>
           </div>
         </div>
-
-        <!-- Compact ETF Trackers Strip -->
-        <button type="button" class="mp-etf-strip mp-etf-strip-compact" data-mp-open="etf">
-          ${etfRightHtml}
-        </button>
       </div>`;
   }
   window.renderMarketPulseInlineHtml = renderMarketPulseInlineHtml;
@@ -19876,6 +19893,7 @@ ${JSON.stringify(compactPayload)}`;
     const col = fgVal !== null ? fngColor(fgVal) : '#64748B';
     const cx = 140, cy = 132, r = 104;
     const arcPath = `M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`;
+    const semiLen = Math.PI * r;
     const frac = fgVal !== null ? fgVal / 100 : 0.5;
     const tipA = Math.PI * (1 - frac);
     const tipX = cx + r * Math.cos(tipA);
@@ -19911,18 +19929,10 @@ ${JSON.stringify(compactPayload)}`;
         <div class="flex flex-col items-center pt-1">
           <div class="relative w-full max-w-[290px]" style="aspect-ratio: 280 / 150;">
             <svg viewBox="0 0 280 150" class="w-full h-full block" dir="ltr">
-              <defs>
-                <linearGradient id="mpFngGradMod" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#DC2626"/>
-                  <stop offset="25%" stop-color="#EA580C"/>
-                  <stop offset="50%" stop-color="#D97706"/>
-                  <stop offset="75%" stop-color="#16A34A"/>
-                  <stop offset="100%" stop-color="#059669"/>
-                </linearGradient>
-              </defs>
-              <path d="${arcPath}" fill="none" stroke="url(#mpFngGradMod)" stroke-width="14" stroke-linecap="round"/>
-              ${fgVal !== null ? `<circle class="mp-beacon-halo" cx="${tipX.toFixed(2)}" cy="${tipY.toFixed(2)}" r="8"/>
-              <circle class="mp-beacon-core" cx="${tipX.toFixed(2)}" cy="${tipY.toFixed(2)}" r="6.5"/>` : ''}
+              <path class="mp-gauge-track" d="${arcPath}" fill="none" stroke-width="14" stroke-linecap="round"/>
+              ${fgVal !== null ? `<path class="mp-arc-anim" d="${arcPath}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${semiLen.toFixed(2)}" stroke-dashoffset="${(semiLen * (1 - (fgVal / 100))).toFixed(2)}"/>
+              <circle cx="${tipX.toFixed(2)}" cy="${tipY.toFixed(2)}" r="10.5" fill="${col}" opacity="0.22"/>
+              <circle cx="${tipX.toFixed(2)}" cy="${tipY.toFixed(2)}" r="6.4" fill="${col}" stroke="#FFFFFF" stroke-width="2.2"/>` : ''}
             </svg>
             <div class="absolute inset-0 flex flex-col items-center justify-end pb-3 pointer-events-none">
               ${fgVal !== null ? `<div class="mp-gauge-hero text-[46px]" dir="ltr">${fgVal}</div>` : (pulseAttempted ? '<span class="text-xs font-bold opacity-55 mb-2">در دسترس نیست</span>' : '<span class="mp-shimmer mb-2"></span>')}
@@ -19963,8 +19973,8 @@ ${JSON.stringify(compactPayload)}`;
       <div class="mp-chart-wrap space-y-2">
         <div class="flex items-center justify-between gap-2 px-1">
           <div class="text-[10.5px] font-bold opacity-70">روند تاریخی</div>
-          <div class="flex items-center gap-1" dir="ltr">
-            ${[7, 30, 90, 365].map(d => `<button type="button" class="mp-chip-btn px-2 py-0.5 text-[9.5px] ${currentFngRange === d ? 'is-active' : ''}" data-fng-range="${d}">${d === 365 ? '1Y' : d + 'D'}</button>`).join('')}
+          <div class="mp-seg-track" style="padding:2px;" dir="ltr">
+            ${[7, 30, 90, 365].map(d => `<button type="button" class="mp-chip-btn px-2.5 py-0.5 text-[9.5px] ${currentFngRange === d ? 'is-active' : ''}" data-fng-range="${d}">${d === 365 ? '1Y' : d + 'D'}</button>`).join('')}
           </div>
         </div>
         ${hasHist ? buildAreaSvg(pts, col, v => Math.round(v), 128) : '<div class="text-center text-[11px] opacity-60 py-6">داده‌های تاریخی از سرور در دسترس نیست.</div>'}
@@ -20003,16 +20013,18 @@ ${JSON.stringify(compactPayload)}`;
             </defs>
             <path d="${arcPath}" fill="none" stroke="url(#mpFundGradMod)" stroke-width="14" stroke-linecap="round"/>
             <line x1="${cx}" y1="${cy - r - 9}" x2="${cx}" y2="${cy - r + 9}" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>
-            <text x="26" y="148" font-size="9.5" fill="currentColor" opacity="0.58">فشار شورت</text>
             <text x="140" y="18" font-size="9.5" text-anchor="middle" fill="currentColor" opacity="0.58">0%</text>
-            <text x="254" y="148" font-size="9.5" text-anchor="end" fill="currentColor" opacity="0.58">داغی لانگ</text>
             ${fuVal !== null ? `<circle class="mp-beacon-halo" cx="${tipX.toFixed(2)}" cy="${tipY.toFixed(2)}" r="8"/>
             <circle class="mp-beacon-core" cx="${tipX.toFixed(2)}" cy="${tipY.toFixed(2)}" r="6.5"/>` : ''}
           </svg>
-          <div class="absolute inset-0 flex flex-col items-center justify-end pb-5 pointer-events-none">
+          <div class="absolute inset-0 flex flex-col items-center justify-end pb-3 pointer-events-none">
             ${fuVal !== null ? `<div class="mp-gauge-hero text-[30px]" dir="ltr">${sign}${fuVal.toFixed(4)}%</div>` : (pulseAttempted ? '<span class="text-xs font-bold opacity-55 mb-2">در دسترس نیست</span>' : '<span class="mp-shimmer mb-2"></span>')}
             <div class="text-xs font-bold mt-1" style="color:${col}">${statusText}</div>
           </div>
+        </div>
+        <div class="w-full max-w-[290px] flex items-center justify-between px-4 mt-1 text-[10.5px] font-semibold opacity-65" dir="ltr">
+          <span>فشار شورت</span>
+          <span>داغی لانگ</span>
         </div>
       </div>
 
@@ -20170,10 +20182,10 @@ ${JSON.stringify(compactPayload)}`;
     const maxNeg = rawMin * 1.08;
     const span = (maxPos - maxNeg) || 1;
 
-    const w = 368, h = 218;
-    const padL = 54;
-    const padR = showCum ? 46 : 14;
-    const padT = 14, padB = 30;
+    const w = 384, h = 222;
+    const padL = 62;
+    const padR = showCum ? 54 : 24;
+    const padT = 14, padB = 34;
     const plotW = w - padL - padR;
     const plotH = h - padT - padB;
     const yOf = (val) => padT + ((maxPos - val) / span) * plotH;
@@ -20347,17 +20359,16 @@ ${JSON.stringify(compactPayload)}`;
         }).join('')}
       </div>
 
-      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <button type="button" class="mp-chip-btn ${currentEtfFilter === 'all' ? 'is-active' : ''}" data-etf-filter="all">همه</button>
-        ${assets.map(a => `<button type="button" class="mp-chip-btn inline-flex items-center gap-1.5 ${currentEtfFilter === a ? 'is-active' : ''}" data-etf-filter="${a}" dir="ltr"><span class="w-2 h-2 rounded-full shrink-0" style="background:${colors[a] || '#64748b'}"></span>${tickers[a] || a.toUpperCase()}</button>`).join('')}
-      </div>
-
-      <div class="flex items-center justify-between gap-2 flex-wrap">
-        <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+      <div class="space-y-1.5">
+        <div class="mp-seg-track">
+          <button type="button" class="mp-chip-btn ${currentEtfFilter === 'all' ? 'is-active' : ''}" data-etf-filter="all">همه</button>
+          ${assets.map(a => `<button type="button" class="mp-chip-btn inline-flex items-center justify-center gap-1 ${currentEtfFilter === a ? 'is-active' : ''}" data-etf-filter="${a}" dir="ltr"><span class="w-2 h-2 rounded-full shrink-0" style="background:${colors[a] || '#64748b'}"></span>${tickers[a] || a.toUpperCase()}</button>`).join('')}
+        </div>
+        <div class="mp-seg-track">
           ${rangePills.map(p => `<button type="button" class="mp-chip-btn ${currentEtfRange === p.k ? 'is-active' : ''}" data-etf-range="${p.k}">${p.lbl}</button>`).join('')}
         </div>
-        <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
-          ${overlayPills.map(o => `<button type="button" class="mp-chip-btn inline-flex items-center gap-1 ${currentEtfOverlay === o.k ? 'is-active' : ''}" data-etf-overlay="${o.k}" dir="ltr">${o.dot ? `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${o.dot}"></span>` : ''}${o.lbl}</button>`).join('')}
+        <div class="mp-seg-track">
+          ${overlayPills.map(o => `<button type="button" class="mp-chip-btn inline-flex items-center justify-center gap-1 ${currentEtfOverlay === o.k ? 'is-active' : ''}" data-etf-overlay="${o.k}" dir="ltr">${o.dot ? `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${o.dot}"></span>` : ''}${o.lbl}</button>`).join('')}
         </div>
       </div>
 
