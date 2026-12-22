@@ -3448,13 +3448,13 @@
       position: absolute;
       top: -4px;
       right: -4px;
-      min-width: 14px;
-      height: 14px;
-      padding: 0 3px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
       border-radius: 9999px;
       background: #f8fafc;
       color: #0f172a;
-      font-size: 8px;
+      font-size: 9.5px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -3527,6 +3527,64 @@
     html.is-android[data-theme="light"] .mf-notif-item.is-unread {
       border-color: rgba(15, 23, 42, 0.18) !important;
     }
+    /* Compact destination tab selector (خبر / تحلیل) */
+    .mf-dest-toggle {
+      display: inline-grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 2px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      gap: 2px;
+    }
+    html[data-theme="light"] .mf-dest-toggle {
+      background: rgba(15, 23, 42, 0.05);
+      border-color: rgba(15, 23, 42, 0.10);
+    }
+    .mf-dest-opt {
+      padding: 2px 9px;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #94a3b8;
+      background: transparent;
+      border: none;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .mf-dest-opt.is-active {
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
+    }
+    html[data-theme="light"] .mf-dest-opt {
+      color: #64748b;
+    }
+    html[data-theme="light"] .mf-dest-opt.is-active {
+      background: #1a1a20;
+      color: #ffffff;
+      box-shadow: none;
+    }
+    html.is-android .mf-dest-toggle {
+      background: #1c222e !important;
+      border-color: rgba(255, 255, 255, 0.12) !important;
+      box-shadow: none !important;
+    }
+    html.is-android[data-theme="light"] .mf-dest-toggle {
+      background: #e2e8f0 !important;
+      border-color: rgba(15, 23, 42, 0.10) !important;
+    }
+    html.is-android .mf-dest-opt.is-active {
+      background: #f8fafc !important;
+      color: #0f172a !important;
+      box-shadow: none !important;
+    }
+    html.is-android[data-theme="light"] .mf-dest-opt.is-active {
+      background: #1a1a20 !important;
+      color: #ffffff !important;
+      box-shadow: none !important;
+    }
+
   </style>
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
@@ -3926,15 +3984,27 @@
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div class="space-y-1">
-                <label for="socialChannelInput" class="mf-label text-[10.5px] font-bold px-0.5">افزودن کانال تلگرام</label>
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2 px-0.5">
+                  <label for="socialChannelInput" class="mf-label text-[10.5px] font-bold">افزودن کانال تلگرام</label>
+                  <div id="tgTargetTabToggle" class="mf-dest-toggle" role="group" aria-label="تب مقصد تلگرام" data-target-tab="crypto">
+                    <button type="button" class="mf-dest-opt is-active" data-dest-value="crypto">خبر</button>
+                    <button type="button" class="mf-dest-opt" data-dest-value="analysts">تحلیل</button>
+                  </div>
+                </div>
                 <div class="flex items-center gap-1.5">
                   <input id="socialChannelInput" type="text" dir="ltr" autocomplete="off" placeholder="t.me/channel یا @id" class="flex-1 min-w-0 h-10 px-3 text-[12px]" />
                   <button id="addSocialChannelBtn" type="button" class="mf-btn-sunset ios-press h-10 px-3 rounded-xl text-[11.5px] font-extrabold shrink-0 whitespace-nowrap">افزودن</button>
                 </div>
               </div>
-              <div class="space-y-1">
-                <label for="socialXInput" class="mf-label text-[10.5px] font-bold px-0.5">افزودن اکانت ایکس</label>
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2 px-0.5">
+                  <label for="socialXInput" class="mf-label text-[10.5px] font-bold">افزودن اکانت ایکس</label>
+                  <div id="xTargetTabToggle" class="mf-dest-toggle" role="group" aria-label="تب مقصد ایکس" data-target-tab="crypto">
+                    <button type="button" class="mf-dest-opt is-active" data-dest-value="crypto">خبر</button>
+                    <button type="button" class="mf-dest-opt" data-dest-value="analysts">تحلیل</button>
+                  </div>
+                </div>
                 <div class="flex items-center gap-1.5">
                   <input id="socialXInput" type="text" dir="ltr" autocomplete="off" placeholder="x.com/handle یا @id" class="flex-1 min-w-0 h-10 px-3 text-[12px]" />
                   <button id="addSocialXBtn" type="button" class="mf-btn-sunset ios-press h-10 px-3 rounded-xl text-[11.5px] font-extrabold shrink-0 whitespace-nowrap">افزودن</button>
@@ -8477,11 +8547,12 @@
               // Home tab shows Crypto RSS + Telegram + X/Twitter posts together (On-Chain stays in Analysts)
               const _isTg = typeof isTelegramPostItem === 'function' && isTelegramPostItem(item);
               const _isTw = typeof isSocialTwitterItem === 'function' && isSocialTwitterItem(item);
-              const _isHomeSocial = item.category === 'social' || _isTg || _isTw;
-              if (!_isHomeSocial && (item.category !== 'crypto' || isOnchainItem(item))) return false;
+              const _isAssignedAnalysts = item.targetTab === 'analysts' || item.category === 'analysts';
+              const _isHomeSocial = (item.category === 'social' || _isTg || _isTw) && !_isAssignedAnalysts;
+              if (!_isHomeSocial && (item.category !== 'crypto' || isOnchainItem(item) || _isAssignedAnalysts)) return false;
             } else if (state.activeTab === 'analysts') {
               // Route all Analysts + all On-Chain / Glassnode / CryptoQuant items to Analysts tab
-              if (item.category !== 'analysts' && !isOnchainItem(item)) return false;
+              if (item.category !== 'analysts' && item.targetTab !== 'analysts' && !isOnchainItem(item)) return false;
               if (_filterAnalystNoiseEnabled && !isOnchainItem(item) && isAnalystPostOffTopic(item)) {
                 _lastFilteredNoiseCount++;
                 if (!_showFilteredAnalystNoise) return false;
@@ -14414,8 +14485,13 @@ ${JSON.stringify(compactPayload)}`;
         const mergedTwitterList = [
           ...TWITTER_ANALYSTS_23,
           ...customXHandles
-            .filter(h => h && !baseHandleSet.has(h.toLowerCase()))
-            .map(h => ({ handle: h, label: `@${h}`, topic: 'Social' }))
+            .filter(entry => entry && entry.handle && !baseHandleSet.has(entry.handle.toLowerCase()))
+            .map(entry => ({
+              handle: entry.handle,
+              label: `@${entry.handle}`,
+              topic: entry.targetTab === 'analysts' ? 'Analysis' : 'Social',
+              targetTab: entry.targetTab === 'analysts' ? 'analysts' : 'crypto'
+            }))
         ];
         const total = mergedTwitterList.length;
         const BATCH_SIZE = 5;
@@ -16021,11 +16097,27 @@ ${JSON.stringify(compactPayload)}`;
       }
       window.shouldDropTelegramAsDuplicate = shouldDropTelegramAsDuplicate;
 
+      function normalizeTargetTabClient(raw) {
+        return String(raw || '').trim().toLowerCase() === 'analysts' ? 'analysts' : 'crypto';
+      }
+
+      function normalizeTgEntryClient(entry) {
+        if (typeof entry === 'string') {
+          const c = normalizeTelegramChannelClient(entry);
+          return c ? { channel: c, targetTab: 'crypto' } : null;
+        }
+        if (entry && typeof entry === 'object') {
+          const c = normalizeTelegramChannelClient(entry.channel || entry.username || entry.url || '');
+          return c ? { channel: c, targetTab: normalizeTargetTabClient(entry.targetTab) } : null;
+        }
+        return null;
+      }
+
       function getLocalCustomChannels() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY_SOCIAL_LOCAL_CHANNELS);
           const parsed = raw ? JSON.parse(raw) : [];
-          return Array.isArray(parsed) ? parsed.map(normalizeTelegramChannelClient).filter(Boolean) : [];
+          return Array.isArray(parsed) ? parsed.map(normalizeTgEntryClient).filter(Boolean) : [];
         } catch {
           return [];
         }
@@ -16033,26 +16125,42 @@ ${JSON.stringify(compactPayload)}`;
 
       function saveLocalCustomChannels(list) {
         try {
-          const clean = [...new Set((Array.isArray(list) ? list : []).map(normalizeTelegramChannelClient).filter(Boolean))];
-          localStorage.setItem(STORAGE_KEY_SOCIAL_LOCAL_CHANNELS, JSON.stringify(clean));
+          const out = [];
+          const seen = new Set();
+          (Array.isArray(list) ? list : []).forEach(it => {
+            const norm = normalizeTgEntryClient(it);
+            if (norm && !seen.has(norm.channel.toLowerCase())) {
+              seen.add(norm.channel.toLowerCase());
+              out.push(norm);
+            }
+          });
+          localStorage.setItem(STORAGE_KEY_SOCIAL_LOCAL_CHANNELS, JSON.stringify(out));
         } catch {}
       }
 
       async function loadSocialChannelsList() {
         const _b = window.__myFeedSocialBridge; const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev' };
-        let remoteList = [];
+        let remoteItems = [];
         try {
           const res = await fetch(`${wCfg.url}/api/social-channels`, { cache: 'no-store' });
           if (res.ok) {
             const data = await res.json();
-            if (data && Array.isArray(data.channels)) {
-              remoteList = data.channels.map(normalizeTelegramChannelClient).filter(Boolean);
-            }
+            const rawArr = (data && Array.isArray(data.items)) ? data.items : ((data && Array.isArray(data.channels)) ? data.channels : []);
+            remoteItems = rawArr.map(normalizeTgEntryClient).filter(Boolean);
           }
         } catch {}
-        const localOnly = getLocalCustomChannels();
-        const merged = [...new Set([...(remoteList.length ? remoteList : DEFAULT_TG_CHANNELS), ...localOnly])];
-        return { channels: merged, remote: remoteList.length ? remoteList : [...DEFAULT_TG_CHANNELS], localOnly };
+        const localItems = getLocalCustomChannels();
+        const baseItems = remoteItems.length ? remoteItems : DEFAULT_TG_CHANNELS.map(c => ({ channel: c, targetTab: 'crypto' }));
+        const map = new Map();
+        baseItems.forEach(it => map.set(it.channel.toLowerCase(), it));
+        localItems.forEach(it => map.set(it.channel.toLowerCase(), it));
+        const mergedItems = Array.from(map.values());
+        return {
+          channels: mergedItems.map(x => x.channel),
+          items: mergedItems,
+          targetTabMap: Object.fromEntries(mergedItems.map(x => [x.channel.toLowerCase(), x.targetTab])),
+          localOnly: localItems.map(x => x.channel)
+        };
       }
 
       async function renderSocialChannelChips() {
@@ -16090,24 +16198,27 @@ ${JSON.stringify(compactPayload)}`;
           setSocialStatus('آدرس یا نام کاربری تلگرام معتبر نیست (مثال: @DecryptNews یا https://t.me/glassnode).', true);
           return;
         }
+        const tgToggle = document.getElementById('tgTargetTabToggle');
+        const targetTab = normalizeTargetTabClient(tgToggle ? tgToggle.getAttribute('data-target-tab') : 'crypto');
+        const destLabel = targetTab === 'analysts' ? 'تحلیل' : 'خبر';
         const _b = window.__myFeedSocialBridge; const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
         const headers = { 'Content-Type': 'application/json' };
         if (wCfg.token) headers['x-myfeed-token'] = wCfg.token;
-        setSocialStatus(`در حال افزودن @${ch}...`);
+        setSocialStatus(`در حال افزودن @${ch} (${destLabel})...`);
         try {
           const res = await fetch(`${wCfg.url}/api/social-channels`, {
             method: 'POST',
             headers,
-            body: JSON.stringify({ urlOrUsername: ch })
+            body: JSON.stringify({ urlOrUsername: ch, targetTab })
           });
           if (res.ok) {
-            setSocialStatus(`کانال @${ch} در سرور (KV) ذخیره شد و برای همه دستگاه‌ها فعال است.`);
+            setSocialStatus(`کانال @${ch} در تب «${destLabel}» و سرور (KV) ذخیره شد.`);
             input.value = '';
           } else if (res.status === 401 || res.status === 403) {
-            const localList = getLocalCustomChannels();
-            if (!localList.some(x => x.toLowerCase() === ch.toLowerCase())) localList.push(ch);
+            const localList = getLocalCustomChannels().filter(x => x.channel.toLowerCase() !== ch.toLowerCase());
+            localList.push({ channel: ch, targetTab });
             saveLocalCustomChannels(localList);
-            setSocialStatus(`رمز دسترسی تنظیم یا تایید نشد (${res.status})؛ کانال @${ch} فقط روی این دستگاه ذخیره شد (محلی).`, true);
+            setSocialStatus(`رمز دسترسی تنظیم یا تایید نشد (${res.status})؛ کانال @${ch} (${destLabel}) فقط محلی ذخیره شد.`, true);
             input.value = '';
           } else {
             const errData = await res.json().catch(() => ({}));
@@ -16115,10 +16226,10 @@ ${JSON.stringify(compactPayload)}`;
             return;
           }
         } catch {
-          const localList = getLocalCustomChannels();
-          if (!localList.some(x => x.toLowerCase() === ch.toLowerCase())) localList.push(ch);
+          const localList = getLocalCustomChannels().filter(x => x.channel.toLowerCase() !== ch.toLowerCase());
+          localList.push({ channel: ch, targetTab });
           saveLocalCustomChannels(localList);
-          setSocialStatus(`اتصال به سرور برقرار نشد؛ کانال @${ch} فقط روی این دستگاه ذخیره شد (محلی).`, true);
+          setSocialStatus(`اتصال به سرور برقرار نشد؛ کانال @${ch} (${destLabel}) فقط محلی ذخیره شد.`, true);
           input.value = '';
         }
         await renderSocialChannelChips();
@@ -16128,7 +16239,7 @@ ${JSON.stringify(compactPayload)}`;
       async function handleRemoveSocialChannel(ch) {
         const clean = normalizeTelegramChannelClient(ch);
         if (!clean) return;
-        const localList = getLocalCustomChannels().filter(x => x.toLowerCase() !== clean.toLowerCase());
+        const localList = getLocalCustomChannels().filter(x => x.channel.toLowerCase() !== clean.toLowerCase());
         saveLocalCustomChannels(localList);
         const _b = window.__myFeedSocialBridge; const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
         const headers = {};
@@ -16152,7 +16263,7 @@ ${JSON.stringify(compactPayload)}`;
       async function fetchTelegramSocialPosts() {
         const _b = window.__myFeedSocialBridge; const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev' };
         if (!wCfg.url) return { added: 0, addedCards: [] };
-        const { channels } = await loadSocialChannelsList();
+        const { channels, targetTabMap } = await loadSocialChannelsList();
         if (!channels.length) return { added: 0, addedCards: [] };
 
         const chunks = [];
@@ -16182,9 +16293,11 @@ ${JSON.stringify(compactPayload)}`;
           const firstLine = (text.split(/\n+/).find(Boolean) || `@${p.channel}`).slice(0, 140);
           const restText = text.length > firstLine.length ? text.slice(firstLine.length).trim() : text;
           const pubIso = p.publishedAt || new Date().toISOString();
+          const _tgDest = (targetTabMap && targetTabMap[String(p.channel || '').toLowerCase()]) === 'analysts' ? 'analysts' : 'crypto';
           const card = {
             id: String(p.id),
-            category: 'social',
+            category: _tgDest === 'analysts' ? 'analysts' : 'social',
+            targetTab: _tgDest,
             sourceType: 'telegram',
             tag: 'Telegram • انگلیسی',
             sentiment: 'neutral',
@@ -16289,6 +16402,18 @@ ${JSON.stringify(compactPayload)}`;
           handleAddSocialX();
           return;
         }
+        const destOpt = e.target.closest('.mf-dest-opt');
+        if (destOpt) {
+          const group = destOpt.closest('.mf-dest-toggle');
+          if (group) {
+            const val = destOpt.getAttribute('data-dest-value') === 'analysts' ? 'analysts' : 'crypto';
+            group.setAttribute('data-target-tab', val);
+            group.querySelectorAll('.mf-dest-opt').forEach(btn => {
+              btn.classList.toggle('is-active', btn === destOpt);
+            });
+          }
+          return;
+        }
         if (e.target.id === 'tgLightboxCloseBtn' || e.target.id === 'tgLightboxStage') {
           closeTgLightbox();
           return;
@@ -16357,11 +16482,23 @@ ${JSON.stringify(compactPayload)}`;
         return X_HANDLE_RE.test(candidate) ? candidate : '';
       }
 
+      function normalizeXEntryClient(entry) {
+        if (typeof entry === 'string') {
+          const h = normalizeXHandleClient(entry);
+          return h ? { handle: h, targetTab: 'crypto' } : null;
+        }
+        if (entry && typeof entry === 'object') {
+          const h = normalizeXHandleClient(entry.handle || entry.username || entry.url || '');
+          return h ? { handle: h, targetTab: normalizeTargetTabClient(entry.targetTab) } : null;
+        }
+        return null;
+      }
+
       function getLocalCustomXHandles() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY_SOCIAL_LOCAL_X);
           const parsed = raw ? JSON.parse(raw) : [];
-          return Array.isArray(parsed) ? parsed.map(normalizeXHandleClient).filter(Boolean) : [];
+          return Array.isArray(parsed) ? parsed.map(normalizeXEntryClient).filter(Boolean) : [];
         } catch {
           return [];
         }
@@ -16369,13 +16506,24 @@ ${JSON.stringify(compactPayload)}`;
 
       function saveLocalCustomXHandles(list) {
         try {
-          const clean = [...new Set((Array.isArray(list) ? list : []).map(normalizeXHandleClient).filter(Boolean))];
-          localStorage.setItem(STORAGE_KEY_SOCIAL_LOCAL_X, JSON.stringify(clean));
+          const out = [];
+          const seen = new Set();
+          (Array.isArray(list) ? list : []).forEach(it => {
+            const norm = normalizeXEntryClient(it);
+            if (norm && !seen.has(norm.handle.toLowerCase())) {
+              seen.add(norm.handle.toLowerCase());
+              out.push(norm);
+            }
+          });
+          localStorage.setItem(STORAGE_KEY_SOCIAL_LOCAL_X, JSON.stringify(out));
         } catch {}
       }
 
       window.getActiveCustomXHandles = function () {
-        return [...new Set([..._cachedRemoteXHandles, ...getLocalCustomXHandles()])];
+        const map = new Map();
+        _cachedRemoteXHandles.forEach(it => { const n = normalizeXEntryClient(it); if (n) map.set(n.handle.toLowerCase(), n); });
+        getLocalCustomXHandles().forEach(it => map.set(it.handle.toLowerCase(), it));
+        return Array.from(map.values());
       };
 
       async function loadSocialXHandlesList() {
@@ -16386,22 +16534,25 @@ ${JSON.stringify(compactPayload)}`;
           const res = await fetch(`${wCfg.url}/api/x-accounts`, { cache: 'no-store' });
           if (res.ok) {
             const data = await res.json();
-            if (data && Array.isArray(data.handles)) {
-              remoteList = data.handles.map(normalizeXHandleClient).filter(Boolean);
-            }
+            const rawArr = (data && Array.isArray(data.accounts)) ? data.accounts : ((data && Array.isArray(data.handles)) ? data.handles : []);
+            remoteList = rawArr.map(normalizeXEntryClient).filter(Boolean);
           }
         } catch {}
         _cachedRemoteXHandles = remoteList;
-        const localOnly = getLocalCustomXHandles();
-        return { handles: [...new Set([...remoteList, ...localOnly])], localOnly };
+        const localItems = getLocalCustomXHandles();
+        const map = new Map();
+        remoteList.forEach(it => map.set(it.handle.toLowerCase(), it));
+        localItems.forEach(it => map.set(it.handle.toLowerCase(), it));
+        return { accounts: Array.from(map.values()), localOnly: localItems.map(x => x.handle) };
       }
 
       async function renderSocialCustomXPills() {
         const wrap = document.getElementById('socialCustomXPills');
         if (!wrap) return;
-        const { handles, localOnly } = await loadSocialXHandlesList();
+        const { accounts, localOnly } = await loadSocialXHandlesList();
         const localSet = new Set(localOnly.map(h => h.toLowerCase()));
-        wrap.innerHTML = handles.map(h => {
+        wrap.innerHTML = accounts.map(acc => {
+          const h = acc.handle;
           const isLocal = localSet.has(h.toLowerCase());
           return `<div class="rss-preset-btn w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
             <span class="inline-flex items-center gap-1.5 min-w-0">
@@ -16423,25 +16574,28 @@ ${JSON.stringify(compactPayload)}`;
           setSocialStatus('آدرس یا نام کاربری ایکس معتبر نیست (مثال: @handle یا https://x.com/handle).', true);
           return;
         }
+        const xToggle = document.getElementById('xTargetTabToggle');
+        const targetTab = normalizeTargetTabClient(xToggle ? xToggle.getAttribute('data-target-tab') : 'crypto');
+        const destLabel = targetTab === 'analysts' ? 'تحلیل' : 'خبر';
         const _b = window.__myFeedSocialBridge;
         const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
         const headers = { 'Content-Type': 'application/json' };
         if (wCfg.token) headers['x-myfeed-token'] = wCfg.token;
-        setSocialStatus(`در حال افزودن @${handle}...`);
+        setSocialStatus(`در حال افزودن @${handle} (${destLabel})...`);
         try {
           const res = await fetch(`${wCfg.url}/api/x-accounts`, {
             method: 'POST',
             headers,
-            body: JSON.stringify({ urlOrHandle: handle })
+            body: JSON.stringify({ handleOrUrl: handle, targetTab })
           });
           if (res.ok) {
-            setSocialStatus(`اکانت ایکس @${handle} در سرور (KV) ذخیره شد و از طریق پل فید دریافت می‌شود.`);
+            setSocialStatus(`اکانت ایکس @${handle} در تب «${destLabel}» و سرور (KV) ذخیره شد.`);
             input.value = '';
           } else if (res.status === 401 || res.status === 403) {
-            const localList = getLocalCustomXHandles();
-            if (!localList.some(x => x.toLowerCase() === handle.toLowerCase())) localList.push(handle);
+            const localList = getLocalCustomXHandles().filter(x => x.handle.toLowerCase() !== handle.toLowerCase());
+            localList.push({ handle, targetTab });
             saveLocalCustomXHandles(localList);
-            setSocialStatus(`رمز دسترسی تنظیم یا تایید نشد (${res.status})؛ اکانت @${handle} فقط روی این دستگاه ذخیره شد (محلی).`, true);
+            setSocialStatus(`رمز دسترسی تنظیم یا تایید نشد (${res.status})؛ اکانت @${handle} (${destLabel}) فقط محلی ذخیره شد.`, true);
             input.value = '';
           } else {
             const errData = await res.json().catch(() => ({}));
@@ -16449,10 +16603,10 @@ ${JSON.stringify(compactPayload)}`;
             return;
           }
         } catch {
-          const localList = getLocalCustomXHandles();
-          if (!localList.some(x => x.toLowerCase() === handle.toLowerCase())) localList.push(handle);
+          const localList = getLocalCustomXHandles().filter(x => x.handle.toLowerCase() !== handle.toLowerCase());
+          localList.push({ handle, targetTab });
           saveLocalCustomXHandles(localList);
-          setSocialStatus(`اتصال به سرور برقرار نشد؛ اکانت @${handle} فقط روی این دستگاه ذخیره شد (محلی).`, true);
+          setSocialStatus(`اتصال به سرور برقرار نشد؛ اکانت @${handle} (${destLabel}) فقط محلی ذخیره شد.`, true);
           input.value = '';
         }
         await renderSocialCustomXPills();
@@ -16461,7 +16615,7 @@ ${JSON.stringify(compactPayload)}`;
       async function handleRemoveSocialX(rawHandle) {
         const handle = normalizeXHandleClient(rawHandle);
         if (!handle) return;
-        const localList = getLocalCustomXHandles().filter(x => x.toLowerCase() !== handle.toLowerCase());
+        const localList = getLocalCustomXHandles().filter(x => x.handle.toLowerCase() !== handle.toLowerCase());
         saveLocalCustomXHandles(localList);
         const _b = window.__myFeedSocialBridge;
         const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
