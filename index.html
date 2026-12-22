@@ -9512,7 +9512,7 @@
             .replace(/\s*[•·|\-]\s*(انگلیسی|ترجمه\s*سریع|ترجمه\s*AI|تحلیل\s*AI|English)\s*$/i, '')
             .replace(/^(انگلیسی|ترجمه\s*سریع|ترجمه\s*AI|تحلیل\s*AI)$/i, '')
             .trim();
-          const cleanTopicTag = /^breaking(\s+news)?$/i.test(_rawTopic) ? '' : _rawTopic;
+          const cleanTopicTag = /^(breaking(\s+news)?|telegram|twitter|x|x\s*\/\s*twitter|توییتر|تلگرام|social(\s+media)?)$/i.test(_rawTopic) ? '' : _rawTopic;
           const onchainChipsHtml = detectOnchainChipsForItem(item, 2).map(oc => `<button type="button" data-action="open-glossary" data-glossary-key="${oc.key}" class="ios-press mf-tag-quiet px-2 py-0.5 rounded-full text-[9.5px] font-semibold inline-flex items-center gap-1"><span class="ltr-inline onchain-term-link" lang="en">${escapeHtml(oc.chipLabel)}</span></button>`).join('');
           const isLiveCard = Boolean(item.isSupabase || isUuid(item.id));
           const hasExtraChips = Boolean(onchainChipsHtml || isLiveCard || item.isPinned || state.onlyBookmarks);
