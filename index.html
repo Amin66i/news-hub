@@ -874,6 +874,104 @@
       border-color: rgba(255, 255, 255, 0.95);
       box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.98);
     }
+    html.is-android .source-popover {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: #141926 !important;
+    }
+    html.is-android[data-theme="light"] .source-popover {
+      background: #FFFFFF !important;
+    }
+    .mf-native-select-hidden {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+      pointer-events: none !important;
+      opacity: 0 !important;
+    }
+    .mf-dd-wrap {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      width: 100%;
+    }
+    .mf-dd-wrap.is-compact {
+      display: inline-flex;
+      width: auto;
+    }
+    .mf-dd-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #F8FAFC;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      text-align: right;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    html[data-theme="light"] .mf-dd-trigger {
+      color: #0F172A;
+      background: rgba(255, 255, 255, 0.85);
+      border-color: rgba(15, 23, 42, 0.10);
+    }
+    html.is-android .mf-dd-trigger {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: #1E293B;
+    }
+    html.is-android[data-theme="light"] .mf-dd-trigger {
+      background: #FFFFFF;
+    }
+    .mf-dd-wrap.is-compact .mf-dd-trigger {
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 9999px;
+      font-size: 10px;
+      gap: 5px;
+      width: auto;
+    }
+    .mf-dd-popover {
+      z-index: 120;
+      min-width: 100%;
+      max-width: min(290px, calc(100vw - 28px));
+      padding: 6px;
+    }
+    .mf-dd-popover.is-dropup {
+      top: auto;
+      bottom: calc(100% + 6px);
+      transform-origin: bottom right;
+      transform: scale(0.95) translate3d(0, 6px, 0);
+    }
+    .mf-dd-popover.is-dropup.is-open {
+      transform: scale(1) translate3d(0, 0, 0);
+    }
+    .mf-dd-opt {
+      width: 100%;
+      text-align: right;
+      padding: 7px 10px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
     .sheet-drawer.is-dragging,
     .glossary-sheet.is-dragging {
       transition: none !important;
@@ -1384,18 +1482,25 @@
       flex-shrink: 0;
       animation: mfBreakingPulse 1.35s ease-in-out infinite;
     }
+    @keyframes mfBreakingBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.28; transform: scale(0.84); }
+    }
     .mf-breaking-dot {
       display: inline-block;
-      width: 5px;
-      height: 5px;
-      min-width: 5px;
-      min-height: 5px;
+      width: 6px;
+      height: 6px;
+      min-width: 6px;
+      min-height: 6px;
       aspect-ratio: 1 / 1;
       border-radius: 9999px;
       flex-shrink: 0;
-      background-color: #E11D48;
-      box-shadow: 0 0 5px rgba(225, 29, 72, 0.45);
-      animation: mfBreakingPulse 2.2s ease-in-out infinite;
+      background-color: #DC2626;
+      will-change: transform, opacity;
+      animation: mfBreakingBlink 1.15s ease-in-out infinite;
+    }
+    .mf-breaking-dot.is-active-pill {
+      background-color: #FFFFFF;
     }
 
     .mf-globe-glass {
@@ -3667,6 +3772,105 @@
     .mf-expand-btn:disabled { opacity: 0.55; cursor: default; }
     html[data-theme="light"] .mf-expand-btn { color: #0284C7; }
     html.is-android .mf-expand-btn { transition: none !important; }
+    .mf-src-seg {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.10);
+      flex-shrink: 0;
+    }
+    html[data-theme="light"] .mf-src-seg {
+      background: rgba(15,23,42,0.06);
+      border-color: rgba(15,23,42,0.08);
+    }
+    html.is-android .mf-src-seg {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: #1E293B;
+    }
+    html.is-android[data-theme="light"] .mf-src-seg {
+      background: #E2E8F0;
+    }
+    .mf-src-seg-btn {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #94A3B8;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .mf-src-seg-btn.is-active {
+      background: rgba(255,255,255,0.18);
+      color: #FFFFFF;
+    }
+    html[data-theme="light"] .mf-src-seg-btn { color: #64748B; }
+    html[data-theme="light"] .mf-src-seg-btn.is-active {
+      background: #FFFFFF;
+      color: #0F172A;
+      box-shadow: 0 1px 4px rgba(15,23,42,0.08);
+    }
+    .mf-src-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+    html[data-theme="light"] .mf-src-row {
+      background: rgba(255,255,255,0.82);
+      border-color: rgba(15,23,42,0.06);
+    }
+    html.is-android .mf-src-row {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: #1E293B;
+    }
+    html.is-android[data-theme="light"] .mf-src-row {
+      background: #FFFFFF;
+    }
+    .mf-src-del-btn {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #FB7185;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: rgba(225,29,72,0.10);
+      border: 1px solid rgba(225,29,72,0.22);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mf-src-confirm-btn {
+      font-size: 10px;
+      font-weight: 800;
+      color: #FFFFFF;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: #DC2626;
+      border: 1px solid #DC2626;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mf-src-cancel-btn {
+      font-size: 10px;
+      font-weight: 700;
+      color: #94A3B8;
+      padding: 3px 7px;
+      border-radius: 8px;
+      background: rgba(148,163,184,0.14);
+      border: 1px solid rgba(148,163,184,0.22);
+      cursor: pointer;
+      white-space: nowrap;
+    }
 
     html[data-theme="light"] .mp-slim-pill {
       border-color: rgba(15,23,42,0.07);
@@ -4068,7 +4272,8 @@
       </div>
 
       <!-- Single Sleek Filter Row: Source Popover + Liquid Glass Refresh -->
-      <div class="mt-2 flex items-center justify-between gap-2 relative">
+      <div class="mt-2 flex items-center justify-between gap-1.5 relative">
+        <div class="flex items-center gap-1.5 min-w-0 flex-nowrap">
         <div id="sourceFilterRowWrap" class="hidden relative shrink-0">
           <button id="sourceMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" class="ios-press mf-filter-pill h-7 px-2.5 rounded-full text-[10.5px] font-bold inline-flex items-center gap-1 whitespace-nowrap">
             <span id="sourceMenuDot" class="hidden w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0"></span>
@@ -4088,15 +4293,14 @@
             </div>
           </div>
         </div>
-        <div class="flex-1 min-w-0 flex items-center justify-center gap-1.5 overflow-hidden">
-          <button id="unreadToggleBtn" type="button" aria-pressed="false" class="ios-press mf-filter-pill h-7 px-2.5 rounded-full text-[10px] font-bold inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-            <span id="unreadToggleDot" class="hidden w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0"></span>
-            <span>دیده‌نشده</span>
-          </button>
-          <button id="breakingToggleBtn" type="button" aria-pressed="false" class="ios-press mf-filter-pill h-7 px-2.5 rounded-full text-[10px] font-bold inline-flex items-center gap-1 whitespace-nowrap shrink-0">
-            <span id="breakingToggleDot" class="w-1.5 h-1.5 rounded-full bg-rose-400 shrink-0" aria-hidden="true"></span>
-            <span>خبر فوری</span>
-          </button>
+        <button id="breakingToggleBtn" type="button" aria-pressed="false" class="ios-press mf-filter-pill h-7 px-2.5 rounded-full text-[10px] font-bold inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+          <span id="breakingToggleDot" class="mf-breaking-dot" aria-hidden="true"></span>
+          <span>خبر فوری</span>
+        </button>
+        <button id="unreadToggleBtn" type="button" aria-pressed="false" class="ios-press mf-filter-pill h-7 px-2.5 rounded-full text-[10px] font-bold inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+          <span id="unreadToggleDot" class="hidden w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0"></span>
+          <span>دیده‌نشده</span>
+        </button>
         </div>
         <div id="quickFilterRow" class="hidden" aria-hidden="true"></div>
         <button id="manualRefreshBtn" type="button" aria-label="بروزرسانی فیدهای زنده" title="بروزرسانی فیدهای زنده" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-sky-300 shrink-0">
@@ -4364,47 +4568,37 @@
           <div id="socialChannelsCard" class="mf-set-card p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <div class="mf-title text-[13px] font-extrabold">افزودن منبع خبری <span class="text-[10.5px] font-medium opacity-60">(فقط ادمین)</span></div>
+                <div class="mf-title text-[13px] font-extrabold truncate">افزودن منبع خبری <span class="text-[10px] font-medium opacity-60">(فقط ادمین)</span></div>
+              </div>
+              <div class="mf-src-seg" role="tablist" aria-label="مدیریت منابع">
+                <button id="srcCardTabAdd" type="button" role="tab" aria-selected="true" class="mf-src-seg-btn is-active">افزودن</button>
+                <button id="srcCardTabList" type="button" role="tab" aria-selected="false" class="mf-src-seg-btn">منابع من</button>
               </div>
             </div>
-            <div class="space-y-3">
-              <!-- 1) افزودن وبسایت خبری -->
-              <div class="space-y-1.5">
-                <label for="rssUrlInput" class="block mf-label text-[10.5px] font-bold px-0.5">افزودن وبسایت خبری</label>
-                <div class="flex items-center gap-1.5">
-                  <input id="rssUrlInput" type="url" dir="ltr" placeholder="https://example.com/feed.xml" class="flex-1 min-w-0 h-10 px-3 text-[12px]" />
-                  <button id="fetchRssBtn" type="button" class="mf-btn-sunset ios-press h-10 px-3 rounded-xl text-[11.5px] font-extrabold shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-1.5">
-                    <span id="fetchRssSpinner" class="hidden w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
-                    <span id="fetchRssBtnText">دریافت فید زنده</span>
-                  </button>
-                </div>
+            <div id="srcCardAddPane" class="space-y-2.5">
+              <div class="space-y-1">
+                <input id="unifiedSourceInput" type="text" dir="ltr" autocomplete="off" placeholder="لینک وبسایت/RSS، کانال تلگرام یا اکانت X" class="w-full h-10 px-3 text-[12px]" />
+                <div id="unifiedSourceHint" class="text-[10.5px] font-semibold px-0.5 min-h-[14px] text-slate-400"></div>
               </div>
-              <!-- 2) افزودن کانال تلگرام -->
-              <div class="space-y-1.5">
-                <label for="socialChannelInput" class="block mf-label text-[10.5px] font-bold px-0.5">افزودن کانال تلگرام</label>
-                <div class="flex items-center gap-1.5">
-                  <input id="socialChannelInput" type="text" dir="ltr" autocomplete="off" placeholder="t.me/channel یا @id" class="flex-1 min-w-0 h-10 px-3 text-[12px]" />
-                  <button id="addSocialChannelBtn" type="button" class="mf-btn-sunset ios-press h-10 px-3 rounded-xl text-[11.5px] font-extrabold shrink-0 whitespace-nowrap">افزودن</button>
-                </div>
-              </div>
-              <!-- 3) افزودن اکانت X -->
-              <div class="space-y-1.5">
-                <label for="socialXInput" class="block mf-label text-[10.5px] font-bold px-0.5">افزودن اکانت <bdi dir="ltr">X</bdi></label>
-                <div class="flex items-center gap-1.5">
-                  <input id="socialXInput" type="text" dir="ltr" autocomplete="off" placeholder="x.com/handle یا @id" class="flex-1 min-w-0 h-10 px-3 text-[12px]" />
-                  <button id="addSocialXBtn" type="button" class="mf-btn-sunset ios-press h-10 px-3 rounded-xl text-[11.5px] font-extrabold shrink-0 whitespace-nowrap">افزودن</button>
-                </div>
-              </div>
-              <!-- Shared Destination Dropdown -->
-              <div class="mf-set-divider pt-2.5 space-y-1.5">
-                <label for="rssTargetCategory" class="block mf-label text-[10.5px] font-bold px-0.5">مقصد ذخیره برای همه موارد بالا</label>
-                <select id="rssTargetCategory" class="w-full h-10 px-3 text-xs">
+              <div class="flex items-center gap-2">
+                <select id="rssTargetCategory" aria-label="مقصد ذخیره" class="flex-1 min-w-0 h-10 px-3 text-xs">
                   <option value="crypto">ذخیره در کریپتو</option>
                   <option value="analysts">ذخیره در تحلیل</option>
                   <option value="fundamental">ذخیره در فاندامنتال</option>
                   <option value="ai">ذخیره در فناوری و AI</option>
                 </select>
+                <button id="unifiedSourceAddBtn" type="button" class="mf-btn-sunset ios-press h-10 px-4 rounded-xl text-[11.5px] font-extrabold shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-1.5">
+                  <span id="unifiedSourceSpinner" class="hidden w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+                  <span id="unifiedSourceAddText">افزودن</span>
+                </button>
               </div>
+            </div>
+            <div id="srcCardListPane" class="hidden space-y-2">
+              <div id="managedSourceUndoBar" class="hidden flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-amber-500/15 border border-amber-400/30 text-[10.5px] font-bold">
+                <span id="managedSourceUndoText" class="truncate"></span>
+                <button id="managedSourceUndoBtn" type="button" class="shrink-0 text-sky-400 font-extrabold underline cursor-pointer">بازگردانی</button>
+              </div>
+              <div id="managedSourcesList" class="space-y-1.5 max-h-60 overflow-y-auto no-scrollbar"></div>
             </div>
             <div id="rssStatusBox" class="hidden p-3 rounded-xl text-[11px] leading-relaxed border"></div>
             <div id="socialChannelStatus" class="text-[10.5px] font-medium mf-sub px-0.5"></div>
@@ -9493,6 +9687,7 @@ function normalizePersianGlossaryTerms(rawText) {
       function setSingleSourceStatus(sourceName, text, tone = 'neutral') {
         if (!sourceName) return;
         singleSourceStatusMap[sourceName.toLowerCase()] = { text, tone };
+        if (typeof scheduleViewportTranslateScan === 'function') scheduleViewportTranslateScan(320);
         renderSourceFilters();
         const _unreadBtn = document.getElementById('unreadToggleBtn');
         const _unreadDot = document.getElementById('unreadToggleDot');
@@ -9523,8 +9718,7 @@ function normalizePersianGlossaryTerms(rawText) {
             });
           }
         }
-        if (_brkDot) _brkDot.classList.toggle('bg-white', !!state.onlyBreaking);
-        if (_brkDot) _brkDot.classList.toggle('bg-rose-400', !state.onlyBreaking);
+        if (_brkDot) _brkDot.classList.toggle('is-active-pill', !!state.onlyBreaking);
       }
 
       function renderSourceFilters() {
@@ -10202,7 +10396,9 @@ function normalizePersianGlossaryTerms(rawText) {
             ? (_isStrictBreak ? 'important' : 'neutral')
             : item.sentiment;
           const sentiment = SENTIMENT_META[_effectiveSentKey] || SENTIMENT_META.neutral;
-          const hideBreakingPill = _effectiveSentKey === 'important' && (state.activeTab === 'analysts' || item.category === 'analysts');
+          const _isAiCard = state.activeTab === 'ai' || item.category === 'ai';
+          const _hideAiSentiment = _isAiCard && _effectiveSentKey !== 'important';
+          const hideBreakingPill = _hideAiSentiment || (_effectiveSentKey === 'important' && (state.activeTab === 'analysts' || item.category === 'analysts'));
           const hasMetrics = Array.isArray(item.metrics) && item.metrics.length > 0;
           const hasPoints = Array.isArray(item.keyPoints) && item.keyPoints.length > 0;
           const catLabelMap = { analysts: 'تحلیلگران', social: 'Social Media', crypto: 'کریپتو', fundamental: 'فاندامنتال', ai: 'هوش مصنوعی' };
@@ -13921,6 +14117,8 @@ Summary: ${srcSummary}`;
       }
 
       let _isBatchTranslating = false;
+      let _isBatchTranslatingSince = 0;
+      let _autoTrBackoffInFlightSince = 0;
       let _lastBatchErrorBanner = '';
 
       function isCardOutdatedTranslation(item) {
@@ -14183,7 +14381,61 @@ ${JSON.stringify(compactPayload)}`;
         }, delayMs);
       }
 
+      function releaseStaleAutoTranslateLocks() {
+        const now = Date.now();
+        if (_isBatchTranslating && _isBatchTranslatingSince > 0 && now - _isBatchTranslatingSince > 45000) {
+          _isBatchTranslating = false;
+          _isBatchTranslatingSince = 0;
+        }
+        if (_autoTrBackoffInFlight && _autoTrBackoffInFlightSince > 0 && now - _autoTrBackoffInFlightSince > 45000) {
+          _autoTrBackoffInFlight = false;
+          _autoTrBackoffInFlightSince = 0;
+        }
+      }
+      function getVisibleUntranslatedCardsFromDom(itemsList) {
+        if (typeof document === 'undefined' || typeof window === 'undefined') return [];
+        const vh = window.innerHeight || 800;
+        const nodes = document.querySelectorAll('#feedContainer [data-card-id]');
+        const visibleIds = [];
+        for (const el of nodes) {
+          if (!el || typeof el.getBoundingClientRect !== 'function') continue;
+          const r = el.getBoundingClientRect();
+          if (r.bottom >= -120 && r.top <= vh + 380) {
+            const id = el.getAttribute('data-card-id');
+            if (id) visibleIds.push(id);
+          }
+        }
+        const byId = new Map((itemsList || []).filter(Boolean).map(it => [String(it.id), it]));
+        return visibleIds
+          .map(id => byId.get(id))
+          .filter(it => it && !isLowQualityStubItem(it) && isCardUntranslatedEnglish(it));
+      }
+      let _vpTrScanTimer = null;
+      function scheduleViewportTranslateScan(delayMs = 280) {
+        if (_vpTrScanTimer !== null) return;
+        _vpTrScanTimer = setTimeout(async () => {
+          _vpTrScanTimer = null;
+          try {
+            releaseStaleAutoTranslateLocks();
+            if (_isBatchTranslating || _autoTrBackoffInFlight) return;
+            if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+            if (typeof rssAutoTranslateToggle !== 'undefined' && rssAutoTranslateToggle && !rssAutoTranslateToggle.checked) return;
+            const visibleTargets = getVisibleUntranslatedCardsFromDom(state.items);
+            if (visibleTargets.length === 0) return;
+            if (typeof hydrateTranslationsFromWorkerCache === 'function') {
+              await hydrateTranslationsFromWorkerCache(visibleTargets);
+            }
+            const remain = getVisibleUntranslatedCardsFromDom(state.items).slice(0, 6);
+            if (remain.length > 0) {
+              await batchTranslateCards(remain, { batchSize: 3, maxItems: 6, concurrency: 1, silentErrors: true });
+            } else {
+              runSilentAutoTranslatePass({ resetRounds: false });
+            }
+          } catch (_e) {}
+        }, delayMs);
+      }
       async function runSilentAutoTranslatePass({ resetRounds = false } = {}) {
+        releaseStaleAutoTranslateLocks();
         if (_isBatchTranslating || _autoTrBackoffInFlight) return;
         if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
         if (typeof rssAutoTranslateToggle !== 'undefined' && rssAutoTranslateToggle && !rssAutoTranslateToggle.checked) return;
@@ -14200,6 +14452,7 @@ ${JSON.stringify(compactPayload)}`;
           return;
         }
         _autoTrBackoffInFlight = true;
+        _autoTrBackoffInFlightSince = Date.now();
         try {
           if (typeof hydrateTranslationsFromWorkerCache === 'function') {
             await hydrateTranslationsFromWorkerCache(initialTargets);
@@ -14219,6 +14472,7 @@ ${JSON.stringify(compactPayload)}`;
           // Silent background pass never spams error toasts
         } finally {
           _autoTrBackoffInFlight = false;
+          _autoTrBackoffInFlightSince = 0;
         }
       }
 
@@ -14256,6 +14510,7 @@ ${JSON.stringify(compactPayload)}`;
         if (remaining.length === 0) return { translated: 0, attempted: 0, totalPlanned: 0, error: '' };
 
         _isBatchTranslating = true;
+        _isBatchTranslatingSince = Date.now();
         setTranslatingIndicator(true);
         const effectiveMax = (Number.isFinite(maxItems) && maxItems > 0) ? maxItems : Infinity;
         const totalPlanned = Math.min(effectiveMax, remaining.length);
@@ -14549,6 +14804,7 @@ ${JSON.stringify(compactPayload)}`;
           return { translated: totalTranslated, attempted: completedCount, totalPlanned, error: lastErr };
         } finally {
           _isBatchTranslating = false;
+          _isBatchTranslatingSince = 0;
           setTranslatingIndicator(false);
           if (_pendingPriorityTranslate) {
             const nextJob = _pendingPriorityTranslate;
@@ -14922,9 +15178,16 @@ ${JSON.stringify(compactPayload)}`;
         const geminiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
         const useGemini = shouldTranslate && ((typeof getMyFeedWorkerConfig === 'function' && (() => { const _w = getMyFeedWorkerConfig(); return _w.mode === 'worker' && Boolean(_w.url); })()) || geminiKey.length > 8);
 
-        fetchRssBtn.disabled = true;
-        fetchRssSpinner.classList.remove('hidden');
-        fetchRssBtnText.textContent = 'در حال دریافت...';
+        if (fetchRssBtn) fetchRssBtn.disabled = true;
+        if (fetchRssSpinner) fetchRssSpinner.classList.remove('hidden');
+        if (fetchRssBtnText) fetchRssBtnText.textContent = 'در حال دریافت...';
+        const _uBtn = document.getElementById('unifiedSourceAddBtn');
+        const _uSpin = document.getElementById('unifiedSourceSpinner');
+        const _uTxt = document.getElementById('unifiedSourceAddText');
+        if (_uBtn) _uBtn.disabled = true;
+        if (_uSpin) _uSpin.classList.remove('hidden');
+        if (_uTxt) _uTxt.textContent = 'در حال افزودن...';
+        let _rssOk = false;
         setRssStatus(
           useGemini
             ? 'در حال دریافت فید زنده و تولید خلاصه و تحلیل فارسی با کلید Gemini شما...'
@@ -15066,11 +15329,16 @@ ${JSON.stringify(compactPayload)}`;
           }
           setRssStatus('دریافت مستقیم این فید در حال حاضر ممکن نشد (ممکن است محدودیت شبکه یا سقف درخواست سرویس عمومی باشد). می‌توانید متن یا JSON را از تب اول اضافه کنید.', 'error');
           showToast('خطا در دریافت زنده فید RSS — نمایش کش قبلی', 'error');
+          _rssOk = true;
         } finally {
-          fetchRssBtn.disabled = false;
-          fetchRssSpinner.classList.add('hidden');
-          fetchRssBtnText.textContent = 'دریافت فید زنده';
+          if (fetchRssBtn) fetchRssBtn.disabled = false;
+          if (fetchRssSpinner) fetchRssSpinner.classList.add('hidden');
+          if (fetchRssBtnText) fetchRssBtnText.textContent = 'دریافت فید زنده';
+          if (_uBtn) _uBtn.disabled = false;
+          if (_uSpin) _uSpin.classList.add('hidden');
+          if (_uTxt) _uTxt.textContent = 'افزودن';
         }
+        return _rssOk;
       }
 
       rssPresetBtns.forEach(btn => {
@@ -15078,7 +15346,9 @@ ${JSON.stringify(compactPayload)}`;
           const url = btn.dataset.rssUrl;
           const cat = btn.dataset.rssCat;
           const label = btn.dataset.rssLabel;
-          rssUrlInput.value = url;
+          const _uIn = document.getElementById('unifiedSourceInput');
+          if (_uIn) { _uIn.value = url; _uIn.dispatchEvent(new Event('input')); }
+          if (rssUrlInput) rssUrlInput.value = url;
           rssTargetCategory.value = cat;
           const matched = BUILTIN_LIVE_FEEDS.find(f => f.url === url || (label && f.label === label));
           fetchLiveRss(url, cat, label, {
@@ -15089,19 +15359,344 @@ ${JSON.stringify(compactPayload)}`;
         });
       });
 
-      fetchRssBtn.addEventListener('click', () => {
-        {
-          const _u = rssUrlInput.value.trim();
-          const _c = rssTargetCategory.value;
-          try {
-            const _host = new URL(_u).hostname.replace(/^www\./i, '');
-            const _name = _host.split('.')[0];
-            if (_name) saveCustomRssSource(_name.charAt(0).toUpperCase() + _name.slice(1), _u, _c);
-          } catch {}
-          fetchLiveRss(_u, _c, '');
-          renderSourceFilters();
+      function detectUnifiedSourceType(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return { type: 'empty', hint: '', isError: false };
+        if (/^@[A-Za-z0-9_]{2,32}$/.test(s)) {
+          return { type: 'ambiguous_handle', hint: 'لطفاً با t.me/ یا x.com/ وارد کنید', isError: true };
         }
-      });
+        if (/^(?:https?:\/\/)?(?:www\.)?(?:t\.me|telegram\.me)\/[A-Za-z0-9_]/i.test(s)) {
+          return { type: 'telegram', hint: 'تشخیص: کانال تلگرام', isError: false };
+        }
+        if (/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x\.com|twitter\.com)\/[A-Za-z0-9_]/i.test(s)) {
+          return { type: 'x', hint: 'تشخیص: اکانت X', isError: false };
+        }
+        if (/^https?:\/\/\S+\.\S+/i.test(s) || (/^[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+(?:\/\S*)?$/i.test(s) && !/\s/.test(s))) {
+          return { type: 'rss', hint: 'تشخیص: وبسایت / RSS', isError: false };
+        }
+        return { type: 'invalid', hint: 'لینک معتبر وبسایت، t.me/ یا x.com/ وارد کنید', isError: true };
+      }
+      window.detectUnifiedSourceType = detectUnifiedSourceType;
+
+      const _unifiedInput = document.getElementById('unifiedSourceInput');
+      const _unifiedHint = document.getElementById('unifiedSourceHint');
+      const _unifiedAddBtn = document.getElementById('unifiedSourceAddBtn');
+      function updateUnifiedHint() {
+        if (!_unifiedInput || !_unifiedHint) return;
+        const det = detectUnifiedSourceType(_unifiedInput.value);
+        _unifiedHint.textContent = det.hint;
+        _unifiedHint.className = `text-[10.5px] font-semibold px-0.5 min-h-[14px] ${det.isError ? 'text-rose-400' : (det.type === 'empty' ? 'text-slate-400' : 'text-sky-400')}`;
+      }
+      if (_unifiedInput) {
+        _unifiedInput.addEventListener('input', updateUnifiedHint);
+        _unifiedInput.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter' && _unifiedAddBtn) { ev.preventDefault(); _unifiedAddBtn.click(); }
+        });
+      }
+      if (_unifiedAddBtn && _unifiedInput) {
+        _unifiedAddBtn.addEventListener('click', async () => {
+          const raw = _unifiedInput.value.trim();
+          const det = detectUnifiedSourceType(raw);
+          updateUnifiedHint();
+          if (det.type === 'empty' || det.type === 'ambiguous_handle' || det.type === 'invalid') {
+            return; // Keep input intact on validation error
+          }
+          if (det.type === 'telegram') {
+            if (typeof window.handleAddSocialChannelUnified === 'function') {
+              const ok = await window.handleAddSocialChannelUnified(raw);
+              if (ok) { _unifiedInput.value = ''; updateUnifiedHint(); }
+            }
+            return;
+          }
+          if (det.type === 'x') {
+            if (typeof window.handleAddSocialXUnified === 'function') {
+              const ok = await window.handleAddSocialXUnified(raw);
+              if (ok) { _unifiedInput.value = ''; updateUnifiedHint(); }
+            }
+            return;
+          }
+          if (det.type === 'rss') {
+            const fullUrl = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+            const cat = rssTargetCategory ? rssTargetCategory.value : 'crypto';
+            const ok = await fetchLiveRss(fullUrl, cat, '');
+            if (ok) {
+              try {
+                const _host = new URL(fullUrl).hostname.replace(/^www\./i, '');
+                const _name = _host.split('.')[0];
+                if (_name) saveCustomRssSource(_name.charAt(0).toUpperCase() + _name.slice(1), fullUrl, cat);
+              } catch {}
+              _unifiedInput.value = '';
+              updateUnifiedHint();
+              renderSourceFilters();
+            }
+          }
+        });
+      }
+      const TARGET_TAB_FA_MAP = {
+        crypto: 'کریپتو',
+        analysts: 'تحلیل',
+        fundamental: 'فاندامنتال',
+        ai: 'فناوری و AI'
+      };
+      let _managedTab = 'add';
+      let _pendingDeleteKey = null;
+      let _pendingDeleteTimer = null;
+      let _lastDeletedRss = null;
+      let _lastDeletedRssTimer = null;
+      let _managedSocialCache = { tg: [], x: [], loaded: false };
+
+      function clearPendingDelete() {
+        _pendingDeleteKey = null;
+        if (_pendingDeleteTimer !== null) {
+          clearTimeout(_pendingDeleteTimer);
+          _pendingDeleteTimer = null;
+        }
+      }
+      function armPendingDelete(key, onExpire) {
+        clearPendingDelete();
+        _pendingDeleteKey = String(key || '');
+        _pendingDeleteTimer = setTimeout(() => {
+          _pendingDeleteKey = null;
+          _pendingDeleteTimer = null;
+          if (typeof onExpire === 'function') onExpire();
+        }, 5000);
+      }
+      function removeCustomRssFromArray(list, urlOrName) {
+        const target = String(urlOrName || '').trim().toLowerCase();
+        const arr = Array.isArray(list) ? list : [];
+        let removed = null;
+        const next = arr.filter(item => {
+          const u = String((item && item.url) || '').trim().toLowerCase();
+          const n = String((item && item.name) || '').trim().toLowerCase();
+          if (!removed && (u === target || n === target)) {
+            removed = item;
+            return false;
+          }
+          return true;
+        });
+        return { next, removed };
+      }
+      function restoreCustomRssToArray(list, entry) {
+        const arr = Array.isArray(list) ? list.slice() : [];
+        if (!entry || (!entry.url && !entry.name)) return arr;
+        const u = String(entry.url || '').trim().toLowerCase();
+        const n = String(entry.name || '').trim().toLowerCase();
+        const exists = arr.some(x => (u && String(x.url || '').toLowerCase() === u) || (n && String(x.name || '').toLowerCase() === n));
+        if (!exists) arr.push(entry);
+        return arr;
+      }
+
+      async function loadManagedSocialLists() {
+        const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+        const tgOut = [];
+        const xOut = [];
+        try {
+          const [tgRes, xRes] = await Promise.allSettled([
+            fetch(`${wCfg.url}/api/social-channels`),
+            fetch(`${wCfg.url}/api/x-accounts`)
+          ]);
+          if (tgRes.status === 'fulfilled' && tgRes.value.ok) {
+            const j = await tgRes.value.json().catch(() => null);
+            const items = (j && Array.isArray(j.items)) ? j.items : [];
+            items.forEach(it => {
+              const ch = typeof it === 'string' ? it : (it && it.channel);
+              const tab = (it && typeof it === 'object' && it.targetTab) ? it.targetTab : (/^(glassnode|cryptoquant_official)$/i.test(String(ch || '')) ? 'analysts' : 'crypto');
+              if (ch) tgOut.push({ channel: String(ch), targetTab: String(tab) });
+            });
+          }
+          if (xRes.status === 'fulfilled' && xRes.value.ok) {
+            const j = await xRes.value.json().catch(() => null);
+            const items = (j && Array.isArray(j.items)) ? j.items : [];
+            items.forEach(it => {
+              const h = typeof it === 'string' ? it : (it && it.handle);
+              const tab = (it && typeof it === 'object' && it.targetTab) ? it.targetTab : 'crypto';
+              if (h) xOut.push({ handle: String(h), targetTab: String(tab) });
+            });
+          }
+        } catch {}
+        _managedSocialCache = { tg: tgOut, x: xOut, loaded: true };
+      }
+
+      function renderManagedSourcesList() {
+        const listEl = document.getElementById('managedSourcesList');
+        if (!listEl) return;
+        const rows = [];
+        const rssList = loadCustomRssSources();
+        const tgIcon = '<svg class="w-3.5 h-3.5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>';
+        const xIcon = '<svg class="w-3.5 h-3.5 shrink-0 opacity-85" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+
+        rssList.forEach(cs => {
+          if (!cs || (!cs.name && !cs.url)) return;
+          let dom = '';
+          try { dom = new URL(cs.url).hostname.replace(/^www\./i, ''); } catch {}
+          const fav = dom ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=32" alt="" loading="lazy" class="w-3.5 h-3.5 rounded-[4px] object-contain shrink-0 bg-white/90 p-[1px]" onerror="this.remove()" />` : '';
+          rows.push({
+            key: `rss:${cs.url || cs.name}`,
+            kind: 'rss',
+            targetId: cs.url || cs.name,
+            icon: fav,
+            name: String(cs.name || dom || cs.url),
+            tabFa: TARGET_TAB_FA_MAP[cs.category] || 'کریپتو'
+          });
+        });
+        _managedSocialCache.tg.forEach(t => {
+          rows.push({
+            key: `tg:${t.channel}`,
+            kind: 'tg',
+            targetId: t.channel,
+            icon: tgIcon,
+            name: cleanSourceDisplayName(t.channel),
+            tabFa: TARGET_TAB_FA_MAP[t.targetTab] || 'کریپتو'
+          });
+        });
+        _managedSocialCache.x.forEach(x => {
+          rows.push({
+            key: `x:${x.handle}`,
+            kind: 'x',
+            targetId: x.handle,
+            icon: xIcon,
+            name: cleanSourceDisplayName(x.handle),
+            tabFa: TARGET_TAB_FA_MAP[x.targetTab] || 'کریپتو'
+          });
+        });
+
+        if (rows.length === 0) {
+          listEl.innerHTML = `<div class="text-center text-[11px] opacity-65 py-4">${_managedSocialCache.loaded ? 'هنوز منبعی ثبت نشده است.' : 'در حال بارگذاری منابع...'}</div>`;
+          return;
+        }
+        listEl.innerHTML = rows.map(r => {
+          const isPending = _pendingDeleteKey === r.key;
+          const actions = isPending
+            ? `<div class="inline-flex items-center gap-1 shrink-0">
+                 <button type="button" class="mf-src-confirm-btn ios-press" data-src-confirm="${escapeHtml(r.key)}" data-src-kind="${r.kind}" data-src-target="${escapeHtml(r.targetId)}">تایید حذف</button>
+                 <button type="button" class="mf-src-cancel-btn ios-press" data-src-cancel="1">انصراف</button>
+               </div>`
+            : `<button type="button" class="mf-src-del-btn ios-press shrink-0" data-src-arm="${escapeHtml(r.key)}">حذف</button>`;
+          return `<div class="mf-src-row">
+            <div class="inline-flex items-center gap-1.5 min-w-0 flex-1">
+              ${r.icon}
+              <span class="text-[11.5px] font-bold truncate ltr-inline" lang="en">${escapeHtml(r.name)}</span>
+              <span class="text-[9.5px] font-semibold opacity-60 shrink-0">${escapeHtml(r.tabFa)}</span>
+            </div>
+            ${actions}
+          </div>`;
+        }).join('');
+      }
+
+      const _tabAddBtn = document.getElementById('srcCardTabAdd');
+      const _tabListBtn = document.getElementById('srcCardTabList');
+      const _paneAdd = document.getElementById('srcCardAddPane');
+      const _paneList = document.getElementById('srcCardListPane');
+      const _undoBar = document.getElementById('managedSourceUndoBar');
+      const _undoText = document.getElementById('managedSourceUndoText');
+      const _undoBtn = document.getElementById('managedSourceUndoBtn');
+      const _listEl = document.getElementById('managedSourcesList');
+
+      function setManagedSourceCardTab(nextTab) {
+        _managedTab = nextTab === 'list' ? 'list' : 'add';
+        if (_tabAddBtn) { _tabAddBtn.classList.toggle('is-active', _managedTab === 'add'); _tabAddBtn.setAttribute('aria-selected', String(_managedTab === 'add')); }
+        if (_tabListBtn) { _tabListBtn.classList.toggle('is-active', _managedTab === 'list'); _tabListBtn.setAttribute('aria-selected', String(_managedTab === 'list')); }
+        if (_paneAdd) _paneAdd.classList.toggle('hidden', _managedTab !== 'add');
+        if (_paneList) _paneList.classList.toggle('hidden', _managedTab !== 'list');
+        if (_managedTab === 'list') {
+          clearPendingDelete();
+          renderManagedSourcesList();
+          loadManagedSocialLists().then(renderManagedSourcesList);
+        }
+      }
+      if (_tabAddBtn) _tabAddBtn.addEventListener('click', () => setManagedSourceCardTab('add'));
+      if (_tabListBtn) _tabListBtn.addEventListener('click', () => setManagedSourceCardTab('list'));
+
+      if (_undoBtn) {
+        _undoBtn.addEventListener('click', () => {
+          if (!_lastDeletedRss) return;
+          const restored = restoreCustomRssToArray(loadCustomRssSources(), _lastDeletedRss);
+          safeSetStorage(STORAGE_KEY_CUSTOM_RSS_SOURCES, restored);
+          _lastDeletedRss = null;
+          if (_lastDeletedRssTimer !== null) { clearTimeout(_lastDeletedRssTimer); _lastDeletedRssTimer = null; }
+          if (_undoBar) _undoBar.classList.add('hidden');
+          renderSourceFilters();
+          renderManagedSourcesList();
+        });
+      }
+
+      if (_listEl) {
+        _listEl.addEventListener('click', async (ev) => {
+          const armBtn = ev.target.closest('[data-src-arm]');
+          if (armBtn) {
+            armPendingDelete(armBtn.getAttribute('data-src-arm'), renderManagedSourcesList);
+            renderManagedSourcesList();
+            return;
+          }
+          const cancelBtn = ev.target.closest('[data-src-cancel]');
+          if (cancelBtn) {
+            clearPendingDelete();
+            renderManagedSourcesList();
+            return;
+          }
+          const confirmBtn = ev.target.closest('[data-src-confirm]');
+          if (!confirmBtn) return;
+          const kind = confirmBtn.getAttribute('data-src-kind');
+          const targetId = confirmBtn.getAttribute('data-src-target') || '';
+          const statusEl = document.getElementById('socialChannelStatus');
+          clearPendingDelete();
+
+          if (kind === 'rss') {
+            const { next, removed } = removeCustomRssFromArray(loadCustomRssSources(), targetId);
+            safeSetStorage(STORAGE_KEY_CUSTOM_RSS_SOURCES, next);
+            renderSourceFilters();
+            renderFeed();
+            renderManagedSourcesList();
+            if (removed && _undoBar && _undoText) {
+              _lastDeletedRss = removed;
+              _undoText.textContent = `«${removed.name || targetId}» حذف شد.`;
+              _undoBar.classList.remove('hidden');
+              if (_lastDeletedRssTimer !== null) clearTimeout(_lastDeletedRssTimer);
+              _lastDeletedRssTimer = setTimeout(() => {
+                _lastDeletedRss = null;
+                _lastDeletedRssTimer = null;
+                if (_undoBar) _undoBar.classList.add('hidden');
+              }, 5000);
+            }
+            return;
+          }
+
+          const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+          const headers = { 'Content-Type': 'application/json' };
+          if (wCfg.token) headers['x-myfeed-token'] = wCfg.token;
+          const ep = kind === 'tg' ? '/api/social-channels' : '/api/x-accounts';
+          const bodyPayload = kind === 'tg' ? { channel: targetId } : { handle: targetId };
+          try {
+            const res = await fetch(`${wCfg.url}${ep}`, { method: 'DELETE', headers, body: JSON.stringify(bodyPayload) });
+            if (res.status === 401 || res.status === 403) {
+              if (statusEl) { statusEl.textContent = 'رمز ادمین برای حذف این منبع معتبر نیست (۴۰۱/۴۰۳).'; statusEl.style.color = '#fb7185'; }
+              renderManagedSourcesList();
+              return;
+            }
+            if (!res.ok) {
+              if (statusEl) { statusEl.textContent = `خطا در حذف منبع (${res.status}).`; statusEl.style.color = '#fb7185'; }
+              renderManagedSourcesList();
+              return;
+            }
+            if (kind === 'tg') {
+              _managedSocialCache.tg = _managedSocialCache.tg.filter(t => t.channel.toLowerCase() !== targetId.toLowerCase());
+            } else {
+              _managedSocialCache.x = _managedSocialCache.x.filter(x => x.handle.toLowerCase() !== targetId.toLowerCase());
+            }
+            if (statusEl) { statusEl.textContent = `«${cleanSourceDisplayName(targetId)}» حذف شد.`; statusEl.style.color = ''; }
+            renderManagedSourcesList();
+          } catch {
+            if (statusEl) { statusEl.textContent = 'اتصال به سرور برای حذف برقرار نشد.'; statusEl.style.color = '#fb7185'; }
+            renderManagedSourcesList();
+          }
+        });
+      }
+
+      if (fetchRssBtn && rssUrlInput) {
+        fetchRssBtn.addEventListener('click', () => {
+          fetchLiveRss(rssUrlInput.value.trim(), rssTargetCategory.value, '');
+        });
+      }
 
       // --- Pull-to-Refresh & Built-in Live RSS Sync ---
       const BUILTIN_LIVE_FEEDS = [
@@ -16353,6 +16948,19 @@ ${JSON.stringify(compactPayload)}`;
         }
       }
       setTimeout(() => { maybeAutoRefreshFeeds(180000); }, _needsSafeLiveRefresh ? 180 : 600);
+      setTimeout(() => {
+        if (typeof runSilentAutoTranslatePass === 'function') runSilentAutoTranslatePass({ resetRounds: true });
+        if (typeof scheduleViewportTranslateScan === 'function') scheduleViewportTranslateScan(150);
+      }, 420);
+      let _mfScrollTrPending = false;
+      window.addEventListener('scroll', () => {
+        if (_mfScrollTrPending) return;
+        _mfScrollTrPending = true;
+        setTimeout(() => {
+          _mfScrollTrPending = false;
+          if (typeof scheduleViewportTranslateScan === 'function') scheduleViewportTranslateScan(260);
+        }, 420);
+      }, { passive: true });
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
           maybeAutoRefreshFeeds(300000);
@@ -16923,10 +17531,10 @@ ${JSON.stringify(compactPayload)}`;
         el.style.color = isError ? '#fb7185' : '';
       }
 
-      async function handleAddSocialChannel() {
+      async function handleAddSocialChannel(rawOverride) {
         const input = document.getElementById('socialChannelInput');
-        if (!input) return;
-        const ch = normalizeTelegramChannelClient(input.value);
+        const rawVal = rawOverride !== undefined ? String(rawOverride) : (input ? input.value : '');
+        const ch = normalizeTelegramChannelClient(rawVal);
         if (!ch) {
           setSocialStatus('آدرس یا نام کاربری تلگرام معتبر نیست (مثال: @DecryptNews یا https://t.me/glassnode).', true);
           return;
@@ -16937,6 +17545,7 @@ ${JSON.stringify(compactPayload)}`;
         const headers = { 'Content-Type': 'application/json' };
         if (wCfg.token) headers['x-myfeed-token'] = wCfg.token;
         setSocialStatus(`در حال افزودن @${ch} (${destLabel})...`);
+        let _tgOk = false;
         try {
           const res = await fetch(`${wCfg.url}/api/social-channels`, {
             method: 'POST',
@@ -16945,27 +17554,27 @@ ${JSON.stringify(compactPayload)}`;
           });
           if (res.ok) {
             setSocialStatus(`کانال @${ch} در تب «${destLabel}» و سرور (KV) ذخیره شد.`);
-            input.value = '';
+            if (input) input.value = '';
+            _tgOk = true;
           } else if (res.status === 401 || res.status === 403) {
             const localList = getLocalCustomChannels().filter(x => x.channel.toLowerCase() !== ch.toLowerCase());
             localList.push({ channel: ch, targetTab });
             saveLocalCustomChannels(localList);
             setSocialStatus(`رمز دسترسی تنظیم یا تایید نشد (${res.status})؛ کانال @${ch} (${destLabel}) فقط محلی ذخیره شد.`, true);
-            input.value = '';
           } else {
             const errData = await res.json().catch(() => ({}));
             setSocialStatus(errData.error || `خطا در افزودن @${ch} (${res.status})`, true);
-            return;
+            return false;
           }
         } catch {
           const localList = getLocalCustomChannels().filter(x => x.channel.toLowerCase() !== ch.toLowerCase());
           localList.push({ channel: ch, targetTab });
           saveLocalCustomChannels(localList);
           setSocialStatus(`اتصال به سرور برقرار نشد؛ کانال @${ch} (${destLabel}) فقط محلی ذخیره شد.`, true);
-          input.value = '';
         }
         await renderSocialChannelChips();
         fetchTelegramSocialPosts().catch(() => {});
+        return _tgOk;
       }
 
       async function handleRemoveSocialChannel(ch) {
@@ -16992,6 +17601,7 @@ ${JSON.stringify(compactPayload)}`;
         await renderSocialChannelChips();
       }
 
+      window.handleAddSocialXUnified = handleAddSocialX;
       async function fetchTelegramSocialPosts() {
         const _b = window.__myFeedSocialBridge; const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev' };
         if (!wCfg.url) return { added: 0, addedCards: [] };
@@ -17318,10 +17928,11 @@ ${JSON.stringify(compactPayload)}`;
         }).join('');
       }
 
-      async function handleAddSocialX() {
+      window.handleAddSocialChannelUnified = handleAddSocialChannel;
+      async function handleAddSocialX(rawOverride) {
         const input = document.getElementById('socialXInput');
-        if (!input) return;
-        const handle = normalizeXHandleClient(input.value);
+        const rawVal = rawOverride !== undefined ? String(rawOverride) : (input ? input.value : '');
+        const handle = normalizeXHandleClient(rawVal);
         if (!handle) {
           setSocialStatus('آدرس یا نام کاربری ایکس معتبر نیست (مثال: @handle یا https://x.com/handle).', true);
           return;
@@ -17333,6 +17944,7 @@ ${JSON.stringify(compactPayload)}`;
         const headers = { 'Content-Type': 'application/json' };
         if (wCfg.token) headers['x-myfeed-token'] = wCfg.token;
         setSocialStatus(`در حال افزودن @${handle} (${destLabel})...`);
+        let _xOk = false;
         try {
           const res = await fetch(`${wCfg.url}/api/x-accounts`, {
             method: 'POST',
@@ -17341,26 +17953,26 @@ ${JSON.stringify(compactPayload)}`;
           });
           if (res.ok) {
             setSocialStatus(`اکانت ایکس @${handle} در تب «${destLabel}» و سرور (KV) ذخیره شد.`);
-            input.value = '';
+            if (input) input.value = '';
+            _xOk = true;
           } else if (res.status === 401 || res.status === 403) {
             const localList = getLocalCustomXHandles().filter(x => x.handle.toLowerCase() !== handle.toLowerCase());
             localList.push({ handle, targetTab });
             saveLocalCustomXHandles(localList);
             setSocialStatus(`رمز دسترسی تنظیم یا تایید نشد (${res.status})؛ اکانت @${handle} (${destLabel}) فقط محلی ذخیره شد.`, true);
-            input.value = '';
           } else {
             const errData = await res.json().catch(() => ({}));
             setSocialStatus(errData.error || `خطا در افزودن @${handle} (${res.status})`, true);
-            return;
+            return false;
           }
         } catch {
           const localList = getLocalCustomXHandles().filter(x => x.handle.toLowerCase() !== handle.toLowerCase());
           localList.push({ handle, targetTab });
           saveLocalCustomXHandles(localList);
           setSocialStatus(`اتصال به سرور برقرار نشد؛ اکانت @${handle} (${destLabel}) فقط محلی ذخیره شد.`, true);
-          input.value = '';
         }
         await renderSocialCustomXPills();
+        return _xOk;
       }
 
       async function handleRemoveSocialX(rawHandle) {
@@ -18395,5 +19007,140 @@ ${JSON.stringify(compactPayload)}`;
 })();
 </script>
 
+  <script>
+    (function initUnifiedCustomDropdowns() {
+      function closeAllUnifiedDropdowns(exceptPopover) {
+        document.querySelectorAll('.mf-dd-popover.is-open').forEach(pop => {
+          if (exceptPopover && pop === exceptPopover) return;
+          pop.classList.remove('is-open');
+          const wrap = pop.closest('.mf-dd-wrap');
+          const btn = wrap && wrap.querySelector('.mf-dd-trigger');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+      }
+
+      function renderUnifiedDropdownOptions(selectEl, btnEl, popEl) {
+        const opts = Array.from(selectEl.options || []);
+        const currentVal = selectEl.value;
+        const selectedOpt = opts.find(o => o.value === currentVal) || opts[0];
+        const lblSpan = btnEl.querySelector('.mf-dd-label');
+        if (lblSpan) lblSpan.textContent = selectedOpt ? selectedOpt.textContent.trim() : '';
+
+        popEl.innerHTML = opts.map(o => {
+          const active = o.value === currentVal;
+          const cls = active
+            ? 'bg-sky-500/20 text-sky-300 border border-sky-400/40 font-extrabold'
+            : 'bg-transparent text-slate-200 border border-transparent hover:bg-white/[0.08] font-semibold';
+          const lightFix = document.documentElement.getAttribute('data-theme') === 'light' && !active ? 'style="color:#1E293B;"' : '';
+          const escapedVal = String(o.value || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+          const escapedText = String(o.textContent || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          return `<button type="button" role="option" aria-selected="${active}" data-dd-value="${escapedVal}" class="mf-dd-opt ios-press ${cls}" ${lightFix}><span class="truncate">${escapedText}</span>${active ? '<span class="text-[10px] shrink-0">✓</span>' : ''}</button>`;
+        }).join('');
+      }
+
+      function enhanceSelectToUnifiedDropdown(selectEl) {
+        if (!selectEl || selectEl.dataset.mfDdEnhanced === '1') return false;
+        selectEl.dataset.mfDdEnhanced = '1';
+        const isCompact = selectEl.classList.contains('briefing-select') || selectEl.id === 'briefingDateSelect';
+
+        const wrap = document.createElement('div');
+        wrap.className = 'mf-dd-wrap' + (isCompact ? ' is-compact' : '');
+        if (!isCompact && selectEl.classList.contains('flex-1')) {
+          wrap.classList.add('flex-1');
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mf-dd-trigger ios-press';
+        btn.setAttribute('aria-haspopup', 'listbox');
+        btn.setAttribute('aria-expanded', 'false');
+        const ariaLbl = selectEl.getAttribute('aria-label');
+        if (ariaLbl) btn.setAttribute('aria-label', ariaLbl);
+        btn.innerHTML = '<span class="mf-dd-label truncate"></span><span class="text-[9px] opacity-80 shrink-0">▾</span>';
+
+        const pop = document.createElement('div');
+        pop.className = 'source-popover mf-dd-popover flex flex-col gap-1 max-h-60 overflow-y-auto no-scrollbar';
+        pop.setAttribute('role', 'listbox');
+
+        selectEl.parentNode.insertBefore(wrap, selectEl);
+        wrap.appendChild(selectEl);
+        wrap.appendChild(btn);
+        wrap.appendChild(pop);
+        selectEl.classList.add('mf-native-select-hidden');
+        selectEl.setAttribute('tabindex', '-1');
+
+        renderUnifiedDropdownOptions(selectEl, btn, pop);
+
+        btn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const willOpen = !pop.classList.contains('is-open');
+          closeAllUnifiedDropdowns(pop);
+          if (willOpen) {
+            renderUnifiedDropdownOptions(selectEl, btn, pop);
+            const rect = btn.getBoundingClientRect();
+            const spaceBelow = (window.innerHeight || 800) - rect.bottom;
+            pop.classList.toggle('is-dropup', spaceBelow < 220 && rect.top > 200);
+            // Also close منبع popover if open
+            const srcPop = document.getElementById('sourcePopover');
+            if (srcPop) srcPop.classList.remove('is-open');
+          }
+          pop.classList.toggle('is-open', willOpen);
+          btn.setAttribute('aria-expanded', String(willOpen));
+        });
+
+        pop.addEventListener('click', (ev) => {
+          const optBtn = ev.target.closest('[data-dd-value]');
+          if (!optBtn) return;
+          ev.stopPropagation();
+          const nextVal = optBtn.getAttribute('data-dd-value');
+          if (selectEl.value !== nextVal) {
+            selectEl.value = nextVal;
+            selectEl.dispatchEvent(new Event('change', { bubbles: true }));
+          }
+          renderUnifiedDropdownOptions(selectEl, btn, pop);
+          pop.classList.remove('is-open');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+
+        selectEl.addEventListener('change', () => {
+          renderUnifiedDropdownOptions(selectEl, btn, pop);
+        });
+
+        return true;
+      }
+
+      function syncAllUnifiedDropdowns() {
+        document.querySelectorAll('select').forEach(sel => {
+          if (sel.dataset.mfDdEnhanced !== '1') {
+            enhanceSelectToUnifiedDropdown(sel);
+          } else {
+            const wrap = sel.closest('.mf-dd-wrap');
+            const btn = wrap && wrap.querySelector('.mf-dd-trigger');
+            const pop = wrap && wrap.querySelector('.mf-dd-popover');
+            if (btn && pop) renderUnifiedDropdownOptions(sel, btn, pop);
+          }
+        });
+      }
+
+      window.syncUnifiedDropdowns = syncAllUnifiedDropdowns;
+      window.enhanceSelectToUnifiedDropdown = enhanceSelectToUnifiedDropdown;
+      window.closeAllUnifiedDropdowns = closeAllUnifiedDropdowns;
+
+      document.addEventListener('click', (ev) => {
+        if (!ev.target.closest('.mf-dd-wrap')) closeAllUnifiedDropdowns();
+      });
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape') closeAllUnifiedDropdowns();
+      });
+
+      syncAllUnifiedDropdowns();
+
+      // Auto-enhance dynamically rendered <select> elements (e.g. #briefingDateSelect)
+      const mo = new MutationObserver(() => {
+        document.querySelectorAll('select:not([data-mf-dd-enhanced="1"])').forEach(enhanceSelectToUnifiedDropdown);
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+    })();
+  </script>
 </body>
 </html>
