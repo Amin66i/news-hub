@@ -2870,7 +2870,6 @@
     html.is-android body {
       background: #0E1117 !important;
       background-image: none !important;
-      overscroll-behavior-y: contain;
     }
     html.is-android[data-theme="light"],
     html.is-android[data-theme="light"] body {
@@ -12815,6 +12814,7 @@ function normalizePersianGlossaryTerms(rawText) {
               wantJson
             })
           }, timeoutMs || 55000);
+          if (res && res.status === 401) notifyWorkerAuth401();
           const json = await res.json().catch(() => null);
           if (!res.ok || !json || !json.ok) {
             throw new Error((json && json.error) || `خطای Worker (HTTP ${res.status})`);
@@ -12830,7 +12830,6 @@ function normalizePersianGlossaryTerms(rawText) {
 
         const effectiveTimeout = timeoutMs > 0 ? timeoutMs : 55000;
         let modelPaths = await discoverGeminiModels(apiKey, { force: forceDiscover });
-          if (res && res.status === 401) notifyWorkerAuth401();
         if (Array.isArray(preferredOrder) && preferredOrder.length > 0) {
           const prefLower = preferredOrder.map(m => String(m).toLowerCase());
           modelPaths = modelPaths.slice().sort((a, b) => {
@@ -12944,6 +12943,7 @@ function normalizePersianGlossaryTerms(rawText) {
             headers: buildWorkerHeaders(wCfgSingle.token),
             body: JSON.stringify(payload)
           }, 30000);
+          if (resSingle && resSingle.status === 401) notifyWorkerAuth401();
           const jsonSingle = await resSingle.json().catch(() => null);
           if (!resSingle.ok || !jsonSingle || !jsonSingle.ok || !jsonSingle.result) {
             throw new Error((jsonSingle && jsonSingle.error) || `خطای ترجمه Worker (HTTP ${resSingle.status})`);
@@ -13287,7 +13287,6 @@ Summary: ${srcSummary}`;
           if (PERSIAN_DUP_ALLOWLIST.has(word)) return m;
           return `${lead}${word}`;
         });
-          if (resSingle && resSingle.status === 401) notifyWorkerAuth401();
         // Run a second pass for triple repeats (e.g. صرافی صرافی صرافی)
         s = s.replace(/(^|[\s،؛.:!?«»()—\-])([^\s،؛.:!?«»()—\-]{2,})\s+\2(?=$|[\s،؛.:!?«»()—\-])/gu, (m, lead, word) => {
           if (PERSIAN_DUP_ALLOWLIST.has(word)) return m;
@@ -13322,6 +13321,7 @@ Summary: ${srcSummary}`;
             headers: buildWorkerHeaders(wCfgTr.token),
             body: JSON.stringify({ items: compactPayload })
           }, 30000);
+          if (resTr && resTr.status === 401) notifyWorkerAuth401();
           const jsonTr = await resTr.json().catch(() => null);
           if (!resTr.ok || !jsonTr || !jsonTr.ok || !Array.isArray(jsonTr.rows)) {
             throw new Error((jsonTr && jsonTr.error) || `خطای ترجمه Worker (HTTP ${resTr.status})`);
@@ -13391,7 +13391,6 @@ ${JSON.stringify(compactPayload)}`;
           contents: [{ parts: [{ text: promptText }] }],
           generationConfig: { responseMimeType: 'application/json', temperature: 0.15, maxOutputTokens: 4096 }
         }), { timeoutMs: 22000 });
-          if (resTr && resTr.status === 401) notifyWorkerAuth401();
 
         const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
         const rawText = parts.map(p => p.text || '').join('').trim();
@@ -14536,7 +14535,7 @@ ${JSON.stringify(compactPayload)}`;
         const BATCH_SIZE = 5;
 
         try {
-          if (!silent) setSearchRefreshStatus(true, 'در حال دریافت آخرین خبرها');
+          if (!silent) setSearchRefreshStatus(true, 'در حال بروزرسانی اخبار و ترجمه');
 
           for (let start = 0; start < total; start += BATCH_SIZE) {
             const batch = mergedTwitterList.slice(start, start + BATCH_SIZE);
@@ -14630,7 +14629,7 @@ ${JSON.stringify(compactPayload)}`;
               onProgress(progressLabel, completedCount, total, addedEntries.length);
             } else if (!silent) {
               setRssStatus(progressLabel, 'info');
-              setSearchRefreshStatus(true, 'در حال دریافت آخرین خبرها');
+              setSearchRefreshStatus(true, 'در حال بروزرسانی اخبار و ترجمه');
             }
           }
 
@@ -14899,7 +14898,7 @@ ${JSON.stringify(compactPayload)}`;
 
       function setTopRefreshIndicator(mode, label = '') {
         if (mode === 'refreshing') {
-          setSearchRefreshStatus(true, 'در حال دریافت آخرین خبرها');
+          setSearchRefreshStatus(true, 'در حال بروزرسانی اخبار و ترجمه');
         } else {
           setSearchRefreshStatus(false);
         }
@@ -14978,7 +14977,7 @@ ${JSON.stringify(compactPayload)}`;
         if (isRefreshingFeeds) return;
         isRefreshingFeeds = true;
 
-        setSearchRefreshStatus(true, 'در حال دریافت آخرین خبرها');
+        setSearchRefreshStatus(true, 'در حال بروزرسانی اخبار و ترجمه');
         manualRefreshBtn.disabled = true;
         manualRefreshIcon.classList.add('animate-spin');
 
@@ -15049,7 +15048,7 @@ ${JSON.stringify(compactPayload)}`;
             const c = computeSyncCounts(earlyGemTr + translatedCount);
             statsText.textContent = formatSyncStatsLabel(c.addedFromFeed, c.freshTr, c.alreadyCached);
           }
-          setSearchRefreshStatus(true, 'در حال دریافت آخرین خبرها');
+          setSearchRefreshStatus(true, 'در حال بروزرسانی اخبار و ترجمه');
         };
 
         try {
@@ -15359,6 +15358,7 @@ ${JSON.stringify(compactPayload)}`;
           showToast('خطا در بروزرسانی فیدهای زنده', 'error');
         } finally {
           isRefreshingFeeds = false;
+          window._lastRefreshSucceededFeeds = succeededFeeds;
           setSearchRefreshStatus(false);
           if (updateBtn) {
             updateBtn.disabled = false;
@@ -15368,12 +15368,12 @@ ${JSON.stringify(compactPayload)}`;
           if (!startedBgTranslation) {
             if (progressBar) progressBar.style.width = '100%';
             if (progressText) progressText.textContent = `بروزرسانی کامل شد (${toPersianDigits(succeededFeeds)} منبع موفق)`;
-            window._lastRefreshSucceededFeeds = succeededFeeds;
             if (statsText) { const endC = computeSyncCounts(earlyGemTr + translatedCount); statsText.textContent = formatSyncStatsLabel(endC.addedFromFeed, endC.freshTr, endC.alreadyCached); }
           }
           manualRefreshBtn.disabled = false;
           manualRefreshIcon.classList.remove('animate-spin');
         }
+        return { succeededFeeds };
       }
 
       manualRefreshBtn.addEventListener('click', () => {
@@ -15532,14 +15532,11 @@ ${JSON.stringify(compactPayload)}`;
           ptrPullDist = 0;
           return;
         }
-        if (dy > 10) {
-          if (getCurrentTopScroll() <= 2 && e.cancelable) {
-            e.preventDefault();
-          }
+        if (dy > 16 && Math.abs(dy) > Math.abs(dx) * 1.5 && getCurrentTopScroll() === 0) {
           ptrPullDist = Math.min(104, dy * 0.58);
-          setSearchRefreshStatus(true, 'بروزرسانی');
+          setSearchRefreshStatus(true, 'در حال بروزرسانی اخبار و ترجمه');
         }
-      }, { passive: false });
+      }, { passive: true });
 
       function finishPtrTouch(cancelled = false) {
         if (!ptrActive) return;
