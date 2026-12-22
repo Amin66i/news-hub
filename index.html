@@ -4776,7 +4776,7 @@
               <!-- کریپتو -->
               <div class="space-y-1.5">
                 <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">کریپتو</div>
-                <div class="grid grid-cols-2 gap-2">
+                <div id="rssPresetGrid_crypto" class="grid grid-cols-2 gap-2">
                   <button type="button" data-feed-key="watcher" data-rss-url="https://news.google.com/rss/search?q=site:watcher.guru/news&hl=en-US&gl=US&ceid=US:en" data-rss-cat="crypto" data-rss-label="Watcher.Guru" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
                       <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=watcher.guru&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" onerror="this.style.display='none'" />
@@ -4818,7 +4818,7 @@
               <!-- تحلیل -->
               <div class="space-y-1.5">
                 <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">تحلیل</div>
-                <div class="grid grid-cols-2 gap-2">
+                <div id="rssPresetGrid_analysts" class="grid grid-cols-2 gap-2">
                   <button type="button" data-feed-key="glassnode" data-rss-url="https://insights.glassnode.com/rss/" data-rss-cat="analysts" data-rss-label="Glassnode (@glassnode)" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
                       <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=glassnode.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" onerror="this.style.display='none'" />
@@ -4839,7 +4839,7 @@
               <!-- اقتصاد کلان -->
               <div class="space-y-1.5">
                 <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">اقتصاد کلان</div>
-                <div class="grid grid-cols-2 gap-2">
+                <div id="rssPresetGrid_fundamental" class="grid grid-cols-2 gap-2">
                   <button type="button" data-feed-key="marketwatch" data-rss-url="https://feeds.content.dowjones.io/public/rss/mw_topstories" data-rss-cat="fundamental" data-rss-label="MarketWatch" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
                       <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=marketwatch.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" onerror="this.style.display='none'" />
@@ -4881,7 +4881,7 @@
               <!-- هوش مصنوعی -->
               <div class="space-y-1.5">
                 <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">تکنولوژی و AI</div>
-                <div class="grid grid-cols-2 gap-2">
+                <div id="rssPresetGrid_ai" class="grid grid-cols-2 gap-2">
                   <button type="button" data-feed-key="techcrunch" data-rss-url="https://techcrunch.com/category/artificial-intelligence/feed/" data-rss-cat="ai" data-rss-label="TechCrunch AI" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
                       <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=techcrunch.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" onerror="this.style.display='none'" />
@@ -15805,6 +15805,7 @@ ${JSON.stringify(compactPayload)}`;
           }
           renderAll();
 
+          _rssOk = true;
           const statusKey = opts.keepSourceFilter || feedTitle;
           if (freshEntries.length === 0) {
             const nowHm = new Intl.DateTimeFormat('fa-IR', { hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
@@ -15866,7 +15867,7 @@ ${JSON.stringify(compactPayload)}`;
           }
           setRssStatus('دریافت مستقیم این فید در حال حاضر ممکن نشد (ممکن است محدودیت شبکه یا سقف درخواست سرویس عمومی باشد). می‌توانید متن یا JSON را از تب اول اضافه کنید.', 'error');
           showToast('خطا در دریافت زنده فید RSS — نمایش کش قبلی', 'error');
-          _rssOk = true;
+          _rssOk = false;
         } finally {
           if (fetchRssBtn) fetchRssBtn.disabled = false;
           if (fetchRssSpinner) fetchRssSpinner.classList.add('hidden');
@@ -15976,24 +15977,85 @@ ${JSON.stringify(compactPayload)}`;
           }
           if (det.type === 'rss') {
             const fullUrl = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+            const normUrl = normalizeRssUrl(fullUrl);
             const cat = rssTargetCategory ? rssTargetCategory.value : 'crypto';
             const editedName = (_unifiedCustomName && _unifiedCustomName.value.trim()) ? _unifiedCustomName.value.trim() : cleanWebsiteBrandName('', fullUrl);
+            if (isCustomOrBuiltinRssDuplicate(normUrl)) {
+              setRssStatus(`این منبع (${editedName || normUrl}) قبلاً ذخیره شده است.`, 'info');
+              showToast('این منبع قبلاً ذخیره شده است', 'info');
+              return;
+            }
+            const beforeCount = (state.items || []).length;
             const ok = await fetchLiveRss(fullUrl, cat, editedName);
             if (ok) {
               try {
                 if (editedName) saveCustomRssSource(editedName, fullUrl, cat);
               } catch {}
+              const addedDelta = Math.max(0, (state.items || []).length - beforeCount);
+              const catFa = TARGET_TAB_FA_MAP[cat] || 'کریپتو';
+              setRssStatus(
+                addedDelta > 0
+                  ? `منبع «${editedName}» در ${catFa} ذخیره شد (${toPersianDigits(addedDelta)} خبر تازه).`
+                  : `منبع «${editedName}» در ${catFa} ذخیره شد.`,
+                'success'
+              );
+              showToast(`منبع «${editedName}» در ${catFa} ذخیره شد`, 'success');
               _unifiedInput.value = '';
               _customNameDirty = false;
-              if (_unifiedCustomName) {
-                _unifiedCustomName.value = '';
-              }
+              if (_unifiedCustomName) _unifiedCustomName.value = '';
               updateUnifiedHint();
               renderSourceFilters();
+              renderSettingsCustomRssPills();
+              if (typeof renderManagedSourcesList === 'function') renderManagedSourcesList();
             }
           }
         });
       }
+      function isCustomOrBuiltinRssDuplicate(rawUrl) {
+        const norm = normalizeRssUrl(rawUrl);
+        if (!norm) return false;
+        const customList = loadCustomRssSources();
+        if (customList.some(x => x && normalizeRssUrl(x.url) === norm)) return true;
+        if (typeof BUILTIN_LIVE_FEEDS !== 'undefined' && Array.isArray(BUILTIN_LIVE_FEEDS)) {
+          if (BUILTIN_LIVE_FEEDS.some(f => f && normalizeRssUrl(f.url) === norm)) return true;
+        }
+        return false;
+      }
+      function renderSettingsCustomRssPills() {
+        const cats = ['crypto', 'analysts', 'fundamental', 'ai'];
+        const customList = loadCustomRssSources();
+        cats.forEach(cat => {
+          const grid = document.getElementById(`rssPresetGrid_${cat}`);
+          if (!grid) return;
+          grid.querySelectorAll('.rss-custom-pill').forEach(el => el.remove());
+          const matches = customList.filter(cs => cs && cs.url && (String(cs.category || 'crypto').toLowerCase() === cat));
+          matches.forEach(cs => {
+            let dom = '';
+            try { dom = new URL(normalizeRssUrl(cs.url)).hostname.replace(/^www\./i, ''); } catch {}
+            const label = String(cs.name || dom || cs.url);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'rss-preset-btn rss-custom-pill ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0';
+            btn.dataset.rssUrl = cs.url;
+            btn.dataset.rssCat = cat;
+            btn.dataset.rssLabel = label;
+            const favHtml = dom
+              ? `<img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" onerror="this.style.display='none'" />`
+              : '';
+            btn.innerHTML = `<span class="inline-flex items-center gap-1.5 min-w-0">${favHtml}<span class="ltr-inline truncate" lang="en">${escapeHtml(label)}</span></span><span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>`;
+            btn.addEventListener('click', () => {
+              const _uIn = document.getElementById('unifiedSourceInput');
+              if (_uIn) { _uIn.value = cs.url; _uIn.dispatchEvent(new Event('input')); }
+              if (rssTargetCategory) rssTargetCategory.value = cat;
+              fetchLiveRss(cs.url, cat, label, { maxItems: 20 });
+            });
+            grid.appendChild(btn);
+          });
+        });
+      }
+      window.renderSettingsCustomRssPills = renderSettingsCustomRssPills;
+      setTimeout(() => { renderSettingsCustomRssPills(); }, 60);
+
       const TARGET_TAB_FA_MAP = {
         crypto: 'کریپتو',
         analysts: 'تحلیل',
@@ -16188,6 +16250,7 @@ ${JSON.stringify(compactPayload)}`;
           if (_undoBar) _undoBar.classList.add('hidden');
           renderSourceFilters();
           renderFeed();
+          renderSettingsCustomRssPills();
           renderManagedSourcesList();
         });
       }
@@ -16240,6 +16303,7 @@ ${JSON.stringify(compactPayload)}`;
             }
             renderSourceFilters();
             renderFeed();
+            renderSettingsCustomRssPills();
             renderManagedSourcesList();
             if (removed && _undoBar && _undoText) {
               _lastDeletedRss = { entry: removed, items: removedItems };
