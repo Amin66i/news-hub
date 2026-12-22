@@ -4066,8 +4066,8 @@
         <button id="clearSearchBtn" type="button" aria-label="پاک کردن جستجو" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/10 text-slate-300 items-center justify-center text-xs hover:bg-white/20 z-10">✕</button>
       </div>
 
-      <!-- Single Sleek Filter Row: Source Popover + Fade-Masked Topic Chips + Liquid Glass Refresh -->
-      <div class="mt-2 flex items-center gap-1.5 relative">
+      <!-- Single Sleek Filter Row: Source Popover + Liquid Glass Refresh -->
+      <div class="mt-2 flex items-center justify-between gap-2 relative">
         <div id="sourceFilterRowWrap" class="hidden relative shrink-0">
           <button id="sourceMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" class="ios-press mf-filter-pill h-7 px-2.5 rounded-full text-[10.5px] font-bold inline-flex items-center gap-1 whitespace-nowrap">
             <span id="sourceMenuDot" class="hidden w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0"></span>
@@ -4087,7 +4087,7 @@
             </div>
           </div>
         </div>
-        <div id="quickFilterRow" class="flex-1 min-w-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 chips-fade-mask"></div>
+        <div id="quickFilterRow" class="hidden" aria-hidden="true"></div>
         <button id="manualRefreshBtn" type="button" aria-label="بروزرسانی فیدهای زنده" title="بروزرسانی فیدهای زنده" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-sky-300 shrink-0">
           <svg id="manualRefreshIcon" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -8998,7 +8998,8 @@ function normalizePersianGlossaryTerms(rawText) {
               const _isTg = typeof isTelegramPostItem === 'function' && isTelegramPostItem(item);
               const _isTw = typeof isSocialTwitterItem === 'function' && isSocialTwitterItem(item);
               const _dest = item.targetTab || '';
-              const _isAssignedOther = (_dest && _dest !== 'crypto') || item.category === 'analysts' || item.category === 'fundamental' || item.category === 'ai';
+              const _isAnalystTg = /glassnode|cryptoquant/i.test(`${item.source || ''} ${item.sourceUrl || item.link || ''}`);
+              const _isAssignedOther = _isAnalystTg || (_dest && _dest !== 'crypto') || item.category === 'analysts' || item.category === 'fundamental' || item.category === 'ai';
               const _isHomeSocial = (item.category === 'social' || _isTg || _isTw) && !_isAssignedOther;
               if (!_isHomeSocial && (item.category !== 'crypto' || isOnchainItem(item) || _isAssignedOther)) return false;
             } else if (state.activeTab === 'analysts') {
@@ -9301,9 +9302,66 @@ function normalizePersianGlossaryTerms(rawText) {
         return s;
       }
 
+      const STORAGE_KEY_CUSTOM_RSS_SOURCES = 'myfeed_custom_rss_sources_v1';
+      function loadCustomRssSources() {
+        const arr = safeGetStorage(STORAGE_KEY_CUSTOM_RSS_SOURCES, []);
+        return Array.isArray(arr) ? arr : [];
+      }
+      function saveCustomRssSource(name, url, category) {
+        const cleanName = String(name || '').trim();
+        const cleanUrl = String(url || '').trim();
+        const cleanCat = String(category || 'crypto').trim().toLowerCase() || 'crypto';
+        if (!cleanName) return;
+        const list = loadCustomRssSources();
+        const idx = list.findIndex(x => (cleanUrl && x.url === cleanUrl) || (x.name && x.name.toLowerCase() === cleanName.toLowerCase()));
+        const entry = { name: cleanName, url: cleanUrl, category: cleanCat };
+        if (idx >= 0) list[idx] = entry;
+        else list.push(entry);
+        safeSetStorage(STORAGE_KEY_CUSTOM_RSS_SOURCES, list);
+      }
+      function getTabSourceOptions(tab, itemsList, customSourcesList) {
+        const seen = new Set();
+        const sites = [];
+        const addSite = (lbl) => {
+          const clean = canonicalSourceLabel(lbl);
+          if (!clean) return;
+          if (/^@/.test(clean)) return;
+          if (/^(telegram|twitter|x|x\.com|x\s*\/\s*twitter|social(\s+media)?|فید شخصی)$/i.test(clean)) return;
+          const k = clean.toLowerCase();
+          if (seen.has(k)) return;
+          seen.add(k);
+          sites.push(clean);
+        };
+        if (tab === 'crypto' && typeof CRYPTO_PRIMARY_SOURCES !== 'undefined') CRYPTO_PRIMARY_SOURCES.forEach(addSite);
+        if (tab === 'fundamental' && typeof FUNDAMENTAL_PRIMARY_SOURCES !== 'undefined') FUNDAMENTAL_PRIMARY_SOURCES.forEach(addSite);
+        if (tab === 'ai' && typeof AI_PRIMARY_SOURCES !== 'undefined') AI_PRIMARY_SOURCES.forEach(addSite);
+        if (typeof BUILTIN_LIVE_FEEDS !== 'undefined' && Array.isArray(BUILTIN_LIVE_FEEDS)) {
+          BUILTIN_LIVE_FEEDS.filter(f => f && f.category === tab).forEach(f => addSite(f.shortName || f.label));
+        }
+        (Array.isArray(customSourcesList) ? customSourcesList : []).forEach(cs => {
+          if (cs && cs.name && (!cs.category || cs.category === tab)) addSite(cs.name);
+        });
+        (Array.isArray(itemsList) ? itemsList : []).forEach(it => {
+          if (!it) return;
+          const isTg = typeof isTelegramPostItem === 'function' && isTelegramPostItem(it);
+          const isTw = !isTg && ((typeof isSocialTwitterItem === 'function' && isSocialTwitterItem(it)) || (typeof isTwitterSourceName === 'function' && isTwitterSourceName(it.source, it)));
+          if (isTg || isTw) return;
+          const inTab = tab === 'analysts'
+            ? (it.category === 'analysts' || it.targetTab === 'analysts' || isOnchainItem(it))
+            : (tab === 'crypto'
+                ? (it.category === 'crypto' && !isOnchainItem(it))
+                : (it.category === tab || it.targetTab === tab));
+          if (inTab) addSite(it.source);
+        });
+        return sites;
+      }
       function matchesSelectedSource(item, selectedSource) {
         const target = String(selectedSource || '').trim().toLowerCase();
         if (!target || target === 'all') return true;
+        const isTg = typeof isTelegramPostItem === 'function' && isTelegramPostItem(item);
+        const isTw = !isTg && ((typeof isSocialTwitterItem === 'function' && isSocialTwitterItem(item)) || (typeof isTwitterSourceName === 'function' && isTwitterSourceName(item.source, item)));
+        if (target === '__social_x__') return isTw;
+        if (target === '__social_telegram__') return isTg;
         const itemCanon = canonicalSourceLabel(item.source || '').toLowerCase();
         if (itemCanon === target || itemCanon.includes(target)) return true;
         const dom = SOURCE_DOMAIN_MAP[target];
@@ -9339,64 +9397,26 @@ function normalizePersianGlossaryTerms(rawText) {
           return;
         }
 
-        let sources = [];
-        if (state.activeTab === 'crypto') {
-          sources = [...CRYPTO_PRIMARY_SOURCES];
-          state.items.forEach(it => {
-            if (it.category === 'crypto' && !isOnchainItem(it)) {
-              const lbl = canonicalSourceLabel(it.source);
-              if (lbl && !sources.includes(lbl) && /news|desk|block|slate|telegraph|watcher|bloomberg|reuters|decrypt|coin/i.test(lbl)) {
-                sources.push(lbl);
-              }
-            }
-          });
-        } else if (state.activeTab === 'fundamental') {
-          sources = [...FUNDAMENTAL_PRIMARY_SOURCES];
-          state.items.forEach(it => {
-            if (it.category === 'fundamental') {
-              const lbl = canonicalSourceLabel(it.source);
-              if (lbl && !sources.includes(lbl)) sources.push(lbl);
-            }
-          });
-        } else if (state.activeTab === 'ai') {
-          sources = [...AI_PRIMARY_SOURCES];
-          state.items.forEach(it => {
-            if (it.category === 'ai') {
-              const lbl = canonicalSourceLabel(it.source);
-              if (lbl && !sources.includes(lbl)) sources.push(lbl);
-            }
-          });
-        } else {
-          const seen = new Set();
-          state.items.forEach(it => {
-            if (it.category === state.activeTab) {
-              const lbl = canonicalSourceLabel(it.source);
-              if (lbl && !seen.has(lbl)) {
-                seen.add(lbl);
-                sources.push(lbl);
-              }
-            }
-          });
-          if (sources.length <= 1) {
-            state.activeSource = 'all';
-            sourceFilterRowWrap.classList.add('hidden');
-            return;
-          }
-        }
+        const sources = getTabSourceOptions(state.activeTab, state.items, loadCustomRssSources());
+        const validSpecials = new Set(['all', '__social_x__', '__social_telegram__']);
 
-        if (state.activeSource !== 'all' && !sources.includes(state.activeSource)) {
+        if (!validSpecials.has(state.activeSource) && !sources.includes(state.activeSource)) {
           state.activeSource = 'all';
         }
 
         sourceFilterRowWrap.classList.remove('hidden');
 
         const allActive = state.activeSource === 'all';
+        const xActive = state.activeSource === '__social_x__';
+        const tgActive = state.activeSource === '__social_telegram__';
         const sourceMenuBtn = document.getElementById('sourceMenuBtn');
         const sourceMenuLabel = document.getElementById('sourceMenuLabel');
         const sourceMenuDot = document.getElementById('sourceMenuDot');
         const sourcePopover = document.getElementById('sourcePopover');
         if (sourceMenuLabel) {
-          sourceMenuLabel.textContent = allActive ? 'منبع' : stripVisualAt(state.activeSource);
+          sourceMenuLabel.textContent = allActive
+            ? 'منبع'
+            : (xActive ? 'X.com' : (tgActive ? 'Telegram' : stripVisualAt(state.activeSource)));
         }
         if (sourceMenuDot) {
           sourceMenuDot.classList.toggle('hidden', allActive);
@@ -9406,12 +9426,16 @@ function normalizePersianGlossaryTerms(rawText) {
           sourceMenuBtn.classList.toggle('mf-filter-pill', allActive);
         }
 
-        const allCls = allActive
+        const pillStyle = (isAct) => isAct
           ? 'bg-sky-500/20 text-sky-300 border border-sky-400/40 font-extrabold'
           : 'bg-transparent text-slate-200 border border-transparent hover:bg-white/[0.08] font-semibold';
 
+        const tgIconSvg = '<svg class="w-3.5 h-3.5 shrink-0 opacity-85" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>';
+
         const pillsHtml = [
-          `<button type="button" data-source-filter="all" class="source-filter-pill ios-press w-full text-right px-3 py-1.5 rounded-xl text-[11px] flex items-center justify-between transition-all ${allCls}"><span>همه منابع</span>${allActive ? '<span class="text-[10px]">✓</span>' : ''}</button>`
+          `<button type="button" data-source-filter="all" class="source-filter-pill ios-press w-full text-right px-3 py-1.5 rounded-xl text-[11px] flex items-center justify-between transition-all ${pillStyle(allActive)}"><span>همه منابع</span>${allActive ? '<span class="text-[10px]">✓</span>' : ''}</button>`,
+          `<button type="button" data-source-filter="__social_x__" class="source-filter-pill ios-press w-full text-right px-3 py-1.5 rounded-xl text-[11px] flex items-center justify-between transition-all ${pillStyle(xActive)}"><span class="inline-flex items-center gap-1.5 min-w-0">${renderXLogoBadge(14)}<span class="ltr-inline" lang="en">X.com</span></span>${xActive ? '<span class="text-[10px]">✓</span>' : ''}</button>`,
+          `<button type="button" data-source-filter="__social_telegram__" class="source-filter-pill ios-press w-full text-right px-3 py-1.5 rounded-xl text-[11px] flex items-center justify-between transition-all ${pillStyle(tgActive)}"><span class="inline-flex items-center gap-1.5 min-w-0">${tgIconSvg}<span class="ltr-inline" lang="en">Telegram</span></span>${tgActive ? '<span class="text-[10px]">✓</span>' : ''}</button>`
         ].concat(sources.map(src => {
           const active = state.activeSource === src;
           const cls = active
@@ -9821,6 +9845,7 @@ function normalizePersianGlossaryTerms(rawText) {
             }
           }
         }
+        if (/^cryptoquant_official$/i.test(s)) return 'Cryptoquant';
         return s || 'فید شخصی';
       }
 
@@ -10060,7 +10085,7 @@ function normalizePersianGlossaryTerms(rawText) {
                         if (_isXBadge) return '<svg class="w-3 h-3 shrink-0 opacity-65" viewBox="0 0 24 24" fill="currentColor" aria-label="X"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
                         return '';
                       })()}</div>
-                      ${cleanTopicTag ? `<span class="mf-tag-quiet mf-header-pill">${formatBidi(cleanTopicTag)}</span>` : ''}
+
                     </div>
                     ${hideBreakingPill ? '' : `<span class="mf-header-pill ${sentiment.cls}"><span class="${sentiment.dotCls || 'mf-sent-dot is-neutral'}" aria-hidden="true"></span><span>${sentiment.label}</span></span>`}
                   </div>
@@ -14913,7 +14938,17 @@ ${JSON.stringify(compactPayload)}`;
       });
 
       fetchRssBtn.addEventListener('click', () => {
-        fetchLiveRss(rssUrlInput.value.trim(), rssTargetCategory.value, '');
+        {
+          const _u = rssUrlInput.value.trim();
+          const _c = rssTargetCategory.value;
+          try {
+            const _host = new URL(_u).hostname.replace(/^www\./i, '');
+            const _name = _host.split('.')[0];
+            if (_name) saveCustomRssSource(_name.charAt(0).toUpperCase() + _name.slice(1), _u, _c);
+          } catch {}
+          fetchLiveRss(_u, _c, '');
+          renderSourceFilters();
+        }
       });
 
       // --- Pull-to-Refresh & Built-in Live RSS Sync ---
