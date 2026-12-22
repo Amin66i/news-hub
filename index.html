@@ -3667,6 +3667,7 @@
     .mf-expand-btn:disabled { opacity: 0.55; cursor: default; }
     html[data-theme="light"] .mf-expand-btn { color: #0284C7; }
     html.is-android .mf-expand-btn { transition: none !important; }
+
     html[data-theme="light"] .mp-slim-pill {
       border-color: rgba(15,23,42,0.07);
       border-top-color: rgba(255,255,255,0.78);
@@ -4086,6 +4087,16 @@
               </button>
             </div>
           </div>
+        </div>
+        <div class="flex-1 min-w-0 flex items-center justify-center gap-1.5 overflow-hidden">
+          <button id="unreadToggleBtn" type="button" aria-pressed="false" class="ios-press mf-filter-pill h-7 px-2.5 rounded-full text-[10px] font-bold inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+            <span id="unreadToggleDot" class="hidden w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0"></span>
+            <span>دیده‌نشده</span>
+          </button>
+          <button id="breakingToggleBtn" type="button" aria-pressed="false" class="ios-press mf-filter-pill h-7 px-2.5 rounded-full text-[10px] font-bold inline-flex items-center gap-1 whitespace-nowrap shrink-0">
+            <span id="breakingToggleDot" class="w-1.5 h-1.5 rounded-full bg-rose-400 shrink-0" aria-hidden="true"></span>
+            <span>خبر فوری</span>
+          </button>
         </div>
         <div id="quickFilterRow" class="hidden" aria-hidden="true"></div>
         <button id="manualRefreshBtn" type="button" aria-label="بروزرسانی فیدهای زنده" title="بروزرسانی فیدهای زنده" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-sky-300 shrink-0">
@@ -8102,6 +8113,9 @@ function normalizePersianGlossaryTerms(rawText) {
         briefingExpanded: false,
         activeTab: 'crypto',
         onlyBookmarks: false,
+        onlyUnread: false,
+        onlyBreaking: false,
+        seenIds: new Set(Array.isArray(safeGetStorage('myfeed_seen_ids_v1', [])) ? safeGetStorage('myfeed_seen_ids_v1', []) : []),
         searchQuery: '',
         activeFilter: 'All',
         activeSource: 'all',
@@ -9022,6 +9036,12 @@ function normalizePersianGlossaryTerms(rawText) {
               }
             }
 
+            if (!state.onlyBookmarks && state.onlyUnread && !isItemUnread(item, state.seenIds)) {
+              return false;
+            }
+            if (!state.onlyBookmarks && state.onlyBreaking && !isStrictBreakingItem(item, state.activeTab)) {
+              return false;
+            }
             if (!state.onlyBookmarks && state.activeSource && state.activeSource !== 'all') {
               if (!matchesSelectedSource(item, state.activeSource)) return false;
             }
@@ -9039,7 +9059,7 @@ function normalizePersianGlossaryTerms(rawText) {
               const hayLower = hay.toLowerCase();
               const fLower = state.activeFilter.toLowerCase();
               if (state.activeFilter === 'Breaking') {
-                const isBreak = item.sentiment === 'important' || hayLower.includes('breaking') || TOPIC_MATCHERS['Breaking'].test(hay);
+                const isBreak = isStrictBreakingItem(item, state.activeTab);
                 if (!isBreak) return false;
               } else if (TOPIC_MATCHERS[state.activeFilter]) {
                 const matched = hayLower.includes(fLower) || TOPIC_MATCHERS[state.activeFilter].test(hay);
@@ -9297,7 +9317,7 @@ function normalizePersianGlossaryTerms(rawText) {
         if (low.includes('mit technology review') || low.includes('mit tech review') || low.includes('technologyreview')) return 'MIT Tech Review';
         if (low.includes('ars technica') || low.includes('arstechnica')) return 'Ars Technica AI';
         if (low.includes('glassnode')) return 'Glassnode';
-        if (low.includes('cryptoquant')) return 'CryptoQuant';
+        if (low.includes('cryptoquant')) return 'Cryptoquant';
         if (low === 'my feed' || low === 'myfeed') return 'myFeed';
         return s;
       }
@@ -9319,13 +9339,90 @@ function normalizePersianGlossaryTerms(rawText) {
         else list.push(entry);
         safeSetStorage(STORAGE_KEY_CUSTOM_RSS_SOURCES, list);
       }
+      const STORAGE_KEY_SEEN_IDS = 'myfeed_seen_ids_v1';
+      const MAX_SEEN_IDS = 700;
+      function capSeenIds(idsIterable, maxLen = MAX_SEEN_IDS) {
+        const arr = [];
+        const seen = new Set();
+        for (const raw of idsIterable || []) {
+          const id = String(raw || '').trim();
+          if (!id || seen.has(id)) continue;
+          seen.add(id);
+          arr.push(id);
+        }
+        return arr.length > maxLen ? arr.slice(arr.length - maxLen) : arr;
+      }
+      function markItemSeen(id) {
+        const cleanId = String(id || '').trim();
+        if (!cleanId) return;
+        if (state.seenIds.has(cleanId)) return;
+        state.seenIds.add(cleanId);
+        const capped = capSeenIds(state.seenIds, MAX_SEEN_IDS);
+        state.seenIds = new Set(capped);
+        safeSetStorage(STORAGE_KEY_SEEN_IDS, capped);
+      }
+      function isItemUnread(item, seenSet) {
+        if (!item || !item.id) return true;
+        return !(seenSet && seenSet.has(String(item.id)));
+      }
+      const STRICT_BREAKING_WINDOW_MS = 3 * 60 * 60 * 1000;
+      const STRICT_BREAKING_MACRO_RE = /\b(?:cpi|fomc|federal\s+reserve|powell|interest\s+rates?|rate\s+cuts?|rate\s+hikes?|inflation|pce|nfp|nonfarm|payrolls?|gdp|unemployment|tariffs?|treasury\s+yields?|recession)\b|\bfed\s|(?:اقتصاد\s*کلان|نرخ\s*بهره|کاهش\s*نرخ|افزایش\s*نرخ|تورم|فدرال\s*رزرو|پاول|اشتغال|تعرفه)/i;
+      const STRICT_BREAKING_NOISE_RE = /\b(?:opinion|analysis|prediction|price\s+prediction|forecast|could|might|should|how\s+to|what\s+is|explained|guide|review|weekly|roundup|recap|digest|newsletter|podcast|interview|watch:|editorial|commentary)\b|\bwhy\s|(?:تحلیل|پیش[\s‌]?بینی|احتمال|چرا|راهنما|گزارش\s*هفتگی|جمع[\s‌]?بندی|پادکست|مصاحبه)/i;
+      const STRICT_BREAKING_TRIGGER_RE = /\b(?:hack(?:ed)?|exploit(?:ed)?|breach|drained|rug\s+pull|bankrupt(?:cy)?|insolvency|halted|outage|withdrawals?\s+paused|suspend\s+withdrawals?|depeg(?:ged)?|attack|sec\s+approves?|sec\s+rejects?|sec\s+sues?|etf\s+approved|etf\s+rejected|spot\s+etf|lawsuit|indicted|arrested|guilty|subpoena|court\s+rules?|court\s+ruling|sanctions?|banned|all-time\s+high|ath|new\s+high|plunges|crashes|liquidat(?:ion|ions|ed)|binance\s+lists?|coinbase\s+lists?|delists?|delisting|acquires?|acquisition|merger|mainnet\s+launch|launches?\s+mainnet|just\s+in:|breaking:)\b|(?:هک|اکسپلویت|ورشکستگی|توقف\s*برداشت|توقف\s*شبکه|دیپگ|تایید\s*etf|رد\s*etf|حکم\s*دادگاه|شکایت|تحریم|توقیف|ممنوعیت|رکورد\s*تاریخی|سقوط\s*شدید|لیکویید|لیست\s*شدن|دی[\s‌]?لیست|تملک|ادغام|فوری:)/i;
+
+      function isStrictBreakingItem(item, tabKey, nowMs = Date.now()) {
+        if (!item || typeof item !== 'object') return false;
+        const tab = String(tabKey || item.targetTab || item.category || 'crypto').toLowerCase();
+
+        // Layer 1: Recency gate (strict 3 hours)
+        const rawTs = item.publishedAt || item.timestamp || item.pubDate || '';
+        const ts = typeof rawTs === 'number' ? rawTs : Date.parse(String(rawTs));
+        if (!Number.isFinite(ts) || ts <= 0) return false;
+        if (ts > nowMs + 5 * 60 * 1000) return false;
+        if (nowMs - ts > STRICT_BREAKING_WINDOW_MS) return false;
+
+        // Layer 2: Macro exclusion outside fundamental tab
+        const macroHay = `${item.originalTitle || ''} ${item.title || ''} ${item.originalSummary || ''} ${item.summary || ''}`;
+        if (tab === 'fundamental') {
+          return item.sentiment === 'important' || STRICT_BREAKING_MACRO_RE.test(macroHay) || STRICT_BREAKING_TRIGGER_RE.test(`${item.originalTitle || ''} ${item.title || ''}`);
+        }
+        if (STRICT_BREAKING_MACRO_RE.test(macroHay)) return false;
+
+        // Layer 3: Headline-only tier-1 event trigger + anti-noise exclusion
+        const titleRaw = `${item.originalTitle || ''} ${item.title || ''}`.trim();
+        const headline = titleRaw || String(item.originalSummary || item.summary || item.text || '').trim().slice(0, 180);
+        if (!headline) return false;
+        if (STRICT_BREAKING_NOISE_RE.test(headline)) return false;
+        return STRICT_BREAKING_TRIGGER_RE.test(headline);
+      }
+
+      function getSourceFaviconDomain(srcLabel, customSourcesList) {
+        const low = String(srcLabel || '').trim().toLowerCase();
+        if (!low) return '';
+        if (SOURCE_DOMAIN_MAP[low]) return SOURCE_DOMAIN_MAP[low];
+        if (typeof BUILTIN_LIVE_FEEDS !== 'undefined' && Array.isArray(BUILTIN_LIVE_FEEDS)) {
+          const bf = BUILTIN_LIVE_FEEDS.find(f => f && ((f.shortName && f.shortName.toLowerCase() === low) || (f.label && f.label.toLowerCase().includes(low))));
+          if (bf && bf.url) {
+            try { return new URL(bf.url).hostname.replace(/^www\./i, ''); } catch {}
+          }
+        }
+        const cs = (Array.isArray(customSourcesList) ? customSourcesList : []).find(c => c && c.name && c.name.toLowerCase() === low);
+        if (cs && cs.url) {
+          try { return new URL(cs.url).hostname.replace(/^www\./i, ''); } catch {}
+        }
+        return '';
+      }
       function getTabSourceOptions(tab, itemsList, customSourcesList) {
         const seen = new Set();
         const sites = [];
         const addSite = (lbl) => {
-          const clean = canonicalSourceLabel(lbl);
+          const rawStr = String(lbl || '').trim();
+          const isNamedOnchain = /\b(glassnode|cryptoquant)\b/i.test(rawStr);
+          if (!isNamedOnchain && (/\(@[^)]+\)/.test(rawStr) || /\b(xforceglobal|altstreet\s*bets?)\b/i.test(rawStr))) return;
+          const clean = canonicalSourceLabel(rawStr);
           if (!clean) return;
           if (/^@/.test(clean)) return;
+          if (!isNamedOnchain && /\(@[^)]+\)/.test(clean)) return;
           if (/^(telegram|twitter|x|x\.com|x\s*\/\s*twitter|social(\s+media)?|فید شخصی)$/i.test(clean)) return;
           const k = clean.toLowerCase();
           if (seen.has(k)) return;
@@ -9343,9 +9440,18 @@ function normalizePersianGlossaryTerms(rawText) {
         });
         (Array.isArray(itemsList) ? itemsList : []).forEach(it => {
           if (!it) return;
+          const rawSrc = String(it.source || '');
+          const isNamedOnchain = /\b(glassnode|cryptoquant)\b/i.test(rawSrc);
+          const plat = String(it.platform || '').toLowerCase();
           const isTg = typeof isTelegramPostItem === 'function' && isTelegramPostItem(it);
-          const isTw = !isTg && ((typeof isSocialTwitterItem === 'function' && isSocialTwitterItem(it)) || (typeof isTwitterSourceName === 'function' && isTwitterSourceName(it.source, it)));
-          if (isTg || isTw) return;
+          const isTw = !isTg && (
+            plat === 'twitter' || plat === 'x' || Boolean(it.isX) ||
+            /\(@[^)]+\)/.test(rawSrc) ||
+            /\b(xforceglobal|altstreet\s*bets?)\b/i.test(rawSrc) ||
+            (typeof isSocialTwitterItem === 'function' && isSocialTwitterItem(it)) ||
+            (typeof isTwitterSourceName === 'function' && isTwitterSourceName(it.source, it))
+          );
+          if (isTg || (isTw && !isNamedOnchain)) return;
           const inTab = tab === 'analysts'
             ? (it.category === 'analysts' || it.targetTab === 'analysts' || isOnchainItem(it))
             : (tab === 'crypto'
@@ -9388,6 +9494,37 @@ function normalizePersianGlossaryTerms(rawText) {
         if (!sourceName) return;
         singleSourceStatusMap[sourceName.toLowerCase()] = { text, tone };
         renderSourceFilters();
+        const _unreadBtn = document.getElementById('unreadToggleBtn');
+        const _unreadDot = document.getElementById('unreadToggleDot');
+        if (_unreadBtn) {
+          _unreadBtn.classList.toggle('mf-filter-pill-active', !!state.onlyUnread);
+          _unreadBtn.classList.toggle('mf-filter-pill', !state.onlyUnread);
+          _unreadBtn.setAttribute('aria-pressed', String(!!state.onlyUnread));
+          if (!_unreadBtn.dataset.unreadBound) {
+            _unreadBtn.dataset.unreadBound = '1';
+            _unreadBtn.addEventListener('click', () => {
+              state.onlyUnread = !state.onlyUnread;
+              renderAll();
+            });
+          }
+        }
+        if (_unreadDot) _unreadDot.classList.toggle('hidden', !state.onlyUnread);
+        const _brkBtn = document.getElementById('breakingToggleBtn');
+        const _brkDot = document.getElementById('breakingToggleDot');
+        if (_brkBtn) {
+          _brkBtn.classList.toggle('mf-filter-pill-active', !!state.onlyBreaking);
+          _brkBtn.classList.toggle('mf-filter-pill', !state.onlyBreaking);
+          _brkBtn.setAttribute('aria-pressed', String(!!state.onlyBreaking));
+          if (!_brkBtn.dataset.brkBound) {
+            _brkBtn.dataset.brkBound = '1';
+            _brkBtn.addEventListener('click', () => {
+              state.onlyBreaking = !state.onlyBreaking;
+              renderAll();
+            });
+          }
+        }
+        if (_brkDot) _brkDot.classList.toggle('bg-white', !!state.onlyBreaking);
+        if (_brkDot) _brkDot.classList.toggle('bg-rose-400', !state.onlyBreaking);
       }
 
       function renderSourceFilters() {
@@ -9431,10 +9568,12 @@ function normalizePersianGlossaryTerms(rawText) {
           : 'bg-transparent text-slate-200 border border-transparent hover:bg-white/[0.08] font-semibold';
 
         const tgIconSvg = '<svg class="w-3.5 h-3.5 shrink-0 opacity-85" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>';
+        const xIconSvg = '<svg class="w-3.5 h-3.5 shrink-0 opacity-90" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+        const customRssCache = loadCustomRssSources();
 
         const pillsHtml = [
           `<button type="button" data-source-filter="all" class="source-filter-pill ios-press w-full text-right px-3 py-1.5 rounded-xl text-[11px] flex items-center justify-between transition-all ${pillStyle(allActive)}"><span>همه منابع</span>${allActive ? '<span class="text-[10px]">✓</span>' : ''}</button>`,
-          `<button type="button" data-source-filter="__social_x__" class="source-filter-pill ios-press w-full text-right px-3 py-1.5 rounded-xl text-[11px] flex items-center justify-between transition-all ${pillStyle(xActive)}"><span class="inline-flex items-center gap-1.5 min-w-0">${renderXLogoBadge(14)}<span class="ltr-inline" lang="en">X.com</span></span>${xActive ? '<span class="text-[10px]">✓</span>' : ''}</button>`,
+          `<button type="button" data-source-filter="__social_x__" class="source-filter-pill ios-press w-full text-right px-3 py-1.5 rounded-xl text-[11px] flex items-center justify-between transition-all ${pillStyle(xActive)}"><span class="inline-flex items-center gap-1.5 min-w-0">${xIconSvg}<span class="ltr-inline" lang="en">X.com</span></span>${xActive ? '<span class="text-[10px]">✓</span>' : ''}</button>`,
           `<button type="button" data-source-filter="__social_telegram__" class="source-filter-pill ios-press w-full text-right px-3 py-1.5 rounded-xl text-[11px] flex items-center justify-between transition-all ${pillStyle(tgActive)}"><span class="inline-flex items-center gap-1.5 min-w-0">${tgIconSvg}<span class="ltr-inline" lang="en">Telegram</span></span>${tgActive ? '<span class="text-[10px]">✓</span>' : ''}</button>`
         ].concat(sources.map(src => {
           const active = state.activeSource === src;
@@ -9444,7 +9583,11 @@ function normalizePersianGlossaryTerms(rawText) {
           const isTwSrc = String(src).startsWith('@');
           const cleanSrc = isTwSrc ? stripVisualAt(src) : src;
           const isLtr = /^[@A-Za-z]/.test(src);
-          return `<button type="button" data-source-filter="${escapeHtml(src)}" class="source-filter-pill ios-press w-full text-right px-3 py-1.5 rounded-xl text-[11px] flex items-center justify-between transition-all ${cls}"><span class="inline-flex items-center gap-1.5 min-w-0">${isTwSrc ? renderXLogoBadge(14) : ''}<span class="${isLtr ? 'ltr-inline' : ''} truncate" ${isLtr ? 'lang="en"' : ''}>${isLtr ? escapeHtml(cleanSrc) : formatBidi(cleanSrc)}</span></span>${active ? '<span class="text-[10px]">✓</span>' : ''}</button>`;
+          const favDom = isTwSrc ? '' : getSourceFaviconDomain(src, customRssCache);
+          const logoHtml = isTwSrc
+            ? xIconSvg
+            : (favDom ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(favDom)}&sz=32" alt="" loading="lazy" class="w-3.5 h-3.5 rounded-[4px] object-contain shrink-0 bg-white/90 p-[1px]" onerror="this.remove()" />` : '');
+          return `<button type="button" data-source-filter="${escapeHtml(src)}" class="source-filter-pill ios-press w-full text-right px-3 py-1.5 rounded-xl text-[11px] flex items-center justify-between transition-all ${cls}"><span class="inline-flex items-center gap-1.5 min-w-0">${logoHtml}<span class="${isLtr ? 'ltr-inline' : ''} truncate" ${isLtr ? 'lang="en"' : ''}>${isLtr ? escapeHtml(cleanSrc) : formatBidi(cleanSrc)}</span></span>${active ? '<span class="text-[10px]">✓</span>' : ''}</button>`;
         }));
 
         sourceFilterRow.innerHTML = pillsHtml.join('');
@@ -9833,8 +9976,8 @@ function normalizePersianGlossaryTerms(rawText) {
       function cleanSourceDisplayName(rawSource) {
         let s = stripVisualAt(String(rawSource || '').trim());
         if (!s) return 'فید شخصی';
-        // Strip parenthetical handle suffix: "James Check (@_Checkmatey_)" -> "James Check"
-        s = s.replace(/\s*\([^)]*\)\s*$/g, '').trim();
+        // Strip parenthetical handle suffix: "XForceGlobal (@XForceGlobal)" -> "XForceGlobal"
+        s = s.replace(/\s*\(@[^)]+\)\s*$/g, '').replace(/\s*\([^)]*\)\s*$/g, '').trim();
         // Strip redundant lowercase/domain prefix before comma: "cryptoquant_com, CryptoQuant" -> "CryptoQuant"
         if (s.includes(',')) {
           const parts = s.split(',').map(x => x.trim()).filter(Boolean);
@@ -10054,8 +10197,12 @@ function normalizePersianGlossaryTerms(rawText) {
           const isSummaryLtr = showingOriginal || isMostlyEnglishText(displaySummary);
           const needsTranslation = !_titleHasFa && (/[A-Za-z]/.test(String(item.title || '')) || /انگلیسی/.test(String(item.tag || '')));
           const isTranslatingNow = state.translatingIds.has(item.id);
-          const sentiment = SENTIMENT_META[item.sentiment] || SENTIMENT_META.neutral;
-          const hideBreakingPill = item.sentiment === 'important' && (state.activeTab === 'analysts' || item.category === 'analysts');
+          const _isStrictBreak = isStrictBreakingItem(item, state.activeTab);
+          const _effectiveSentKey = item.sentiment === 'important'
+            ? (_isStrictBreak ? 'important' : 'neutral')
+            : item.sentiment;
+          const sentiment = SENTIMENT_META[_effectiveSentKey] || SENTIMENT_META.neutral;
+          const hideBreakingPill = _effectiveSentKey === 'important' && (state.activeTab === 'analysts' || item.category === 'analysts');
           const hasMetrics = Array.isArray(item.metrics) && item.metrics.length > 0;
           const hasPoints = Array.isArray(item.keyPoints) && item.keyPoints.length > 0;
           const catLabelMap = { analysts: 'تحلیلگران', social: 'Social Media', crypto: 'کریپتو', fundamental: 'فاندامنتال', ai: 'هوش مصنوعی' };
@@ -11502,13 +11649,17 @@ function normalizePersianGlossaryTerms(rawText) {
           clearSearchBtn.classList.remove('flex');
           state.activeFilter = 'All';
           state.activeSource = 'all';
+          state.onlyUnread = false;
+          state.onlyBreaking = false;
           renderAll();
           return;
         }
 
         const trackLink = e.target.closest('[data-track-view]');
         if (trackLink) {
+          markItemSeen(trackLink.dataset.trackView);
           incrementSupabaseView(trackLink.dataset.trackView);
+          if (state.onlyUnread) renderFeed();
           return;
         }
 
@@ -11518,6 +11669,7 @@ function normalizePersianGlossaryTerms(rawText) {
         const id = btn.dataset.id;
         const item = state.items.find(i => i.id === id);
         if (!item) return;
+        markItemSeen(id);
 
         if (action === 'toggle-analysis') {
           if (state.expandedIds.has(id)) {
