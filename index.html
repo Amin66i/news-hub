@@ -4088,11 +4088,6 @@
           </div>
         </div>
         <div id="quickFilterRow" class="flex-1 min-w-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 chips-fade-mask"></div>
-        <button id="translateTabBtn" type="button" aria-label="ترجمه اخبار این تب" title="ترجمه اخبار این تب" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-sky-300 shrink-0">
-          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
-          </svg>
-        </button>
         <button id="manualRefreshBtn" type="button" aria-label="بروزرسانی فیدهای زنده" title="بروزرسانی فیدهای زنده" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-sky-300 shrink-0">
           <svg id="manualRefreshIcon" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -8932,6 +8927,16 @@ function normalizePersianGlossaryTerms(rawText) {
           kms
         ].filter(Boolean).join(' ');
       }
+      function cleanTopicTagLabel(raw) {
+        const s = String(raw || '').replace(/\bx\s*\/\s*twitter\b/gi, '');
+        const platformNoiseRe = /^(telegram|twitter|x|توییتر|تلگرام|social(\s+media)?|انگلیسی|ترجمه\s*سریع|ترجمه\s*AI|تحلیل\s*AI|english)$/i;
+        const parts = s
+          .split(/\s*[•·|]\s*|\s+[-–—]\s+/)
+          .map(p => p.trim())
+          .filter(p => p && !platformNoiseRe.test(p));
+        const out = parts.join(' • ').trim();
+        return /^breaking(\s+news)?$/i.test(out) && !/[•·|]/.test(String(raw || '')) ? '' : out;
+      }
       function hasExpandableText(item) {
         if (!item || typeof item !== 'object') return false;
         const raw = String(item.rawText || '').trim();
@@ -10029,11 +10034,7 @@ function normalizePersianGlossaryTerms(rawText) {
           const hasMetrics = Array.isArray(item.metrics) && item.metrics.length > 0;
           const hasPoints = Array.isArray(item.keyPoints) && item.keyPoints.length > 0;
           const catLabelMap = { analysts: 'تحلیلگران', social: 'Social Media', crypto: 'کریپتو', fundamental: 'فاندامنتال', ai: 'هوش مصنوعی' };
-          const _rawTopic = String(item.tag || catLabelMap[item.category] || '')
-            .replace(/\s*[•·|\-]\s*(انگلیسی|ترجمه\s*سریع|ترجمه\s*AI|تحلیل\s*AI|English)\s*$/i, '')
-            .replace(/^(انگلیسی|ترجمه\s*سریع|ترجمه\s*AI|تحلیل\s*AI)$/i, '')
-            .trim();
-          const cleanTopicTag = /^(breaking(\s+news)?|telegram|twitter|x|x\s*\/\s*twitter|توییتر|تلگرام|social(\s+media)?)$/i.test(_rawTopic) ? '' : _rawTopic;
+          const cleanTopicTag = cleanTopicTagLabel(item.tag || catLabelMap[item.category] || '');
           const onchainChipsHtml = detectOnchainChipsForItem(item, 2).map(oc => `<button type="button" data-action="open-glossary" data-glossary-key="${oc.key}" class="ios-press mf-tag-quiet px-2 py-0.5 rounded-full text-[9.5px] font-semibold inline-flex items-center gap-1"><span class="ltr-inline onchain-term-link" lang="en">${escapeHtml(oc.chipLabel)}</span></button>`).join('');
           const isLiveCard = Boolean(item.isSupabase || isUuid(item.id));
           const hasExtraChips = Boolean(onchainChipsHtml || isLiveCard || item.isPinned || state.onlyBookmarks);
