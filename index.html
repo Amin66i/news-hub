@@ -3446,21 +3446,22 @@
     }
     .mf-notif-unread-badge {
       position: absolute;
-      top: -3px;
-      right: -3px;
-      min-width: 16px;
-      height: 16px;
-      padding: 0 4px;
+      top: -4px;
+      right: -4px;
+      min-width: 14px;
+      height: 14px;
+      padding: 0 3px;
       border-radius: 9999px;
       background: #f8fafc;
       color: #0f172a;
-      font-size: 9px;
+      font-size: 8px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 1.5px solid rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(15, 23, 42, 0.85);
       line-height: 1;
+      pointer-events: none;
     }
     html[data-theme="light"] .mf-notif-unread-badge {
       background: #1a1a20;
@@ -14420,7 +14421,7 @@ ${JSON.stringify(compactPayload)}`;
         const BATCH_SIZE = 5;
 
         try {
-          if (!silent) setSearchRefreshStatus(true, `ایکس: ۰/${toPersianDigits(total)}...`);
+          if (!silent) setSearchRefreshStatus(true, 'در حال دریافت آخرین خبرها');
 
           for (let start = 0; start < total; start += BATCH_SIZE) {
             const batch = mergedTwitterList.slice(start, start + BATCH_SIZE);
@@ -14514,7 +14515,7 @@ ${JSON.stringify(compactPayload)}`;
               onProgress(progressLabel, completedCount, total, addedEntries.length);
             } else if (!silent) {
               setRssStatus(progressLabel, 'info');
-              setSearchRefreshStatus(true, progressLabel);
+              setSearchRefreshStatus(true, 'در حال دریافت آخرین خبرها');
             }
           }
 
@@ -14783,7 +14784,7 @@ ${JSON.stringify(compactPayload)}`;
 
       function setTopRefreshIndicator(mode, label = '') {
         if (mode === 'refreshing') {
-          setSearchRefreshStatus(true, label || 'در حال دریافت جدیدترین اخبار...');
+          setSearchRefreshStatus(true, 'در حال دریافت آخرین خبرها');
         } else {
           setSearchRefreshStatus(false);
         }
@@ -14862,7 +14863,7 @@ ${JSON.stringify(compactPayload)}`;
         if (isRefreshingFeeds) return;
         isRefreshingFeeds = true;
 
-        setSearchRefreshStatus(true, 'در حال دریافت جدیدترین اخبار...');
+        setSearchRefreshStatus(true, 'در حال دریافت آخرین خبرها');
         manualRefreshBtn.disabled = true;
         manualRefreshIcon.classList.add('animate-spin');
 
@@ -14932,7 +14933,7 @@ ${JSON.stringify(compactPayload)}`;
             const c = computeSyncCounts(earlyGemTr + translatedCount);
             statsText.textContent = formatSyncStatsLabel(c.addedFromFeed, c.freshTr, c.alreadyCached);
           }
-          setSearchRefreshStatus(true, label);
+          setSearchRefreshStatus(true, 'در حال دریافت آخرین خبرها');
         };
 
         try {
