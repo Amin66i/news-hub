@@ -15609,7 +15609,7 @@ function normalizePersianGlossaryTerms(rawText) {
                 method: 'POST',
                 headers: buildWorkerHeaders(wCfgSingle.token),
                 body: JSON.stringify(payload)
-              }, 45000);
+              }, 55000);
               break;
             } catch (_sErr) {
               if (_sAtt === 0 && /abort|timeout|fetch|network|زمان انتظار/i.test(String((_sErr && _sErr.message) || _sErr || ''))) {
@@ -15998,7 +15998,7 @@ Summary: ${srcSummary}`;
             method: 'POST',
             headers: buildWorkerHeaders(wCfgTr.token),
             body: JSON.stringify({ items: compactPayload })
-          }, 45000);
+          }, 55000);
           if (resTr && resTr.status === 401) notifyWorkerAuth401();
           const jsonTr = await resTr.json().catch(() => null);
           if (!resTr.ok || !jsonTr || !jsonTr.ok || !Array.isArray(jsonTr.rows)) {
@@ -18725,6 +18725,9 @@ ${JSON.stringify(compactPayload)}`;
         let _streamStop = false;
         let _streamConsecFails = 0;
         let _streamLastErr = '';
+        let _streamLastErrFriendly = '';
+        let _streamLastErrShort = '';
+        let _streamInFlightBatch = 0;
         let _streamPendingResolvers = [];
 
         const finishStreamIfIdle = () => {
@@ -18752,6 +18755,11 @@ ${JSON.stringify(compactPayload)}`;
                   );
                   continue;
                 }
+                _streamInFlightBatch = needTr.length;
+                updateProgressUi(
+                  `دریافت اخبار ${toPersianDigits(doneNewsFeeds)}/${toPersianDigits(totalFeeds)} • توییتر ${toPersianDigits(doneTwitter)}/${toPersianDigits(totalTwitter)}`,
+                  10 + (doneNewsFeeds / Math.max(1, totalFeeds)) * 45 + (doneTwitter / Math.max(1, totalTwitter)) * 40
+                );
                 const trRes = await callGeminiBatchTranslate(geminiKey, needTr);
                 if (!trRes || !Array.isArray(trRes.rows)) {
                   throw new Error('پاسخ نامعتبر از سرویس ترجمه');
@@ -18774,6 +18782,8 @@ ${JSON.stringify(compactPayload)}`;
                   }
                   if (row.tag && String(row.tag).trim()) {
                     liveCard.tag = String(row.tag).trim();
+                  } else if (typeof hasPersianChars === 'function' && hasPersianChars(nextTitle) && /انگلیسی|ترجمه سریع/.test(String(liveCard.tag || ''))) {
+                    liveCard.tag = String(liveCard.tag || '').replace(/•\s*(?:انگلیسی|ترجمه سریع)/g, '• ترجمه AI').replace(/(?:انگلیسی|ترجمه سریع)/g, 'ترجمه AI');
                   }
                   if (row.sentiment && ['bullish', 'bearish', 'important', 'neutral'].includes(String(row.sentiment).toLowerCase())) {
                     liveCard.sentiment = String(row.sentiment).toLowerCase();
@@ -18784,6 +18794,7 @@ ${JSON.stringify(compactPayload)}`;
                   }
                   updatedHere++;
                 });
+                _streamInFlightBatch = 0;
                 if (updatedHere > 0) {
                   earlyGemTr += updatedHere;
                   persistItems();
@@ -18809,8 +18820,11 @@ ${JSON.stringify(compactPayload)}`;
                     : is429
                       ? 'سقف درخواست/سهمیه ترجمه (HTTP 429) پر شده؛ صف متوقف شد.'
                       : `ترجمه متوقف شد (۲ خطای متوالی): ${formatFriendlyErrorFa(sMsg).slice(0, 65)}`;
+                  _streamInFlightBatch = 0;
+                  _streamLastErrFriendly = friendly;
+                  _streamLastErrShort = isAuth ? 'خطای دسترسی' : (is429 ? 'محدودیت سهمیه (429)' : 'خطای ترجمه');
                   if (progressText) progressText.textContent = friendly;
-                  if (statsText) statsText.textContent = isAuth ? 'خطای دسترسی' : (is429 ? 'محدودیت سهمیه (429)' : 'خطای ترجمه');
+                  if (statsText) statsText.textContent = _streamLastErrShort;
                   const stEl = document.getElementById('geminiTestStatus');
                   if (stEl) {
                     stEl.textContent = friendly;
@@ -18821,7 +18835,8 @@ ${JSON.stringify(compactPayload)}`;
               }
             }
           } finally {
-            _streamActiveWorkers--;
+            _streamInFlightBatch = 0;
+            _streamActiveWorkers = Math.max(0, _streamActiveWorkers - 1);
             finishStreamIfIdle();
           }
         };
@@ -18856,8 +18871,17 @@ ${JSON.stringify(compactPayload)}`;
         };
 
         const updateProgressUi = (label, pct) => {
-          if (progressText) progressText.textContent = label;
           if (progressBar) progressBar.style.width = `${Math.min(100, Math.max(6, Math.round(pct)))}%`;
+          if (_streamStop && _streamLastErrFriendly) {
+            if (progressText) progressText.textContent = _streamLastErrFriendly;
+            if (statsText) statsText.textContent = _streamLastErrShort || 'خطای ترجمه';
+            setSearchRefreshStatus(true, 'خطا در ترجمه اخبار');
+            return;
+          }
+          const trSuffix = _streamInFlightBatch > 0
+            ? ` • در حال ترجمه ${toPersianDigits(_streamInFlightBatch)} خبر...`
+            : (_streamQueue.length > 0 ? ` • صف ترجمه: ${toPersianDigits(_streamQueue.length)}` : '');
+          if (progressText) progressText.textContent = label + trSuffix;
           if (statsText) {
             const c = computeSyncCounts(earlyGemTr + translatedCount);
             statsText.textContent = formatSyncStatsLabel(c.addedFromFeed, c.freshTr, c.alreadyCached);
