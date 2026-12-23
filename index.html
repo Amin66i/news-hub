@@ -22324,25 +22324,7 @@ ${JSON.stringify(compactPayload)}`;
         </div>
       </div>
 
-      <!-- Quick Action Row -->
-      <div class="grid grid-cols-3 gap-2 mt-3">
-        <button type="button" id="spFilterBtn" class="sp-action-btn is-primary rounded-xl py-2 px-2 text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer">
-          <span>فیلتر در فید</span>
-        </button>
-        <a id="spOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="sp-action-btn rounded-xl py-2 px-2 text-[11px] font-bold flex items-center justify-center gap-1 no-underline">
-          <span>باز کردن منبع</span>
-        </a>
-        <button type="button" id="spNotifyBtn" class="sp-action-btn rounded-xl py-2 px-2 text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer">
-          <span id="spNotifyLabel">اعلان این منبع</span>
-        </button>
-      </div>
 
-      <!-- Segmented Filter Pills -->
-      <div class="grid grid-cols-3 gap-1 mt-3 p-1 rounded-xl bg-black/[0.04]">
-        <button type="button" data-sp-seg="all" class="sp-seg-btn is-active rounded-lg py-1.5 text-[11px] font-bold cursor-pointer">همه</button>
-        <button type="button" data-sp-seg="breaking" class="sp-seg-btn rounded-lg py-1.5 text-[11px] font-bold cursor-pointer">خبر فوری</button>
-        <button type="button" data-sp-seg="saved" class="sp-seg-btn rounded-lg py-1.5 text-[11px] font-bold cursor-pointer">ذخیره‌شده</button>
-      </div>
     </div>
 
     <!-- Scrollable Articles List -->
@@ -22497,8 +22479,8 @@ ${JSON.stringify(compactPayload)}`;
         if (!currentMeta) return;
         const prefs = loadNotifyPrefs();
         const isOn = Boolean(prefs[currentMeta.notifyKey]);
-        notifyBtn.classList.toggle('is-notify-on', isOn);
-        notifyLabel.textContent = isOn ? 'اعلان فعال ✓' : 'اعلان این منبع';
+        if (notifyBtn) notifyBtn.classList.toggle('is-notify-on', isOn);
+        if (notifyLabel) notifyLabel.textContent = isOn ? 'اعلان فعال ✓' : 'اعلان این منبع';
       }
 
       function renderSheetArticles() {
@@ -22586,11 +22568,9 @@ ${JSON.stringify(compactPayload)}`;
         domainEl.textContent = currentMeta.domain;
 
         if (currentMeta.openUrl) {
-          openLink.href = currentMeta.openUrl;
-          openLink.classList.remove('opacity-50', 'pointer-events-none');
+          if (openLink) { openLink.href = currentMeta.openUrl; openLink.classList.remove('opacity-50', 'pointer-events-none'); }
         } else {
-          openLink.href = '#';
-          openLink.classList.add('opacity-50', 'pointer-events-none');
+          if (openLink) { openLink.href = '#'; openLink.classList.add('opacity-50', 'pointer-events-none'); }
         }
 
         updateNotifyButton();
@@ -22638,7 +22618,7 @@ ${JSON.stringify(compactPayload)}`;
         });
       });
 
-      notifyBtn.addEventListener('click', () => {
+      if (notifyBtn) notifyBtn.addEventListener('click', () => {
         if (!currentMeta) return;
         const prefs = loadNotifyPrefs();
         const nextVal = !prefs[currentMeta.notifyKey];
@@ -22650,7 +22630,7 @@ ${JSON.stringify(compactPayload)}`;
         if (b) b.showToast(nextVal ? `اعلان ${currentMeta.shortName} فعال شد` : `اعلان ${currentMeta.shortName} غیرفعال شد`, nextVal ? 'success' : 'info');
       });
 
-      filterBtn.addEventListener('click', () => {
+      if (filterBtn) filterBtn.addEventListener('click', () => {
         const b = getBridge();
         const st = getLiveState();
         if (!currentMeta || !st) return;
