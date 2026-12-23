@@ -12589,7 +12589,7 @@ function normalizePersianGlossaryTerms(rawText) {
                 summary: raw.slice(0, 1200)
               }]
             })
-          }, 30000);
+          }, 45000);
           if (resTr && resTr.status === 401) notifyWorkerAuth401();
           const jsonTr = await resTr.json().catch(() => null);
           const row = jsonTr && jsonTr.ok && Array.isArray(jsonTr.rows) ? jsonTr.rows[0] : null;
@@ -12674,6 +12674,7 @@ function normalizePersianGlossaryTerms(rawText) {
         if (_msb) _msb.scrollTop = 0;
         requestAnimationFrame(() => {
           manageModal.classList.add('open');
+          if (typeof window.syncCustomRssSourcesFromServer === 'function') window.syncCustomRssSourcesFromServer({ verbose: true });
           requestAnimationFrame(syncBodyScrollLock);
         });
       }
@@ -13609,9 +13610,34 @@ function normalizePersianGlossaryTerms(rawText) {
       const STORAGE_KEY_FAST_PROXY = 'persian_news_hub_fast_proxy_v1';
       let _preferredProxyId = String(safeGetStorage(STORAGE_KEY_FAST_PROXY, '') || '');
 
-      async function fetchWithTimeout(resourceUrl, options = {}, timeoutMs = 5500) {
+      function formatFriendlyErrorFa(err) {
+        const raw = String((err && err.message) || err || '').trim();
+        if (!raw) return 'خطای نامشخص در ارتباط با سرور';
+        if (/signal is aborted|aborted without reason|aborterror|زمان انتظار/i.test(raw)) {
+          return 'زمان انتظار سرور به پایان رسید؛ دوباره تلاش می‌شود';
+        }
+        if (/failed to fetch|networkerror|load failed|network/i.test(raw)) {
+          return 'اختلال موقت در اتصال اینترنت یا سرور';
+        }
+        if (/429|quota|resource_exhausted|rate/i.test(raw)) {
+          return 'سقف درخواست/سهمیه موقتاً پر شده است';
+        }
+        if (/503|overloaded|unavailable|high demand/i.test(raw)) {
+          return 'سرور ترجمه موقتاً شلوغ است';
+        }
+        return raw;
+      }
+      window.formatFriendlyErrorFa = formatFriendlyErrorFa;
+
+      async function fetchWithTimeout(resourceUrl, options = {}, timeoutMs = 8000) {
         const controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-        const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+        const timer = controller ? setTimeout(() => {
+          try {
+            controller.abort(new Error('زمان انتظار سرور به پایان رسید'));
+          } catch (_e) {
+            try { controller.abort(); } catch (_e2) {}
+          }
+        }, timeoutMs) : null;
         try {
           const opts = controller ? { ...options, signal: controller.signal } : options;
           return await fetch(resourceUrl, opts);
@@ -13624,7 +13650,7 @@ function normalizePersianGlossaryTerms(rawText) {
         {
           id: 'allorigins_raw',
           run: async (bustedUrl, ts) => {
-            const res = await fetchWithTimeout('https://api.allorigins.win/raw?url=' + encodeURIComponent(bustedUrl) + '&_cb=' + ts, { cache: 'no-store' }, 5500);
+            const res = await fetchWithTimeout('https://api.allorigins.win/raw?url=' + encodeURIComponent(bustedUrl) + '&_cb=' + ts, { cache: 'no-store' }, 8000);
             if (!res.ok) return null;
             const parsed = parseXmlRssItems(await res.text());
             return (parsed && parsed.items.length > 0) ? parsed : null;
@@ -13633,7 +13659,7 @@ function normalizePersianGlossaryTerms(rawText) {
         {
           id: 'corsproxy',
           run: async (bustedUrl, ts) => {
-            const res = await fetchWithTimeout('https://corsproxy.io/?url=' + encodeURIComponent(bustedUrl) + '&_cb=' + ts, { cache: 'no-store' }, 5500);
+            const res = await fetchWithTimeout('https://corsproxy.io/?url=' + encodeURIComponent(bustedUrl) + '&_cb=' + ts, { cache: 'no-store' }, 8000);
             if (!res.ok) return null;
             const parsed = parseXmlRssItems(await res.text());
             return (parsed && parsed.items.length > 0) ? parsed : null;
@@ -14793,11 +14819,23 @@ function normalizePersianGlossaryTerms(rawText) {
             title: String(rawTitle || '').slice(0, 260),
             summary: String((meta && meta.rawSummary) || rawDesc || '').slice(0, 420)
           };
-          const resSingle = await fetchWithTimeout(`${wCfgSingle.url}/api/translate`, {
-            method: 'POST',
-            headers: buildWorkerHeaders(wCfgSingle.token),
-            body: JSON.stringify(payload)
-          }, 30000);
+          let resSingle = null;
+          for (let _sAtt = 0; _sAtt < 2; _sAtt++) {
+            try {
+              resSingle = await fetchWithTimeout(`${wCfgSingle.url}/api/translate`, {
+                method: 'POST',
+                headers: buildWorkerHeaders(wCfgSingle.token),
+                body: JSON.stringify(payload)
+              }, 45000);
+              break;
+            } catch (_sErr) {
+              if (_sAtt === 0 && /abort|timeout|fetch|network|زمان انتظار/i.test(String((_sErr && _sErr.message) || _sErr || ''))) {
+                await new Promise(r => setTimeout(r, 900));
+                continue;
+              }
+              throw new Error(formatFriendlyErrorFa(_sErr));
+            }
+          }
           if (resSingle && resSingle.status === 401) notifyWorkerAuth401();
           const jsonSingle = await resSingle.json().catch(() => null);
           if (!resSingle.ok || !jsonSingle || !jsonSingle.ok || !jsonSingle.result) {
@@ -15177,7 +15215,7 @@ Summary: ${srcSummary}`;
             method: 'POST',
             headers: buildWorkerHeaders(wCfgTr.token),
             body: JSON.stringify({ items: compactPayload })
-          }, 30000);
+          }, 45000);
           if (resTr && resTr.status === 401) notifyWorkerAuth401();
           const jsonTr = await resTr.json().catch(() => null);
           if (!resTr.ok || !jsonTr || !jsonTr.ok || !Array.isArray(jsonTr.rows)) {
@@ -15574,7 +15612,7 @@ ${JSON.stringify(compactPayload)}`;
                     }
                     _geminiBackoffUntil = Date.now() + 45000;
                     stopRequested = true;
-                  } else if (/failed to fetch|network|abort|timeout/i.test(msg) && attempt === 0) {
+                  } else if (/failed to fetch|network|abort|timeout|زمان انتظار/i.test(msg) && attempt === 0) {
                     await sleep(1200);
                     continue;
                   }
@@ -15589,14 +15627,14 @@ ${JSON.stringify(compactPayload)}`;
                   if (stEl) {
                     const is503 = /experiencing high demand|overloaded|503|UNAVAILABLE/i.test(lastErr);
                     const is429 = /429|RESOURCE_EXHAUSTED|quota/i.test(lastErr);
-                    const isNet = /abort|fetch|network|timeout/i.test(lastErr);
+                    const isNet = /abort|fetch|network|timeout|زمان انتظار/i.test(lastErr);
                     const friendly = is503
                       ? 'سرور جمنای موقتا شلوغ است؛ کمی بعد دوباره امتحان می‌شود'
                       : is429
                         ? 'سقف درخواست/سهمیه Gemini (HTTP 429) پر شده؛ کمی بعد دوباره تلاش کنید.'
                         : isNet
-                          ? 'خطای شبکه/اتصال به Gemini (فیلترینگ یا اینترنت را بررسی کنید).'
-                          : `خطا در ترجمه دسته‌ای: ${lastErr.slice(0, 90)}`;
+                          ? 'زمان انتظار یا اتصال به سرور ترجمه برقرار نشد؛ کمی بعد دوباره تلاش می‌شود.'
+                          : `خطا در ترجمه دسته‌ای: ${formatFriendlyErrorFa(lastErr).slice(0, 90)}`;
                     stEl.textContent = friendly;
                     stEl.className = 'text-[10.5px] font-bold text-rose-400 mt-1 leading-snug';
                   }
@@ -15606,7 +15644,7 @@ ${JSON.stringify(compactPayload)}`;
                     showToast(
                       is503Toast
                         ? 'سرور جمنای موقتا شلوغ است؛ کمی بعد دوباره امتحان می‌شود'
-                        : `خطا در ترجمه دسته‌ای: ${lastErr.slice(0, 65)}`,
+                        : `خطا در ترجمه دسته‌ای: ${formatFriendlyErrorFa(lastErr).slice(0, 65)}`,
                       is503Toast ? 'warn' : 'error'
                     );
                   }
@@ -16589,7 +16627,9 @@ ${JSON.stringify(compactPayload)}`;
             const favHtml = dom
               ? `<img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" onerror="this.style.display='none'" />`
               : '';
-            btn.innerHTML = `<span class="inline-flex items-center gap-1.5 min-w-0">${favHtml}<span class="ltr-inline truncate" lang="en">${escapeHtml(label)}</span></span><span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>`;
+            const _isLocalPill = _serverRssLoaded && !_serverRssUrlsSet.has(canonicalRssKey(cs.url));
+            btn.title = _isLocalPill ? `${label} (فقط لوکال — با سرور همگام نشده)` : label;
+            btn.innerHTML = `<span class="inline-flex items-center gap-1.5 min-w-0">${favHtml}<span class="ltr-inline truncate" lang="en">${escapeHtml(label)}</span></span><span class="rss-pill-dot w-1.5 h-1.5 rounded-full ${_isLocalPill ? 'bg-rose-400' : 'bg-emerald-400'} shrink-0"></span>`;
             btn.addEventListener('click', () => {
               const _uIn = document.getElementById('unifiedSourceInput');
               if (_uIn) { _uIn.value = cs.url; _uIn.dispatchEvent(new Event('input')); }
@@ -17367,7 +17407,7 @@ ${JSON.stringify(compactPayload)}`;
             }))
         ];
         const total = mergedTwitterList.length;
-        const BATCH_SIZE = 5;
+        const BATCH_SIZE = document.documentElement.classList.contains('is-android') ? 5 : 3;
 
         try {
           if (!silent) setSearchRefreshStatus(true, 'در حال بروزرسانی اخبار و ترجمه');
@@ -18028,7 +18068,9 @@ ${JSON.stringify(compactPayload)}`;
           // 3b) Public Telegram channels (Social Media) in parallel (non-blocking)
           const socialPromise = fetchTelegramSocialPosts().catch(() => ({ added: 0, addedCards: [] }));
 
-          const [, , twOutcomeResult, socialOutcomeResult] = await Promise.all([sharedPromise, newsPromise, twitterPromise, socialPromise]);
+          const settledAll = await Promise.allSettled([sharedPromise, newsPromise, twitterPromise, socialPromise]);
+          const twOutcomeResult = (settledAll[2] && settledAll[2].status === 'fulfilled') ? settledAll[2].value : { added: 0, failed: 0, addedEntries: [] };
+          const socialOutcomeResult = (settledAll[3] && settledAll[3].status === 'fulfilled') ? settledAll[3].value : { added: 0, addedCards: [] };
           if (socialOutcomeResult && socialOutcomeResult.added > 0) {
             sharedAdded += socialOutcomeResult.added;
             succeededFeeds++;
@@ -18139,7 +18181,7 @@ ${JSON.stringify(compactPayload)}`;
                   const res = await batchTranslateCards(remaining, {
                     batchSize: 3,
                     maxItems: Infinity,
-                    concurrency: 2,
+                    concurrency: 3,
                     silentErrors: true,
                     priorityQueueIfBusy: true,
                     onProgress: (p) => {
@@ -18147,9 +18189,13 @@ ${JSON.stringify(compactPayload)}`;
                     }
                   });
                   if (res && res.busy) {
-                    stopSmoothTrProgress();
+                    if (statsText) {
+                      const qC = computeSyncCounts(earlyGemTr);
+                      statsText.textContent = formatSyncStatsLabel(qC.addedFromFeed, qC.freshTr, qC.alreadyCached);
+                    }
+                    if (progressBar) progressBar.style.width = '55%';
                     if (progressText) progressText.textContent = res.queued
-                      ? 'صف ترجمه اخبار تازه فعال شد...'
+                      ? 'صف ترجمه اخبار تازه در پس‌زمینه در حال اجراست...'
                       : 'ترجمه در پس‌زمینه هم‌اکنون فعال است...';
                     return;
                   }
@@ -18192,7 +18238,7 @@ ${JSON.stringify(compactPayload)}`;
             })();
           }
         } catch (err) {
-          showToast('خطا در بروزرسانی فیدهای زنده', 'error');
+          showToast(`خطا در بروزرسانی فیدها: ${formatFriendlyErrorFa(err)}`, 'error');
         } finally {
           isRefreshingFeeds = false;
           window._lastRefreshSucceededFeeds = succeededFeeds;
