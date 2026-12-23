@@ -14404,6 +14404,13 @@ function normalizePersianGlossaryTerms(rawText) {
       ];
 
       async function fetchSingleRssUrl(url) {
+        // Prefer Worker central Edge Cache proxy when configured (graceful fallback on 404/error)
+        if (!/fxtwitter\.com/i.test(String(url || ''))) {
+          const viaWorker = await fetchRssViaWorkerProxy(url);
+          if (viaWorker && Array.isArray(viaWorker.items) && viaWorker.items.length > 0) {
+            return viaWorker;
+          }
+        }
         const ts = Date.now();
         const bustedUrl = appendCacheBuster(url);
 
@@ -15378,8 +15385,73 @@ function normalizePersianGlossaryTerms(rawText) {
 
       function buildWorkerHeaders(token) {
         const headers = { 'Content-Type': 'application/json' };
-        if (token) headers['x-myfeed-token'] = token;
+        const cleanToken = String(token || '').trim();
+        if (cleanToken) headers['x-myfeed-token'] = cleanToken;
         return headers;
+      }
+
+      /* Worker Edge Cache proxy helpers (graceful fallback on 404 / network error) */
+      let _workerRssProxy404 = false;
+      let _workerXProxy404 = false;
+      async function parseProxyResponseToRss(res) {
+        if (!res || !res.ok) return null;
+        const ctype = String(res.headers.get('content-type') || '').toLowerCase();
+        if (ctype.includes('json')) {
+          const data = await res.json().catch(() => null);
+          if (data && Array.isArray(data.items) && data.items.length > 0) {
+            return { feed: data.feed || {}, items: data.items };
+          }
+          if (data && data.xml && typeof data.xml === 'string') {
+            const p = parseXmlRssItems(data.xml);
+            return (p && p.items.length > 0) ? p : null;
+          }
+          return null;
+        }
+        const rawText = await res.text().catch(() => '');
+        if (!rawText) return null;
+        const trimmed = rawText.trim();
+        if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+          try {
+            const data = JSON.parse(trimmed);
+            if (data && Array.isArray(data.items) && data.items.length > 0) {
+              return { feed: data.feed || {}, items: data.items };
+            }
+          } catch (_) {}
+        }
+        const parsed = parseXmlRssItems(rawText);
+        return (parsed && parsed.items.length > 0) ? parsed : null;
+      }
+      async function fetchRssViaWorkerProxy(url) {
+        if (_workerRssProxy404) return null;
+        const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : null;
+        if (!wCfg || wCfg.mode !== 'worker' || !wCfg.url) return null;
+        try {
+          const cleanUrl = String(wCfg.url).replace(/\/+$/, '');
+          const hdrs = {};
+          const tk = String(wCfg.token || '').trim();
+          if (tk) hdrs['x-myfeed-token'] = tk;
+          const res = await fetchWithTimeout(cleanUrl + '/api/proxy/rss?url=' + encodeURIComponent(url), { method: 'GET', headers: hdrs, cache: 'no-store' }, 6500);
+          if (res.status === 404) { _workerRssProxy404 = true; return null; }
+          return await parseProxyResponseToRss(res);
+        } catch (_) {
+          return null;
+        }
+      }
+      async function fetchXViaWorkerProxy(handle) {
+        if (_workerXProxy404) return null;
+        const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : null;
+        if (!wCfg || wCfg.mode !== 'worker' || !wCfg.url) return null;
+        try {
+          const cleanUrl = String(wCfg.url).replace(/\/+$/, '');
+          const hdrs = {};
+          const tk = String(wCfg.token || '').trim();
+          if (tk) hdrs['x-myfeed-token'] = tk;
+          const res = await fetchWithTimeout(cleanUrl + '/api/proxy/x?handle=' + encodeURIComponent(String(handle || '').replace(/^@/, '')), { method: 'GET', headers: hdrs, cache: 'no-store' }, 6500);
+          if (res.status === 404) { _workerXProxy404 = true; return null; }
+          return await parseProxyResponseToRss(res);
+        } catch (_) {
+          return null;
+        }
       }
 
       async function callGeminiModelChain(apiKey, payloadBuilder, { forceDiscover = false, timeoutMs = 55000, maxModels = 0, preferredOrder = null } = {}) {
@@ -15923,7 +15995,9 @@ Summary: ${srcSummary}`;
           if (resTr && resTr.status === 401) notifyWorkerAuth401();
           const jsonTr = await resTr.json().catch(() => null);
           if (!resTr.ok || !jsonTr || !jsonTr.ok || !Array.isArray(jsonTr.rows)) {
-            throw new Error((jsonTr && jsonTr.error) || `خطای ترجمه Worker (HTTP ${resTr.status})`);
+            const trErr = new Error((jsonTr && jsonTr.error) || `خطای ترجمه Worker (HTTP ${resTr.status})`);
+            trErr.status = resTr.status;
+            throw trErr;
           }
           console.info('[myFeed translate]', jsonTr.model || 'worker', `${jsonTr.durationMs || 0}ms`, `cacheHits=${jsonTr.cacheHits || 0}`, jsonTr.attempts || []);
           return { rows: jsonTr.rows, model: jsonTr.model || 'worker' };
@@ -16248,6 +16322,7 @@ ${JSON.stringify(compactPayload)}`;
         const inFlightIds = new Set();
         const attemptedIds = new Set();
         const succeededIds = new Set();
+        let consecutiveBatchFailures = 0;
 
         const takeNextChunk = () => {
           if (stopRequested || remaining.length === 0 || processedCount >= effectiveMax) return null;
@@ -16308,14 +16383,18 @@ ${JSON.stringify(compactPayload)}`;
                   break;
                 } catch (err) {
                   const msg = String((err && err.message) || 'خطای ناشناخته Gemini');
+                  const status = Number((err && err.status) || 0);
                   lastErr = msg;
-                  if (/429|quota|rate/i.test(msg)) {
-                    if (attempt === 0) {
-                      await sleep(6000);
-                      continue;
-                    }
-                    _geminiBackoffUntil = Date.now() + 45000;
+                  if (status === 401 || status === 403 || /\b(401|403)\b|unauthorized|forbidden|توکن|رمز دسترسی/i.test(msg)) {
+                    lastErr = `خطای احراز هویت سرور ترجمه (HTTP ${status || 401}) — رمز دسترسی را بررسی کنید یا در حالت کاربر عادی آن را خالی بگذارید.`;
                     stopRequested = true;
+                    break;
+                  }
+                  if (status === 429 || /429|quota|rate/i.test(msg)) {
+                    _geminiBackoffUntil = Date.now() + 45000;
+                    lastErr = 'سقف درخواست/سهمیه ترجمه (HTTP 429) پر شده؛ صف متوقف شد تا کمی بعد دوباره تلاش شود.';
+                    stopRequested = true;
+                    break;
                   } else if (/failed to fetch|network|abort|timeout|زمان انتظار/i.test(msg) && attempt === 0) {
                     await sleep(1200);
                     continue;
@@ -16325,8 +16404,28 @@ ${JSON.stringify(compactPayload)}`;
               }
 
               if (!result || !Array.isArray(result.rows)) {
+                consecutiveBatchFailures++;
+                if (consecutiveBatchFailures >= 2) {
+                  stopRequested = true;
+                }
+                const stopSuffix = (stopRequested && consecutiveBatchFailures >= 2 && !/401|403|429/.test(lastErr))
+                  ? ' (توقف خودکار پس از ۲ خطای متوالی)'
+                  : '';
                 if (lastErr) {
-                  _lastBatchErrorBanner = lastErr;
+                  _lastBatchErrorBanner = lastErr + stopSuffix;
+                  const pTextEl = document.getElementById('updateAllProgressText');
+                  const pStatsEl = document.getElementById('updateAllStatsText');
+                  const pWrapEl = document.getElementById('updateAllProgressWrap');
+                  if (pWrapEl) pWrapEl.classList.remove('hidden');
+                  const isAuthErr = /401|403|احراز هویت/.test(lastErr);
+                  const is429Err = /429|RESOURCE_EXHAUSTED|quota/.test(lastErr);
+                  const friendlyBar = isAuthErr
+                    ? lastErr
+                    : is429Err
+                      ? 'سقف درخواست/سهمیه ترجمه (HTTP 429) پر شده؛ کمی بعد دوباره تلاش کنید.'
+                      : `ترجمه متوقف شد: ${formatFriendlyErrorFa(lastErr).slice(0, 75)}${stopSuffix}`;
+                  if (pTextEl) pTextEl.textContent = friendlyBar;
+                  if (pStatsEl) pStatsEl.textContent = isAuthErr ? 'خطای دسترسی' : (is429Err ? 'محدودیت سهمیه (429)' : 'خطای ترجمه');
                   const stEl = document.getElementById('geminiTestStatus');
                   if (stEl) {
                     const is503 = /experiencing high demand|overloaded|503|UNAVAILABLE/i.test(lastErr);
@@ -16357,6 +16456,7 @@ ${JSON.stringify(compactPayload)}`;
               }
 
               // Stream & paint immediately as each 3-item batch finishes!
+              consecutiveBatchFailures = 0;
               let chunkUpdated = 0;
               result.rows.forEach((row, rIdx) => {
                 if (!row || !row.title) return;
@@ -18133,7 +18233,10 @@ ${JSON.stringify(compactPayload)}`;
                 const i = start + bIdx;
                 try {
                   const feedUrl = `https://fxtwitter.com/${acc.handle}/feed.xml`;
-                  const data = await fetchSingleRssUrl(feedUrl);
+                  let data = await fetchXViaWorkerProxy(acc.handle);
+                  if (!data || !Array.isArray(data.items) || data.items.length === 0) {
+                    data = await fetchSingleRssUrl(feedUrl);
+                  }
                   if (!data || !Array.isArray(data.items) || data.items.length === 0) {
                     return { ok: false, acc, entries: [] };
                   }
@@ -18739,7 +18842,7 @@ ${JSON.stringify(compactPayload)}`;
                           if (typeof hydrateTranslationsFromWorkerCache === 'function') {
                             earlyKvHits += Number(await hydrateTranslationsFromWorkerCache(earlyTargets)) || 0;
                           }
-                          const earlyRemain = getPrioritizedUntranslatedCards(state.items).slice(0, 3);
+                          const earlyRemain = getPrioritizedUntranslatedCards(state.items).slice(0, 6);
                           if (earlyRemain.length === 0) return;
                           const eRes = await batchTranslateCards(earlyRemain, {
                             batchSize: 3,
