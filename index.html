@@ -594,6 +594,39 @@
     .onchain-term-link {
       text-decoration: none;
     }
+    .onchain-count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 16px;
+      padding: 0 5px;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .onchain-count-pill.is-nonzero {
+      background: rgba(245, 158, 11, 0.22);
+      color: #FCD34D;
+      border: 1px solid rgba(245, 158, 11, 0.34);
+    }
+    html[data-theme="light"] .onchain-count-pill.is-nonzero {
+      background: rgba(217, 119, 6, 0.14);
+      color: #B45309;
+      border: 1px solid rgba(217, 119, 6, 0.28);
+    }
+    .onchain-count-pill.is-zero {
+      background: rgba(148, 163, 184, 0.18);
+      color: rgba(241, 245, 249, 0.70);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+    }
+    html[data-theme="light"] .onchain-count-pill.is-zero {
+      background: rgba(30, 29, 27, 0.08);
+      color: rgba(30, 29, 27, 0.62);
+      border: 1px solid rgba(30, 29, 27, 0.12);
+    }
 
     /* Search-bar embedded refresh indicator (zero overlap with cards or links) */
     #searchInput.has-refresh-overlay::placeholder {
@@ -9995,6 +10028,7 @@ function normalizePersianGlossaryTerms(rawText) {
           item.summary,
           item.originalSummary,
           item.translatedSummary,
+          item.fullTranslatedSummary,
           item.analysis,
           item.originalAnalysis,
           item.text,
@@ -10031,7 +10065,7 @@ function normalizePersianGlossaryTerms(rawText) {
         if (/glassnode|cryptoquant|coinglass|santiment|into\s*the\s*block|whale\s*alert/i.test(`${item.source || ''} ${item.tag || ''} ${item.sourceUrl || item.link || ''}`)) return true;
         if (item.category === 'crypto' || item.category === 'fundamental' || item.targetTab === 'crypto' || item.targetTab === 'fundamental') {
           const hay = `${item.originalTitle || ''} ${item.title || ''} ${item.originalSummary || ''} ${item.summary || ''} ${item.tag || ''}`;
-          return /(on[\s-]?chain|mvrv|nupl|sopr|net[\s-]?flows?|exchange\s*(?:in|out)?flows?|exchange\s*reserves?|exchange\s*balances?|realized\s*(?:cap|value|price|profit|loss)|funding\s*rates?|open\s*interest|oi|whales?|sth|lth|short[\s-]*term\s*holders?|long[\s-]*term\s*holders?|cdd|coin\s*days?\s*destroyed|puell|fear\s*(?:&|and|\/)?\s*greed|extreme\s*(?:fear|greed)|sentiment|miner\s*(?:revenue|capitulation|outflow|selling))|(?:آن[\s‌]?چین|فاندینگ|قرارداد(?:های)?\s*باز|جریان\s*(?:خالص\s*)?صرافی|ورود\s*به\s*صرافی|خروج\s*از\s*صرافی|ذخایر\s*صرافی|ذخیر[هۀ]\s*صرافی|ارزش\s*تحقق[\s‌]?یافته|نهنگ|هولدر|ترس\s*و\s*طمع)/i.test(hay);
+          return /\b(on[\s-]?chain|mvrv|nupl|sopr|net[\s-]?flows?|exchange\s*(?:in|out)?flows?|exchange\s*reserves?|exchange\s*balances?|realized\s*(?:cap|value|price|profit|loss)|funding\s*rates?|open\s*interest|\boi\b|whales?|sth|lth|short[\s-]*term\s*holders?|long[\s-]*term\s*holders?|cdd|coin\s*days?\s*destroyed|puell|fear\s*(?:&|and|\/)?\s*greed|extreme\s*(?:fear|greed)|sentiment|miner\s*(?:revenue|capitulation|outflow|selling))\b|(?:آن[\s‌]?چین|فاندینگ|قرارداد(?:های)?\s*باز|جریان\s*(?:خالص\s*)?صرافی|ورود\s*به\s*صرافی|خروج\s*از\s*صرافی|ذخایر\s*صرافی|ذخیر[هۀ]\s*صرافی|ارزش\s*تحقق[\s‌]?یافته|نهنگ|هولدر|ترس\s*و\s*طمع)/i.test(hay);
         }
         return false;
       }
@@ -12383,7 +12417,7 @@ function normalizePersianGlossaryTerms(rawText) {
           return {
             ind,
             matched,
-            chipHtml: `<button type="button" data-onchain-key="${ind.key}" class="onchain-ind-pill ios-press shrink-0 px-2.5 py-1 rounded-full border text-[10.5px] inline-flex items-center gap-1.5 transition-all ${chipCls}"><span class="ltr-inline onchain-term-link" lang="en">${escapeHtml(ind.label)}</span><span class="inline-flex items-center justify-center min-w-[18px] h-[16px] px-1.5 rounded-full text-[10px] font-extrabold tabular-nums leading-none ${matched.length > 0 ? 'bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/25' : 'bg-slate-500/12 opacity-60'}">${toPersianDigits(matched.length)}</span></button>`
+            chipHtml: `<button type="button" data-onchain-key="${ind.key}" class="onchain-ind-pill ios-press shrink-0 px-2.5 py-1 rounded-full border text-[10.5px] inline-flex items-center gap-1.5 transition-all ${chipCls}"><span class="ltr-inline onchain-term-link" lang="en">${escapeHtml(ind.label)}</span><span class="onchain-count-pill ${matched.length > 0 ? 'is-nonzero' : 'is-zero'}">${toPersianDigits(matched.length)}</span></button>`
           };
         });
 
@@ -16343,19 +16377,37 @@ ${JSON.stringify(compactPayload)}`;
           if (det.type === 'rss') {
             const fullUrl = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
             const normUrl = normalizeRssUrl(fullUrl);
+            const normKey = String(normUrl || '').toLowerCase();
             const cat = rssTargetCategory ? rssTargetCategory.value : 'crypto';
             const editedName = (_unifiedCustomName && _unifiedCustomName.value.trim()) ? _unifiedCustomName.value.trim() : cleanWebsiteBrandName('', fullUrl);
-            if (isCustomOrBuiltinRssDuplicate(normUrl)) {
-              setRssStatus(`این منبع (${editedName || normUrl}) قبلاً ذخیره شده است.`, 'info');
-              showToast('این منبع قبلاً ذخیره شده است', 'info');
+            const isBuiltin = (typeof BUILTIN_LIVE_FEEDS !== 'undefined' && Array.isArray(BUILTIN_LIVE_FEEDS))
+              ? BUILTIN_LIVE_FEEDS.some(f => f && normalizeRssUrl(f.url).toLowerCase() === normKey)
+              : false;
+            if (isBuiltin) {
+              setRssStatus(`این منبع (${editedName || normUrl}) در منابع پیش‌فرض برنامه فعال است.`, 'info');
+              showToast('این منبع در منابع پیش‌فرض فعال است', 'info');
               return;
             }
+            const wCfg = typeof getMyFeedWorkerConfig === 'function'
+              ? getMyFeedWorkerConfig()
+              : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+            if (!_serverRssLoaded) {
+              await syncCustomRssSourcesFromServer({ skipBackfill: true });
+            }
+            const localEntry = loadCustomRssSources().find(x => x && normalizeRssUrl(x.url).toLowerCase() === normKey) || null;
+            const serverHasUrl = _serverRssLoaded && _serverRssUrlsSet.has(normKey);
+            if (serverHasUrl) {
+              setRssStatus(`این منبع (${editedName || normUrl}) قبلاً روی سرور اضافه شده است.`, 'info');
+              showToast('این منبع قبلاً روی سرور اضافه شده است', 'info');
+              return;
+            }
+            const wasLocalOnly = Boolean(localEntry && !serverHasUrl);
+            removeDeletedRssTombstone(normUrl);
             const beforeCount = (state.items || []).length;
-            const ok = await fetchLiveRss(fullUrl, cat, editedName);
+            const ok = wasLocalOnly ? true : await fetchLiveRss(fullUrl, cat, editedName);
             if (ok) {
-              const wCfg = typeof getMyFeedWorkerConfig === 'function'
-                ? getMyFeedWorkerConfig()
-                : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+              const postName = (wasLocalOnly && localEntry.name && !(_unifiedCustomName && _unifiedCustomName.value.trim())) ? localEntry.name : editedName;
+              const postTab = (wasLocalOnly && (localEntry.targetTab || localEntry.category) && !(_unifiedCustomName && _unifiedCustomName.value.trim())) ? (localEntry.targetTab || localEntry.category) : cat;
               const headers = { 'Content-Type': 'application/json' };
               if (wCfg.token) headers['x-myfeed-token'] = wCfg.token;
               let srvOk = false;
@@ -16364,52 +16416,74 @@ ${JSON.stringify(compactPayload)}`;
                 const srvRes = await fetch(`${wCfg.url}/api/rss-sources`, {
                   method: 'POST',
                   headers,
-                  body: JSON.stringify({ name: editedName, url: normUrl, targetTab: cat })
+                  body: JSON.stringify({ name: postName, url: normUrl, targetTab: postTab })
                 });
                 if (srvRes.status === 401 || srvRes.status === 403) {
-                  setRssStatus('برای ذخیره دائمی فید روی سرور، رمز ادمین معتبر لازم است (۴۰۱/۴۰۳).', 'error');
-                  showToast('رمز ادمین برای ذخیره روی سرور لازم است', 'error');
+                  if (!wasLocalOnly) saveCustomRssSource(postName, normUrl, postTab);
+                  setRssStatus('این منبع فعلاً فقط روی این دستگاه (لوکال) ماند؛ برای همگام‌سازی روی سرور، رمز ادمین معتبر لازم است (۴۰۱/۴۰۳).', 'error');
+                  showToast('فقط لوکال ذخیره شد — رمز ادمین لازم است', 'error');
+                  renderSourceFilters();
+                  renderSettingsCustomRssPills();
+                  if (typeof renderManagedSourcesList === 'function') renderManagedSourcesList();
                   return;
                 }
                 if (!srvRes.ok) {
+                  if (!wasLocalOnly) saveCustomRssSource(postName, normUrl, postTab);
                   const errJ = await srvRes.json().catch(() => null);
-                  setRssStatus((errJ && errJ.error) || `خطا در ذخیره فید روی سرور (${srvRes.status}).`, 'error');
-                  showToast('خطا در ذخیره فید روی سرور', 'error');
+                  setRssStatus((errJ && errJ.error) ? `${errJ.error} (فعلاً فقط روی این دستگاه ماند)` : `خطا در ذخیره روی سرور (${srvRes.status}) — منبع فعلاً فقط روی این دستگاه ماند.`, 'error');
+                  showToast('ذخیره روی سرور ناموفق بود — فعلاً لوکال ماند', 'error');
+                  renderSourceFilters();
+                  renderSettingsCustomRssPills();
+                  if (typeof renderManagedSourcesList === 'function') renderManagedSourcesList();
                   return;
                 }
                 srvData = await srvRes.json().catch(() => null);
                 srvOk = Boolean(srvData && srvData.ok);
               } catch {
-                setRssStatus('ارتباط با سرور برای ذخیره دائمی فید برقرار نشد.', 'error');
-                showToast('ارتباط با سرور برقرار نشد', 'error');
+                if (!wasLocalOnly) saveCustomRssSource(postName, normUrl, postTab);
+                setRssStatus('ارتباط با سرور برقرار نشد — این منبع فعلاً فقط روی این دستگاه (لوکال) ماند تا همگام شود.', 'error');
+                showToast('آفلاین — منبع فعلاً فقط لوکال ماند', 'error');
+                renderSourceFilters();
+                renderSettingsCustomRssPills();
+                if (typeof renderManagedSourcesList === 'function') renderManagedSourcesList();
                 return;
               }
               if (!srvOk) {
-                setRssStatus('پاسخ سرور برای ذخیره فید نامعتبر بود.', 'error');
+                if (!wasLocalOnly) saveCustomRssSource(postName, normUrl, postTab);
+                setRssStatus('پاسخ سرور نامعتبر بود — منبع فعلاً فقط روی این دستگاه (لوکال) ماند.', 'error');
                 return;
               }
               try {
-                const savedName = (srvData && srvData.source && srvData.source.name) ? srvData.source.name : editedName;
+                const savedName = (srvData && srvData.source && srvData.source.name) ? srvData.source.name : postName;
                 const savedUrl = (srvData && srvData.source && srvData.source.url) ? srvData.source.url : normUrl;
-                const savedTab = (srvData && srvData.source && srvData.source.targetTab) ? srvData.source.targetTab : cat;
+                const savedTab = (srvData && srvData.source && srvData.source.targetTab) ? srvData.source.targetTab : postTab;
                 if (Array.isArray(srvData && srvData.sources)) {
+                  updateServerRssSet(srvData.sources);
                   mergeServerRssSourcesIntoLocal(srvData.sources, true);
                 } else {
+                  _serverRssUrlsSet.add(normalizeRssUrl(savedUrl).toLowerCase());
+                  _serverRssLoaded = true;
                   saveCustomRssSource(savedName, savedUrl, savedTab);
                 }
               } catch {}
               const addedDelta = Math.max(0, (state.items || []).length - beforeCount);
-              const catFa = TARGET_TAB_FA_MAP[cat] || 'کریپتو';
+              const catFa = TARGET_TAB_FA_MAP[postTab] || 'کریپتو';
               const isDup = Boolean(srvData && srvData.duplicate);
-              setRssStatus(
-                isDup
-                  ? `منبع «${editedName}» قبلاً روی سرور ذخیره شده بود و همگام‌سازی شد.`
-                  : (addedDelta > 0
-                      ? `منبع «${editedName}» در ${catFa} روی سرور ذخیره شد (${toPersianDigits(addedDelta)} خبر تازه).`
-                      : `منبع «${editedName}» در ${catFa} روی سرور ذخیره شد.`),
-                'success'
-              );
-              showToast(`منبع «${editedName}» روی سرور ذخیره شد`, 'success');
+              if (wasLocalOnly) {
+                fetchLiveRss(fullUrl, postTab, postName).catch(() => {});
+                setRssStatus(`منبع «${postName}» قبلاً فقط روی این دستگاه بود و حالا روی سرور همگام شد.`, 'success');
+                showToast(`«${postName}» روی سرور همگام شد`, 'success');
+              } else {
+                setRssStatus(
+                  isDup
+                    ? `منبع «${postName}» قبلاً روی سرور ذخیره شده بود و همگام‌سازی شد.`
+                    : (addedDelta > 0
+                        ? `منبع «${postName}» در ${catFa} روی سرور ذخیره شد (${toPersianDigits(addedDelta)} خبر تازه).`
+                        : `منبع «${postName}» در ${catFa} روی سرور ذخیره شد.`),
+                  'success'
+                );
+                showToast(`منبع «${postName}» روی سرور ذخیره شد`, 'success');
+              }
               _unifiedInput.value = '';
               _customNameDirty = false;
               if (_unifiedCustomName) _unifiedCustomName.value = '';
@@ -16557,17 +16631,133 @@ ${JSON.stringify(compactPayload)}`;
         return true;
       }
 
-      async function syncCustomRssSourcesFromServer() {
+      const STORAGE_KEY_DELETED_RSS_TOMBSTONES = 'myfeed_deleted_rss_tombstones_v1';
+      let _serverRssUrlsSet = new Set();
+      let _serverRssLoaded = false;
+      let _rssBackfillInFlight = false;
+
+      function loadDeletedRssTombstones() {
+        try {
+          const arr = safeGetStorage(STORAGE_KEY_DELETED_RSS_TOMBSTONES, []);
+          return new Set((Array.isArray(arr) ? arr : []).map(u => normalizeRssUrl(u).toLowerCase()).filter(Boolean));
+        } catch {
+          return new Set();
+        }
+      }
+      function saveDeletedRssTombstones(setObj) {
+        try {
+          safeSetStorage(STORAGE_KEY_DELETED_RSS_TOMBSTONES, Array.from(setObj).slice(-200));
+        } catch {}
+      }
+      function addDeletedRssTombstone(rawUrl) {
+        const k = normalizeRssUrl(rawUrl).toLowerCase();
+        if (!k) return;
+        const s = loadDeletedRssTombstones();
+        s.add(k);
+        saveDeletedRssTombstones(s);
+      }
+      function removeDeletedRssTombstone(rawUrl) {
+        const k = normalizeRssUrl(rawUrl).toLowerCase();
+        if (!k) return;
+        const s = loadDeletedRssTombstones();
+        if (s.delete(k)) saveDeletedRssTombstones(s);
+      }
+      function updateServerRssSet(serverSources) {
+        const nextSet = new Set();
+        if (Array.isArray(serverSources)) {
+          serverSources.forEach(item => {
+            if (!item || !item.url) return;
+            const k = normalizeRssUrl(item.url).toLowerCase();
+            if (k) nextSet.add(k);
+          });
+        }
+        _serverRssUrlsSet = nextSet;
+        _serverRssLoaded = true;
+      }
+
+      async function backfillLocalOnlyRssSources(serverSources, canManageGlobal) {
+        if (_rssBackfillInFlight) return 0;
+        const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+        if (!canManageGlobal && !wCfg.token) return 0;
+        const srvSet = new Set();
+        (Array.isArray(serverSources) ? serverSources : []).forEach(it => {
+          if (it && it.url) {
+            const k = normalizeRssUrl(it.url).toLowerCase();
+            if (k) srvSet.add(k);
+          }
+        });
+        const tombstones = loadDeletedRssTombstones();
+        const localList = loadCustomRssSources();
+        const candidates = localList.filter(it => {
+          if (!it || !it.url) return false;
+          const k = normalizeRssUrl(it.url).toLowerCase();
+          if (!k || srvSet.has(k) || tombstones.has(k)) return false;
+          if (typeof BUILTIN_LIVE_FEEDS !== 'undefined' && Array.isArray(BUILTIN_LIVE_FEEDS)) {
+            if (BUILTIN_LIVE_FEEDS.some(f => f && normalizeRssUrl(f.url).toLowerCase() === k)) return false;
+          }
+          return true;
+        }).slice(0, 10);
+        if (candidates.length === 0) return 0;
+
+        _rssBackfillInFlight = true;
+        let syncedCount = 0;
+        let latestServerSources = null;
+        try {
+          const headers = { 'Content-Type': 'application/json' };
+          if (wCfg.token) headers['x-myfeed-token'] = wCfg.token;
+          for (const cs of candidates) {
+            const normUrl = normalizeRssUrl(cs.url);
+            const name = String(cs.name || '').trim() || cleanWebsiteBrandName('', normUrl);
+            const targetTab = String(cs.targetTab || cs.category || 'crypto').toLowerCase();
+            try {
+              const postRes = await fetch(`${wCfg.url}/api/rss-sources`, {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({ name, url: normUrl, targetTab })
+              });
+              if (postRes.status === 401 || postRes.status === 403) break;
+              if (!postRes.ok) continue;
+              const pd = await postRes.json().catch(() => null);
+              if (pd && pd.ok) {
+                syncedCount += 1;
+                if (Array.isArray(pd.sources)) {
+                  latestServerSources = pd.sources;
+                  updateServerRssSet(pd.sources);
+                } else {
+                  _serverRssUrlsSet.add(normUrl.toLowerCase());
+                }
+              }
+            } catch {}
+          }
+          if (latestServerSources) {
+            mergeServerRssSourcesIntoLocal(latestServerSources, false);
+          }
+          if (syncedCount > 0) {
+            renderSourceFilters();
+            renderSettingsCustomRssPills();
+            if (typeof renderManagedSourcesList === 'function') renderManagedSourcesList();
+          }
+        } finally {
+          _rssBackfillInFlight = false;
+        }
+        return syncedCount;
+      }
+
+      async function syncCustomRssSourcesFromServer(opts = {}) {
         const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
         try {
           const res = await fetch(`${wCfg.url}/api/rss-sources`, { cache: 'no-store' });
           if (!res.ok) return false;
           const j = await res.json().catch(() => null);
           if (j && j.ok && Array.isArray(j.sources)) {
+            updateServerRssSet(j.sources);
             mergeServerRssSourcesIntoLocal(j.sources, false);
             renderSourceFilters();
             renderSettingsCustomRssPills();
             if (typeof renderManagedSourcesList === 'function') renderManagedSourcesList();
+            if (!opts.skipBackfill) {
+              backfillLocalOnlyRssSources(j.sources, Boolean(j.canManageGlobal)).catch(() => {});
+            }
             return true;
           }
         } catch {}
@@ -16607,9 +16797,11 @@ ${JSON.stringify(compactPayload)}`;
           if (rssRes.status === 'fulfilled' && rssRes.value.ok) {
             const j = await rssRes.value.json().catch(() => null);
             if (j && j.ok && Array.isArray(j.sources)) {
+              updateServerRssSet(j.sources);
               mergeServerRssSourcesIntoLocal(j.sources, false);
               renderSourceFilters();
               renderSettingsCustomRssPills();
+              backfillLocalOnlyRssSources(j.sources, Boolean(j.canManageGlobal)).catch(() => {});
             }
           }
         } catch {}
@@ -16710,6 +16902,7 @@ ${JSON.stringify(compactPayload)}`;
         _undoBtn.addEventListener('click', async () => {
           if (!_lastDeletedRss) return;
           const entry = _lastDeletedRss.entry || _lastDeletedRss;
+          if (entry && entry.url) removeDeletedRssTombstone(entry.url);
           const restored = restoreCustomRssToArray(loadCustomRssSources(), entry);
           safeSetStorage(STORAGE_KEY_CUSTOM_RSS_SOURCES, restored);
           if (Array.isArray(_lastDeletedRss.items) && _lastDeletedRss.items.length > 0) {
@@ -16793,6 +16986,8 @@ ${JSON.stringify(compactPayload)}`;
               renderManagedSourcesList();
               return;
             }
+            addDeletedRssTombstone(targetId);
+            _serverRssUrlsSet.delete(normalizeRssUrl(targetId).toLowerCase());
             const { next, removed } = removeCustomRssFromArray(loadCustomRssSources(), targetId);
             safeSetStorage(STORAGE_KEY_CUSTOM_RSS_SOURCES, next);
             const removedHost = (() => {
@@ -19415,7 +19610,70 @@ ${JSON.stringify(compactPayload)}`;
 <script>
 (function initMarketPulseModule() {
   const WORKER_BASE = 'https://myfeed-api.aminmhr87.workers.dev';
-  let pulseCache = null;
+  const STORAGE_KEY_MP_CACHE = 'myfeed_market_pulse_cache_v1';
+  const toFiniteNum = (v) => {
+    if (v === null || v === undefined || v === '') return null;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : null;
+  };
+  const normalizeFundingPayload = (raw) => {
+    if (!raw || typeof raw !== 'object') return null;
+    const srcObj = (raw.funding && typeof raw.funding === 'object') ? raw.funding : null;
+    let ratePct = null;
+    if (srcObj) {
+      ratePct = toFiniteNum(srcObj.ratePct);
+      if (ratePct === null) {
+        const dec = toFiniteNum(srcObj.fundingRate ?? srcObj.funding_rate ?? srcObj.lastFundingRate ?? srcObj.rate);
+        if (dec !== null) ratePct = Math.abs(dec) < 0.005 ? dec * 100 : dec;
+      }
+      if (ratePct === null && Array.isArray(srcObj.series) && srcObj.series.length) {
+        for (let i = srcObj.series.length - 1; i >= 0; i--) {
+          const p = srcObj.series[i];
+          const pv = toFiniteNum(p && (p.pct ?? p.ratePct ?? p.v));
+          if (pv !== null) { ratePct = pv; break; }
+          const pd = toFiniteNum(p && (p.fundingRate ?? p.funding_rate ?? p.rate));
+          if (pd !== null) { ratePct = Math.abs(pd) < 0.005 ? pd * 100 : pd; break; }
+        }
+      }
+    }
+    if (ratePct === null) {
+      const topDec = toFiniteNum(raw.fundingRate ?? raw.funding_rate);
+      if (topDec !== null) ratePct = Math.abs(topDec) < 0.005 ? topDec * 100 : topDec;
+    }
+    if (ratePct === null && Array.isArray(raw.data) && raw.data[0]) {
+      const okxDec = toFiniteNum(raw.data[0].fundingRate ?? raw.data[0].funding_rate);
+      if (okxDec !== null) ratePct = Math.abs(okxDec) < 0.005 ? okxDec * 100 : okxDec;
+    }
+    if (ratePct === null && !srcObj) return null;
+    const out = Object.assign({}, srcObj || {});
+    if (ratePct !== null) {
+      out.ratePct = ratePct;
+      if (toFiniteNum(out.annualizedPct) === null) out.annualizedPct = ratePct * 3 * 365;
+    }
+    if (!out.source) {
+      out.source = raw.derivSource || (Array.isArray(raw.data) && raw.data[0] ? 'OKX' : '');
+    }
+    return toFiniteNum(out.ratePct) !== null ? out : null;
+  };
+  const readStoredPulseCache = () => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_MP_CACHE);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return null;
+      const fu = normalizeFundingPayload(parsed);
+      if (fu) parsed.funding = fu;
+      return parsed;
+    } catch (_e) {
+      return null;
+    }
+  };
+  const saveStoredPulseCache = (obj) => {
+    try {
+      if (obj && typeof obj === 'object') localStorage.setItem(STORAGE_KEY_MP_CACHE, JSON.stringify(obj));
+    } catch (_e) {}
+  };
+  let pulseCache = readStoredPulseCache();
   let pulseAttempted = false;
   let pulseFetchedAt = 0;
   let etfCache = null;
@@ -19575,7 +19833,7 @@ ${JSON.stringify(compactPayload)}`;
 
     // Tile 2: Funding Rate (smooth gradient arc crimson -> neutral slate -> emerald + glowing ringed dot)
     const fu = pulseCache && pulseCache.funding;
-    const fuVal = fu && Number.isFinite(fu.ratePct) ? fu.ratePct : null;
+    const fuVal = fu ? toFiniteNum(fu.ratePct) : null;
     const fuCol = fuVal === null ? '#64748B' : (fuVal < -0.005 ? '#DC2626' : (fuVal > 0.015 ? '#059669' : '#059669'));
     const fuBadgeHex = fuVal === null ? '#64748B' : (fuVal < -0.005 ? '#DC2626' : (fuVal > 0.02 ? '#D97706' : '#059669'));
     const fuPillTone = pillBgForHex(fuBadgeHex);
@@ -19668,19 +19926,21 @@ ${JSON.stringify(compactPayload)}`;
       }
     }
     const etfRightHtml = etfLatest
-      ? `<div class="min-w-0 flex-1">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="text-[12px] font-bold" dir="ltr">ETF Trackers</span>
-            <span class="inline-flex items-center gap-1 text-[9.5px] font-semibold opacity-75" dir="ltr"><span class="w-1.5 h-1.5 rounded-full" style="background:#F7931A"></span>BTC</span>
-            <span class="inline-flex items-center gap-1 text-[9.5px] font-semibold opacity-75" dir="ltr"><span class="w-1.5 h-1.5 rounded-full" style="background:#2563EB"></span>ETH</span>
-          </div>
-          <div class="flex items-baseline gap-1.5 mt-1.5 flex-wrap" dir="ltr">
-            <span class="text-[18.5px] leading-tight font-black tabular-nums ${(Number(etfLatest.total) || 0) === 0 ? 'text-slate-400' : ((Number(etfLatest.total) || 0) > 0 ? 'text-emerald-600' : 'text-red-600')}">${fmtEtfM(Number(etfLatest.total) || 0, true)}</span>
-            <span class="text-[9.5px] opacity-60">Daily Total</span>
-          </div>
-          ${etfLatest.date ? `<div class="text-[9px] opacity-55 mt-0.5 leading-none" dir="ltr">${etfLatest.date}</div>` : ''}
-         </div>
-         ${buildMiniEtfBars()}`
+      ? `<div class="flex items-center justify-between gap-3 w-full min-w-0" dir="ltr">
+           <div class="flex flex-col items-start justify-center gap-1 min-w-0 flex-1 text-left">
+             <div class="flex items-center gap-1.5 whitespace-nowrap">
+               <span class="text-[12px] font-bold tracking-tight leading-none">ETF Trackers</span>
+               <span class="inline-flex items-center gap-1 text-[9px] font-semibold opacity-75 leading-none"><span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:#F7931A"></span>BTC</span>
+               <span class="inline-flex items-center gap-1 text-[9px] font-semibold opacity-75 leading-none"><span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:#2563EB"></span>ETH</span>
+             </div>
+             <div class="flex items-baseline gap-1.5 leading-none">
+               <span class="text-[19px] leading-none font-black tabular-nums ${(Number(etfLatest.total) || 0) === 0 ? 'text-slate-400' : ((Number(etfLatest.total) || 0) > 0 ? 'text-emerald-600' : 'text-red-600')}">${fmtEtfM(Number(etfLatest.total) || 0, true)}</span>
+               <span class="text-[9.5px] font-semibold opacity-60 whitespace-nowrap leading-none">Daily Total</span>
+             </div>
+             ${etfLatest.date ? `<div class="text-[9.5px] opacity-55 leading-none tabular-nums whitespace-nowrap">${etfLatest.date}</div>` : ''}
+           </div>
+           <div class="flex items-center justify-center shrink-0 self-center">${buildMiniEtfBars()}</div>
+         </div>`
       : `<div class="min-w-0 flex-1 flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5">
             <span class="text-[11px] font-bold" dir="ltr">ETF Trackers</span>
@@ -19802,10 +20062,11 @@ ${JSON.stringify(compactPayload)}`;
       const fu = pulseCache.funding;
       const fuEl = document.getElementById('mpFundingVal');
       const fuDot = document.getElementById('mpFundingDot');
-      if (fu && Number.isFinite(fu.ratePct)) {
-        const sign = fu.ratePct > 0 ? '+' : '';
-        if (fuEl) fuEl.textContent = `${sign}${fu.ratePct.toFixed(4)}%`;
-        if (fuDot) fuDot.style.background = fu.ratePct < 0 ? '#10b981' : (fu.ratePct > 0.02 ? '#f97316' : '#eab308');
+      const _fuNum = fu ? toFiniteNum(fu.ratePct) : null;
+      if (_fuNum !== null) {
+        const sign = _fuNum > 0 ? '+' : '';
+        if (fuEl) fuEl.textContent = `${sign}${_fuNum.toFixed(4)}%`;
+        if (fuDot) fuDot.style.background = _fuNum < 0 ? '#10b981' : (_fuNum > 0.02 ? '#f97316' : '#eab308');
       }
       const oi = pulseCache.openInterest;
       const oiEl = document.getElementById('mpOiVal');
@@ -19854,9 +20115,23 @@ ${JSON.stringify(compactPayload)}`;
         .then(r => r.ok ? r.json() : null)
         .then(d => {
           pulseAttempted = true;
-          if (d && d.ok) {
-            pulseCache = d;
+          if (d && typeof d === 'object' && (d.ok || d.funding || d.fearGreed || d.openInterest || d.hashrate || d.fundingRate !== undefined || d.funding_rate !== undefined || Array.isArray(d.data))) {
+            const prev = pulseCache && typeof pulseCache === 'object' ? pulseCache : {};
+            const merged = Object.assign({}, prev, d);
+            const normFu = normalizeFundingPayload(d);
+            if (normFu) {
+              normFu._stale = false;
+              merged.funding = normFu;
+            } else if (prev.funding && toFiniteNum(prev.funding.ratePct) !== null) {
+              merged.funding = Object.assign({}, prev.funding, { _stale: true });
+            }
+            if (!d.fearGreed && prev.fearGreed) merged.fearGreed = prev.fearGreed;
+            if (!d.openInterest && prev.openInterest) merged.openInterest = prev.openInterest;
+            if (!d.hashrate && prev.hashrate) merged.hashrate = prev.hashrate;
+            if (!Number.isFinite(d.ethGasGwei) && Number.isFinite(prev.ethGasGwei)) merged.ethGasGwei = prev.ethGasGwei;
+            pulseCache = merged;
             pulseFetchedAt = Date.now();
+            saveStoredPulseCache(merged);
           }
           updateStripUi();
           if (currentSheetKind && currentSheetKind !== 'etf') renderSheet(currentSheetKind);
@@ -20042,8 +20317,8 @@ ${JSON.stringify(compactPayload)}`;
     titleEl.textContent = 'Funding Rate';
     subEl.textContent = `BTCUSDT Perpetual Funding Rate${pulseCache && pulseCache.derivSource ? ' · ' + pulseCache.derivSource : ''}`;
     const fu = pulseCache && pulseCache.funding;
-    const hasVal = fu && Number.isFinite(fu.ratePct);
-    const fuVal = hasVal ? fu.ratePct : null;
+    const fuVal = fu ? toFiniteNum(fu.ratePct) : null;
+    const hasVal = fuVal !== null;
     const col = fuVal === null ? '#64748B' : (fuVal < 0 ? '#059669' : (fuVal > 0.02 ? '#DC2626' : '#D97706'));
     const cx = 140, cy = 132, r = 104;
     const arcPath = `M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`;
