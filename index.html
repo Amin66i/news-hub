@@ -5116,7 +5116,7 @@
                 <span id="managedSourceUndoText" class="truncate"></span>
                 <button id="managedSourceUndoBtn" type="button" class="shrink-0 text-sky-400 font-extrabold underline cursor-pointer">بازگردانی</button>
               </div>
-              <div id="managedSourcesList" class="space-y-1.5 max-h-60 overflow-y-auto no-scrollbar"></div>
+              <div id="managedSourcesList" class="space-y-1.5 max-h-[460px] overflow-y-auto pr-0.5"></div>
             </div>
             <div id="rssStatusBox" class="hidden p-3 rounded-xl text-[11px] leading-relaxed border"></div>
             <div id="socialChannelStatus" class="text-[10.5px] font-medium mf-sub px-0.5"></div>
@@ -10441,6 +10441,51 @@ function normalizePersianGlossaryTerms(rawText) {
           return withProto.replace(/\/+$/, '');
         }
       }
+      function canonicalRssKey(rawUrl) {
+        const s = String(rawUrl || '').trim();
+        if (!s) return '';
+        const withProto = /^https?:\/\//i.test(s) ? s : `https://${s}`;
+        let host = '';
+        let pathPart = '';
+        let searchPart = '';
+        try {
+          const u = new URL(withProto);
+          host = u.hostname.toLowerCase().replace(/^www\./, '');
+          pathPart = u.pathname.replace(/\/{2,}/g, '/').replace(/\/+$/, '').toLowerCase();
+          searchPart = (u.search || '').toLowerCase();
+        } catch {
+          const stripped = withProto.split('#')[0].replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/{2,}/g, '/').replace(/\/+$/, '').toLowerCase();
+          return stripped;
+        }
+        // Known feed alias normalization against built-in feeds
+        if (/^(?:insights|research)\.glassnode\.com$/.test(host) && pathPart.startsWith('/rss')) return 'builtin:glassnode';
+        if (host === 'theverge.com' && pathPart.startsWith('/rss')) return 'builtin:theverge';
+        if (host === 'cointelegraph.com' && (pathPart === '/rss' || pathPart === '/feed')) return 'builtin:cointelegraph';
+        if (host === 'theblock.co' && pathPart === '/rss.xml') return 'builtin:theblock';
+        if (host === 'cryptoslate.com' && (pathPart === '/feed' || pathPart === '/news/feed')) return 'builtin:cryptoslate';
+        if (host === 'techcrunch.com' && pathPart.includes('artificial-intelligence/feed')) return 'builtin:techcrunch';
+        if (host === 'venturebeat.com' && pathPart.includes('/category/ai/feed')) return 'builtin:venturebeat';
+        if (host === 'technologyreview.com' && pathPart.includes('artificial-intelligence/feed')) return 'builtin:mittech';
+        if (host === 'feeds.arstechnica.com' && pathPart.includes('technology-lab')) return 'builtin:arstechnica';
+        if (host === 'arstechnica.com' && pathPart.startsWith('/ai/feed')) return 'builtin:arstechnica';
+        const key = `${host}${pathPart}${searchPart}`;
+        if (typeof BUILTIN_LIVE_FEEDS !== 'undefined' && Array.isArray(BUILTIN_LIVE_FEEDS)) {
+          for (const bf of BUILTIN_LIVE_FEEDS) {
+            if (!bf) continue;
+            const urls = [bf.url, bf.fallbackUrl, ...(Array.isArray(bf.extraUrls) ? bf.extraUrls : [])].filter(Boolean);
+            for (const bu of urls) {
+              try {
+                const buObj = new URL(bu);
+                const bh = buObj.hostname.toLowerCase().replace(/^www\./, '');
+                const bp = buObj.pathname.replace(/\/{2,}/g, '/').replace(/\/+$/, '').toLowerCase();
+                const bs = (buObj.search || '').toLowerCase();
+                if (`${bh}${bp}${bs}` === key) return `builtin:${bf.key}`;
+              } catch {}
+            }
+          }
+        }
+        return key;
+      }
       function cleanWebsiteBrandName(rawTitle, url) {
         let fallback = '';
         if (url) {
@@ -10472,7 +10517,8 @@ function normalizePersianGlossaryTerms(rawText) {
         const cleanCat = String(category || 'crypto').trim().toLowerCase() || 'crypto';
         if (!cleanName && !cleanUrl) return;
         const list = loadCustomRssSources();
-        const idx = list.findIndex(x => (cleanUrl && normalizeRssUrl(x.url) === cleanUrl) || (!cleanUrl && x.name && x.name.toLowerCase() === cleanName.toLowerCase()));
+        const cKey = canonicalRssKey(cleanUrl || url);
+        const idx = list.findIndex(x => (cKey && canonicalRssKey(x.url) === cKey) || (!cKey && x.name && x.name.toLowerCase() === cleanName.toLowerCase()));
         const entry = { name: cleanName, url: cleanUrl, category: cleanCat, targetTab: cleanCat };
         if (idx >= 0) list[idx] = entry;
         else list.push(entry);
@@ -16377,14 +16423,14 @@ ${JSON.stringify(compactPayload)}`;
           if (det.type === 'rss') {
             const fullUrl = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
             const normUrl = normalizeRssUrl(fullUrl);
-            const normKey = String(normUrl || '').toLowerCase();
+            const normKey = canonicalRssKey(normUrl);
             const cat = rssTargetCategory ? rssTargetCategory.value : 'crypto';
             const editedName = (_unifiedCustomName && _unifiedCustomName.value.trim()) ? _unifiedCustomName.value.trim() : cleanWebsiteBrandName('', fullUrl);
-            const isBuiltin = (typeof BUILTIN_LIVE_FEEDS !== 'undefined' && Array.isArray(BUILTIN_LIVE_FEEDS))
-              ? BUILTIN_LIVE_FEEDS.some(f => f && normalizeRssUrl(f.url).toLowerCase() === normKey)
-              : false;
+            const isBuiltin = normKey.startsWith('builtin:') || ((typeof BUILTIN_LIVE_FEEDS !== 'undefined' && Array.isArray(BUILTIN_LIVE_FEEDS))
+              ? BUILTIN_LIVE_FEEDS.some(f => f && canonicalRssKey(f.url) === normKey)
+              : false);
             if (isBuiltin) {
-              setRssStatus(`این منبع (${editedName || normUrl}) در منابع پیش‌فرض برنامه فعال است.`, 'info');
+              setRssStatus(`این منبع (${editedName || normUrl}) در منابع پیش‌فرض برنامه فعال است و نیاز به افزودن تکراری ندارد.`, 'info');
               showToast('این منبع در منابع پیش‌فرض فعال است', 'info');
               return;
             }
@@ -16394,7 +16440,7 @@ ${JSON.stringify(compactPayload)}`;
             if (!_serverRssLoaded) {
               await syncCustomRssSourcesFromServer({ skipBackfill: true });
             }
-            const localEntry = loadCustomRssSources().find(x => x && normalizeRssUrl(x.url).toLowerCase() === normKey) || null;
+            const localEntry = loadCustomRssSources().find(x => x && canonicalRssKey(x.url) === normKey) || null;
             const serverHasUrl = _serverRssLoaded && _serverRssUrlsSet.has(normKey);
             if (serverHasUrl) {
               setRssStatus(`این منبع (${editedName || normUrl}) قبلاً روی سرور اضافه شده است.`, 'info');
@@ -16496,12 +16542,13 @@ ${JSON.stringify(compactPayload)}`;
         });
       }
       function isCustomOrBuiltinRssDuplicate(rawUrl) {
-        const norm = normalizeRssUrl(rawUrl);
-        if (!norm) return false;
+        const cKey = canonicalRssKey(rawUrl);
+        if (!cKey) return false;
+        if (cKey.startsWith('builtin:')) return true;
         const customList = loadCustomRssSources();
-        if (customList.some(x => x && normalizeRssUrl(x.url) === norm)) return true;
+        if (customList.some(x => x && canonicalRssKey(x.url) === cKey)) return true;
         if (typeof BUILTIN_LIVE_FEEDS !== 'undefined' && Array.isArray(BUILTIN_LIVE_FEEDS)) {
-          if (BUILTIN_LIVE_FEEDS.some(f => f && normalizeRssUrl(f.url) === norm)) return true;
+          if (BUILTIN_LIVE_FEEDS.some(f => f && canonicalRssKey(f.url) === cKey)) return true;
         }
         return false;
       }
@@ -16512,7 +16559,22 @@ ${JSON.stringify(compactPayload)}`;
           const grid = document.getElementById(`rssPresetGrid_${cat}`);
           if (!grid) return;
           grid.querySelectorAll('.rss-custom-pill').forEach(el => el.remove());
-          const matches = customList.filter(cs => cs && cs.url && (String(cs.category || 'crypto').toLowerCase() === cat));
+          const seenKeys = new Set();
+          grid.querySelectorAll('.rss-preset-btn:not(.rss-custom-pill)').forEach(el => {
+            const bu = el.dataset.rssUrl || '';
+            const fk = el.dataset.feedKey || '';
+            const ck = canonicalRssKey(bu);
+            if (ck) seenKeys.add(ck);
+            if (fk) seenKeys.add(`builtin:${fk.toLowerCase()}`);
+          });
+          const matches = customList.filter(cs => {
+            if (!cs || !cs.url) return false;
+            if (String(cs.category || cs.targetTab || 'crypto').toLowerCase() !== cat) return false;
+            const ck = canonicalRssKey(cs.url);
+            if (!ck || seenKeys.has(ck) || ck.startsWith('builtin:')) return false;
+            seenKeys.add(ck);
+            return true;
+          });
           matches.forEach(cs => {
             let dom = '';
             try { dom = new URL(normalizeRssUrl(cs.url)).hostname.replace(/^www\./i, ''); } catch {}
@@ -16602,8 +16664,9 @@ ${JSON.stringify(compactPayload)}`;
           localList.forEach(item => {
             if (!item || !item.url) return;
             const norm = normalizeRssUrl(item.url);
-            if (!norm) return;
-            map.set(norm.toLowerCase(), {
+            const ck = canonicalRssKey(norm);
+            if (!norm || !ck) return;
+            map.set(ck, {
               id: item.id || '',
               name: String(item.name || '').trim() || cleanWebsiteBrandName('', norm),
               url: norm,
@@ -16616,9 +16679,10 @@ ${JSON.stringify(compactPayload)}`;
         serverSources.forEach(item => {
           if (!item || !item.url) return;
           const norm = normalizeRssUrl(item.url);
-          if (!norm) return;
+          const ck = canonicalRssKey(norm);
+          if (!norm || !ck) return;
           const tab = item.targetTab || item.category || 'crypto';
-          map.set(norm.toLowerCase(), {
+          map.set(ck, {
             id: item.id || '',
             name: String(item.name || '').trim() || cleanWebsiteBrandName('', norm),
             url: norm,
@@ -16639,7 +16703,7 @@ ${JSON.stringify(compactPayload)}`;
       function loadDeletedRssTombstones() {
         try {
           const arr = safeGetStorage(STORAGE_KEY_DELETED_RSS_TOMBSTONES, []);
-          return new Set((Array.isArray(arr) ? arr : []).map(u => normalizeRssUrl(u).toLowerCase()).filter(Boolean));
+          return new Set((Array.isArray(arr) ? arr : []).map(u => canonicalRssKey(u)).filter(Boolean));
         } catch {
           return new Set();
         }
@@ -16650,14 +16714,14 @@ ${JSON.stringify(compactPayload)}`;
         } catch {}
       }
       function addDeletedRssTombstone(rawUrl) {
-        const k = normalizeRssUrl(rawUrl).toLowerCase();
+        const k = canonicalRssKey(rawUrl);
         if (!k) return;
         const s = loadDeletedRssTombstones();
         s.add(k);
         saveDeletedRssTombstones(s);
       }
       function removeDeletedRssTombstone(rawUrl) {
-        const k = normalizeRssUrl(rawUrl).toLowerCase();
+        const k = canonicalRssKey(rawUrl);
         if (!k) return;
         const s = loadDeletedRssTombstones();
         if (s.delete(k)) saveDeletedRssTombstones(s);
@@ -16667,7 +16731,7 @@ ${JSON.stringify(compactPayload)}`;
         if (Array.isArray(serverSources)) {
           serverSources.forEach(item => {
             if (!item || !item.url) return;
-            const k = normalizeRssUrl(item.url).toLowerCase();
+            const k = canonicalRssKey(item.url);
             if (k) nextSet.add(k);
           });
         }
@@ -16682,19 +16746,21 @@ ${JSON.stringify(compactPayload)}`;
         const srvSet = new Set();
         (Array.isArray(serverSources) ? serverSources : []).forEach(it => {
           if (it && it.url) {
-            const k = normalizeRssUrl(it.url).toLowerCase();
+            const k = canonicalRssKey(it.url);
             if (k) srvSet.add(k);
           }
         });
         const tombstones = loadDeletedRssTombstones();
         const localList = loadCustomRssSources();
+        const seenCand = new Set();
         const candidates = localList.filter(it => {
           if (!it || !it.url) return false;
-          const k = normalizeRssUrl(it.url).toLowerCase();
-          if (!k || srvSet.has(k) || tombstones.has(k)) return false;
+          const k = canonicalRssKey(it.url);
+          if (!k || k.startsWith('builtin:') || srvSet.has(k) || tombstones.has(k) || seenCand.has(k)) return false;
           if (typeof BUILTIN_LIVE_FEEDS !== 'undefined' && Array.isArray(BUILTIN_LIVE_FEEDS)) {
-            if (BUILTIN_LIVE_FEEDS.some(f => f && normalizeRssUrl(f.url).toLowerCase() === k)) return false;
+            if (BUILTIN_LIVE_FEEDS.some(f => f && canonicalRssKey(f.url) === k)) return false;
           }
+          seenCand.add(k);
           return true;
         }).slice(0, 10);
         if (candidates.length === 0) return 0;
@@ -16816,18 +16882,29 @@ ${JSON.stringify(compactPayload)}`;
         const tgIcon = '<svg class="w-3.5 h-3.5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>';
         const xIcon = '<svg class="w-3.5 h-3.5 shrink-0 opacity-85" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
 
+        const _seenManagedRss = new Set();
+        const _rssGlobeIcon = '<svg class="w-3.5 h-3.5 shrink-0 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
         rssList.forEach(cs => {
           if (!cs || (!cs.name && !cs.url)) return;
+          const cKey = cs.url ? canonicalRssKey(cs.url) : String(cs.name || '').trim().toLowerCase();
+          if (!cKey || _seenManagedRss.has(cKey)) return;
+          _seenManagedRss.add(cKey);
           let dom = '';
-          try { dom = new URL(cs.url).hostname.replace(/^www\./i, ''); } catch {}
-          const fav = dom ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=32" alt="" loading="lazy" class="w-3.5 h-3.5 rounded-[4px] object-contain shrink-0 bg-white/90 p-[1px]" onerror="this.remove()" />` : '';
+          try { dom = new URL(normalizeRssUrl(cs.url)).hostname.replace(/^www\./i, ''); } catch {}
+          const fav = dom
+            ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=32" alt="" loading="lazy" class="w-3.5 h-3.5 rounded-[4px] object-contain shrink-0 bg-white/90 p-[1px]" onerror="this.style.display='none'" />`
+            : _rssGlobeIcon;
+          const tabKey = String(cs.category || cs.targetTab || 'crypto').toLowerCase();
+          const syncedTag = _serverRssLoaded && _serverRssUrlsSet.has(cKey) ? '' : ' • لوکال';
+          const displayDom = dom && String(cs.name || '').toLowerCase() !== dom.toLowerCase() ? ` · ${dom}` : '';
           rows.push({
             key: `rss:${cs.url || cs.name}`,
             kind: 'rss',
             targetId: cs.url || cs.name,
             icon: fav,
-            name: String(cs.name || dom || cs.url),
-            tabFa: TARGET_TAB_FA_MAP[cs.category] || 'کریپتو'
+            name: `${String(cs.name || dom || cs.url)}${displayDom}`,
+            badge: 'RSS',
+            tabFa: `${TARGET_TAB_FA_MAP[tabKey] || 'کریپتو'}${syncedTag}`
           });
         });
         _managedSocialCache.tg.forEach(t => {
@@ -16866,6 +16943,7 @@ ${JSON.stringify(compactPayload)}`;
           return `<div class="mf-src-row">
             <div class="inline-flex items-center gap-1.5 min-w-0 flex-1">
               ${r.icon}
+              ${r.badge ? `<span class="text-[8.5px] font-extrabold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 shrink-0" dir="ltr">${escapeHtml(r.badge)}</span>` : ''}
               <span class="text-[11.5px] font-bold truncate ltr-inline" lang="en">${escapeHtml(r.name)}</span>
               <span class="text-[9.5px] font-semibold opacity-60 shrink-0">${escapeHtml(r.tabFa)}</span>
             </div>
@@ -16987,7 +17065,7 @@ ${JSON.stringify(compactPayload)}`;
               return;
             }
             addDeletedRssTombstone(targetId);
-            _serverRssUrlsSet.delete(normalizeRssUrl(targetId).toLowerCase());
+            _serverRssUrlsSet.delete(canonicalRssKey(targetId));
             const { next, removed } = removeCustomRssFromArray(loadCustomRssSources(), targetId);
             safeSetStorage(STORAGE_KEY_CUSTOM_RSS_SOURCES, next);
             const removedHost = (() => {
