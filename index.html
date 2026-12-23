@@ -16434,7 +16434,7 @@ ${JSON.stringify(compactPayload)}`;
                   : '';
                 if (lastErr) {
                   _lastBatchErrorBanner = lastErr + stopSuffix;
-                  const pTextEl = document.getElementById('updateAllProgressText');
+                  const pLiveEl = document.getElementById('updateAllLiveStatus');
                   const pStatsEl = document.getElementById('updateAllStatsText');
                   const pWrapEl = document.getElementById('updateAllProgressWrap');
                   if (pWrapEl) pWrapEl.classList.remove('hidden');
@@ -16444,8 +16444,12 @@ ${JSON.stringify(compactPayload)}`;
                     ? lastErr
                     : is429Err
                       ? 'سقف درخواست/سهمیه ترجمه (HTTP 429) پر شده؛ کمی بعد دوباره تلاش کنید.'
-                      : `ترجمه متوقف شد: ${formatFriendlyErrorFa(lastErr).slice(0, 75)}${stopSuffix}`;
-                  if (pTextEl) pTextEl.textContent = friendlyBar;
+                      : `ترجمه متوقف شد: ${formatFriendlyErrorFa(lastErr).slice(0, 140)}${stopSuffix}`;
+                  if (pLiveEl) {
+                    pLiveEl.textContent = friendlyBar;
+                    pLiveEl.style.color = '#e11d48';
+                    pLiveEl.classList.remove('hidden');
+                  }
                   if (pStatsEl) pStatsEl.textContent = isAuthErr ? 'خطای دسترسی' : (is429Err ? 'محدودیت سهمیه (429)' : 'خطای ترجمه');
                   const stEl = document.getElementById('geminiTestStatus');
                   if (stEl) {
