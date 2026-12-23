@@ -1068,10 +1068,28 @@
       font-weight: 800;
     }
 
-    /* Delicate Apple News-style glass frame around news images */
+    /* Delicate Apple News-style glass frame around news images + layout shift stabilization */
+    #feedContainer article[data-card-id] {
+      overflow-anchor: auto;
+      contain: layout style;
+    }
     .card-media-wrap {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.14) !important;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+    }
+    .card-media-wrap > button {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .card-media-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     html[data-theme="light"] .card-media-wrap {
       border: 1px solid rgba(255, 255, 255, 0.85) !important;
@@ -11429,7 +11447,7 @@ function normalizePersianGlossaryTerms(rawText) {
               ` : ''}
 
               <!-- Headline & Summary -->
-              <h3 class="mt-3 text-[15px] sm:text-base font-extrabold text-white leading-snug ${isTitleLtr ? 'text-left' : 'text-right'}" dir="${isTitleLtr ? 'ltr' : 'rtl'}" ${isTitleLtr ? 'lang="en"' : ''} style="unicode-bidi: isolate;">
+              <h3 class="mt-3 text-[15px] sm:text-base font-extrabold text-white leading-snug min-h-[2.75rem] ${isTitleLtr ? 'text-left' : 'text-right'}" dir="${isTitleLtr ? 'ltr' : 'rtl'}" ${isTitleLtr ? 'lang="en"' : ''} style="unicode-bidi: isolate;">
                 ${isTitleLtr ? escapeHtml(decodeHtmlEntities(displayTitle)) : formatBidi(displayTitle)}
               </h3>
               ${(() => {
@@ -11448,7 +11466,7 @@ function normalizePersianGlossaryTerms(rawText) {
                   ? escapeHtml(decodeHtmlEntities(_bodyText)).replace(/\n/g, '<br>')
                   : formatBidi(_bodyText).replace(/\n/g, '<br>');
                 const _btnLabel = _isFullTr ? 'در حال ترجمه ادامه...' : (_isFullExp ? 'نمایش کمتر' : 'نمایش بیشتر');
-                return `<p class="mt-2 text-xs sm:text-[13px] text-slate-300/90 leading-relaxed ${_bodyIsLtr ? 'text-left' : 'text-right'}" dir="${_bodyIsLtr ? 'ltr' : 'rtl'}" ${_bodyIsLtr ? 'lang="en"' : ''}>
+                return `<p class="mt-2 text-xs sm:text-[13px] text-slate-300/90 leading-relaxed min-h-[3.25rem] ${_bodyIsLtr ? 'text-left' : 'text-right'}" dir="${_bodyIsLtr ? 'ltr' : 'rtl'}" ${_bodyIsLtr ? 'lang="en"' : ''}>
                   ${_formattedBody}
                 </p>
                 ${_canExpand ? `<div class="${_bodyIsLtr ? 'text-left' : 'text-right'}"><button type="button" data-action="toggle-full-text" data-id="${escapeHtml(item.id)}" class="mf-expand-btn" ${_isFullTr ? 'disabled' : ''}>${_isFullTr ? '<span class="inline-block w-3 h-3 rounded-full border-2 border-current border-t-transparent animate-spin" aria-hidden="true"></span>' : ''}<span>${_btnLabel}</span></button></div>` : ''}`;
@@ -11473,9 +11491,9 @@ function normalizePersianGlossaryTerms(rawText) {
                 if (!singleImg) return '';
                 const encodedOne = escapeHtml(JSON.stringify([singleImg]));
                 return `
-                  <div class="card-media-wrap mt-3 rounded-2xl overflow-hidden border border-white/15 bg-black/10 shadow-sm">
-                    <button type="button" class="block w-full p-0 border-0 bg-transparent cursor-zoom-in" data-tg-gallery="${encodedOne}" data-tg-open-idx="0" aria-label="بزرگ‌نمایی تصویر">
-                      <img decoding="async" src="${escapeHtml(singleImg)}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" class="card-media-img w-full max-h-64 object-cover block" />
+                  <div class="card-media-wrap mt-3 aspect-[16/9] w-full rounded-2xl overflow-hidden border border-white/15 bg-slate-200/40 dark:bg-slate-800/40 shadow-sm">
+                    <button type="button" class="block w-full h-full p-0 border-0 bg-transparent cursor-zoom-in" data-tg-gallery="${encodedOne}" data-tg-open-idx="0" aria-label="بزرگ‌نمایی تصویر">
+                      <img decoding="async" src="${escapeHtml(singleImg)}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" class="card-media-img w-full h-full object-cover block" />
                     </button>
                   </div>`;
               })()}
@@ -16844,12 +16862,20 @@ ${JSON.stringify(compactPayload)}`;
                 errors.push(`${name}: ${(pd && pd.error) || `HTTP ${postRes.status}`}`);
                 continue;
               }
-              syncedCount += 1;
               if (Array.isArray(pd.sources)) {
                 latestServerSources = pd.sources;
                 updateServerRssSet(pd.sources);
-              } else if (cKey) {
+                if (cKey && _serverRssUrlsSet.has(cKey)) {
+                  syncedCount += 1;
+                } else {
+                  errors.push(`${name}: سرور ذخیره این منبع را تأیید نکرد`);
+                }
+              } else if (pd.source && pd.source.url && canonicalRssKey(pd.source.url) === cKey) {
                 _serverRssUrlsSet.add(cKey);
+                syncedCount += 1;
+              } else {
+                // Do NOT optimistically add to _serverRssUrlsSet before server confirms the URL
+                errors.push(`${name}: پاسخ سرور شامل فهرست منابع تأییدشده نبود`);
               }
             } catch (netErr) {
               errors.push(`${name}: خطای شبکه`);
@@ -18079,6 +18105,10 @@ ${JSON.stringify(compactPayload)}`;
             sharedAdded += twOutcomeResult.added;
             succeededFeeds++;
           }
+
+          // Clear the top refresh banner promptly once initial feed fetch completes
+          // so it does not spin while background translations run independently.
+          setSearchRefreshStatus(false);
 
           const totalAdded = getSurvivingNewItems().length;
           if (totalAdded > 0) {
