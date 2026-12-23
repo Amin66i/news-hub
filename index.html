@@ -4786,7 +4786,15 @@
       background-image: none !important;
     }
     html.is-android[data-theme="light"] .ambient-bg {
-      background: #f7f2e9 !important;
+      display: block !important;
+      opacity: 1 !important;
+      filter: none !important;
+      animation: none !important;
+      background:
+        radial-gradient(62% 48% at 15% 8%, rgba(246, 224, 189, 0.55), transparent 72%),
+        radial-gradient(58% 52% at 88% 16%, rgba(235, 241, 248, 0.62), transparent 74%),
+        radial-gradient(60% 50% at 50% 94%, rgba(250, 236, 214, 0.48), transparent 76%),
+        #f7f2e9 !important;
     }
     html.is-android[data-theme="light"] .glass-surface,
     html.is-android[data-theme="light"] .glass-card,
@@ -5180,7 +5188,11 @@
     }
     /* Android Settings Drawer: flat opaque #f7f2e9 light / #0E1117 dark with flat #FFFFFF / #171A23 cards & ZERO backdrop-filter */
     html.is-android[data-theme="light"] #manageDrawer {
-      background: #f7f2e9 !important;
+      background:
+        radial-gradient(62% 48% at 15% 8%, rgba(246, 224, 189, 0.55), transparent 72%),
+        radial-gradient(58% 52% at 88% 16%, rgba(235, 241, 248, 0.62), transparent 74%),
+        radial-gradient(60% 50% at 50% 94%, rgba(250, 236, 214, 0.48), transparent 76%),
+        #f7f2e9 !important;
       border-color: rgba(28, 25, 23, 0.08) !important;
       box-shadow: none !important;
       backdrop-filter: none !important;
@@ -5205,7 +5217,152 @@
       border-color: rgba(255, 255, 255, 0.08) !important;
       box-shadow: none !important;
     }
-  </style>
+  
+    /* ===== Toast Placement: always cleanly below capsule header ===== */
+    .toast-pill {
+      top: calc(max(8px, env(safe-area-inset-top, 8px)) + var(--mf-header-height, 108px) + 10px) !important;
+      z-index: 260 !important;
+    }
+    @media (min-width: 768px) {
+      .toast-pill {
+        top: calc(14px + var(--mf-header-height, 112px) + 10px) !important;
+      }
+    }
+
+    /* ===== Settings Active Push Category Chips (match iOS dark obsidian + bright green dot on Android) ===== */
+    html.is-android[data-theme="light"] #manageDrawer .mf-cat-pill.is-on,
+    html.is-android[data-theme="light"] #manageDrawer button.mf-cat-pill.is-on {
+      background: #0F172A !important;
+      border: 1px solid rgba(15, 23, 42, 0.18) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12) !important;
+    }
+    html.is-android[data-theme="light"] #manageDrawer .mf-cat-pill.is-on .mf-cat-dot,
+    html.is-android[data-theme="dark"] #manageDrawer .mf-cat-pill.is-on .mf-cat-dot {
+      background: #34d399 !important;
+      opacity: 1 !important;
+    }
+    html.is-android[data-theme="light"] #manageDrawer .mf-cat-pill:not(.is-on),
+    html.is-android[data-theme="light"] #manageDrawer button.mf-cat-pill:not(.is-on) {
+      background: rgba(15, 23, 42, 0.045) !important;
+      border: 1px solid rgba(15, 23, 42, 0.08) !important;
+      color: #475569 !important;
+      box-shadow: none !important;
+    }
+    html.is-android[data-theme="dark"] #manageDrawer .mf-cat-pill.is-on,
+    html.is-android[data-theme="dark"] #manageDrawer button.mf-cat-pill.is-on {
+      background: rgba(255, 255, 255, 0.16) !important;
+      border: 1px solid rgba(255, 255, 255, 0.24) !important;
+      color: #F8FAFC !important;
+      box-shadow: none !important;
+    }
+
+    /* ===== Concentric Segmented Switches & Delicate Hairline Strokes in Settings ===== */
+    #manageDrawer .mf-slide-seg {
+      position: relative !important;
+      padding: 3px !important;
+      border-radius: 14px !important;
+      overflow: hidden !important;
+      border: 1px solid rgba(255, 255, 255, 0.09) !important;
+      background: rgba(255, 255, 255, 0.06) !important;
+      box-shadow: none !important;
+    }
+    html[data-theme="light"] #manageDrawer .mf-slide-seg {
+      background: rgba(15, 23, 42, 0.05) !important;
+      border: 1px solid rgba(15, 23, 42, 0.08) !important;
+      box-shadow: none !important;
+    }
+    #manageDrawer .mf-slide-thumb {
+      top: 3px !important;
+      bottom: 3px !important;
+      right: 3px !important;
+      width: calc(50% - 3px) !important;
+      border-radius: 11px !important;
+    }
+    html[data-theme="light"] #manageDrawer .mf-slide-thumb {
+      background: #FFFFFF !important;
+      border: 1px solid rgba(15, 23, 42, 0.05) !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
+    }
+    html[data-theme="dark"] #manageDrawer .mf-slide-thumb {
+      background: rgba(255, 255, 255, 0.16) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22) !important;
+    }
+    #manageDrawer .mf-slide-btn,
+    html.is-android #manageDrawer .mf-slide-btn,
+    html.is-android[data-theme="light"] #manageDrawer button.mf-slide-btn,
+    html.is-android[data-theme="dark"] #manageDrawer button.mf-slide-btn {
+      background: transparent !important;
+      border: 0 !important;
+      border-radius: 11px !important;
+      box-shadow: none !important;
+    }
+
+    #manageDrawer .mf-src-seg {
+      padding: 3px !important;
+      border-radius: 12px !important;
+      overflow: hidden !important;
+      gap: 2px !important;
+      border: 1px solid rgba(255, 255, 255, 0.09) !important;
+      background: rgba(255, 255, 255, 0.06) !important;
+      box-shadow: none !important;
+    }
+    html[data-theme="light"] #manageDrawer .mf-src-seg {
+      background: rgba(15, 23, 42, 0.05) !important;
+      border: 1px solid rgba(15, 23, 42, 0.08) !important;
+      box-shadow: none !important;
+    }
+    #manageDrawer .mf-src-seg-btn,
+    html.is-android #manageDrawer .mf-src-seg-btn,
+    html.is-android[data-theme="light"] #manageDrawer button.mf-src-seg-btn,
+    html.is-android[data-theme="dark"] #manageDrawer button.mf-src-seg-btn {
+      border-radius: 9px !important;
+      border: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+    html[data-theme="light"] #manageDrawer .mf-src-seg-btn.is-active,
+    html.is-android[data-theme="light"] #manageDrawer button.mf-src-seg-btn.is-active {
+      background: #FFFFFF !important;
+      color: #0F172A !important;
+      border: 1px solid rgba(15, 23, 42, 0.05) !important;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08) !important;
+    }
+    html[data-theme="dark"] #manageDrawer .mf-src-seg-btn.is-active,
+    html.is-android[data-theme="dark"] #manageDrawer button.mf-src-seg-btn.is-active {
+      background: rgba(255, 255, 255, 0.16) !important;
+      color: #FFFFFF !important;
+      border: 1px solid rgba(255, 255, 255, 0.10) !important;
+      box-shadow: none !important;
+    }
+
+    /* Soft hairline borders for Settings inputs & utility buttons (e.g. تست سلامت) */
+    html[data-theme="light"] #manageDrawer input,
+    html[data-theme="light"] #manageDrawer textarea,
+    html[data-theme="light"] #manageDrawer select,
+    html[data-theme="light"] #manageDrawer .mf-btn-glass,
+    html[data-theme="light"] #manageDrawer #testWorkerHealthBtn,
+    html.is-android[data-theme="light"] #manageDrawer input,
+    html.is-android[data-theme="light"] #manageDrawer textarea,
+    html.is-android[data-theme="light"] #manageDrawer select,
+    html.is-android[data-theme="light"] #manageDrawer .mf-btn-glass,
+    html.is-android[data-theme="light"] #manageDrawer #testWorkerHealthBtn {
+      border-color: rgba(15, 23, 42, 0.08) !important;
+    }
+    html[data-theme="dark"] #manageDrawer input,
+    html[data-theme="dark"] #manageDrawer textarea,
+    html[data-theme="dark"] #manageDrawer select,
+    html[data-theme="dark"] #manageDrawer .mf-btn-glass,
+    html[data-theme="dark"] #manageDrawer #testWorkerHealthBtn,
+    html.is-android[data-theme="dark"] #manageDrawer input,
+    html.is-android[data-theme="dark"] #manageDrawer textarea,
+    html.is-android[data-theme="dark"] #manageDrawer select,
+    html.is-android[data-theme="dark"] #manageDrawer .mf-btn-glass,
+    html.is-android[data-theme="dark"] #manageDrawer #testWorkerHealthBtn {
+      border-color: rgba(255, 255, 255, 0.09) !important;
+    }
+</style>
 
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
@@ -5476,7 +5633,7 @@
             <div class="mf-set-divider pt-2.5 space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="mf-label text-[11.5px] font-bold">دسته‌بندی‌های اعلان</span>
-                <span id="myfeedPushCatsSummary" class="mf-sub text-[10px] font-medium truncate">کریپتو، تحلیل، اقتصاد کلان، واچ لیست، اسکرینر</span>
+                <span id="myfeedPushCatsSummary" class="mf-sub text-[10px] font-medium truncate">کریپتو، تحلیل، اقتصاد کلان، هوش مصنوعی (AI)، واچ لیست، اسکرینر</span>
               </div>
               <div id="myfeedPushCatsGrid" class="flex flex-wrap gap-1.5">
                 <button type="button" data-push-cat="crypto" class="mf-cat-pill is-on ios-press"><span class="mf-cat-dot"></span><span>کریپتو</span></button>
@@ -5532,7 +5689,7 @@
               <div class="mf-cond-inner space-y-2.5 pt-0.5">
                 <div class="relative flex items-center" aria-readonly="true">
                   <div id="myfeedWorkerUrlDisplay" role="textbox" aria-readonly="true" aria-label="سرور پیش‌فرض myFeed" dir="ltr" class="mf-status-box w-full h-10 pl-3 pr-9 text-[12.5px] font-semibold mf-label flex items-center select-none pointer-events-none">
-                    <span class="truncate">myFeed.CloudFlare</span>
+                    <span class="truncate">myFeed.Cloudflare</span>
                   </div>
                   <svg class="w-3.5 h-3.5 mf-sub absolute right-3 pointer-events-none opacity-75" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 11h14a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2z"/>
@@ -11930,7 +12087,7 @@ function normalizePersianGlossaryTerms(rawText) {
           const hideBreakingPill = _hideAiSentiment || (_effectiveSentKey === 'important' && (state.activeTab === 'analysts' || item.category === 'analysts'));
           const hasMetrics = Array.isArray(item.metrics) && item.metrics.length > 0;
           const hasPoints = Array.isArray(item.keyPoints) && item.keyPoints.length > 0;
-          const catLabelMap = { analysts: 'تحلیلگران', social: 'Social Media', crypto: 'کریپتو', fundamental: 'فاندامنتال', ai: 'هوش مصنوعی' };
+          const catLabelMap = { analysts: 'تحلیلگران', social: 'Social Media', crypto: 'کریپتو', fundamental: 'فاندامنتال', ai: 'هوش مصنوعی (AI)' };
           const cleanTopicTag = cleanTopicTagLabel(item.tag || catLabelMap[item.category] || '');
           const onchainChipsHtml = detectOnchainChipsForItem(item, 2).map(oc => `<button type="button" data-action="open-glossary" data-glossary-key="${oc.key}" class="ios-press mf-tag-quiet px-2 py-0.5 rounded-full text-[9.5px] font-semibold inline-flex items-center gap-1"><span class="ltr-inline onchain-term-link" lang="en">${escapeHtml(oc.chipLabel)}</span></button>`).join('');
           const isLiveCard = Boolean(item.isSupabase || isUuid(item.id));
