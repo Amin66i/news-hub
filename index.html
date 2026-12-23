@@ -5365,6 +5365,19 @@
     }
 
     html.is-android *, html.is-android *::before, html.is-android *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+
+    #updateAllLiveStatus {
+      white-space: normal !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      word-break: break-word;
+    }
+    html[data-theme="dark"] #updateAllLiveStatus {
+      color: #cbd5e1;
+    }
+    html[data-theme="light"] #updateAllLiveStatus {
+      color: #475569;
+    }
 </style>
 
 </head>
@@ -5837,6 +5850,7 @@
               <div class="w-full h-1.5 rounded-full bg-slate-400/20 overflow-hidden">
                 <div id="updateAllProgressBar" class="h-full rounded-full bg-gradient-to-r from-slate-600 to-slate-900 dark:from-slate-300 dark:to-white transition-all duration-300" style="width: 0%;"></div>
               </div>
+              <div id="updateAllLiveStatus" dir="rtl" class="hidden w-full text-[10.5px] leading-relaxed font-semibold mf-sub break-words pt-0.5" style="white-space:normal;overflow:visible;text-overflow:clip;"></div>
             </div>
 
             <div class="space-y-2">
@@ -18683,6 +18697,26 @@ ${JSON.stringify(compactPayload)}`;
         const progressBar = document.getElementById('updateAllProgressBar');
         const progressText = document.getElementById('updateAllProgressText');
         const statsText = document.getElementById('updateAllStatsText');
+        const liveStatusEl = document.getElementById('updateAllLiveStatus');
+        const setLiveStatus = (msg, tone = 'info') => {
+          if (!liveStatusEl) return;
+          const clean = String(msg || '').trim();
+          if (!clean) {
+            liveStatusEl.textContent = '';
+            liveStatusEl.classList.add('hidden');
+            return;
+          }
+          liveStatusEl.textContent = clean;
+          liveStatusEl.classList.remove('hidden');
+          if (tone === 'err') {
+            liveStatusEl.style.color = '#e11d48';
+          } else if (tone === 'ok') {
+            liveStatusEl.style.color = '#059669';
+          } else {
+            liveStatusEl.style.color = '';
+          }
+        };
+        setLiveStatus('');
 
         if (updateBtn) {
           updateBtn.disabled = true;
@@ -18823,7 +18857,7 @@ ${JSON.stringify(compactPayload)}`;
                   _streamInFlightBatch = 0;
                   _streamLastErrFriendly = friendly;
                   _streamLastErrShort = isAuth ? 'خطای دسترسی' : (is429 ? 'محدودیت سهمیه (429)' : 'خطای ترجمه');
-                  if (progressText) progressText.textContent = friendly;
+                  setLiveStatus(friendly, 'err');
                   if (statsText) statsText.textContent = _streamLastErrShort;
                   const stEl = document.getElementById('geminiTestStatus');
                   if (stEl) {
@@ -18872,19 +18906,24 @@ ${JSON.stringify(compactPayload)}`;
 
         const updateProgressUi = (label, pct) => {
           if (progressBar) progressBar.style.width = `${Math.min(100, Math.max(6, Math.round(pct)))}%`;
+          if (progressText) progressText.textContent = label;
           if (_streamStop && _streamLastErrFriendly) {
-            if (progressText) progressText.textContent = _streamLastErrFriendly;
+            setLiveStatus(_streamLastErrFriendly, 'err');
             if (statsText) statsText.textContent = _streamLastErrShort || 'خطای ترجمه';
             setSearchRefreshStatus(true, 'خطا در ترجمه اخبار');
             return;
           }
-          const trSuffix = _streamInFlightBatch > 0
-            ? ` • در حال ترجمه ${toPersianDigits(_streamInFlightBatch)} خبر...`
-            : (_streamQueue.length > 0 ? ` • صف ترجمه: ${toPersianDigits(_streamQueue.length)}` : '');
-          if (progressText) progressText.textContent = label + trSuffix;
           if (statsText) {
             const c = computeSyncCounts(earlyGemTr + translatedCount);
             statsText.textContent = formatSyncStatsLabel(c.addedFromFeed, c.freshTr, c.alreadyCached);
+          }
+          if (_streamInFlightBatch > 0) {
+            const queueHint = _streamQueue.length > 0 ? ` (صف: ${toPersianDigits(_streamQueue.length)})` : '';
+            setLiveStatus(`در حال ترجمه ${toPersianDigits(_streamInFlightBatch)} خبر...${queueHint}`, 'info');
+          } else if (_streamQueue.length > 0) {
+            setLiveStatus(`صف ترجمه: ${toPersianDigits(_streamQueue.length)} خبر`, 'info');
+          } else {
+            setLiveStatus('');
           }
           setSearchRefreshStatus(true, 'در حال بروزرسانی اخبار و ترجمه');
         };
