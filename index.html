@@ -16874,6 +16874,39 @@ ${JSON.stringify(compactPayload)}`;
         _managedSocialCache = { tg: tgOut, x: xOut, loaded: true };
       }
 
+      function formatShortManagedSourceName(rawName, rawUrl, cKey) {
+        if (cKey === 'builtin:glassnode') return 'Glassnode';
+        if (cKey === 'builtin:theverge') return 'The Verge';
+        if (cKey === 'builtin:cryptoquant') return 'CryptoQuant';
+        let name = String(rawName || '').trim();
+        name = name.replace(/\s*\(@[^)]+\)\s*/g, '').trim();
+        name = name.replace(/\s+Research$/i, '').trim();
+        name = name.replace(/\s+Economy$/i, '').trim();
+        name = name.replace(/\s+AI$/i, '').trim();
+        if (/^theverge$/i.test(name)) return 'The Verge';
+        if (/^glassnode\s*insights$/i.test(name)) return 'Glassnode';
+        if (!name && rawUrl) {
+          try {
+            const h = new URL(normalizeRssUrl(rawUrl)).hostname.replace(/^www\./i, '');
+            name = cleanWebsiteBrandName('', `https://${h}`) || h;
+          } catch {}
+        }
+        return name || String(rawUrl || '');
+      }
+
+      function extractManagedFavDomain(rawUrl) {
+        if (!rawUrl) return '';
+        const siteMatch = String(rawUrl).match(/[?&]q=site:([^&\s+]+)/i);
+        if (siteMatch && siteMatch[1]) {
+          return siteMatch[1].split('/')[0].replace(/^www\./i, '').toLowerCase();
+        }
+        try {
+          return new URL(normalizeRssUrl(rawUrl)).hostname.replace(/^www\./i, '').toLowerCase();
+        } catch {
+          return '';
+        }
+      }
+
       function renderManagedSourcesList() {
         const listEl = document.getElementById('managedSourcesList');
         if (!listEl) return;
@@ -16884,29 +16917,32 @@ ${JSON.stringify(compactPayload)}`;
 
         const _seenManagedRss = new Set();
         const _rssGlobeIcon = '<svg class="w-3.5 h-3.5 shrink-0 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
+
+        // 1) Custom RSS sources (deletable)
         rssList.forEach(cs => {
           if (!cs || (!cs.name && !cs.url)) return;
           const cKey = cs.url ? canonicalRssKey(cs.url) : String(cs.name || '').trim().toLowerCase();
           if (!cKey || _seenManagedRss.has(cKey)) return;
           _seenManagedRss.add(cKey);
-          let dom = '';
-          try { dom = new URL(normalizeRssUrl(cs.url)).hostname.replace(/^www\./i, ''); } catch {}
+          const dom = extractManagedFavDomain(cs.url);
           const fav = dom
             ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=32" alt="" loading="lazy" class="w-3.5 h-3.5 rounded-[4px] object-contain shrink-0 bg-white/90 p-[1px]" onerror="this.style.display='none'" />`
             : _rssGlobeIcon;
           const tabKey = String(cs.category || cs.targetTab || 'crypto').toLowerCase();
           const syncedTag = _serverRssLoaded && _serverRssUrlsSet.has(cKey) ? '' : ' • لوکال';
-          const displayDom = dom && String(cs.name || '').toLowerCase() !== dom.toLowerCase() ? ` · ${dom}` : '';
           rows.push({
             key: `rss:${cs.url || cs.name}`,
             kind: 'rss',
             targetId: cs.url || cs.name,
             icon: fav,
-            name: `${String(cs.name || dom || cs.url)}${displayDom}`,
+            name: formatShortManagedSourceName(cs.name, cs.url, cKey),
             badge: 'RSS',
+            readOnly: false,
             tabFa: `${TARGET_TAB_FA_MAP[tabKey] || 'کریپتو'}${syncedTag}`
           });
         });
+
+        // 2) Telegram channels (deletable)
         _managedSocialCache.tg.forEach(t => {
           rows.push({
             key: `tg:${t.channel}`,
@@ -16914,9 +16950,12 @@ ${JSON.stringify(compactPayload)}`;
             targetId: t.channel,
             icon: tgIcon,
             name: cleanSourceDisplayName(t.channel),
+            readOnly: false,
             tabFa: TARGET_TAB_FA_MAP[t.targetTab] || 'کریپتو'
           });
         });
+
+        // 3) X accounts (deletable)
         _managedSocialCache.x.forEach(x => {
           rows.push({
             key: `x:${x.handle}`,
@@ -16924,22 +16963,55 @@ ${JSON.stringify(compactPayload)}`;
             targetId: x.handle,
             icon: xIcon,
             name: cleanSourceDisplayName(x.handle),
+            readOnly: false,
             tabFa: TARGET_TAB_FA_MAP[x.targetTab] || 'کریپتو'
           });
         });
+
+        // 4) Built-in RSS feeds (read-only with 'پیش‌فرض' badge, strictly deduped)
+        if (typeof BUILTIN_LIVE_FEEDS !== 'undefined' && Array.isArray(BUILTIN_LIVE_FEEDS)) {
+          BUILTIN_LIVE_FEEDS.forEach(bf => {
+            if (!bf || !bf.url) return;
+            const cKey = canonicalRssKey(bf.url);
+            const bKey = bf.key ? `builtin:${String(bf.key).toLowerCase()}` : '';
+            if ((cKey && _seenManagedRss.has(cKey)) || (bKey && _seenManagedRss.has(bKey))) return;
+            if (cKey) _seenManagedRss.add(cKey);
+            if (bKey) _seenManagedRss.add(bKey);
+            const dom = extractManagedFavDomain(bf.url);
+            const fav = dom
+              ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=32" alt="" loading="lazy" class="w-3.5 h-3.5 rounded-[4px] object-contain shrink-0 bg-white/90 p-[1px]" onerror="this.style.display='none'" />`
+              : _rssGlobeIcon;
+            const tabKey = String(bf.category || 'crypto').toLowerCase();
+            rows.push({
+              key: `builtin:${bf.key || bf.url}`,
+              kind: 'builtin',
+              targetId: '',
+              icon: fav,
+              name: formatShortManagedSourceName(bf.shortName || bf.label, bf.url, bKey || cKey),
+              badge: '',
+              readOnly: true,
+              tabFa: TARGET_TAB_FA_MAP[tabKey] || 'کریپتو'
+            });
+          });
+        }
 
         if (rows.length === 0) {
           listEl.innerHTML = `<div class="text-center text-[11px] opacity-65 py-4">${_managedSocialCache.loaded ? 'هنوز منبعی ثبت نشده است.' : 'در حال بارگذاری منابع...'}</div>`;
           return;
         }
         listEl.innerHTML = rows.map(r => {
-          const isPending = _pendingDeleteKey === r.key;
-          const actions = isPending
-            ? `<div class="inline-flex items-center gap-1 shrink-0">
-                 <button type="button" class="mf-src-confirm-btn ios-press" data-src-confirm="${escapeHtml(r.key)}" data-src-kind="${r.kind}" data-src-target="${escapeHtml(r.targetId)}">تایید حذف</button>
-                 <button type="button" class="mf-src-cancel-btn ios-press" data-src-cancel="1">انصراف</button>
-               </div>`
-            : `<button type="button" class="mf-src-del-btn ios-press shrink-0" data-src-arm="${escapeHtml(r.key)}">حذف</button>`;
+          let actions = '';
+          if (r.readOnly) {
+            actions = `<span class="text-[9.5px] font-semibold px-2 py-0.5 rounded-full bg-slate-500/15 opacity-70 shrink-0 whitespace-nowrap">پیش‌فرض</span>`;
+          } else {
+            const isPending = _pendingDeleteKey === r.key;
+            actions = isPending
+              ? `<div class="inline-flex items-center gap-1 shrink-0">
+                   <button type="button" class="mf-src-confirm-btn ios-press" data-src-confirm="${escapeHtml(r.key)}" data-src-kind="${r.kind}" data-src-target="${escapeHtml(r.targetId)}">تایید حذف</button>
+                   <button type="button" class="mf-src-cancel-btn ios-press" data-src-cancel="1">انصراف</button>
+                 </div>`
+              : `<button type="button" class="mf-src-del-btn ios-press shrink-0" data-src-arm="${escapeHtml(r.key)}">حذف</button>`;
+          }
           return `<div class="mf-src-row">
             <div class="inline-flex items-center gap-1.5 min-w-0 flex-1">
               ${r.icon}
