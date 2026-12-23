@@ -14405,6 +14405,7 @@ function normalizePersianGlossaryTerms(rawText) {
           safeSetStorage(STORAGE_KEY_AI_MODE, 'worker');
           syncModeButtons('worker');
           setStatus(workerStatusEl, 'تنظیمات سرور ذخیره شد.', 'ok');
+          if (typeof window.syncCustomRssSourcesFromServer === 'function') window.syncCustomRssSourcesFromServer({ verbose: true });
         });
 
         if (testWorkerHealthBtn) testWorkerHealthBtn.addEventListener('click', async () => {
@@ -16739,10 +16740,11 @@ ${JSON.stringify(compactPayload)}`;
         _serverRssLoaded = true;
       }
 
-      async function backfillLocalOnlyRssSources(serverSources, canManageGlobal) {
+      let _rssBackfillLastError = '';
+      async function backfillLocalOnlyRssSources(serverSources, canManageGlobal, opts = {}) {
         if (_rssBackfillInFlight) return 0;
         const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
-        if (!canManageGlobal && !wCfg.token) return 0;
+        const statusEl = document.getElementById('socialChannelStatus');
         const srvSet = new Set();
         (Array.isArray(serverSources) ? serverSources : []).forEach(it => {
           if (it && it.url) {
@@ -16763,40 +16765,69 @@ ${JSON.stringify(compactPayload)}`;
           seenCand.add(k);
           return true;
         }).slice(0, 10);
-        if (candidates.length === 0) return 0;
+        if (candidates.length === 0) {
+          _rssBackfillLastError = '';
+          return 0;
+        }
+        if (!canManageGlobal && !wCfg.token) {
+          _rssBackfillLastError = 'برای همگام‌سازی خودکار منابع لوکال روی سرور، رمز ادمین لازم است.';
+          if (statusEl && opts.verbose) { statusEl.textContent = _rssBackfillLastError; statusEl.style.color = '#fbbf24'; }
+          return 0;
+        }
 
         _rssBackfillInFlight = true;
         let syncedCount = 0;
         let latestServerSources = null;
+        const errors = [];
         try {
           const headers = { 'Content-Type': 'application/json' };
           if (wCfg.token) headers['x-myfeed-token'] = wCfg.token;
           for (const cs of candidates) {
-            const normUrl = normalizeRssUrl(cs.url);
+            const rawTrimmed = String(cs.url || '').trim();
+            const postUrl = /^https?:\/\//i.test(rawTrimmed) ? rawTrimmed : normalizeRssUrl(rawTrimmed);
+            const normUrl = normalizeRssUrl(postUrl);
+            const cKey = canonicalRssKey(postUrl);
             const name = String(cs.name || '').trim() || cleanWebsiteBrandName('', normUrl);
             const targetTab = String(cs.targetTab || cs.category || 'crypto').toLowerCase();
             try {
               const postRes = await fetch(`${wCfg.url}/api/rss-sources`, {
                 method: 'POST',
                 headers,
-                body: JSON.stringify({ name, url: normUrl, targetTab })
+                body: JSON.stringify({ name, url: postUrl, targetTab })
               });
-              if (postRes.status === 401 || postRes.status === 403) break;
-              if (!postRes.ok) continue;
-              const pd = await postRes.json().catch(() => null);
-              if (pd && pd.ok) {
-                syncedCount += 1;
-                if (Array.isArray(pd.sources)) {
-                  latestServerSources = pd.sources;
-                  updateServerRssSet(pd.sources);
-                } else {
-                  _serverRssUrlsSet.add(normUrl.toLowerCase());
-                }
+              if (postRes.status === 401 || postRes.status === 403) {
+                errors.push(`${name}: رمز ادمین نامعتبر (HTTP ${postRes.status})`);
+                break;
               }
-            } catch {}
+              const pd = await postRes.json().catch(() => null);
+              if (!postRes.ok || !(pd && pd.ok)) {
+                errors.push(`${name}: ${(pd && pd.error) || `HTTP ${postRes.status}`}`);
+                continue;
+              }
+              syncedCount += 1;
+              if (Array.isArray(pd.sources)) {
+                latestServerSources = pd.sources;
+                updateServerRssSet(pd.sources);
+              } else if (cKey) {
+                _serverRssUrlsSet.add(cKey);
+              }
+            } catch (netErr) {
+              errors.push(`${name}: خطای شبکه`);
+            }
           }
           if (latestServerSources) {
             mergeServerRssSourcesIntoLocal(latestServerSources, false);
+          }
+          if (errors.length > 0) {
+            _rssBackfillLastError = `خطا در همگام‌سازی منبع لوکال — ${errors[0]}`;
+            if (statusEl) { statusEl.textContent = _rssBackfillLastError; statusEl.style.color = '#fb7185'; }
+            console.warn('[myFeed backfill]', errors);
+          } else {
+            _rssBackfillLastError = '';
+            if (syncedCount > 0 && statusEl && opts.verbose) {
+              statusEl.textContent = `${toPersianDigits(syncedCount)} منبع لوکال با موفقیت روی سرور همگام شد.`;
+              statusEl.style.color = '#34d399';
+            }
           }
           if (syncedCount > 0) {
             renderSourceFilters();
@@ -16812,7 +16843,9 @@ ${JSON.stringify(compactPayload)}`;
       async function syncCustomRssSourcesFromServer(opts = {}) {
         const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
         try {
-          const res = await fetch(`${wCfg.url}/api/rss-sources`, { cache: 'no-store' });
+          const getHeaders = {};
+          if (wCfg.token) getHeaders['x-myfeed-token'] = wCfg.token;
+          const res = await fetch(`${wCfg.url}/api/rss-sources`, { cache: 'no-store', headers: getHeaders });
           if (!res.ok) return false;
           const j = await res.json().catch(() => null);
           if (j && j.ok && Array.isArray(j.sources)) {
@@ -16822,7 +16855,7 @@ ${JSON.stringify(compactPayload)}`;
             renderSettingsCustomRssPills();
             if (typeof renderManagedSourcesList === 'function') renderManagedSourcesList();
             if (!opts.skipBackfill) {
-              backfillLocalOnlyRssSources(j.sources, Boolean(j.canManageGlobal)).catch(() => {});
+              backfillLocalOnlyRssSources(j.sources, Boolean(j.canManageGlobal), opts).catch(() => {});
             }
             return true;
           }
@@ -16840,7 +16873,7 @@ ${JSON.stringify(compactPayload)}`;
           const [tgRes, xRes, rssRes] = await Promise.allSettled([
             fetch(`${wCfg.url}/api/social-channels`),
             fetch(`${wCfg.url}/api/x-accounts`),
-            fetch(`${wCfg.url}/api/rss-sources`, { cache: 'no-store' })
+            fetch(`${wCfg.url}/api/rss-sources`, { cache: 'no-store', headers: wCfg.token ? { 'x-myfeed-token': wCfg.token } : {} })
           ]);
           if (tgRes.status === 'fulfilled' && tgRes.value.ok) {
             const j = await tgRes.value.json().catch(() => null);
@@ -16929,7 +16962,7 @@ ${JSON.stringify(compactPayload)}`;
             ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=32" alt="" loading="lazy" class="w-3.5 h-3.5 rounded-[4px] object-contain shrink-0 bg-white/90 p-[1px]" onerror="this.style.display='none'" />`
             : _rssGlobeIcon;
           const tabKey = String(cs.category || cs.targetTab || 'crypto').toLowerCase();
-          const syncedTag = _serverRssLoaded && _serverRssUrlsSet.has(cKey) ? '' : ' • لوکال';
+          const isLocalOnly = _serverRssLoaded && !_serverRssUrlsSet.has(cKey);
           rows.push({
             key: `rss:${cs.url || cs.name}`,
             kind: 'rss',
@@ -16937,8 +16970,9 @@ ${JSON.stringify(compactPayload)}`;
             icon: fav,
             name: formatShortManagedSourceName(cs.name, cs.url, cKey),
             badge: 'RSS',
+            localOnly: isLocalOnly,
             readOnly: false,
-            tabFa: `${TARGET_TAB_FA_MAP[tabKey] || 'کریپتو'}${syncedTag}`
+            tabFa: TARGET_TAB_FA_MAP[tabKey] || 'کریپتو'
           });
         });
 
@@ -17016,6 +17050,7 @@ ${JSON.stringify(compactPayload)}`;
             <div class="inline-flex items-center gap-1.5 min-w-0 flex-1">
               ${r.icon}
               ${r.badge ? `<span class="text-[8.5px] font-extrabold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 shrink-0" dir="ltr">${escapeHtml(r.badge)}</span>` : ''}
+              ${r.localOnly ? `<span class="text-[8.5px] font-extrabold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-400 border border-rose-500/30 shrink-0">لوکال</span>` : ''}
               <span class="text-[11.5px] font-bold truncate ltr-inline" lang="en">${escapeHtml(r.name)}</span>
               <span class="text-[9.5px] font-semibold opacity-60 shrink-0">${escapeHtml(r.tabFa)}</span>
             </div>
@@ -18188,6 +18223,7 @@ ${JSON.stringify(compactPayload)}`;
           void updateAllFeedsBtn.offsetWidth;
           updateAllFeedsBtn.classList.add('is-tapping', 'is-shimmering');
           setTimeout(() => updateAllFeedsBtn.classList.remove('is-tapping', 'is-shimmering'), 720);
+          if (typeof window.syncCustomRssSourcesFromServer === 'function') window.syncCustomRssSourcesFromServer({ verbose: true });
           refreshAllLiveFeeds();
         });
       }
