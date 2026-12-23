@@ -2,6 +2,7 @@
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <script>
     if (/android/i.test(navigator.userAgent || '') || (navigator.userAgentData && navigator.userAgentData.platform === 'Android')) {
@@ -5362,6 +5363,8 @@
     html.is-android[data-theme="dark"] #manageDrawer #testWorkerHealthBtn {
       border-color: rgba(255, 255, 255, 0.09) !important;
     }
+
+    html.is-android *, html.is-android *::before, html.is-android *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 </style>
 
 </head>
@@ -14514,7 +14517,7 @@ function normalizePersianGlossaryTerms(rawText) {
       function sanitizeImageUrl(url) {
         const raw = String(url || '').trim();
         if (!raw) return '';
-        if (/^https:\/\//i.test(raw) || /^data:image\//i.test(raw)) return raw;
+        if (/^https:\/\//i.test(raw) || /^data:image\/(png|jpe?g|webp|gif|avif);base64,/i.test(raw)) return raw;
         if (/^http:\/\//i.test(raw)) return raw.replace(/^http:\/\//i, 'https://');
         return '';
       }
@@ -15138,6 +15141,8 @@ function normalizePersianGlossaryTerms(rawText) {
         if (saveWorkerCfgBtn) saveWorkerCfgBtn.addEventListener('click', () => {
           const tokVal = String((workerTokenInput && workerTokenInput.value) || '').trim();
           safeSetStorage(STORAGE_KEY_WORKER_URL, DEFAULT_MYFEED_WORKER_URL);
+          _workerRssProxy404 = false;
+          _workerXProxy404 = false;
           safeSetStorage(STORAGE_KEY_WORKER_TOKEN, tokVal);
           safeSetStorage(STORAGE_KEY_AI_MODE, 'worker');
           syncModeButtons('worker');
@@ -15146,6 +15151,8 @@ function normalizePersianGlossaryTerms(rawText) {
         });
 
         if (testWorkerHealthBtn) testWorkerHealthBtn.addEventListener('click', async () => {
+          _workerRssProxy404 = false;
+          _workerXProxy404 = false;
           const urlVal = DEFAULT_MYFEED_WORKER_URL;
           if (!urlVal) {
             setStatus(workerStatusEl, 'ابتدا آدرس Worker را وارد کنید.', 'err');
@@ -15328,8 +15335,8 @@ function normalizePersianGlossaryTerms(rawText) {
         }
 
         try {
-          const listUrl = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`;
-          const res = await fetch(listUrl, { method: 'GET', cache: 'no-store' });
+          const listUrl = 'https://generativelanguage.googleapis.com/v1beta/models';
+          const res = await fetch(listUrl, { method: 'GET', cache: 'no-store', headers: { 'x-goog-api-key': String(key || '').trim() } });
           if (res.ok) {
             const payload = await res.json();
             const rawModels = Array.isArray(payload && payload.models) ? payload.models : [];
@@ -15512,11 +15519,11 @@ function normalizePersianGlossaryTerms(rawText) {
             const modelPath = normalizeGeminiModelPath(modelPaths[i]);
             const shortModel = displayGeminiModelName(modelPath);
             // CRITICAL: modelPath already includes "models/", so never duplicate /models/models/
-            const endpoint = `https://generativelanguage.googleapis.com/v1beta/${modelPath}:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/${modelPath}:generateContent`;
             try {
               const reqOpts = {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'application/json', 'x-goog-api-key': String(apiKey || '').trim() },
                 body: JSON.stringify(payloadBuilder(shortModel, i))
               };
               const res = await fetchWithTimeout(endpoint, reqOpts, effectiveTimeout);
@@ -17297,8 +17304,7 @@ ${JSON.stringify(compactPayload)}`;
             if (ok) {
               const postName = (wasLocalOnly && localEntry.name && !(_unifiedCustomName && _unifiedCustomName.value.trim())) ? localEntry.name : editedName;
               const postTab = (wasLocalOnly && (localEntry.targetTab || localEntry.category) && !(_unifiedCustomName && _unifiedCustomName.value.trim())) ? (localEntry.targetTab || localEntry.category) : cat;
-              const headers = { 'Content-Type': 'application/json' };
-              if (wCfg.token) headers['x-myfeed-token'] = wCfg.token;
+              const headers = buildWorkerHeaders(wCfg.token);
               let srvOk = false;
               let srvData = null;
               try {
@@ -17624,8 +17630,7 @@ ${JSON.stringify(compactPayload)}`;
         let latestServerSources = null;
         const errors = [];
         try {
-          const headers = { 'Content-Type': 'application/json' };
-          if (wCfg.token) headers['x-myfeed-token'] = wCfg.token;
+          const headers = buildWorkerHeaders(wCfg.token);
           for (const cs of candidates) {
             const rawTrimmed = String(cs.url || '').trim();
             const postUrl = /^https?:\/\//i.test(rawTrimmed) ? rawTrimmed : normalizeRssUrl(rawTrimmed);
@@ -17695,8 +17700,7 @@ ${JSON.stringify(compactPayload)}`;
       async function syncCustomRssSourcesFromServer(opts = {}) {
         const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
         try {
-          const getHeaders = {};
-          if (wCfg.token) getHeaders['x-myfeed-token'] = wCfg.token;
+          const getHeaders = buildWorkerHeaders(wCfg.token);
           const res = await fetch(`${wCfg.url}/api/rss-sources`, { cache: 'no-store', headers: getHeaders });
           if (!res.ok) return false;
           const j = await res.json().catch(() => null);
@@ -17725,7 +17729,7 @@ ${JSON.stringify(compactPayload)}`;
           const [tgRes, xRes, rssRes] = await Promise.allSettled([
             fetch(`${wCfg.url}/api/social-channels`),
             fetch(`${wCfg.url}/api/x-accounts`),
-            fetch(`${wCfg.url}/api/rss-sources`, { cache: 'no-store', headers: wCfg.token ? { 'x-myfeed-token': wCfg.token } : {} })
+            fetch(`${wCfg.url}/api/rss-sources`, { cache: 'no-store', headers: buildWorkerHeaders(wCfg.token) })
           ]);
           if (tgRes.status === 'fulfilled' && tgRes.value.ok) {
             const j = await tgRes.value.json().catch(() => null);
@@ -17961,8 +17965,7 @@ ${JSON.stringify(compactPayload)}`;
           // Re-POST to server so global KV stays in sync
           try {
             const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
-            const headers = { 'Content-Type': 'application/json' };
-            if (wCfg.token) headers['x-myfeed-token'] = wCfg.token;
+            const headers = buildWorkerHeaders(wCfg.token);
             await fetch(`${wCfg.url}/api/rss-sources`, {
               method: 'POST',
               headers,
@@ -17999,8 +18002,7 @@ ${JSON.stringify(compactPayload)}`;
 
           if (kind === 'rss') {
             const wCfgRss = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
-            const headersRss = { 'Content-Type': 'application/json' };
-            if (wCfgRss.token) headersRss['x-myfeed-token'] = wCfgRss.token;
+            const headersRss = buildWorkerHeaders(wCfgRss.token);
             try {
               const delRes = await fetch(`${wCfgRss.url}/api/rss-sources`, {
                 method: 'DELETE',
@@ -18068,8 +18070,7 @@ ${JSON.stringify(compactPayload)}`;
           }
 
           const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
-          const headers = { 'Content-Type': 'application/json' };
-          if (wCfg.token) headers['x-myfeed-token'] = wCfg.token;
+          const headers = buildWorkerHeaders(wCfg.token);
           const ep = kind === 'tg' ? '/api/social-channels' : '/api/x-accounts';
           const bodyPayload = kind === 'tg' ? { channel: targetId } : { handle: targetId };
           try {
@@ -18191,7 +18192,7 @@ ${JSON.stringify(compactPayload)}`;
         { handle: 'XForceGlobal', label: 'XForceGlobal (@XForceGlobal)', topic: 'TA' }
       ];
 
-      async function fetchAllTwitterAnalysts({ onProgress = null, silent = false } = {}) {
+      async function fetchAllTwitterAnalysts({ onProgress = null, onBatchCards = null, silent = false } = {}) {
         if (isRefreshingTwitter) return { added: 0, failed: 0, addedEntries: [] };
         isRefreshingTwitter = true;
         setSourcePillStatus('twitter_all', 'loading');
@@ -18313,6 +18314,7 @@ ${JSON.stringify(compactPayload)}`;
               state.items = deduplicateItems(state.items);
               persistItems();
               renderAll();
+              if (typeof onBatchCards === 'function') { try { onBatchCards(batchNewCards.slice()); } catch (_) {} }
             }
 
             const progressLabel = `توییتر: ${toPersianDigits(completedCount)}/${toPersianDigits(total)}...`;
@@ -18717,6 +18719,126 @@ ${JSON.stringify(compactPayload)}`;
         let earlyGemTr = 0;
         let _earlyViewportTrStarted = false;
         let earlyTrPromise = null;
+        const _streamQueue = [];
+        const _streamQueuedIds = new Set();
+        let _streamActiveWorkers = 0;
+        let _streamStop = false;
+        let _streamConsecFails = 0;
+        let _streamLastErr = '';
+        let _streamPendingResolvers = [];
+
+        const finishStreamIfIdle = () => {
+          if (_streamActiveWorkers === 0 && (_streamQueue.length === 0 || _streamStop)) {
+            const list = _streamPendingResolvers.splice(0);
+            list.forEach(fn => fn());
+          }
+        };
+
+        const runStreamWorker = async () => {
+          _streamActiveWorkers++;
+          try {
+            while (!_streamStop && _streamQueue.length > 0) {
+              const chunk = _streamQueue.splice(0, 3);
+              if (chunk.length === 0) break;
+              try {
+                if (typeof hydrateTranslationsFromWorkerCache === 'function') {
+                  earlyKvHits += Number(await hydrateTranslationsFromWorkerCache(chunk)) || 0;
+                }
+                const needTr = chunk.filter(c => c && isCardUntranslatedEnglish(c));
+                if (needTr.length === 0) {
+                  updateProgressUi(
+                    `دریافت اخبار ${toPersianDigits(doneNewsFeeds)}/${toPersianDigits(totalFeeds)} • توییتر ${toPersianDigits(doneTwitter)}/${toPersianDigits(totalTwitter)}`,
+                    10 + (doneNewsFeeds / Math.max(1, totalFeeds)) * 45 + (doneTwitter / Math.max(1, totalTwitter)) * 40
+                  );
+                  continue;
+                }
+                const trRes = await callGeminiBatchTranslate(geminiKey, needTr);
+                if (!trRes || !Array.isArray(trRes.rows)) {
+                  throw new Error('پاسخ نامعتبر از سرویس ترجمه');
+                }
+                _streamConsecFails = 0;
+                let updatedHere = 0;
+                trRes.rows.forEach((row, rIdx) => {
+                  if (!row || !row.title) return;
+                  const idx = (row.id !== undefined && /^\d+$/.test(String(row.id))) ? Number(row.id) : rIdx;
+                  const origCard = needTr[idx];
+                  if (!origCard) return;
+                  const liveCard = (state.items || []).find(it => it && it.id === origCard.id) || origCard;
+                  const nextTitle = String(row.title || '').trim();
+                  if (!nextTitle || nextTitle.length < 3) return;
+                  if (!liveCard.originalTitle) liveCard.originalTitle = liveCard.title;
+                  if (!liveCard.originalSummary) liveCard.originalSummary = liveCard.summary;
+                  liveCard.title = nextTitle;
+                  if (row.summary && String(row.summary).trim()) {
+                    liveCard.summary = String(row.summary).trim();
+                  }
+                  if (row.tag && String(row.tag).trim()) {
+                    liveCard.tag = String(row.tag).trim();
+                  }
+                  if (row.sentiment && ['bullish', 'bearish', 'important', 'neutral'].includes(String(row.sentiment).toLowerCase())) {
+                    liveCard.sentiment = String(row.sentiment).toLowerCase();
+                  }
+                  liveCard.isTranslated = true;
+                  if (typeof saveCardToLocalTranslationCache === 'function') {
+                    saveCardToLocalTranslationCache(liveCard);
+                  }
+                  updatedHere++;
+                });
+                if (updatedHere > 0) {
+                  earlyGemTr += updatedHere;
+                  persistItems();
+                  renderAll();
+                  updateProgressUi(
+                    `دریافت اخبار ${toPersianDigits(doneNewsFeeds)}/${toPersianDigits(totalFeeds)} • توییتر ${toPersianDigits(doneTwitter)}/${toPersianDigits(totalTwitter)}`,
+                    10 + (doneNewsFeeds / Math.max(1, totalFeeds)) * 45 + (doneTwitter / Math.max(1, totalTwitter)) * 40
+                  );
+                }
+              } catch (sErr) {
+                const sMsg = String((sErr && sErr.message) || 'خطای ترجمه');
+                const sStatus = Number((sErr && sErr.status) || 0);
+                _streamLastErr = sMsg;
+                _streamConsecFails++;
+                const isAuth = sStatus === 401 || sStatus === 403 || /\b(401|403)\b|unauthorized|forbidden|توکن|رمز دسترسی/i.test(sMsg);
+                const is429 = sStatus === 429 || /429|quota|rate/i.test(sMsg);
+                if (isAuth || is429 || _streamConsecFails >= 2) {
+                  _streamStop = true;
+                  _streamQueue.length = 0;
+                  if (is429) _geminiBackoffUntil = Date.now() + 45000;
+                  const friendly = isAuth
+                    ? `خطای احراز هویت سرور ترجمه (HTTP ${sStatus || 401}) — رمز دسترسی را بررسی کنید.`
+                    : is429
+                      ? 'سقف درخواست/سهمیه ترجمه (HTTP 429) پر شده؛ صف متوقف شد.'
+                      : `ترجمه متوقف شد (۲ خطای متوالی): ${formatFriendlyErrorFa(sMsg).slice(0, 65)}`;
+                  if (progressText) progressText.textContent = friendly;
+                  if (statsText) statsText.textContent = isAuth ? 'خطای دسترسی' : (is429 ? 'محدودیت سهمیه (429)' : 'خطای ترجمه');
+                  const stEl = document.getElementById('geminiTestStatus');
+                  if (stEl) {
+                    stEl.textContent = friendly;
+                    stEl.className = 'text-[10.5px] font-bold text-rose-400 mt-1 leading-snug';
+                  }
+                  break;
+                }
+              }
+            }
+          } finally {
+            _streamActiveWorkers--;
+            finishStreamIfIdle();
+          }
+        };
+
+        const enqueueForStreamTranslate = (cards) => {
+          if (!useGemini || _streamStop || !Array.isArray(cards) || cards.length === 0) return;
+          if (Date.now() < _geminiBackoffUntil) return;
+          cards.forEach(c => {
+            if (!c || !c.id || _streamQueuedIds.has(String(c.id))) return;
+            if (!isCardUntranslatedEnglish(c)) return;
+            _streamQueuedIds.add(String(c.id));
+            _streamQueue.push(c);
+          });
+          while (_streamActiveWorkers < 2 && _streamQueue.length > 0 && !_streamStop) {
+            runStreamWorker();
+          }
+        };
         let translatedCount = 0;
         let startedBgTranslation = false;
         let doneNewsFeeds = 0;
@@ -18831,30 +18953,10 @@ ${JSON.stringify(compactPayload)}`;
                     persistItems();
                     renderAll();
 
-                    // Fast-viewport early translation pass: start KV hydrate + first 3 visible cards immediately
-                    // without waiting for slow RSS proxies or all 23 Twitter analysts (concurrency capped at 1)
-                    if (useGemini && !_earlyViewportTrStarted && !_isBatchTranslating) {
+                    // TRUE parallel streaming translation: enqueue EVERY feed's new cards immediately
+                    if (useGemini && feedCards.length > 0) {
                       _earlyViewportTrStarted = true;
-                      earlyTrPromise = (async () => {
-                        try {
-                          const earlyTargets = getPrioritizedUntranslatedCards(state.items).slice(0, 12);
-                          if (earlyTargets.length === 0) return;
-                          if (typeof hydrateTranslationsFromWorkerCache === 'function') {
-                            earlyKvHits += Number(await hydrateTranslationsFromWorkerCache(earlyTargets)) || 0;
-                          }
-                          const earlyRemain = getPrioritizedUntranslatedCards(state.items).slice(0, 6);
-                          if (earlyRemain.length === 0) return;
-                          const eRes = await batchTranslateCards(earlyRemain, {
-                            batchSize: 3,
-                            maxItems: 3,
-                            concurrency: 1,
-                            silentErrors: true
-                          });
-                          if (eRes && typeof eRes.translated === 'number') {
-                            earlyGemTr += eRes.translated;
-                          }
-                        } catch (_earlyErr) {}
-                      })();
+                      enqueueForStreamTranslate(feedCards);
                     }
                   }
                 } else {
@@ -18873,6 +18975,9 @@ ${JSON.stringify(compactPayload)}`;
           // 3) ALL 23 Twitter analysts in parallel batches of 5 (concurrently with news!)
           const twitterPromise = fetchAllTwitterAnalysts({
             silent: true,
+            onBatchCards: (twCardsBatch) => {
+              enqueueForStreamTranslate(twCardsBatch);
+            },
             onProgress: (_label, done, tot) => {
               doneTwitter = done;
               const pct = 10 + (doneNewsFeeds / Math.max(1, totalFeeds)) * 45 + (done / Math.max(1, tot)) * 40;
@@ -19989,8 +20094,7 @@ ${JSON.stringify(compactPayload)}`;
         const targetTab = getSharedSourceTargetTab();
         const destLabel = TARGET_TAB_LABELS_FA[targetTab] || 'کریپتو';
         const _b = window.__myFeedSocialBridge; const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
-        const headers = { 'Content-Type': 'application/json' };
-        if (wCfg.token) headers['x-myfeed-token'] = wCfg.token;
+        const headers = buildWorkerHeaders(wCfg.token);
         setSocialStatus(`در حال افزودن @${ch} (${destLabel})...`);
         let _tgOk = false;
         try {
@@ -20030,8 +20134,7 @@ ${JSON.stringify(compactPayload)}`;
         const localList = getLocalCustomChannels().filter(x => x.channel.toLowerCase() !== clean.toLowerCase());
         saveLocalCustomChannels(localList);
         const _b = window.__myFeedSocialBridge; const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
-        const headers = {};
-        if (wCfg.token) headers['x-myfeed-token'] = wCfg.token;
+        const headers = buildWorkerHeaders(wCfg.token);
         try {
           const res = await fetch(`${wCfg.url}/api/social-channels?channel=${encodeURIComponent(clean)}`, {
             method: 'DELETE',
@@ -20388,8 +20491,7 @@ ${JSON.stringify(compactPayload)}`;
         const destLabel = TARGET_TAB_LABELS_FA[targetTab] || 'کریپتو';
         const _b = window.__myFeedSocialBridge;
         const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
-        const headers = { 'Content-Type': 'application/json' };
-        if (wCfg.token) headers['x-myfeed-token'] = wCfg.token;
+        const headers = buildWorkerHeaders(wCfg.token);
         setSocialStatus(`در حال افزودن @${handle} (${destLabel})...`);
         let _xOk = false;
         try {
@@ -20429,8 +20531,7 @@ ${JSON.stringify(compactPayload)}`;
         saveLocalCustomXHandles(localList);
         const _b = window.__myFeedSocialBridge;
         const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
-        const headers = {};
-        if (wCfg.token) headers['x-myfeed-token'] = wCfg.token;
+        const headers = buildWorkerHeaders(wCfg.token);
         try {
           const res = await fetch(`${wCfg.url}/api/x-accounts?handle=${encodeURIComponent(handle)}`, {
             method: 'DELETE',
@@ -20660,7 +20761,7 @@ ${JSON.stringify(compactPayload)}`;
 
       // Initial badge sync (delayed slightly so main state is populated)
       setTimeout(() => updateNotifBadge(syncBreakingIntoNotifCenter()), 600);
-      setInterval(() => updateNotifBadge(syncBreakingIntoNotifCenter()), 45000);
+      setInterval(() => { if (!document.hidden) updateNotifBadge(syncBreakingIntoNotifCenter()); }, 45000);
     })();
   </script>
 
