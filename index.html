@@ -44,7 +44,7 @@
       }
     }, true);
     (function () {
-      var LS_KEY = 'myfeed_article_len_v1';
+      var LS_KEY = 'myfeed_article_len_v2';
       var MAX_ENTRIES = 300;
       var map = new Map();
       try {
@@ -23265,6 +23265,7 @@ ${JSON.stringify(compactPayload)}`;
       function detectDir(text, langHint) {
         const l = String(langHint || '').toLowerCase();
         if (l.startsWith('fa') || l.startsWith('ar')) return 'rtl';
+        if (l.startsWith('en')) return 'ltr';
         const sample = String(text || '');
         const faMatches = sample.match(/[\u0600-\u06FF]/g) || [];
         const enMatches = sample.match(/[A-Za-z]/g) || [];
@@ -23495,12 +23496,14 @@ ${JSON.stringify(compactPayload)}`;
         sheet.classList.add('is-open');
         sheet.setAttribute('aria-hidden', 'false');
 
-        // Serve from per-session Map cache instantly
+        // Only serve instantly from successful FULL-TEXT session cache (never block fresh fetch on failed/'short')
         if (_readerCache.has(articleUrl)) {
           const cached = _readerCache.get(articleUrl);
-          if (cached && cached.ok) renderExtracted(item, cached.data, Boolean(cached.isShort));
-          else renderFallback(item, 'متن کامل از سایت اصلی دریافت نشد', Boolean(cached && cached.isShort));
-          return;
+          if (cached && cached.ok && !cached.isShort) {
+            if (window.__mfArticleLen) window.__mfArticleLen.set(articleUrl, 'full', cardId);
+            renderExtracted(item, cached.data, false);
+            return;
+          }
         }
 
         const wCfg = (b && b.getMyFeedWorkerConfig) ? b.getMyFeedWorkerConfig() : null;
@@ -23527,21 +23530,25 @@ ${JSON.stringify(compactPayload)}`;
           if (!res.ok) {
             const hasSum = String(item.summary || item.originalSummary || '').trim().length >= 40;
             if (window.__mfArticleLen && hasSum) window.__mfArticleLen.set(articleUrl, 'short', cardId);
-            _readerCache.set(articleUrl, { ok: false, isShort: hasSum });
             renderFallback(item, 'متن کامل از سایت اصلی دریافت نشد', hasSum);
             return;
           }
           const data = await res.json().catch(() => null);
-          const textLen = Number((data && (data.textLength != null ? data.textLength : (data.textContent || data.text || '').length)) || 0);
-          if (!data || textLen < 120) {
+          const htmlPayload = data ? String(data.html || data.contentHtml || data.content || '').trim() : '';
+          const textPayload = data ? String(data.textContent || data.text || '').trim() : '';
+          const textLen = Number((data && (data.textLength != null ? data.textLength : textPayload.length)) || 0);
+          if (!data || data.ok === false || (!htmlPayload && !textPayload) || textLen < 120) {
             if (window.__mfArticleLen) window.__mfArticleLen.set(articleUrl, 'short', cardId);
-            _readerCache.set(articleUrl, { ok: false, isShort: true });
             renderFallback(item, 'متن کامل از سایت اصلی دریافت نشد', true);
             return;
           }
           const isShort = textLen < 450;
           if (window.__mfArticleLen) window.__mfArticleLen.set(articleUrl, isShort ? 'short' : 'full', cardId);
-          _readerCache.set(articleUrl, { ok: true, data, isShort });
+          if (!isShort) {
+            _readerCache.set(articleUrl, { ok: true, data, isShort: false });
+          } else {
+            _readerCache.delete(articleUrl);
+          }
           renderExtracted(item, data, isShort);
         } catch (_) {
           clearTimeout(timer);
