@@ -19419,6 +19419,7 @@ ${JSON.stringify(compactPayload)}`;
         let _streamActiveWorkers = 0;
         let _streamStop = false;
         let _streamConsecFails = 0;
+        let _streamLastBatchWas429 = false;
         let _streamLastErr = '';
         let _streamLastErrFriendly = '';
         let _streamLastErrShort = '';
@@ -19455,7 +19456,31 @@ ${JSON.stringify(compactPayload)}`;
                   `دریافت اخبار ${toPersianDigits(doneNewsFeeds)}/${toPersianDigits(totalFeeds)} • توییتر ${toPersianDigits(doneTwitter)}/${toPersianDigits(totalTwitter)}`,
                   10 + (doneNewsFeeds / Math.max(1, totalFeeds)) * 45 + (doneTwitter / Math.max(1, totalTwitter)) * 40
                 );
-                const trRes = await callGeminiBatchTranslate(geminiKey, needTr);
+                let trRes = null;
+                let batchHit429 = false;
+                let lastBatchErr = null;
+                const retryDelays = [2500, 5000];
+                for (let attempt = 0; attempt <= retryDelays.length; attempt++) {
+                  try {
+                    trRes = await callGeminiBatchTranslate(geminiKey, needTr);
+                    lastBatchErr = null;
+                    break;
+                  } catch (aErr) {
+                    lastBatchErr = aErr;
+                    const aMsg = String((aErr && aErr.message) || '');
+                    const aStatus = Number((aErr && aErr.status) || 0);
+                    const aAuth = aStatus === 401 || aStatus === 403 || /\b(401|403)\b|unauthorized|forbidden|توکن|رمز دسترسی/i.test(aMsg);
+                    const a429 = aStatus === 429 || /429|quota|rate/i.test(aMsg);
+                    if (a429) batchHit429 = true;
+                    if (aAuth || attempt >= retryDelays.length || _streamStop) break;
+                    await new Promise(r => setTimeout(r, retryDelays[attempt]));
+                  }
+                }
+                if (lastBatchErr) {
+                  if (batchHit429) lastBatchErr._mfWas429 = true;
+                  throw lastBatchErr;
+                }
+                _streamLastBatchWas429 = batchHit429;
                 if (!trRes || !Array.isArray(trRes.rows)) {
                   throw new Error('پاسخ نامعتبر از سرویس ترجمه');
                 }
@@ -19505,19 +19530,29 @@ ${JSON.stringify(compactPayload)}`;
                 _streamLastErr = sMsg;
                 _streamConsecFails++;
                 const isAuth = sStatus === 401 || sStatus === 403 || /\b(401|403)\b|unauthorized|forbidden|توکن|رمز دسترسی/i.test(sMsg);
-                const is429 = sStatus === 429 || /429|quota|rate/i.test(sMsg);
-                if (isAuth || is429 || _streamConsecFails >= 2) {
+                const is429 = sStatus === 429 || Boolean(sErr && sErr._mfWas429) || /429|quota|rate/i.test(sMsg);
+                const isTimeout = /timeout|abort/i.test(sMsg);
+                const isNet = /failed to fetch|network|connection|offline|dns/i.test(sMsg);
+                _streamLastBatchWas429 = is429;
+                const reasonFa = isAuth
+                  ? `خطای احراز هویت سرور ترجمه (HTTP ${sStatus || 401})`
+                  : is429
+                    ? 'محدودیت نرخ جمنای (429)'
+                    : isTimeout
+                      ? 'زمان انتظار به پایان رسید'
+                      : isNet
+                        ? 'اختلال شبکه'
+                        : formatFriendlyErrorFa(sMsg).slice(0, 65);
+                if (isAuth || _streamConsecFails >= 5) {
                   _streamStop = true;
                   _streamQueue.length = 0;
                   if (is429) _geminiBackoffUntil = Date.now() + 45000;
                   const friendly = isAuth
-                    ? `خطای احراز هویت سرور ترجمه (HTTP ${sStatus || 401}) — رمز دسترسی را بررسی کنید.`
-                    : is429
-                      ? 'سقف درخواست/سهمیه ترجمه (HTTP 429) پر شده؛ صف متوقف شد.'
-                      : `ترجمه متوقف شد (۲ خطای متوالی): ${formatFriendlyErrorFa(sMsg).slice(0, 65)}`;
+                    ? `${reasonFa} — رمز دسترسی را بررسی کنید.`
+                    : `ترجمه متوقف شد (${toPersianDigits(_streamConsecFails)} خطای متوالی): ${reasonFa}`;
                   _streamInFlightBatch = 0;
                   _streamLastErrFriendly = friendly;
-                  _streamLastErrShort = isAuth ? 'خطای دسترسی' : (is429 ? 'محدودیت سهمیه (429)' : 'خطای ترجمه');
+                  _streamLastErrShort = isAuth ? 'خطای دسترسی' : (is429 ? 'محدودیت نرخ (429)' : 'خطای ترجمه');
                   setLiveStatus(friendly, 'err');
                   if (statsText) statsText.textContent = _streamLastErrShort;
                   const stEl = document.getElementById('geminiTestStatus');
@@ -19527,6 +19562,10 @@ ${JSON.stringify(compactPayload)}`;
                   }
                   break;
                 }
+              }
+              if (!_streamStop && _streamQueue.length > 0) {
+                await new Promise(r => setTimeout(r, _streamLastBatchWas429 ? 2500 : 1200));
+                _streamLastBatchWas429 = false;
               }
             }
           } finally {
@@ -23578,11 +23617,13 @@ ${JSON.stringify(compactPayload)}`;
           if (reqToken !== _activeReqToken) return;
           if (!tRes.ok) {
             trBarEl.innerHTML = '';
+            fillBodyNode(bodyEl, htmlStr, plainText, origDir);
             return;
           }
           const tData = await tRes.json().catch(() => null);
           if (!tData || !tData.ok || !tData.html) {
             trBarEl.innerHTML = '';
+            fillBodyNode(bodyEl, htmlStr, plainText, origDir);
             return;
           }
           const trObj = {
@@ -23596,6 +23637,7 @@ ${JSON.stringify(compactPayload)}`;
           clearTimeout(tTimer);
           if (reqToken !== _activeReqToken) return;
           trBarEl.innerHTML = '';
+          fillBodyNode(bodyEl, htmlStr, plainText, origDir);
         }
       }
 
@@ -23632,12 +23674,19 @@ ${JSON.stringify(compactPayload)}`;
           img.setAttribute('data-img-fallback', 'hide');
           contentEl.appendChild(img);
         }
+        const langLower = String(data.lang || '').toLowerCase();
+        const willTranslateEn = Boolean(
+          trOpts && trOpts.workerUrl && (htmlStr || plainText) &&
+          (langLower.startsWith('en') || (!langLower.startsWith('fa') && !langLower.startsWith('ar') && dir === 'ltr'))
+        );
         const body = document.createElement('div');
         body.className = 'ar-body';
-        fillBodyNode(body, htmlStr, plainText, dir);
+        if (!willTranslateEn) {
+          fillBodyNode(body, htmlStr, plainText, dir);
+        }
         contentEl.appendChild(body);
 
-        if (trOpts && trOpts.workerUrl) {
+        if (willTranslateEn) {
           translateExtractedIfEnglish(
             trOpts.articleUrl,
             item,
