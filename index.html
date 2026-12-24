@@ -75,6 +75,35 @@
         if (!html) return 0;
         return String(html).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().length;
       }
+      (function () {
+        var lockCount = 0;
+        var savedY = 0;
+        window.__mfScrollLock = {
+          lock: function () {
+            if (lockCount === 0) {
+              savedY = window.scrollY || window.pageYOffset || 0;
+              document.documentElement.style.overflow = 'hidden';
+              document.body.style.overflow = 'hidden';
+              document.body.style.position = 'fixed';
+              document.body.style.top = (-savedY) + 'px';
+              document.body.style.width = '100%';
+            }
+            lockCount++;
+          },
+          unlock: function () {
+            if (lockCount <= 0) return;
+            lockCount--;
+            if (lockCount === 0) {
+              document.documentElement.style.overflow = '';
+              document.body.style.overflow = '';
+              document.body.style.position = '';
+              document.body.style.top = '';
+              document.body.style.width = '';
+              window.scrollTo(0, savedY);
+            }
+          }
+        };
+      })();
       window.__mfArticleLen = {
         get: function (url) {
           var k = String(url || '').trim();
@@ -5615,6 +5644,7 @@
       overflow-y: auto;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
       overscroll-behavior: contain;
       padding: 18px 16px max(20px, env(safe-area-inset-bottom, 0px));
     }
@@ -12845,11 +12875,11 @@ function normalizePersianGlossaryTerms(rawText) {
               <div class="mt-3.5 pt-3 border-t border-white/[0.07] flex items-center justify-between gap-1 flex-nowrap overflow-x-auto" style="scrollbar-width:none;">
                 <div class="flex items-center gap-1 flex-nowrap shrink-0">
                   ${/^https:\/\//i.test(String(item.link || '').trim()) ? `
-                    <button type="button" data-action="open-reader" data-id="${escapeHtml(item.id)}" class="ios-press mf-glass-pill h-[30px] sm:h-8 px-2.5 rounded-2xl text-[11px] font-semibold whitespace-nowrap shrink-0 inline-flex items-center transition-all">
+                    <button type="button" data-action="open-reader" data-id="${escapeHtml(item.id)}" class="ios-press mf-glass-pill h-[30px] sm:h-8 px-2 sm:px-2.5 rounded-2xl text-[10.5px] sm:text-[11px] font-semibold whitespace-nowrap shrink-0 inline-flex items-center transition-all">
                       <span>${window.__mfArticleLen ? window.__mfArticleLen.labelFor(item, state.activeTab) : (String(item.category || state.activeTab || '').toLowerCase() === 'analysis' ? 'مطالعه تحلیل' : 'مطالعه خبر')}</span>
                     </button>
                   ` : ''}
-                  <button type="button" data-action="toggle-analysis" data-id="${escapeHtml(item.id)}" class="ios-press h-[30px] sm:h-8 px-2.5 rounded-2xl text-[11px] font-semibold whitespace-nowrap shrink-0 inline-flex items-center gap-0.5 transition-all ${isExpanded ? 'mf-sem-info' : 'mf-translate-btn'}">
+                  <button type="button" data-action="toggle-analysis" data-id="${escapeHtml(item.id)}" class="ios-press h-[30px] sm:h-8 px-2 sm:px-2.5 rounded-2xl text-[10.5px] sm:text-[11px] font-semibold whitespace-nowrap shrink-0 inline-flex items-center gap-0.5 transition-all ${isExpanded ? 'mf-sem-info' : 'mf-translate-btn'}">
                     <span>${isExpanded ? 'بستن تحلیل' : (String(item.category || state.activeTab || '').toLowerCase() === 'analysis' ? 'تحلیل جامع' : 'تحلیل خبر')}</span>
                     <svg class="w-3 h-3 shrink-0 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
@@ -12857,7 +12887,7 @@ function normalizePersianGlossaryTerms(rawText) {
                   </button>
                 </div>
 
-                <div class="flex items-center gap-1 flex-nowrap shrink-0 justify-end">
+                <div class="flex items-center gap-1.5 flex-nowrap shrink-0 justify-end">
                   ${(item.isSupabase || isUuid(item.id)) ? `
                     <span class="mf-glass-pill h-[30px] sm:h-8 px-1.5 rounded-2xl inline-flex items-center gap-0.5 text-[10px] font-medium whitespace-nowrap shrink-0" title="تعداد بازدید">
                       <svg class="w-3 h-3 opacity-65 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -12883,19 +12913,19 @@ function normalizePersianGlossaryTerms(rawText) {
                       ${showingOriginal ? 'متن فارسی' : 'متن انگلیسی'}
                     </button>
                   ` : ''}
-                  <button type="button" data-action="copy" data-id="${escapeHtml(item.id)}" aria-label="کپی متن" class="ios-press mf-glass-pill w-[30px] h-[30px] sm:w-8 sm:h-8 rounded-2xl flex items-center justify-center shrink-0">
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <button type="button" data-action="copy" data-id="${escapeHtml(item.id)}" aria-label="کپی متن" style="width:30px;min-width:30px;height:30px;border-radius:9999px;padding:0;flex-shrink:0;" class="ios-press mf-glass-pill sm:!w-8 sm:!min-w-[32px] sm:!h-8 rounded-full flex items-center justify-center shrink-0">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                     </svg>
                   </button>
 
-                  <button type="button" data-action="bookmark" data-id="${escapeHtml(item.id)}" aria-label="نشان کردن" class="ios-press mf-glass-pill w-[30px] h-[30px] sm:w-8 sm:h-8 rounded-2xl flex items-center justify-center shrink-0 transition-all ${isBookmarked ? '!text-amber-500' : ''}">
-                    <svg class="w-3.5 h-3.5" fill="${isBookmarked ? 'currentColor' : 'none'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <button type="button" data-action="bookmark" data-id="${escapeHtml(item.id)}" aria-label="نشان کردن" style="width:30px;min-width:30px;height:30px;border-radius:9999px;padding:0;flex-shrink:0;" class="ios-press mf-glass-pill sm:!w-8 sm:!min-w-[32px] sm:!h-8 rounded-full flex items-center justify-center shrink-0 transition-all ${isBookmarked ? '!text-amber-500' : ''}">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="${isBookmarked ? 'currentColor' : 'none'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
                     </svg>
                   </button>
 
-                  <button type="button" data-action="delete" data-id="${escapeHtml(item.id)}" aria-label="حذف خبر" title="حذف خبر" class="ios-press mf-glass-pill w-[30px] h-[30px] sm:w-8 sm:h-8 rounded-2xl flex items-center justify-center shrink-0">
+                  <button type="button" data-action="delete" data-id="${escapeHtml(item.id)}" aria-label="حذف خبر" title="حذف خبر" style="width:30px;min-width:30px;height:30px;border-radius:9999px;padding:0;flex-shrink:0;" class="ios-press mf-glass-pill sm:!w-8 sm:!min-w-[32px] sm:!h-8 rounded-full flex items-center justify-center shrink-0">
                     <svg class="w-3.5 h-3.5 text-[#BE123C]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                     </svg>
@@ -23118,6 +23148,9 @@ ${JSON.stringify(compactPayload)}`;
 
         renderSheetArticles();
 
+        if (!sheet.classList.contains('is-open') && window.__mfScrollLock) {
+          window.__mfScrollLock.lock();
+        }
         backdrop.classList.add('is-open');
         backdrop.setAttribute('aria-hidden', 'false');
         sheet.classList.add('is-open');
@@ -23126,12 +23159,14 @@ ${JSON.stringify(compactPayload)}`;
       }
 
       function closeSourceProfile() {
+        if (!sheet.classList.contains('is-open')) return;
         backdrop.classList.remove('is-open');
         backdrop.setAttribute('aria-hidden', 'true');
         sheet.classList.remove('is-open');
         sheet.classList.remove('is-dragging');
         sheet.setAttribute('aria-hidden', 'true');
         sheet.style.transform = '';
+        if (window.__mfScrollLock) window.__mfScrollLock.unlock();
       }
 
       // Event delegation (capture phase) for all card source logo/name/channel triggers
@@ -23205,7 +23240,6 @@ ${JSON.stringify(compactPayload)}`;
 
       const _readerCache = new Map();
       let _activeReqToken = 0;
-      let _prevBodyOverflow = '';
 
       function getBridge() { return window.__myFeedSPBridge || null; }
       function esc(s) {
@@ -23453,9 +23487,8 @@ ${JSON.stringify(compactPayload)}`;
         }
 
         // Open sheet + lock background scroll
-        if (!sheet.classList.contains('is-open')) {
-          _prevBodyOverflow = document.body.style.overflow;
-          document.body.style.overflow = 'hidden';
+        if (!sheet.classList.contains('is-open') && window.__mfScrollLock) {
+          window.__mfScrollLock.lock();
         }
         backdrop.classList.add('is-open');
         backdrop.setAttribute('aria-hidden', 'false');
@@ -23524,7 +23557,7 @@ ${JSON.stringify(compactPayload)}`;
         backdrop.setAttribute('aria-hidden', 'true');
         sheet.classList.remove('is-open');
         sheet.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = _prevBodyOverflow;
+        if (window.__mfScrollLock) window.__mfScrollLock.unlock();
       }
 
       document.addEventListener('click', (ev) => {
@@ -23537,6 +23570,18 @@ ${JSON.stringify(compactPayload)}`;
         const cid = trg.getAttribute('data-id');
         if (cid) openArticleReader(cid);
       }, true);
+
+      sheet.addEventListener('touchmove', (ev) => {
+        const rawT = ev.target;
+        const tEl = (rawT && rawT.nodeType === 1) ? rawT : (rawT && rawT.parentElement);
+        if (tEl && typeof tEl.closest === 'function' && tEl.closest('.ar-topbar')) {
+          ev.preventDefault();
+          return;
+        }
+        if (!scrollEl || scrollEl.scrollHeight <= scrollEl.clientHeight + 1) {
+          ev.preventDefault();
+        }
+      }, { passive: false });
 
       if (closeBtn) closeBtn.addEventListener('click', closeArticleReader);
       backdrop.addEventListener('click', closeArticleReader);
