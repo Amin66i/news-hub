@@ -812,11 +812,38 @@
     #searchRefreshOverlay {
       pointer-events: none;
       transition: opacity 0.2s ease;
+      color: #7dd3fc;
+      z-index: 5;
     }
-    /* Keep floating PTR pill hidden so it never overlaps the myFeed header;
-       refresh status uses the single inline search-bar indicator instead. */
+    #searchRefreshOverlay .search-refresh-spinner {
+      border-color: rgba(125, 211, 252, 0.35);
+      border-top-color: #38bdf8;
+    }
+    html[data-theme="light"] #searchRefreshOverlay {
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] #searchRefreshOverlay .search-refresh-spinner {
+      border-color: rgba(29, 78, 216, 0.22) !important;
+      border-top-color: #1d4ed8 !important;
+    }
+    /* Smooth floating pull-to-refresh feedback pill (shown only while pulling/releasing/loading) */
     .ptr-container {
-      display: none !important;
+      display: flex;
+      justify-content: center;
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 8px);
+      left: 50%;
+      transform: translate3d(-50%, -64px, 0);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 60;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    html[data-theme="light"] .ptr-pill {
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
     }
     .ptr-container.dragging {
       transition: none;
@@ -6021,9 +6048,9 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
         <input id="searchInput" type="search" placeholder="جستجو در تیتر، تحلیلگر، نماد (BTC، ETH) یا منبع..." class="glass-search w-full h-10 pr-10 pl-9 rounded-2xl text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-sky-400/60 transition-colors" />
-        <div id="searchRefreshOverlay" aria-live="polite" class="hidden absolute inset-0 pr-10 pl-9 flex items-center justify-center gap-2 text-[11px] sm:text-xs font-bold text-sky-300 truncate">
-          <span class="w-3.5 h-3.5 border-2 border-sky-400/30 border-t-sky-400 rounded-full animate-spin shrink-0"></span>
-          <span id="searchRefreshText" class="truncate">در حال دریافت جدیدترین اخبار...</span>
+        <div id="searchRefreshOverlay" aria-live="polite" class="hidden absolute inset-0 pr-10 pl-9 flex items-center justify-center gap-2 text-[11px] sm:text-xs font-bold truncate">
+          <span class="search-refresh-spinner w-3.5 h-3.5 border-2 rounded-full animate-spin shrink-0"></span>
+          <span id="searchRefreshText" class="truncate">در حال دریافت خبرها...</span>
         </div>
         <button id="clearSearchBtn" type="button" aria-label="پاک کردن جستجو" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/10 text-slate-300 items-center justify-center text-xs hover:bg-white/20 z-10">✕</button>
       </div>
@@ -19472,6 +19499,92 @@ ${JSON.stringify(compactPayload)}`;
         return false;
       }
 
+      const FUZZY_DEDUP_WINDOW_MS = 6 * 3600 * 1000;
+      const FUZZY_DEDUP_MIN_LEN = 30;
+
+      function isTelegramSourceItem(it) {
+        if (!it) return false;
+        const src = String(it.source || '').trim().toLowerCase();
+        const url = String(it.link || it.sourceUrl || '').trim().toLowerCase();
+        const id = String(it.id || '').trim().toLowerCase();
+        if (id.startsWith('tg-') || url.includes('t.me/') || url.includes('telegram.')) return true;
+        if (/(decryptnews|watcher\.?guru\s*tg|telegram|news\s*channel)/i.test(src)) return true;
+        if (it.channel === 'telegram' || it.isTelegram === true) return true;
+        return false;
+      }
+
+      function getItemPubMs(it) {
+        if (!it) return 0;
+        if (typeof it.pubMs === 'number' && Number.isFinite(it.pubMs) && it.pubMs > 0) return it.pubMs;
+        if (it.publishedAt) {
+          const ms = Date.parse(String(it.publishedAt));
+          if (Number.isFinite(ms) && ms > 0) return ms;
+        }
+        return 0;
+      }
+
+      function isFuzzyPrefixHeadlineMatch(a, b) {
+        const na = normalizeDedupKey(a && (a.originalTitle || a.title));
+        const nb = normalizeDedupKey(b && (b.originalTitle || b.title));
+        if (!na || !nb) return false;
+        const shortN = na.length <= nb.length ? na : nb;
+        const longN = na.length <= nb.length ? nb : na;
+        if (shortN.length < FUZZY_DEDUP_MIN_LEN) return false;
+        if (longN === shortN) return true;
+        if (!longN.startsWith(shortN) && !longN.includes(shortN)) return false;
+        const ta = getItemPubMs(a);
+        const tb = getItemPubMs(b);
+        if (ta > 0 && tb > 0 && Math.abs(ta - tb) > FUZZY_DEDUP_WINDOW_MS) return false;
+        return true;
+      }
+
+      function mergeDuplicateIntoWinner(winner, loser, seenMap) {
+        if (!winner || !loser) return;
+        const wValid = winner.publishedAt && !Number.isNaN(Date.parse(winner.publishedAt));
+        const lValid = loser.publishedAt && !Number.isNaN(Date.parse(loser.publishedAt));
+        if (!wValid && lValid) {
+          winner.publishedAt = loser.publishedAt;
+          if (loser.time) winner.time = loser.time;
+        }
+        const wLink = winner.link || winner.sourceUrl || '';
+        const lLink = loser.link || loser.sourceUrl || '';
+        if (isGoogleNewsUrl(wLink) && lLink && !isGoogleNewsUrl(lLink)) {
+          winner.link = loser.link || lLink;
+          winner.sourceUrl = loser.sourceUrl || loser.link || lLink;
+        }
+        if (loser.contentHtml && (!winner.contentHtml || String(loser.contentHtml).length > String(winner.contentHtml).length)) {
+          winner.contentHtml = loser.contentHtml;
+        }
+        if (!winner.image && loser.image) {
+          winner.image = loser.image;
+        }
+        if (isPlaceholderSummaryText(winner.summary) && !isPlaceholderSummaryText(loser.summary)) {
+          winner.summary = loser.summary;
+          if (loser.originalSummary) winner.originalSummary = loser.originalSummary;
+        } else if (isPlaceholderSummaryText(winner.originalSummary) && loser.originalSummary && !isPlaceholderSummaryText(loser.originalSummary)) {
+          winner.originalSummary = loser.originalSummary;
+        } else if (!isPlaceholderSummaryText(loser.summary) && String(loser.summary || '').length > String(winner.summary || '').length + 40 && !winner.isTranslated) {
+          winner.summary = loser.summary;
+        }
+        if (!winner.isTranslated && loser.isTranslated && typeof hasPersianChars === 'function' && hasPersianChars(loser.title)) {
+          winner.originalTitle = winner.originalTitle || winner.title;
+          winner.originalSummary = winner.originalSummary || winner.summary;
+          winner.title = loser.title;
+          if (loser.summary) winner.summary = loser.summary;
+          winner.isTranslated = true;
+          winner.translated = true;
+          if (loser.tag) winner.tag = loser.tag;
+        }
+        if (loser.isRead) winner.isRead = true;
+        getItemCanonicalUrls(winner).forEach(u => seenMap.set('url:' + u, winner));
+        if (loser.id) seenMap.set('id:' + String(loser.id).trim(), winner);
+        getItemCanonicalUrls(loser).forEach(u => seenMap.set('url:' + u, winner));
+        const lt = normalizeDedupKey(loser.title);
+        const lo = normalizeDedupKey(loser.originalTitle);
+        if (lt) seenMap.set('t:' + lt, winner);
+        if (lo) seenMap.set('t:' + lo, winner);
+      }
+
       function deduplicateItems(items) {
         if (!Array.isArray(items)) return [];
         applyLocalTranslationCache(items);
@@ -19489,38 +19602,41 @@ ${JSON.stringify(compactPayload)}`;
           if (nt) titleKeys.push('t:' + nt);
           if (no && no !== nt) titleKeys.push('t:' + no);
 
-          const existing =
+          let existing =
             (idKey && seenMap.get(idKey)) ||
             urlKeys.map(k => seenMap.get(k)).find(Boolean) ||
             titleKeys.map(k => seenMap.get(k)).find(Boolean) ||
             null;
-          if (existing) {
-            const existingValid = existing.publishedAt && !Number.isNaN(Date.parse(existing.publishedAt));
-            const incomingValid = item.publishedAt && !Number.isNaN(Date.parse(item.publishedAt));
-            if (!existingValid && incomingValid) {
-              existing.publishedAt = item.publishedAt;
-              if (item.time) existing.time = item.time;
-            }
-            const exLink = existing.link || existing.sourceUrl || '';
-            const inLink = item.link || item.sourceUrl || '';
-            if (isGoogleNewsUrl(exLink) && inLink && !isGoogleNewsUrl(inLink)) {
-              existing.link = item.link || inLink;
-              existing.sourceUrl = item.sourceUrl || item.link || inLink;
-              if (item.contentHtml && (!existing.contentHtml || String(item.contentHtml).length > String(existing.contentHtml).length)) {
-                existing.contentHtml = item.contentHtml;
+
+          let isFuzzyMatch = false;
+          if (!existing) {
+            const incomingIsTg = isTelegramSourceItem(item);
+            for (let i = 0; i < result.length; i++) {
+              const cand = result[i];
+              const candIsTg = isTelegramSourceItem(cand);
+              // Only fuzzy-dedup when at least one side is Telegram (e.g. DecryptNews vs Decrypt)
+              if (!incomingIsTg && !candIsTg) continue;
+              if (isFuzzyPrefixHeadlineMatch(cand, item)) {
+                existing = cand;
+                isFuzzyMatch = true;
+                break;
               }
-              const newUrlKeys = getItemCanonicalUrls(existing).map(u => 'url:' + u);
-              newUrlKeys.forEach(k => seenMap.set(k, existing));
             }
-            if (!existing.image && item.image) {
-              existing.image = item.image;
+          }
+
+          if (existing) {
+            const exIsTg = isTelegramSourceItem(existing);
+            const inIsTg = isTelegramSourceItem(item);
+            // Direct RSS always wins over Telegram concatenated item
+            if ((isFuzzyMatch || exIsTg !== inIsTg) && exIsTg && !inIsTg) {
+              const idx = result.indexOf(existing);
+              mergeDuplicateIntoWinner(item, existing, seenMap);
+              if (idx !== -1) result[idx] = item;
+              if (idKey) seenMap.set(idKey, item);
+              titleKeys.forEach(k => seenMap.set(k, item));
+              return;
             }
-            if (isPlaceholderSummaryText(existing.summary) && !isPlaceholderSummaryText(item.summary)) {
-              existing.summary = item.summary;
-              if (item.originalSummary) existing.originalSummary = item.originalSummary;
-            } else if (isPlaceholderSummaryText(existing.originalSummary) && item.originalSummary && !isPlaceholderSummaryText(item.originalSummary)) {
-              existing.originalSummary = item.originalSummary;
-            }
+            mergeDuplicateIntoWinner(existing, item, seenMap);
             return;
           }
 
@@ -19615,11 +19731,46 @@ ${JSON.stringify(compactPayload)}`;
         }
       }
 
-      function setTopRefreshIndicator(mode, label = '') {
-        if (mode === 'refreshing') {
-          setSearchRefreshStatus(true, 'در حال بروزرسانی اخبار و ترجمه');
+      function setTopRefreshIndicator(mode, pullDistOrLabel = '') {
+        const ptrEl = (typeof document !== 'undefined') ? document.getElementById('ptrContainer') : null;
+        const ptrTxt = (typeof document !== 'undefined') ? document.getElementById('ptrText') : null;
+        const m = String(mode || 'hide').toLowerCase();
+        const customText = (typeof pullDistOrLabel === 'string' && pullDistOrLabel.trim()) ? pullDistOrLabel.trim() : '';
+
+        if (m === 'pull') {
+          const msg = customText || 'بکشید برای بروزرسانی';
+          setSearchRefreshStatus(true, msg);
+          if (ptrEl) {
+            const dist = typeof pullDistOrLabel === 'number' ? Math.max(0, Math.min(84, pullDistOrLabel)) : 28;
+            ptrEl.classList.add('dragging', 'visible');
+            ptrEl.classList.remove('refreshing');
+            ptrEl.style.transform = `translate3d(-50%, ${Math.round(-52 + dist)}px, 0)`;
+          }
+          if (ptrTxt) ptrTxt.textContent = msg;
+        } else if (m === 'release') {
+          const msg = customText || 'رها کنید برای بروزرسانی';
+          setSearchRefreshStatus(true, msg);
+          if (ptrEl) {
+            ptrEl.classList.add('dragging', 'visible');
+            ptrEl.classList.remove('refreshing');
+            ptrEl.style.transform = 'translate3d(-50%, 6px, 0)';
+          }
+          if (ptrTxt) ptrTxt.textContent = msg;
+        } else if (m === 'loading' || m === 'refreshing') {
+          const msg = customText || 'در حال دریافت خبرها...';
+          setSearchRefreshStatus(true, msg);
+          if (ptrEl) {
+            ptrEl.classList.remove('dragging');
+            ptrEl.classList.add('visible', 'refreshing');
+            ptrEl.style.transform = '';
+          }
+          if (ptrTxt) ptrTxt.textContent = msg;
         } else {
           setSearchRefreshStatus(false);
+          if (ptrEl) {
+            ptrEl.classList.remove('dragging', 'visible', 'refreshing');
+            ptrEl.style.transform = '';
+          }
         }
       }
 
@@ -19896,25 +20047,15 @@ ${JSON.stringify(compactPayload)}`;
             }
           });
 
-          // Retain bookmarked local items always; prune stale non-bookmarked Google News stubs missing from fresh snapshot
-          const retainedLocal = (state.items || []).filter(it => {
-            if (!it) return false;
-            if (it.id && bmSet.has(it.id)) return true;
-            const isGnews = (typeof isGoogleNewsUrl === 'function') && isGoogleNewsUrl(it.sourceUrl || it.link);
-            if (isGnews) {
-              const inSnap =
-                (it.id && snapKeys.has('id:' + String(it.id).trim())) ||
-                ((typeof getItemCanonicalUrls === 'function') && getItemCanonicalUrls(it).some(u => snapKeys.has('url:' + u))) ||
-                snapKeys.has('t:' + normalizeDedupKey(it.originalTitle || it.title));
-              if (!inSnap) return false;
-            }
-            return true;
-          });
+          // Strict snapshot sync: replace stale non-bookmarked local items so count matches the server snapshot cleanly.
+          // Bookmarked items are always preserved; isRead, seenIds, showOriginalIds, and richer translations were already
+          // copied onto matching snapshot items above.
+          const retainedBookmarks = (state.items || []).filter(it => it && it.id && bmSet.has(it.id));
 
-          const preCount = (state.items || []).length;
-          const merged = deduplicateItems([...normalized, ...retainedLocal]);
+          const prevIds = new Set((state.items || []).filter(it => it && it.id).map(it => String(it.id)));
+          const merged = deduplicateItems([...normalized, ...retainedBookmarks]);
           state.items = merged;
-          const addedCount = Math.max(0, merged.length - preCount);
+          const addedCount = merged.filter(it => it && it.id && !prevIds.has(String(it.id))).length;
           const translatedReadyCount = normalized.filter(it => it.isTranslated || !isCardUntranslatedEnglish(it)).length;
           const untranslatedCount = normalized.filter(it => !it.translated && isCardUntranslatedEnglish(it)).length;
 
@@ -19946,7 +20087,9 @@ ${JSON.stringify(compactPayload)}`;
         if (isRefreshingFeeds) return { succeededFeeds: 0, skipped: true };
         isRefreshingFeeds = true;
 
-        setSearchRefreshStatus(true, 'در حال دریافت آخرین اخبار از سرور');
+        const _refreshShownAt = Date.now();
+        if (typeof setTopRefreshIndicator === 'function') setTopRefreshIndicator('loading', 'در حال دریافت خبرها...');
+        else setSearchRefreshStatus(true, 'در حال دریافت خبرها...');
         if (manualRefreshBtn) manualRefreshBtn.disabled = true;
         if (manualRefreshIcon) manualRefreshIcon.classList.add('animate-spin');
 
@@ -20039,8 +20182,13 @@ ${JSON.stringify(compactPayload)}`;
           }
           return { succeededFeeds: 0, usedSnapshot: false, reason: 'error' };
         } finally {
+          const _elapsedMs = Date.now() - _refreshShownAt;
+          if (_elapsedMs < 500) {
+            await new Promise(resolve => setTimeout(resolve, 500 - _elapsedMs));
+          }
           isRefreshingFeeds = false;
-          setSearchRefreshStatus(false);
+          if (typeof setTopRefreshIndicator === 'function') setTopRefreshIndicator('hide');
+          else setSearchRefreshStatus(false);
           if (updateBtn) {
             updateBtn.disabled = false;
             updateBtn.classList.remove('is-updating');
@@ -20160,7 +20308,7 @@ ${JSON.stringify(compactPayload)}`;
       let ptrStartY = 0;
       let ptrPullDist = 0;
       let ptrActive = false;
-      const PTR_THRESHOLD = 56;
+      const PTR_THRESHOLD = 38;
       const getCurrentTopScroll = () => Math.max(
         window.scrollY || 0,
         (document.documentElement && document.documentElement.scrollTop) || 0,
@@ -20209,12 +20357,11 @@ ${JSON.stringify(compactPayload)}`;
           ptrPullDist = 0;
           return;
         }
-        if (dy >= 12 && Math.abs(dy) > Math.abs(dx) && getCurrentTopScroll() <= 4) {
-          ptrPullDist = Math.min(104, dy * 0.58);
+        if (dy >= 8 && Math.abs(dy) > Math.abs(dx) && getCurrentTopScroll() <= 4) {
+          ptrPullDist = Math.min(96, dy * 0.65);
           if (typeof setTopRefreshIndicator === 'function') {
             setTopRefreshIndicator(ptrPullDist >= PTR_THRESHOLD ? 'release' : 'pull', ptrPullDist);
           }
-          setSearchRefreshStatus(true, ptrPullDist >= PTR_THRESHOLD ? 'رها کنید برای بروزرسانی' : 'بکشید برای بروزرسانی');
         }
       }, { passive: true });
 
@@ -20222,12 +20369,11 @@ ${JSON.stringify(compactPayload)}`;
         if (!ptrActive) return;
         ptrActive = false;
         const reachedThreshold = ptrPullDist >= PTR_THRESHOLD;
-        if ((!cancelled || reachedThreshold) && reachedThreshold && !isRefreshingFeeds) {
+        if (reachedThreshold && !isRefreshingFeeds) {
           if (typeof setTopRefreshIndicator === 'function') setTopRefreshIndicator('loading');
           refreshAllLiveFeeds();
         } else {
           if (typeof setTopRefreshIndicator === 'function') setTopRefreshIndicator('hide');
-          setSearchRefreshStatus(false);
         }
         ptrPullDist = 0;
       }
