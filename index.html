@@ -13968,6 +13968,10 @@ function normalizePersianGlossaryTerms(rawText) {
         requestAnimationFrame(() => {
           manageModal.classList.add('open');
           if (typeof window.syncCustomRssSourcesFromServer === 'function') window.syncCustomRssSourcesFromServer({ verbose: true });
+          if (typeof window.verifyServerAdminAccess === 'function') {
+            const _wc = (typeof getMyFeedWorkerConfig === 'function') ? getMyFeedWorkerConfig() : null;
+            if (_wc && String(_wc.token || '').trim()) window.verifyServerAdminAccess();
+          }
           requestAnimationFrame(syncBodyScrollLock);
         });
       }
@@ -15770,9 +15774,11 @@ function normalizePersianGlossaryTerms(rawText) {
           safeSetStorage(STORAGE_KEY_WORKER_TOKEN, tokVal);
           safeSetStorage(STORAGE_KEY_AI_MODE, 'worker');
           syncModeButtons('worker');
-          if (typeof window.syncAdminSourcesCardVisibility === 'function') window.syncAdminSourcesCardVisibility();
+          if (typeof window.setServerAdminVerified === 'function') window.setServerAdminVerified(false);
+          else if (typeof window.syncAdminSourcesCardVisibility === 'function') window.syncAdminSourcesCardVisibility();
           setStatus(workerStatusEl, 'تنظیمات سرور ذخیره شد.', 'ok');
           if (typeof window.syncCustomRssSourcesFromServer === 'function') window.syncCustomRssSourcesFromServer({ verbose: true });
+          if (tokVal && typeof window.verifyServerAdminAccess === 'function') window.verifyServerAdminAccess();
         });
 
         if (testWorkerHealthBtn) testWorkerHealthBtn.addEventListener('click', async () => {
@@ -15820,6 +15826,10 @@ function normalizePersianGlossaryTerms(rawText) {
             }
           } finally {
             if (typeof window.syncAdminSourcesCardVisibility === 'function') window.syncAdminSourcesCardVisibility();
+            if (typeof window.verifyServerAdminAccess === 'function') {
+              const _wc = (typeof getMyFeedWorkerConfig === 'function') ? getMyFeedWorkerConfig() : null;
+              if (_wc && String(_wc.token || '').trim()) window.verifyServerAdminAccess();
+            }
           }
         });
 
@@ -18439,12 +18449,21 @@ ${JSON.stringify(compactPayload)}`;
 
       async function syncCustomRssSourcesFromServer(opts = {}) {
         const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+        const reqSig = (typeof getWorkerCredSignature === 'function') ? getWorkerCredSignature(wCfg) : '';
         try {
           const getHeaders = buildWorkerHeaders(wCfg.token);
           const res = await fetch(`${wCfg.url}/api/rss-sources`, { cache: 'no-store', headers: getHeaders });
-          if (!res.ok) return false;
+          if (!res.ok) {
+            if (typeof setServerAdminVerified === 'function' && (!reqSig || getWorkerCredSignature() === reqSig)) {
+              setServerAdminVerified(false, wCfg);
+            }
+            return false;
+          }
           const j = await res.json().catch(() => null);
           if (j && j.ok && Array.isArray(j.sources)) {
+            if (typeof setServerAdminVerified === 'function' && (!reqSig || getWorkerCredSignature() === reqSig)) {
+              setServerAdminVerified(Boolean(j.canManageGlobal === true && String(wCfg.token || '').trim()), wCfg);
+            }
             updateServerRssSet(j.sources);
             mergeServerRssSourcesIntoLocal(j.sources, false);
             renderSourceFilters();
@@ -18455,7 +18474,14 @@ ${JSON.stringify(compactPayload)}`;
             }
             return true;
           }
-        } catch {}
+          if (typeof setServerAdminVerified === 'function' && (!reqSig || getWorkerCredSignature() === reqSig)) {
+            setServerAdminVerified(false, wCfg);
+          }
+        } catch {
+          if (typeof setServerAdminVerified === 'function' && (!reqSig || getWorkerCredSignature() === reqSig)) {
+            setServerAdminVerified(false, wCfg);
+          }
+        }
         return false;
       }
       window.syncCustomRssSourcesFromServer = syncCustomRssSourcesFromServer;
@@ -18492,12 +18518,19 @@ ${JSON.stringify(compactPayload)}`;
           if (rssRes.status === 'fulfilled' && rssRes.value.ok) {
             const j = await rssRes.value.json().catch(() => null);
             if (j && j.ok && Array.isArray(j.sources)) {
+              if (typeof setServerAdminVerified === 'function') {
+                setServerAdminVerified(Boolean(j.canManageGlobal === true && String(wCfg.token || '').trim()), wCfg);
+              }
               updateServerRssSet(j.sources);
               mergeServerRssSourcesIntoLocal(j.sources, false);
               renderSourceFilters();
               renderSettingsCustomRssPills();
               backfillLocalOnlyRssSources(j.sources, Boolean(j.canManageGlobal)).catch(() => {});
+            } else if (typeof setServerAdminVerified === 'function') {
+              setServerAdminVerified(false, wCfg);
             }
+          } else if (typeof setServerAdminVerified === 'function') {
+            setServerAdminVerified(false, wCfg);
           }
         } catch {}
         _managedSocialCache = { tg: tgOut, x: xOut, loaded: true };
@@ -18538,18 +18571,95 @@ ${JSON.stringify(compactPayload)}`;
 
       const STORAGE_KEY_DISABLED_BUILTIN = 'myfeed_disabled_default_sources_v1';
 
-      function isAdminTokenConfigured() {
+      let _serverAdminVerified = false;
+      let _serverAdminVerifiedSig = '';
+      let _serverAdminVerifyReqSeq = 0;
+
+      function getWorkerCredSignature(wCfg) {
+        const cfg = wCfg || ((typeof getMyFeedWorkerConfig === 'function') ? getMyFeedWorkerConfig() : null);
+        const url = String((cfg && cfg.url) || '').trim().replace(/\/+$/, '');
+        const token = String((cfg && cfg.token) || '').trim();
+        return `${url}\n${token}`;
+      }
+
+      function isServerAdminVerified() {
         try {
-          const wCfg = (typeof getMyFeedWorkerConfig === 'function') ? getMyFeedWorkerConfig() : null;
-          return Boolean(String((wCfg && wCfg.token) || '').trim());
+          const cfg = (typeof getMyFeedWorkerConfig === 'function') ? getMyFeedWorkerConfig() : null;
+          const token = String((cfg && cfg.token) || '').trim();
+          if (!token) {
+            _serverAdminVerified = false;
+            _serverAdminVerifiedSig = '';
+            return false;
+          }
+          const curSig = getWorkerCredSignature(cfg);
+          if (_serverAdminVerified && _serverAdminVerifiedSig === curSig) return true;
+          if (_serverAdminVerifiedSig && _serverAdminVerifiedSig !== curSig) {
+            _serverAdminVerified = false;
+            _serverAdminVerifiedSig = '';
+          }
+          return false;
         } catch {
           return false;
         }
       }
 
+      function setServerAdminVerified(flag, wCfg) {
+        const cfg = wCfg || ((typeof getMyFeedWorkerConfig === 'function') ? getMyFeedWorkerConfig() : null);
+        const token = String((cfg && cfg.token) || '').trim();
+        if (!token || flag !== true) {
+          _serverAdminVerified = false;
+          _serverAdminVerifiedSig = '';
+        } else {
+          _serverAdminVerified = true;
+          _serverAdminVerifiedSig = getWorkerCredSignature(cfg);
+        }
+        const card = document.getElementById('socialChannelsCard');
+        if (card) card.classList.toggle('hidden', !_serverAdminVerified);
+        if (typeof renderManagedSourcesList === 'function') renderManagedSourcesList();
+        return _serverAdminVerified;
+      }
+
+      async function verifyServerAdminAccess() {
+        const cfg = (typeof getMyFeedWorkerConfig === 'function') ? getMyFeedWorkerConfig() : null;
+        const url = String((cfg && cfg.url) || '').trim().replace(/\/+$/, '');
+        const token = String((cfg && cfg.token) || '').trim();
+        if (!url || !token) {
+          return setServerAdminVerified(false, cfg);
+        }
+        const curSig = getWorkerCredSignature(cfg);
+        if (_serverAdminVerifiedSig !== curSig) {
+          _serverAdminVerified = false;
+          _serverAdminVerifiedSig = '';
+          const card = document.getElementById('socialChannelsCard');
+          if (card) card.classList.add('hidden');
+          if (typeof renderManagedSourcesList === 'function') renderManagedSourcesList();
+        }
+        const reqSeq = ++_serverAdminVerifyReqSeq;
+        try {
+          const headers = buildWorkerHeaders(token);
+          const res = await fetch(`${url}/api/rss-sources`, { cache: 'no-store', headers });
+          if (reqSeq !== _serverAdminVerifyReqSeq || getWorkerCredSignature() !== curSig) {
+            return isServerAdminVerified();
+          }
+          if (!res.ok) return setServerAdminVerified(false, cfg);
+          const j = await res.json().catch(() => null);
+          if (reqSeq !== _serverAdminVerifyReqSeq || getWorkerCredSignature() !== curSig) {
+            return isServerAdminVerified();
+          }
+          return setServerAdminVerified(Boolean(j && j.ok !== false && j.canManageGlobal === true), cfg);
+        } catch {
+          if (reqSeq !== _serverAdminVerifyReqSeq) return isServerAdminVerified();
+          return setServerAdminVerified(false, cfg);
+        }
+      }
+
+      function isAdminTokenConfigured() {
+        return isServerAdminVerified();
+      }
+
       function syncAdminSourcesCardVisibility() {
         const card = document.getElementById('socialChannelsCard');
-        const isAdmin = isAdminTokenConfigured();
+        const isAdmin = isServerAdminVerified();
         if (card) card.classList.toggle('hidden', !isAdmin);
         return isAdmin;
       }
@@ -18608,19 +18718,28 @@ ${JSON.stringify(compactPayload)}`;
         return false;
       }
 
-      window.isAdminTokenConfigured = isAdminTokenConfigured;
+      window.isServerAdminVerified = isServerAdminVerified;
+      window.setServerAdminVerified = setServerAdminVerified;
+      window.verifyServerAdminAccess = verifyServerAdminAccess;
+      window.isAdminTokenConfigured = isServerAdminVerified;
       window.syncAdminSourcesCardVisibility = syncAdminSourcesCardVisibility;
       window.isBuiltinFeedDisabled = isBuiltinFeedDisabled;
       window.getActiveBuiltinFeeds = getActiveBuiltinFeeds;
       window.isItemFromDisabledBuiltin = isItemFromDisabledBuiltin;
 
-      // Apply admin visibility immediately on load
+      // Fail closed on initial load; only verify against server when a token is stored
       syncAdminSourcesCardVisibility();
+      {
+        const _initCfg = (typeof getMyFeedWorkerConfig === 'function') ? getMyFeedWorkerConfig() : null;
+        if (_initCfg && String(_initCfg.token || '').trim()) {
+          setTimeout(() => { verifyServerAdminAccess(); }, 300);
+        }
+      }
 
       function renderManagedSourcesList() {
         const listEl = document.getElementById('managedSourcesList');
         if (!listEl) return;
-        const isAdmin = isAdminTokenConfigured();
+        const isAdmin = isServerAdminVerified();
         const disabledBuiltins = loadDisabledBuiltinKeys();
         const rows = [];
         const rssList = loadCustomRssSources();
@@ -18816,7 +18935,7 @@ ${JSON.stringify(compactPayload)}`;
         _listEl.addEventListener('click', async (ev) => {
           const toggleBuiltinBtn = ev.target.closest('[data-src-toggle-builtin]');
           if (toggleBuiltinBtn) {
-            if (!isAdminTokenConfigured()) return;
+            if (!isServerAdminVerified()) return;
             const bKey = String(toggleBuiltinBtn.getAttribute('data-src-toggle-builtin') || '').trim().toLowerCase();
             const bName = toggleBuiltinBtn.getAttribute('data-src-name') || bKey;
             if (!bKey) return;
