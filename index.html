@@ -3,11 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' https: data: blob:; font-src 'self' https: data:; connect-src 'self' https:; object-src 'none'; base-uri 'self';" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <script>
     if (/android/i.test(navigator.userAgent || '') || (navigator.userAgentData && navigator.userAgentData.platform === 'Android')) {
       document.documentElement.classList.add('is-android');
     }
+    document.addEventListener('error', function (e) {
+      var img = e.target;
+      if (!img || img.tagName !== 'IMG') return;
+      var mode = img.getAttribute('data-img-fallback');
+      if (!mode) return;
+      if (mode === 'hide') {
+        img.style.display = 'none';
+      } else if (mode === 'remove') {
+        img.remove();
+      } else if (mode === 'remove-parent') {
+        if (img.parentElement) img.parentElement.remove();
+      } else if (mode === 'hide-show-next') {
+        img.style.display = 'none';
+        if (img.nextElementSibling) img.nextElementSibling.classList.remove('hidden');
+      } else if (mode === 'try-fb') {
+        if (!img.dataset.triedFb && img.dataset.fb) {
+          img.dataset.triedFb = '1';
+          img.src = img.dataset.fb;
+        } else {
+          img.style.display = 'none';
+          if (img.nextElementSibling) img.nextElementSibling.classList.remove('hidden');
+        }
+      } else if (mode === 'queue') {
+        var q = [];
+        try { q = JSON.parse(img.dataset.fallbacks || '[]'); } catch (_) {}
+        if (q.length) {
+          img.src = q.shift();
+          img.dataset.fallbacks = JSON.stringify(q);
+        } else {
+          img.style.display = 'none';
+          if (img.nextElementSibling) img.nextElementSibling.classList.remove('hidden');
+        }
+      }
+    }, true);
   </script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -5861,35 +5896,35 @@
                 <div id="rssPresetGrid_crypto" class="grid grid-cols-2 gap-2">
                   <button type="button" data-feed-key="watcher" data-rss-url="https://news.google.com/rss/search?q=site:watcher.guru/news&hl=en-US&gl=US&ceid=US:en" data-rss-cat="crypto" data-rss-label="Watcher.Guru" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=watcher.guru&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" onerror="this.style.display='none'" />
+                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=watcher.guru&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">Watcher.Guru</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="coindesk" data-rss-url="https://www.coindesk.com/arc/outboundfeeds/rss/" data-rss-cat="crypto" data-rss-label="CoinDesk" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=coindesk.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" onerror="this.style.display='none'" />
+                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=coindesk.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">CoinDesk</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="cointelegraph" data-rss-url="https://cointelegraph.com/rss" data-rss-cat="crypto" data-rss-label="Cointelegraph" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cointelegraph.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" onerror="this.style.display='none'" />
+                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cointelegraph.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">Cointelegraph</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="theblock" data-rss-url="https://www.theblock.co/rss.xml" data-rss-cat="crypto" data-rss-label="The Block" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=theblock.co&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" onerror="this.style.display='none'" />
+                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=theblock.co&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">The Block</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="cryptoslate" data-rss-url="https://cryptoslate.com/feed/" data-rss-cat="crypto" data-rss-label="CryptoSlate" class="rss-preset-btn ios-press col-span-2 w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cryptoslate.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" onerror="this.style.display='none'" />
+                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cryptoslate.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">CryptoSlate</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
@@ -5903,14 +5938,14 @@
                 <div id="rssPresetGrid_analysts" class="grid grid-cols-2 gap-2">
                   <button type="button" data-feed-key="glassnode" data-rss-url="https://insights.glassnode.com/rss/" data-rss-cat="analysts" data-rss-label="Glassnode (@glassnode)" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=glassnode.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" onerror="this.style.display='none'" />
+                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=glassnode.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">Glassnode</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="cryptoquant" data-rss-url="https://news.google.com/rss/search?q=site:cryptoquant.com+quicktake&hl=en-US&gl=US&ceid=US:en" data-rss-cat="analysts" data-rss-label="CryptoQuant (@cryptoquant_com)" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cryptoquant.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" onerror="this.style.display='none'" />
+                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cryptoquant.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">CryptoQuant</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
@@ -5924,35 +5959,35 @@
                 <div id="rssPresetGrid_fundamental" class="grid grid-cols-2 gap-2">
                   <button type="button" data-feed-key="marketwatch" data-rss-url="https://feeds.content.dowjones.io/public/rss/mw_topstories" data-rss-cat="fundamental" data-rss-label="MarketWatch" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=marketwatch.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" onerror="this.style.display='none'" />
+                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=marketwatch.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">MarketWatch</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="wsj" data-rss-url="https://feeds.a.dj.com/rss/RSSMarketsMain.xml" data-rss-cat="fundamental" data-rss-label="WSJ" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=wsj.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" onerror="this.style.display='none'" />
+                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=wsj.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">WSJ</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="economist" data-rss-url="https://www.economist.com/finance-and-economics/rss.xml" data-rss-cat="fundamental" data-rss-label="The Economist" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=economist.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" onerror="this.style.display='none'" />
+                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=economist.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">The Economist</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="ft" data-rss-url="https://www.ft.com/rss/home/international" data-rss-cat="fundamental" data-rss-label="Financial Times" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=ft.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" onerror="this.style.display='none'" />
+                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=ft.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">Financial Times</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="cnbc" data-rss-url="https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258" data-rss-cat="fundamental" data-rss-label="CNBC Economy" class="rss-preset-btn ios-press col-span-2 w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cnbc.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" onerror="this.style.display='none'" />
+                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cnbc.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">CNBC Economy</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
@@ -5966,35 +6001,35 @@
                 <div id="rssPresetGrid_ai" class="grid grid-cols-2 gap-2">
                   <button type="button" data-feed-key="techcrunch" data-rss-url="https://techcrunch.com/category/artificial-intelligence/feed/" data-rss-cat="ai" data-rss-label="TechCrunch AI" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=techcrunch.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" onerror="this.style.display='none'" />
+                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=techcrunch.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">TechCrunch AI</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="theverge" data-rss-url="https://www.theverge.com/rss/ai-artificial-intelligence/index.xml" data-rss-cat="ai" data-rss-label="The Verge AI" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=theverge.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" onerror="this.style.display='none'" />
+                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=theverge.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">The Verge AI</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="venturebeat" data-rss-url="https://venturebeat.com/category/ai/feed/" data-rss-cat="ai" data-rss-label="VentureBeat AI" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=venturebeat.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" onerror="this.style.display='none'" />
+                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=venturebeat.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">VentureBeat AI</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="mittech" data-rss-url="https://www.technologyreview.com/topic/artificial-intelligence/feed" data-rss-cat="ai" data-rss-label="MIT Tech Review" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=technologyreview.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" onerror="this.style.display='none'" />
+                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=technologyreview.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">MIT Tech Review</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="arstechnica" data-rss-url="https://feeds.arstechnica.com/arstechnica/technology-lab" data-rss-cat="ai" data-rss-label="Ars Technica AI" class="rss-preset-btn ios-press col-span-2 w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=arstechnica.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" onerror="this.style.display='none'" />
+                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=arstechnica.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">Ars Technica AI</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
@@ -8694,8 +8729,7 @@ function normalizePersianGlossaryTerms(rawText) {
         const letter = symUpper === 'LIT' ? 'L' : symUpper.slice(0, 2);
         const bgCls = coin.fallbackBg || 'bg-sky-500/80';
         const stockPadCls = stockDomain ? 'bg-white p-[3px] shadow-sm' : '';
-        const onErr = "const q=JSON.parse(this.dataset.fallbacks||'[]');if(q.length){this.src=q.shift();this.dataset.fallbacks=JSON.stringify(q);}else{this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.classList.remove('hidden');}";
-        return `<img decoding="async" src="${escapeHtml(firstUrl)}" alt="${escapeHtml(coin.symbol)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-contain rounded-full ${stockPadCls} ${extraCls}" data-fallbacks="${restJson}" onerror="${escapeHtml(onErr)}" /><span class="hidden w-full h-full ${bgCls} flex items-center justify-center rounded-full text-white">${escapeHtml(letter)}</span>`;
+        return `<img decoding="async" src="${escapeHtml(firstUrl)}" alt="${escapeHtml(coin.symbol)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-contain rounded-full ${stockPadCls} ${extraCls}" data-fallbacks="${restJson}" data-img-fallback="queue" /><span class="hidden w-full h-full ${bgCls} flex items-center justify-center rounded-full text-white">${escapeHtml(letter)}</span>`;
       }
 
       async function ensureCryptoMetaCache(force = false) {
@@ -9171,7 +9205,7 @@ function normalizePersianGlossaryTerms(rawText) {
                 const capSym = (c.symbol === 'GRAM' ? 'ton' : c.symbol).toLowerCase();
                 const capFallback = `https://assets.coincap.io/assets/icons/${capSym}@2x.png`;
                 const primaryImg = c.image || capFallback;
-                const iconHtml = `<img decoding="async" src="${escapeHtml(primaryImg)}" alt="${escapeHtml(c.symbol)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-contain rounded-full" data-fb="${escapeHtml(capFallback)}" onerror="if(!this.dataset.triedFb){this.dataset.triedFb='1';this.src=this.dataset.fb;}else{this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.classList.remove('hidden');}" /><span class="hidden w-full h-full ${c.fallbackBg} flex items-center justify-center rounded-full">${escapeHtml(fallbackLetter)}</span>`;
+                const iconHtml = `<img decoding="async" src="${escapeHtml(primaryImg)}" alt="${escapeHtml(c.symbol)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-contain rounded-full" data-fb="${escapeHtml(capFallback)}" data-img-fallback="try-fb" /><span class="hidden w-full h-full ${c.fallbackBg} flex items-center justify-center rounded-full">${escapeHtml(fallbackLetter)}</span>`;
                 return `
                   <div class="watchlist-card ios-press flex items-center justify-between gap-1.5" role="button" tabindex="0" data-wl-id="${escapeHtml(c.id)}" dir="ltr" lang="en">
                     <div class="min-w-0 flex flex-col justify-between">
@@ -9263,7 +9297,7 @@ function normalizePersianGlossaryTerms(rawText) {
               <div class="mf-rx-card space-y-3">
                 <div class="flex items-center justify-between gap-2">
                   <div class="min-w-0 flex items-center gap-2">
-                    ${tk.logo ? `<img src="${escapeHtml(tk.logo)}" alt="" class="w-8 h-8 rounded-full object-contain shrink-0 bg-white/80 p-[1px]" onerror="this.remove()" />` : ''}
+                    ${tk.logo ? `<img src="${escapeHtml(tk.logo)}" alt="" class="w-8 h-8 rounded-full object-contain shrink-0 bg-white/80 p-[1px]" data-img-fallback="remove" />` : ''}
                     <div class="min-w-0">
                       <div class="flex items-center gap-1.5" dir="ltr">
                         <span class="text-sm font-black truncate">${escapeHtml(tk.symbol)}</span>
@@ -11033,7 +11067,7 @@ function normalizePersianGlossaryTerms(rawText) {
       }
       window.addEventListener('resize', () => {
         requestAnimationFrame(() => positionTabActivePill(true));
-      });
+      }, { passive: true });
       window.addEventListener('orientationchange', () => {
         setTimeout(() => requestAnimationFrame(() => positionTabActivePill(true)), 80);
       });
@@ -11495,7 +11529,7 @@ function normalizePersianGlossaryTerms(rawText) {
           const favDom = isTwSrc ? '' : getSourceFaviconDomain(src, customRssCache);
           const logoHtml = isTwSrc
             ? xIconSvg
-            : (favDom ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(favDom)}&sz=32" alt="" loading="lazy" class="w-3.5 h-3.5 rounded-[4px] object-contain shrink-0 bg-white/90 p-[1px]" onerror="this.remove()" />` : '');
+            : (favDom ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(favDom)}&sz=32" alt="" loading="lazy" class="w-3.5 h-3.5 rounded-[4px] object-contain shrink-0 bg-white/90 p-[1px]" data-img-fallback="remove" />` : '');
           return `<button type="button" data-source-filter="${escapeHtml(src)}" class="source-filter-pill ios-press w-full text-right px-3 py-1.5 rounded-xl text-[11px] flex items-center justify-between transition-all ${cls}"><span class="inline-flex items-center gap-1.5 min-w-0">${logoHtml}<span class="${isLtr ? 'ltr-inline' : ''} truncate" ${isLtr ? 'lang="en"' : ''}>${isLtr ? escapeHtml(cleanSrc) : formatBidi(cleanSrc)}</span></span>${active ? '<span class="text-[10px]">✓</span>' : ''}</button>`;
         }));
 
@@ -12139,7 +12173,7 @@ function normalizePersianGlossaryTerms(rawText) {
               <div class="flex items-start gap-2.5">
                 <button type="button" data-action="open-source-profile" data-card-id="${escapeHtml(item.id)}" class="sp-trigger-btn relative w-8 h-8 rounded-full bg-gradient-to-br ${avatar.grad} text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 shadow-sm border border-white/30 overflow-hidden ltr-inline mt-0.5 p-0" lang="en" style="color:#ffffff !important;" aria-label="پروفایل منبع ${escapeHtml(cleanSourceDisplayName(item.source || 'منبع'))}">
                   <span>${escapeHtml(avatar.initials)}</span>
-                  ${sourceAvatarObj ? `<img decoding="async" src="${escapeHtml(sourceAvatarObj.url)}" alt="" loading="lazy" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full rounded-full ${sourceAvatarObj.isFavicon ? 'object-contain p-[3px] bg-white' : 'object-cover'}" onerror="this.remove()" />` : ''}
+                  ${sourceAvatarObj ? `<img decoding="async" src="${escapeHtml(sourceAvatarObj.url)}" alt="" loading="lazy" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full rounded-full ${sourceAvatarObj.isFavicon ? 'object-contain p-[3px] bg-white' : 'object-cover'}" data-img-fallback="remove" />` : ''}
                 </button>
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center justify-between gap-2 min-h-[24px]">
@@ -12278,7 +12312,7 @@ function normalizePersianGlossaryTerms(rawText) {
                   <div class="mf-source-bar mt-2.5 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2">
                     <button type="button" data-action="open-source-profile" data-card-id="${escapeHtml(item.id)}" class="sp-trigger-btn flex items-center gap-1.5 min-w-0 p-0 bg-transparent border-0 text-right cursor-pointer" aria-label="پروفایل منبع ${escapeHtml(web.domain)}">
                       <span class="mf-globe-glass w-5 h-5 rounded-full flex items-center justify-center shrink-0 overflow-hidden">
-                        ${favDomain ? `<img decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(favDomain)}&sz=64" alt="" class="w-3.5 h-3.5 rounded-sm object-contain" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');" /><svg class="hidden w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">${iconSvg}</svg>` : `<svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">${iconSvg}</svg>`}
+                        ${favDomain ? `<img decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(favDomain)}&sz=64" alt="" class="w-3.5 h-3.5 rounded-sm object-contain" data-img-fallback="hide-show-next" /><svg class="hidden w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">${iconSvg}</svg>` : `<svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">${iconSvg}</svg>`}
                       </span>
                       <span class="text-[11px] font-bold text-slate-200 ltr-inline truncate">${escapeHtml(web.domain)}</span>
                       <span class="text-[9.5px] text-slate-400 shrink-0 hidden sm:inline">• ${escapeHtml(web.badge)}</span>
@@ -15468,10 +15502,7 @@ function normalizePersianGlossaryTerms(rawText) {
         if (!wCfg || wCfg.mode !== 'worker' || !wCfg.url) return null;
         try {
           const cleanUrl = String(wCfg.url).replace(/\/+$/, '');
-          const hdrs = {};
-          const tk = String(wCfg.token || '').trim();
-          if (tk) hdrs['x-myfeed-token'] = tk;
-          const res = await fetchWithTimeout(cleanUrl + '/api/proxy/rss?url=' + encodeURIComponent(url), { method: 'GET', headers: hdrs, cache: 'no-store' }, 6500);
+          const res = await fetchWithTimeout(cleanUrl + '/api/proxy/rss?url=' + encodeURIComponent(url), { method: 'GET', headers: buildWorkerHeaders(wCfg.token), cache: 'no-store' }, 6500);
           if (res.status === 404) { _workerRssProxy404 = true; return null; }
           return await parseProxyResponseToRss(res);
         } catch (_) {
@@ -15484,10 +15515,7 @@ function normalizePersianGlossaryTerms(rawText) {
         if (!wCfg || wCfg.mode !== 'worker' || !wCfg.url) return null;
         try {
           const cleanUrl = String(wCfg.url).replace(/\/+$/, '');
-          const hdrs = {};
-          const tk = String(wCfg.token || '').trim();
-          if (tk) hdrs['x-myfeed-token'] = tk;
-          const res = await fetchWithTimeout(cleanUrl + '/api/proxy/x?handle=' + encodeURIComponent(String(handle || '').replace(/^@/, '')), { method: 'GET', headers: hdrs, cache: 'no-store' }, 6500);
+          const res = await fetchWithTimeout(cleanUrl + '/api/proxy/x?handle=' + encodeURIComponent(String(handle || '').replace(/^@/, '')), { method: 'GET', headers: buildWorkerHeaders(wCfg.token), cache: 'no-store' }, 6500);
           if (res.status === 404) { _workerXProxy404 = true; return null; }
           return await parseProxyResponseToRss(res);
         } catch (_) {
@@ -17487,7 +17515,7 @@ ${JSON.stringify(compactPayload)}`;
             btn.dataset.rssCat = cat;
             btn.dataset.rssLabel = label;
             const favHtml = dom
-              ? `<img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" onerror="this.style.display='none'" />`
+              ? `<img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />`
               : '';
             const _isLocalPill = _serverRssLoaded && !_serverRssUrlsSet.has(canonicalRssKey(cs.url));
             btn.title = _isLocalPill ? `${label} (فقط لوکال — با سرور همگام نشده)` : label;
@@ -17867,7 +17895,7 @@ ${JSON.stringify(compactPayload)}`;
           _seenManagedRss.add(cKey);
           const dom = extractManagedFavDomain(cs.url);
           const fav = dom
-            ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=32" alt="" loading="lazy" class="w-3.5 h-3.5 rounded-[4px] object-contain shrink-0 bg-white/90 p-[1px]" onerror="this.style.display='none'" />`
+            ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=32" alt="" loading="lazy" class="w-3.5 h-3.5 rounded-[4px] object-contain shrink-0 bg-white/90 p-[1px]" data-img-fallback="hide" />`
             : _rssGlobeIcon;
           const tabKey = String(cs.category || cs.targetTab || 'crypto').toLowerCase();
           const isLocalOnly = _serverRssLoaded && !_serverRssUrlsSet.has(cKey);
@@ -17921,7 +17949,7 @@ ${JSON.stringify(compactPayload)}`;
             if (bKey) _seenManagedRss.add(bKey);
             const dom = extractManagedFavDomain(bf.url);
             const fav = dom
-              ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=32" alt="" loading="lazy" class="w-3.5 h-3.5 rounded-[4px] object-contain shrink-0 bg-white/90 p-[1px]" onerror="this.style.display='none'" />`
+              ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=32" alt="" loading="lazy" class="w-3.5 h-3.5 rounded-[4px] object-contain shrink-0 bg-white/90 p-[1px]" data-img-fallback="hide" />`
               : _rssGlobeIcon;
             const tabKey = String(bf.category || 'crypto').toLowerCase();
             rows.push({
@@ -22396,16 +22424,11 @@ ${JSON.stringify(compactPayload)}`;
       const statTotalEl = document.getElementById('spStatTotal');
       const statBreakingEl = document.getElementById('spStatBreaking');
       const statLastEl = document.getElementById('spStatLast');
-      const filterBtn = document.getElementById('spFilterBtn');
-      const openLink = document.getElementById('spOpenLink');
-      const notifyBtn = document.getElementById('spNotifyBtn');
-      const notifyLabel = document.getElementById('spNotifyLabel');
       const articlesListEl = document.getElementById('spArticlesList');
 
       if (!sheet || !backdrop) return;
 
       let currentMeta = null;
-      let currentSeg = 'all';
       let isDragging = false;
       let dragStartY = 0;
       let dragOffsetY = 0;
@@ -22509,22 +22532,12 @@ ${JSON.stringify(compactPayload)}`;
         }).sort((a, b) => (Date.parse(b.publishedAt || '') || 0) - (Date.parse(a.publishedAt || '') || 0));
       }
 
-      function updateNotifyButton() {
-        if (!currentMeta) return;
-        const prefs = loadNotifyPrefs();
-        const isOn = Boolean(prefs[currentMeta.notifyKey]);
-        if (notifyBtn) notifyBtn.classList.toggle('is-notify-on', isOn);
-        if (notifyLabel) notifyLabel.textContent = isOn ? 'اعلان فعال ✓' : 'اعلان این منبع';
-      }
-
       function renderSheetArticles() {
         if (!currentMeta) return;
         const all = getMatchingArticles(currentMeta);
         const b = getBridge();
         const st = getLiveState();
         const breakingList = all.filter(it => b ? b.isStrictBreakingItem(it, it.category || currentMeta.category) : it.sentiment === 'important');
-        const savedList = all.filter(it => (st && st.bookmarks && st.bookmarks.has(it.id)));
-
         statTotalEl.textContent = faNum(all.length);
         statBreakingEl.textContent = faNum(breakingList.length);
         const newest = all[0];
@@ -22532,12 +22545,9 @@ ${JSON.stringify(compactPayload)}`;
           ? b.formatFullPersianDateTime(newest.publishedAt)
           : (newest && newest.time ? newest.time : '—');
 
-        const filtered = currentSeg === 'breaking' ? breakingList : (currentSeg === 'saved' ? savedList : all);
+        const filtered = all;
         if (!filtered.length) {
-          articlesListEl.innerHTML = `<div class="sp-stat-pill rounded-2xl p-6 text-center text-xs sp-muted-text">${
-            currentSeg === 'breaking' ? 'خبر فوری از این منبع در حال حاضر موجود نیست.' :
-            (currentSeg === 'saved' ? 'هنوز خبری از این منبع ذخیره نکرده‌اید.' : 'خبری از این منبع یافت نشد.')
-          }</div>`;
+          articlesListEl.innerHTML = '<div class="sp-stat-pill rounded-2xl p-6 text-center text-xs sp-muted-text">خبری از این منبع یافت نشد.</div>';
           return;
         }
 
@@ -22555,7 +22565,7 @@ ${JSON.stringify(compactPayload)}`;
           const summary = String(it.summary || it.originalSummary || '').trim();
           return `
             <a href="${esc(link)}" target="_blank" rel="noopener noreferrer" class="sp-article-card block rounded-2xl p-3 no-underline text-inherit">
-              ${thumb ? `<div class="aspect-[16/9] w-full rounded-xl overflow-hidden bg-slate-200/40 dark:bg-slate-800/40 mb-2.5"><img src="${esc(thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover block" onerror="this.parentElement.remove()" /></div>` : ''}
+              ${thumb ? `<div class="aspect-[16/9] w-full rounded-xl overflow-hidden bg-slate-200/40 dark:bg-slate-800/40 mb-2.5"><img src="${esc(thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover block" data-img-fallback="remove-parent" /></div>` : ''}
               <div class="flex items-start justify-between gap-2">
                 <h3 class="text-[13px] font-bold leading-snug line-clamp-2 flex-1">${bidi(title)}</h3>
                 ${sentBadge}
@@ -22579,19 +22589,13 @@ ${JSON.stringify(compactPayload)}`;
         }
 
         currentMeta = detectSourceMeta(item);
-        currentSeg = 'all';
-
-        // Reset segment UI
-        sheet.querySelectorAll('[data-sp-seg]').forEach(btn => {
-          btn.classList.toggle('is-active', btn.getAttribute('data-sp-seg') === 'all');
-        });
 
         // Header avatar using existing helper + globe fallback
         const b = getBridge();
         const av = b ? b.resolveCardSourceAvatar(item) : null;
         const globeSvg = '<svg class="w-6 h-6 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
         if (av && av.url) {
-          avatarWrap.innerHTML = `${globeSvg}<img src="${esc(av.url)}" alt="" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full ${av.isFavicon ? 'object-contain p-2 bg-white' : 'object-cover'}" onerror="this.remove()" />`;
+          avatarWrap.innerHTML = `${globeSvg}<img src="${esc(av.url)}" alt="" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full ${av.isFavicon ? 'object-contain p-2 bg-white' : 'object-cover'}" data-img-fallback="remove" />`;
         } else {
           avatarWrap.innerHTML = globeSvg;
         }
@@ -22601,13 +22605,6 @@ ${JSON.stringify(compactPayload)}`;
         catEl.textContent = CAT_LABELS_FA[currentMeta.category] || 'اخبار';
         domainEl.textContent = currentMeta.domain;
 
-        if (currentMeta.openUrl) {
-          if (openLink) { openLink.href = currentMeta.openUrl; openLink.classList.remove('opacity-50', 'pointer-events-none'); }
-        } else {
-          if (openLink) { openLink.href = '#'; openLink.classList.add('opacity-50', 'pointer-events-none'); }
-        }
-
-        updateNotifyButton();
         renderSheetArticles();
 
         backdrop.classList.add('is-open');
@@ -22642,42 +22639,6 @@ ${JSON.stringify(compactPayload)}`;
       closeBtn.addEventListener('click', closeSourceProfile);
       document.addEventListener('keydown', (ev) => {
         if (ev.key === 'Escape' && sheet.classList.contains('is-open')) closeSourceProfile();
-      });
-
-      sheet.querySelectorAll('[data-sp-seg]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentSeg = btn.getAttribute('data-sp-seg') || 'all';
-          sheet.querySelectorAll('[data-sp-seg]').forEach(b => b.classList.toggle('is-active', b === btn));
-          renderSheetArticles();
-        });
-      });
-
-      if (notifyBtn) notifyBtn.addEventListener('click', () => {
-        if (!currentMeta) return;
-        const prefs = loadNotifyPrefs();
-        const nextVal = !prefs[currentMeta.notifyKey];
-        if (nextVal) prefs[currentMeta.notifyKey] = true;
-        else delete prefs[currentMeta.notifyKey];
-        saveNotifyPrefs(prefs);
-        updateNotifyButton();
-        const b = getBridge();
-        if (b) b.showToast(nextVal ? `اعلان ${currentMeta.shortName} فعال شد` : `اعلان ${currentMeta.shortName} غیرفعال شد`, nextVal ? 'success' : 'info');
-      });
-
-      if (filterBtn) filterBtn.addEventListener('click', () => {
-        const b = getBridge();
-        const st = getLiveState();
-        if (!currentMeta || !st) return;
-        if (currentMeta.type === 'Telegram') {
-          st.activeSource = '__social_telegram__';
-        } else if (currentMeta.type === 'X') {
-          st.activeSource = '__social_x__';
-        } else {
-          st.activeSource = currentMeta.shortName || currentMeta.canonName;
-        }
-        if (b) { b.renderSourceFilters(); b.renderFeed(); }
-        closeSourceProfile();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
       // Touch / pointer drag-to-close on top handle (60fps GPU translate3d)
