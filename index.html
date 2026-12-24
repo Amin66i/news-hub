@@ -43,6 +43,72 @@
         }
       }
     }, true);
+    (function () {
+      var LS_KEY = 'myfeed_article_len_v1';
+      var MAX_ENTRIES = 300;
+      var map = new Map();
+      try {
+        var raw = localStorage.getItem(LS_KEY);
+        if (raw) {
+          var arr = JSON.parse(raw);
+          if (Array.isArray(arr)) {
+            for (var i = 0; i < arr.length; i++) {
+              var e = arr[i];
+              if (e && typeof e[0] === 'string' && (e[1] === 'short' || e[1] === 'full')) {
+                map.set(e[0], e[1]);
+              }
+            }
+          }
+        }
+      } catch (_) {}
+      function persist() {
+        try {
+          var entries = Array.from(map.entries());
+          if (entries.length > MAX_ENTRIES) {
+            entries = entries.slice(entries.length - MAX_ENTRIES);
+            map = new Map(entries);
+          }
+          localStorage.setItem(LS_KEY, JSON.stringify(entries));
+        } catch (_) {}
+      }
+      function stripLen(html) {
+        if (!html) return 0;
+        return String(html).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().length;
+      }
+      window.__mfArticleLen = {
+        get: function (url) {
+          var k = String(url || '').trim();
+          return k ? (map.get(k) || '') : '';
+        },
+        set: function (url, status, cardId) {
+          var k = String(url || '').trim();
+          if (!k || (status !== 'short' && status !== 'full')) return;
+          if (map.has(k)) map.delete(k);
+          map.set(k, status);
+          persist();
+          if (cardId && typeof document !== 'undefined') {
+            var btns = document.querySelectorAll('[data-action="open-reader"][data-id="' + cardId.replace(/"/g, '\\"') + '"]');
+            for (var j = 0; j < btns.length; j++) {
+              var sp = btns[j].querySelector('span');
+              if (sp && sp.textContent !== 'مطالعه تحلیل') {
+                sp.textContent = status === 'short' ? 'خبر کوتاه' : 'مطالعه خبر';
+              }
+            }
+          }
+        },
+        labelFor: function (item, activeTab) {
+          var cat = String((item && item.category) || activeTab || '').toLowerCase();
+          if (cat === 'analysis') return 'مطالعه تحلیل';
+          var u = String((item && (item.link || item.url)) || '').trim();
+          if (u && map.get(u) === 'short') return 'خبر کوتاه';
+          if (item && item.contentHtml) {
+            var sl = stripLen(item.contentHtml);
+            if (sl > 0 && sl < 450) return 'خبر کوتاه';
+          }
+          return 'مطالعه خبر';
+        }
+      };
+    })();
   </script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -5413,6 +5479,48 @@
     html[data-theme="light"] #updateAllLiveStatus {
       color: #475569;
     }
+
+    /* ===== Calm Frosted-Glass Deep Analysis Cooldown Capsule ===== */
+    .mf-cooldown-capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 14px;
+      font-size: 11px;
+      line-height: 1.65;
+      font-weight: 600;
+      background: rgba(247, 242, 233, 0.78);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      color: #475569;
+    }
+    html:not(.is-android)[data-theme="light"] .mf-cooldown-capsule {
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    }
+    html:not(.is-android)[data-theme="dark"] .mf-cooldown-capsule {
+      background: rgba(28, 27, 34, 0.78);
+      border-color: rgba(255, 255, 255, 0.10);
+      color: #cbd5e1;
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    }
+    html.is-android[data-theme="light"] .mf-cooldown-capsule {
+      background: #f3ede2;
+      border-color: rgba(15, 23, 42, 0.08);
+      color: #475569;
+    }
+    html.is-android[data-theme="dark"] .mf-cooldown-capsule {
+      background: #1b1a22;
+      border-color: rgba(255, 255, 255, 0.10);
+      color: #cbd5e1;
+    }
+    .mf-cooldown-sec {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+    }
+
     /* ===== Full-Screen Article Reader View (#articleReaderSheet) ===== */
     #articleReaderBackdrop {
       position: fixed;
@@ -5474,53 +5582,44 @@
       background: #111115 !important;
       color: #f1f5f9;
     }
-    .ar-topbar,
-    .ar-bottombar {
+    .ar-topbar {
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       padding: 12px 16px;
-      border-color: rgba(15, 23, 42, 0.08);
-    }
-    .ar-topbar {
       padding-top: max(12px, env(safe-area-inset-top, 12px));
       border-bottom: 1px solid rgba(15, 23, 42, 0.08);
       background: rgba(255, 255, 255, 0.78);
     }
-    .ar-bottombar {
-      padding-bottom: max(12px, env(safe-area-inset-bottom, 12px));
-      border-top: 1px solid rgba(15, 23, 42, 0.08);
-      background: rgba(255, 255, 255, 0.84);
-      justify-content: center;
-    }
-    html:not(.is-android)[data-theme="light"] .ar-topbar,
-    html:not(.is-android)[data-theme="light"] .ar-bottombar {
+    html:not(.is-android)[data-theme="light"] .ar-topbar {
       backdrop-filter: blur(22px) saturate(1.5);
       -webkit-backdrop-filter: blur(22px) saturate(1.5);
     }
-    html[data-theme="dark"] .ar-topbar,
-    html[data-theme="dark"] .ar-bottombar {
+    html[data-theme="dark"] .ar-topbar {
       background: rgba(20, 19, 24, 0.90);
       border-color: rgba(255, 255, 255, 0.09);
     }
-    html.is-android[data-theme="light"] .ar-topbar,
-    html.is-android[data-theme="light"] .ar-bottombar {
+    html.is-android[data-theme="light"] .ar-topbar {
       background: #fbf8f3;
       border-color: rgba(15, 23, 42, 0.08);
     }
-    html.is-android[data-theme="dark"] .ar-topbar,
-    html.is-android[data-theme="dark"] .ar-bottombar {
+    html.is-android[data-theme="dark"] .ar-topbar {
       background: #17161c;
       border-color: rgba(255, 255, 255, 0.09);
     }
     .ar-scroll {
       flex: 1 1 auto;
+      min-height: 0;
       overflow-y: auto;
+      overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
-      padding: 20px 16px 32px;
+      padding: 18px 16px max(20px, env(safe-area-inset-bottom, 0px));
+    }
+    .ar-body > :last-child {
+      margin-bottom: 0 !important;
     }
     .ar-container {
       width: 100%;
@@ -5541,6 +5640,23 @@
       font-weight: 800;
       margin: 0 0 14px;
       letter-spacing: -0.01em;
+    }
+    .ar-short-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      background: rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      color: #475569;
+    }
+    html[data-theme="dark"] .ar-short-badge {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
     }
     .ar-note {
       font-size: 12px;
@@ -5673,25 +5789,6 @@
     @keyframes arShimmer {
       0% { background-position: 200% 0; }
       100% { background-position: -200% 0; }
-    }
-    .ar-open-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      max-width: 360px;
-      padding: 11px 18px;
-      border-radius: 16px;
-      font-size: 13px;
-      font-weight: 800;
-      text-decoration: none;
-      background: #0f172a;
-      color: #ffffff;
-    }
-    html[data-theme="dark"] .ar-open-btn {
-      background: #f8fafc;
-      color: #0f172a;
     }
 
 </style>
@@ -12624,6 +12721,7 @@ function normalizePersianGlossaryTerms(rawText) {
                     const deep = getCachedDeepAnalysis(item);
                     const isGeneratingDeep = state.analyzingIds.has(item.id);
                     const deepErr = state.analysisErrors.get(item.id) || '';
+                    const cooldownSec = (typeof getAnalysisCooldownRemaining === 'function') ? getAnalysisCooldownRemaining(item.id) : 0;
                     const isDeepeningWeb = state.deepeningIds.has(item.id);
                     const deepenErr = state.deepenErrors.get(item.id) || '';
                     return `
@@ -12657,6 +12755,10 @@ function normalizePersianGlossaryTerms(rawText) {
                               <div class="shimmer-line w-[88%]"></div>
                               <div class="shimmer-line w-[64%]"></div>
                             </div>
+                          </div>
+                        ` : cooldownSec > 0 ? `
+                          <div class="mf-cooldown-capsule" data-cooldown-card="${escapeHtml(item.id)}" dir="rtl">
+                            <span>تحلیل جدید هر ۱ دقیقه یک بار ساخته می‌شه؛ <span class="mf-cooldown-sec">${toPersianDigits(cooldownSec)}</span> ثانیه دیگه دوباره امتحان کن.</span>
                           </div>
                         ` : deepErr ? `
                           <div class="rounded-2xl bg-rose-500/10 border border-rose-400/25 p-3 space-y-2">
@@ -12703,7 +12805,7 @@ function normalizePersianGlossaryTerms(rawText) {
                         ` : `
                           <div class="rounded-2xl bg-white/[0.04] border border-white/[0.08] p-3 flex items-center justify-between gap-2">
                             <span class="text-xs text-slate-300">تحلیل جامع تخصصی هنوز برای این خبر تولید نشده است.</span>
-                            <button type="button" data-action="retry-analysis" data-id="${escapeHtml(item.id)}" class="ios-press shrink-0 px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/35 text-[11px] font-bold text-sky-200">تولید با Gemini</button>
+                            <button type="button" data-action="retry-analysis" data-id="${escapeHtml(item.id)}" ${cooldownSec > 0 ? 'disabled' : ''} class="ios-press shrink-0 px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/35 text-[11px] font-bold text-sky-200 disabled:opacity-45">تولید با Gemini</button>
                           </div>
                         `}
 
@@ -12740,64 +12842,61 @@ function normalizePersianGlossaryTerms(rawText) {
               </div>
 
               <!-- Card Footer Action Bar -->
-              <div class="mt-3.5 pt-3 border-t border-white/[0.07] flex items-center justify-between gap-1.5 gap-y-1.5 flex-wrap">
-                <div class="flex items-center gap-1 sm:gap-1.5 flex-wrap min-w-0">
-                  <button type="button" data-action="toggle-analysis" data-id="${escapeHtml(item.id)}" class="ios-press flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-2xl text-[11px] sm:text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${isExpanded ? 'mf-sem-info' : 'mf-translate-btn'}">
-                    <span>${isExpanded ? 'بستن تحلیل' : 'تحلیل جامع'}</span>
-                    <svg class="w-3.5 h-3.5 shrink-0 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <div class="mt-3.5 pt-3 border-t border-white/[0.07] flex items-center justify-between gap-1 flex-nowrap overflow-x-auto" style="scrollbar-width:none;">
+                <div class="flex items-center gap-1 flex-nowrap shrink-0">
+                  ${/^https:\/\//i.test(String(item.link || '').trim()) ? `
+                    <button type="button" data-action="open-reader" data-id="${escapeHtml(item.id)}" class="ios-press mf-glass-pill h-[30px] sm:h-8 px-2.5 rounded-2xl text-[11px] font-semibold whitespace-nowrap shrink-0 inline-flex items-center transition-all">
+                      <span>${window.__mfArticleLen ? window.__mfArticleLen.labelFor(item, state.activeTab) : (String(item.category || state.activeTab || '').toLowerCase() === 'analysis' ? 'مطالعه تحلیل' : 'مطالعه خبر')}</span>
+                    </button>
+                  ` : ''}
+                  <button type="button" data-action="toggle-analysis" data-id="${escapeHtml(item.id)}" class="ios-press h-[30px] sm:h-8 px-2.5 rounded-2xl text-[11px] font-semibold whitespace-nowrap shrink-0 inline-flex items-center gap-0.5 transition-all ${isExpanded ? 'mf-sem-info' : 'mf-translate-btn'}">
+                    <span>${isExpanded ? 'بستن تحلیل' : (String(item.category || state.activeTab || '').toLowerCase() === 'analysis' ? 'تحلیل جامع' : 'تحلیل خبر')}</span>
+                    <svg class="w-3 h-3 shrink-0 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                     </svg>
                   </button>
-                  ${/^https:\/\//i.test(String(item.link || '').trim()) ? `
-                    <button type="button" data-action="open-reader" data-id="${escapeHtml(item.id)}" class="ios-press mf-glass-pill flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-2xl text-[10.5px] sm:text-[11px] font-semibold whitespace-nowrap shrink-0 transition-all">
-                      <svg class="w-3.5 h-3.5 shrink-0 opacity-75" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                      </svg>
-                      <span>${String(item.category || state.activeTab || '').toLowerCase() === 'analysis' ? 'مطالعه تحلیل' : 'مطالعه خبر'}</span>
-                    </button>
-                  ` : ''}
                 </div>
 
-                <div class="flex items-center gap-1 sm:gap-1.5 flex-nowrap shrink-0 justify-end">
+                <div class="flex items-center gap-1 flex-nowrap shrink-0 justify-end">
                   ${(item.isSupabase || isUuid(item.id)) ? `
-                    <span class="mf-glass-pill h-8 sm:h-9 px-1.5 sm:px-2.5 rounded-2xl inline-flex items-center gap-1 text-[10.5px] sm:text-[11px] font-medium whitespace-nowrap shrink-0" title="تعداد بازدید">
-                      <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 opacity-65 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <span class="mf-glass-pill h-[30px] sm:h-8 px-1.5 rounded-2xl inline-flex items-center gap-0.5 text-[10px] font-medium whitespace-nowrap shrink-0" title="تعداد بازدید">
+                      <svg class="w-3 h-3 opacity-65 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                         <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                       </svg>
                       <span>${toPersianDigits(Number(item.views || 0))}</span>
                     </span>
-                    <button type="button" data-action="like" data-id="${escapeHtml(item.id)}" aria-label="پسندیدن" class="ios-press mf-glass-pill h-8 sm:h-9 px-1.5 sm:px-2.5 rounded-2xl inline-flex items-center gap-1 text-[10.5px] sm:text-[11px] font-medium whitespace-nowrap shrink-0 transition-all">
-                      <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 ${state.likedPosts.has(item.id) ? '!text-rose-500' : 'opacity-70'}" fill="${state.likedPosts.has(item.id) ? 'currentColor' : 'none'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <button type="button" data-action="like" data-id="${escapeHtml(item.id)}" aria-label="پسندیدن" class="ios-press mf-glass-pill h-[30px] sm:h-8 px-1.5 rounded-2xl inline-flex items-center gap-0.5 text-[10px] font-medium whitespace-nowrap shrink-0 transition-all">
+                      <svg class="w-3 h-3 shrink-0 ${state.likedPosts.has(item.id) ? '!text-rose-500' : 'opacity-70'}" fill="${state.likedPosts.has(item.id) ? 'currentColor' : 'none'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                       </svg>
                       <span>${toPersianDigits(Number(item.likes || 0))}</span>
                     </button>
                   ` : ''}
                   ${(needsTranslation || /ترجمه سریع/.test(String(item.tag || ''))) ? `
-                    <button type="button" data-action="translate-card" data-id="${escapeHtml(item.id)}" ${isTranslatingNow ? 'disabled' : ''} class="ios-press h-8 sm:h-9 px-2 sm:px-3 rounded-2xl mf-translate-btn text-[10px] sm:text-[10.5px] font-semibold whitespace-nowrap shrink-0 inline-flex items-center gap-1">
-                      ${isTranslatingNow ? '<span class="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin"></span><span>در حال ترجمه...</span>' : '<span>ترجمه فارسی</span>'}
+                    <button type="button" data-action="translate-card" data-id="${escapeHtml(item.id)}" ${isTranslatingNow ? 'disabled' : ''} class="ios-press h-[30px] sm:h-8 px-2 rounded-2xl mf-translate-btn text-[10px] font-semibold whitespace-nowrap shrink-0 inline-flex items-center gap-1">
+                      ${isTranslatingNow ? '<span class="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin"></span><span>ترجمه...</span>' : '<span>ترجمه</span>'}
                     </button>
                   ` : ''}
                   ${hasOriginal ? `
-                    <button type="button" data-action="toggle-original" data-id="${escapeHtml(item.id)}" class="ios-press mf-glass-pill h-8 sm:h-9 px-2 sm:px-2.5 rounded-2xl text-[10px] font-semibold whitespace-nowrap shrink-0">
+                    <button type="button" data-action="toggle-original" data-id="${escapeHtml(item.id)}" class="ios-press mf-glass-pill h-[30px] sm:h-8 px-2 rounded-2xl text-[10px] font-semibold whitespace-nowrap shrink-0">
                       ${showingOriginal ? 'متن فارسی' : 'متن انگلیسی'}
                     </button>
                   ` : ''}
-                  <button type="button" data-action="copy" data-id="${escapeHtml(item.id)}" aria-label="کپی متن" class="ios-press mf-glass-pill w-8 h-8 sm:w-9 sm:h-9 rounded-2xl flex items-center justify-center shrink-0">
-                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <button type="button" data-action="copy" data-id="${escapeHtml(item.id)}" aria-label="کپی متن" class="ios-press mf-glass-pill w-[30px] h-[30px] sm:w-8 sm:h-8 rounded-2xl flex items-center justify-center shrink-0">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                     </svg>
                   </button>
 
-                  <button type="button" data-action="bookmark" data-id="${escapeHtml(item.id)}" aria-label="نشان کردن" class="ios-press mf-glass-pill w-8 h-8 sm:w-9 sm:h-9 rounded-2xl flex items-center justify-center shrink-0 transition-all ${isBookmarked ? '!text-amber-500' : ''}">
-                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="${isBookmarked ? 'currentColor' : 'none'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <button type="button" data-action="bookmark" data-id="${escapeHtml(item.id)}" aria-label="نشان کردن" class="ios-press mf-glass-pill w-[30px] h-[30px] sm:w-8 sm:h-8 rounded-2xl flex items-center justify-center shrink-0 transition-all ${isBookmarked ? '!text-amber-500' : ''}">
+                    <svg class="w-3.5 h-3.5" fill="${isBookmarked ? 'currentColor' : 'none'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
                     </svg>
                   </button>
 
-                  <button type="button" data-action="delete" data-id="${escapeHtml(item.id)}" aria-label="حذف خبر" title="حذف خبر" class="ios-press mf-glass-pill w-8 h-8 sm:w-9 sm:h-9 rounded-2xl flex items-center justify-center shrink-0">
-                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#BE123C]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <button type="button" data-action="delete" data-id="${escapeHtml(item.id)}" aria-label="حذف خبر" title="حذف خبر" class="ios-press mf-glass-pill w-[30px] h-[30px] sm:w-8 sm:h-8 rounded-2xl flex items-center justify-center shrink-0">
+                    <svg class="w-3.5 h-3.5 text-[#BE123C]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                     </svg>
                   </button>
@@ -16039,6 +16138,55 @@ Content: ${String(rawDesc || '').slice(0, 1400)}`;
         return extractJsonObjectFromText(textOut);
       }
 
+      const _analysisCooldownUntil = new Map();
+      let _analysisCooldownTimer = null;
+
+      function getAnalysisCooldownRemaining(cardId) {
+        const until = _analysisCooldownUntil.get(cardId) || 0;
+        const rem = Math.ceil((until - Date.now()) / 1000);
+        if (rem <= 0) {
+          _analysisCooldownUntil.delete(cardId);
+          return 0;
+        }
+        return rem;
+      }
+
+      function ensureAnalysisCooldownTicker() {
+        if (_analysisCooldownTimer) return;
+        _analysisCooldownTimer = setInterval(() => {
+          let activeCount = 0;
+          let expiredAny = false;
+          for (const [cid, until] of Array.from(_analysisCooldownUntil.entries())) {
+            const rem = Math.ceil((until - Date.now()) / 1000);
+            if (rem <= 0) {
+              _analysisCooldownUntil.delete(cid);
+              expiredAny = true;
+              const cap = document.querySelector(`[data-cooldown-card="${CSS && CSS.escape ? CSS.escape(cid) : cid.replace(/"/g, '')}"]`);
+              if (cap) cap.remove();
+            } else {
+              activeCount++;
+              const cap = document.querySelector(`[data-cooldown-card="${CSS && CSS.escape ? CSS.escape(cid) : cid.replace(/"/g, '')}"]`);
+              if (cap) {
+                const secEl = cap.querySelector('.mf-cooldown-sec');
+                if (secEl) secEl.textContent = toPersianDigits(rem);
+              }
+            }
+          }
+          if (expiredAny) renderFeed();
+          if (activeCount === 0 && _analysisCooldownTimer) {
+            clearInterval(_analysisCooldownTimer);
+            _analysisCooldownTimer = null;
+          }
+        }, 1000);
+      }
+
+      function startAnalysisCooldown(cardId, retryAfterSec) {
+        const sec = Math.max(1, Math.min(300, Math.ceil(Number(retryAfterSec) || 60)));
+        _analysisCooldownUntil.set(cardId, Date.now() + sec * 1000);
+        state.analysisErrors.delete(cardId);
+        ensureAnalysisCooldownTicker();
+      }
+
       async function generateDeepAnalysisOnDemand(cardId, { force = false } = {}) {
         const item = state.items.find(it => it.id === cardId);
         if (!item || state.analyzingIds.has(cardId)) return;
@@ -16047,18 +16195,15 @@ Content: ${String(rawDesc || '').slice(0, 1400)}`;
           renderFeed();
           return;
         }
+        if (getAnalysisCooldownRemaining(cardId) > 0) {
+          renderFeed();
+          return;
+        }
 
         const wCfgDeep = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { mode: 'personal', url: '', token: '' };
         const isWorkerModeDeep = wCfgDeep && wCfgDeep.mode === 'worker' && Boolean(wCfgDeep.url);
-        const hasWorkerTokenDeep = Boolean(String((wCfgDeep && wCfgDeep.token) || '').trim());
         const apiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
-        if (isWorkerModeDeep) {
-          if (!hasWorkerTokenDeep) {
-            state.analysisErrors.set(cardId, 'تحلیل عمیق فقط برای ادمین فعال است؛ کد دسترسی (توکن ورکر) را در تنظیمات وارد کنید.');
-            renderFeed();
-            return;
-          }
-        } else if (apiKey.length <= 8) {
+        if (!isWorkerModeDeep && apiKey.length <= 8) {
           state.analysisErrors.set(cardId, 'کلید Gemini API (AI Studio) ثبت نشده است. از بخش «تنظیمات ← فید زنده RSS» کلید خود را وارد کنید.');
           renderFeed();
           return;
@@ -16108,6 +16253,57 @@ Summary: ${srcSummary}`;
         const fastDeepPrompt = `${deepPrompt}\nPublished: ${deepDateLine}`;
 
         try {
+          if (isWorkerModeDeep) {
+            const cleanWorkerUrl = String(wCfgDeep.url).replace(/\/+$/, '');
+            const ctrl = new AbortController();
+            const tId = setTimeout(() => ctrl.abort(), 20000);
+            try {
+              const wRes = await fetch(cleanWorkerUrl + '/api/deep-analysis', {
+                method: 'POST',
+                headers: buildWorkerHeaders(wCfgDeep.token),
+                signal: ctrl.signal,
+                body: JSON.stringify({
+                  useCache: true,
+                  force: Boolean(force),
+                  url: srcLink,
+                  title: srcTitle,
+                  summary: srcSummary,
+                  source: srcName,
+                  category: srcCategory,
+                  publishedAt: deepDateLine
+                })
+              });
+              clearTimeout(tId);
+              const wData = await wRes.json().catch(() => null);
+              if (wRes.status === 429 && ((wData && wData.code === 'ANALYSIS_COOLDOWN') || (wData && Number(wData.retryAfterSec) > 0))) {
+                startAnalysisCooldown(cardId, (wData && wData.retryAfterSec) || 60);
+                return;
+              }
+              if (!wRes.ok) {
+                throw new Error((wData && (wData.message || wData.error)) || `HTTP ${wRes.status}`);
+              }
+              const payload = (wData && (wData.analysis || wData.result || wData)) || null;
+              if (!payload || (!payload.background && !payload.marketImpact)) {
+                throw new Error('ساختار تحلیل جامع از سرور نامعتبر بود');
+              }
+              const entry = {
+                background: String(payload.background || '').trim(),
+                marketImpact: String(payload.marketImpact || '').trim(),
+                keyRisks: Array.isArray(payload.keyRisks) ? payload.keyRisks.map(x => String(x || '').trim()).filter(Boolean).slice(0, 4) : [],
+                grounded: Boolean(payload.grounded),
+                model: String((wData && wData.model) || payload.model || 'worker'),
+                createdAt: Date.now()
+              };
+              _analysisCooldownUntil.delete(cardId);
+              saveDeepAnalysisEntry(item, entry);
+              state.analysisErrors.delete(cardId);
+              return;
+            } catch (wErr) {
+              clearTimeout(tId);
+              throw wErr;
+            }
+          }
+
           let resFast = null;
           let lastDeepErr = null;
           // Silent auto-retry once after ~1.2s on transient error / 429 / 503 / 400
@@ -17460,6 +17656,7 @@ ${JSON.stringify(compactPayload)}`;
               sourceAvatar: feedAvatar,
               sourceUrl: sanitizeWebUrl(entry.link || ''),
               link: entry.link || '',
+              contentHtml: (entry.content && String(entry.content).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().length >= 180) ? String(entry.content).slice(0, 25000) : '',
               isCustom: true
             };
             freshEntries.push({ card, rawTitle, rawSummary, cleanDesc, prefixTag });
@@ -19349,6 +19546,7 @@ ${JSON.stringify(compactPayload)}`;
                       originalTitle: '',
                       originalSummary: '',
                       image: extractRssImage(entry),
+                      contentHtml: (entry.content && String(entry.content).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().length >= 180) ? String(entry.content).slice(0, 25000) : '',
                       sourceAvatar: feedAvatar || '',
                       sourceUrl: sanitizeWebUrl(link),
                       link,
@@ -22652,14 +22850,6 @@ ${JSON.stringify(compactPayload)}`;
     <div id="arScroll" class="ar-scroll">
       <div id="arContent" class="ar-container"></div>
     </div>
-    <div class="ar-bottombar">
-      <a id="arOriginalLink" href="#" target="_blank" rel="noopener noreferrer" class="ar-open-btn">
-        <span>باز کردن در سایت اصلی</span>
-        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-        </svg>
-      </a>
-    </div>
   </section>
 
   <!-- Dedicated myFeed Source Profile Sheet -->
@@ -23011,7 +23201,6 @@ ${JSON.stringify(compactPayload)}`;
       const timeLabelEl = document.getElementById('arTimeLabel');
       const scrollEl = document.getElementById('arScroll');
       const contentEl = document.getElementById('arContent');
-      const origLinkEl = document.getElementById('arOriginalLink');
       if (!backdrop || !sheet || !contentEl) return;
 
       const _readerCache = new Map();
@@ -23116,17 +23305,34 @@ ${JSON.stringify(compactPayload)}`;
         return out;
       }
 
-      function renderFallback(item, reasonText) {
+      function appendShortBadge() {
+        const badge = document.createElement('span');
+        badge.className = 'ar-short-badge';
+        badge.setAttribute('dir', 'rtl');
+        badge.textContent = 'خبر کوتاه';
+        contentEl.appendChild(badge);
+      }
+
+      function renderFallback(item, reasonText, isShortItem) {
         const title = item.title || '';
-        const summary = item.summary || item.originalSummary || '';
+        const summary = String(item.summary || item.originalSummary || '').trim();
+        const rssHtml = String(item.contentHtml || '').trim();
+        const rssPlainLen = rssHtml ? rssHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().length : 0;
+        const hasRichRss = rssPlainLen >= 180;
+        const showShortBadge = Boolean(isShortItem || (hasRichRss && rssPlainLen < 450) || (!hasRichRss && summary.length >= 40));
         const hero = safeImg(item.image || item.imageUrl || item.thumbnail || '');
-        const dir = detectDir(title + ' ' + summary, '');
+        const dir = detectDir(title + ' ' + (hasRichRss ? rssHtml.replace(/<[^>]+>/g, ' ').slice(0, 600) : summary), '');
         contentEl.innerHTML = '';
-        const note = document.createElement('div');
-        note.className = 'ar-note';
-        note.setAttribute('dir', 'rtl');
-        note.textContent = reasonText || 'متن کامل از سایت اصلی دریافت نشد';
-        contentEl.appendChild(note);
+
+        if (showShortBadge && !(hasRichRss && rssPlainLen >= 450)) {
+          appendShortBadge();
+        } else if (!hasRichRss) {
+          const note = document.createElement('div');
+          note.className = 'ar-note';
+          note.setAttribute('dir', 'rtl');
+          note.textContent = reasonText || 'متن کامل از سایت اصلی دریافت نشد';
+          contentEl.appendChild(note);
+        }
 
         if (title) {
           const h = document.createElement('h1');
@@ -23146,7 +23352,13 @@ ${JSON.stringify(compactPayload)}`;
           img.setAttribute('data-img-fallback', 'hide');
           contentEl.appendChild(img);
         }
-        if (summary) {
+        if (hasRichRss) {
+          const body = document.createElement('div');
+          body.className = 'ar-body';
+          body.setAttribute('dir', dir);
+          body.appendChild(sanitizeArticleHtml(rssHtml));
+          contentEl.appendChild(body);
+        } else if (summary) {
           const body = document.createElement('div');
           body.className = 'ar-body';
           body.setAttribute('dir', dir);
@@ -23157,7 +23369,7 @@ ${JSON.stringify(compactPayload)}`;
         }
       }
 
-      function renderExtracted(item, data) {
+      function renderExtracted(item, data, isShortItem) {
         const title = String(data.title || item.title || '').trim();
         const hero = safeImg(data.leadImage || data.image || item.image || item.imageUrl || item.thumbnail || '');
         const htmlStr = String(data.contentHtml || data.html || data.content || '').trim();
@@ -23165,6 +23377,7 @@ ${JSON.stringify(compactPayload)}`;
         const dir = detectDir(plainText || htmlStr || title, data.lang || '');
 
         contentEl.innerHTML = '';
+        if (isShortItem) appendShortBadge();
         if (title) {
           const h = document.createElement('h1');
           h.className = 'ar-title';
@@ -23239,8 +23452,6 @@ ${JSON.stringify(compactPayload)}`;
           avatarWrap.innerHTML = globeSvg;
         }
 
-        origLinkEl.href = articleUrl;
-
         // Open sheet + lock background scroll
         if (!sheet.classList.contains('is-open')) {
           _prevBodyOverflow = document.body.style.overflow;
@@ -23254,8 +23465,8 @@ ${JSON.stringify(compactPayload)}`;
         // Serve from per-session Map cache instantly
         if (_readerCache.has(articleUrl)) {
           const cached = _readerCache.get(articleUrl);
-          if (cached && cached.ok) renderExtracted(item, cached.data);
-          else renderFallback(item, 'متن کامل از سایت اصلی دریافت نشد');
+          if (cached && cached.ok) renderExtracted(item, cached.data, Boolean(cached.isShort));
+          else renderFallback(item, 'متن کامل از سایت اصلی دریافت نشد', Boolean(cached && cached.isShort));
           return;
         }
 
@@ -23281,19 +23492,24 @@ ${JSON.stringify(compactPayload)}`;
           clearTimeout(timer);
           if (reqToken !== _activeReqToken) return;
           if (!res.ok) {
-            _readerCache.set(articleUrl, { ok: false });
-            renderFallback(item, 'متن کامل از سایت اصلی دریافت نشد');
+            const hasSum = String(item.summary || item.originalSummary || '').trim().length >= 40;
+            if (window.__mfArticleLen && hasSum) window.__mfArticleLen.set(articleUrl, 'short', cardId);
+            _readerCache.set(articleUrl, { ok: false, isShort: hasSum });
+            renderFallback(item, 'متن کامل از سایت اصلی دریافت نشد', hasSum);
             return;
           }
           const data = await res.json().catch(() => null);
           const textLen = Number((data && (data.textLength != null ? data.textLength : (data.textContent || data.text || '').length)) || 0);
           if (!data || textLen < 120) {
-            _readerCache.set(articleUrl, { ok: false });
-            renderFallback(item, 'متن کامل از سایت اصلی دریافت نشد');
+            if (window.__mfArticleLen) window.__mfArticleLen.set(articleUrl, 'short', cardId);
+            _readerCache.set(articleUrl, { ok: false, isShort: true });
+            renderFallback(item, 'متن کامل از سایت اصلی دریافت نشد', true);
             return;
           }
-          _readerCache.set(articleUrl, { ok: true, data });
-          renderExtracted(item, data);
+          const isShort = textLen < 450;
+          if (window.__mfArticleLen) window.__mfArticleLen.set(articleUrl, isShort ? 'short' : 'full', cardId);
+          _readerCache.set(articleUrl, { ok: true, data, isShort });
+          renderExtracted(item, data, isShort);
         } catch (_) {
           clearTimeout(timer);
           if (reqToken !== _activeReqToken) return;
