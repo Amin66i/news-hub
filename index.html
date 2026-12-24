@@ -19775,7 +19775,157 @@ ${JSON.stringify(compactPayload)}`;
         };
       }
 
-      async function refreshAllLiveFeeds() {
+      const SNAPSHOT_MAX_AGE_MS = 20 * 60 * 1000;
+      const SNAPSHOT_FETCH_TIMEOUT_MS = 6000;
+
+      function normalizeSnapshotCard(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const link = String(raw.link || raw.sourceUrl || raw.url || '').trim();
+        const titleRaw = String(raw.title || '').trim();
+        const titleFa = String(raw.titleFa || '').trim();
+        const summaryRaw = String(raw.summary || '').trim();
+        const summaryFa = String(raw.summaryFa || '').trim();
+        const hasTitleFa = Boolean(titleFa && hasPersianChars(titleFa));
+        const hasSummaryFa = Boolean(summaryFa && hasPersianChars(summaryFa));
+        const finalTitle = hasTitleFa ? titleFa : titleRaw;
+        const finalSummary = hasSummaryFa ? summaryFa : summaryRaw;
+        if (!finalTitle && !finalSummary) return null;
+        const origTitle = String(raw.originalTitle || (hasTitleFa ? titleRaw : '')).trim();
+        const origSummary = String(raw.originalSummary || (hasSummaryFa ? summaryRaw : '')).trim();
+        const preTranslated = Boolean(raw.translated === true || hasTitleFa || (raw.isTranslated === true && hasPersianChars(finalTitle)));
+        let tag = String(raw.tag || '').trim();
+        if (preTranslated && hasPersianChars(finalTitle)) {
+          tag = tag ? tag.replace(/انگلیسی|ترجمه سریع/g, 'ترجمه AI') : 'ترجمه AI';
+        }
+        return {
+          ...raw,
+          id: raw.id || ('snap-' + Math.random().toString(36).slice(2, 10)),
+          title: finalTitle,
+          summary: finalSummary,
+          originalTitle: origTitle,
+          originalSummary: origSummary,
+          link: link,
+          sourceUrl: String(raw.sourceUrl || link).trim(),
+          image: raw.image || raw.imageUrl || raw.thumbnail || '',
+          tag: tag,
+          isTranslated: preTranslated,
+          translated: preTranslated
+        };
+      }
+
+      function formatSnapshotAgeFa(ageMs) {
+        const mins = Math.max(0, Math.round(Number(ageMs || 0) / 60000));
+        if (mins < 1) return 'همین الان';
+        return `${toPersianDigits(mins)} دقیقه پیش`;
+      }
+
+      async function tryApplyServerFeedSnapshot(opts = {}) {
+        const wCfg = (typeof getMyFeedWorkerConfig === 'function') ? getMyFeedWorkerConfig() : null;
+        const workerUrl = String((wCfg && wCfg.url) || '').trim().replace(/\/+$/, '');
+        if (!workerUrl) return { usedSnapshot: false, reason: 'no-worker' };
+
+        const force = Boolean(opts && opts.force);
+        if (force) {
+          if (typeof isServerAdminVerified === 'function' && isServerAdminVerified() && wCfg && wCfg.token) {
+            fetch(`${workerUrl}/api/feed-snapshot/refresh`, {
+              method: 'POST',
+              headers: buildWorkerHeaders(wCfg.token)
+            }).catch(() => {});
+          }
+          return { usedSnapshot: false, reason: 'manual-force' };
+        }
+
+        const timeoutMs = Number(opts.timeoutMs) > 0 ? Number(opts.timeoutMs) : SNAPSHOT_FETCH_TIMEOUT_MS;
+        const maxAgeMs = Number(opts.maxAgeMs) > 0 ? Number(opts.maxAgeMs) : SNAPSHOT_MAX_AGE_MS;
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+        try {
+          const cleanTk = String((wCfg && wCfg.token) || '').trim();
+          const hdrs = cleanTk ? { 'x-myfeed-token': cleanTk } : {};
+          const res = await fetch(`${workerUrl}/api/feed-snapshot`, {
+            method: 'GET',
+            headers: hdrs,
+            signal: ctrl.signal,
+            cache: 'no-store'
+          });
+          clearTimeout(timer);
+          if (!res.ok) return { usedSnapshot: false, reason: `http-${res.status}` };
+          const data = await res.json().catch(() => null);
+          if (!data || data.ok === false || data.empty === true || !Array.isArray(data.items) || data.items.length === 0) {
+            return { usedSnapshot: false, reason: (data && data.empty) ? 'empty' : 'invalid' };
+          }
+          if (Array.isArray(data.disabledDefaultKeys) && typeof syncDisabledBuiltinKeysFromServer === 'function') {
+            syncDisabledBuiltinKeysFromServer(data.disabledDefaultKeys);
+          }
+          const rawTs = data.generatedAt || data.updatedAt || data.timestamp || 0;
+          const snapTs = typeof rawTs === 'number' ? rawTs : Date.parse(String(rawTs));
+          const ageMs = (Number.isFinite(snapTs) && snapTs > 0) ? Math.max(0, Date.now() - snapTs) : 0;
+          if (Number.isFinite(snapTs) && snapTs > 0 && ageMs > maxAgeMs) {
+            return { usedSnapshot: false, reason: 'stale', ageMs };
+          }
+
+          const normalized = data.items.map(normalizeSnapshotCard).filter(Boolean);
+          if (!normalized.length) return { usedSnapshot: false, reason: 'empty' };
+
+          // Hydrate existing untranslated local items with snapshot Persian translations
+          // while strictly preserving user bookmarks, read flags, and local analysis.
+          const localByKey = new Map();
+          (state.items || []).forEach(it => {
+            if (!it) return;
+            if (it.id) localByKey.set('id:' + String(it.id).trim(), it);
+            getItemCanonicalUrls(it).forEach(u => localByKey.set('url:' + u, it));
+            const nt = normalizeDedupKey(it.originalTitle || it.title);
+            if (nt) localByKey.set('t:' + nt, it);
+          });
+          normalized.forEach(sc => {
+            const match =
+              (sc.id && localByKey.get('id:' + String(sc.id).trim())) ||
+              getItemCanonicalUrls(sc).map(u => localByKey.get('url:' + u)).find(Boolean) ||
+              localByKey.get('t:' + normalizeDedupKey(sc.originalTitle || sc.title)) ||
+              null;
+            if (match && sc.isTranslated && isCardUntranslatedEnglish(match)) {
+              if (!match.originalTitle && match.title) match.originalTitle = match.title;
+              if (!match.originalSummary && match.summary) match.originalSummary = match.summary;
+              match.title = sc.title;
+              if (sc.summary) match.summary = sc.summary;
+              match.isTranslated = true;
+              match.translated = true;
+              if (match.tag) match.tag = match.tag.replace(/انگلیسی|ترجمه سریع/g, 'ترجمه AI');
+            }
+          });
+
+          const preCount = (state.items || []).length;
+          const merged = deduplicateItems([...(state.items || []), ...normalized]);
+          state.items = merged;
+          const addedCount = Math.max(0, merged.length - preCount);
+          const translatedReadyCount = normalized.filter(it => it.isTranslated || !isCardUntranslatedEnglish(it)).length;
+          const untranslated = normalized.filter(it => !it.translated && isCardUntranslatedEnglish(it));
+
+          if (typeof persistItems === 'function') persistItems();
+          else safeSetStorage(STORAGE_KEY_ITEMS, state.items);
+          try { if (typeof renderSourceFilters === 'function') renderSourceFilters(); } catch {}
+          try { if (typeof renderFeed === 'function') renderFeed(); } catch {}
+          try { if (typeof updateUnreadBadge === 'function') updateUnreadBadge(); } catch {}
+
+          return {
+            usedSnapshot: true,
+            total: normalized.length,
+            addedCount,
+            translatedReadyCount,
+            untranslated,
+            untranslatedCount: untranslated.length,
+            ageMs,
+            ageLabel: formatSnapshotAgeFa(ageMs)
+          };
+        } catch {
+          clearTimeout(timer);
+          return { usedSnapshot: false, reason: 'error' };
+        }
+      }
+
+      window.tryApplyServerFeedSnapshot = tryApplyServerFeedSnapshot;
+
+      async function refreshAllLiveFeeds(opts = {}) {
         if (isRefreshingFeeds) return;
         isRefreshingFeeds = true;
 
@@ -19839,6 +19989,43 @@ ${JSON.stringify(compactPayload)}`;
           const alreadyCached = Math.max(0, readyCount - freshTr);
           return { addedFromFeed, freshTr, alreadyCached };
         };
+
+        // Fast snapshot-first load: skip 17-RSS + 23-X fan-out when server snapshot is fresh
+        const _snapResult = await tryApplyServerFeedSnapshot({
+          timeoutMs: SNAPSHOT_FETCH_TIMEOUT_MS,
+          maxAgeMs: SNAPSHOT_MAX_AGE_MS,
+          force: Boolean(opts && opts.forceLive)
+        });
+        if (_snapResult && _snapResult.usedSnapshot) {
+          activeBuiltinFeeds.forEach(f => setSourcePillStatus(f.key, 'ok'));
+          window._lastRefreshSucceededFeeds = _snapResult.total > 0 ? 1 : 0;
+          if (progressBar) progressBar.style.width = '100%';
+          if (progressText) {
+            progressText.textContent = `بارگذاری سریع از سرور: ${toPersianDigits(_snapResult.total)} خبر (${_snapResult.ageLabel})`;
+          }
+          if (statsText) {
+            statsText.textContent = `${toPersianDigits(_snapResult.addedCount)} جدید | ${toPersianDigits(_snapResult.translatedReadyCount)} ترجمه آماده`;
+          }
+          setLiveStatus(
+            _snapResult.untranslatedCount > 0
+              ? `${toPersianDigits(_snapResult.untranslatedCount)} خبر نیازمند ترجمه...`
+              : `اسنپ‌شات سرور (${_snapResult.ageLabel})`,
+            'ok'
+          );
+          if (_snapResult.untranslatedCount > 0 && shouldTranslate && useGemini && typeof translatePendingCards === 'function') {
+            translatePendingCards(_snapResult.untranslated).catch(() => {});
+          }
+          isRefreshingFeeds = false;
+          setSearchRefreshStatus(false);
+          if (updateBtn) {
+            updateBtn.disabled = false;
+            updateBtn.classList.remove('is-updating');
+          }
+          if (updateDot) updateDot.classList.add('hidden');
+          manualRefreshBtn.disabled = false;
+          manualRefreshIcon.classList.remove('animate-spin');
+          return { succeededFeeds: _snapResult.total > 0 ? 1 : 0, usedSnapshot: true };
+        }
 
         let succeededFeeds = 0;
         window._lastRefreshSucceededFeeds = 0;
@@ -20385,7 +20572,7 @@ ${JSON.stringify(compactPayload)}`;
       }
 
       manualRefreshBtn.addEventListener('click', () => {
-        refreshAllLiveFeeds();
+        refreshAllLiveFeeds({ forceLive: true });
       });
       const updateAllFeedsBtn = document.getElementById('updateAllFeedsBtn');
       if (updateAllFeedsBtn) {
@@ -20395,7 +20582,7 @@ ${JSON.stringify(compactPayload)}`;
           updateAllFeedsBtn.classList.add('is-tapping', 'is-shimmering');
           setTimeout(() => updateAllFeedsBtn.classList.remove('is-tapping', 'is-shimmering'), 720);
           if (typeof window.syncCustomRssSourcesFromServer === 'function') window.syncCustomRssSourcesFromServer({ verbose: true });
-          refreshAllLiveFeeds();
+          refreshAllLiveFeeds({ forceLive: true });
         });
       }
       const updateAllTranslationsBtn = document.getElementById('updateAllTranslationsBtn');
