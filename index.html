@@ -4112,6 +4112,25 @@
       cursor: pointer;
       white-space: nowrap;
     }
+    .mf-src-toggle-btn {
+      font-size: 10px;
+      font-weight: 700;
+      color: #F59E0B;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: rgba(245,158,11,0.12);
+      border: 1px solid rgba(245,158,11,0.26);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mf-src-toggle-btn.is-disabled {
+      color: #10B981;
+      background: rgba(16,185,129,0.12);
+      border-color: rgba(16,185,129,0.28);
+    }
+    .mf-src-row.is-disabled {
+      opacity: 0.62;
+    }
 
     html[data-theme="light"] .mp-slim-pill {
       border-color: rgba(15,23,42,0.07);
@@ -11361,6 +11380,7 @@ function normalizePersianGlossaryTerms(rawText) {
           .map((item, idx) => ({ item, idx }))
           .filter(({ item }) => {
             if (isLowQualityStubItem(item)) return false;
+            if (!state.onlyBookmarks && typeof window.isItemFromDisabledBuiltin === 'function' && window.isItemFromDisabledBuiltin(item)) return false;
             if (state.onlyBookmarks) {
               if (!state.bookmarks.has(item.id)) return false;
             } else if (state.activeTab === 'crypto') {
@@ -11870,7 +11890,7 @@ function normalizePersianGlossaryTerms(rawText) {
         if (tab === 'fundamental' && typeof FUNDAMENTAL_PRIMARY_SOURCES !== 'undefined') FUNDAMENTAL_PRIMARY_SOURCES.forEach(addSite);
         if (tab === 'ai' && typeof AI_PRIMARY_SOURCES !== 'undefined') AI_PRIMARY_SOURCES.forEach(addSite);
         if (typeof BUILTIN_LIVE_FEEDS !== 'undefined' && Array.isArray(BUILTIN_LIVE_FEEDS)) {
-          BUILTIN_LIVE_FEEDS.filter(f => f && f.category === tab).forEach(f => addSite(f.shortName || f.label));
+          BUILTIN_LIVE_FEEDS.filter(f => f && f.category === tab && !(typeof window.isBuiltinFeedDisabled === 'function' && window.isBuiltinFeedDisabled(f.key))).forEach(f => addSite(f.shortName || f.label));
         }
         if (tab === 'analysts') {
           addSite('Glassnode');
@@ -13941,6 +13961,7 @@ function normalizePersianGlossaryTerms(rawText) {
         document.getElementById('inputCategory').value = formCat;
         rssTargetCategory.value = (formCat === 'analysts') ? 'crypto' : formCat;
         if (resetConfirmRow) resetConfirmRow.classList.add('hidden');
+        if (typeof window.syncAdminSourcesCardVisibility === 'function') window.syncAdminSourcesCardVisibility();
         renderSheetUI();
         const _msb = document.getElementById('manageScrollBody');
         if (_msb) _msb.scrollTop = 0;
@@ -15008,9 +15029,29 @@ function normalizePersianGlossaryTerms(rawText) {
         return null;
       }
 
+      function isGoogleNewsUrl(u) {
+        return /^https?:\/\/(?:www\.)?news\.google\.com\//i.test(String(u || '').trim());
+      }
+
+      function isPlaceholderSummaryText(s) {
+        const t = String(s || '').trim();
+        return !t || /برای مطالعه جزئیات کامل،?\s*لینک منبع اصلی را باز کنید/.test(t);
+      }
+
+      function canUpgradeGoogleNewsMatch(rawTitle, linkStr) {
+        if (isGoogleNewsUrl(linkStr)) return false;
+        const norm = normalizeDedupKey(rawTitle);
+        if (!norm || !state || !Array.isArray(state.items)) return false;
+        return state.items.some(it => {
+          if (!it) return false;
+          if (!isGoogleNewsUrl(it.link || it.sourceUrl || '')) return false;
+          return normalizeDedupKey(it.originalTitle) === norm || normalizeDedupKey(it.title) === norm;
+        });
+      }
+
       function mergeAndSortRssResults(results) {
         const mergedFeed = { title: '', image: '', link: '' };
-        const seen = new Set();
+        const seenMap = new Map();
         const combined = [];
 
         results.forEach(res => {
@@ -15027,13 +15068,31 @@ function normalizePersianGlossaryTerms(rawText) {
             const urlKey = canonUrl ? 'u:' + canonUrl : '';
             const normTitle = normalizeDedupKey(titleStr.replace(/\s*[-–—|]\s*(CryptoSlate|Watcher\.?\s*Guru|CryptoQuant)\s*$/i, ''));
             const titleKey = normTitle ? 't:' + normTitle : '';
-            if ((urlKey && seen.has(urlKey)) || (titleKey && seen.has(titleKey))) return;
-            if (urlKey) seen.add(urlKey);
-            if (titleKey) seen.add(titleKey);
-
             const parsedIso = parseSafeDateIso(entry.pubDate);
             const ts = parsedIso ? Date.parse(parsedIso) : 0;
-            combined.push({ entry, ts: Number.isFinite(ts) ? ts : 0 });
+            const safeTs = Number.isFinite(ts) ? ts : 0;
+
+            const existingRec = (urlKey && seenMap.get(urlKey)) || (titleKey && seenMap.get(titleKey)) || null;
+            if (existingRec) {
+              if (isGoogleNewsUrl(existingRec.entry.link) && !isGoogleNewsUrl(linkStr)) {
+                existingRec.entry = entry;
+                if (safeTs > existingRec.ts) existingRec.ts = safeTs;
+                if (urlKey) seenMap.set(urlKey, existingRec);
+              } else {
+                if (!existingRec.entry.image && entry.image) existingRec.entry.image = entry.image;
+                const oldDesc = String(existingRec.entry.description || '').trim();
+                const newDesc = String(entry.description || '').trim();
+                if (newDesc.length > oldDesc.length + 20) existingRec.entry.description = entry.description;
+                if (!existingRec.entry.content && entry.content) existingRec.entry.content = entry.content;
+                if (safeTs > 0 && existingRec.ts === 0) existingRec.ts = safeTs;
+              }
+              return;
+            }
+
+            const rec = { entry, ts: safeTs };
+            if (urlKey) seenMap.set(urlKey, rec);
+            if (titleKey) seenMap.set(titleKey, rec);
+            combined.push(rec);
           });
         });
 
@@ -15711,6 +15770,7 @@ function normalizePersianGlossaryTerms(rawText) {
           safeSetStorage(STORAGE_KEY_WORKER_TOKEN, tokVal);
           safeSetStorage(STORAGE_KEY_AI_MODE, 'worker');
           syncModeButtons('worker');
+          if (typeof window.syncAdminSourcesCardVisibility === 'function') window.syncAdminSourcesCardVisibility();
           setStatus(workerStatusEl, 'تنظیمات سرور ذخیره شد.', 'ok');
           if (typeof window.syncCustomRssSourcesFromServer === 'function') window.syncCustomRssSourcesFromServer({ verbose: true });
         });
@@ -15758,6 +15818,8 @@ function normalizePersianGlossaryTerms(rawText) {
               workerStatusEl.textContent = '';
               workerStatusEl.appendChild(wrap);
             }
+          } finally {
+            if (typeof window.syncAdminSourcesCardVisibility === 'function') window.syncAdminSourcesCardVisibility();
           }
         });
 
@@ -17731,7 +17793,10 @@ ${JSON.stringify(compactPayload)}`;
             const canonUrl = canonicalizeUrl(linkStr);
             const urlKey = canonUrl ? 'url:' + canonUrl : '';
             const titleKey = 't:' + normalizeDedupKey(rawTitle);
-            if ((urlKey && existingKeys.has(urlKey)) || (titleKey !== 't:' && existingKeys.has(titleKey))) {
+            const _dupUrl = Boolean(urlKey && existingKeys.has(urlKey));
+            const _dupTitle = Boolean(titleKey !== 't:' && existingKeys.has(titleKey));
+            const _allowGnUpgrade = !_dupUrl && _dupTitle && canUpgradeGoogleNewsMatch(rawTitle, linkStr);
+            if ((_dupUrl || _dupTitle) && !_allowGnUpgrade) {
               continue;
             }
             if (urlKey) existingKeys.add(urlKey);
@@ -18471,9 +18536,92 @@ ${JSON.stringify(compactPayload)}`;
         }
       }
 
+      const STORAGE_KEY_DISABLED_BUILTIN = 'myfeed_disabled_default_sources_v1';
+
+      function isAdminTokenConfigured() {
+        try {
+          const wCfg = (typeof getMyFeedWorkerConfig === 'function') ? getMyFeedWorkerConfig() : null;
+          return Boolean(String((wCfg && wCfg.token) || '').trim());
+        } catch {
+          return false;
+        }
+      }
+
+      function syncAdminSourcesCardVisibility() {
+        const card = document.getElementById('socialChannelsCard');
+        const isAdmin = isAdminTokenConfigured();
+        if (card) card.classList.toggle('hidden', !isAdmin);
+        return isAdmin;
+      }
+
+      function loadDisabledBuiltinKeys() {
+        try {
+          const raw = safeGetStorage(STORAGE_KEY_DISABLED_BUILTIN, '[]');
+          const arr = JSON.parse(raw || '[]');
+          if (!Array.isArray(arr)) return new Set();
+          return new Set(arr.map(k => String(k || '').trim().toLowerCase()).filter(Boolean));
+        } catch {
+          return new Set();
+        }
+      }
+
+      function saveDisabledBuiltinKeys(keySet) {
+        try {
+          const arr = Array.from(keySet || []).map(k => String(k || '').trim().toLowerCase()).filter(Boolean);
+          safeSetStorage(STORAGE_KEY_DISABLED_BUILTIN, JSON.stringify(arr));
+        } catch {}
+      }
+
+      function isBuiltinFeedDisabled(keyOrFeed) {
+        const key = (keyOrFeed && typeof keyOrFeed === 'object') ? keyOrFeed.key : keyOrFeed;
+        const norm = String(key || '').trim().toLowerCase();
+        if (!norm) return false;
+        return loadDisabledBuiltinKeys().has(norm);
+      }
+
+      function getActiveBuiltinFeeds() {
+        if (typeof BUILTIN_LIVE_FEEDS === 'undefined' || !Array.isArray(BUILTIN_LIVE_FEEDS)) return [];
+        const disabled = loadDisabledBuiltinKeys();
+        return BUILTIN_LIVE_FEEDS.filter(f => f && f.key && !disabled.has(String(f.key).toLowerCase()));
+      }
+
+      function isItemFromDisabledBuiltin(item) {
+        if (!item || typeof BUILTIN_LIVE_FEEDS === 'undefined' || !Array.isArray(BUILTIN_LIVE_FEEDS)) return false;
+        const disabled = loadDisabledBuiltinKeys();
+        if (disabled.size === 0) return false;
+        const srcLow = String(item.source || '').trim().toLowerCase();
+        const linkLow = String(item.link || item.sourceUrl || '').trim().toLowerCase();
+        for (const bf of BUILTIN_LIVE_FEEDS) {
+          if (!bf || !bf.key) continue;
+          const bKey = String(bf.key).toLowerCase();
+          if (!disabled.has(bKey)) continue;
+          const shortLow = String(bf.shortName || '').trim().toLowerCase();
+          const labelLow = String(bf.label || '').trim().toLowerCase();
+          if (srcLow && ((shortLow && srcLow.includes(shortLow)) || (labelLow && srcLow === labelLow))) return true;
+          try {
+            if (bf.url && linkLow) {
+              const host = new URL(bf.url).hostname.replace(/^www\./i, '').toLowerCase();
+              if (host && host !== 'news.google.com' && linkLow.includes(host)) return true;
+            }
+          } catch {}
+        }
+        return false;
+      }
+
+      window.isAdminTokenConfigured = isAdminTokenConfigured;
+      window.syncAdminSourcesCardVisibility = syncAdminSourcesCardVisibility;
+      window.isBuiltinFeedDisabled = isBuiltinFeedDisabled;
+      window.getActiveBuiltinFeeds = getActiveBuiltinFeeds;
+      window.isItemFromDisabledBuiltin = isItemFromDisabledBuiltin;
+
+      // Apply admin visibility immediately on load
+      syncAdminSourcesCardVisibility();
+
       function renderManagedSourcesList() {
         const listEl = document.getElementById('managedSourcesList');
         if (!listEl) return;
+        const isAdmin = isAdminTokenConfigured();
+        const disabledBuiltins = loadDisabledBuiltinKeys();
         const rows = [];
         const rssList = loadCustomRssSources();
         const tgIcon = '<svg class="w-3.5 h-3.5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>';
@@ -18547,14 +18695,17 @@ ${JSON.stringify(compactPayload)}`;
               ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=32" alt="" loading="lazy" class="w-3.5 h-3.5 rounded-[4px] object-contain shrink-0 bg-white/90 p-[1px]" data-img-fallback="hide" />`
               : _rssGlobeIcon;
             const tabKey = String(bf.category || 'crypto').toLowerCase();
+            const bfKeyNorm = String(bf.key || '').trim().toLowerCase();
+            const isDisabled = bfKeyNorm ? disabledBuiltins.has(bfKeyNorm) : false;
             rows.push({
               key: `builtin:${bf.key || bf.url}`,
               kind: 'builtin',
-              targetId: '',
+              targetId: bfKeyNorm,
               icon: fav,
               name: formatShortManagedSourceName(bf.shortName || bf.label, bf.url, bKey || cKey),
               badge: '',
               readOnly: true,
+              disabled: isDisabled,
               tabFa: TARGET_TAB_FA_MAP[tabKey] || 'کریپتو'
             });
           });
@@ -18567,8 +18718,15 @@ ${JSON.stringify(compactPayload)}`;
         listEl.innerHTML = rows.map(r => {
           let actions = '';
           if (r.readOnly) {
-            actions = `<span class="text-[9.5px] font-semibold px-2 py-0.5 rounded-full bg-slate-500/15 opacity-70 shrink-0 whitespace-nowrap">پیش‌فرض</span>`;
-          } else {
+            const badgeText = r.disabled ? 'غیرفعال' : 'پیش‌فرض';
+            const toggleBtn = (isAdmin && r.targetId)
+              ? `<button type="button" class="mf-src-toggle-btn ios-press shrink-0${r.disabled ? ' is-disabled' : ''}" data-src-toggle-builtin="${escapeHtml(r.targetId)}" data-src-name="${escapeHtml(r.name)}">${r.disabled ? 'فعال‌سازی' : 'غیرفعال'}</button>`
+              : '';
+            actions = `<div class="inline-flex items-center gap-1.5 shrink-0">
+              <span class="text-[9.5px] font-semibold px-2 py-0.5 rounded-full bg-slate-500/15 opacity-70 whitespace-nowrap">${badgeText}</span>
+              ${toggleBtn}
+            </div>`;
+          } else if (isAdmin) {
             const isPending = _pendingDeleteKey === r.key;
             actions = isPending
               ? `<div class="inline-flex items-center gap-1 shrink-0">
@@ -18577,7 +18735,7 @@ ${JSON.stringify(compactPayload)}`;
                  </div>`
               : `<button type="button" class="mf-src-del-btn ios-press shrink-0" data-src-arm="${escapeHtml(r.key)}">حذف</button>`;
           }
-          return `<div class="mf-src-row">
+          return `<div class="mf-src-row${r.disabled ? ' is-disabled' : ''}">
             <div class="inline-flex items-center gap-1.5 min-w-0 flex-1">
               ${r.icon}
               ${r.badge ? `<span class="text-[8.5px] font-extrabold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 shrink-0" dir="ltr">${escapeHtml(r.badge)}</span>` : ''}
@@ -18656,6 +18814,30 @@ ${JSON.stringify(compactPayload)}`;
 
       if (_listEl) {
         _listEl.addEventListener('click', async (ev) => {
+          const toggleBuiltinBtn = ev.target.closest('[data-src-toggle-builtin]');
+          if (toggleBuiltinBtn) {
+            if (!isAdminTokenConfigured()) return;
+            const bKey = String(toggleBuiltinBtn.getAttribute('data-src-toggle-builtin') || '').trim().toLowerCase();
+            const bName = toggleBuiltinBtn.getAttribute('data-src-name') || bKey;
+            if (!bKey) return;
+            const disabledSet = loadDisabledBuiltinKeys();
+            let nowDisabled = false;
+            if (disabledSet.has(bKey)) {
+              disabledSet.delete(bKey);
+              nowDisabled = false;
+            } else {
+              disabledSet.add(bKey);
+              nowDisabled = true;
+            }
+            saveDisabledBuiltinKeys(disabledSet);
+            renderManagedSourcesList();
+            try { if (typeof renderFilters === 'function') renderFilters(); } catch {}
+            try { if (typeof renderFeed === 'function') renderFeed(); } catch {}
+            if (typeof showToast === 'function') {
+              showToast(nowDisabled ? `«${bName}» غیرفعال شد` : `«${bName}» دوباره فعال شد`, 'info');
+            }
+            return;
+          }
           const armBtn = ev.target.closest('[data-src-arm]');
           if (armBtn) {
             armPendingDelete(armBtn.getAttribute('data-src-arm'), renderManagedSourcesList);
@@ -19171,6 +19353,26 @@ ${JSON.stringify(compactPayload)}`;
               existing.publishedAt = item.publishedAt;
               if (item.time) existing.time = item.time;
             }
+            const exLink = existing.link || existing.sourceUrl || '';
+            const inLink = item.link || item.sourceUrl || '';
+            if (isGoogleNewsUrl(exLink) && inLink && !isGoogleNewsUrl(inLink)) {
+              existing.link = item.link || inLink;
+              existing.sourceUrl = item.sourceUrl || item.link || inLink;
+              if (item.contentHtml && (!existing.contentHtml || String(item.contentHtml).length > String(existing.contentHtml).length)) {
+                existing.contentHtml = item.contentHtml;
+              }
+              const newUrlKeys = getItemCanonicalUrls(existing).map(u => 'url:' + u);
+              newUrlKeys.forEach(k => seenMap.set(k, existing));
+            }
+            if (!existing.image && item.image) {
+              existing.image = item.image;
+            }
+            if (isPlaceholderSummaryText(existing.summary) && !isPlaceholderSummaryText(item.summary)) {
+              existing.summary = item.summary;
+              if (item.originalSummary) existing.originalSummary = item.originalSummary;
+            } else if (isPlaceholderSummaryText(existing.originalSummary) && item.originalSummary && !isPlaceholderSummaryText(item.originalSummary)) {
+              existing.originalSummary = item.originalSummary;
+            }
             return;
           }
 
@@ -19386,7 +19588,8 @@ ${JSON.stringify(compactPayload)}`;
         if (updateDot) updateDot.classList.remove('hidden');
         if (progressWrap) progressWrap.classList.remove('hidden');
         if (progressBar) progressBar.style.width = '6%';
-        BUILTIN_LIVE_FEEDS.forEach(f => setSourcePillStatus(f.key, 'loading'));
+        const activeBuiltinFeeds = (typeof getActiveBuiltinFeeds === 'function') ? getActiveBuiltinFeeds() : BUILTIN_LIVE_FEEDS;
+        activeBuiltinFeeds.forEach(f => setSourcePillStatus(f.key, 'loading'));
 
         const shouldTranslate = rssAutoTranslateToggle.checked;
         const geminiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
@@ -19594,7 +19797,7 @@ ${JSON.stringify(compactPayload)}`;
         let doneTwitter = 0;
         const newCards = [];
         const createdEntries = [];
-        const totalFeeds = BUILTIN_LIVE_FEEDS.length;
+        const totalFeeds = activeBuiltinFeeds.length;
         const totalTwitter = TWITTER_ANALYSTS_23.length;
 
         const formatSyncStatsLabel = (addedCount, freshTrCount, cachedCount = 0) => {
@@ -19646,7 +19849,7 @@ ${JSON.stringify(compactPayload)}`;
 
           // 2) ALL News RSS Feeds in PARALLEL with Progressive Render!
           const newsPromise = Promise.allSettled(
-            BUILTIN_LIVE_FEEDS.map(async (feed) => {
+            activeBuiltinFeeds.map(async (feed) => {
               try {
                 const data = await fetchRssFeedData(feed.url, feed.fallbackUrl || '', feed.extraUrls || []);
                 if (data && Array.isArray(data.items) && data.items.length > 0) {
@@ -19663,7 +19866,10 @@ ${JSON.stringify(compactPayload)}`;
                     const canonUrl = canonicalizeUrl(link);
                     const urlKey = canonUrl ? 'url:' + canonUrl : '';
                     const titleKey = 't:' + normalizeDedupKey(rawTitle);
-                    if ((urlKey && existingKeys.has(urlKey)) || (titleKey !== 't:' && existingKeys.has(titleKey))) {
+                    const _dupUrl = Boolean(urlKey && existingKeys.has(urlKey));
+                    const _dupTitle = Boolean(titleKey !== 't:' && existingKeys.has(titleKey));
+                    const _allowGnUpgrade = !_dupUrl && _dupTitle && canUpgradeGoogleNewsMatch(rawTitle, link);
+                    if ((_dupUrl || _dupTitle) && !_allowGnUpgrade) {
                       return;
                     }
                     if (urlKey) existingKeys.add(urlKey);
@@ -23550,6 +23756,41 @@ ${JSON.stringify(compactPayload)}`;
         }
       }
 
+      function normalizeHeadingCmp(s) {
+        return String(s || '')
+          .replace(/[\u200c\u200b\ufeff]/g, ' ')
+          .replace(/[\s\u00a0]+/g, ' ')
+          .replace(/[«»"'“”‘’.:;،,!?؟()\[\]{}\-–—|]+/g, '')
+          .trim()
+          .toLowerCase();
+      }
+
+      function stripDuplicateLeadingHeading(rawHtml, titleList) {
+        const htmlIn = String(rawHtml || '').trim();
+        if (!htmlIn) return '';
+        const targets = (Array.isArray(titleList) ? titleList : [titleList])
+          .map(normalizeHeadingCmp)
+          .filter(t => t && t.length >= 6);
+        if (!targets.length) return htmlIn;
+        try {
+          const wrap = document.createElement('div');
+          wrap.innerHTML = htmlIn;
+          let node = wrap.firstChild;
+          while (node && ((node.nodeType === 3 && !String(node.nodeValue || '').trim()) || node.nodeType === 8)) {
+            node = node.nextSibling;
+          }
+          if (node && node.nodeType === 1 && (node.tagName === 'H1' || node.tagName === 'H2')) {
+            const hCmp = normalizeHeadingCmp(node.textContent || '');
+            if (hCmp && targets.some(t => hCmp === t || (t.length >= 16 && (hCmp.includes(t) || t.includes(hCmp))))) {
+              node.remove();
+            }
+          }
+          return wrap.innerHTML;
+        } catch {
+          return htmlIn;
+        }
+      }
+
       async function translateExtractedIfEnglish(articleUrl, item, data, bodyEl, trBarEl, reqToken, cleanWorkerUrl, cleanTk) {
         const htmlStr = String(data.contentHtml || data.html || data.content || '').trim();
         const plainText = String(data.textContent || data.text || '').trim();
@@ -23560,6 +23801,9 @@ ${JSON.stringify(compactPayload)}`;
 
         function mountTranslated(trObj) {
           let showingFa = true;
+          const titleEl = contentEl ? contentEl.querySelector('.ar-title') : null;
+          const origTitleText = titleEl ? String(titleEl.textContent || '') : '';
+          const origTitleDir = titleEl ? (titleEl.getAttribute('dir') || origDir) : origDir;
           function paint() {
             trBarEl.innerHTML = '';
             if (showingFa && trObj.mode === 'summary') {
@@ -23581,8 +23825,19 @@ ${JSON.stringify(compactPayload)}`;
             });
             trBarEl.appendChild(toggle);
             if (showingFa) {
-              fillBodyNode(bodyEl, trObj.html, '', 'rtl');
+              const trTitle = String(trObj.title || '').trim();
+              if (titleEl && trTitle && hasPersianTitle(trTitle) && !hasPersianTitle(origTitleText)) {
+                titleEl.textContent = trTitle;
+                titleEl.setAttribute('dir', 'rtl');
+              }
+              const displayedTitle = titleEl ? String(titleEl.textContent || '') : '';
+              const cleanedHtml = stripDuplicateLeadingHeading(trObj.html, [displayedTitle, trTitle]);
+              fillBodyNode(bodyEl, cleanedHtml, '', 'rtl');
             } else {
+              if (titleEl && origTitleText) {
+                titleEl.textContent = origTitleText;
+                titleEl.setAttribute('dir', origTitleDir);
+              }
               fillBodyNode(bodyEl, htmlStr, plainText, 'ltr');
             }
           }
@@ -23629,7 +23884,7 @@ ${JSON.stringify(compactPayload)}`;
           const trObj = {
             html: String(tData.html),
             mode: String(tData.mode || 'full'),
-            title: String(tData.title || '')
+            title: String(tData.titleFa || tData.title || '').trim()
           };
           _readerTranslateCache.set(articleUrl, trObj);
           mountTranslated(trObj);
