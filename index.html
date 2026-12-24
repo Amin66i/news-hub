@@ -121,14 +121,23 @@
           });
         }
       })();
+      function isBlockedArticleHost(url) {
+        try {
+          var h = new URL(String(url || '').trim()).hostname.toLowerCase();
+          return /(^|\.)(x\.com|twitter\.com|coindesk\.com|marketwatch\.com|ft\.com|economist\.com)$/i.test(h);
+        } catch (e) {
+          return false;
+        }
+      }
       window.__mfArticleLen = {
+        isBlockedHost: isBlockedArticleHost,
         get: function (url) {
           var k = String(url || '').trim();
           return k ? (map.get(k) || '') : '';
         },
         isBlocked: function (item) {
           var u = String((item && (item.link || item.url)) || '').trim();
-          return Boolean(u && map.get(u) === 'blocked');
+          return Boolean(u && (map.get(u) === 'blocked' || isBlockedArticleHost(u)));
         },
         set: function (url, status, cardId) {
           var k = String(url || '').trim();
@@ -159,7 +168,7 @@
         },
         labelFor: function (item, activeTab) {
           var u = String((item && (item.link || item.url)) || '').trim();
-          if (u && map.get(u) === 'blocked') return 'خبر کوتاه';
+          if (u && (map.get(u) === 'blocked' || isBlockedArticleHost(u))) return 'خبر کوتاه';
           var cat = String((item && item.category) || activeTab || '').toLowerCase();
           if (cat === 'analysis') return 'مطالعه تحلیل';
           if (u && map.get(u) === 'short') return 'خبر کوتاه';
@@ -18032,12 +18041,57 @@ ${JSON.stringify(compactPayload)}`;
             const normKey = canonicalRssKey(normUrl);
             const cat = rssTargetCategory ? rssTargetCategory.value : 'crypto';
             const editedName = (_unifiedCustomName && _unifiedCustomName.value.trim()) ? _unifiedCustomName.value.trim() : cleanWebsiteBrandName('', fullUrl);
-            const isBuiltin = normKey.startsWith('builtin:') || ((typeof BUILTIN_LIVE_FEEDS !== 'undefined' && Array.isArray(BUILTIN_LIVE_FEEDS))
-              ? BUILTIN_LIVE_FEEDS.some(f => f && canonicalRssKey(f.url) === normKey)
-              : false);
+            const matchedBuiltin = (typeof BUILTIN_LIVE_FEEDS !== 'undefined' && Array.isArray(BUILTIN_LIVE_FEEDS))
+              ? BUILTIN_LIVE_FEEDS.find(f => f && (canonicalRssKey(f.url) === normKey || (normKey.startsWith('builtin:') && normKey === 'builtin:' + String(f.key || '').toLowerCase())))
+              : null;
+            const isBuiltin = normKey.startsWith('builtin:') || Boolean(matchedBuiltin);
             if (isBuiltin) {
-              setRssStatus(`این منبع (${editedName || normUrl}) در منابع پیش‌فرض برنامه فعال است و نیاز به افزودن تکراری ندارد.`, 'info');
-              showToast('این منبع در منابع پیش‌فرض فعال است', 'info');
+              const bKey = matchedBuiltin ? String(matchedBuiltin.key || '').trim().toLowerCase() : '';
+              const isDisabledBuiltin = Boolean(bKey && typeof window.isBuiltinFeedDisabled === 'function' && window.isBuiltinFeedDisabled(bKey));
+              if (!isDisabledBuiltin) {
+                setRssStatus(`این منبع (${editedName || normUrl}) در منابع پیش‌فرض برنامه فعال است و نیاز به افزودن تکراری ندارد.`, 'info');
+                showToast('این منبع در منابع پیش‌فرض فعال است', 'info');
+                return;
+              }
+              const wCfgRe = typeof getMyFeedWorkerConfig === 'function'
+                ? getMyFeedWorkerConfig()
+                : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+              if (!String((wCfgRe && wCfgRe.token) || '').trim()) {
+                setRssStatus('برای فعال‌سازی دوباره منبع پیش‌فرض، رمز ادمین لازم است.', 'error');
+                showToast('رمز ادمین لازم است', 'error');
+                return;
+              }
+              try {
+                const reRes = await fetch(`${wCfgRe.url}/api/default-sources/disable?key=${encodeURIComponent(bKey)}`, {
+                  method: 'DELETE',
+                  headers: buildWorkerHeaders(wCfgRe.token)
+                });
+                const reData = await reRes.json().catch(() => null);
+                if (!reRes.ok || (reData && reData.ok === false)) {
+                  const errMsg = (reData && reData.error) || `خطا در فعال‌سازی دوباره منبع (${reRes.status})`;
+                  setRssStatus(errMsg, 'error');
+                  showToast(errMsg, 'error');
+                  return;
+                }
+                if (typeof syncDisabledBuiltinKeysFromServer === 'function') {
+                  if (reData && Array.isArray(reData.disabledDefaultKeys)) {
+                    syncDisabledBuiltinKeysFromServer(reData.disabledDefaultKeys);
+                  } else {
+                    const ds = loadDisabledBuiltinKeys();
+                    ds.delete(bKey);
+                    saveDisabledBuiltinKeys(ds);
+                  }
+                }
+                if (typeof renderManagedSourcesList === 'function') renderManagedSourcesList();
+                try { if (typeof renderSourceFilters === 'function') renderSourceFilters(); } catch {}
+                try { if (typeof renderFeed === 'function') renderFeed(); } catch {}
+                const label = (matchedBuiltin && (matchedBuiltin.shortName || matchedBuiltin.label)) || editedName || bKey;
+                setRssStatus(`منبع پیش‌فرض «${label}» دوباره برای همه کاربران فعال شد.`, 'success');
+                showToast(`«${label}» دوباره فعال شد`, 'success');
+              } catch {
+                setRssStatus('خطای شبکه در فعال‌سازی دوباره منبع پیش‌فرض.', 'error');
+                showToast('خطای شبکه در فعال‌سازی منبع', 'error');
+              }
               return;
             }
             const wCfg = typeof getMyFeedWorkerConfig === 'function'
@@ -18461,6 +18515,9 @@ ${JSON.stringify(compactPayload)}`;
           }
           const j = await res.json().catch(() => null);
           if (j && j.ok && Array.isArray(j.sources)) {
+            if (Array.isArray(j.disabledDefaultKeys) && typeof syncDisabledBuiltinKeysFromServer === 'function') {
+              syncDisabledBuiltinKeysFromServer(j.disabledDefaultKeys);
+            }
             if (typeof setServerAdminVerified === 'function' && (!reqSig || getWorkerCredSignature() === reqSig)) {
               setServerAdminVerified(Boolean(j.canManageGlobal === true && String(wCfg.token || '').trim()), wCfg);
             }
@@ -18518,6 +18575,9 @@ ${JSON.stringify(compactPayload)}`;
           if (rssRes.status === 'fulfilled' && rssRes.value.ok) {
             const j = await rssRes.value.json().catch(() => null);
             if (j && j.ok && Array.isArray(j.sources)) {
+              if (Array.isArray(j.disabledDefaultKeys) && typeof syncDisabledBuiltinKeysFromServer === 'function') {
+                syncDisabledBuiltinKeysFromServer(j.disabledDefaultKeys);
+              }
               if (typeof setServerAdminVerified === 'function') {
                 setServerAdminVerified(Boolean(j.canManageGlobal === true && String(wCfg.token || '').trim()), wCfg);
               }
@@ -18646,6 +18706,9 @@ ${JSON.stringify(compactPayload)}`;
           if (reqSeq !== _serverAdminVerifyReqSeq || getWorkerCredSignature() !== curSig) {
             return isServerAdminVerified();
           }
+          if (j && Array.isArray(j.disabledDefaultKeys) && typeof syncDisabledBuiltinKeysFromServer === 'function') {
+            syncDisabledBuiltinKeysFromServer(j.disabledDefaultKeys);
+          }
           return setServerAdminVerified(Boolean(j && j.ok !== false && j.canManageGlobal === true), cfg);
         } catch {
           if (reqSeq !== _serverAdminVerifyReqSeq) return isServerAdminVerified();
@@ -18680,6 +18743,25 @@ ${JSON.stringify(compactPayload)}`;
           const arr = Array.from(keySet || []).map(k => String(k || '').trim().toLowerCase()).filter(Boolean);
           safeSetStorage(STORAGE_KEY_DISABLED_BUILTIN, JSON.stringify(arr));
         } catch {}
+      }
+
+      function syncDisabledBuiltinKeysFromServer(serverKeys) {
+        if (!Array.isArray(serverKeys)) return false;
+        const cleanSet = new Set(serverKeys.map(k => String(k || '').trim().toLowerCase()).filter(Boolean));
+        const prevSet = loadDisabledBuiltinKeys();
+        let changed = cleanSet.size !== prevSet.size;
+        if (!changed) {
+          for (const k of cleanSet) {
+            if (!prevSet.has(k)) { changed = true; break; }
+          }
+        }
+        saveDisabledBuiltinKeys(cleanSet);
+        if (changed) {
+          if (typeof renderManagedSourcesList === 'function') renderManagedSourcesList();
+          try { if (typeof renderSourceFilters === 'function') renderSourceFilters(); } catch {}
+          try { if (typeof renderFeed === 'function') renderFeed(); } catch {}
+        }
+        return changed;
       }
 
       function isBuiltinFeedDisabled(keyOrFeed) {
@@ -18726,6 +18808,7 @@ ${JSON.stringify(compactPayload)}`;
       window.isBuiltinFeedDisabled = isBuiltinFeedDisabled;
       window.getActiveBuiltinFeeds = getActiveBuiltinFeeds;
       window.isItemFromDisabledBuiltin = isItemFromDisabledBuiltin;
+      window.syncDisabledBuiltinKeysFromServer = syncDisabledBuiltinKeysFromServer;
 
       // Fail closed on initial load; only verify against server when a token is stored
       syncAdminSourcesCardVisibility();
@@ -18815,7 +18898,7 @@ ${JSON.stringify(compactPayload)}`;
               : _rssGlobeIcon;
             const tabKey = String(bf.category || 'crypto').toLowerCase();
             const bfKeyNorm = String(bf.key || '').trim().toLowerCase();
-            const isDisabled = bfKeyNorm ? disabledBuiltins.has(bfKeyNorm) : false;
+            if (bfKeyNorm && disabledBuiltins.has(bfKeyNorm)) return;
             rows.push({
               key: `builtin:${bf.key || bf.url}`,
               kind: 'builtin',
@@ -18824,7 +18907,7 @@ ${JSON.stringify(compactPayload)}`;
               name: formatShortManagedSourceName(bf.shortName || bf.label, bf.url, bKey || cKey),
               badge: '',
               readOnly: true,
-              disabled: isDisabled,
+              disabled: false,
               tabFa: TARGET_TAB_FA_MAP[tabKey] || 'کریپتو'
             });
           });
@@ -18837,13 +18920,18 @@ ${JSON.stringify(compactPayload)}`;
         listEl.innerHTML = rows.map(r => {
           let actions = '';
           if (r.readOnly) {
-            const badgeText = r.disabled ? 'غیرفعال' : 'پیش‌فرض';
-            const toggleBtn = (isAdmin && r.targetId)
-              ? `<button type="button" class="mf-src-toggle-btn ios-press shrink-0${r.disabled ? ' is-disabled' : ''}" data-src-toggle-builtin="${escapeHtml(r.targetId)}" data-src-name="${escapeHtml(r.name)}">${r.disabled ? 'فعال‌سازی' : 'غیرفعال'}</button>`
+            const isPending = _pendingDeleteKey === r.key;
+            const adminDel = (isAdmin && r.targetId)
+              ? (isPending
+                  ? `<div class="inline-flex items-center gap-1 shrink-0">
+                       <button type="button" class="mf-src-confirm-btn ios-press" data-src-confirm="${escapeHtml(r.key)}" data-src-kind="builtin" data-src-target="${escapeHtml(r.targetId)}" data-src-name="${escapeHtml(r.name)}">تایید حذف</button>
+                       <button type="button" class="mf-src-cancel-btn ios-press" data-src-cancel="1">انصراف</button>
+                     </div>`
+                  : `<button type="button" class="mf-src-del-btn ios-press shrink-0" data-src-arm="${escapeHtml(r.key)}">حذف</button>`)
               : '';
             actions = `<div class="inline-flex items-center gap-1.5 shrink-0">
-              <span class="text-[9.5px] font-semibold px-2 py-0.5 rounded-full bg-slate-500/15 opacity-70 whitespace-nowrap">${badgeText}</span>
-              ${toggleBtn}
+              <span class="text-[9.5px] font-semibold px-2 py-0.5 rounded-full bg-slate-500/15 opacity-70 whitespace-nowrap">پیش‌فرض</span>
+              ${adminDel}
             </div>`;
           } else if (isAdmin) {
             const isPending = _pendingDeleteKey === r.key;
@@ -18933,30 +19021,6 @@ ${JSON.stringify(compactPayload)}`;
 
       if (_listEl) {
         _listEl.addEventListener('click', async (ev) => {
-          const toggleBuiltinBtn = ev.target.closest('[data-src-toggle-builtin]');
-          if (toggleBuiltinBtn) {
-            if (!isServerAdminVerified()) return;
-            const bKey = String(toggleBuiltinBtn.getAttribute('data-src-toggle-builtin') || '').trim().toLowerCase();
-            const bName = toggleBuiltinBtn.getAttribute('data-src-name') || bKey;
-            if (!bKey) return;
-            const disabledSet = loadDisabledBuiltinKeys();
-            let nowDisabled = false;
-            if (disabledSet.has(bKey)) {
-              disabledSet.delete(bKey);
-              nowDisabled = false;
-            } else {
-              disabledSet.add(bKey);
-              nowDisabled = true;
-            }
-            saveDisabledBuiltinKeys(disabledSet);
-            renderManagedSourcesList();
-            try { if (typeof renderFilters === 'function') renderFilters(); } catch {}
-            try { if (typeof renderFeed === 'function') renderFeed(); } catch {}
-            if (typeof showToast === 'function') {
-              showToast(nowDisabled ? `«${bName}» غیرفعال شد` : `«${bName}» دوباره فعال شد`, 'info');
-            }
-            return;
-          }
           const armBtn = ev.target.closest('[data-src-arm]');
           if (armBtn) {
             armPendingDelete(armBtn.getAttribute('data-src-arm'), renderManagedSourcesList);
@@ -18975,6 +19039,54 @@ ${JSON.stringify(compactPayload)}`;
           const targetId = confirmBtn.getAttribute('data-src-target') || '';
           const statusEl = document.getElementById('socialChannelStatus');
           clearPendingDelete();
+
+          if (kind === 'builtin') {
+            if (!isServerAdminVerified()) {
+              showToast('رمز ادمین معتبر برای حذف منبع پیش‌فرض لازم است', 'error');
+              renderManagedSourcesList();
+              return;
+            }
+            const bName = confirmBtn.getAttribute('data-src-name') || targetId;
+            const wCfgB = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+            try {
+              const disRes = await fetch(`${wCfgB.url}/api/default-sources/disable`, {
+                method: 'POST',
+                headers: buildWorkerHeaders(wCfgB.token),
+                body: JSON.stringify({ key: targetId })
+              });
+              const disData = await disRes.json().catch(() => null);
+              if (disRes.status === 401 || disRes.status === 403) {
+                if (statusEl) { statusEl.textContent = 'رمز ادمین برای حذف این منبع پیش‌فرض معتبر نیست (۴۰۱/۴۰۳).'; statusEl.style.color = '#fb7185'; }
+                showToast('رمز ادمین معتبر لازم است', 'error');
+                renderManagedSourcesList();
+                return;
+              }
+              if (!disRes.ok || (disData && disData.ok === false)) {
+                const errMsg = (disData && disData.error) || `خطا در حذف منبع پیش‌فرض از سرور (${disRes.status}).`;
+                if (statusEl) { statusEl.textContent = errMsg; statusEl.style.color = '#fb7185'; }
+                showToast('خطا در حذف منبع پیش‌فرض', 'error');
+                renderManagedSourcesList();
+                return;
+              }
+              if (disData && Array.isArray(disData.disabledDefaultKeys)) {
+                syncDisabledBuiltinKeysFromServer(disData.disabledDefaultKeys);
+              } else {
+                const ds = loadDisabledBuiltinKeys();
+                ds.add(String(targetId || '').trim().toLowerCase());
+                saveDisabledBuiltinKeys(ds);
+              }
+              renderManagedSourcesList();
+              try { if (typeof renderSourceFilters === 'function') renderSourceFilters(); } catch {}
+              try { if (typeof renderFeed === 'function') renderFeed(); } catch {}
+              if (statusEl) { statusEl.textContent = `«${bName}» برای همه کاربران حذف شد.`; statusEl.style.color = '#34d399'; }
+              showToast(`«${bName}» برای همه کاربران حذف شد`, 'success');
+            } catch {
+              if (statusEl) { statusEl.textContent = 'خطای شبکه در حذف منبع پیش‌فرض.'; statusEl.style.color = '#fb7185'; }
+              showToast('خطای شبکه در حذف منبع پیش‌فرض', 'error');
+              renderManagedSourcesList();
+            }
+            return;
+          }
 
           if (kind === 'rss') {
             const wCfgRss = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
@@ -24168,8 +24280,8 @@ ${JSON.stringify(compactPayload)}`;
           if (reqToken !== _activeReqToken) return;
           const data = await res.json().catch(() => null);
           if (!res.ok) {
-            const isCoinDesk403 = res.status === 403 && /coindesk\.com/i.test(articleUrl);
-            const isUpstreamBlocked = res.status === 429 || Boolean(data && data.blocked === true) || isCoinDesk403;
+            const isBlockedHost403 = res.status === 403 && ((window.__mfArticleLen && window.__mfArticleLen.isBlockedHost && window.__mfArticleLen.isBlockedHost(articleUrl)) || /(coindesk|marketwatch|ft|economist)\.com/i.test(articleUrl));
+            const isUpstreamBlocked = res.status === 401 || res.status === 429 || res.status === 503 || Boolean(data && data.blocked === true) || isBlockedHost403;
             if (isUpstreamBlocked) {
               if (window.__mfArticleLen) window.__mfArticleLen.set(articleUrl, 'blocked', cardId);
               renderFallback(item, 'این منبع اجازه خواندن خودکار متن کامل را نمی‌دهد.', false);
