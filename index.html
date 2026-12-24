@@ -16914,22 +16914,8 @@ ${JSON.stringify(compactPayload)}`;
           });
       }
 
-      function scheduleAutoTrBackoffRetry(reasonErr) {
-        if (!isTransientGeminiError(reasonErr)) return;
-        if (_autoTrBackoffTimerId !== null) return;
-        if (_autoTrBackoffRound >= AUTO_TR_BACKOFF_DELAYS_MS.length) return;
-        if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
-        if (typeof rssAutoTranslateToggle !== 'undefined' && rssAutoTranslateToggle && !rssAutoTranslateToggle.checked) return;
-        if (getPrioritizedUntranslatedCards(state.items).length === 0) {
-          resetAutoTrBackoff();
-          return;
-        }
-        const delayMs = AUTO_TR_BACKOFF_DELAYS_MS[_autoTrBackoffRound];
-        _autoTrBackoffRound++;
-        _autoTrBackoffTimerId = setTimeout(async () => {
-          _autoTrBackoffTimerId = null;
-          await runSilentAutoTranslatePass({ resetRounds: false });
-        }, delayMs);
+      function scheduleAutoTrBackoffRetry() {
+        // Disabled in strict server-only mode: no automatic background translation retries.
       }
 
       function releaseStaleAutoTranslateLocks() {
@@ -16962,69 +16948,11 @@ ${JSON.stringify(compactPayload)}`;
           .filter(it => it && !isLowQualityStubItem(it) && isCardUntranslatedEnglish(it));
       }
       let _vpTrScanTimer = null;
-      function scheduleViewportTranslateScan(delayMs = 280) {
-        if (_vpTrScanTimer !== null) return;
-        _vpTrScanTimer = setTimeout(async () => {
-          _vpTrScanTimer = null;
-          try {
-            releaseStaleAutoTranslateLocks();
-            if (_isBatchTranslating || _autoTrBackoffInFlight) return;
-            if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
-            if (typeof rssAutoTranslateToggle !== 'undefined' && rssAutoTranslateToggle && !rssAutoTranslateToggle.checked) return;
-            const visibleTargets = getVisibleUntranslatedCardsFromDom(state.items);
-            if (visibleTargets.length === 0) return;
-            if (typeof hydrateTranslationsFromWorkerCache === 'function') {
-              await hydrateTranslationsFromWorkerCache(visibleTargets);
-            }
-            const remain = getVisibleUntranslatedCardsFromDom(state.items).slice(0, 6);
-            if (remain.length > 0) {
-              await batchTranslateCards(remain, { batchSize: 3, maxItems: 6, concurrency: 1, silentErrors: true });
-            } else {
-              runSilentAutoTranslatePass({ resetRounds: false });
-            }
-          } catch (_e) {}
-        }, delayMs);
+      function scheduleViewportTranslateScan() {
+        // Disabled in strict server-only mode: no automatic viewport batch translation.
       }
-      async function runSilentAutoTranslatePass({ resetRounds = false } = {}) {
-        releaseStaleAutoTranslateLocks();
-        if (_isBatchTranslating || _autoTrBackoffInFlight) return;
-        if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
-        if (typeof rssAutoTranslateToggle !== 'undefined' && rssAutoTranslateToggle && !rssAutoTranslateToggle.checked) return;
-        if (Date.now() < _geminiBackoffUntil) return;
-        const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { mode: 'personal', url: '' };
-        const isWorkerMode = wCfg.mode === 'worker' && Boolean(wCfg.url);
-        const apiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
-        if (!isWorkerMode && apiKey.length <= 8) return;
-
-        if (resetRounds) resetAutoTrBackoff();
-        const initialTargets = getPrioritizedUntranslatedCards(state.items);
-        if (initialTargets.length === 0) {
-          resetAutoTrBackoff();
-          return;
-        }
-        _autoTrBackoffInFlight = true;
-        _autoTrBackoffInFlightSince = Date.now();
-        try {
-          if (typeof hydrateTranslationsFromWorkerCache === 'function') {
-            await hydrateTranslationsFromWorkerCache(initialTargets);
-          }
-          const remaining = getPrioritizedUntranslatedCards(state.items);
-          if (remaining.length === 0) {
-            resetAutoTrBackoff();
-            return;
-          }
-          await batchTranslateCards(remaining, {
-            batchSize: 3,
-            maxItems: Infinity,
-            concurrency: 2,
-            silentErrors: true
-          });
-        } catch (_e) {
-          // Silent background pass never spams error toasts
-        } finally {
-          _autoTrBackoffInFlight = false;
-          _autoTrBackoffInFlightSince = 0;
-        }
+      async function runSilentAutoTranslatePass() {
+        // Disabled in strict server-only mode: translations come from GET /api/feed-snapshot or single-card ترجمه.
       }
 
       let _pendingPriorityTranslate = null;
@@ -17375,10 +17303,7 @@ ${JSON.stringify(compactPayload)}`;
             .filter(id => !succeededIds.has(id))
             .map(id => state.items.find(it => it.id === id))
             .filter(it => it && !isLowQualityStubItem(it) && isCardUntranslatedEnglish(it)).length;
-          if (remainingFailedCount > 0 && !stopRequested && isTransientGeminiError(lastErr)) {
-            const backoffReason = lastErr;
-            setTimeout(() => { scheduleAutoTrBackoffRetry(backoffReason); }, 0);
-          } else if (remainingFailedCount === 0 && totalTranslated > 0 && !lastErr) {
+          if (remainingFailedCount === 0 && totalTranslated > 0 && !lastErr) {
             resetAutoTrBackoff();
           }
 
@@ -17507,15 +17432,7 @@ ${JSON.stringify(compactPayload)}`;
       }
 
       function scheduleAutoBatchTranslateCache() {
-        const untranslated = state.items.filter(it => isCardUntranslatedEnglish(it));
-        if (untranslated.length > 0) {
-          batchTranslateCards(untranslated, { batchSize: 3, maxItems: Infinity, silentErrors: true });
-          return;
-        }
-        const outdated = state.items.filter(it => isCardOutdatedTranslation(it));
-        if (outdated.length > 0) {
-          batchTranslateCards(outdated, { batchSize: 3, maxItems: 20, silentErrors: true, allowRetranslate: true });
-        }
+        // Disabled in strict server-only mode: no automatic background translation cache sweeps.
       }
 
       const translateTabBtn = document.getElementById('translateTabBtn');
