@@ -11950,7 +11950,7 @@ function normalizePersianGlossaryTerms(rawText) {
       function setSingleSourceStatus(sourceName, text, tone = 'neutral') {
         if (!sourceName) return;
         singleSourceStatusMap[sourceName.toLowerCase()] = { text, tone };
-        if (typeof scheduleViewportTranslateScan === 'function') scheduleViewportTranslateScan(320);
+        // Server-only mode: no automatic client-side viewport translation scan
         renderSourceFilters();
         const _unreadBtn = document.getElementById('unreadToggleBtn');
         const _unreadDot = document.getElementById('unreadToggleDot');
@@ -19775,8 +19775,44 @@ ${JSON.stringify(compactPayload)}`;
         };
       }
 
-      const SNAPSHOT_MAX_AGE_MS = 20 * 60 * 1000;
-      const SNAPSHOT_FETCH_TIMEOUT_MS = 6000;
+      const SNAPSHOT_FETCH_TIMEOUT_MS = 12000;
+      const SNAPSHOT_REFRESH_TIMEOUT_MS = 45000;
+
+      function normalizeSnapshotTabCategory(rawCat, sourceName, rawTag) {
+        const c = String(rawCat || '').trim().toLowerCase();
+        if (c === 'crypto' || c === 'news') return 'crypto';
+        if (c === 'analysts' || c === 'analysis' || c === 'analyst') return 'analysts';
+        if (c === 'fundamental' || c === 'macro') return 'fundamental';
+        if (c === 'ai' || c === 'tech' || c === 'tech & ai') return 'ai';
+
+        const src = String(sourceName || '').trim().toLowerCase();
+        if (/(glassnode|cryptoquant|santiment|into\s*the\s*block|intotheblock|kaiko|messari|nansen|checkonchain|lookonchain|ecoinometrics|arkham|whale\s*alert|bitmex|amberdata|swissblock|k33|10x\s*research|reflexivity|delphi)/i.test(src)) {
+          return 'analysts';
+        }
+        if (/(wsj|wall\s*street|economist|financial\s*times|\bft\b|cnbc|marketwatch|bloomberg|reuters|barron|federal\s*reserve|\bfed\b|treasury|macro)/i.test(src)) {
+          return 'fundamental';
+        }
+        if (/(techcrunch|the\s*verge|verge|venturebeat|mit\s*tech|ars\s*technica|openai|anthropic|wired|artificial\s*intelligence|\bai\b)/i.test(src)) {
+          return 'ai';
+        }
+
+        // Fallback from known BUILTIN_LIVE_FEEDS definition if available
+        if (typeof BUILTIN_LIVE_FEEDS !== 'undefined' && Array.isArray(BUILTIN_LIVE_FEEDS) && src) {
+          const hit = BUILTIN_LIVE_FEEDS.find(f =>
+            (f.shortName && String(f.shortName).toLowerCase() === src) ||
+            (f.label && String(f.label).toLowerCase().includes(src)) ||
+            (f.key && String(f.key).toLowerCase() === src)
+          );
+          if (hit && hit.category) {
+            const hc = String(hit.category).toLowerCase();
+            if (hc === 'macro' || hc === 'fundamental') return 'fundamental';
+            if (hc === 'analysis' || hc === 'analysts') return 'analysts';
+            if (hc === 'ai') return 'ai';
+            return 'crypto';
+          }
+        }
+        return 'crypto';
+      }
 
       function normalizeSnapshotCard(raw) {
         if (!raw || typeof raw !== 'object') return null;
@@ -19793,13 +19829,28 @@ ${JSON.stringify(compactPayload)}`;
         const origTitle = String(raw.originalTitle || (hasTitleFa ? titleRaw : '')).trim();
         const origSummary = String(raw.originalSummary || (hasSummaryFa ? summaryRaw : '')).trim();
         const preTranslated = Boolean(raw.translated === true || hasTitleFa || (raw.isTranslated === true && hasPersianChars(finalTitle)));
+
+        const rawCat = String(raw.category || '').trim();
+        const sourceName = String(raw.source || '').trim();
+        const tabCategory = normalizeSnapshotTabCategory(rawCat, sourceName, raw.tag);
+        const isSubTopicCat = Boolean(rawCat && !/^(crypto|news|analysts|analysis|analyst|fundamental|macro|ai|tech|tech & ai)$/i.test(rawCat));
+
         let tag = String(raw.tag || '').trim();
+        if (!tag && isSubTopicCat) tag = rawCat;
         if (preTranslated && hasPersianChars(finalTitle)) {
           tag = tag ? tag.replace(/انگلیسی|ترجمه سریع/g, 'ترجمه AI') : 'ترجمه AI';
         }
+
+        const publishedAt = raw.publishedAt || raw.pubDate || raw.isoDate || (raw.pubMs ? new Date(Number(raw.pubMs)).toISOString() : new Date().toISOString());
+        const timeStr = (typeof formatFullPersianDateTime === 'function')
+          ? formatFullPersianDateTime(publishedAt)
+          : (raw.time || '');
+
         return {
           ...raw,
           id: raw.id || ('snap-' + Math.random().toString(36).slice(2, 10)),
+          category: tabCategory,
+          subTopic: isSubTopicCat ? rawCat : (raw.subTopic || ''),
           title: finalTitle,
           summary: finalSummary,
           originalTitle: origTitle,
@@ -19807,6 +19858,8 @@ ${JSON.stringify(compactPayload)}`;
           link: link,
           sourceUrl: String(raw.sourceUrl || link).trim(),
           image: raw.image || raw.imageUrl || raw.thumbnail || '',
+          publishedAt,
+          time: timeStr,
           tag: tag,
           isTranslated: preTranslated,
           translated: preTranslated
@@ -19816,7 +19869,9 @@ ${JSON.stringify(compactPayload)}`;
       function formatSnapshotAgeFa(ageMs) {
         const mins = Math.max(0, Math.round(Number(ageMs || 0) / 60000));
         if (mins < 1) return 'همین الان';
-        return `${toPersianDigits(mins)} دقیقه پیش`;
+        if (mins < 60) return `${toPersianDigits(mins)} دقیقه پیش`;
+        const hrs = Math.round(mins / 60);
+        return `${toPersianDigits(hrs)} ساعت پیش`;
       }
 
       async function tryApplyServerFeedSnapshot(opts = {}) {
@@ -19825,22 +19880,31 @@ ${JSON.stringify(compactPayload)}`;
         if (!workerUrl) return { usedSnapshot: false, reason: 'no-worker' };
 
         const force = Boolean(opts && opts.force);
-        if (force) {
-          if (typeof isServerAdminVerified === 'function' && isServerAdminVerified() && wCfg && wCfg.token) {
-            fetch(`${workerUrl}/api/feed-snapshot/refresh`, {
+        const onStatus = (opts && typeof opts.onStatus === 'function') ? opts.onStatus : null;
+        const cleanTk = String((wCfg && wCfg.token) || '').trim();
+        let refreshedOnServer = false;
+
+        if (force && typeof isServerAdminVerified === 'function' && isServerAdminVerified() && cleanTk) {
+          if (onStatus) onStatus('در حال بروزرسانی روی سرور...');
+          const rCtrl = new AbortController();
+          const rTimer = setTimeout(() => rCtrl.abort(), SNAPSHOT_REFRESH_TIMEOUT_MS);
+          try {
+            const rRes = await fetch(`${workerUrl}/api/feed-snapshot/refresh`, {
               method: 'POST',
-              headers: buildWorkerHeaders(wCfg.token)
-            }).catch(() => {});
+              headers: buildWorkerHeaders(cleanTk),
+              signal: rCtrl.signal
+            });
+            clearTimeout(rTimer);
+            if (rRes.ok) refreshedOnServer = true;
+          } catch {
+            clearTimeout(rTimer);
           }
-          return { usedSnapshot: false, reason: 'manual-force' };
         }
 
         const timeoutMs = Number(opts.timeoutMs) > 0 ? Number(opts.timeoutMs) : SNAPSHOT_FETCH_TIMEOUT_MS;
-        const maxAgeMs = Number(opts.maxAgeMs) > 0 ? Number(opts.maxAgeMs) : SNAPSHOT_MAX_AGE_MS;
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), timeoutMs);
         try {
-          const cleanTk = String((wCfg && wCfg.token) || '').trim();
           const hdrs = cleanTk ? { 'x-myfeed-token': cleanTk } : {};
           const res = await fetch(`${workerUrl}/api/feed-snapshot`, {
             method: 'GET',
@@ -19849,10 +19913,10 @@ ${JSON.stringify(compactPayload)}`;
             cache: 'no-store'
           });
           clearTimeout(timer);
-          if (!res.ok) return { usedSnapshot: false, reason: `http-${res.status}` };
+          if (!res.ok) return { usedSnapshot: false, reason: `http-${res.status}`, refreshedOnServer };
           const data = await res.json().catch(() => null);
           if (!data || data.ok === false || data.empty === true || !Array.isArray(data.items) || data.items.length === 0) {
-            return { usedSnapshot: false, reason: (data && data.empty) ? 'empty' : 'invalid' };
+            return { usedSnapshot: false, reason: (data && data.empty) ? 'empty' : 'invalid', refreshedOnServer };
           }
           if (Array.isArray(data.disabledDefaultKeys) && typeof syncDisabledBuiltinKeysFromServer === 'function') {
             syncDisabledBuiltinKeysFromServer(data.disabledDefaultKeys);
@@ -19860,46 +19924,82 @@ ${JSON.stringify(compactPayload)}`;
           const rawTs = data.generatedAt || data.updatedAt || data.timestamp || 0;
           const snapTs = typeof rawTs === 'number' ? rawTs : Date.parse(String(rawTs));
           const ageMs = (Number.isFinite(snapTs) && snapTs > 0) ? Math.max(0, Date.now() - snapTs) : 0;
-          if (Number.isFinite(snapTs) && snapTs > 0 && ageMs > maxAgeMs) {
-            return { usedSnapshot: false, reason: 'stale', ageMs };
-          }
 
           const normalized = data.items.map(normalizeSnapshotCard).filter(Boolean);
-          if (!normalized.length) return { usedSnapshot: false, reason: 'empty' };
+          if (!normalized.length) return { usedSnapshot: false, reason: 'empty', refreshedOnServer };
 
-          // Hydrate existing untranslated local items with snapshot Persian translations
-          // while strictly preserving user bookmarks, read flags, and local analysis.
+          const bmSet = (state && state.bookmarks instanceof Set) ? state.bookmarks : new Set();
+          const showOrigSet = (state && state.showOriginalIds instanceof Set) ? state.showOriginalIds : null;
+
+          // Build lookup for existing local items to preserve bookmarks, read states, and showOriginalIds
           const localByKey = new Map();
           (state.items || []).forEach(it => {
             if (!it) return;
             if (it.id) localByKey.set('id:' + String(it.id).trim(), it);
-            getItemCanonicalUrls(it).forEach(u => localByKey.set('url:' + u, it));
+            if (typeof getItemCanonicalUrls === 'function') {
+              getItemCanonicalUrls(it).forEach(u => localByKey.set('url:' + u, it));
+            }
             const nt = normalizeDedupKey(it.originalTitle || it.title);
             if (nt) localByKey.set('t:' + nt, it);
           });
+
+          const snapKeys = new Set();
           normalized.forEach(sc => {
+            if (sc.id) snapKeys.add('id:' + String(sc.id).trim());
+            if (typeof getItemCanonicalUrls === 'function') {
+              getItemCanonicalUrls(sc).forEach(u => snapKeys.add('url:' + u));
+            }
+            const nt = normalizeDedupKey(sc.originalTitle || sc.title);
+            if (nt) snapKeys.add('t:' + nt);
+
             const match =
               (sc.id && localByKey.get('id:' + String(sc.id).trim())) ||
-              getItemCanonicalUrls(sc).map(u => localByKey.get('url:' + u)).find(Boolean) ||
-              localByKey.get('t:' + normalizeDedupKey(sc.originalTitle || sc.title)) ||
+              ((typeof getItemCanonicalUrls === 'function') ? getItemCanonicalUrls(sc).map(u => localByKey.get('url:' + u)).find(Boolean) : null) ||
+              localByKey.get('t:' + nt) ||
               null;
-            if (match && sc.isTranslated && isCardUntranslatedEnglish(match)) {
-              if (!match.originalTitle && match.title) match.originalTitle = match.title;
-              if (!match.originalSummary && match.summary) match.originalSummary = match.summary;
-              match.title = sc.title;
-              if (sc.summary) match.summary = sc.summary;
-              match.isTranslated = true;
-              match.translated = true;
-              if (match.tag) match.tag = match.tag.replace(/انگلیسی|ترجمه سریع/g, 'ترجمه AI');
+
+            if (match) {
+              if (match.isRead) sc.isRead = true;
+              if (match.id && bmSet.has(match.id) && !bmSet.has(sc.id)) {
+                bmSet.add(sc.id);
+              }
+              if (showOrigSet && match.id && showOrigSet.has(match.id) && !showOrigSet.has(sc.id)) {
+                showOrigSet.add(sc.id);
+              }
+              // Keep existing richer Persian translation if snapshot lacks one
+              if (!sc.isTranslated && match.isTranslated && hasPersianChars(match.title)) {
+                sc.originalTitle = sc.originalTitle || sc.title;
+                sc.originalSummary = sc.originalSummary || sc.summary;
+                sc.title = match.title;
+                if (match.summary) sc.summary = match.summary;
+                sc.isTranslated = true;
+                sc.translated = true;
+                sc.tag = match.tag || sc.tag;
+              }
             }
           });
 
+          // Retain bookmarked local items always; prune stale non-bookmarked Google News stubs missing from fresh snapshot
+          const retainedLocal = (state.items || []).filter(it => {
+            if (!it) return false;
+            if (it.id && bmSet.has(it.id)) return true;
+            const isGnews = (typeof isGoogleNewsUrl === 'function') && isGoogleNewsUrl(it.sourceUrl || it.link);
+            if (isGnews) {
+              const inSnap =
+                (it.id && snapKeys.has('id:' + String(it.id).trim())) ||
+                ((typeof getItemCanonicalUrls === 'function') && getItemCanonicalUrls(it).some(u => snapKeys.has('url:' + u))) ||
+                snapKeys.has('t:' + normalizeDedupKey(it.originalTitle || it.title));
+              if (!inSnap) return false;
+            }
+            return true;
+          });
+
           const preCount = (state.items || []).length;
-          const merged = deduplicateItems([...(state.items || []), ...normalized]);
+          const merged = deduplicateItems([...normalized, ...retainedLocal]);
           state.items = merged;
           const addedCount = Math.max(0, merged.length - preCount);
           const translatedReadyCount = normalized.filter(it => it.isTranslated || !isCardUntranslatedEnglish(it)).length;
-          const untranslated = normalized.filter(it => !it.translated && isCardUntranslatedEnglish(it));
+          const untranslatedCount = normalized.filter(it => !it.translated && isCardUntranslatedEnglish(it)).length;
 
           if (typeof persistItems === 'function') persistItems();
           else safeSetStorage(STORAGE_KEY_ITEMS, state.items);
@@ -19909,34 +20009,32 @@ ${JSON.stringify(compactPayload)}`;
 
           return {
             usedSnapshot: true,
+            refreshedOnServer,
             total: normalized.length,
             addedCount,
             translatedReadyCount,
-            untranslated,
-            untranslatedCount: untranslated.length,
+            untranslatedCount,
             ageMs,
             ageLabel: formatSnapshotAgeFa(ageMs)
           };
         } catch {
           clearTimeout(timer);
-          return { usedSnapshot: false, reason: 'error' };
+          return { usedSnapshot: false, reason: 'error', refreshedOnServer };
         }
       }
 
       window.tryApplyServerFeedSnapshot = tryApplyServerFeedSnapshot;
 
       async function refreshAllLiveFeeds(opts = {}) {
-        if (isRefreshingFeeds) return;
+        if (isRefreshingFeeds) return { succeededFeeds: 0, skipped: true };
         isRefreshingFeeds = true;
 
-        setSearchRefreshStatus(true, 'در حال بروزرسانی اخبار و ترجمه');
-        manualRefreshBtn.disabled = true;
-        manualRefreshIcon.classList.add('animate-spin');
+        setSearchRefreshStatus(true, 'در حال دریافت آخرین اخبار از سرور');
+        if (manualRefreshBtn) manualRefreshBtn.disabled = true;
+        if (manualRefreshIcon) manualRefreshIcon.classList.add('animate-spin');
 
         const updateBtn = document.getElementById('updateAllFeedsBtn');
         const updateDot = document.getElementById('updateAllFeedsDot');
-        const updateIcon = document.getElementById('updateAllFeedsIcon');
-        const updateBtnText = document.getElementById('updateAllFeedsBtnText');
         const progressWrap = document.getElementById('updateAllProgressWrap');
         const progressBar = document.getElementById('updateAllProgressBar');
         const progressText = document.getElementById('updateAllProgressText');
@@ -19968,607 +20066,72 @@ ${JSON.stringify(compactPayload)}`;
         }
         if (updateDot) updateDot.classList.remove('hidden');
         if (progressWrap) progressWrap.classList.remove('hidden');
-        if (progressBar) progressBar.style.width = '6%';
+        if (progressBar) progressBar.style.width = '18%';
         const activeBuiltinFeeds = (typeof getActiveBuiltinFeeds === 'function') ? getActiveBuiltinFeeds() : BUILTIN_LIVE_FEEDS;
         activeBuiltinFeeds.forEach(f => setSourcePillStatus(f.key, 'loading'));
 
-        const shouldTranslate = rssAutoTranslateToggle.checked;
-        const geminiKey = String(safeGetStorage(STORAGE_KEY_GEMINI_KEY, '') || '').trim();
-        const useGemini = shouldTranslate && ((typeof getMyFeedWorkerConfig === 'function' && (() => { const _w = getMyFeedWorkerConfig(); return _w.mode === 'worker' && Boolean(_w.url); })()) || geminiKey.length > 8);
-        const existingKeys = buildExistingKeySet();
-
-        const preSyncIds = new Set((state.items || []).filter(it => it && it.id).map(it => String(it.id)));
-        const getSurvivingNewItems = () => (state.items || []).filter(
-          it => it && it.id && !preSyncIds.has(String(it.id)) && !isLowQualityStubItem(it)
-        );
-        const computeSyncCounts = (freshGeminiCount = 0) => {
-          const surviving = getSurvivingNewItems();
-          const addedFromFeed = surviving.length;
-          const readyCount = surviving.filter(it => !isCardUntranslatedEnglish(it)).length;
-          const freshTr = Math.max(0, Math.min(readyCount, Number(freshGeminiCount) || 0));
-          const alreadyCached = Math.max(0, readyCount - freshTr);
-          return { addedFromFeed, freshTr, alreadyCached };
-        };
-
-        // Fast snapshot-first load: skip 17-RSS + 23-X fan-out when server snapshot is fresh
-        const _snapResult = await tryApplyServerFeedSnapshot({
-          timeoutMs: SNAPSHOT_FETCH_TIMEOUT_MS,
-          maxAgeMs: SNAPSHOT_MAX_AGE_MS,
-          force: Boolean(opts && opts.forceLive)
-        });
-        if (_snapResult && _snapResult.usedSnapshot) {
-          activeBuiltinFeeds.forEach(f => setSourcePillStatus(f.key, 'ok'));
-          window._lastRefreshSucceededFeeds = _snapResult.total > 0 ? 1 : 0;
-          if (progressBar) progressBar.style.width = '100%';
-          if (progressText) {
-            progressText.textContent = `بارگذاری سریع از سرور: ${toPersianDigits(_snapResult.total)} خبر (${_snapResult.ageLabel})`;
-          }
-          if (statsText) {
-            statsText.textContent = `${toPersianDigits(_snapResult.addedCount)} جدید | ${toPersianDigits(_snapResult.translatedReadyCount)} ترجمه آماده`;
-          }
-          setLiveStatus(
-            _snapResult.untranslatedCount > 0
-              ? `${toPersianDigits(_snapResult.untranslatedCount)} خبر نیازمند ترجمه...`
-              : `اسنپ‌شات سرور (${_snapResult.ageLabel})`,
-            'ok'
-          );
-          if (_snapResult.untranslatedCount > 0 && shouldTranslate && useGemini && typeof translatePendingCards === 'function') {
-            translatePendingCards(_snapResult.untranslated).catch(() => {});
-          }
-          isRefreshingFeeds = false;
-          setSearchRefreshStatus(false);
-          if (updateBtn) {
-            updateBtn.disabled = false;
-            updateBtn.classList.remove('is-updating');
-          }
-          if (updateDot) updateDot.classList.add('hidden');
-          manualRefreshBtn.disabled = false;
-          manualRefreshIcon.classList.remove('animate-spin');
-          return { succeededFeeds: _snapResult.total > 0 ? 1 : 0, usedSnapshot: true };
-        }
-
-        let succeededFeeds = 0;
-        window._lastRefreshSucceededFeeds = 0;
-        let sharedAdded = 0;
-        let localCacheHits = 0;
-        let earlyKvHits = 0;
-        let earlyGemTr = 0;
-        let _earlyViewportTrStarted = false;
-        let earlyTrPromise = null;
-        const _streamQueue = [];
-        const _streamQueuedIds = new Set();
-        let _streamActiveWorkers = 0;
-        let _streamStop = false;
-        let _streamConsecFails = 0;
-        let _streamLastBatchWas429 = false;
-        let _streamLastErr = '';
-        let _streamLastErrFriendly = '';
-        let _streamLastErrShort = '';
-        let _streamInFlightBatch = 0;
-        let _streamPendingResolvers = [];
-
-        const finishStreamIfIdle = () => {
-          if (_streamActiveWorkers === 0 && (_streamQueue.length === 0 || _streamStop)) {
-            const list = _streamPendingResolvers.splice(0);
-            list.forEach(fn => fn());
-          }
-        };
-
-        const runStreamWorker = async () => {
-          _streamActiveWorkers++;
-          try {
-            while (!_streamStop && _streamQueue.length > 0) {
-              const chunk = _streamQueue.splice(0, 5);
-              if (chunk.length === 0) break;
-              try {
-                if (typeof hydrateTranslationsFromWorkerCache === 'function') {
-                  earlyKvHits += Number(await hydrateTranslationsFromWorkerCache(chunk)) || 0;
-                }
-                const needTr = chunk.filter(c => c && isCardUntranslatedEnglish(c));
-                if (needTr.length === 0) {
-                  updateProgressUi(
-                    `دریافت اخبار ${toPersianDigits(doneNewsFeeds)}/${toPersianDigits(totalFeeds)} • توییتر ${toPersianDigits(doneTwitter)}/${toPersianDigits(totalTwitter)}`,
-                    10 + (doneNewsFeeds / Math.max(1, totalFeeds)) * 45 + (doneTwitter / Math.max(1, totalTwitter)) * 40
-                  );
-                  continue;
-                }
-                _streamInFlightBatch = needTr.length;
-                updateProgressUi(
-                  `دریافت اخبار ${toPersianDigits(doneNewsFeeds)}/${toPersianDigits(totalFeeds)} • توییتر ${toPersianDigits(doneTwitter)}/${toPersianDigits(totalTwitter)}`,
-                  10 + (doneNewsFeeds / Math.max(1, totalFeeds)) * 45 + (doneTwitter / Math.max(1, totalTwitter)) * 40
-                );
-                let trRes = null;
-                let batchHit429 = false;
-                let lastBatchErr = null;
-                const retryDelays = [2500, 5000];
-                for (let attempt = 0; attempt <= retryDelays.length; attempt++) {
-                  try {
-                    trRes = await callGeminiBatchTranslate(geminiKey, needTr);
-                    lastBatchErr = null;
-                    break;
-                  } catch (aErr) {
-                    lastBatchErr = aErr;
-                    const aMsg = String((aErr && aErr.message) || '');
-                    const aStatus = Number((aErr && aErr.status) || 0);
-                    const aAuth = aStatus === 401 || aStatus === 403 || /\b(401|403)\b|unauthorized|forbidden|توکن|رمز دسترسی/i.test(aMsg);
-                    const a429 = aStatus === 429 || /429|quota|rate/i.test(aMsg);
-                    if (a429) batchHit429 = true;
-                    if (aAuth || attempt >= retryDelays.length || _streamStop) break;
-                    await new Promise(r => setTimeout(r, retryDelays[attempt]));
-                  }
-                }
-                if (lastBatchErr) {
-                  if (batchHit429) lastBatchErr._mfWas429 = true;
-                  throw lastBatchErr;
-                }
-                _streamLastBatchWas429 = batchHit429;
-                if (!trRes || !Array.isArray(trRes.rows)) {
-                  throw new Error('پاسخ نامعتبر از سرویس ترجمه');
-                }
-                _streamConsecFails = 0;
-                let updatedHere = 0;
-                trRes.rows.forEach((row, rIdx) => {
-                  if (!row || !row.title) return;
-                  const idx = (row.id !== undefined && /^\d+$/.test(String(row.id))) ? Number(row.id) : rIdx;
-                  const origCard = needTr[idx];
-                  if (!origCard) return;
-                  const liveCard = (state.items || []).find(it => it && it.id === origCard.id) || origCard;
-                  const nextTitle = String(row.title || '').trim();
-                  if (!nextTitle || nextTitle.length < 3) return;
-                  if (!liveCard.originalTitle) liveCard.originalTitle = liveCard.title;
-                  if (!liveCard.originalSummary) liveCard.originalSummary = liveCard.summary;
-                  liveCard.title = nextTitle;
-                  if (row.summary && String(row.summary).trim()) {
-                    liveCard.summary = String(row.summary).trim();
-                  }
-                  if (row.tag && String(row.tag).trim()) {
-                    liveCard.tag = String(row.tag).trim();
-                  } else if (typeof hasPersianChars === 'function' && hasPersianChars(nextTitle) && /انگلیسی|ترجمه سریع/.test(String(liveCard.tag || ''))) {
-                    liveCard.tag = String(liveCard.tag || '').replace(/•\s*(?:انگلیسی|ترجمه سریع)/g, '• ترجمه AI').replace(/(?:انگلیسی|ترجمه سریع)/g, 'ترجمه AI');
-                  }
-                  if (row.sentiment && ['bullish', 'bearish', 'important', 'neutral'].includes(String(row.sentiment).toLowerCase())) {
-                    liveCard.sentiment = String(row.sentiment).toLowerCase();
-                  }
-                  liveCard.isTranslated = true;
-                  if (typeof saveCardToLocalTranslationCache === 'function') {
-                    saveCardToLocalTranslationCache(liveCard);
-                  }
-                  updatedHere++;
-                });
-                _streamInFlightBatch = 0;
-                if (updatedHere > 0) {
-                  earlyGemTr += updatedHere;
-                  persistItems();
-                  renderAll();
-                  updateProgressUi(
-                    `دریافت اخبار ${toPersianDigits(doneNewsFeeds)}/${toPersianDigits(totalFeeds)} • توییتر ${toPersianDigits(doneTwitter)}/${toPersianDigits(totalTwitter)}`,
-                    10 + (doneNewsFeeds / Math.max(1, totalFeeds)) * 45 + (doneTwitter / Math.max(1, totalTwitter)) * 40
-                  );
-                }
-              } catch (sErr) {
-                const sMsg = String((sErr && sErr.message) || 'خطای ترجمه');
-                const sStatus = Number((sErr && sErr.status) || 0);
-                _streamLastErr = sMsg;
-                _streamConsecFails++;
-                const isAuth = sStatus === 401 || sStatus === 403 || /\b(401|403)\b|unauthorized|forbidden|توکن|رمز دسترسی/i.test(sMsg);
-                const is429 = sStatus === 429 || Boolean(sErr && sErr._mfWas429) || /429|quota|rate/i.test(sMsg);
-                const isTimeout = /timeout|abort/i.test(sMsg);
-                const isNet = /failed to fetch|network|connection|offline|dns/i.test(sMsg);
-                _streamLastBatchWas429 = is429;
-                const reasonFa = isAuth
-                  ? `خطای احراز هویت سرور ترجمه (HTTP ${sStatus || 401})`
-                  : is429
-                    ? 'محدودیت نرخ جمنای (429)'
-                    : isTimeout
-                      ? 'زمان انتظار به پایان رسید'
-                      : isNet
-                        ? 'اختلال شبکه'
-                        : formatFriendlyErrorFa(sMsg).slice(0, 65);
-                if (isAuth || _streamConsecFails >= 5) {
-                  _streamStop = true;
-                  _streamQueue.length = 0;
-                  if (is429) _geminiBackoffUntil = Date.now() + 45000;
-                  const friendly = isAuth
-                    ? `${reasonFa} — رمز دسترسی را بررسی کنید.`
-                    : `ترجمه متوقف شد (${toPersianDigits(_streamConsecFails)} خطای متوالی): ${reasonFa}`;
-                  _streamInFlightBatch = 0;
-                  _streamLastErrFriendly = friendly;
-                  _streamLastErrShort = isAuth ? 'خطای دسترسی' : (is429 ? 'محدودیت نرخ (429)' : 'خطای ترجمه');
-                  setLiveStatus(friendly, 'err');
-                  if (statsText) statsText.textContent = _streamLastErrShort;
-                  const stEl = document.getElementById('geminiTestStatus');
-                  if (stEl) {
-                    stEl.textContent = friendly;
-                    stEl.className = 'text-[10.5px] font-bold text-rose-400 mt-1 leading-snug';
-                  }
-                  break;
-                }
-              }
-              if (!_streamStop && _streamQueue.length > 0) {
-                await new Promise(r => setTimeout(r, _streamLastBatchWas429 ? 2500 : 1200));
-                _streamLastBatchWas429 = false;
-              }
-            }
-          } finally {
-            _streamInFlightBatch = 0;
-            _streamActiveWorkers = Math.max(0, _streamActiveWorkers - 1);
-            finishStreamIfIdle();
-          }
-        };
-
-        const enqueueForStreamTranslate = (cards) => {
-          if (!useGemini || _streamStop || !Array.isArray(cards) || cards.length === 0) return;
-          if (Date.now() < _geminiBackoffUntil) return;
-          cards.forEach(c => {
-            if (!c || !c.id || _streamQueuedIds.has(String(c.id))) return;
-            if (!isCardUntranslatedEnglish(c)) return;
-            _streamQueuedIds.add(String(c.id));
-            _streamQueue.push(c);
-          });
-          while (_streamActiveWorkers < 1 && _streamQueue.length > 0 && !_streamStop) {
-            runStreamWorker();
-          }
-        };
-        let translatedCount = 0;
-        let startedBgTranslation = false;
-        let doneNewsFeeds = 0;
-        let doneTwitter = 0;
-        const newCards = [];
-        const createdEntries = [];
-        const totalFeeds = activeBuiltinFeeds.length;
-        const totalTwitter = TWITTER_ANALYSTS_23.length;
-
-        const formatSyncStatsLabel = (addedCount, freshTrCount, cachedCount = 0) => {
-          if (cachedCount > 0) {
-            return `${toPersianDigits(addedCount)} دریافتی | ${toPersianDigits(freshTrCount)} ترجمه جدید (${toPersianDigits(cachedCount)} از کش)`;
-          }
-          return `${toPersianDigits(addedCount)} دریافتی | ${toPersianDigits(freshTrCount)} ترجمه جدید`;
-        };
-
-        const updateProgressUi = (label, pct) => {
-          if (progressBar) progressBar.style.width = `${Math.min(100, Math.max(6, Math.round(pct)))}%`;
-          if (progressText) progressText.textContent = label;
-          if (_streamStop && _streamLastErrFriendly) {
-            setLiveStatus(_streamLastErrFriendly, 'err');
-            if (statsText) statsText.textContent = _streamLastErrShort || 'خطای ترجمه';
-            setSearchRefreshStatus(true, 'خطا در ترجمه اخبار');
-            return;
-          }
-          if (statsText) {
-            const c = computeSyncCounts(earlyGemTr + translatedCount);
-            statsText.textContent = formatSyncStatsLabel(c.addedFromFeed, c.freshTr, c.alreadyCached);
-          }
-          if (_streamInFlightBatch > 0) {
-            const queueHint = _streamQueue.length > 0 ? ` (صف: ${toPersianDigits(_streamQueue.length)})` : '';
-            setLiveStatus(`در حال ترجمه ${toPersianDigits(_streamInFlightBatch)} خبر...${queueHint}`, 'info');
-          } else if (_streamQueue.length > 0) {
-            setLiveStatus(`صف ترجمه: ${toPersianDigits(_streamQueue.length)} خبر`, 'info');
-          } else {
-            setLiveStatus('');
-          }
-          setSearchRefreshStatus(true, 'در حال بروزرسانی اخبار و ترجمه');
-        };
-
         try {
-          const ptrBaseTs = Date.now();
-          let seqId = 0;
-
-          // 1) Shared feeds + Watchlist in parallel (non-blocking)
-          const sharedPromise = Promise.allSettled([
-            fetchSupabasePosts(),
-            fetchSharedNewsJson(),
-            fetchCryptoWatchlist(true)
-          ]).then(res => {
-            const sbAdded = (res[0] && res[0].status === 'fulfilled') ? Number(res[0].value || 0) : 0;
-            const jsonAdded = (res[1] && res[1].status === 'fulfilled') ? Number(res[1].value || 0) : 0;
-            sharedAdded = sbAdded + jsonAdded;
-            if (sharedAdded > 0) succeededFeeds++;
-          });
-
-          // 2) ALL News RSS Feeds in PARALLEL with Progressive Render!
-          const newsPromise = Promise.allSettled(
-            activeBuiltinFeeds.map(async (feed) => {
-              try {
-                const data = await fetchRssFeedData(feed.url, feed.fallbackUrl || '', feed.extraUrls || []);
-                if (data && Array.isArray(data.items) && data.items.length > 0) {
-                  succeededFeeds++;
-                  setSourcePillStatus(feed.key, 'ok');
-                  const feedAvatar = sanitizeImageUrl((data.feed && data.feed.image) || '');
-                  const feedCards = [];
-
-                  data.items.slice(0, 15).forEach(entry => {
-                    const rawTitle = cleanRssTitle(entry.title || '', feed.label);
-                    const link = String(entry.link || '').trim();
-                    if (!rawTitle) return;
-                    if (feed.skipPinned && detectPinnedMarker(rawTitle)) return;
-                    const canonUrl = canonicalizeUrl(link);
-                    const urlKey = canonUrl ? 'url:' + canonUrl : '';
-                    const titleKey = 't:' + normalizeDedupKey(rawTitle);
-                    const _dupUrl = Boolean(urlKey && existingKeys.has(urlKey));
-                    const _dupTitle = Boolean(titleKey !== 't:' && existingKeys.has(titleKey));
-                    const _allowGnUpgrade = !_dupUrl && _dupTitle && canUpgradeGoogleNewsMatch(rawTitle, link);
-                    if ((_dupUrl || _dupTitle) && !_allowGnUpgrade) {
-                      return;
-                    }
-                    if (urlKey) existingKeys.add(urlKey);
-                    existingKeys.add(titleKey);
-
-                    const cleanDesc = cleanRssDescription(entry.description || entry.content || '', rawTitle);
-                    const rawSummary = cleanDesc.length > 220 ? cleanDesc.slice(0, 217) + '...' : (cleanDesc || 'برای مطالعه جزئیات کامل، لینک منبع اصلی را باز کنید.');
-                    const pubIso = parseSafeDateIso(entry.pubDate);
-                    const pubDate = formatFullPersianDateTime(pubIso) || 'لحظاتی پیش';
-                    const prefixTag = feed.defaultTopic || detectSubTopicTag(feed.category, `${rawTitle} ${cleanDesc}`, feed.label);
-                    const cardId = 'ptr-' + ptrBaseTs + '-' + (seqId++);
-
-                    const card = {
-                      id: cardId,
-                      category: feed.category,
-                      tag: `${prefixTag} • ${(typeof hasPersianChars === 'function' && hasPersianChars(rawTitle) && !isMostlyEnglishText(rawTitle)) ? 'فارسی' : 'انگلیسی'}`,
-                      sentiment: 'important',
-                      source: feed.label,
-                      time: pubDate,
-                      publishedAt: pubIso,
-                      isPinned: detectPinnedMarker(rawTitle),
-                      title: rawTitle,
-                      summary: rawSummary,
-                      analysis: '',
-                      keyPoints: [],
-                      originalTitle: '',
-                      originalSummary: '',
-                      image: extractRssImage(entry),
-                      contentHtml: (entry.content && String(entry.content).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().length >= 180) ? String(entry.content).slice(0, 25000) : '',
-                      sourceAvatar: feedAvatar || '',
-                      sourceUrl: sanitizeWebUrl(link),
-                      link,
-                      isCustom: true
-                    };
-                    feedCards.push(card);
-                    newCards.push(card);
-                    createdEntries.push({ card, sourceLabel: feed.label, rawTitle, rawSummary, cleanDesc, prefixTag });
-                  });
-
-                  // Progressive Render: show this source's new articles IMMEDIATELY
-                  if (feedCards.length > 0) {
-                    const beforeLocalTr = feedCards.filter(c => c && c.isTranslated).length;
-                    if (typeof applyLocalTranslationCache === 'function') {
-                      applyLocalTranslationCache(feedCards);
-                    }
-                    const afterLocalTr = feedCards.filter(c => c && c.isTranslated).length;
-                    if (afterLocalTr > beforeLocalTr) localCacheHits += (afterLocalTr - beforeLocalTr);
-
-                    feedCards.slice().reverse().forEach(c => state.items.unshift(c));
-                    state.items = deduplicateItems(state.items);
-                    persistItems();
-                    renderAll();
-
-                    // TRUE parallel streaming translation: enqueue EVERY feed's new cards immediately
-                    if (useGemini && feedCards.length > 0) {
-                      _earlyViewportTrStarted = true;
-                      enqueueForStreamTranslate(feedCards);
-                    }
-                  }
-                } else {
-                  setSourcePillStatus(feed.key, 'warn');
-                }
-              } catch (feedErr) {
-                setSourcePillStatus(feed.key, 'warn');
-              } finally {
-                doneNewsFeeds++;
-                const pct = 10 + (doneNewsFeeds / Math.max(1, totalFeeds)) * 45 + (doneTwitter / Math.max(1, totalTwitter)) * 40;
-                updateProgressUi(`دریافت اخبار ${toPersianDigits(doneNewsFeeds)}/${toPersianDigits(totalFeeds)} • توییتر ${toPersianDigits(doneTwitter)}/${toPersianDigits(totalTwitter)}`, pct);
-              }
-            })
-          );
-
-          // 3) ALL 23 Twitter analysts in parallel batches of 5 (concurrently with news!)
-          const twitterPromise = fetchAllTwitterAnalysts({
-            silent: true,
-            onBatchCards: (twCardsBatch) => {
-              enqueueForStreamTranslate(twCardsBatch);
-            },
-            onProgress: (_label, done, tot) => {
-              doneTwitter = done;
-              const pct = 10 + (doneNewsFeeds / Math.max(1, totalFeeds)) * 45 + (done / Math.max(1, tot)) * 40;
-              updateProgressUi(`دریافت اخبار ${toPersianDigits(doneNewsFeeds)}/${toPersianDigits(totalFeeds)} • توییتر ${toPersianDigits(done)}/${toPersianDigits(tot)}`, pct);
+          const _snapResult = await tryApplyServerFeedSnapshot({
+            timeoutMs: SNAPSHOT_FETCH_TIMEOUT_MS,
+            force: Boolean(opts && opts.forceLive),
+            onStatus: (msg) => {
+              setSearchRefreshStatus(true, msg);
+              if (progressText) progressText.textContent = msg;
+              setLiveStatus(msg, 'info');
             }
           });
 
-          // 3b) Public Telegram channels (Social Media) in parallel (non-blocking)
-          const socialPromise = fetchTelegramSocialPosts().catch(() => ({ added: 0, addedCards: [] }));
-
-          const settledAll = await Promise.allSettled([sharedPromise, newsPromise, twitterPromise, socialPromise]);
-          const twOutcomeResult = (settledAll[2] && settledAll[2].status === 'fulfilled') ? settledAll[2].value : { added: 0, failed: 0, addedEntries: [] };
-          const socialOutcomeResult = (settledAll[3] && settledAll[3].status === 'fulfilled') ? settledAll[3].value : { added: 0, addedCards: [] };
-          if (socialOutcomeResult && socialOutcomeResult.added > 0) {
-            sharedAdded += socialOutcomeResult.added;
-            succeededFeeds++;
-          }
-          if (twOutcomeResult && twOutcomeResult.added > 0) {
-            sharedAdded += twOutcomeResult.added;
-            succeededFeeds++;
-          }
-
-          // Clear the top refresh banner promptly once initial feed fetch completes
-          // so it does not spin while background translations run independently.
-          setSearchRefreshStatus(false);
-
-          const totalAdded = getSurvivingNewItems().length;
-          if (totalAdded > 0) {
-            showToast(`${toPersianDigits(totalAdded)} خبر جدید اضافه شد`, 'success');
-          } else if (succeededFeeds > 0) {
-            showToast('اخبار شما به‌روز است', 'info');
-          } else {
-            showToast('اتصال به فیدهای زنده ممکن نشد؛ بعداً تلاش کنید', 'error');
-          }
-
-          // 4) Non-blocking background KV hydrate + BATCH Gemini translation with live UI sync
-          if (useGemini) {
-            startedBgTranslation = true;
-            const trBtn = document.getElementById('updateAllTranslationsBtn');
-            const trDot = document.getElementById('updateAllTranslationsDot');
-            const twCards = (twOutcomeResult && Array.isArray(twOutcomeResult.addedEntries))
-              ? twOutcomeResult.addedEntries.map(e => e.card)
-              : [];
-            const visibleNowIds = new Set(
-              Array.from(document.querySelectorAll('#feedContainer article[data-card-id]'))
-                .map(el => el.getAttribute('data-card-id'))
-            );
-            const seenTr = new Set();
-            const freshAndCachedUntranslated = [
-              ...newCards,
-              ...twCards,
-              ...((socialOutcomeResult && Array.isArray(socialOutcomeResult.addedCards)) ? socialOutcomeResult.addedCards : []),
-              ...state.items.filter(it => isCardUntranslatedEnglish(it))
-            ].filter(it => {
-              if (!it || !it.id || seenTr.has(it.id) || isLowQualityStubItem(it)) return false;
-              seenTr.add(it.id);
-              return true;
-            }).sort((a, b) => {
-              const va = visibleNowIds.has(a.id) ? 0 : 1;
-              const vb = visibleNowIds.has(b.id) ? 0 : 1;
-              if (va !== vb) return va - vb;
-              const ta = a.category === state.activeTab ? 0 : 1;
-              const tb = b.category === state.activeTab ? 0 : 1;
-              if (ta !== tb) return ta - tb;
-              return getItemSortTimestamp(b, 0) - getItemSortTimestamp(a, 0);
-            });
-            const feedOkCount = succeededFeeds;
-
-            setTranslatingIndicator(true);
-            if (progressWrap) progressWrap.classList.remove('hidden');
-            if (progressBar) progressBar.style.width = '2%';
-            if (progressText) progressText.textContent = 'در حال بررسی کش ترجمه‌ها...';
+          if (_snapResult && _snapResult.usedSnapshot) {
+            activeBuiltinFeeds.forEach(f => setSourcePillStatus(f.key, 'ok'));
+            window._lastRefreshSucceededFeeds = _snapResult.total > 0 ? 1 : 0;
+            if (progressBar) progressBar.style.width = '100%';
+            if (progressText) {
+              progressText.textContent = _snapResult.refreshedOnServer
+                ? `اسنپ‌شات سرور بروز شد: ${toPersianDigits(_snapResult.total)} خبر (${_snapResult.ageLabel})`
+                : `دریافت از سرور: ${toPersianDigits(_snapResult.total)} خبر (${_snapResult.ageLabel})`;
+            }
             if (statsText) {
-              const initC = computeSyncCounts(earlyGemTr);
-              statsText.textContent = formatSyncStatsLabel(initC.addedFromFeed, initC.freshTr, initC.alreadyCached);
+              statsText.textContent = `${toPersianDigits(_snapResult.addedCount)} جدید | ${toPersianDigits(_snapResult.translatedReadyCount)} ترجمه آماده`;
             }
-
-            (async () => {
-              let kvHits = 0;
-              let gemTranslated = 0;
-              let attemptedCount = 0;
-              let trErrMsg = '';
-              try {
-                if (earlyTrPromise) {
-                  await earlyTrPromise;
-                }
-                kvHits = Number(await hydrateTranslationsFromWorkerCache(freshAndCachedUntranslated)) || 0;
-                const midC = computeSyncCounts(earlyGemTr);
-                translatedCount = midC.freshTr;
-                if (statsText) statsText.textContent = formatSyncStatsLabel(midC.addedFromFeed, midC.freshTr, midC.alreadyCached);
-
-                // Re-read fresh state.items and prioritize visible active-tab cards first
-                const curVisibleIds = new Set(
-                  Array.from(document.querySelectorAll('#feedContainer article.glass-surface[data-card-id]'))
-                    .map(el => el.getAttribute('data-card-id'))
-                );
-                const remaining = (state.items || [])
-                  .filter(it => !isLowQualityStubItem(it) && isCardUntranslatedEnglish(it))
-                  .sort((a, b) => {
-                    const va = curVisibleIds.has(String(a.id)) ? 0 : 1;
-                    const vb = curVisibleIds.has(String(b.id)) ? 0 : 1;
-                    if (va !== vb) return va - vb;
-                    const ta = a.category === state.activeTab ? 0 : 1;
-                    const tb = b.category === state.activeTab ? 0 : 1;
-                    if (ta !== tb) return ta - tb;
-                    return getItemSortTimestamp(b, 0) - getItemSortTimestamp(a, 0);
-                  });
-                const batchTarget = remaining.length;
-
-                let trAnim = null;
-                if (remaining.length > 0) {
-                  trAnim = createSmoothTrProgress({
-                    progressBar,
-                    progressText,
-                    statsText,
-                    newCount: midC.addedFromFeed,
-                    kvHits: earlyGemTr,
-                    batchTotal: batchTarget,
-                    statsFormatter: (trNow) => {
-                      const liveC = computeSyncCounts(trNow);
-                      return formatSyncStatsLabel(liveC.addedFromFeed, liveC.freshTr, liveC.alreadyCached);
-                    }
-                  });
-
-                  const res = await batchTranslateCards(remaining, {
-                    batchSize: 3,
-                    maxItems: Infinity,
-                    concurrency: 3,
-                    silentErrors: true,
-                    priorityQueueIfBusy: true,
-                    onProgress: (p) => {
-                      if (trAnim) trAnim.update(p.completed, p.translated);
-                    }
-                  });
-                  if (res && res.busy) {
-                    if (statsText) {
-                      const qC = computeSyncCounts(earlyGemTr);
-                      statsText.textContent = formatSyncStatsLabel(qC.addedFromFeed, qC.freshTr, qC.alreadyCached);
-                    }
-                    if (progressBar) progressBar.style.width = '55%';
-                    if (progressText) progressText.textContent = res.queued
-                      ? 'صف ترجمه اخبار تازه در پس‌زمینه در حال اجراست...'
-                      : 'ترجمه در پس‌زمینه هم‌اکنون فعال است...';
-                    return;
-                  }
-                  gemTranslated = (res && res.translated) || 0;
-                  attemptedCount = (res && typeof res.attempted === 'number') ? res.attempted : 0;
-                  trErrMsg = (res && res.error) ? String(res.error).trim() : '';
-                }
-
-                const { addedFromFeed, freshTr, alreadyCached } = computeSyncCounts(earlyGemTr + gemTranslated);
-                const totalDone = freshTr + alreadyCached;
-                const failedCount = Math.max(0, attemptedCount - gemTranslated);
-                translatedCount = freshTr;
-                const finalStatsStr = formatSyncStatsLabel(addedFromFeed, freshTr, alreadyCached);
-                let finalLabel = `بروزرسانی کامل شد (${toPersianDigits(feedOkCount)} منبع موفق)`;
-                if (freshTr > 0 && failedCount > 0) {
-                  finalLabel = `${toPersianDigits(freshTr)} ترجمه جدید (${toPersianDigits(failedCount)} ناموفق)`;
-                } else if (freshTr > 0) {
-                  finalLabel = `بروزرسانی و ترجمه کامل شد (${toPersianDigits(freshTr)} جدید)`;
-                } else if (alreadyCached > 0 && failedCount === 0) {
-                  finalLabel = `همه اخبار آماده است (${toPersianDigits(alreadyCached)} از کش)`;
-                } else if (failedCount > 0 || trErrMsg) {
-                  finalLabel = failedCount > 0
-                    ? `ترجمه انجام نشد (${toPersianDigits(failedCount)} ناموفق)`
-                    : trErrMsg.slice(0, 70);
-                }
-                if (trAnim) {
-                  trAnim.finish({ finalTranslated: freshTr, label: finalLabel, pct: 100, statsLabel: finalStatsStr });
-                } else {
-                  stopSmoothTrProgress();
-                  if (progressBar) progressBar.style.width = '100%';
-                  if (statsText) statsText.textContent = finalStatsStr;
-                  if (progressText) progressText.textContent = finalLabel;
-                }
-              } catch (_trErr) {
-                stopSmoothTrProgress();
-                if (progressText) progressText.textContent = 'خطا در بروزرسانی ترجمه‌ها';
-              } finally {
-                setTranslatingIndicator(false);
-              }
-            })();
+            setLiveStatus(`اسنپ‌شات سرور (${_snapResult.ageLabel})`, 'ok');
+            return { succeededFeeds: _snapResult.total > 0 ? 1 : 0, usedSnapshot: true };
           }
+
+          // Strict server-only mode: do NOT fall back to client-side RSS/X/Telegram/Google News fan-out
+          const reason = (_snapResult && _snapResult.reason) || 'error';
+          activeBuiltinFeeds.forEach(f => setSourcePillStatus(f.key, 'error'));
+          window._lastRefreshSucceededFeeds = 0;
+          const emptyOrErrMsg = reason === 'empty'
+            ? 'اسنپ‌شات سرور هنوز آماده نیست'
+            : (reason === 'no-worker' ? 'آدرس سرور تنظیم نشده است' : 'ارتباط با سرور برقرار نشد');
+          if (progressBar) progressBar.style.width = '100%';
+          if (progressText) progressText.textContent = emptyOrErrMsg;
+          setLiveStatus(emptyOrErrMsg, 'err');
+          if (opts && opts.forceLive && typeof showToast === 'function') {
+            showToast(emptyOrErrMsg, 'error');
+          }
+          return { succeededFeeds: 0, usedSnapshot: false, reason };
         } catch (err) {
-          showToast(`خطا در بروزرسانی فیدها: ${formatFriendlyErrorFa(err)}`, 'error');
+          activeBuiltinFeeds.forEach(f => setSourcePillStatus(f.key, 'error'));
+          window._lastRefreshSucceededFeeds = 0;
+          const msg = `ارتباط با سرور برقرار نشد`;
+          if (progressText) progressText.textContent = msg;
+          setLiveStatus(msg, 'err');
+          if (opts && opts.forceLive && typeof showToast === 'function') {
+            showToast(msg, 'error');
+          }
+          return { succeededFeeds: 0, usedSnapshot: false, reason: 'error' };
         } finally {
           isRefreshingFeeds = false;
-          window._lastRefreshSucceededFeeds = succeededFeeds;
           setSearchRefreshStatus(false);
           if (updateBtn) {
             updateBtn.disabled = false;
             updateBtn.classList.remove('is-updating');
           }
           if (updateDot) updateDot.classList.add('hidden');
-          if (!startedBgTranslation) {
-            if (progressBar) progressBar.style.width = '100%';
-            if (progressText) progressText.textContent = `بروزرسانی کامل شد (${toPersianDigits(succeededFeeds)} منبع موفق)`;
-            if (statsText) { const endC = computeSyncCounts(earlyGemTr + translatedCount); statsText.textContent = formatSyncStatsLabel(endC.addedFromFeed, endC.freshTr, endC.alreadyCached); }
-          }
-          manualRefreshBtn.disabled = false;
-          manualRefreshIcon.classList.remove('animate-spin');
+          if (manualRefreshBtn) manualRefreshBtn.disabled = false;
+          if (manualRefreshIcon) manualRefreshIcon.classList.remove('animate-spin');
         }
-        return { succeededFeeds };
       }
 
       manualRefreshBtn.addEventListener('click', () => {
@@ -20867,36 +20430,15 @@ ${JSON.stringify(compactPayload)}`;
         }
       }
       setTimeout(() => { maybeAutoRefreshFeeds(0); }, _needsSafeLiveRefresh ? 180 : 450);
-      setTimeout(() => {
-        if (typeof runSilentAutoTranslatePass === 'function') runSilentAutoTranslatePass({ resetRounds: true });
-        if (typeof scheduleViewportTranslateScan === 'function') scheduleViewportTranslateScan(150);
-      }, 420);
-      let _mfScrollTrPending = false;
-      window.addEventListener('scroll', () => {
-        if (_mfScrollTrPending) return;
-        _mfScrollTrPending = true;
-        setTimeout(() => {
-          _mfScrollTrPending = false;
-          if (typeof scheduleViewportTranslateScan === 'function') scheduleViewportTranslateScan(260);
-        }, 420);
-      }, { passive: true });
+      // Server-only mode: feeds arrive pre-translated from GET /api/feed-snapshot.
+      // Single-card on-demand translation button remains available via POST /api/translate.
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
           maybeAutoRefreshFeeds(60000);
-          if (typeof runSilentAutoTranslatePass === 'function' && (!rssAutoTranslateToggle || rssAutoTranslateToggle.checked)) {
-            runSilentAutoTranslatePass({ resetRounds: false });
-          } else if (typeof hydrateTranslationsFromWorkerCache === 'function') {
-            hydrateTranslationsFromWorkerCache(state.items);
-          }
         }
       });
       window.addEventListener('online', () => {
         maybeAutoRefreshFeeds(60000);
-        if (typeof runSilentAutoTranslatePass === 'function' && (!rssAutoTranslateToggle || rssAutoTranslateToggle.checked)) {
-          runSilentAutoTranslatePass({ resetRounds: true });
-        } else if (typeof hydrateTranslationsFromWorkerCache === 'function') {
-          hydrateTranslationsFromWorkerCache(state.items);
-        }
       });
       window.addEventListener('pageshow', (ev) => {
         if (ev && ev.persisted) {
@@ -21110,7 +20652,7 @@ ${JSON.stringify(compactPayload)}`;
         getMyFeedWorkerConfig: () => (typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : null),
         buildWorkerHeaders: (tk) => (typeof buildWorkerHeaders === 'function' ? buildWorkerHeaders(tk) : { 'Content-Type': 'application/json' }),
       };
-      setTimeout(() => { positionTabActivePill(); scheduleAutoBatchTranslateCache(); }, 350);
+      setTimeout(() => { positionTabActivePill(); }, 350);
     })();
   </script>
 
