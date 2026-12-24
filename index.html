@@ -190,7 +190,7 @@
   <meta id="themeColorMeta" name="theme-color" content="#f7f2e9" />
   <link rel="apple-touch-icon" href="icon.jpg" />
   <link rel="icon" type="image/jpeg" href="icon.jpg" />
-  <title>index</title>
+  <title>myFeed</title>
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -655,6 +655,108 @@
       background: rgba(255, 255, 255, 0.82);
       border: 1px solid rgba(15, 23, 42, 0.08);
     }
+    html[data-theme="light"] .briefing-metric .text-slate-100 { color: #0f172a !important; }
+    html[data-theme="light"] .briefing-metric .text-emerald-300 { color: #047857 !important; }
+    .briefing-glass-divider {
+      height: 1px;
+      width: 100%;
+      margin: 9px 0 8px;
+      border: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+    }
+    html[data-theme="light"] .briefing-glass-divider {
+      background: linear-gradient(90deg, transparent, rgba(15, 23, 42, 0.09), transparent);
+    }
+    .briefing-card .border-t {
+      border-top-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    html[data-theme="light"] .briefing-card .border-t {
+      border-top-color: rgba(15, 23, 42, 0.06) !important;
+    }
+    .briefing-release-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      line-height: 1;
+      font-weight: 700;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+    .briefing-release-title {
+      color: #e2e8f0;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    html[data-theme="light"] .briefing-release-title {
+      color: #1e293b;
+    }
+    .briefing-release-time {
+      display: inline-flex;
+      align-items: center;
+      height: 18px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      flex-shrink: 0;
+      direction: ltr;
+    }
+    html[data-theme="light"] .briefing-release-time {
+      color: #047857;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(4, 120, 87, 0.18);
+    }
+    #briefingMarketTickersStrip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 1px;
+    }
+    #briefingMarketTickersStrip::-webkit-scrollbar {
+      display: none;
+    }
+    @media (min-width: 640px) {
+      #briefingMarketTickersStrip {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        gap: 6px;
+      }
+    }
+    .briefing-ticker-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3.5px;
+      padding: 3px 7.5px;
+      border-radius: 999px;
+      font-size: 9.8px;
+      line-height: 1.2;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums;
+    }
+    .briefing-ticker-chg.is-up { color: #34d399; }
+    .briefing-ticker-chg.is-down { color: #fb7185; }
+    html[data-theme="light"] .briefing-ticker-chg.is-up { color: #047857; }
+    html[data-theme="light"] .briefing-ticker-chg.is-down { color: #be123c; }
+    html[data-theme="light"] .briefing-ticker-label { color: #334155; }
+    html[data-theme="dark"] .briefing-ticker-label { color: #cbd5e1; }
     html[data-theme="light"] .briefing-section-box {
       background: rgba(255, 255, 255, 0.72);
       border: 1px solid rgba(15, 23, 42, 0.08);
@@ -5953,12 +6055,424 @@
       100% { background-position: -200% 0; }
     }
 
+
+    /* === Desktop v14 Pre-Final Frosted-Glass Layout & Polish (>= 1024px) ===
+       Mobile (< 1024px) and all card colors/buttons/icons remain 100% untouched. */
+    #desktopHeaderTabsSlot {
+      display: none;
+    }
+    #desktopHeaderBackdropShield {
+      display: none;
+    }
+    #desktopNewNewsToast {
+      display: none;
+    }
+    @keyframes mfNewCardSlideIn {
+      from { opacity: 0; transform: translate3d(0, -10px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .mf-new-card-in {
+      animation: mfNewCardSlideIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @media (max-width: 1023px) {
+      #desktopNewNewsToast {
+        display: none !important;
+      }
+    }
+    @media (min-width: 1024px) {
+      /* Top backdrop shield above & behind sticky desktop header (prevents peeking photos) */
+      #desktopHeaderBackdropShield {
+        display: block !important;
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        height: var(--desktop-shield-h, 152px);
+        pointer-events: none !important;
+        z-index: 25 !important;
+        backdrop-filter: blur(18px) saturate(140%);
+        -webkit-backdrop-filter: blur(18px) saturate(140%);
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 72%, rgba(0, 0, 0, 0.45) 88%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 0%, #000 72%, rgba(0, 0, 0, 0.45) 88%, transparent 100%);
+      }
+      html[data-theme="light"] #desktopHeaderBackdropShield {
+        background: linear-gradient(to bottom,
+          rgba(251, 250, 248, 0.94) 0%,
+          rgba(248, 247, 245, 0.86) 66%,
+          rgba(246, 246, 248, 0.40) 88%,
+          rgba(246, 246, 248, 0) 100%);
+      }
+      html[data-theme="dark"] #desktopHeaderBackdropShield {
+        background: linear-gradient(to bottom,
+          rgba(11, 13, 20, 0.94) 0%,
+          rgba(11, 13, 20, 0.84) 66%,
+          rgba(11, 13, 20, 0.38) 88%,
+          rgba(11, 13, 20, 0) 100%);
+      }
+      /* True sticky pinning: avoid implicit scroll container from body overflow-x: hidden */
+      html,
+      body {
+        overflow-x: clip !important;
+      }
+      .app-shell {
+        max-width: 1420px !important;
+        padding-left: 24px;
+        padding-right: 24px;
+        overflow: visible !important;
+        z-index: auto !important;
+      }
+      /* Softer, whiter left-side gold glow on desktop Light Mode */
+      html[data-theme="light"] .ambient-bg {
+        background:
+          radial-gradient(circle at 86% 12%, rgba(255, 204, 134, 0.22), transparent 44%),
+          radial-gradient(circle at 10% 34%, rgba(255, 248, 238, 0.72), transparent 46%),
+          radial-gradient(circle at 16% 10%, rgba(186, 230, 253, 0.14), transparent 40%),
+          linear-gradient(165deg, #fbfaf8 0%, #f5f6f9 55%, #f8f6f7 100%) !important;
+      }
+      /* Hide floating bottom nav bar & spacer on desktop; #bottomTabBar is moved into the header top row */
+      .bottom-nav-wrap,
+      .bottom-nav-spacer {
+        display: none !important;
+      }
+      /* True frosted-glass desktop header, aligned flush (0px offset) with .desktop-v4-grid */
+      header.glass-header {
+        top: 12px !important;
+        margin: 12px 0 0 !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 10px 16px 10px !important;
+        z-index: 45 !important;
+        border-radius: 24px !important;
+        backdrop-filter: blur(22px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+      }
+      html[data-theme="light"] header.glass-header {
+        background: rgba(255, 255, 255, 0.70) !important;
+        border: 1px solid rgba(255, 255, 255, 0.82) !important;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+      }
+      html[data-theme="dark"] header.glass-header {
+        background: rgba(18, 19, 26, 0.62) !important;
+        backdrop-filter: blur(26px) saturate(185%) !important;
+        -webkit-backdrop-filter: blur(26px) saturate(185%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.14) !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 32px rgba(0, 0, 0, 0.42) !important;
+      }
+      /* Remove extra heavy ::before opaque fade behind glass header on desktop */
+      header.glass-header::before {
+        display: none !important;
+      }
+      /* Compact sleek single top row: right (logo+badge) | center (tabs capsule) | left (utility buttons) */
+      .desktop-header-top-row {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 14px !important;
+      }
+      #desktopHeaderTabsSlot {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        margin-top: 0 !important;
+      }
+      /* Translucent frosted-glass centered tabs capsule matching mobile look */
+      #desktopHeaderTabsSlot #bottomTabBar {
+        position: relative !important;
+        width: fit-content !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        padding: 4px !important;
+        border-radius: 999px !important;
+        display: inline-grid !important;
+        grid-template-columns: repeat(5, minmax(96px, auto)) !important;
+        gap: 3px !important;
+        backdrop-filter: blur(22px) saturate(190%) !important;
+        -webkit-backdrop-filter: blur(22px) saturate(190%) !important;
+      }
+      html[data-theme="light"] #desktopHeaderTabsSlot #bottomTabBar {
+        background: rgba(255, 255, 255, 0.38) !important;
+        border: 1px solid rgba(255, 255, 255, 0.78) !important;
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), inset 0 -1px 1px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.07) !important;
+      }
+      html[data-theme="dark"] #desktopHeaderTabsSlot #bottomTabBar {
+        background: rgba(255, 255, 255, 0.06) !important;
+        backdrop-filter: blur(22px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.16) !important;
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12), inset 0 -1px 1px rgba(0, 0, 0, 0.20), 0 8px 24px rgba(0, 0, 0, 0.30) !important;
+      }
+      #desktopHeaderTabsSlot #bottomTabBar .tab-btn {
+        border-radius: 999px !important;
+        padding: 6px 12px !important;
+        transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease !important;
+      }
+      #desktopHeaderTabsSlot #bottomTabBar .tab-btn svg {
+        width: 17px !important;
+        height: 17px !important;
+      }
+      #desktopHeaderTabsSlot #bottomTabBar .tab-btn span:first-of-type {
+        font-size: 11px !important;
+        font-weight: 700 !important;
+      }
+      #desktopHeaderTabsSlot #bottomTabBar .tab-btn span:last-of-type {
+        font-size: 8.5px !important;
+      }
+      #desktopHeaderTabsSlot #bottomTabBar .tab-btn:hover {
+        background: rgba(148, 163, 184, 0.14);
+      }
+      /* Unmistakable high-contrast active tab pill */
+      #desktopHeaderTabsSlot #tabActivePill {
+        border-radius: 999px !important;
+        backdrop-filter: blur(18px) saturate(185%) !important;
+        -webkit-backdrop-filter: blur(18px) saturate(185%) !important;
+      }
+      html[data-theme="light"] #desktopHeaderTabsSlot #tabActivePill {
+        background: rgba(255, 255, 255, 0.82) !important;
+        border: 1px solid rgba(255, 255, 255, 0.95) !important;
+        box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10), inset 0 1px 1px rgba(255, 255, 255, 1), inset 0 -1px 1px rgba(15, 23, 42, 0.04) !important;
+      }
+      html[data-theme="dark"] #desktopHeaderTabsSlot #tabActivePill {
+        background: rgba(255, 255, 255, 0.16) !important;
+        border: 1px solid rgba(255, 255, 255, 0.28) !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 18px rgba(0, 0, 0, 0.38) !important;
+      }
+      html[data-theme="light"] #desktopHeaderTabsSlot #bottomTabBar .tab-btn.is-active,
+      html[data-theme="light"] #desktopHeaderTabsSlot #bottomTabBar .tab-btn[aria-current="page"] {
+        color: #0f172a !important;
+        font-weight: 800 !important;
+      }
+      html[data-theme="dark"] #desktopHeaderTabsSlot #bottomTabBar .tab-btn.is-active,
+      html[data-theme="dark"] #desktopHeaderTabsSlot #bottomTabBar .tab-btn[aria-current="page"] {
+        color: #ffffff !important;
+        font-weight: 800 !important;
+      }
+      /* Compact search row inside desktop header */
+      header.glass-header > .mt-2.relative {
+        margin-top: 8px !important;
+      }
+      header.glass-header #searchInput {
+        height: 36px !important;
+      }
+      /* 2-column RTL desktop grid: ~72% wide right feed + 376px sticky left gauges */
+      .desktop-v4-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 384px;
+        gap: 30px !important;
+        align-items: start;
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        box-sizing: border-box !important;
+        margin-top: 0 !important;
+        padding-top: 14px !important;
+        overflow: visible !important;
+      }
+      .desktop-v4-feed-col {
+        grid-column: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .desktop-v4-sidebar-col {
+        grid-column: 2;
+        min-width: 0;
+        position: sticky !important;
+        top: var(--desktop-sticky-top, 175px) !important;
+        align-self: start !important;
+        max-height: calc(100vh - var(--desktop-sticky-top, 175px) - 14px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        z-index: 10 !important;
+      }
+      /* Full-width layout when Radar/Watchlist tab is active */
+      .desktop-v4-grid.is-full-width {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .desktop-v4-grid.is-full-width .desktop-v4-sidebar-col {
+        display: none !important;
+      }
+      /* Strict 0px edge alignment across ALL direct children in right feed column */
+      .desktop-v4-feed-col > #floatingFilterBar,
+      .desktop-v4-feed-col > #macroBriefingSection,
+      .desktop-v4-feed-col > #cryptoWatchlistSection,
+      .desktop-v4-feed-col > #feedContainer {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        box-sizing: border-box !important;
+        position: relative;
+      }
+      /* Consistent positive vertical spacing (zero overlap across all tabs, zero phantom gaps) */
+      .desktop-v4-feed-col > #floatingFilterBar {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        margin-top: 0 !important;
+        margin-bottom: 14px !important;
+      }
+      .desktop-v4-feed-col > #macroBriefingSection {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        margin-top: 0 !important;
+        margin-bottom: 24px !important;
+      }
+      .desktop-v4-feed-col > #macroBriefingSection > .briefing-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+      }
+      .desktop-v4-feed-col > #macroBriefingSection > .briefing-card * {
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      .desktop-v4-feed-col > #cryptoWatchlistSection {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        margin-top: 0 !important;
+        margin-bottom: 24px !important;
+      }
+      /* Wide single-column vertical feed of stacked cards with generous spacing */
+      .desktop-v4-feed-col > #feedContainer {
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        position: relative !important;
+        z-index: 10 !important;
+      }
+      .desktop-v4-feed-col > #feedContainer > article {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+        padding: 22px 24px !important;
+        position: relative;
+      }
+      .desktop-v4-feed-col #feedContainer .card-media-wrap {
+        aspect-ratio: auto !important;
+        height: 300px !important;
+        max-height: 340px !important;
+      }
+      .desktop-v4-feed-col #feedContainer .card-media-wrap img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+      }
+      /* Left gauges card: symmetric 14px top & bottom gaps at 1440x900 with roomy ETF Trackers */
+      .desktop-v4-sidebar-col #onchainMetricsSection {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+      }
+      .desktop-v4-sidebar-col #onchainMetricsSection > .glass-surface {
+        min-height: calc(100vh - var(--desktop-sticky-top, 175px) - 14px) !important;
+        height: auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        gap: 12px !important;
+        padding: 14px 16px !important;
+        box-sizing: border-box !important;
+      }
+      .desktop-v4-sidebar-col #mpInlineDashboardMount {
+        flex: 1 1 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      .desktop-v4-sidebar-col #mpInlineDashboardMount > div {
+        flex: 1 1 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+      }
+      .desktop-v4-sidebar-col #mpInlineDashboardMount > div > * + * {
+        margin-top: 0 !important;
+      }
+      .desktop-v4-sidebar-col #mpInlineDashboardMount .mp-gauge-card {
+        min-height: 156px !important;
+        padding: 12px 12px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+      }
+      .desktop-v4-sidebar-col #mpInlineDashboardMount .mp-etf-strip {
+        flex: 1 1 auto !important;
+        min-height: 160px !important;
+        padding: 14px 16px !important;
+        display: flex !important;
+        align-items: center !important;
+      }
+      .desktop-v4-sidebar-col #mpInlineDashboardMount .mp-mini-gauge-card {
+        min-height: 132px !important;
+        padding: 11px 10px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+      }
+      .desktop-v4-sidebar-col #mpInlineDashboardMount > div > :last-child {
+        margin-top: auto !important;
+      }
+
+      /* Frosted-glass desktop new-news toast (bottom-left, subtle, dismissible) */
+      #desktopNewNewsToast {
+        position: fixed;
+        bottom: 24px;
+        left: 24px;
+        z-index: 80;
+        max-width: 420px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 14px;
+        border-radius: 18px;
+        backdrop-filter: blur(22px) saturate(180%);
+        -webkit-backdrop-filter: blur(22px) saturate(180%);
+        cursor: pointer;
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+        pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+        direction: rtl;
+      }
+      #desktopNewNewsToast.is-open {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        pointer-events: auto;
+      }
+      html[data-theme="light"] #desktopNewNewsToast {
+        background: rgba(255, 255, 255, 0.86);
+        color: #0f172a;
+        border: 1px solid rgba(15, 23, 42, 0.10);
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      }
+      html[data-theme="dark"] #desktopNewNewsToast {
+        background: rgba(15, 23, 42, 0.84);
+        color: #f8fafc;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      }
+    }
+
 </style>
 
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
   <div class="mf-statusbar-scrim" aria-hidden="true"></div>
   <div id="ambientBg" class="ambient-bg"></div>
+  <div id="desktopHeaderBackdropShield" aria-hidden="true"></div>
 
   <!-- Toast Notification -->
   <div id="toast" class="toast-pill fixed left-1/2 flex items-center gap-2.5 max-w-[92vw]">
@@ -5983,7 +6497,7 @@
 
     <!-- Sticky iOS Frosted Header -->
     <header class="glass-header sticky top-0 z-30 px-3.5 pb-2">
-      <div class="flex items-center justify-between gap-2">
+      <div class="desktop-header-top-row flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0 shrink-0">
           <div id="brandBadge" data-badge-tab="crypto" class="brand-badge-glass w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center shrink-0 transition-all">
             <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -5998,6 +6512,9 @@
             <p id="headerSubtitle" class="text-[10px] sm:text-[11px] text-slate-400 whitespace-nowrap mt-0.5" dir="rtl" style="unicode-bidi:isolate;">کریپتو، تحلیل، اقتصاد کلان و <bdi dir="ltr" lang="en">AI</bdi></p>
           </div>
         </div>
+
+        <!-- Desktop-only centered mount slot for the exact existing #bottomTabBar capsule (>= 1024px) -->
+        <div id="desktopHeaderTabsSlot"></div>
 
         <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
           <!-- Dark / Light Theme Toggle -->
@@ -6057,6 +6574,8 @@
 
     </header>
 
+    <div id="desktopMainGrid" class="desktop-v4-grid">
+    <div class="desktop-v4-feed-col">
     <!-- Airy Floating Filter Bar (outside capsule header so sunlit backdrop breathes cleanly) -->
     <div id="floatingFilterBar" class="relative z-20 px-4 pt-1 pb-0.5 flex items-center justify-between gap-1.5">
       <div class="flex items-center gap-1.5 min-w-0 flex-nowrap">
@@ -6099,8 +6618,12 @@
     <!-- News Feed List (starts immediately below filter chips) -->
     <section id="cryptoWatchlistSection" aria-label="واچ‌لیست قیمت زنده کریپتو" class="hidden px-4 pt-3.5 pb-4 flex-1"></section>
     <section id="macroBriefingSection" aria-label="بریفینگ جامع اقتصاد کلان" class="hidden px-4 pt-3.5"></section>
-    <section id="onchainMetricsSection" aria-label="شاخص‌های آنچین" class="hidden px-4 pt-3.5"></section>
     <main id="feedContainer" class="px-4 pt-3.5 pb-3 space-y-3.5 flex-1"></main>
+    </div>
+    <aside class="desktop-v4-sidebar-col">
+    <section id="onchainMetricsSection" aria-label="نبض بازار" class="hidden px-4 pt-3.5"></section>
+    </aside>
+    </div>
 
     <!-- Spacer for floating bottom tab bar -->
     <p class="mt-6 mb-2 text-center text-[10px] font-medium text-slate-400/60 tracking-wide select-none" dir="ltr" lang="en">myFeed • Idea by Amin Mehri</p>
@@ -6141,7 +6664,7 @@
           <svg class="w-[18px] h-[18px] mb-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
           </svg>
-          <span class="text-[10px] font-bold leading-tight whitespace-nowrap">فناوری و AI</span>
+          <span class="text-[10px] font-bold leading-tight whitespace-nowrap">تکنولوژی</span>
           <span class="text-[8.5px] opacity-75 leading-tight mt-0.5 whitespace-nowrap ltr-inline" lang="en">Tech &amp; AI</span>
         </button>
 
@@ -6374,7 +6897,7 @@
                   <option value="crypto">ذخیره در کریپتو</option>
                   <option value="analysts">ذخیره در تحلیل</option>
                   <option value="fundamental">ذخیره در فاندامنتال</option>
-                  <option value="ai">ذخیره در فناوری و AI</option>
+                  <option value="ai">ذخیره در تکنولوژی</option>
                 </select>
                 <button id="unifiedSourceAddBtn" type="button" class="mf-btn-sunset ios-press h-10 px-4 rounded-xl text-[11.5px] font-extrabold shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-1.5">
                   <span id="unifiedSourceSpinner" class="hidden w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
@@ -10471,7 +10994,7 @@ function normalizePersianGlossaryTerms(rawText) {
           }
           return true;
         } catch (err) {
-          briefingStatusMsg = 'تولید خودکار بریفینگ امروز به محدودیت موقت Gemini برخورد کرد؛ می‌توانید بعداً روی «تولید مجدد» بزنید.';
+          briefingStatusMsg = 'تولید خودکار بریفینگ امروز به محدودیت موقت Gemini برخورد کرد؛ می‌توانید بعداً روی «بروزرسانی» بزنید.';
           if (!silent) showToast('خطا یا محدودیت موقت در تولید بریفینگ با Gemini', 'error');
           return false;
         } finally {
@@ -10539,6 +11062,19 @@ function normalizePersianGlossaryTerms(rawText) {
         sheetTab: 'rss',
         addMode: 'manual',
         theme: safeGetStorage(STORAGE_KEY_THEME, 'light') === 'dark' ? 'dark' : 'light'
+      };
+      // Read-only state bridge for desktop layout & silent poll scripts
+      window.__mfGetDesktopState = function() {
+        return {
+          activeTab: state.activeTab,
+          onlyBookmarks: Boolean(state.onlyBookmarks),
+          activeFilter: state.activeFilter,
+          onchainExpanded: Boolean(state.onchainExpanded),
+          items: state.items
+        };
+      };
+      window.__mfSetOnchainExpanded = function(val) {
+        state.onchainExpanded = Boolean(val);
       };
 
       // --- DOM Refs ---
@@ -12189,11 +12725,177 @@ function normalizePersianGlossaryTerms(rawText) {
                 </span>`;
         }
 
-        const highlightsHtml = Array.isArray(current.highlights) && current.highlights.length > 0
-          ? `<div class="flex flex-wrap gap-1 mt-2" dir="rtl">
-              ${current.highlights.map(renderBriefingHighlightPill).join('')}
+        function normalizeAsciiDigits(str) {
+          return String(str || '')
+            .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0))
+            .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660));
+        }
+
+        function extractValidTimeHHMM(raw) {
+          const s = normalizeAsciiDigits(raw);
+          const m = s.match(/(?:^|[^\d])([01]?\d|2[0-3])\s*:\s*([0-5]\d)(?:$|[^\d])/);
+          if (!m) return '';
+          return String(m[1]).padStart(2, '0') + ':' + m[2];
+        }
+
+        const US_RELEASE_PATTERNS = [
+          { label: 'Core CPI', re: /\bcore\s+cpi\b|هسته\s*(?:شاخص\s*)?تورم\s*مصرف|cpi\s*هسته/i },
+          { label: 'Core PCE', re: /\bcore\s+pce\b|هسته\s*pce|pce\s*هسته/i },
+          { label: 'Core PPI', re: /\bcore\s+ppi\b|هسته\s*ppi|ppi\s*هسته/i },
+          { label: 'NFP', re: /\bnfp\b|\bnon[-\s]?farm\s+payrolls?\b|حقوق\s*و\s*دستمزد\s*غیرکشاورزی|اشتغال\s*غیرکشاورزی/i },
+          { label: 'CPI', re: /\bcpi\b|شاخص\s*قیمت\s*مصرف[‌\s]?کننده|تورم\s*مصرف[‌\s]?کننده/i },
+          { label: 'PPI', re: /\bppi\b|شاخص\s*قیمت\s*تولید[‌\s]?کننده|تورم\s*تولید[‌\s]?کننده/i },
+          { label: 'PCE', re: /\bpce\b/i },
+          { label: 'FOMC', re: /\bfomc\b|صورت[‌\s]?جلسه\s*فدرال\s*رزرو/i },
+          { label: 'Fed Rate Decision', re: /\bfed\s*(?:rate|interest\s*rate)\s*decision\b|تصمیم\s*نرخ\s*بهره\s*(?:فدرال|فد|آمریکا)/i },
+          { label: 'Initial Jobless Claims', re: /\b(?:initial\s+)?jobless\s+claims\b|مدعیان\s*(?:اولیه\s*)?بیکاری/i },
+          { label: 'Unemployment Rate', re: /\bunemployment\s+rate\b|نرخ\s*بیکاری/i },
+          { label: 'Retail Sales', re: /\bretail\s+sales\b|خرده[‌\s]?فروشی/i },
+          { label: 'ADP Employment', re: /\badp\b|اشتغال\s*بخش\s*خصوصی/i },
+          { label: 'Powell Speech', re: /\bpowell\b|سخنرانی\s*پاول|پاول/i },
+          { label: 'ISM Manufacturing', re: /\bism\s*(?:manufacturing|mfg)\b/i },
+          { label: 'ISM Services', re: /\bism\s*(?:services|non[-\s]?manufacturing)\b/i },
+          { label: 'ISM PMI', re: /\bism\b/i },
+          { label: 'GDP', re: /\bgdp\b|تولید\s*ناخالص\s*داخلی/i },
+          { label: 'JOLTS', re: /\bjolts\b|فرصت[‌\s]?های\s*شغلی/i },
+          { label: 'Consumer Confidence', re: /\bconsumer\s+confidence\b|اطمینان\s*مصرف[‌\s]?کننده/i },
+          { label: 'Durable Goods', re: /\bdurable\s+goods\b|کالاهای\s*بادوام/i }
+        ];
+
+        const NON_US_EXPLICIT_RE = /\b(ecb|eurozone|euro\s*area|eur|germany|german|france|french|uk|britain|british|boe|gbp|japan|japanese|boj|jpy|china|chinese|pboc|cny|canada|canadian|boc|cad|australia|rba|aud|new\s*zealand|rbnz|nzd|switzerland|swiss|snb|chf|brent|wti|opec|dxy)\b|اروپا|بانک\s*مرکزی\s*اروپا|آلمان|فرانسه|انگلیس|بریتانیا|ژاپن|چین|کانادا|استرالیا|سوئیس|برنت|اوپک/i;
+        const GENERIC_FILLER_RE = /^(ثبات\s*نسبی|نوسان\s*محدود|ثبات\s*نرخ\s*بهره|بدون\s*تغییر|روند\s*خنثی|تقویت|تضعیف|پایدار|خنثی)$/;
+
+        function isUsCountryTag(c) {
+          const v = String(c || '').trim().toLowerCase();
+          if (!v) return null; // unspecified
+          if (['us', 'usa', 'u.s.', 'u.s.a.', 'united states', 'usd', 'america', 'آمریکا', 'ایالات متحده'].includes(v)) return true;
+          return false;
+        }
+
+        function matchUsReleaseLabel(text) {
+          const s = String(text || '');
+          for (const entry of US_RELEASE_PATTERNS) {
+            if (entry.re.test(s)) return entry.label;
+          }
+          return '';
+        }
+
+        function extractImportantUsEconEvents(briefing) {
+          if (!briefing || typeof briefing !== 'object') return [];
+          const results = [];
+          const seen = new Set();
+
+          function pushEvent(title, time, requireUsFlag, rawCountry) {
+            const cCheck = isUsCountryTag(rawCountry);
+            if (cCheck === false) return;
+            const tClean = String(title || '').trim();
+            if (!tClean) return;
+            if (NON_US_EXPLICIT_RE.test(tClean) && cCheck !== true) return;
+            const canonical = matchUsReleaseLabel(tClean);
+            if (!canonical) return;
+            const hhmm = extractValidTimeHHMM(time);
+            if (GENERIC_FILLER_RE.test(tClean) && !hhmm) return;
+            if (requireUsFlag && !hhmm) return;
+            const dedupeKey = canonical.toLowerCase() + '|' + hhmm;
+            if (seen.has(dedupeKey)) return;
+            seen.add(dedupeKey);
+            results.push({ title: canonical, time: hhmm });
+          }
+
+          // 1. Structured backend arrays (usEvents / events)
+          const structured = Array.isArray(briefing.usEvents) ? briefing.usEvents
+            : (Array.isArray(briefing.events) ? briefing.events : []);
+          if (structured.length > 0) {
+            for (const ev of structured) {
+              if (!ev || typeof ev !== 'object') continue;
+              const rawTitle = ev.title || ev.name || ev.event || ev.label || '';
+              const rawTime = ev.time || ev.hour || ev.releaseTime || ev.at || '';
+              const rawCountry = ev.country || ev.currency || ev.region || (Array.isArray(briefing.usEvents) ? 'US' : '');
+              pushEvent(rawTitle, rawTime, false, rawCountry);
+            }
+          }
+
+          // 2. Fallback extraction from timeline / metrics / highlights / summary / body / rawText
+          if (results.length === 0) {
+            const candidateRows = [];
+            if (Array.isArray(briefing.timeline)) {
+              briefing.timeline.forEach(item => {
+                if (typeof item === 'string') candidateRows.push({ text: item, time: item, country: '' });
+                else if (item && typeof item === 'object') {
+                  candidateRows.push({
+                    text: [item.title, item.name, item.event, item.label, item.summary].filter(Boolean).join(' '),
+                    time: item.time || item.hour || item.at || '',
+                    country: item.country || item.currency || ''
+                  });
+                }
+              });
+            }
+            if (Array.isArray(briefing.sections)) {
+              briefing.sections.forEach(sec => {
+                if (sec && Array.isArray(sec.metrics)) {
+                  sec.metrics.forEach(m => {
+                    if (!m) return;
+                    candidateRows.push({
+                      text: [m.name, m.note, m.actual].filter(Boolean).join(' '),
+                      time: [m.time, m.note, m.actual, m.name].filter(Boolean).join(' '),
+                      country: m.country || ''
+                    });
+                  });
+                }
+                if (sec && sec.summary) {
+                  String(sec.summary).split(/[\n؛;.]+/).forEach(seg => candidateRows.push({ text: seg, time: seg, country: '' }));
+                }
+              });
+            }
+            if (Array.isArray(briefing.highlights)) {
+              briefing.highlights.forEach(h => {
+                if (!h) return;
+                const combined = [h.label, h.value].filter(Boolean).join(' ');
+                candidateRows.push({ text: combined, time: combined, country: h.country || '' });
+              });
+            }
+            [briefing.summary, briefing.body, briefing.rawText].forEach(blob => {
+              if (!blob) return;
+              String(blob).split(/[\n؛;]+/).forEach(seg => candidateRows.push({ text: seg, time: seg, country: '' }));
+            });
+
+            for (const row of candidateRows) {
+              pushEvent(row.text, row.time, true, row.country);
+            }
+          }
+
+          results.sort((a, b) => {
+            if (!a.time && !b.time) return 0;
+            if (!a.time) return 1;
+            if (!b.time) return -1;
+            return a.time.localeCompare(b.time);
+          });
+          return results;
+        }
+
+        const _usClockIconSvg = `<svg class="w-3.5 h-3.5 shrink-0 opacity-65" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
+        const usEventsList = extractImportantUsEconEvents(current);
+        const usEventsHtml = usEventsList.length > 0
+          ? `<div class="mt-2.5 flex flex-wrap items-center gap-1.5" dir="rtl" aria-label="تقویم داده‌های مهم اقتصادی آمریکا">
+              <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-400 shrink-0 pl-0.5">
+                ${_usClockIconSvg}
+                <span>آمریکا (تهران):</span>
+              </span>
+              ${usEventsList.map(ev => `
+                <span class="briefing-release-pill mf-glass-pill">
+                  <span class="briefing-release-title" dir="auto">${escapeHtml(ev.title)}</span>
+                  <span class="briefing-release-time" dir="ltr">${ev.time ? escapeHtml(ev.time) : '—'}</span>
+                </span>
+              `).join('')}
             </div>`
+          : `<div class="mt-2.5 flex items-center gap-1.5 text-[10.5px] font-medium text-slate-400 text-right" dir="rtl">
+              ${_usClockIconSvg}
+              <span>امروز داده مهم آمریکایی ثبت نشده است</span>
+            </div>`;
+        const liveTickersStripHtml = (typeof window.renderBriefingMarketTickersHtml === 'function')
+          ? `<hr class="briefing-glass-divider" aria-hidden="true">${window.renderBriefingMarketTickersHtml()}`
           : '';
+        const highlightsHtml = `${usEventsHtml}${liveTickersStripHtml}`;
 
         let expandedHtml = '';
         if (state.briefingExpanded) {
@@ -12271,35 +12973,30 @@ function normalizePersianGlossaryTerms(rawText) {
         const autoBadgeHtml = current.isAutoGenerated
           ? `<span class="px-1.5 py-0.5 rounded-full text-[9.5px] font-bold bg-sky-500/15 text-sky-300 border border-sky-400/30">${current.usedSearchGrounding ? 'تولید خودکار • جستجوی زنده' : 'تولید خودکار • فیدهای زنده'}</span>`
           : '';
-        const missingCredMsg = isWorkerModeBriefRender
-          ? 'تولید خودکار بریفینگ فقط برای ادمین فعال است؛ کد دسترسی (توکن ورکر) را در تنظیمات وارد کنید.'
-          : 'برای تولید خودکار روزانه، کلید Gemini API (AI Studio) را ثبت کنید.';
-        const missingCredBtn = isWorkerModeBriefRender ? 'ورود کد دسترسی' : 'تنظیم کلید';
         const statusBannerHtml = briefingStatusMsg
-          ? `<div class="mt-2.5 px-2.5 py-2 rounded-xl bg-sky-500/10 border border-sky-400/25 text-[10.5px] text-sky-200 flex items-center gap-2">
+          ? `<div class="mt-2 px-2.5 py-1.5 rounded-xl bg-sky-500/10 border border-sky-400/25 text-[10.5px] text-sky-200 flex items-center gap-2">
                ${briefingGenerating ? '<span class="w-3 h-3 border-2 border-sky-300/30 border-t-sky-300 rounded-full animate-spin shrink-0"></span>' : ''}
                <span class="leading-snug">${escapeHtml(briefingStatusMsg)}</span>
              </div>`
-          : (!canGenerateBriefing
-            ? `<div class="mf-glass-pill mt-2.5 px-3 py-2 rounded-2xl text-[10px] text-slate-500 flex items-center justify-between gap-2">
-                 <span class="leading-snug">${missingCredMsg}</span>
-                 <button type="button" id="openGeminiKeyFromBriefingBtn" class="ios-press mf-glass-pill shrink-0 px-2.5 py-0.5 rounded-full font-bold">${missingCredBtn}</button>
-               </div>`
-            : '');
+          : '';
 
         macroBriefingSection.innerHTML = `
           <article class="briefing-card rounded-[24px] p-3.5 transition-all">
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
               <div class="flex items-center gap-1.5 flex-wrap min-w-0">
                 <span class="mf-glass-pill px-2.5 py-0.5 rounded-full text-[10px] font-extrabold whitespace-nowrap">بریفینگ جامع اقتصاد کلان</span>
+                ${state.briefings.length > 1
+                  ? `<select id="briefingDateSelect" aria-label="انتخاب تاریخ بریفینگ" class="briefing-select h-6 px-2 rounded-full bg-slate-900/75 border border-white/15 text-[10px] font-bold text-slate-200 focus:outline-none max-w-full">${optionsHtml}</select>`
+                  : `<span class="text-[10px] font-semibold text-slate-400 whitespace-nowrap">${escapeHtml(current.dateLabel || '')}</span>`
+                }
                 ${autoBadgeHtml}
               </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" id="regenBriefingBtn" ${briefingGenerating ? 'disabled' : ''} title="تولید مجدد / بروزرسانی بریفینگ امروز" class="ios-press mf-glass-pill h-8 px-2 rounded-full text-[10.5px] font-bold inline-flex items-center gap-1">
+              <div class="flex items-center gap-1.5 shrink-0 mr-auto sm:mr-0">
+                <button type="button" id="regenBriefingBtn" ${briefingGenerating ? 'disabled' : ''} title="بروزرسانی بریفینگ امروز" class="ios-press mf-glass-pill h-8 px-2 rounded-full text-[10.5px] font-bold inline-flex items-center gap-1">
                   <svg class="w-3 h-3 ${briefingGenerating ? 'animate-spin' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                   </svg>
-                  <span class="hidden sm:inline">${briefingGenerating ? 'در حال تولید...' : 'تولید مجدد'}</span>
+                  <span class="hidden sm:inline">${briefingGenerating ? 'در حال بروزرسانی...' : 'بروزرسانی'}</span>
                 </button>
                 <button type="button" id="toggleMacroBriefingBtn" aria-expanded="${state.briefingExpanded}" class="ios-press mf-glass-pill h-8 px-2.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1">
                   <span>${state.briefingExpanded ? 'بستن' : 'گزارش کامل'}</span>
@@ -12310,11 +13007,7 @@ function normalizePersianGlossaryTerms(rawText) {
               </div>
             </div>
             <div class="mt-2 text-right" dir="rtl">
-              ${state.briefings.length > 1
-                ? `<select id="briefingDateSelect" aria-label="انتخاب تاریخ بریفینگ" class="briefing-select h-6 px-2 rounded-full bg-slate-900/75 border border-white/15 text-[10px] font-bold text-slate-200 focus:outline-none">${optionsHtml}</select>`
-                : `<div class="text-[10.5px] font-semibold text-slate-400">${escapeHtml(current.dateLabel || '')}</div>`
-              }
-              <h3 class="text-[13.5px] sm:text-[15px] font-extrabold text-white mt-1.5 leading-snug" dir="rtl" style="unicode-bidi:isolate;">${formatBidi(current.title)}</h3>
+              <h3 class="text-[13.5px] sm:text-[15px] font-extrabold text-white leading-snug" dir="rtl" style="unicode-bidi:isolate;">${formatBidi(current.title)}</h3>
             </div>
             ${statusBannerHtml}
             ${highlightsHtml}
@@ -13763,8 +14456,13 @@ function normalizePersianGlossaryTerms(rawText) {
 
       function renderOnchainMetrics() {
         if (!onchainMetricsSection) return;
-        const show = !state.onlyBookmarks && state.activeTab === 'analysts';
+        const isDesktopV4 = (typeof window !== 'undefined') && window.innerWidth >= 1024;
+        const show = isDesktopV4
+          ? (state.activeTab !== 'watchlist')
+          : (!state.onlyBookmarks && state.activeTab === 'analysts');
         onchainMetricsSection.classList.toggle('hidden', !show);
+        const _dg = document.getElementById('desktopMainGrid');
+        if (_dg) _dg.classList.toggle('is-full-width', isDesktopV4 && state.activeTab === 'watchlist');
         if (!show) return;
 
         const cached = safeGetStorage(STORAGE_KEY_ONCHAIN, null);
@@ -13826,7 +14524,7 @@ function normalizePersianGlossaryTerms(rawText) {
           <div class="glass-surface rounded-[22px] p-3 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5 min-w-0">
-                <span class="text-[13.5px] font-bold tracking-tight truncate">شاخص‌های آن‌چین</span>
+                <span class="text-[13.5px] font-bold tracking-tight truncate">نبض بازار</span>
               </div>
               <div class="flex items-center gap-1 shrink-0">
                 <button type="button" id="refreshOnchainBtn" ${onchainLoading ? 'disabled' : ''} title="بروزرسانی شاخص‌های زنده" class="ios-press mf-glass-pill w-7 h-7 rounded-full inline-flex items-center justify-center">
@@ -13843,10 +14541,7 @@ function normalizePersianGlossaryTerms(rawText) {
             ${state.onchainExpanded ? `
               <div id="mpInlineDashboardMount">${(() => { try { return typeof window.renderMarketPulseInlineHtml === 'function' ? window.renderMarketPulseInlineHtml({ feesValHtml, fngFallback: fng || null }) : ''; } catch (_mpErr) { return ''; } })()}</div>
 
-              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-                <button type="button" data-onchain-key="all" class="onchain-ind-pill ios-press shrink-0 px-2.5 py-1 rounded-full text-[10.5px] transition-all ${state.activeOnchainMetric === 'all' ? 'mf-sem-info font-extrabold' : 'mf-glass-pill font-semibold'}">همه شاخص‌ها</button>
-                ${indicatorCards.map(c => c.chipHtml).join('')}
-              </div>
+
               ${activeReportsHtml}
             ` : ''}
           </div>
@@ -14081,7 +14776,7 @@ function normalizePersianGlossaryTerms(rawText) {
           }
           state.onlyBookmarks = false;
           state.activeTab = nextTab;
-          state.activeFilter = 'All';
+            state.activeFilter = 'All';
           state.activeSource = 'all';
           state.activeOnchainMetric = 'all';
 
@@ -18205,7 +18900,7 @@ ${JSON.stringify(compactPayload)}`;
         crypto: 'کریپتو',
         analysts: 'تحلیل',
         fundamental: 'فاندامنتال',
-        ai: 'فناوری و AI'
+        ai: 'تکنولوژی'
       };
       let _managedTab = 'add';
       let _pendingDeleteKey = null;
@@ -20061,8 +20756,10 @@ ${JSON.stringify(compactPayload)}`;
 
           if (typeof persistItems === 'function') persistItems();
           else safeSetStorage(STORAGE_KEY_ITEMS, state.items);
-          try { if (typeof renderSourceFilters === 'function') renderSourceFilters(); } catch {}
-          try { if (typeof renderFeed === 'function') renderFeed(); } catch {}
+          if (!(opts && opts.skipRender)) {
+            try { if (typeof renderSourceFilters === 'function') renderSourceFilters(); } catch {}
+            try { if (typeof renderFeed === 'function') renderFeed(); } catch {}
+          }
           try { if (typeof updateUnreadBadge === 'function') updateUnreadBadge(); } catch {}
 
           return {
@@ -20675,7 +21372,6 @@ ${JSON.stringify(compactPayload)}`;
             }
           });
         });
-      }
 
         desktopMenuDrawer.querySelectorAll('[data-dmenu-enc]').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -20684,6 +21380,7 @@ ${JSON.stringify(compactPayload)}`;
             openEncyclopedia(tabKey);
           });
         });
+      }
 
       // Hook desktop-only subtle staggered entrance on bottom tab clicks
       tabButtons.forEach(btn => {
@@ -20799,7 +21496,7 @@ ${JSON.stringify(compactPayload)}`;
         <button type="button" data-dmenu-tab="ai" class="desktop-drawer-item">
           <span class="flex items-center gap-2.5">
             <svg class="w-4 h-4 text-violet-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
-            <span>فناوری و AI</span>
+            <span>تکنولوژی</span>
           </span>
           <span class="text-[10px] opacity-60" dir="ltr" lang="en">Tech &amp; AI</span>
         </button>
@@ -20979,7 +21676,7 @@ ${JSON.stringify(compactPayload)}`;
       window.shouldDropTelegramAsDuplicate = shouldDropTelegramAsDuplicate;
 
       const ALLOWED_TARGET_TABS_CLIENT = new Set(['crypto', 'analysts', 'fundamental', 'ai']);
-      const TARGET_TAB_LABELS_FA = { crypto: 'کریپتو', analysts: 'تحلیل', fundamental: 'فاندامنتال', ai: 'فناوری و AI' };
+      const TARGET_TAB_LABELS_FA = { crypto: 'کریپتو', analysts: 'تحلیل', fundamental: 'فاندامنتال', ai: 'تکنولوژی' };
       function normalizeTargetTabClient(raw) {
         const val = String(raw || '').trim().toLowerCase();
         return ALLOWED_TARGET_TABS_CLIENT.has(val) ? val : 'crypto';
@@ -23294,7 +23991,7 @@ ${JSON.stringify(compactPayload)}`;
         crypto: 'کریپتو',
         analysts: 'تحلیل',
         fundamental: 'اقتصاد و کلان',
-        ai: 'فناوری و AI',
+        ai: 'تکنولوژی',
         social: 'شبکه‌های اجتماعی',
       };
 
@@ -24185,6 +24882,407 @@ ${JSON.stringify(compactPayload)}`;
         }
       }
     })();
+</script>
+
+
+<script>
+  (function setupDesktopV4Reposition() {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const slot = document.getElementById('desktopHeaderTabsSlot');
+    const tabBar = document.getElementById('bottomTabBar');
+    const origParent = tabBar ? tabBar.parentElement : null;
+    const grid = document.getElementById('desktopMainGrid');
+    const header = document.querySelector('header.glass-header');
+
+    function syncSidebarTop() {
+      if (!mq.matches || !header) return;
+      const headerTopOffset = 12;
+      const headerGap = 14;
+      const hdrH = header.offsetHeight || header.getBoundingClientRect().height;
+      const topPx = Math.round(hdrH + headerTopOffset + headerGap);
+      const shieldH = Math.round(hdrH + headerTopOffset + 12);
+      document.documentElement.style.setProperty('--desktop-sticky-top', topPx + 'px');
+      document.documentElement.style.setProperty('--desktop-shield-h', shieldH + 'px');
+      const shieldEl = document.getElementById('desktopHeaderBackdropShield');
+      if (shieldEl) shieldEl.style.height = shieldH + 'px';
+      const sb = document.querySelector('.desktop-v4-sidebar-col');
+      if (sb) {
+        sb.style.top = topPx + 'px';
+        sb.style.maxHeight = 'calc(100vh - ' + (topPx + headerGap) + 'px)';
+      }
+    }
+
+    function apply() {
+      if (!tabBar || !slot || !origParent) return;
+      if (mq.matches) {
+        if (tabBar.parentElement !== slot) slot.appendChild(tabBar);
+        try {
+          const _ast = (typeof window.__mfGetDesktopState === 'function') ? window.__mfGetDesktopState() : null;
+          if (_ast && _ast.activeTab !== 'watchlist') {
+            if (!_ast.onchainExpanded && !window.__mfDesktopOnchainInit && typeof window.__mfSetOnchainExpanded === 'function') {
+              window.__mfSetOnchainExpanded(true);
+              window.__mfDesktopOnchainInit = true;
+            }
+            if (typeof renderOnchainMetrics === 'function') renderOnchainMetrics();
+          }
+          if (typeof positionTabActivePill === 'function') { setTimeout(positionTabActivePill, 60); setTimeout(positionTabActivePill, 280); }
+        } catch (_e) {}
+        syncSidebarTop();
+      } else {
+        if (tabBar.parentElement !== origParent) origParent.appendChild(tabBar);
+        if (grid) grid.classList.remove('is-full-width');
+        try {
+          if (typeof renderOnchainMetrics === 'function') renderOnchainMetrics();
+          if (typeof positionTabActivePill === 'function') setTimeout(positionTabActivePill, 60);
+        } catch (_e) {}
+      }
+    }
+
+    if (mq.addEventListener) mq.addEventListener('change', apply);
+    else if (mq.addListener) mq.addListener(apply);
+    window.addEventListener('resize', syncSidebarTop, { passive: true });
+    setTimeout(apply, 120);
+    setTimeout(apply, 600);
+  })();
+</script>
+
+  <!-- Desktop-only silent auto-refresh new-news toast (>= 1024px) -->
+  <div id="desktopNewNewsToast" role="status" aria-live="polite">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+    <span id="desktopNewNewsToastText" class="text-[12px] font-bold leading-snug flex-1 min-w-0 truncate"></span>
+    <button id="desktopNewNewsToastClose" type="button" aria-label="بستن" class="shrink-0 opacity-60 hover:opacity-100 text-xs font-bold px-1">✕</button>
+  </div>
+
+<script>
+  (function setupDesktopSilentPoll() {
+    const TAB_LABELS_FA = {
+      crypto: 'کریپتو',
+      analysts: 'تحلیل',
+      fundamental: 'فاندامنتال',
+      ai: 'تکنولوژی',
+      watchlist: 'رادار'
+    };
+    const toastEl = document.getElementById('desktopNewNewsToast');
+    const toastText = document.getElementById('desktopNewNewsToastText');
+    const toastClose = document.getElementById('desktopNewNewsToastClose');
+    let _toastTimer = null;
+    let _lastNewTab = 'crypto';
+    let _lastNewId = '';
+    let _seededIds = null;
+    let _pollInFlight = false;
+
+    function hideToast() {
+      if (!toastEl) return;
+      toastEl.classList.remove('is-open');
+      if (_toastTimer) { clearTimeout(_toastTimer); _toastTimer = null; }
+    }
+
+    function showNewNewsToast(tab, title, itemId) {
+      if (!toastEl || !toastText) return;
+      const tabFa = TAB_LABELS_FA[tab] || 'اخبار';
+      const cleanTitle = String(title || '').trim();
+      const shortTitle = cleanTitle.length > 68 ? cleanTitle.slice(0, 65).trim() + '…' : cleanTitle;
+      const msg = `خبر جدید در ${tabFa}: ${shortTitle}`;
+      _lastNewTab = tab || 'crypto';
+      _lastNewId = itemId || '';
+      toastText.textContent = msg;
+      toastEl.classList.add('is-open');
+      if (_toastTimer) clearTimeout(_toastTimer);
+      _toastTimer = setTimeout(hideToast, 8000);
+
+      // Optional browser Notification only when already granted (never nags with permission prompt)
+      try {
+        if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+          const n = new Notification('myFeed', { body: msg });
+          n.onclick = () => {
+            window.focus();
+            jumpToNewItem();
+            n.close();
+          };
+        }
+      } catch (_e) {}
+    }
+
+    function jumpToNewItem() {
+      hideToast();
+      try {
+        const tabBtn = document.querySelector(`.tab-btn[data-tab="${_lastNewTab}"]`);
+        if (tabBtn) tabBtn.click();
+        if (_lastNewId) {
+          setTimeout(() => {
+            const card = document.querySelector(`[data-card-id="${CSS.escape(_lastNewId)}"]`);
+            if (card && card.scrollIntoView) {
+              card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          }, 180);
+        }
+      } catch (_e) {}
+    }
+
+    if (toastClose) toastClose.addEventListener('click', (e) => { e.stopPropagation(); hideToast(); });
+    if (toastEl) toastEl.addEventListener('click', jumpToNewItem);
+
+    async function silentDesktopPoll() {
+      if (window.innerWidth < 1024) return;
+      if (document.hidden || _pollInFlight) return;
+      if (typeof window.tryApplyServerFeedSnapshot !== 'function') return;
+      _pollInFlight = true;
+      try {
+        // Seed known IDs from existing state after initial load (never spam on first page load)
+        const _pst0 = (typeof window.__mfGetDesktopState === 'function') ? window.__mfGetDesktopState() : null;
+        if (_seededIds === null) {
+          if (_pst0 && Array.isArray(_pst0.items) && _pst0.items.length > 0) {
+            _seededIds = new Set(_pst0.items.filter(it => it && it.id).map(it => String(it.id)));
+          }
+          return;
+        }
+        const prevSet = new Set(_seededIds);
+        const prevScrollY = window.scrollY || 0;
+        const res = await window.tryApplyServerFeedSnapshot({ force: false, skipRender: true, timeoutMs: 10000 });
+        const _pst = (typeof window.__mfGetDesktopState === 'function') ? window.__mfGetDesktopState() : null;
+        if (!res || !res.usedSnapshot || !_pst || !Array.isArray(_pst.items)) return;
+        const freshItems = _pst.items.filter(it => it && it.id && !prevSet.has(String(it.id)));
+        _pst.items.forEach(it => { if (it && it.id) _seededIds.add(String(it.id)); });
+        if (freshItems.length > 0) {
+          // Update ONLY the header news count badge (zero full re-render!)
+          try {
+            const countEl = document.getElementById('liveCountBadge');
+            if (countEl && typeof toPersianDigits === 'function') {
+              countEl.textContent = `${toPersianDigits(_pst.items.length)} خبر`;
+            }
+          } catch (_e) {}
+
+          // Incrementally prepend ONLY matching new card DOM element(s) to #feedContainer without touching existing cards
+          const feedEl = document.getElementById('feedContainer');
+          const canPrependHere = feedEl && !_pst.onlyBookmarks && _pst.activeTab !== 'watchlist'
+            && (!_pst.activeFilter || _pst.activeFilter === 'all')
+            && !(document.getElementById('searchInput') && String(document.getElementById('searchInput').value || '').trim());
+          if (canPrependHere) {
+            const matching = freshItems.filter(it => String(it.category || 'crypto') === String(_pst.activeTab));
+            matching.slice().reverse().forEach(it => {
+              if (feedEl.querySelector(`[data-card-id="${CSS.escape(String(it.id))}"]`)) return;
+              const art = document.createElement('article');
+              art.className = 'glass-card rounded-[24px] p-4 sm:p-5 mf-new-card-in cursor-pointer';
+              art.setAttribute('data-card-id', String(it.id));
+              const titleText = String((it.titleFa && it.titleFa.trim()) || it.title || '').trim();
+              const sumText = String((it.summaryFa && it.summaryFa.trim()) || it.summary || '').trim();
+              const srcText = String(it.source || 'myFeed').trim();
+              const timeText = String(it.time || 'تازه منتشرشده').trim();
+              art.innerHTML = '';
+              const meta = document.createElement('div');
+              meta.className = 'flex items-center justify-between gap-2 text-[11px] opacity-75 mb-2';
+              const sSpan = document.createElement('span');
+              sSpan.className = 'font-bold';
+              sSpan.textContent = srcText;
+              const tSpan = document.createElement('span');
+              tSpan.textContent = timeText;
+              meta.appendChild(sSpan);
+              meta.appendChild(tSpan);
+              const h2 = document.createElement('h2');
+              h2.setAttribute('dir', 'auto');
+              h2.className = 'news-title text-[15px] font-extrabold leading-snug mb-1.5';
+              h2.textContent = titleText;
+              const sum = document.createElement('p');
+              sum.setAttribute('dir', 'auto');
+              sum.className = 'news-summary text-[12.5px] leading-relaxed opacity-85 line-clamp-2';
+              sum.textContent = sumText;
+              art.appendChild(meta);
+              art.appendChild(h2);
+              if (sumText) art.appendChild(sum);
+              art.addEventListener('click', () => {
+                if (typeof openArticleReader === 'function' && it.link) openArticleReader(it);
+                else if (it.link) window.open(it.link, '_blank', 'noopener,noreferrer');
+              });
+              feedEl.insertBefore(art, feedEl.firstChild);
+              // Keep user's exact scroll position when reading lower on the page
+              if (prevScrollY > 80) {
+                window.scrollTo({ top: prevScrollY + art.offsetHeight + 16, behavior: 'auto' });
+              }
+            });
+          }
+
+          const newest = freshItems[0];
+          const headline = (newest.titleFa && String(newest.titleFa).trim()) || newest.title || '';
+          if (headline) showNewNewsToast(newest.category || 'crypto', headline, newest.id);
+        }
+      } catch (_e) {
+      } finally {
+        _pollInFlight = false;
+        if (typeof window.fetchBriefingMarketTickers === 'function') {
+          window.fetchBriefingMarketTickers(false);
+        }
+      }
+    }
+
+    // Seed after initial load settles, then poll every 60 seconds on desktop only
+    setTimeout(() => {
+      const _sst = (typeof window.__mfGetDesktopState === 'function') ? window.__mfGetDesktopState() : null;
+      if (window.innerWidth >= 1024 && _sst && Array.isArray(_sst.items) && _sst.items.length > 0) {
+        _seededIds = new Set(_sst.items.filter(it => it && it.id).map(it => String(it.id)));
+      }
+    }, 3500);
+    setInterval(silentDesktopPoll, 60000);
+  })();
+</script>
+
+
+<script>
+  (function setupBriefingMarketTickers() {
+    const TICKERS_ENDPOINT = 'https://myfeed-api.aminmhr87.workers.dev/api/market-tickers';
+    const TARGET_KEYS = [
+      { id: 'BTC', label: 'BTC', kind: 'usd', aliases: ['btc', 'bitcoin', 'btcusdt', 'btc-usd'] },
+      { id: 'ETH', label: 'ETH', kind: 'usd', aliases: ['eth', 'ethereum', 'ethusdt', 'eth-usd'] },
+      { id: 'Gold', label: 'Gold', kind: 'usd', aliases: ['gold', 'xau', 'xauusd', 'gc=f'] },
+      { id: 'WTI', label: 'WTI', kind: 'usd2', aliases: ['wti', 'oil', 'crude', 'cl', 'cl=f', 'wtiusd'] },
+      { id: 'DXY', label: 'DXY', kind: 'idx2', aliases: ['dxy', 'dx-y.nyb', 'dx', 'usdollar', 'dollarindex', 'usdindex'] },
+      { id: 'SP500', label: 'S&P 500', kind: 'idx0', aliases: ['sp500', 's&p 500', 's&p500', 'spx', '^gspc', 'gspc', 'spy'] },
+      { id: 'US10Y', label: 'US10Y', kind: 'yield', aliases: ['us10y', '^tnx', 'tnx', '10y', 'us10yr', 'treasury10y'] }
+    ];
+
+    let _tickerState = {
+      BTC: { price: null, change: null, changeBps: null },
+      ETH: { price: null, change: null, changeBps: null },
+      Gold: { price: null, change: null, changeBps: null },
+      WTI: { price: null, change: null, changeBps: null },
+      DXY: { price: null, change: null, changeBps: null },
+      SP500: { price: null, change: null, changeBps: null },
+      US10Y: { price: null, change: null, changeBps: null }
+    };
+    let _inFlight = false;
+
+    function fmtPrice(tk, val) {
+      const n = Number(val);
+      if (!Number.isFinite(n) || n <= 0) return '—';
+      if (tk.kind === 'yield') return n.toFixed(2) + '%';
+      if (tk.kind === 'idx2') return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (tk.kind === 'idx0') return Math.round(n).toLocaleString('en-US');
+      if (tk.kind === 'usd2') return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (n >= 1000) return '$' + Math.round(n).toLocaleString('en-US');
+      return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fmtChange(tk, row) {
+      if (tk.kind === 'yield') {
+        if (Number.isFinite(Number(row.changeBps))) {
+          const bps = Number(row.changeBps);
+          if (bps !== 0) {
+            const sign = bps > 0 ? '+' : '';
+            const cls = bps > 0 ? 'is-up' : 'is-down';
+            const rounded = Math.round(bps);
+            return { text: `${sign}${rounded === 0 ? bps.toFixed(1) : rounded}bp`, cls };
+          }
+        }
+        const chg = Number(row.change);
+        if (Number.isFinite(chg) && chg !== 0) {
+          const sign = chg > 0 ? '+' : '';
+          const cls = chg > 0 ? 'is-up' : 'is-down';
+          if (Math.abs(chg) < 1) {
+            const estBps = Math.round(chg * 100);
+            if (estBps !== 0) return { text: `${sign}${estBps}bp`, cls };
+          }
+          return { text: `${sign}${chg.toFixed(2)}%`, cls };
+        }
+        return { text: '0bp', cls: '' };
+      }
+      const n = Number(row.change);
+      if (!Number.isFinite(n)) return { text: '', cls: '' };
+      const sign = n > 0 ? '+' : '';
+      const cls = n > 0 ? 'is-up' : (n < 0 ? 'is-down' : '');
+      return { text: `${sign}${n.toFixed(1)}%`, cls };
+    }
+
+    function renderChipsInner() {
+      return TARGET_KEYS.map(tk => {
+        const row = _tickerState[tk.id] || {};
+        const pText = fmtPrice(tk, row.price);
+        const ch = fmtChange(tk, row);
+        const chHtml = ch.text
+          ? `<span class="briefing-ticker-chg ${ch.cls}" dir="ltr">${ch.text}</span>`
+          : '';
+        return `<span class="briefing-ticker-chip mf-glass-pill" dir="ltr" data-ticker-id="${tk.id}"><span class="briefing-ticker-label">${tk.label}</span><span class="font-extrabold" dir="ltr">${pText}</span>${chHtml}</span>`;
+      }).join('');
+    }
+
+    function renderBriefingMarketTickersHtml() {
+      return `<div id="briefingMarketTickersStrip" dir="ltr" aria-label="قیمت زنده BTC، ETH، Gold، WTI، DXY، S&P 500 و US10Y">${renderChipsInner()}</div>`;
+    }
+
+    function updateDom() {
+      const strip = document.getElementById('briefingMarketTickersStrip');
+      if (strip) strip.innerHTML = renderChipsInner();
+    }
+
+    function parsePayload(data) {
+      if (!data || typeof data !== 'object') return false;
+      const source = (data.tickers && typeof data.tickers === 'object') ? data.tickers
+        : (data.data && typeof data.data === 'object' ? data.data : data);
+
+      let foundAny = false;
+      const entries = [];
+      if (Array.isArray(source)) {
+        source.forEach(item => {
+          if (!item || typeof item !== 'object') return;
+          const k = String(item.symbol || item.id || item.ticker || item.name || '').trim().toLowerCase();
+          if (k) entries.push([k, item]);
+        });
+      } else {
+        Object.keys(source).forEach(k => {
+          const val = source[k];
+          if (val && typeof val === 'object') entries.push([k.trim().toLowerCase(), val]);
+          else if (typeof val === 'number' || typeof val === 'string') entries.push([k.trim().toLowerCase(), { price: val }]);
+        });
+      }
+
+      TARGET_KEYS.forEach(tk => {
+        const hit = entries.find(([k]) => tk.aliases.includes(k));
+        if (!hit) return;
+        const obj = hit[1];
+        const rawP = obj.price ?? obj.last ?? obj.value ?? obj.usd ?? obj.close;
+        const rawC = obj.change24h ?? obj.changePct ?? obj.change_24h ?? obj.percentChange ?? obj.change;
+        const rawBps = obj.changeBps ?? obj.bps;
+        const p = (rawP !== undefined && rawP !== null && rawP !== '') ? Number(rawP) : null;
+        const c = (rawC !== undefined && rawC !== null && rawC !== '') ? Number(rawC) : null;
+        const bps = (rawBps !== undefined && rawBps !== null && rawBps !== '') ? Number(rawBps) : null;
+        if (Number.isFinite(p) && p > 0) {
+          _tickerState[tk.id] = {
+            price: p,
+            change: Number.isFinite(c) ? c : null,
+            changeBps: Number.isFinite(bps) ? bps : null
+          };
+          foundAny = true;
+        }
+      });
+      return foundAny;
+    }
+
+    async function fetchBriefingMarketTickers() {
+      if (_inFlight) return;
+      _inFlight = true;
+      try {
+        const res = await fetch(TICKERS_ENDPOINT, { method: 'GET', cache: 'no-store' });
+        if (!res.ok) return;
+        const json = await res.json();
+        if (parsePayload(json)) updateDom();
+      } catch (_e) {
+        // Silent fail while endpoint is not yet deployed or offline
+      } finally {
+        _inFlight = false;
+      }
+    }
+
+    window.renderBriefingMarketTickersHtml = renderBriefingMarketTickersHtml;
+    window.fetchBriefingMarketTickers = fetchBriefingMarketTickers;
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => setTimeout(fetchBriefingMarketTickers, 600), { once: true });
+    } else {
+      setTimeout(fetchBriefingMarketTickers, 600);
+    }
+    // Gentle refresh on mobile & desktop every 60s when visible
+    setInterval(() => {
+      if (!document.hidden) fetchBriefingMarketTickers();
+    }, 60000);
+  })();
 </script>
 
 </body>
