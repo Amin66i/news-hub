@@ -104,6 +104,23 @@
           }
         };
       })();
+      (function () {
+        function syncThemeColor() {
+          var meta = document.getElementById('themeColorMeta');
+          if (!meta) return;
+          var root = document.documentElement;
+          var isDark = root.getAttribute('data-theme') === 'dark';
+          var isAnd = root.classList.contains('is-android');
+          meta.setAttribute('content', isDark ? (isAnd ? '#111115' : '#0e0d12') : '#f7f2e9');
+        }
+        syncThemeColor();
+        if (typeof MutationObserver !== 'undefined') {
+          new MutationObserver(syncThemeColor).observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['data-theme', 'class']
+          });
+        }
+      })();
       window.__mfArticleLen = {
         get: function (url) {
           var k = String(url || '').trim();
@@ -161,7 +178,7 @@
   <link rel="manifest" href="./manifest.json" />
   <meta name="author" content="Amin Mehri" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta id="themeColorMeta" name="theme-color" content="#f7f5f2" />
+  <meta id="themeColorMeta" name="theme-color" content="#f7f2e9" />
   <link rel="apple-touch-icon" href="icon.jpg" />
   <link rel="icon" type="image/jpeg" href="icon.jpg" />
   <title>index</title>
@@ -467,7 +484,7 @@
     /* Toast (myTSE crisp glass + swipe-up dismiss) */
     .toast-pill {
       top: max(14px, env(safe-area-inset-top, 14px));
-      z-index: 260;
+      z-index: 180;
       border-radius: 999px;
       padding: 9px 15px;
       font-size: 12px;
@@ -5368,7 +5385,7 @@
     /* ===== Toast Placement: always cleanly below capsule header ===== */
     .toast-pill {
       top: calc(max(8px, env(safe-area-inset-top, 8px)) + var(--mf-header-height, 108px) + 10px) !important;
-      z-index: 260 !important;
+      z-index: 180 !important;
     }
     @media (min-width: 768px) {
       .toast-pill {
@@ -5589,6 +5606,7 @@
       z-index: 195;
       display: flex;
       flex-direction: column;
+      height: 100dvh;
       max-height: 100dvh;
       overflow: hidden;
       transform: translate3d(0, 100%, 0);
@@ -5686,6 +5704,49 @@
       font-weight: 800;
       margin: 0 0 14px;
       letter-spacing: -0.01em;
+    }
+    .ar-tr-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 14px;
+    }
+    .ar-tr-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(247, 242, 233, 0.80);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      color: #475569;
+    }
+    html:not(.is-android)[data-theme="light"] .ar-tr-pill {
+      backdrop-filter: blur(16px) saturate(1.4);
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    }
+    html[data-theme="dark"] .ar-tr-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+    }
+    .ar-tr-toggle {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0284c7;
+      background: transparent;
+      border: 0;
+      padding: 2px 4px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    html[data-theme="dark"] .ar-tr-toggle {
+      color: #38bdf8;
     }
     .ar-short-badge {
       display: inline-flex;
@@ -23255,7 +23316,21 @@ ${JSON.stringify(compactPayload)}`;
       if (!backdrop || !sheet || !contentEl) return;
 
       const _readerCache = new Map();
+      const _readerTranslateCache = new Map();
       let _activeReqToken = 0;
+
+      function isXHost(u) {
+        try {
+          const h = new URL(String(u || '')).hostname;
+          return /(^|\.)(x\.com|twitter\.com)$/i.test(h);
+        } catch (_) {
+          return false;
+        }
+      }
+      function hasPersianTitle(s) {
+        const m = String(s || '').match(/[\u0600-\u06FF]/g);
+        return Boolean(m && m.length >= 3);
+      }
 
       function getBridge() { return window.__myFeedSPBridge || null; }
       function esc(s) {
@@ -23420,8 +23495,114 @@ ${JSON.stringify(compactPayload)}`;
         }
       }
 
-      function renderExtracted(item, data, isShortItem) {
-        const title = String(data.title || item.title || '').trim();
+      function fillBodyNode(bodyEl, htmlStr, plainText, dir) {
+        bodyEl.innerHTML = '';
+        bodyEl.setAttribute('dir', dir);
+        if (htmlStr) {
+          bodyEl.appendChild(sanitizeArticleHtml(htmlStr));
+        } else if (plainText) {
+          plainText.split(/\n{2,}/).forEach(para => {
+            const t = para.trim();
+            if (!t) return;
+            const p = document.createElement('p');
+            p.textContent = t;
+            bodyEl.appendChild(p);
+          });
+        }
+      }
+
+      async function translateExtractedIfEnglish(articleUrl, item, data, bodyEl, trBarEl, reqToken, cleanWorkerUrl, cleanTk) {
+        const htmlStr = String(data.contentHtml || data.html || data.content || '').trim();
+        const plainText = String(data.textContent || data.text || '').trim();
+        const lang = String(data.lang || '').toLowerCase();
+        const origDir = detectDir(plainText || htmlStr, lang);
+        const isEnglish = lang.startsWith('en') || (!lang.startsWith('fa') && !lang.startsWith('ar') && origDir === 'ltr');
+        if (!isEnglish || (!htmlStr && !plainText)) return;
+
+        function mountTranslated(trObj) {
+          let showingFa = true;
+          function paint() {
+            trBarEl.innerHTML = '';
+            if (showingFa && trObj.mode === 'summary') {
+              const pill = document.createElement('span');
+              pill.className = 'ar-tr-pill';
+              pill.setAttribute('dir', 'rtl');
+              pill.textContent = 'خلاصه هوشمند مقاله بلند';
+              trBarEl.appendChild(pill);
+            } else {
+              trBarEl.appendChild(document.createElement('span'));
+            }
+            const toggle = document.createElement('button');
+            toggle.type = 'button';
+            toggle.className = 'ar-tr-toggle';
+            toggle.textContent = showingFa ? 'متن اصلی انگلیسی' : 'نسخه فارسی';
+            toggle.addEventListener('click', () => {
+              showingFa = !showingFa;
+              paint();
+            });
+            trBarEl.appendChild(toggle);
+            if (showingFa) {
+              fillBodyNode(bodyEl, trObj.html, '', 'rtl');
+            } else {
+              fillBodyNode(bodyEl, htmlStr, plainText, 'ltr');
+            }
+          }
+          paint();
+        }
+
+        if (_readerTranslateCache.has(articleUrl)) {
+          mountTranslated(_readerTranslateCache.get(articleUrl));
+          return;
+        }
+
+        trBarEl.innerHTML = '<span class="ar-tr-pill" dir="rtl"><span class="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin inline-block"></span><span>در حال ترجمه خبر...</span></span>';
+
+        const tCtrl = new AbortController();
+        const tTimer = setTimeout(() => tCtrl.abort(), 35000);
+        try {
+          const tHdrs = { 'Content-Type': 'application/json' };
+          if (cleanTk) tHdrs['x-myfeed-token'] = cleanTk;
+          const tRes = await fetch(cleanWorkerUrl + '/api/article-translate', {
+            method: 'POST',
+            headers: tHdrs,
+            signal: tCtrl.signal,
+            body: JSON.stringify({
+              url: articleUrl,
+              title: String(data.title || item.title || '').trim(),
+              html: htmlStr,
+              text: plainText,
+              lang: 'en'
+            })
+          });
+          clearTimeout(tTimer);
+          if (reqToken !== _activeReqToken) return;
+          if (!tRes.ok) {
+            trBarEl.innerHTML = '';
+            return;
+          }
+          const tData = await tRes.json().catch(() => null);
+          if (!tData || !tData.ok || !tData.html) {
+            trBarEl.innerHTML = '';
+            return;
+          }
+          const trObj = {
+            html: String(tData.html),
+            mode: String(tData.mode || 'full'),
+            title: String(tData.title || '')
+          };
+          _readerTranslateCache.set(articleUrl, trObj);
+          mountTranslated(trObj);
+        } catch (_) {
+          clearTimeout(tTimer);
+          if (reqToken !== _activeReqToken) return;
+          trBarEl.innerHTML = '';
+        }
+      }
+
+      function renderExtracted(item, data, isShortItem, trOpts) {
+        const cardTitle = String(item.title || '').trim();
+        const title = hasPersianTitle(cardTitle) ? cardTitle : String(data.title || cardTitle).trim();
+        const titleDir = hasPersianTitle(title) ? 'rtl' : detectDir(title, data.lang || '');
         const hero = safeImg(data.leadImage || data.image || item.image || item.imageUrl || item.thumbnail || '');
         const htmlStr = String(data.contentHtml || data.html || data.content || '').trim();
         const plainText = String(data.textContent || data.text || '').trim();
@@ -23432,10 +23613,14 @@ ${JSON.stringify(compactPayload)}`;
         if (title) {
           const h = document.createElement('h1');
           h.className = 'ar-title';
-          h.setAttribute('dir', dir);
+          h.setAttribute('dir', titleDir);
           h.textContent = title;
           contentEl.appendChild(h);
         }
+        const trBar = document.createElement('div');
+        trBar.className = 'ar-tr-bar';
+        trBar.setAttribute('dir', 'rtl');
+        contentEl.appendChild(trBar);
         if (hero) {
           const img = document.createElement('img');
           img.className = 'ar-hero';
@@ -23449,19 +23634,21 @@ ${JSON.stringify(compactPayload)}`;
         }
         const body = document.createElement('div');
         body.className = 'ar-body';
-        body.setAttribute('dir', dir);
-        if (htmlStr) {
-          body.appendChild(sanitizeArticleHtml(htmlStr));
-        } else if (plainText) {
-          plainText.split(/\n{2,}/).forEach(para => {
-            const t = para.trim();
-            if (!t) return;
-            const p = document.createElement('p');
-            p.textContent = t;
-            body.appendChild(p);
-          });
-        }
+        fillBodyNode(body, htmlStr, plainText, dir);
         contentEl.appendChild(body);
+
+        if (trOpts && trOpts.workerUrl) {
+          translateExtractedIfEnglish(
+            trOpts.articleUrl,
+            item,
+            data,
+            body,
+            trBar,
+            trOpts.reqToken,
+            trOpts.workerUrl,
+            trOpts.token
+          );
+        }
       }
 
       function renderLoading(item) {
@@ -23513,19 +23700,29 @@ ${JSON.stringify(compactPayload)}`;
         sheet.classList.add('is-open');
         sheet.setAttribute('aria-hidden', 'false');
 
-        // Only serve instantly from successful FULL-TEXT session cache (never block fresh fetch on failed/'short')
-        if (_readerCache.has(articleUrl)) {
-          const cached = _readerCache.get(articleUrl);
-          if (cached && cached.ok && !cached.isShort) {
-            if (window.__mfArticleLen) window.__mfArticleLen.set(articleUrl, 'full', cardId);
-            renderExtracted(item, cached.data, false);
-            return;
-          }
+        // Never call /api/article for x.com / twitter.com links
+        if (isXHost(articleUrl)) {
+          const sumLen = String(item.summary || item.originalSummary || '').trim().length;
+          if (window.__mfArticleLen && sumLen < 450) window.__mfArticleLen.set(articleUrl, 'short', cardId);
+          renderFallback(item, '', sumLen < 450);
+          return;
         }
 
         const wCfg = (b && b.getMyFeedWorkerConfig) ? b.getMyFeedWorkerConfig() : null;
         const workerUrl = ((wCfg && wCfg.url) ? String(wCfg.url).trim() : '') || (typeof DEFAULT_MYFEED_WORKER_URL === 'string' ? DEFAULT_MYFEED_WORKER_URL.trim() : '') || 'https://myfeed-api.aminmhr87.workers.dev';
         const cleanWorkerUrl = workerUrl.replace(/\/+$/, '');
+        const cleanTkOuter = String((wCfg && wCfg.token) || '').trim();
+
+        // Only serve instantly from successful FULL-TEXT session cache (never block fresh fetch on failed/'short')
+        if (_readerCache.has(articleUrl)) {
+          const cached = _readerCache.get(articleUrl);
+          if (cached && cached.ok && !cached.isShort) {
+            if (window.__mfArticleLen) window.__mfArticleLen.set(articleUrl, 'full', cardId);
+            renderExtracted(item, cached.data, false, { articleUrl, reqToken, workerUrl: cleanWorkerUrl, token: cleanTkOuter });
+            return;
+          }
+        }
+
         if (!cleanWorkerUrl) {
           renderFallback(item, 'متن کامل از سایت اصلی دریافت نشد', false);
           return;
@@ -23585,7 +23782,7 @@ ${JSON.stringify(compactPayload)}`;
           } else {
             _readerCache.delete(articleUrl);
           }
-          renderExtracted(item, data, isShort);
+          renderExtracted(item, data, isShort, { articleUrl, reqToken, workerUrl: cleanWorkerUrl, token: cleanTkOuter });
         } catch (err) {
           clearTimeout(timer);
           if (reqToken !== _activeReqToken) return;
