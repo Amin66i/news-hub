@@ -5413,6 +5413,287 @@
     html[data-theme="light"] #updateAllLiveStatus {
       color: #475569;
     }
+    /* ===== Full-Screen Article Reader View (#articleReaderSheet) ===== */
+    #articleReaderBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 190;
+      background: rgba(28, 25, 23, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+    }
+    html[data-theme="dark"] #articleReaderBackdrop {
+      background: rgba(0, 0, 0, 0.56);
+    }
+    #articleReaderBackdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #articleReaderSheet {
+      position: fixed;
+      inset: 0;
+      z-index: 195;
+      display: flex;
+      flex-direction: column;
+      max-height: 100dvh;
+      overflow: hidden;
+      transform: translate3d(0, 100%, 0);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+      background-color: #f7f2e9;
+      color: #1c1917;
+    }
+    #articleReaderSheet.is-open {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    html:not(.is-android):not([data-theme="dark"]) #articleReaderSheet {
+      background:
+        radial-gradient(62% 48% at 15% 8%, rgba(246, 224, 189, 0.55), transparent 72%),
+        radial-gradient(58% 52% at 88% 16%, rgba(235, 241, 248, 0.62), transparent 74%),
+        radial-gradient(60% 50% at 50% 94%, rgba(250, 236, 214, 0.48), transparent 76%),
+        #f7f2e9 !important;
+      color: #1c1917;
+    }
+    html:not(.is-android)[data-theme="dark"] #articleReaderSheet {
+      background: #141318 !important;
+      color: #f1f5f9;
+    }
+    html.is-android[data-theme="light"] #articleReaderSheet {
+      background:
+        radial-gradient(62% 48% at 15% 8%, rgba(246, 224, 189, 0.55), transparent 72%),
+        radial-gradient(58% 52% at 88% 16%, rgba(235, 241, 248, 0.62), transparent 74%),
+        radial-gradient(60% 50% at 50% 94%, rgba(250, 236, 214, 0.48), transparent 76%),
+        #f7f2e9 !important;
+      color: #1c1917;
+    }
+    html.is-android[data-theme="dark"] #articleReaderSheet {
+      background: #111115 !important;
+      color: #f1f5f9;
+    }
+    .ar-topbar,
+    .ar-bottombar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+    .ar-topbar {
+      padding-top: max(12px, env(safe-area-inset-top, 12px));
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      background: rgba(255, 255, 255, 0.78);
+    }
+    .ar-bottombar {
+      padding-bottom: max(12px, env(safe-area-inset-bottom, 12px));
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+      background: rgba(255, 255, 255, 0.84);
+      justify-content: center;
+    }
+    html:not(.is-android)[data-theme="light"] .ar-topbar,
+    html:not(.is-android)[data-theme="light"] .ar-bottombar {
+      backdrop-filter: blur(22px) saturate(1.5);
+      -webkit-backdrop-filter: blur(22px) saturate(1.5);
+    }
+    html[data-theme="dark"] .ar-topbar,
+    html[data-theme="dark"] .ar-bottombar {
+      background: rgba(20, 19, 24, 0.90);
+      border-color: rgba(255, 255, 255, 0.09);
+    }
+    html.is-android[data-theme="light"] .ar-topbar,
+    html.is-android[data-theme="light"] .ar-bottombar {
+      background: #fbf8f3;
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+    html.is-android[data-theme="dark"] .ar-topbar,
+    html.is-android[data-theme="dark"] .ar-bottombar {
+      background: #17161c;
+      border-color: rgba(255, 255, 255, 0.09);
+    }
+    .ar-scroll {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 20px 16px 32px;
+    }
+    .ar-container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .ar-hero {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 18px;
+      margin: 0 0 18px;
+      background: rgba(15, 23, 42, 0.06);
+    }
+    .ar-title {
+      font-size: clamp(1.2rem, 4.2vw, 1.65rem);
+      line-height: 1.48;
+      font-weight: 800;
+      margin: 0 0 14px;
+      letter-spacing: -0.01em;
+    }
+    .ar-note {
+      font-size: 12px;
+      line-height: 1.7;
+      padding: 10px 14px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      background: rgba(15, 23, 42, 0.05);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      color: #475569;
+    }
+    html[data-theme="dark"] .ar-note {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.1);
+      color: #cbd5e1;
+    }
+    .ar-body {
+      font-size: 15.5px;
+      line-height: 1.9;
+      word-break: break-word;
+    }
+    .ar-body p { margin: 0 0 14px; }
+    .ar-body h1, .ar-body h2, .ar-body h3, .ar-body h4 {
+      font-weight: 800;
+      line-height: 1.45;
+      margin: 22px 0 10px;
+    }
+    .ar-body h1 { font-size: 1.28em; }
+    .ar-body h2 { font-size: 1.18em; }
+    .ar-body h3 { font-size: 1.08em; }
+    .ar-body h4 { font-size: 1em; }
+    .ar-body ul, .ar-body ol {
+      margin: 0 0 16px;
+      padding-inline-start: 22px;
+    }
+    .ar-body ul { list-style: disc; }
+    .ar-body ol { list-style: decimal; }
+    .ar-body li { margin-bottom: 6px; }
+    .ar-body blockquote {
+      margin: 16px 0;
+      padding: 12px 16px;
+      border-inline-start: 3px solid #0284c7;
+      background: rgba(15, 23, 42, 0.04);
+      border-radius: 10px;
+      font-style: italic;
+      opacity: 0.92;
+    }
+    html[data-theme="dark"] .ar-body blockquote {
+      background: rgba(255, 255, 255, 0.05);
+      border-inline-start-color: #38bdf8;
+    }
+    .ar-body figure { margin: 18px 0; }
+    .ar-body img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 460px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin: 14px auto;
+    }
+    .ar-body figcaption {
+      font-size: 12px;
+      line-height: 1.6;
+      opacity: 0.7;
+      text-align: center;
+      margin-top: 6px;
+    }
+    .ar-body a {
+      color: #0284c7;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    html[data-theme="dark"] .ar-body a {
+      color: #38bdf8;
+    }
+    .ar-body hr {
+      border: 0;
+      border-top: 1px solid rgba(15, 23, 42, 0.12);
+      margin: 20px 0;
+    }
+    html[data-theme="dark"] .ar-body hr {
+      border-top-color: rgba(255, 255, 255, 0.12);
+    }
+    .ar-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 16px 0;
+      border-radius: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+    }
+    html[data-theme="dark"] .ar-table-wrap {
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .ar-body table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .ar-body th, .ar-body td {
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      text-align: start;
+      white-space: nowrap;
+    }
+    html[data-theme="dark"] .ar-body th, html[data-theme="dark"] .ar-body td {
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
+    .ar-body th {
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.05);
+    }
+    html[data-theme="dark"] .ar-body th {
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .ar-skel {
+      border-radius: 10px;
+      height: 14px;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.06) 25%, rgba(15, 23, 42, 0.12) 50%, rgba(15, 23, 42, 0.06) 75%);
+      background-size: 200% 100%;
+      animation: arShimmer 1.3s infinite linear;
+    }
+    html[data-theme="dark"] .ar-skel {
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.06) 25%, rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.06) 75%);
+      background-size: 200% 100%;
+    }
+    @keyframes arShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .ar-open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 360px;
+      padding: 11px 18px;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      background: #0f172a;
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .ar-open-btn {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
 </style>
 
 </head>
@@ -12459,13 +12740,23 @@ function normalizePersianGlossaryTerms(rawText) {
               </div>
 
               <!-- Card Footer Action Bar -->
-              <div class="mt-3.5 pt-3 border-t border-white/[0.07] flex items-center justify-between gap-1.5 flex-nowrap">
-                <button type="button" data-action="toggle-analysis" data-id="${escapeHtml(item.id)}" class="ios-press flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-2xl text-[11px] sm:text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${isExpanded ? 'mf-sem-info' : 'mf-translate-btn'}">
-                  <span>${isExpanded ? 'بستن تحلیل' : 'تحلیل جامع'}</span>
-                  <svg class="w-3.5 h-3.5 shrink-0 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
+              <div class="mt-3.5 pt-3 border-t border-white/[0.07] flex items-center justify-between gap-1.5 gap-y-1.5 flex-wrap">
+                <div class="flex items-center gap-1 sm:gap-1.5 flex-wrap min-w-0">
+                  <button type="button" data-action="toggle-analysis" data-id="${escapeHtml(item.id)}" class="ios-press flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-2xl text-[11px] sm:text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${isExpanded ? 'mf-sem-info' : 'mf-translate-btn'}">
+                    <span>${isExpanded ? 'بستن تحلیل' : 'تحلیل جامع'}</span>
+                    <svg class="w-3.5 h-3.5 shrink-0 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                  ${/^https:\/\//i.test(String(item.link || '').trim()) ? `
+                    <button type="button" data-action="open-reader" data-id="${escapeHtml(item.id)}" class="ios-press mf-glass-pill flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-2xl text-[10.5px] sm:text-[11px] font-semibold whitespace-nowrap shrink-0 transition-all">
+                      <svg class="w-3.5 h-3.5 shrink-0 opacity-75" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                      </svg>
+                      <span>${String(item.category || state.activeTab || '').toLowerCase() === 'analysis' ? 'مطالعه تحلیل' : 'مطالعه خبر'}</span>
+                    </button>
+                  ` : ''}
+                </div>
 
                 <div class="flex items-center gap-1 sm:gap-1.5 flex-nowrap shrink-0 justify-end">
                   ${(item.isSupabase || isUuid(item.id)) ? `
@@ -19848,6 +20139,8 @@ ${JSON.stringify(compactPayload)}`;
         formatFullPersianDateTime: (iso) => (typeof formatFullPersianDateTime === 'function' ? formatFullPersianDateTime(iso) : ''),
         sanitizeImageUrl: (u) => (typeof sanitizeImageUrl === 'function' ? sanitizeImageUrl(u) : ''),
         getSourceDomainMap: () => (typeof SOURCE_DOMAIN_MAP !== 'undefined' ? SOURCE_DOMAIN_MAP : {}),
+        getMyFeedWorkerConfig: () => (typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : null),
+        buildWorkerHeaders: (tk) => (typeof buildWorkerHeaders === 'function' ? buildWorkerHeaders(tk) : { 'Content-Type': 'application/json' }),
       };
       setTimeout(() => { positionTabActivePill(); scheduleAutoBatchTranslateCache(); }, 350);
     })();
@@ -22341,6 +22634,34 @@ ${JSON.stringify(compactPayload)}`;
     })();
   </script>
 
+  <!-- Full-Screen Article Reader View Sheet -->
+  <div id="articleReaderBackdrop" aria-hidden="true"></div>
+  <section id="articleReaderSheet" role="dialog" aria-modal="true" aria-labelledby="arSourceName" aria-hidden="true" dir="rtl">
+    <div class="ar-topbar">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div id="arAvatarWrap" class="relative w-9 h-9 rounded-xl flex items-center justify-center shrink-0 overflow-hidden border border-black/10 bg-white text-stone-800 text-xs font-extrabold">
+          <svg class="w-4 h-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        </div>
+        <div class="min-w-0">
+          <div id="arSourceName" class="text-xs font-extrabold truncate">منبع خبری</div>
+          <div id="arTimeLabel" class="text-[10.5px] opacity-65 truncate">—</div>
+        </div>
+      </div>
+      <button type="button" id="arCloseBtn" class="sp-action-btn w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-base leading-none cursor-pointer" aria-label="بستن">×</button>
+    </div>
+    <div id="arScroll" class="ar-scroll">
+      <div id="arContent" class="ar-container"></div>
+    </div>
+    <div class="ar-bottombar">
+      <a id="arOriginalLink" href="#" target="_blank" rel="noopener noreferrer" class="ar-open-btn">
+        <span>باز کردن در سایت اصلی</span>
+        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
   <!-- Dedicated myFeed Source Profile Sheet -->
   <div id="sourceProfileBackdrop" aria-hidden="true"></div>
   <section id="sourceProfileSheet" role="dialog" aria-modal="true" aria-labelledby="spSourceName" aria-hidden="true" dir="rtl">
@@ -22679,6 +23000,338 @@ ${JSON.stringify(compactPayload)}`;
       window.openSourceProfile = openSourceProfile;
       window.closeSourceProfile = closeSourceProfile;
     })();
+
+    /* Full-Screen Article Reader View Module (Zero AI tokens, strict DOMParser allowlist) */
+    (function () {
+      const backdrop = document.getElementById('articleReaderBackdrop');
+      const sheet = document.getElementById('articleReaderSheet');
+      const closeBtn = document.getElementById('arCloseBtn');
+      const avatarWrap = document.getElementById('arAvatarWrap');
+      const sourceNameEl = document.getElementById('arSourceName');
+      const timeLabelEl = document.getElementById('arTimeLabel');
+      const scrollEl = document.getElementById('arScroll');
+      const contentEl = document.getElementById('arContent');
+      const origLinkEl = document.getElementById('arOriginalLink');
+      if (!backdrop || !sheet || !contentEl) return;
+
+      const _readerCache = new Map();
+      let _activeReqToken = 0;
+      let _prevBodyOverflow = '';
+
+      function getBridge() { return window.__myFeedSPBridge || null; }
+      function esc(s) {
+        const b = getBridge();
+        return b ? b.escapeHtml(s) : String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+      function safeImg(u) {
+        const b = getBridge();
+        if (b && typeof b.sanitizeImageUrl === 'function') return b.sanitizeImageUrl(u) || '';
+        const s = String(u || '').trim();
+        return /^https:\/\//i.test(s) ? s : '';
+      }
+      function safeHttpsUrl(u) {
+        const s = String(u || '').trim();
+        if (!/^https:\/\//i.test(s)) return '';
+        try {
+          const parsed = new URL(s);
+          return parsed.protocol === 'https:' ? parsed.href : '';
+        } catch (_) {
+          return '';
+        }
+      }
+      function detectDir(text, langHint) {
+        const l = String(langHint || '').toLowerCase();
+        if (l.startsWith('fa') || l.startsWith('ar')) return 'rtl';
+        const sample = String(text || '');
+        const faMatches = sample.match(/[\u0600-\u06FF]/g) || [];
+        const enMatches = sample.match(/[A-Za-z]/g) || [];
+        if (faMatches.length > 0 && faMatches.length >= enMatches.length * 0.35) return 'rtl';
+        return enMatches.length > 20 ? 'ltr' : 'rtl';
+      }
+
+      const ALLOWED_TAGS = new Set([
+        'H1', 'H2', 'H3', 'H4', 'P', 'UL', 'OL', 'LI',
+        'BLOCKQUOTE', 'FIGURE', 'FIGCAPTION', 'IMG',
+        'TABLE', 'THEAD', 'TBODY', 'TR', 'TH', 'TD',
+        'STRONG', 'B', 'EM', 'I', 'BR', 'HR', 'A'
+      ]);
+
+      function sanitizeArticleHtml(rawHtml) {
+        const doc = new DOMParser().parseFromString(String(rawHtml || ''), 'text/html');
+        const out = document.createDocumentFragment();
+
+        function cleanNode(node, parent) {
+          if (node.nodeType === 3) {
+            parent.appendChild(document.createTextNode(node.nodeValue || ''));
+            return;
+          }
+          if (node.nodeType !== 1) return;
+          const tag = node.tagName.toUpperCase();
+          if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'IFRAME' || tag === 'OBJECT' || tag === 'EMBED' || tag === 'SVG' || tag === 'NOSCRIPT' || tag === 'FORM' || tag === 'INPUT' || tag === 'BUTTON') {
+            return;
+          }
+          if (!ALLOWED_TAGS.has(tag)) {
+            Array.from(node.childNodes).forEach(ch => cleanNode(ch, parent));
+            return;
+          }
+          if (tag === 'IMG') {
+            const src = safeImg(node.getAttribute('src') || node.getAttribute('data-src') || '');
+            if (!src) return;
+            const img = document.createElement('img');
+            img.setAttribute('src', src);
+            const alt = node.getAttribute('alt') || '';
+            if (alt) img.setAttribute('alt', alt.slice(0, 200));
+            img.setAttribute('loading', 'lazy');
+            img.setAttribute('decoding', 'async');
+            img.setAttribute('referrerpolicy', 'no-referrer');
+            img.setAttribute('data-img-fallback', 'hide');
+            parent.appendChild(img);
+            return;
+          }
+          if (tag === 'BR' || tag === 'HR') {
+            parent.appendChild(document.createElement(tag.toLowerCase()));
+            return;
+          }
+          const el = document.createElement(tag.toLowerCase());
+          if (tag === 'A') {
+            const href = safeHttpsUrl(node.getAttribute('href') || '');
+            if (href) {
+              el.setAttribute('href', href);
+              el.setAttribute('target', '_blank');
+              el.setAttribute('rel', 'noopener noreferrer');
+            }
+          }
+          Array.from(node.childNodes).forEach(ch => cleanNode(ch, el));
+          if (tag === 'TABLE') {
+            const wrap = document.createElement('div');
+            wrap.className = 'ar-table-wrap';
+            wrap.appendChild(el);
+            parent.appendChild(wrap);
+          } else {
+            parent.appendChild(el);
+          }
+        }
+
+        Array.from(doc.body.childNodes).forEach(ch => cleanNode(ch, out));
+        return out;
+      }
+
+      function renderFallback(item, reasonText) {
+        const title = item.title || '';
+        const summary = item.summary || item.originalSummary || '';
+        const hero = safeImg(item.image || item.imageUrl || item.thumbnail || '');
+        const dir = detectDir(title + ' ' + summary, '');
+        contentEl.innerHTML = '';
+        const note = document.createElement('div');
+        note.className = 'ar-note';
+        note.setAttribute('dir', 'rtl');
+        note.textContent = reasonText || 'متن کامل از سایت اصلی دریافت نشد';
+        contentEl.appendChild(note);
+
+        if (title) {
+          const h = document.createElement('h1');
+          h.className = 'ar-title';
+          h.setAttribute('dir', dir);
+          h.textContent = title;
+          contentEl.appendChild(h);
+        }
+        if (hero) {
+          const img = document.createElement('img');
+          img.className = 'ar-hero';
+          img.setAttribute('src', hero);
+          img.setAttribute('alt', title.slice(0, 140));
+          img.setAttribute('loading', 'lazy');
+          img.setAttribute('decoding', 'async');
+          img.setAttribute('referrerpolicy', 'no-referrer');
+          img.setAttribute('data-img-fallback', 'hide');
+          contentEl.appendChild(img);
+        }
+        if (summary) {
+          const body = document.createElement('div');
+          body.className = 'ar-body';
+          body.setAttribute('dir', dir);
+          const p = document.createElement('p');
+          p.textContent = summary;
+          body.appendChild(p);
+          contentEl.appendChild(body);
+        }
+      }
+
+      function renderExtracted(item, data) {
+        const title = String(data.title || item.title || '').trim();
+        const hero = safeImg(data.leadImage || data.image || item.image || item.imageUrl || item.thumbnail || '');
+        const htmlStr = String(data.contentHtml || data.html || data.content || '').trim();
+        const plainText = String(data.textContent || data.text || '').trim();
+        const dir = detectDir(plainText || htmlStr || title, data.lang || '');
+
+        contentEl.innerHTML = '';
+        if (title) {
+          const h = document.createElement('h1');
+          h.className = 'ar-title';
+          h.setAttribute('dir', dir);
+          h.textContent = title;
+          contentEl.appendChild(h);
+        }
+        if (hero) {
+          const img = document.createElement('img');
+          img.className = 'ar-hero';
+          img.setAttribute('src', hero);
+          img.setAttribute('alt', title.slice(0, 140));
+          img.setAttribute('loading', 'eager');
+          img.setAttribute('decoding', 'async');
+          img.setAttribute('referrerpolicy', 'no-referrer');
+          img.setAttribute('data-img-fallback', 'hide');
+          contentEl.appendChild(img);
+        }
+        const body = document.createElement('div');
+        body.className = 'ar-body';
+        body.setAttribute('dir', dir);
+        if (htmlStr) {
+          body.appendChild(sanitizeArticleHtml(htmlStr));
+        } else if (plainText) {
+          plainText.split(/\n{2,}/).forEach(para => {
+            const t = para.trim();
+            if (!t) return;
+            const p = document.createElement('p');
+            p.textContent = t;
+            body.appendChild(p);
+          });
+        }
+        contentEl.appendChild(body);
+      }
+
+      function renderLoading(item) {
+        const dir = detectDir(item.title || '', '');
+        contentEl.innerHTML =
+          `<h1 class="ar-title" dir="${dir}">${esc(item.title || '')}</h1>` +
+          '<div class="flex items-center gap-2 text-xs opacity-70 mb-5"><span class="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin inline-block"></span><span>در حال دریافت متن کامل...</span></div>' +
+          '<div class="ar-skel" style="height:180px;border-radius:16px;margin-bottom:20px;"></div>' +
+          '<div class="ar-skel" style="width:94%;"></div>' +
+          '<div class="ar-skel" style="width:100%;"></div>' +
+          '<div class="ar-skel" style="width:86%;"></div>' +
+          '<div class="ar-skel" style="width:92%;margin-top:20px;"></div>' +
+          '<div class="ar-skel" style="width:78%;"></div>';
+      }
+
+      async function openArticleReader(cardId) {
+        const b = getBridge();
+        const st = b && typeof b.getState === 'function' ? b.getState() : null;
+        const item = st && Array.isArray(st.items) ? st.items.find(it => it && it.id === cardId) : null;
+        if (!item) return;
+        const articleUrl = safeHttpsUrl(item.link || item.url || '');
+        if (!articleUrl) return;
+
+        const reqToken = ++_activeReqToken;
+        if (scrollEl) scrollEl.scrollTop = 0;
+
+        // Top bar metadata
+        const srcName = (b && b.canonicalSourceLabel) ? b.canonicalSourceLabel(item.source || '') : (item.source || 'منبع خبری');
+        sourceNameEl.textContent = srcName || 'منبع خبری';
+        timeLabelEl.textContent = (item.publishedAt && b && b.formatFullPersianDateTime)
+          ? b.formatFullPersianDateTime(item.publishedAt)
+          : (item.time || '—');
+
+        const globeSvg = '<svg class="w-4 h-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
+        const av = (b && b.resolveCardSourceAvatar) ? b.resolveCardSourceAvatar(item) : null;
+        if (av && av.url) {
+          avatarWrap.innerHTML = `${globeSvg}<img src="${esc(av.url)}" alt="" referrerpolicy="no-referrer" data-img-fallback="remove" class="absolute inset-0 w-full h-full ${av.isFavicon ? 'object-contain p-1.5 bg-white' : 'object-cover'}" />`;
+        } else {
+          avatarWrap.innerHTML = globeSvg;
+        }
+
+        origLinkEl.href = articleUrl;
+
+        // Open sheet + lock background scroll
+        if (!sheet.classList.contains('is-open')) {
+          _prevBodyOverflow = document.body.style.overflow;
+          document.body.style.overflow = 'hidden';
+        }
+        backdrop.classList.add('is-open');
+        backdrop.setAttribute('aria-hidden', 'false');
+        sheet.classList.add('is-open');
+        sheet.setAttribute('aria-hidden', 'false');
+
+        // Serve from per-session Map cache instantly
+        if (_readerCache.has(articleUrl)) {
+          const cached = _readerCache.get(articleUrl);
+          if (cached && cached.ok) renderExtracted(item, cached.data);
+          else renderFallback(item, 'متن کامل از سایت اصلی دریافت نشد');
+          return;
+        }
+
+        const wCfg = (b && b.getMyFeedWorkerConfig) ? b.getMyFeedWorkerConfig() : null;
+        if (!wCfg || wCfg.mode !== 'worker' || !wCfg.url) {
+          renderFallback(item, 'متن کامل از سایت اصلی دریافت نشد');
+          return;
+        }
+
+        renderLoading(item);
+
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 12000);
+        try {
+          const cleanWorkerUrl = String(wCfg.url).replace(/\/+$/, '');
+          const hdrs = (b && b.buildWorkerHeaders) ? b.buildWorkerHeaders(wCfg.token) : { 'Content-Type': 'application/json' };
+          const res = await fetch(cleanWorkerUrl + '/api/article?url=' + encodeURIComponent(articleUrl), {
+            method: 'GET',
+            headers: hdrs,
+            signal: controller.signal,
+            cache: 'no-store'
+          });
+          clearTimeout(timer);
+          if (reqToken !== _activeReqToken) return;
+          if (!res.ok) {
+            _readerCache.set(articleUrl, { ok: false });
+            renderFallback(item, 'متن کامل از سایت اصلی دریافت نشد');
+            return;
+          }
+          const data = await res.json().catch(() => null);
+          const textLen = Number((data && (data.textLength != null ? data.textLength : (data.textContent || data.text || '').length)) || 0);
+          if (!data || textLen < 120) {
+            _readerCache.set(articleUrl, { ok: false });
+            renderFallback(item, 'متن کامل از سایت اصلی دریافت نشد');
+            return;
+          }
+          _readerCache.set(articleUrl, { ok: true, data });
+          renderExtracted(item, data);
+        } catch (_) {
+          clearTimeout(timer);
+          if (reqToken !== _activeReqToken) return;
+          renderFallback(item, 'متن کامل از سایت اصلی دریافت نشد');
+        }
+      }
+
+      function closeArticleReader() {
+        if (!sheet.classList.contains('is-open')) return;
+        _activeReqToken++;
+        backdrop.classList.remove('is-open');
+        backdrop.setAttribute('aria-hidden', 'true');
+        sheet.classList.remove('is-open');
+        sheet.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = _prevBodyOverflow;
+      }
+
+      document.addEventListener('click', (ev) => {
+        const rawTarget = ev.target;
+        const el = (rawTarget && rawTarget.nodeType === 1) ? rawTarget : (rawTarget && rawTarget.parentElement);
+        const trg = el && typeof el.closest === 'function' ? el.closest('[data-action="open-reader"]') : null;
+        if (!trg) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        const cid = trg.getAttribute('data-id');
+        if (cid) openArticleReader(cid);
+      }, true);
+
+      if (closeBtn) closeBtn.addEventListener('click', closeArticleReader);
+      backdrop.addEventListener('click', closeArticleReader);
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape' && sheet.classList.contains('is-open')) closeArticleReader();
+      });
+
+      window.openArticleReader = openArticleReader;
+      window.closeArticleReader = closeArticleReader;
+    })();
+
   
     /* Sync --mf-header-height dynamically on resize / status-row changes */
     (function () {
