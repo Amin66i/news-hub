@@ -23524,8 +23524,10 @@ ${JSON.stringify(compactPayload)}`;
         }
 
         const wCfg = (b && b.getMyFeedWorkerConfig) ? b.getMyFeedWorkerConfig() : null;
-        if (!wCfg || wCfg.mode !== 'worker' || !wCfg.url) {
-          renderFallback(item, 'متن کامل از سایت اصلی دریافت نشد');
+        const workerUrl = ((wCfg && wCfg.url) ? String(wCfg.url).trim() : '') || (typeof DEFAULT_MYFEED_WORKER_URL === 'string' ? DEFAULT_MYFEED_WORKER_URL.trim() : '') || 'https://myfeed-api.aminmhr87.workers.dev';
+        const cleanWorkerUrl = workerUrl.replace(/\/+$/, '');
+        if (!cleanWorkerUrl) {
+          renderFallback(item, 'متن کامل از سایت اصلی دریافت نشد', false);
           return;
         }
 
@@ -23534,7 +23536,6 @@ ${JSON.stringify(compactPayload)}`;
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 25000);
         try {
-          const cleanWorkerUrl = String(wCfg.url).replace(/\/+$/, '');
           const cleanTk = String((wCfg && wCfg.token) || '').trim();
           const hdrs = cleanTk ? { 'x-myfeed-token': cleanTk } : {};
           const res = await fetch(cleanWorkerUrl + '/api/article?url=' + encodeURIComponent(articleUrl), {
