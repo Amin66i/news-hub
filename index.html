@@ -11109,6 +11109,14 @@ function normalizePersianGlossaryTerms(rawText) {
       function hasPersianChars(str) {
         return /[\u0600-\u06FF]/.test(String(str || ''));
       }
+      // v36: Only show «متن انگلیسی» toggle when a Persian headline has a distinct non-Persian original headline.
+      function hasDistinctEnglishOriginal(item) {
+        if (!item) return false;
+        const faTitle = String(item.titleFa || item.title || '').trim();
+        const origTitle = String(item.originalTitle || '').trim();
+        if (!faTitle || !origTitle) return false;
+        return hasPersianChars(faTitle) && !hasPersianChars(origTitle) && origTitle !== faTitle;
+      }
 
       function saveToLocalTranslationCache(item) {
         if (!item || !item.originalTitle || !item.title) return false;
@@ -11167,7 +11175,7 @@ function normalizePersianGlossaryTerms(rawText) {
           .find(el => el.getAttribute('data-card-id') === String(item.id));
         if (!cardEl) return false;
 
-        const hasOriginal = Boolean(item.originalTitle);
+        const hasOriginal = hasDistinctEnglishOriginal(item);
         const showingOriginal = hasOriginal && state.showOriginalIds.has(item.id);
         const displayTitle = showingOriginal ? item.originalTitle : item.title;
         const displaySummary = showingOriginal ? (item.originalSummary || item.summary) : item.summary;
@@ -11212,6 +11220,8 @@ function normalizePersianGlossaryTerms(rawText) {
           } else if (toggleBtn) {
             toggleBtn.textContent = 'متن انگلیسی';
           }
+        } else if (!hasOriginal && toggleBtn) {
+          toggleBtn.remove();
         }
         return true;
       }
@@ -11691,6 +11701,16 @@ function normalizePersianGlossaryTerms(rawText) {
             if (item && item.link && (typeof isGoogleNewsUrl === 'function' ? isGoogleNewsUrl(item.link) : /news\.google\.com/i.test(String(item.link)))) return false;
             if (item && /(marketwatch\.com|dowjones\.io\/public\/rss\/mw_topstories|\bmarketwatch\b)/i.test(`${item.source || ''} ${item.sourceUrl || ''} ${item.link || ''} ${item.feedKey || ''}`)) return false;
             if (!state.onlyBookmarks && typeof window.isItemFromDisabledBuiltin === 'function' && window.isItemFromDisabledBuiltin(item)) return false;
+            // v36: Hold untranslated English items off the visible feed until translated.
+            // They remain intact inside state.items and storage so they appear automatically once translated.
+            if (!state.onlyBookmarks) {
+              const _hasFaVisible = hasPersianChars(item.titleFa || item.title || '');
+              const _isUntranslatedEn = (typeof isCardUntranslatedEnglish === 'function')
+                ? isCardUntranslatedEnglish(item)
+                : (!item.translated && !_hasFaVisible);
+              if (_isUntranslatedEn && !item.translated) return false;
+              if (_isUntranslatedEn && !_hasFaVisible) return false;
+            }
             if (state.onlyBookmarks) {
               if (!state.bookmarks.has(item.id)) return false;
             } else if (state.activeTab === 'crypto') {
@@ -13215,7 +13235,7 @@ function normalizePersianGlossaryTerms(rawText) {
           const isBookmarked = state.bookmarks.has(item.id);
           const isExpanded = state.expandedIds.has(item.id);
           const _titleHasFa = hasPersianChars(item.title);
-          const hasOriginal = Boolean(item.originalTitle) && _titleHasFa;
+          const hasOriginal = hasDistinctEnglishOriginal(item);
           const showingOriginal = hasOriginal && state.showOriginalIds.has(item.id);
           const displayTitle = showingOriginal ? item.originalTitle : item.title;
           const displaySummary = showingOriginal ? (item.originalSummary || item.summary) : item.summary;
