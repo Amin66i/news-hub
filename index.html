@@ -11650,7 +11650,7 @@ function normalizePersianGlossaryTerms(rawText) {
       }
 
       const STORAGE_KEY_FILTER_NOISE = 'persian_news_hub_filter_analyst_noise_v1';
-      let _filterAnalystNoiseEnabled = true; safeSetStorage(STORAGE_KEY_FILTER_NOISE, true);
+      let _filterAnalystNoiseEnabled = (() => { try { const v = safeGetStorage(STORAGE_KEY_FILTER_NOISE); return v === true || v === 'true'; } catch { return false; } })();
       let _showFilteredAnalystNoise = false;
       let _lastFilteredNoiseCount = 0;
 
@@ -18708,88 +18708,75 @@ ${JSON.stringify(compactPayload)}`;
             }
             const wasLocalOnly = Boolean(localEntry && !serverHasUrl);
             removeDeletedRssTombstone(normUrl);
-            const beforeCount = (state.items || []).length;
-            const ok = wasLocalOnly ? true : await fetchLiveRss(fullUrl, cat, editedName);
-            if (ok) {
-              const postName = (wasLocalOnly && localEntry.name && !(_unifiedCustomName && _unifiedCustomName.value.trim())) ? localEntry.name : editedName;
-              const postTab = (wasLocalOnly && (localEntry.targetTab || localEntry.category) && !(_unifiedCustomName && _unifiedCustomName.value.trim())) ? (localEntry.targetTab || localEntry.category) : cat;
-              const headers = buildWorkerHeaders(wCfg.token);
-              let srvOk = false;
-              let srvData = null;
-              try {
-                const srvRes = await fetch(`${wCfg.url}/api/rss-sources`, {
-                  method: 'POST',
-                  headers,
-                  body: JSON.stringify({ name: postName, url: normUrl, targetTab: postTab })
-                });
-                if (srvRes.status === 401 || srvRes.status === 403) {
-                  if (!wasLocalOnly) saveCustomRssSource(postName, normUrl, postTab);
-                  setRssStatus('این منبع فعلاً فقط روی این دستگاه (لوکال) ماند؛ برای همگام‌سازی روی سرور، رمز ادمین معتبر لازم است (۴۰۱/۴۰۳).', 'error');
-                  showToast('فقط لوکال ذخیره شد — رمز ادمین لازم است', 'error');
-                  renderSourceFilters();
-                  renderSettingsCustomRssPills();
-                  if (typeof renderManagedSourcesList === 'function') renderManagedSourcesList();
-                  return;
-                }
-                if (!srvRes.ok) {
-                  if (!wasLocalOnly) saveCustomRssSource(postName, normUrl, postTab);
-                  const errJ = await srvRes.json().catch(() => null);
-                  setRssStatus((errJ && errJ.error) ? `${errJ.error} (فعلاً فقط روی این دستگاه ماند)` : `خطا در ذخیره روی سرور (${srvRes.status}) — منبع فعلاً فقط روی این دستگاه ماند.`, 'error');
-                  showToast('ذخیره روی سرور ناموفق بود — فعلاً لوکال ماند', 'error');
-                  renderSourceFilters();
-                  renderSettingsCustomRssPills();
-                  if (typeof renderManagedSourcesList === 'function') renderManagedSourcesList();
-                  return;
-                }
-                srvData = await srvRes.json().catch(() => null);
-                srvOk = Boolean(srvData && srvData.ok);
-              } catch {
-                if (!wasLocalOnly) saveCustomRssSource(postName, normUrl, postTab);
-                setRssStatus('ارتباط با سرور برقرار نشد — این منبع فعلاً فقط روی این دستگاه (لوکال) ماند تا همگام شود.', 'error');
-                showToast('آفلاین — منبع فعلاً فقط لوکال ماند', 'error');
+            const postName = (wasLocalOnly && localEntry.name && !(_unifiedCustomName && _unifiedCustomName.value.trim())) ? localEntry.name : editedName;
+            const postTab = (wasLocalOnly && (localEntry.targetTab || localEntry.category) && !(_unifiedCustomName && _unifiedCustomName.value.trim())) ? (localEntry.targetTab || localEntry.category) : cat;
+            const headers = buildWorkerHeaders(wCfg.token);
+            let srvOk = false;
+            let srvData = null;
+            try {
+              const srvRes = await fetch(`${wCfg.url}/api/rss-sources`, {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({ name: postName, url: normUrl, targetTab: postTab })
+              });
+              if (srvRes.status === 401 || srvRes.status === 403) {
+                setRssStatus('این منبع روی سرور ذخیره نشد — رمز ادمین معتبر لازم است (۴۰۱/۴۰۳).', 'error');
+                showToast('منبع روی سرور ذخیره نشد — رمز ادمین لازم است', 'error');
                 renderSourceFilters();
                 renderSettingsCustomRssPills();
                 if (typeof renderManagedSourcesList === 'function') renderManagedSourcesList();
                 return;
               }
-              if (!srvOk) {
-                if (!wasLocalOnly) saveCustomRssSource(postName, normUrl, postTab);
-                setRssStatus('پاسخ سرور نامعتبر بود — منبع فعلاً فقط روی این دستگاه (لوکال) ماند.', 'error');
+              if (!srvRes.ok) {
+                const errJ = await srvRes.json().catch(() => null);
+                const errMsg = (errJ && errJ.error) ? `${errJ.error} — منبع روی سرور ذخیره نشد.` : `خطا در ذخیره روی سرور (${srvRes.status}) — منبع ذخیره نشد.`;
+                setRssStatus(errMsg, 'error');
+                showToast('منبع روی سرور ذخیره نشد', 'error');
+                renderSourceFilters();
+                renderSettingsCustomRssPills();
+                if (typeof renderManagedSourcesList === 'function') renderManagedSourcesList();
                 return;
               }
-              try {
-                const savedName = (srvData && srvData.source && srvData.source.name) ? srvData.source.name : postName;
-                const savedUrl = (srvData && srvData.source && srvData.source.url) ? srvData.source.url : normUrl;
-                const savedTab = (srvData && srvData.source && srvData.source.targetTab) ? srvData.source.targetTab : postTab;
-                if (Array.isArray(srvData && srvData.sources)) {
-                  updateServerRssSet(srvData.sources);
-                  mergeServerRssSourcesIntoLocal(srvData.sources, true);
-                } else {
-                  _serverRssUrlsSet.add(normalizeRssUrl(savedUrl).toLowerCase());
-                  _serverRssLoaded = true;
-                  saveCustomRssSource(savedName, savedUrl, savedTab);
-                }
-              } catch {}
-              const addedDelta = Math.max(0, (state.items || []).length - beforeCount);
-              const catFa = TARGET_TAB_FA_MAP[postTab] || 'کریپتو';
-              const isDup = Boolean(srvData && srvData.duplicate);
-              if (wasLocalOnly) {
-                fetchLiveRss(fullUrl, postTab, postName).catch(() => {});
-                setRssStatus(`سایت ${postName} اضافه شد.`, 'success');
-                showToast(`سایت ${postName} اضافه شد`, 'success');
-              } else {
-                setRssStatus(`سایت ${postName} اضافه شد.`, 'success');
-                showToast(`سایت ${postName} اضافه شد`, 'success');
-              }
-              _unifiedInput.value = '';
-              _customNameDirty = false;
-              if (_unifiedCustomName) _unifiedCustomName.value = '';
-              if (_unifiedHint) _unifiedHint.textContent = '';
-              updateUnifiedHint();
+              srvData = await srvRes.json().catch(() => null);
+              srvOk = Boolean(srvData && srvData.ok);
+            } catch {
+              setRssStatus('ارتباط با سرور برقرار نشد — این منبع روی سرور ذخیره نشد.', 'error');
+              showToast('منبع روی سرور ذخیره نشد — خطای اتصال', 'error');
               renderSourceFilters();
               renderSettingsCustomRssPills();
               if (typeof renderManagedSourcesList === 'function') renderManagedSourcesList();
+              return;
             }
+            if (!srvOk) {
+              setRssStatus('پاسخ سرور نامعتبر بود — این منبع روی سرور ذخیره نشد.', 'error');
+              showToast('منبع روی سرور ذخیره نشد', 'error');
+              return;
+            }
+            try {
+              const savedName = (srvData && srvData.source && srvData.source.name) ? srvData.source.name : postName;
+              const savedUrl = (srvData && srvData.source && srvData.source.url) ? srvData.source.url : normUrl;
+              const savedTab = (srvData && srvData.source && srvData.source.targetTab) ? srvData.source.targetTab : postTab;
+              if (Array.isArray(srvData && srvData.sources)) {
+                updateServerRssSet(srvData.sources);
+                mergeServerRssSourcesIntoLocal(srvData.sources, true);
+              } else {
+                _serverRssUrlsSet.add(normalizeRssUrl(savedUrl).toLowerCase());
+                _serverRssLoaded = true;
+                saveCustomRssSource(savedName, savedUrl, savedTab);
+              }
+            } catch {}
+            setRssStatus(`سایت ${postName} توسط سرور تایید شد.`, 'success');
+            showToast('منبع خبری جدید توسط سرور تایید شد', 'success');
+            // Non-blocking client preview fetch after server confirms registration (CORS/timeout never blocks saving)
+            fetchLiveRss(fullUrl, postTab, postName).catch(() => {});
+            _unifiedInput.value = '';
+            _customNameDirty = false;
+            if (_unifiedCustomName) _unifiedCustomName.value = '';
+            if (_unifiedHint) _unifiedHint.textContent = '';
+            updateUnifiedHint();
+            renderSourceFilters();
+            renderSettingsCustomRssPills();
+            if (typeof renderManagedSourcesList === 'function') renderManagedSourcesList();
           }
         });
       }
@@ -19580,7 +19567,15 @@ ${JSON.stringify(compactPayload)}`;
           return;
         }
 
-        const parts = rssRows.map(buildRowHtml);
+        const hasLocalOnlyRss = rssRows.some(r => r && r.localOnly);
+        const parts = [];
+        if (hasLocalOnlyRss) {
+          parts.push(`<div class="flex items-center justify-between gap-2 px-2.5 py-2 mb-2 rounded-xl bg-amber-500/10 border border-amber-500/30">
+            <span class="text-[10.5px] font-semibold text-amber-500">منابع لوکال همگام‌نشده وجود دارد</span>
+            <button type="button" class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 ios-press shrink-0" data-src-sync-local="1">همگام‌سازی با سرور</button>
+          </div>`);
+        }
+        parts.push(...rssRows.map(buildRowHtml));
         parts.push(buildAccordionHtml('tg', 'تلگرام', tgIcon, tgRows));
         parts.push(buildAccordionHtml('x', 'توییتر / X', xIcon, xRows));
         listEl.innerHTML = parts.join('');
@@ -19672,6 +19667,23 @@ ${JSON.stringify(compactPayload)}`;
           const cancelBtn = ev.target.closest('[data-src-cancel]');
           if (cancelBtn) {
             clearPendingDelete();
+            renderManagedSourcesList();
+            return;
+          }
+          const syncLocalBtn = ev.target.closest('[data-src-sync-local]');
+          if (syncLocalBtn) {
+            syncLocalBtn.disabled = true;
+            syncLocalBtn.textContent = 'در حال ارسال...';
+            try {
+              const count = await backfillLocalOnlyRssSources(null, isServerAdminVerified(), { verbose: true });
+              if (count > 0) {
+                showToast('منبع خبری جدید توسط سرور تایید شد', 'success');
+              } else if (_rssBackfillLastError) {
+                showToast(_rssBackfillLastError, 'error');
+              }
+            } catch {
+              showToast('خطا در همگام‌سازی منابع لوکال', 'error');
+            }
             renderManagedSourcesList();
             return;
           }
@@ -20177,6 +20189,8 @@ ${JSON.stringify(compactPayload)}`;
       }
 
       function isLowQualityStubItem(item) {
+        // v34: bypassed on frontend so real news items are never silently hidden
+        return false;
         if (!item) return true;
         const rawTitle = _normalizeStubText(item.originalTitle || item.title || '');
         if (!rawTitle) return true;
@@ -20335,13 +20349,8 @@ ${JSON.stringify(compactPayload)}`;
             for (let i = 0; i < result.length; i++) {
               const cand = result[i];
               const candIsTg = isTelegramSourceItem(cand);
-              // Only fuzzy-dedup when at least one side is Telegram (e.g. DecryptNews vs Decrypt)
-              if (!incomingIsTg && !candIsTg) continue;
-              if (isFuzzyPrefixHeadlineMatch(cand, item)) {
-                existing = cand;
-                isFuzzyMatch = true;
-                break;
-              }
+              // v34: fuzzy Telegram deduplication disabled so Telegram posts are never dropped as duplicates
+              continue;
             }
           }
 
@@ -21256,7 +21265,8 @@ ${JSON.stringify(compactPayload)}`;
         deduplicateItems: (arr) => deduplicateItems(arr),
         persistItems: () => persistItems(),
         renderAll: () => renderAll(),
-        syncBodyScrollLock: () => syncBodyScrollLock()
+        syncBodyScrollLock: () => syncBodyScrollLock(),
+        showToast: (msg, type, onUndo) => { if (typeof showToast === 'function') showToast(msg, type, onUndo); }
       };
 
       (function sanitizeCachedTranslationsOnce() {
@@ -21678,6 +21688,8 @@ ${JSON.stringify(compactPayload)}`;
       }
 
       function shouldDropTelegramAsDuplicate(tgPost, existingItems) {
+        // v34: disabled so Telegram posts are never silently dropped as duplicates
+        return false;
         if (!tgPost) return true;
         const imgs = Array.isArray(tgPost.images) ? tgPost.images.filter(Boolean) : [];
         if (imgs.length >= 2) return false;
@@ -21822,6 +21834,10 @@ ${JSON.stringify(compactPayload)}`;
           : (window.__myFeedSPBridge && typeof window.__myFeedSPBridge.buildWorkerHeaders === 'function'
             ? window.__myFeedSPBridge.buildWorkerHeaders(wCfg.token)
             : (wCfg.token ? { 'Content-Type': 'application/json', 'x-myfeed-token': String(wCfg.token).trim() } : { 'Content-Type': 'application/json' }));
+        const _toastTg = (msg, type) => {
+          if (_b && typeof _b.showToast === 'function') _b.showToast(msg, type);
+          else if (typeof showToast === 'function') showToast(msg, type);
+        };
         setSocialStatus(`در حال افزودن @${ch} (${destLabel})...`);
         let _tgOk = false;
         try {
@@ -21830,25 +21846,26 @@ ${JSON.stringify(compactPayload)}`;
             headers,
             body: JSON.stringify({ urlOrUsername: ch, targetTab })
           });
-          if (res.ok) {
-            setSocialStatus(`کانال ${ch} اضافه شد.`);
+          const resData = await res.json().catch(() => null);
+          if (res.ok && resData && resData.ok === true) {
+            setSocialStatus(`کانال @${ch} توسط سرور تایید شد.`);
+            _toastTg('منبع خبری جدید توسط سرور تایید شد', 'success');
             if (input) input.value = '';
             _tgOk = true;
           } else if (res.status === 401 || res.status === 403) {
-            const localList = getLocalCustomChannels().filter(x => x.channel.toLowerCase() !== ch.toLowerCase());
-            localList.push({ channel: ch, targetTab });
-            saveLocalCustomChannels(localList);
-            setSocialStatus(`رمز دسترسی تنظیم یا تایید نشد (${res.status})؛ کانال @${ch} (${destLabel}) فقط محلی ذخیره شد.`, true);
+            setSocialStatus(`کانال @${ch} روی سرور ذخیره نشد — رمز ادمین معتبر لازم است (${res.status}).`, true);
+            _toastTg('منبع روی سرور ذخیره نشد — رمز ادمین لازم است', 'error');
+            return false;
           } else {
-            const errData = await res.json().catch(() => ({}));
-            setSocialStatus(errData.error || `خطا در افزودن @${ch} (${res.status})`, true);
+            const errMsg = (resData && resData.error) ? `${resData.error} — روی سرور ذخیره نشد.` : `خطا در افزودن @${ch} (${res.status}) — روی سرور ذخیره نشد.`;
+            setSocialStatus(errMsg, true);
+            _toastTg('منبع روی سرور ذخیره نشد', 'error');
             return false;
           }
         } catch {
-          const localList = getLocalCustomChannels().filter(x => x.channel.toLowerCase() !== ch.toLowerCase());
-          localList.push({ channel: ch, targetTab });
-          saveLocalCustomChannels(localList);
-          setSocialStatus(`اتصال به سرور برقرار نشد؛ کانال @${ch} (${destLabel}) فقط محلی ذخیره شد.`, true);
+          setSocialStatus(`اتصال به سرور برقرار نشد؛ کانال @${ch} روی سرور ذخیره نشد.`, true);
+          _toastTg('منبع روی سرور ذخیره نشد — خطای اتصال', 'error');
+          return false;
         }
         await renderSocialChannelChips();
         fetchTelegramSocialPosts().catch(() => {});
@@ -22227,6 +22244,10 @@ ${JSON.stringify(compactPayload)}`;
           : (window.__myFeedSPBridge && typeof window.__myFeedSPBridge.buildWorkerHeaders === 'function'
             ? window.__myFeedSPBridge.buildWorkerHeaders(wCfg.token)
             : (wCfg.token ? { 'Content-Type': 'application/json', 'x-myfeed-token': String(wCfg.token).trim() } : { 'Content-Type': 'application/json' }));
+        const _toastX = (msg, type) => {
+          if (_b && typeof _b.showToast === 'function') _b.showToast(msg, type);
+          else if (typeof showToast === 'function') showToast(msg, type);
+        };
         setSocialStatus(`در حال افزودن @${handle} (${destLabel})...`);
         let _xOk = false;
         try {
@@ -22235,25 +22256,26 @@ ${JSON.stringify(compactPayload)}`;
             headers,
             body: JSON.stringify({ handleOrUrl: handle, targetTab })
           });
-          if (res.ok) {
-            setSocialStatus(`اکانت ایکس ${handle} اضافه شد.`);
+          const resData = await res.json().catch(() => null);
+          if (res.ok && resData && resData.ok === true) {
+            setSocialStatus(`اکانت ایکس @${handle} توسط سرور تایید شد.`);
+            _toastX('منبع خبری جدید توسط سرور تایید شد', 'success');
             if (input) input.value = '';
             _xOk = true;
           } else if (res.status === 401 || res.status === 403) {
-            const localList = getLocalCustomXHandles().filter(x => x.handle.toLowerCase() !== handle.toLowerCase());
-            localList.push({ handle, targetTab });
-            saveLocalCustomXHandles(localList);
-            setSocialStatus(`رمز دسترسی تنظیم یا تایید نشد (${res.status})؛ اکانت @${handle} (${destLabel}) فقط محلی ذخیره شد.`, true);
+            setSocialStatus(`اکانت @${handle} روی سرور ذخیره نشد — رمز ادمین معتبر لازم است (${res.status}).`, true);
+            _toastX('منبع روی سرور ذخیره نشد — رمز ادمین لازم است', 'error');
+            return false;
           } else {
-            const errData = await res.json().catch(() => ({}));
-            setSocialStatus(errData.error || `خطا در افزودن @${handle} (${res.status})`, true);
+            const errMsg = (resData && resData.error) ? `${resData.error} — روی سرور ذخیره نشد.` : `خطا در افزودن @${handle} (${res.status}) — روی سرور ذخیره نشد.`;
+            setSocialStatus(errMsg, true);
+            _toastX('منبع روی سرور ذخیره نشد', 'error');
             return false;
           }
         } catch {
-          const localList = getLocalCustomXHandles().filter(x => x.handle.toLowerCase() !== handle.toLowerCase());
-          localList.push({ handle, targetTab });
-          saveLocalCustomXHandles(localList);
-          setSocialStatus(`اتصال به سرور برقرار نشد؛ اکانت @${handle} (${destLabel}) فقط محلی ذخیره شد.`, true);
+          setSocialStatus(`اتصال به سرور برقرار نشد؛ اکانت @${handle} روی سرور ذخیره نشد.`, true);
+          _toastX('منبع روی سرور ذخیره نشد — خطای اتصال', 'error');
+          return false;
         }
         await renderSocialCustomXPills();
         return _xOk;
