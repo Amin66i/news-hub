@@ -7540,20 +7540,6 @@
               <div class="space-y-1.5">
                 <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">تحلیل</div>
                 <div id="rssPresetGrid_analysts" class="grid grid-cols-2 gap-2">
-                  <button type="button" data-feed-key="glassnode" data-rss-url="https://insights.glassnode.com/rss/" data-rss-cat="analysts" data-rss-label="Glassnode" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
-                    <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=glassnode.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
-                      <span class="ltr-inline truncate" lang="en">Glassnode</span>
-                    </span>
-                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
-                  </button>
-                  <button type="button" data-feed-key="newsbtc_analysis" data-rss-url="https://www.newsbtc.com/analysis/feed/" data-rss-cat="analysts" data-rss-label="NewsBTC Analysis" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
-                    <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=newsbtc.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
-                      <span class="ltr-inline truncate" lang="en">NewsBTC</span>
-                    </span>
-                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
-                  </button>
                   <button type="button" data-feed-key="cryptopotato" data-rss-url="https://cryptopotato.com/feed/" data-rss-cat="analysts" data-rss-label="CryptoPotato" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
                       <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cryptopotato.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
@@ -11599,9 +11585,13 @@ function normalizePersianGlossaryTerms(rawText) {
         const tab = String(item.tab || '').toLowerCase();
         const target = String(item.targetTab || '').toLowerCase();
         const link = String(item.sourceUrl || item.link || item.url || '').toLowerCase();
-        if (/glassnode|cryptoquant|cryptoquant_official/i.test(src + ' ' + link)) return true;
+        const isKnownCryptoNews = /\b(cointelegraph|the\s*block|theblock|decrypt|cryptoslate|watcher\.?guru|coindesk)\b/i.test(src) ||
+          /(?:cointelegraph\.com|theblock\.co|decrypt\.co|cryptoslate\.com|watcher\.guru|coindesk\.com)/i.test(link);
+        if (target === 'crypto' || (isKnownCryptoNews && target !== 'analysts' && cat !== 'analysts')) return false;
+        if (/glassnode|cryptoquant|cryptoquant_official/i.test(src)) return true;
+        if (/(?:t\.me\/(?:s\/)?|x\.com\/|twitter\.com\/)(?:glassnode|cryptoquant|cryptoquant_official)\b/i.test(link)) return true;
         if (/on-?chain|آن[\s‌]?چین/.test(cat) || /on-?chain|آن[\s‌]?چین/.test(tab) || /on-?chain|آن[\s‌]?چین/.test(target)) return true;
-        if (/\bon-?chain\b|آن[\s‌]?چین/.test(tag)) return true;
+        if (/\bon-?chain\b|آن[\s‌]?چین/.test(tag) && cat !== 'crypto' && target !== 'crypto') return true;
         return false;
       }
       function getOnchainSearchHaystack(item) {
@@ -11708,7 +11698,10 @@ function normalizePersianGlossaryTerms(rawText) {
               const _isTg = typeof isTelegramPostItem === 'function' && isTelegramPostItem(item);
               const _isTw = typeof isSocialTwitterItem === 'function' && isSocialTwitterItem(item);
               const _dest = item.targetTab || '';
-              const _isAnalystTg = /glassnode|cryptoquant/i.test(`${item.source || ''} ${item.sourceUrl || item.link || ''}`);
+              const _isAnalystTg = (_isTg || _isTw) && _dest !== 'crypto' && (
+                /glassnode|cryptoquant/i.test(String(item.source || '')) ||
+                /(?:t\.me\/(?:s\/)?|x\.com\/|twitter\.com\/)(?:glassnode|cryptoquant|cryptoquant_official)\b/i.test(String(item.sourceUrl || item.link || ''))
+              );
               const _isAssignedOther = _isAnalystTg || (_dest && _dest !== 'crypto') || item.category === 'analysts' || item.category === 'fundamental' || item.category === 'ai';
               const _isHomeSocial = (item.category === 'social' || _isTg || _isTw) && !_isAssignedOther;
               if (!_isHomeSocial && (item.category !== 'crypto' || isOnchainItem(item) || _isAssignedOther)) return false;
@@ -19898,8 +19891,6 @@ ${JSON.stringify(compactPayload)}`;
         { key: 'cointelegraph', shortName: 'Cointelegraph', url: 'https://cointelegraph.com/rss', category: 'crypto', label: 'Cointelegraph' },
         { key: 'theblock', shortName: 'The Block', url: 'https://www.theblock.co/rss.xml', category: 'crypto', label: 'The Block' },
         { key: 'cryptoslate', shortName: 'CryptoSlate', url: 'https://cryptoslate.com/feed/', category: 'crypto', label: 'CryptoSlate' },
-        { key: 'glassnode', shortName: 'Glassnode', url: 'https://insights.glassnode.com/rss/', category: 'analysts', label: 'Glassnode (@glassnode)', defaultTopic: 'On-Chain' },
-        { key: 'newsbtc_analysis', shortName: 'NewsBTC Analysis', url: 'https://www.newsbtc.com/analysis/feed/', category: 'analysts', label: 'NewsBTC Analysis' },
         { key: 'cryptopotato', shortName: 'CryptoPotato', url: 'https://cryptopotato.com/feed/', category: 'analysts', label: 'CryptoPotato' },
         { key: 'chainalysis', shortName: 'Chainalysis Blog', url: 'https://blog.chainalysis.com/feed/', category: 'analysts', label: 'Chainalysis Blog' },
 
@@ -21257,6 +21248,7 @@ ${JSON.stringify(compactPayload)}`;
       window.__myFeedSocialBridge = {
         getState: () => state,
         getWorkerConfig: () => getMyFeedWorkerConfig(),
+        buildWorkerHeaders: (tk) => (typeof buildWorkerHeaders === 'function' ? buildWorkerHeaders(tk) : (tk ? { 'Content-Type': 'application/json', 'x-myfeed-token': String(tk).trim() } : { 'Content-Type': 'application/json' })),
         canonicalizeUrl: (u) => canonicalizeUrl(u),
         getItemCanonicalUrls: (it) => getItemCanonicalUrls(it),
         formatFullPersianDateTime: (iso) => formatFullPersianDateTime(iso),
@@ -21825,7 +21817,11 @@ ${JSON.stringify(compactPayload)}`;
         const targetTab = getSharedSourceTargetTab();
         const destLabel = TARGET_TAB_LABELS_FA[targetTab] || 'کریپتو';
         const _b = window.__myFeedSocialBridge; const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://api.myfeed.agency', token: '' };
-        const headers = buildWorkerHeaders(wCfg.token);
+        const headers = (_b && typeof _b.buildWorkerHeaders === 'function')
+          ? _b.buildWorkerHeaders(wCfg.token)
+          : (window.__myFeedSPBridge && typeof window.__myFeedSPBridge.buildWorkerHeaders === 'function'
+            ? window.__myFeedSPBridge.buildWorkerHeaders(wCfg.token)
+            : (wCfg.token ? { 'Content-Type': 'application/json', 'x-myfeed-token': String(wCfg.token).trim() } : { 'Content-Type': 'application/json' }));
         setSocialStatus(`در حال افزودن @${ch} (${destLabel})...`);
         let _tgOk = false;
         try {
@@ -21865,7 +21861,11 @@ ${JSON.stringify(compactPayload)}`;
         const localList = getLocalCustomChannels().filter(x => x.channel.toLowerCase() !== clean.toLowerCase());
         saveLocalCustomChannels(localList);
         const _b = window.__myFeedSocialBridge; const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://api.myfeed.agency', token: '' };
-        const headers = buildWorkerHeaders(wCfg.token);
+        const headers = (_b && typeof _b.buildWorkerHeaders === 'function')
+          ? _b.buildWorkerHeaders(wCfg.token)
+          : (window.__myFeedSPBridge && typeof window.__myFeedSPBridge.buildWorkerHeaders === 'function'
+            ? window.__myFeedSPBridge.buildWorkerHeaders(wCfg.token)
+            : (wCfg.token ? { 'Content-Type': 'application/json', 'x-myfeed-token': String(wCfg.token).trim() } : { 'Content-Type': 'application/json' }));
         try {
           const res = await fetch(`${wCfg.url}/api/social-channels?channel=${encodeURIComponent(clean)}`, {
             method: 'DELETE',
@@ -22222,7 +22222,11 @@ ${JSON.stringify(compactPayload)}`;
         const destLabel = TARGET_TAB_LABELS_FA[targetTab] || 'کریپتو';
         const _b = window.__myFeedSocialBridge;
         const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://api.myfeed.agency', token: '' };
-        const headers = buildWorkerHeaders(wCfg.token);
+        const headers = (_b && typeof _b.buildWorkerHeaders === 'function')
+          ? _b.buildWorkerHeaders(wCfg.token)
+          : (window.__myFeedSPBridge && typeof window.__myFeedSPBridge.buildWorkerHeaders === 'function'
+            ? window.__myFeedSPBridge.buildWorkerHeaders(wCfg.token)
+            : (wCfg.token ? { 'Content-Type': 'application/json', 'x-myfeed-token': String(wCfg.token).trim() } : { 'Content-Type': 'application/json' }));
         setSocialStatus(`در حال افزودن @${handle} (${destLabel})...`);
         let _xOk = false;
         try {
@@ -22262,7 +22266,11 @@ ${JSON.stringify(compactPayload)}`;
         saveLocalCustomXHandles(localList);
         const _b = window.__myFeedSocialBridge;
         const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://api.myfeed.agency', token: '' };
-        const headers = buildWorkerHeaders(wCfg.token);
+        const headers = (_b && typeof _b.buildWorkerHeaders === 'function')
+          ? _b.buildWorkerHeaders(wCfg.token)
+          : (window.__myFeedSPBridge && typeof window.__myFeedSPBridge.buildWorkerHeaders === 'function'
+            ? window.__myFeedSPBridge.buildWorkerHeaders(wCfg.token)
+            : (wCfg.token ? { 'Content-Type': 'application/json', 'x-myfeed-token': String(wCfg.token).trim() } : { 'Content-Type': 'application/json' }));
         try {
           const res = await fetch(`${wCfg.url}/api/x-accounts?handle=${encodeURIComponent(handle)}`, {
             method: 'DELETE',
