@@ -7503,7 +7503,7 @@
       const STORAGE_KEY_GEMINI_MODELS = 'persian_news_hub_gemini_models_v3';
       const STORAGE_KEY_AI_MODE = 'persian_news_hub_ai_mode_v1';
       const STORAGE_KEY_WORKER_URL = 'persian_news_hub_worker_url_v1';
-      const DEFAULT_MYFEED_WORKER_URL = 'https://myfeed-api.aminmhr87.workers.dev';
+      const DEFAULT_MYFEED_WORKER_URL = 'https://api.myfeed.agency';
       function normalizeWorkerUrl(raw) {
         const cleaned = String(raw || '').trim().replace(/\/+$/, '');
         if (!cleaned) return '';
@@ -9509,7 +9509,7 @@ function normalizePersianGlossaryTerms(rawText) {
         const host = document.getElementById('cryptoWatchlistSection');
         if (host) { host.dataset.wlSig = ''; renderCryptoWatchlist(); }
         try {
-          const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev' };
+          const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://api.myfeed.agency' };
           const q = `address=${encodeURIComponent(cleanAddr)}${network ? `&network=${encodeURIComponent(network)}` : ''}`;
           const res = await fetch(`${wCfg.url}/api/radar/token?${q}`);
           if (res.status === 404) {
@@ -9542,7 +9542,7 @@ function normalizePersianGlossaryTerms(rawText) {
         const host = document.getElementById('cryptoWatchlistSection');
         if (host) { host.dataset.wlSig = ''; renderCryptoWatchlist(); }
         try {
-          const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev' };
+          const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://api.myfeed.agency' };
           const q = scrChain && scrChain !== 'all' ? `?chain=${encodeURIComponent(scrChain)}` : '';
           const res = await fetch(`${wCfg.url}/api/screener${q}`);
           if (res.status === 404) {
@@ -18102,7 +18102,7 @@ ${JSON.stringify(compactPayload)}`;
               }
               const wCfgRe = typeof getMyFeedWorkerConfig === 'function'
                 ? getMyFeedWorkerConfig()
-                : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+                : { url: 'https://api.myfeed.agency', token: '' };
               if (!String((wCfgRe && wCfgRe.token) || '').trim()) {
                 setRssStatus('برای فعال‌سازی دوباره منبع پیش‌فرض، رمز ادمین لازم است.', 'error');
                 showToast('رمز ادمین لازم است', 'error');
@@ -18143,7 +18143,7 @@ ${JSON.stringify(compactPayload)}`;
             }
             const wCfg = typeof getMyFeedWorkerConfig === 'function'
               ? getMyFeedWorkerConfig()
-              : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+              : { url: 'https://api.myfeed.agency', token: '' };
             if (!_serverRssLoaded) {
               await syncCustomRssSourcesFromServer({ skipBackfill: true });
             }
@@ -18444,7 +18444,7 @@ ${JSON.stringify(compactPayload)}`;
       let _rssBackfillLastError = '';
       async function backfillLocalOnlyRssSources(serverSources, canManageGlobal, opts = {}) {
         if (_rssBackfillInFlight) return 0;
-        const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+        const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://api.myfeed.agency', token: '' };
         const statusEl = document.getElementById('socialChannelStatus');
         const srvSet = new Set();
         (Array.isArray(serverSources) ? serverSources : []).forEach(it => {
@@ -18549,7 +18549,7 @@ ${JSON.stringify(compactPayload)}`;
       }
 
       async function syncCustomRssSourcesFromServer(opts = {}) {
-        const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+        const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://api.myfeed.agency', token: '' };
         const reqSig = (typeof getWorkerCredSignature === 'function') ? getWorkerCredSignature(wCfg) : '';
         try {
           const getHeaders = buildWorkerHeaders(wCfg.token);
@@ -18592,7 +18592,7 @@ ${JSON.stringify(compactPayload)}`;
       setTimeout(() => { syncCustomRssSourcesFromServer(); }, 250);
 
       async function loadManagedSocialLists() {
-        const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+        const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://api.myfeed.agency', token: '' };
         const tgOut = [];
         const xOut = [];
         try {
@@ -19051,7 +19051,7 @@ ${JSON.stringify(compactPayload)}`;
           renderManagedSourcesList();
           // Re-POST to server so global KV stays in sync
           try {
-            const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+            const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://api.myfeed.agency', token: '' };
             const headers = buildWorkerHeaders(wCfg.token);
             await fetch(`${wCfg.url}/api/rss-sources`, {
               method: 'POST',
@@ -19094,7 +19094,7 @@ ${JSON.stringify(compactPayload)}`;
               return;
             }
             const bName = confirmBtn.getAttribute('data-src-name') || targetId;
-            const wCfgB = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+            const wCfgB = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://api.myfeed.agency', token: '' };
             try {
               const disRes = await fetch(`${wCfgB.url}/api/default-sources/disable`, {
                 method: 'POST',
@@ -19136,7 +19136,7 @@ ${JSON.stringify(compactPayload)}`;
           }
 
           if (kind === 'rss') {
-            const wCfgRss = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+            const wCfgRss = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://api.myfeed.agency', token: '' };
             const headersRss = buildWorkerHeaders(wCfgRss.token);
             try {
               const delRes = await fetch(`${wCfgRss.url}/api/rss-sources`, {
@@ -19204,7 +19204,7 @@ ${JSON.stringify(compactPayload)}`;
             return;
           }
 
-          const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+          const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://api.myfeed.agency', token: '' };
           const headers = buildWorkerHeaders(wCfg.token);
           const ep = kind === 'tg' ? '/api/social-channels' : '/api/x-accounts';
           const bodyPayload = kind === 'tg' ? { channel: targetId } : { handle: targetId };
@@ -21131,7 +21131,7 @@ ${JSON.stringify(compactPayload)}`;
       }
 
       async function loadSocialChannelsList() {
-        const _b = window.__myFeedSocialBridge; const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev' };
+        const _b = window.__myFeedSocialBridge; const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://api.myfeed.agency' };
         let remoteItems = [];
         try {
           const res = await fetch(`${wCfg.url}/api/social-channels`, { cache: 'no-store' });
@@ -21192,7 +21192,7 @@ ${JSON.stringify(compactPayload)}`;
         }
         const targetTab = getSharedSourceTargetTab();
         const destLabel = TARGET_TAB_LABELS_FA[targetTab] || 'کریپتو';
-        const _b = window.__myFeedSocialBridge; const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+        const _b = window.__myFeedSocialBridge; const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://api.myfeed.agency', token: '' };
         const headers = buildWorkerHeaders(wCfg.token);
         setSocialStatus(`در حال افزودن @${ch} (${destLabel})...`);
         let _tgOk = false;
@@ -21232,7 +21232,7 @@ ${JSON.stringify(compactPayload)}`;
         if (!clean) return;
         const localList = getLocalCustomChannels().filter(x => x.channel.toLowerCase() !== clean.toLowerCase());
         saveLocalCustomChannels(localList);
-        const _b = window.__myFeedSocialBridge; const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+        const _b = window.__myFeedSocialBridge; const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://api.myfeed.agency', token: '' };
         const headers = buildWorkerHeaders(wCfg.token);
         try {
           const res = await fetch(`${wCfg.url}/api/social-channels?channel=${encodeURIComponent(clean)}`, {
@@ -21252,7 +21252,7 @@ ${JSON.stringify(compactPayload)}`;
 
       window.handleAddSocialXUnified = handleAddSocialX;
       async function fetchTelegramSocialPosts() {
-        const _b = window.__myFeedSocialBridge; const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev' };
+        const _b = window.__myFeedSocialBridge; const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://api.myfeed.agency' };
         if (!wCfg.url) return { added: 0, addedCards: [] };
         const { channels, targetTabMap } = await loadSocialChannelsList();
         if (!channels.length) return { added: 0, addedCards: [] };
@@ -21539,7 +21539,7 @@ ${JSON.stringify(compactPayload)}`;
 
       async function loadSocialXHandlesList() {
         const _b = window.__myFeedSocialBridge;
-        const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev' };
+        const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://api.myfeed.agency' };
         let remoteList = [];
         try {
           const res = await fetch(`${wCfg.url}/api/x-accounts`, { cache: 'no-store' });
@@ -21589,7 +21589,7 @@ ${JSON.stringify(compactPayload)}`;
         const targetTab = getSharedSourceTargetTab();
         const destLabel = TARGET_TAB_LABELS_FA[targetTab] || 'کریپتو';
         const _b = window.__myFeedSocialBridge;
-        const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+        const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://api.myfeed.agency', token: '' };
         const headers = buildWorkerHeaders(wCfg.token);
         setSocialStatus(`در حال افزودن @${handle} (${destLabel})...`);
         let _xOk = false;
@@ -21629,7 +21629,7 @@ ${JSON.stringify(compactPayload)}`;
         const localList = getLocalCustomXHandles().filter(x => x.handle.toLowerCase() !== handle.toLowerCase());
         saveLocalCustomXHandles(localList);
         const _b = window.__myFeedSocialBridge;
-        const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://myfeed-api.aminmhr87.workers.dev', token: '' };
+        const wCfg = (_b && _b.getWorkerConfig) ? _b.getWorkerConfig() : { url: 'https://api.myfeed.agency', token: '' };
         const headers = buildWorkerHeaders(wCfg.token);
         try {
           const res = await fetch(`${wCfg.url}/api/x-accounts?handle=${encodeURIComponent(handle)}`, {
@@ -21881,7 +21881,7 @@ ${JSON.stringify(compactPayload)}`;
 
 <script>
 (function initMarketPulseModule() {
-  const WORKER_BASE = 'https://myfeed-api.aminmhr87.workers.dev';
+  const WORKER_BASE = 'https://api.myfeed.agency';
   const STORAGE_KEY_MP_CACHE = 'myfeed_market_pulse_cache_v1';
   const toFiniteNum = (v) => {
     if (v === null || v === undefined || v === '') return null;
@@ -24135,7 +24135,7 @@ ${JSON.stringify(compactPayload)}`;
         }
 
         const wCfg = (b && b.getMyFeedWorkerConfig) ? b.getMyFeedWorkerConfig() : null;
-        const workerUrl = ((wCfg && wCfg.url) ? String(wCfg.url).trim() : '') || (typeof DEFAULT_MYFEED_WORKER_URL === 'string' ? DEFAULT_MYFEED_WORKER_URL.trim() : '') || 'https://myfeed-api.aminmhr87.workers.dev';
+        const workerUrl = ((wCfg && wCfg.url) ? String(wCfg.url).trim() : '') || (typeof DEFAULT_MYFEED_WORKER_URL === 'string' ? DEFAULT_MYFEED_WORKER_URL.trim() : '') || 'https://api.myfeed.agency';
         const cleanWorkerUrl = workerUrl.replace(/\/+$/, '');
         const cleanTkOuter = String((wCfg && wCfg.token) || '').trim();
 
@@ -24530,7 +24530,7 @@ ${JSON.stringify(compactPayload)}`;
 
 <script>
   (function setupBriefingMarketTickers() {
-    const TICKERS_ENDPOINT = 'https://myfeed-api.aminmhr87.workers.dev/api/market-tickers';
+    const TICKERS_ENDPOINT = 'https://api.myfeed.agency/api/market-tickers';
     const TARGET_KEYS = [
       { id: 'BTC', label: 'BTC', kind: 'usd', aliases: ['btc', 'bitcoin', 'btcusdt', 'btc-usd'] },
       { id: 'ETH', label: 'ETH', kind: 'usd', aliases: ['eth', 'ethereum', 'ethusdt', 'eth-usd'] },
