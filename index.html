@@ -5819,68 +5819,123 @@
       font-weight: 800;
     }
 
-    /* ===== Full-Screen Article Reader View (#articleReaderSheet) ===== */
+    /* ===== Minimal Floating Article Reader View (#articleReaderSheet, v28) ===== */
     #articleReaderBackdrop {
       position: fixed;
       inset: 0;
       z-index: 190;
-      background: rgba(28, 25, 23, 0.28);
+      background: rgba(20, 18, 15, 0.34);
       opacity: 0;
       pointer-events: none;
       transition: opacity 220ms ease;
     }
     html[data-theme="dark"] #articleReaderBackdrop {
-      background: rgba(0, 0, 0, 0.56);
+      background: rgba(0, 0, 0, 0.54);
     }
     #articleReaderBackdrop.is-open {
       opacity: 1;
       pointer-events: auto;
     }
+    @media (min-width: 1024px) {
+      #articleReaderBackdrop {
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+    }
+    @media (max-width: 1023px) {
+      /* Android-lightweight: no stacked heavy backdrop blur */
+      #articleReaderBackdrop {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+    }
+
     #articleReaderSheet {
       position: fixed;
-      inset: 0;
       z-index: 195;
       display: flex;
       flex-direction: column;
-      height: 100dvh;
-      max-height: 100dvh;
       overflow: hidden;
-      transform: translate3d(0, 100%, 0);
-      opacity: 0;
+      border-radius: 28px;
       pointer-events: none;
+      opacity: 0;
+      contain: layout style;
       transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
-      background-color: #f7f2e9;
       color: #1c1917;
     }
-    #articleReaderSheet.is-open {
-      transform: translate3d(0, 0, 0);
-      opacity: 1;
-      pointer-events: auto;
+    /* Mobile (< 1024px): Android-lightweight floating bottom sheet */
+    @media (max-width: 1023px) {
+      #articleReaderSheet {
+        left: 8px;
+        right: 8px;
+        bottom: max(8px, env(safe-area-inset-bottom, 8px));
+        height: min(88dvh, calc(100dvh - max(20px, env(safe-area-inset-top, 20px))));
+        max-height: calc(100dvh - max(20px, env(safe-area-inset-top, 20px)));
+        transform: translate3d(0, calc(100% + 24px), 0);
+        background: rgba(255, 252, 246, 0.90);
+        backdrop-filter: blur(10px) saturate(120%);
+        -webkit-backdrop-filter: blur(10px) saturate(120%);
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        box-shadow: 0 18px 48px rgba(20, 18, 15, 0.22);
+      }
+      html[data-theme="dark"] #articleReaderSheet {
+        background: rgba(22, 22, 28, 0.92);
+        border-color: rgba(255, 255, 255, 0.12);
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.56);
+        color: #f1f5f9;
+      }
+      #articleReaderSheet.is-open {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .ar-grabber {
+        display: flex;
+        justify-content: center;
+        padding: 9px 0 3px;
+        flex-shrink: 0;
+      }
+      .ar-grabber-bar {
+        width: 38px;
+        height: 4px;
+        border-radius: 999px;
+        background: rgba(28, 25, 23, 0.18);
+      }
+      html[data-theme="dark"] .ar-grabber-bar {
+        background: rgba(255, 255, 255, 0.22);
+      }
     }
-    html:not(.is-android):not([data-theme="dark"]) #articleReaderSheet {
-      background:
-        radial-gradient(62% 48% at 15% 8%, rgba(246, 224, 189, 0.55), transparent 72%),
-        radial-gradient(58% 52% at 88% 16%, rgba(235, 241, 248, 0.62), transparent 74%),
-        radial-gradient(60% 50% at 50% 94%, rgba(250, 236, 214, 0.48), transparent 76%),
-        #f7f2e9 !important;
-      color: #1c1917;
+    /* Desktop (>= 1024px): Centered floating frosted-glass modal */
+    @media (min-width: 1024px) {
+      #articleReaderSheet {
+        left: 50%;
+        top: 50%;
+        width: min(calc(100vw - 48px), 870px);
+        max-height: 88vh;
+        height: min(88vh, 840px);
+        transform: translate3d(-50%, -46%, 0) scale(0.975);
+        background: rgba(255, 252, 246, 0.76);
+        backdrop-filter: blur(26px) saturate(150%);
+        -webkit-backdrop-filter: blur(26px) saturate(150%);
+        border: 1px solid rgba(255, 255, 255, 0.75);
+        box-shadow: 0 28px 80px rgba(20, 18, 15, 0.18), 0 4px 16px rgba(20, 18, 15, 0.06);
+      }
+      html[data-theme="dark"] #articleReaderSheet {
+        background: rgba(22, 22, 28, 0.78);
+        border-color: rgba(255, 255, 255, 0.12);
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.56), 0 4px 16px rgba(0, 0, 0, 0.28);
+        color: #f1f5f9;
+      }
+      #articleReaderSheet.is-open {
+        transform: translate3d(-50%, -50%, 0) scale(1);
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .ar-grabber {
+        display: none;
+      }
     }
-    html:not(.is-android)[data-theme="dark"] #articleReaderSheet {
-      background: #141318 !important;
-      color: #f1f5f9;
-    }
-    html.is-android[data-theme="light"] #articleReaderSheet {
-      background:
-        radial-gradient(62% 48% at 15% 8%, rgba(246, 224, 189, 0.55), transparent 72%),
-        radial-gradient(58% 52% at 88% 16%, rgba(235, 241, 248, 0.62), transparent 74%),
-        radial-gradient(60% 50% at 50% 94%, rgba(250, 236, 214, 0.48), transparent 76%),
-        #f7f2e9 !important;
-      color: #1c1917;
-    }
-    html.is-android[data-theme="dark"] #articleReaderSheet {
-      background: #111115 !important;
-      color: #f1f5f9;
-    }
+
     .ar-topbar {
       flex-shrink: 0;
       display: flex;
@@ -5888,26 +5943,73 @@
       justify-content: space-between;
       gap: 10px;
       padding: 12px 16px;
-      padding-top: max(12px, env(safe-area-inset-top, 12px));
-      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-      background: rgba(255, 255, 255, 0.78);
-    }
-    html:not(.is-android)[data-theme="light"] .ar-topbar {
-      backdrop-filter: blur(22px) saturate(1.5);
-      -webkit-backdrop-filter: blur(22px) saturate(1.5);
+      border-bottom: 1px solid rgba(28, 25, 23, 0.07);
+      background: transparent;
     }
     html[data-theme="dark"] .ar-topbar {
-      background: rgba(20, 19, 24, 0.90);
-      border-color: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.08);
     }
-    html.is-android[data-theme="light"] .ar-topbar {
-      background: #fbf8f3;
-      border-color: rgba(15, 23, 42, 0.08);
+    .ar-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
-    html.is-android[data-theme="dark"] .ar-topbar {
-      background: #17161c;
-      border-color: rgba(255, 255, 255, 0.09);
+    .ar-lang-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+      border: 1px solid rgba(28, 25, 23, 0.10);
+      background: rgba(255, 255, 255, 0.65);
+      color: #334155;
+      transition: transform 150ms ease, opacity 150ms ease;
     }
+    .ar-lang-pill:hover {
+      opacity: 0.88;
+    }
+    .ar-lang-pill:active {
+      transform: scale(0.96);
+    }
+    html[data-theme="dark"] .ar-lang-pill {
+      border-color: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+    }
+    .ar-lang-pill[hidden] {
+      display: none !important;
+    }
+    .ar-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      border: 1px solid rgba(28, 25, 23, 0.09);
+      background: rgba(255, 255, 255, 0.62);
+      color: #334155;
+      transition: transform 150ms ease, opacity 150ms ease;
+    }
+    .ar-close-btn:hover { opacity: 0.82; }
+    .ar-close-btn:active { transform: scale(0.94); }
+    html[data-theme="dark"] .ar-close-btn {
+      border-color: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.09);
+      color: #e2e8f0;
+    }
+
     .ar-scroll {
       flex: 1 1 auto;
       min-height: 0;
@@ -5916,7 +6018,12 @@
       -webkit-overflow-scrolling: touch;
       touch-action: pan-y;
       overscroll-behavior: contain;
-      padding: 18px 16px max(20px, env(safe-area-inset-bottom, 0px));
+      padding: 18px 20px 22px;
+    }
+    @media (max-width: 1023px) {
+      .ar-scroll {
+        padding: 14px 16px 18px;
+      }
     }
     .ar-body > :last-child {
       margin-bottom: 0 !important;
@@ -5926,19 +6033,76 @@
       max-width: 720px;
       margin: 0 auto;
     }
+
+    .ar-footer {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      border-top: 1px solid rgba(28, 25, 23, 0.07);
+      background: transparent;
+    }
+    html[data-theme="dark"] .ar-footer {
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+    .ar-source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #475569;
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      transition: opacity 150ms ease;
+    }
+    .ar-source-link:hover { opacity: 0.78; }
+    html[data-theme="dark"] .ar-source-link {
+      color: #cbd5e1;
+    }
+    .ar-footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ar-icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 1px solid rgba(28, 25, 23, 0.09);
+      background: rgba(255, 255, 255, 0.56);
+      color: #475569;
+      transition: transform 150ms ease, opacity 150ms ease;
+    }
+    .ar-icon-btn:hover { opacity: 0.85; }
+    .ar-icon-btn:active { transform: scale(0.93); }
+    html[data-theme="dark"] .ar-icon-btn {
+      border-color: rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.07);
+      color: #cbd5e1;
+    }
+
     .ar-hero {
+      display: block;
       width: 100%;
       max-height: 360px;
       object-fit: cover;
       border-radius: 18px;
       margin: 0 0 18px;
-      background: rgba(15, 23, 42, 0.06);
+      background: rgba(15, 23, 42, 0.05);
     }
     .ar-title {
-      font-size: clamp(1.2rem, 4.2vw, 1.65rem);
+      font-size: clamp(1.18rem, 4.1vw, 1.6rem);
       line-height: 1.48;
       font-weight: 800;
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       letter-spacing: -0.01em;
     }
     .ar-tr-bar {
@@ -5949,6 +6113,9 @@
       gap: 8px;
       margin: 0 0 14px;
     }
+    .ar-tr-bar:empty {
+      display: none;
+    }
     .ar-tr-pill {
       display: inline-flex;
       align-items: center;
@@ -5957,18 +6124,35 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      background: rgba(247, 242, 233, 0.80);
+      background: rgba(247, 242, 233, 0.82);
       border: 1px solid rgba(15, 23, 42, 0.08);
       color: #475569;
-    }
-    html:not(.is-android)[data-theme="light"] .ar-tr-pill {
-      backdrop-filter: blur(16px) saturate(1.4);
-      -webkit-backdrop-filter: blur(16px) saturate(1.4);
     }
     html[data-theme="dark"] .ar-tr-pill {
       background: rgba(255, 255, 255, 0.08);
       border-color: rgba(255, 255, 255, 0.12);
       color: #cbd5e1;
+    }
+    .ar-tr-retry {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(2, 132, 199, 0.28);
+      background: rgba(2, 132, 199, 0.10);
+      color: #0369a1;
+      transition: transform 150ms ease, opacity 150ms ease;
+    }
+    .ar-tr-retry:hover { opacity: 0.88; }
+    .ar-tr-retry:active { transform: scale(0.96); }
+    html[data-theme="dark"] .ar-tr-retry {
+      border-color: rgba(56, 189, 248, 0.34);
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
     }
     .ar-tr-toggle {
       font-size: 11px;
@@ -23549,9 +23733,10 @@ ${JSON.stringify(compactPayload)}`;
     })();
   </script>
 
-  <!-- Full-Screen Article Reader View Sheet -->
+  <!-- Minimal Floating Article Reader View Sheet (v28) -->
   <div id="articleReaderBackdrop" aria-hidden="true"></div>
   <section id="articleReaderSheet" role="dialog" aria-modal="true" aria-labelledby="arSourceName" aria-hidden="true" dir="rtl">
+    <div class="ar-grabber" aria-hidden="true"><span class="ar-grabber-bar"></span></div>
     <div class="ar-topbar">
       <div class="flex items-center gap-2.5 min-w-0">
         <div id="arAvatarWrap" class="relative w-9 h-9 rounded-xl flex items-center justify-center shrink-0 overflow-hidden border border-black/10 bg-white text-stone-800 text-xs font-extrabold">
@@ -23559,13 +23744,27 @@ ${JSON.stringify(compactPayload)}`;
         </div>
         <div class="min-w-0">
           <div id="arSourceName" class="text-xs font-extrabold truncate">منبع خبری</div>
-          <div id="arTimeLabel" class="text-[10.5px] opacity-65 truncate">—</div>
+          <div id="arTimeLabel" class="text-[10.5px] opacity-65 truncate" dir="rtl">—</div>
         </div>
       </div>
-      <button type="button" id="arCloseBtn" class="sp-action-btn w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-base leading-none cursor-pointer" aria-label="بستن">×</button>
+      <div class="ar-topbar-actions">
+        <button type="button" id="arHeaderLangToggle" class="ar-lang-pill" hidden aria-label="تغییر زبان مقاله">فارسی / متن اصلی</button>
+        <button type="button" id="arCloseBtn" class="ar-close-btn" aria-label="بستن">×</button>
+      </div>
     </div>
     <div id="arScroll" class="ar-scroll">
       <div id="arContent" class="ar-container"></div>
+    </div>
+    <div class="ar-footer">
+      <a id="arSourceLink" href="#" target="_blank" rel="noopener noreferrer" class="ar-source-link" hidden>مشاهده منبع ↗</a>
+      <div class="ar-footer-actions">
+        <button type="button" id="arRetryBtn" class="ar-icon-btn" title="تلاش مجدد" aria-label="تلاش مجدد">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+        <button type="button" id="arCopyBtn" class="ar-icon-btn" title="کپی لینک خبر" aria-label="کپی لینک خبر">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -23915,11 +24114,15 @@ ${JSON.stringify(compactPayload)}`;
       window.closeSourceProfile = closeSourceProfile;
     })();
 
-    /* Full-Screen Article Reader View Module (Zero AI tokens, strict DOMParser allowlist) */
+    /* Minimal Floating Article Reader View Module (v28, Zero AI tokens, strict DOMParser allowlist) */
     (function () {
       const backdrop = document.getElementById('articleReaderBackdrop');
       const sheet = document.getElementById('articleReaderSheet');
       const closeBtn = document.getElementById('arCloseBtn');
+      const headerLangToggle = document.getElementById('arHeaderLangToggle');
+      const sourceLinkEl = document.getElementById('arSourceLink');
+      const copyBtn = document.getElementById('arCopyBtn');
+      const retryBtn = document.getElementById('arRetryBtn');
       const avatarWrap = document.getElementById('arAvatarWrap');
       const sourceNameEl = document.getElementById('arSourceName');
       const timeLabelEl = document.getElementById('arTimeLabel');
@@ -23930,6 +24133,36 @@ ${JSON.stringify(compactPayload)}`;
       const _readerCache = new Map();
       const _readerTranslateCache = new Map();
       let _activeReqToken = 0;
+      let _activeItem = null;
+      let _activeUrl = '';
+      let _activeHeaderToggleHandler = null;
+
+      const COPY_ICON_SVG = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+      const CHECK_ICON_SVG = '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
+      function resetHeaderLangToggle() {
+        _activeHeaderToggleHandler = null;
+        if (headerLangToggle) {
+          headerLangToggle.hidden = true;
+          headerLangToggle.textContent = 'فارسی / متن اصلی';
+        }
+      }
+
+      if (headerLangToggle) {
+        headerLangToggle.addEventListener('click', () => {
+          if (typeof _activeHeaderToggleHandler === 'function') _activeHeaderToggleHandler();
+        });
+      }
+
+      function bindReaderImgFallback(img) {
+        if (!img) return;
+        const hideImg = () => { img.style.display = 'none'; };
+        img.addEventListener('error', hideImg, { once: true });
+        img.addEventListener('load', () => {
+          if (!img.naturalWidth) hideImg();
+        }, { once: true });
+        if (img.complete && img.naturalWidth === 0) hideImg();
+      }
 
       function isXHost(u) {
         try {
@@ -24007,6 +24240,7 @@ ${JSON.stringify(compactPayload)}`;
             img.setAttribute('decoding', 'async');
             img.setAttribute('referrerpolicy', 'no-referrer');
             img.setAttribute('data-img-fallback', 'hide');
+            bindReaderImgFallback(img);
             parent.appendChild(img);
             return;
           }
@@ -24047,6 +24281,7 @@ ${JSON.stringify(compactPayload)}`;
       }
 
       function renderFallback(item, reasonText, isShortItem) {
+        resetHeaderLangToggle();
         const title = item.title || '';
         const summary = String(item.summary || item.originalSummary || '').trim();
         const rssHtml = String(item.contentHtml || '').trim();
@@ -24083,6 +24318,7 @@ ${JSON.stringify(compactPayload)}`;
           img.setAttribute('decoding', 'async');
           img.setAttribute('referrerpolicy', 'no-referrer');
           img.setAttribute('data-img-fallback', 'hide');
+          bindReaderImgFallback(img);
           contentEl.appendChild(img);
         }
         if (hasRichRss) {
@@ -24159,13 +24395,17 @@ ${JSON.stringify(compactPayload)}`;
         const lang = String(data.lang || '').toLowerCase();
         const origDir = detectDir(plainText || htmlStr, lang);
         const isEnglish = lang.startsWith('en') || (!lang.startsWith('fa') && !lang.startsWith('ar') && origDir === 'ltr');
-        if (!isEnglish || (!htmlStr && !plainText)) return;
+        if (!isEnglish || (!htmlStr && !plainText)) {
+          resetHeaderLangToggle();
+          return;
+        }
 
         function mountTranslated(trObj) {
           let showingFa = true;
           const titleEl = contentEl ? contentEl.querySelector('.ar-title') : null;
           const origTitleText = titleEl ? String(titleEl.textContent || '') : '';
           const origTitleDir = titleEl ? (titleEl.getAttribute('dir') || origDir) : origDir;
+
           function paint() {
             trBarEl.innerHTML = '';
             if (showingFa && trObj.mode === 'summary') {
@@ -24174,18 +24414,11 @@ ${JSON.stringify(compactPayload)}`;
               pill.setAttribute('dir', 'rtl');
               pill.textContent = 'خلاصه هوشمند مقاله بلند';
               trBarEl.appendChild(pill);
-            } else {
-              trBarEl.appendChild(document.createElement('span'));
             }
-            const toggle = document.createElement('button');
-            toggle.type = 'button';
-            toggle.className = 'ar-tr-toggle';
-            toggle.textContent = showingFa ? 'متن اصلی انگلیسی' : 'نسخه فارسی';
-            toggle.addEventListener('click', () => {
-              showingFa = !showingFa;
-              paint();
-            });
-            trBarEl.appendChild(toggle);
+            if (headerLangToggle) {
+              headerLangToggle.hidden = false;
+              headerLangToggle.textContent = showingFa ? 'متن اصلی' : 'فارسی';
+            }
             if (showingFa) {
               const trTitle = String(trObj.title || '').trim();
               if (titleEl && trTitle && hasPersianTitle(trTitle) && !hasPersianTitle(origTitleText)) {
@@ -24203,7 +24436,85 @@ ${JSON.stringify(compactPayload)}`;
               fillBodyNode(bodyEl, htmlStr, plainText, 'ltr');
             }
           }
+
+          _activeHeaderToggleHandler = () => {
+            showingFa = !showingFa;
+            paint();
+          };
           paint();
+        }
+
+        function renderTranslateError(errText) {
+          resetHeaderLangToggle();
+          fillBodyNode(bodyEl, htmlStr, plainText, origDir);
+          trBarEl.innerHTML = '';
+          const pill = document.createElement('span');
+          pill.className = 'ar-tr-pill';
+          pill.setAttribute('dir', 'rtl');
+          pill.textContent = errText || 'ترجمه در دسترس نشد';
+          const retry = document.createElement('button');
+          retry.type = 'button';
+          retry.className = 'ar-tr-retry';
+          retry.setAttribute('data-action', 'retry-translate');
+          retry.textContent = 'تلاش مجدد';
+          retry.addEventListener('click', () => {
+            _readerTranslateCache.delete(articleUrl);
+            runTranslate();
+          });
+          trBarEl.appendChild(pill);
+          trBarEl.appendChild(retry);
+        }
+
+        async function runTranslate() {
+          if (reqToken !== _activeReqToken) return;
+          resetHeaderLangToggle();
+          trBarEl.innerHTML = '<span class="ar-tr-pill" dir="rtl"><span class="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin inline-block"></span><span>در حال ترجمه خبر...</span></span>';
+
+          const tCtrl = new AbortController();
+          const tTimer = setTimeout(() => tCtrl.abort(), 45000);
+          try {
+            const tHdrs = { 'Content-Type': 'application/json' };
+            if (cleanTk) tHdrs['x-myfeed-token'] = cleanTk;
+            const trPayload = {
+              url: articleUrl,
+              title: String(data.title || item.title || '').trim(),
+              lang: 'en'
+            };
+            if (plainText) {
+              trPayload.text = plainText;
+            } else if (htmlStr) {
+              trPayload.html = htmlStr;
+            }
+            const tRes = await fetch(cleanWorkerUrl + '/api/article-translate', {
+              method: 'POST',
+              headers: tHdrs,
+              signal: tCtrl.signal,
+              body: JSON.stringify(trPayload)
+            });
+            clearTimeout(tTimer);
+            if (reqToken !== _activeReqToken) return;
+            if (!tRes.ok) {
+              renderTranslateError('خطا در ترجمه خبر');
+              return;
+            }
+            const tData = await tRes.json().catch(() => null);
+            if (!tData || !tData.ok || !tData.html) {
+              renderTranslateError('ترجمه کامل دریافت نشد');
+              return;
+            }
+            const trObj = {
+              html: String(tData.html),
+              mode: String(tData.mode || 'full'),
+              title: String(tData.titleFa || tData.title || '').trim()
+            };
+            _readerTranslateCache.set(articleUrl, trObj);
+            mountTranslated(trObj);
+          } catch (err) {
+            clearTimeout(tTimer);
+            if (reqToken !== _activeReqToken) return;
+            const isAbort = Boolean(err && (err.name === 'AbortError' || /abort|timeout/i.test(String(err.message || ''))));
+            renderTranslateError(isAbort ? 'زمان ترجمه به پایان رسید' : 'خطا در ارتباط با سرویس ترجمه');
+          }
         }
 
         if (_readerTranslateCache.has(articleUrl)) {
@@ -24211,54 +24522,11 @@ ${JSON.stringify(compactPayload)}`;
           return;
         }
 
-        trBarEl.innerHTML = '<span class="ar-tr-pill" dir="rtl"><span class="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin inline-block"></span><span>در حال ترجمه خبر...</span></span>';
-
-        const tCtrl = new AbortController();
-        const tTimer = setTimeout(() => tCtrl.abort(), 35000);
-        try {
-          const tHdrs = { 'Content-Type': 'application/json' };
-          if (cleanTk) tHdrs['x-myfeed-token'] = cleanTk;
-          const tRes = await fetch(cleanWorkerUrl + '/api/article-translate', {
-            method: 'POST',
-            headers: tHdrs,
-            signal: tCtrl.signal,
-            body: JSON.stringify({
-              url: articleUrl,
-              title: String(data.title || item.title || '').trim(),
-              html: htmlStr,
-              text: plainText,
-              lang: 'en'
-            })
-          });
-          clearTimeout(tTimer);
-          if (reqToken !== _activeReqToken) return;
-          if (!tRes.ok) {
-            trBarEl.innerHTML = '';
-            fillBodyNode(bodyEl, htmlStr, plainText, origDir);
-            return;
-          }
-          const tData = await tRes.json().catch(() => null);
-          if (!tData || !tData.ok || !tData.html) {
-            trBarEl.innerHTML = '';
-            fillBodyNode(bodyEl, htmlStr, plainText, origDir);
-            return;
-          }
-          const trObj = {
-            html: String(tData.html),
-            mode: String(tData.mode || 'full'),
-            title: String(tData.titleFa || tData.title || '').trim()
-          };
-          _readerTranslateCache.set(articleUrl, trObj);
-          mountTranslated(trObj);
-        } catch (_) {
-          clearTimeout(tTimer);
-          if (reqToken !== _activeReqToken) return;
-          trBarEl.innerHTML = '';
-          fillBodyNode(bodyEl, htmlStr, plainText, origDir);
-        }
+        await runTranslate();
       }
 
       function renderExtracted(item, data, isShortItem, trOpts) {
+        resetHeaderLangToggle();
         const cardTitle = String(item.title || '').trim();
         const title = hasPersianTitle(cardTitle) ? cardTitle : String(data.title || cardTitle).trim();
         const titleDir = hasPersianTitle(title) ? 'rtl' : detectDir(title, data.lang || '');
@@ -24285,10 +24553,11 @@ ${JSON.stringify(compactPayload)}`;
           img.className = 'ar-hero';
           img.setAttribute('src', hero);
           img.setAttribute('alt', title.slice(0, 140));
-          img.setAttribute('loading', 'eager');
+          img.setAttribute('loading', 'lazy');
           img.setAttribute('decoding', 'async');
           img.setAttribute('referrerpolicy', 'no-referrer');
           img.setAttribute('data-img-fallback', 'hide');
+          bindReaderImgFallback(img);
           contentEl.appendChild(img);
         }
         const langLower = String(data.lang || '').toLowerCase();
@@ -24318,6 +24587,7 @@ ${JSON.stringify(compactPayload)}`;
       }
 
       function renderLoading(item) {
+        resetHeaderLangToggle();
         const dir = detectDir(item.title || '', '');
         contentEl.innerHTML =
           `<h1 class="ar-title" dir="${dir}">${esc(item.title || '')}</h1>` +
@@ -24347,8 +24617,11 @@ ${JSON.stringify(compactPayload)}`;
         if (!articleUrl) return;
         if (window.__mfArticleLen && window.__mfArticleLen.isBlocked(item)) return;
 
+        _activeItem = item;
+        _activeUrl = articleUrl;
         const reqToken = ++_activeReqToken;
         if (scrollEl) scrollEl.scrollTop = 0;
+        resetHeaderLangToggle();
 
         // Top bar metadata
         const srcName = (b && b.canonicalSourceLabel) ? b.canonicalSourceLabel(item.source || '') : (item.source || 'منبع خبری');
@@ -24356,6 +24629,11 @@ ${JSON.stringify(compactPayload)}`;
         timeLabelEl.textContent = (item.publishedAt && b && b.formatFullPersianDateTime)
           ? b.formatFullPersianDateTime(item.publishedAt)
           : (item.time || '—');
+
+        if (sourceLinkEl) {
+          sourceLinkEl.href = articleUrl;
+          sourceLinkEl.hidden = false;
+        }
 
         const globeSvg = '<svg class="w-4 h-4 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
         const av = (b && b.resolveCardSourceAvatar) ? b.resolveCardSourceAvatar(item) : null;
@@ -24472,11 +24750,39 @@ ${JSON.stringify(compactPayload)}`;
       function closeArticleReader() {
         if (!sheet.classList.contains('is-open')) return;
         _activeReqToken++;
+        resetHeaderLangToggle();
         backdrop.classList.remove('is-open');
         backdrop.setAttribute('aria-hidden', 'true');
         sheet.classList.remove('is-open');
         sheet.setAttribute('aria-hidden', 'true');
         if (window.__mfScrollLock) window.__mfScrollLock.unlock();
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          if (!_activeUrl) return;
+          const copyText = _activeUrl;
+          const showDone = () => {
+            copyBtn.innerHTML = CHECK_ICON_SVG;
+            setTimeout(() => { copyBtn.innerHTML = COPY_ICON_SVG; }, 1600);
+          };
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(copyText).then(showDone).catch(() => {});
+          } else {
+            showDone();
+          }
+        });
+      }
+
+      if (retryBtn) {
+        retryBtn.addEventListener('click', () => {
+          if (!_activeItem) return;
+          if (_activeUrl) {
+            _readerCache.delete(_activeUrl);
+            _readerTranslateCache.delete(_activeUrl);
+          }
+          openArticleReader(_activeItem).catch(() => {});
+        });
       }
 
       document.addEventListener('click', (ev) => {
@@ -24507,7 +24813,7 @@ ${JSON.stringify(compactPayload)}`;
       sheet.addEventListener('touchmove', (ev) => {
         const rawT = ev.target;
         const tEl = (rawT && rawT.nodeType === 1) ? rawT : (rawT && rawT.parentElement);
-        if (tEl && typeof tEl.closest === 'function' && tEl.closest('.ar-topbar')) {
+        if (tEl && typeof tEl.closest === 'function' && (tEl.closest('.ar-topbar') || tEl.closest('.ar-footer') || tEl.closest('.ar-grabber'))) {
           ev.preventDefault();
           return;
         }
