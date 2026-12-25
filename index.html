@@ -6957,7 +6957,7 @@
               <div class="space-y-1.5">
                 <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">کریپتو</div>
                 <div id="rssPresetGrid_crypto" class="grid grid-cols-2 gap-2">
-                  <button type="button" data-feed-key="watcher" data-rss-url="https://news.google.com/rss/search?q=site:watcher.guru/news&hl=en-US&gl=US&ceid=US:en" data-rss-cat="crypto" data-rss-label="Watcher.Guru" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
+                  <button type="button" data-feed-key="watcher" data-rss-url="https://watcher.guru/news/feed" data-rss-cat="crypto" data-rss-label="Watcher.Guru" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
                       <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=watcher.guru&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">Watcher.Guru</span>
@@ -7003,13 +7003,6 @@
                     <span class="inline-flex items-center gap-1.5 min-w-0">
                       <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=glassnode.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">Glassnode</span>
-                    </span>
-                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
-                  </button>
-                  <button type="button" data-feed-key="cryptoquant" data-rss-url="https://news.google.com/rss/search?q=site:cryptoquant.com+quicktake&hl=en-US&gl=US&ceid=US:en" data-rss-cat="analysts" data-rss-label="CryptoQuant (@cryptoquant_com)" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
-                    <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cryptoquant.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
-                      <span class="ltr-inline truncate" lang="en">CryptoQuant</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
@@ -11952,6 +11945,9 @@ function normalizePersianGlossaryTerms(rawText) {
           .map((item, idx) => ({ item, idx }))
           .filter(({ item }) => {
             if (isLowQualityStubItem(item)) return false;
+            if (item && item.link && (typeof isGoogleNewsUrl === 'function' ? isGoogleNewsUrl(item.link) : /news\.google\.com/i.test(String(item.link)))) return false;
+            if (item && /^https?:\/\/(?:www\.)?t\.me\//i.test(String(item.link || '').trim())) return false;
+            if (item && /^@(?:decryptnews|dlnewsinfo|bloombergcrypto|glassnode|cryptoquant_official)$/i.test(String(item.source || '').trim())) return false;
             if (!state.onlyBookmarks && typeof window.isItemFromDisabledBuiltin === 'function' && window.isItemFromDisabledBuiltin(item)) return false;
             if (state.onlyBookmarks) {
               if (!state.bookmarks.has(item.id)) return false;
@@ -15529,7 +15525,7 @@ function normalizePersianGlossaryTerms(rawText) {
           .trim();
       }
 
-      const WATCHER_GURU_GNEWS_URL = 'https://news.google.com/rss/search?q=site:watcher.guru/news&hl=en-US&gl=US&ceid=US:en';
+      const WATCHER_GURU_GNEWS_URL = '';
       const WATCHER_GURU_DIRECT_URL = 'https://watcher.guru/news/feed';
 
       function cleanRssTitle(raw, feedLabel) {
@@ -19834,18 +19830,17 @@ ${JSON.stringify(compactPayload)}`;
 
       // --- Pull-to-Refresh & Built-in Live RSS Sync ---
       const BUILTIN_LIVE_FEEDS = [
-        { key: 'watcher', shortName: 'Watcher.Guru', url: 'https://news.google.com/rss/search?q=site:watcher.guru/news&hl=en-US&gl=US&ceid=US:en', fallbackUrl: 'https://watcher.guru/news/feed', category: 'crypto', label: 'Watcher.Guru' },
+        { key: 'watcher', shortName: 'Watcher.Guru', url: 'https://watcher.guru/news/feed', category: 'crypto', label: 'Watcher.Guru' },
         { key: 'coindesk', shortName: 'CoinDesk', url: 'https://www.coindesk.com/arc/outboundfeeds/rss/', category: 'crypto', label: 'CoinDesk' },
         { key: 'cointelegraph', shortName: 'Cointelegraph', url: 'https://cointelegraph.com/rss', category: 'crypto', label: 'Cointelegraph' },
         { key: 'theblock', shortName: 'The Block', url: 'https://www.theblock.co/rss.xml', category: 'crypto', label: 'The Block' },
-        { key: 'cryptoslate', shortName: 'CryptoSlate', url: 'https://cryptoslate.com/feed/', extraUrls: ['https://cryptoslate.com/news/feed/', 'https://news.google.com/rss/search?q=site:cryptoslate.com+when:1d&hl=en-US&gl=US&ceid=US:en'], category: 'crypto', label: 'CryptoSlate' },
+        { key: 'cryptoslate', shortName: 'CryptoSlate', url: 'https://cryptoslate.com/feed/', extraUrls: ['https://cryptoslate.com/news/feed/'], category: 'crypto', label: 'CryptoSlate' },
         { key: 'glassnode', shortName: 'Glassnode', url: 'https://insights.glassnode.com/rss/', category: 'analysts', label: 'Glassnode (@glassnode)', defaultTopic: 'On-Chain' },
-        { key: 'cryptoquant', shortName: 'CryptoQuant', url: 'https://news.google.com/rss/search?q=site:cryptoquant.com+quicktake&hl=en-US&gl=US&ceid=US:en', category: 'analysts', label: 'CryptoQuant (@cryptoquant_com)', defaultTopic: 'On-Chain' },
 
         { key: 'marketwatch', shortName: 'MarketWatch', url: 'https://feeds.content.dowjones.io/public/rss/mw_topstories', category: 'fundamental', label: 'MarketWatch' },
-        { key: 'wsj', shortName: 'WSJ', url: 'https://feeds.a.dj.com/rss/RSSMarketsMain.xml', fallbackUrl: 'https://news.google.com/rss/search?q=site:wsj.com+(economy+OR+fed+OR+markets+OR+inflation)&hl=en-US&gl=US&ceid=US:en', category: 'fundamental', label: 'WSJ' },
-        { key: 'economist', shortName: 'The Economist', url: 'https://www.economist.com/finance-and-economics/rss.xml', fallbackUrl: 'https://news.google.com/rss/search?q=site:economist.com+(economy+OR+finance+OR+inflation+OR+markets)&hl=en-US&gl=US&ceid=US:en', category: 'fundamental', label: 'The Economist' },
-        { key: 'ft', shortName: 'Financial Times', url: 'https://www.ft.com/rss/home/international', fallbackUrl: 'https://news.google.com/rss/search?q=site:ft.com+(economy+OR+markets+OR+central+bank)&hl=en-US&gl=US&ceid=US:en', category: 'fundamental', label: 'Financial Times' },
+        { key: 'wsj', shortName: 'WSJ', url: 'https://feeds.a.dj.com/rss/RSSMarketsMain.xml', category: 'fundamental', label: 'WSJ' },
+        { key: 'economist', shortName: 'The Economist', url: 'https://www.economist.com/finance-and-economics/rss.xml', category: 'fundamental', label: 'The Economist' },
+        { key: 'ft', shortName: 'Financial Times', url: 'https://www.ft.com/rss/home/international', category: 'fundamental', label: 'Financial Times' },
         { key: 'cnbc', shortName: 'CNBC Economy', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258', category: 'fundamental', label: 'CNBC Economy' },
         { key: 'techcrunch', shortName: 'TechCrunch AI', url: 'https://techcrunch.com/category/artificial-intelligence/feed/', category: 'ai', label: 'TechCrunch AI' },
         { key: 'theverge', shortName: 'The Verge AI', url: 'https://www.theverge.com/rss/ai-artificial-intelligence/index.xml', category: 'ai', label: 'The Verge AI' },
@@ -21586,7 +21581,7 @@ ${JSON.stringify(compactPayload)}`;
 
   <script>
     (function () {
-      const DEFAULT_TG_CHANNELS = ['DecryptNews', 'dlnewsinfo', 'bloombergcrypto', 'glassnode', 'cryptoquant_official'];
+      const DEFAULT_TG_CHANNELS = [];
       const STORAGE_KEY_SOCIAL_LOCAL_CHANNELS = 'myfeed_social_local_channels_v1';
       const TG_USER_RE = /^[a-zA-Z][a-zA-Z0-9_]{3,31}$/;
 
