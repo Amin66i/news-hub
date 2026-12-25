@@ -1,8 +1,8 @@
-/* myFeed Service Worker v17 — Anti-Cache (Network-First HTML) + Web Push (iOS 16.4+, Android, Desktop) */
-const CACHE_NAME = 'myfeed-v17-nocache-20261225';
+/* myFeed Service Worker v18 — Anti-Cache (Network-First HTML) + Web Push (iOS 16.4+, Android, Desktop) */
+const CACHE_NAME = 'myfeed-v18-nocache-20261225';
 const APP_URL = 'https://amin66i.github.io/news-hub/';
 const DEFAULT_ICON = 'https://amin66i.github.io/news-hub/icon.jpg';
-const API_HOST = 'myfeed-api.aminmhr87.workers.dev';
+const API_HOST = 'api.myfeed.agency';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(self.skipWaiting());

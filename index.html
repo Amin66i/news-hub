@@ -4348,6 +4348,63 @@
     .mf-src-row.is-disabled {
       opacity: 0.62;
     }
+    .mf-src-accordion {
+      border-radius: 12px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.07);
+      overflow: hidden;
+    }
+    html[data-theme="light"] .mf-src-accordion {
+      background: rgba(255,255,255,0.82);
+      border-color: rgba(15,23,42,0.06);
+    }
+    .mf-src-acc-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      cursor: pointer;
+      text-align: right;
+    }
+    .mf-src-acc-header:hover {
+      background: rgba(255,255,255,0.05);
+    }
+    html[data-theme="light"] .mf-src-acc-header:hover {
+      background: rgba(15,23,42,0.035);
+    }
+    .mf-src-acc-chevron {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      opacity: 0.68;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mf-src-accordion.is-open .mf-src-acc-chevron {
+      transform: rotate(180deg);
+    }
+    .mf-src-acc-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mf-src-accordion.is-open .mf-src-acc-body {
+      grid-template-rows: 1fr;
+    }
+    .mf-src-acc-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    .mf-src-acc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 0 8px 8px;
+    }
 
     html[data-theme="light"] .mp-slim-pill {
       border-color: rgba(15,23,42,0.07);
@@ -5845,10 +5902,14 @@
       }
     }
     @media (max-width: 1023px) {
-      /* Android-lightweight: no stacked heavy backdrop blur */
+      /* Subtle frosted blur inspired by the floating bottom tab capsule */
       #articleReaderBackdrop {
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
+        background: rgba(20, 18, 15, 0.24);
+        backdrop-filter: blur(10px) saturate(120%);
+        -webkit-backdrop-filter: blur(10px) saturate(120%);
+      }
+      html[data-theme="dark"] #articleReaderBackdrop {
+        background: rgba(0, 0, 0, 0.44);
       }
     }
 
@@ -5871,12 +5932,12 @@
         left: 10px;
         right: 10px;
         top: max(12px, env(safe-area-inset-top, 12px));
-        bottom: max(12px, env(safe-area-inset-bottom, 12px));
+        bottom: max(12px, env(safe-area-inset-top, 12px));
         width: auto;
         height: auto;
         max-height: none;
         margin: 0;
-        border-radius: 34px;
+        border-radius: 42px;
         overflow: hidden;
         transform: translate3d(0, calc(100% + 28px), 0);
         background: rgba(255, 252, 246, 0.90);
@@ -5885,8 +5946,11 @@
         border: 1px solid rgba(255, 255, 255, 0.72);
         box-shadow: 0 18px 48px rgba(20, 18, 15, 0.22);
       }
+      #articleReaderSheet .ar-topbar {
+        padding: 12px 20px;
+      }
       #articleReaderSheet .ar-footer {
-        padding-bottom: 12px;
+        padding: 10px 20px 14px;
       }
       html[data-theme="dark"] #articleReaderSheet {
         background: rgba(22, 22, 28, 0.92);
@@ -7434,10 +7498,31 @@
               <div class="space-y-1.5">
                 <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">تحلیل</div>
                 <div id="rssPresetGrid_analysts" class="grid grid-cols-2 gap-2">
-                  <button type="button" data-feed-key="glassnode" data-rss-url="https://insights.glassnode.com/rss/" data-rss-cat="analysts" data-rss-label="Glassnode (@glassnode)" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
+                  <button type="button" data-feed-key="glassnode" data-rss-url="https://insights.glassnode.com/rss/" data-rss-cat="analysts" data-rss-label="Glassnode" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
                       <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=glassnode.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">Glassnode</span>
+                    </span>
+                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
+                  </button>
+                  <button type="button" data-feed-key="newsbtc_analysis" data-rss-url="https://www.newsbtc.com/analysis/feed/" data-rss-cat="analysts" data-rss-label="NewsBTC Analysis" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
+                    <span class="inline-flex items-center gap-1.5 min-w-0">
+                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=newsbtc.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
+                      <span class="ltr-inline truncate" lang="en">NewsBTC</span>
+                    </span>
+                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
+                  </button>
+                  <button type="button" data-feed-key="cryptopotato" data-rss-url="https://cryptopotato.com/feed/" data-rss-cat="analysts" data-rss-label="CryptoPotato" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
+                    <span class="inline-flex items-center gap-1.5 min-w-0">
+                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cryptopotato.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
+                      <span class="ltr-inline truncate" lang="en">CryptoPotato</span>
+                    </span>
+                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
+                  </button>
+                  <button type="button" data-feed-key="chainalysis" data-rss-url="https://blog.chainalysis.com/feed/" data-rss-cat="analysts" data-rss-label="Chainalysis Blog" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
+                    <span class="inline-flex items-center gap-1.5 min-w-0">
+                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=chainalysis.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
+                      <span class="ltr-inline truncate" lang="en">Chainalysis</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
@@ -7848,14 +7933,7 @@
           accentGlow: 'rgba(56, 189, 248, 0.24)',
           dotClass: 'bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.85)]',
           activeTabClass: 'bg-sky-500/20 text-sky-300 border border-sky-400/30',
-          quickFilters: [
-            'All',
-            '@XForceGlobal', '@AltstreetBet', '@intocryptoverse', '@rektcapital', '@CryptoDonAlt',
-            '@woonomic', '@_Checkmatey_', '@BobLoukas', '@Pentosh1', '@CredibleCrypto',
-            '@glassnode', '@cryptoquant_com', '@lookonchain', '@ali_charts',
-            '@CryptoMichNL', '@WClementeIII', '@LynAldenContact', '@BittelJulien',
-            '@nic__carter', '@hasufl', '@cobie', '@HsakaTrades', '@scottmelker'
-          ]
+          quickFilters: ['All']
         },
         fundamental: {
           title: 'فاندامنتال — اقتصاد کلان جهانی',
@@ -8167,22 +8245,10 @@
       };
 
       const ANALYST_GROUPS = {
-        all: {
-          label: 'All (23)',
-          handles: CATEGORY_META.analysts.quickFilters.slice(1)
-        },
-        onchain: {
-          label: 'On-Chain',
-          handles: ['@glassnode', '@cryptoquant_com', '@lookonchain', '@woonomic', '@_Checkmatey_', '@WClementeIII', '@nic__carter']
-        },
-        ta: {
-          label: 'TA',
-          handles: ['@XForceGlobal', '@AltstreetBet', '@rektcapital', '@CryptoDonAlt', '@CredibleCrypto', '@ali_charts', '@CryptoMichNL', '@HsakaTrades', '@scottmelker', '@Pentosh1']
-        },
-        macro: {
-          label: 'Macro',
-          handles: ['@intocryptoverse', '@BobLoukas', '@LynAldenContact', '@BittelJulien', '@hasufl', '@cobie']
-        }
+        all: { label: 'All', handles: [] },
+        onchain: { label: 'On-Chain', handles: [] },
+        ta: { label: 'TA', handles: [] },
+        macro: { label: 'Macro', handles: [] }
       };
 
       const DEFAULT_ITEMS = [];
@@ -10546,19 +10612,6 @@ function normalizePersianGlossaryTerms(rawText) {
 
       async function collectLiveMacroHeadlinesForBriefing() {
         const lines = [];
-        try {
-          const mwFeed = BUILTIN_LIVE_FEEDS.find(f => f.key === 'marketwatch');
-          if (mwFeed) {
-            const data = await fetchRssFeedData(mwFeed.url, mwFeed.fallbackUrl || '');
-            if (data && Array.isArray(data.items)) {
-              data.items.slice(0, 10).forEach(it => {
-                const t = cleanRssTitle(it.title || '', 'MarketWatch');
-                const d = cleanRssDescription(it.description || it.content || '', t).slice(0, 180);
-                if (t) lines.push(`- [MarketWatch] ${t}${d ? ' — ' + d : ''}`);
-              });
-            }
-          }
-        } catch (e) {}
 
         const localMacro = state.items
           .filter(it => it.category === 'fundamental' || (it.category === 'crypto' && /macro|fed|cpi|rate|ecb|boe|boj|bond|yield|inflation|dxy|gold|oil/i.test(`${it.title} ${it.summary}`)))
@@ -11629,11 +11682,11 @@ function normalizePersianGlossaryTerms(rawText) {
             }
 
             if (!state.onlyBookmarks && state.activeTab === 'analysts' && state.analystGroup !== 'all') {
-              const groupHandles = (ANALYST_GROUPS[state.analystGroup] && ANALYST_GROUPS[state.analystGroup].handles) || [];
               if (state.activeFilter === 'All') {
-                const srcHay = `${item.source || ''} ${item.tag || ''}`.toLowerCase();
-                const inGroup = groupHandles.some(h => srcHay.includes(h.toLowerCase()));
-                if (!inGroup) return false;
+                const tagLow = `${item.tag || ''} ${item.title || ''}`.toLowerCase();
+                if (state.analystGroup === 'onchain' && !(isOnchainItem(item) || /on-?chain/i.test(tagLow))) return false;
+                if (state.analystGroup === 'ta' && !/(ta|technical|elliott|rsi|macd|fib|chart|support|resistance|breakout)/i.test(tagLow)) return false;
+                if (state.analystGroup === 'macro' && !/(macro|fed|cpi|rate|inflation|treasury|bond|dxy|liquidity)/i.test(tagLow)) return false;
               }
             }
 
@@ -11823,8 +11876,13 @@ function normalizePersianGlossaryTerms(rawText) {
       function renderQuickFilters() {
         if (!state.onlyBookmarks && state.activeTab === 'analysts') {
           const groupKeys = ['all', 'onchain', 'ta', 'macro'];
-          const groupHandles = (ANALYST_GROUPS[state.analystGroup] && ANALYST_GROUPS[state.analystGroup].handles) || [];
-          if (state.activeFilter !== 'All' && !groupHandles.includes(state.activeFilter)) {
+          const activeManagedX = (typeof _managedSocialCache !== 'undefined' && Array.isArray(_managedSocialCache.x))
+            ? _managedSocialCache.x
+                .filter(entry => entry && entry.handle && String(entry.targetTab || '').toLowerCase() === 'analysts')
+                .map(entry => '@' + String(entry.handle).replace(/^@+/, '').trim())
+            : [];
+          const groupHandles = state.analystGroup === 'all' ? activeManagedX : [];
+          if (state.activeFilter !== 'All' && !activeManagedX.includes(state.activeFilter)) {
             state.activeFilter = 'All';
           }
 
@@ -11857,7 +11915,7 @@ function normalizePersianGlossaryTerms(rawText) {
         }
 
         const filters = state.onlyBookmarks
-          ? ['All', 'Breaking', 'On-Chain', 'L1/L2', '@XForceGlobal', '@AltstreetBet', '@glassnode', '$BTC', '$ETH']
+          ? ['All', 'Breaking', 'On-Chain', 'L1/L2', '$BTC', '$ETH']
           : CATEGORY_META[state.activeTab].quickFilters;
 
         if (!filters.includes(state.activeFilter)) {
@@ -11876,9 +11934,6 @@ function normalizePersianGlossaryTerms(rawText) {
         }).join('');
       }
 
-      const CRYPTO_PRIMARY_SOURCES = ['CryptoSlate', 'The Block', 'CoinDesk', 'Cointelegraph', 'Watcher.Guru'];
-      const FUNDAMENTAL_PRIMARY_SOURCES = ['WSJ', 'The Economist', 'Financial Times', 'CNBC Economy'];
-      const AI_PRIMARY_SOURCES = ['TechCrunch AI', 'The Verge AI', 'VentureBeat AI', 'MIT Tech Review', 'Ars Technica AI'];
       const SOURCE_DOMAIN_MAP = {
         'cryptoslate': 'cryptoslate.com',
         'the block': 'theblock.co',
@@ -11889,7 +11944,6 @@ function normalizePersianGlossaryTerms(rawText) {
         'the economist': 'economist.com',
         'financial times': 'ft.com',
         'cnbc economy': 'cnbc.com',
-        'marketwatch': 'marketwatch.com',
         'techcrunch ai': 'techcrunch.com',
         'the verge ai': 'theverge.com',
         'venturebeat ai': 'venturebeat.com',
@@ -11914,7 +11968,6 @@ function normalizePersianGlossaryTerms(rawText) {
         if (low.includes('economist')) return 'The Economist';
         if (low.includes('financial times') || /\bft\b/i.test(s)) return 'Financial Times';
         if (low.includes('cnbc')) return 'CNBC Economy';
-        if (low.includes('marketwatch')) return 'MarketWatch';
         if (low.includes('techcrunch')) return 'TechCrunch AI';
         if (low.includes('the verge') || low.includes('theverge')) return 'The Verge AI';
         if (low.includes('venturebeat')) return 'VentureBeat AI';
@@ -12140,6 +12193,18 @@ function normalizePersianGlossaryTerms(rawText) {
         const isTw = !isTg && ((typeof isSocialTwitterItem === 'function' && isSocialTwitterItem(item)) || (typeof isTwitterSourceName === 'function' && isTwitterSourceName(item.source, item)));
         if (target === '__social_x__') return isTw;
         if (target === '__social_telegram__') return isTg;
+        if (target.startsWith('tg:')) {
+          if (!isTg) return false;
+          const ch = target.slice(3).replace(/^@+/, '').trim().toLowerCase();
+          const hay = `${item.source || ''} ${item.sourceUrl || ''} ${item.link || ''} ${item.channel || ''}`.toLowerCase();
+          return Boolean(ch && hay.includes(ch));
+        }
+        if (target.startsWith('x:')) {
+          if (!isTw) return false;
+          const h = target.slice(2).replace(/^@+/, '').trim().toLowerCase();
+          const hay = `${item.source || ''} ${item.tweetUrl || ''} ${item.sourceUrl || ''} ${item.link || ''}`.toLowerCase();
+          return Boolean(h && hay.includes(h));
+        }
         const itemCanon = canonicalSourceLabel(item.source || '').toLowerCase();
         if (itemCanon === target || itemCanon.includes(target)) return true;
         const dom = SOURCE_DOMAIN_MAP[target];
@@ -12207,7 +12272,18 @@ function normalizePersianGlossaryTerms(rawText) {
         }
 
         const sources = getTabSourceOptions(state.activeTab, state.items, loadCustomRssSources());
-        const validSpecials = new Set(['all', '__social_x__', '__social_telegram__']);
+        const tabKeyNow = String(state.activeTab || '').toLowerCase();
+        const tgTabAccounts = (typeof _managedSocialCache !== 'undefined' && Array.isArray(_managedSocialCache.tg))
+          ? _managedSocialCache.tg.filter(t => t && t.channel && String(t.targetTab || 'crypto').toLowerCase() === tabKeyNow)
+          : [];
+        const xTabAccounts = (typeof _managedSocialCache !== 'undefined' && Array.isArray(_managedSocialCache.x))
+          ? _managedSocialCache.x.filter(x => x && x.handle && String(x.targetTab || 'crypto').toLowerCase() === tabKeyNow)
+          : [];
+        const validSpecials = new Set(['all']);
+        if (xTabAccounts.length > 0) validSpecials.add('__social_x__');
+        if (tgTabAccounts.length > 0) validSpecials.add('__social_telegram__');
+        tgTabAccounts.forEach(t => validSpecials.add('tg:' + String(t.channel).replace(/^@+/, '').trim()));
+        xTabAccounts.forEach(x => validSpecials.add('x:' + String(x.handle).replace(/^@+/, '').trim()));
 
         if (!validSpecials.has(state.activeSource) && !sources.includes(state.activeSource)) {
           state.activeSource = 'all';
@@ -12223,9 +12299,12 @@ function normalizePersianGlossaryTerms(rawText) {
         const sourceMenuDot = document.getElementById('sourceMenuDot');
         const sourcePopover = document.getElementById('sourcePopover');
         if (sourceMenuLabel) {
-          sourceMenuLabel.textContent = allActive
-            ? 'منابع'
-            : (xActive ? 'X.com' : (tgActive ? 'Telegram' : stripVisualAt(state.activeSource)));
+          if (allActive) sourceMenuLabel.textContent = 'منابع';
+          else if (xActive) sourceMenuLabel.textContent = 'توییتر / X';
+          else if (tgActive) sourceMenuLabel.textContent = 'تلگرام';
+          else if (String(state.activeSource).startsWith('tg:')) sourceMenuLabel.textContent = stripVisualAt(state.activeSource.slice(3));
+          else if (String(state.activeSource).startsWith('x:')) sourceMenuLabel.textContent = stripVisualAt(state.activeSource.slice(2));
+          else sourceMenuLabel.textContent = stripVisualAt(state.activeSource);
         }
         if (sourceMenuDot) {
           sourceMenuDot.classList.toggle('hidden', allActive);
@@ -12241,26 +12320,61 @@ function normalizePersianGlossaryTerms(rawText) {
 
         const tgIconSvg = '<svg class="w-3.5 h-3.5 shrink-0 opacity-85" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>';
         const xIconSvg = '<svg class="w-3.5 h-3.5 shrink-0 opacity-90" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+        const chevronSvg = '<svg class="mf-src-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
         const customRssCache = loadCustomRssSources();
+        const accState = window.__mfFilterAccOpen || (window.__mfFilterAccOpen = { tg: false, x: false });
 
         const pillsHtml = [
-          `<button type="button" data-source-filter="all" class="source-filter-pill ios-press w-full text-right px-3 py-1.5 rounded-xl text-[11px] flex items-center justify-between transition-all ${pillStyle(allActive)}"><span>همه منابع</span>${allActive ? '<span class="text-[10px]">✓</span>' : ''}</button>`,
-          `<button type="button" data-source-filter="__social_x__" class="source-filter-pill ios-press w-full text-right px-3 py-1.5 rounded-xl text-[11px] flex items-center justify-between transition-all ${pillStyle(xActive)}"><span class="inline-flex items-center gap-1.5 min-w-0">${xIconSvg}<span class="ltr-inline" lang="en">X.com</span></span>${xActive ? '<span class="text-[10px]">✓</span>' : ''}</button>`,
-          `<button type="button" data-source-filter="__social_telegram__" class="source-filter-pill ios-press w-full text-right px-3 py-1.5 rounded-xl text-[11px] flex items-center justify-between transition-all ${pillStyle(tgActive)}"><span class="inline-flex items-center gap-1.5 min-w-0">${tgIconSvg}<span class="ltr-inline" lang="en">Telegram</span></span>${tgActive ? '<span class="text-[10px]">✓</span>' : ''}</button>`
+          `<button type="button" data-source-filter="all" class="source-filter-pill ios-press w-full text-right px-3 py-1.5 rounded-xl text-[11px] flex items-center justify-between transition-all ${pillStyle(allActive)}"><span>همه منابع</span>${allActive ? '<span class="text-[10px]">✓</span>' : ''}</button>`
         ].concat(sources.map(src => {
           const active = state.activeSource === src;
           const cls = active
             ? 'bg-sky-500/20 text-sky-300 border border-sky-400/40 font-extrabold'
             : 'bg-transparent text-slate-200 border border-transparent hover:bg-white/[0.08] font-semibold';
-          const isTwSrc = String(src).startsWith('@');
-          const cleanSrc = isTwSrc ? stripVisualAt(src) : src;
+          const cleanSrc = src;
           const isLtr = /^[@A-Za-z]/.test(src);
-          const favDom = isTwSrc ? '' : getSourceFaviconDomain(src, customRssCache);
-          const logoHtml = isTwSrc
-            ? xIconSvg
-            : (favDom ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(favDom)}&sz=32" alt="" loading="lazy" class="w-3.5 h-3.5 rounded-[4px] object-contain shrink-0 bg-white/90 p-[1px]" data-img-fallback="remove" />` : '');
+          const favDom = getSourceFaviconDomain(src, customRssCache);
+          const logoHtml = favDom
+            ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(favDom)}&sz=32" alt="" loading="lazy" class="w-3.5 h-3.5 rounded-[4px] object-contain shrink-0 bg-white/90 p-[1px]" data-img-fallback="remove" />`
+            : '';
           return `<button type="button" data-source-filter="${escapeHtml(src)}" class="source-filter-pill ios-press w-full text-right px-3 py-1.5 rounded-xl text-[11px] flex items-center justify-between transition-all ${cls}"><span class="inline-flex items-center gap-1.5 min-w-0">${logoHtml}<span class="${isLtr ? 'ltr-inline' : ''} truncate" ${isLtr ? 'lang="en"' : ''}>${isLtr ? escapeHtml(cleanSrc) : formatBidi(cleanSrc)}</span></span>${active ? '<span class="text-[10px]">✓</span>' : ''}</button>`;
         }));
+
+        if (tgTabAccounts.length > 0) {
+          const tgItemsHtml = [
+            `<button type="button" data-source-filter="__social_telegram__" class="source-filter-pill ios-press w-full text-right px-2.5 py-1.5 rounded-lg text-[10.5px] flex items-center justify-between transition-all ${pillStyle(tgActive)}"><span>همه کانال‌های تلگرام</span>${tgActive ? '<span class="text-[10px]">✓</span>' : ''}</button>`
+          ].concat(tgTabAccounts.map(t => {
+            const cleanCh = String(t.channel).replace(/^@+/, '').trim();
+            const fVal = 'tg:' + cleanCh;
+            const act = state.activeSource === fVal;
+            return `<button type="button" data-source-filter="${escapeHtml(fVal)}" class="source-filter-pill ios-press w-full text-right px-2.5 py-1.5 rounded-lg text-[10.5px] flex items-center justify-between transition-all ${pillStyle(act)}"><span class="inline-flex items-center gap-1.5 min-w-0">${tgIconSvg}<span class="ltr-inline truncate" lang="en">${escapeHtml(cleanCh)}</span></span>${act ? '<span class="text-[10px]">✓</span>' : ''}</button>`;
+          })).join('');
+          pillsHtml.push(`<div class="mf-src-accordion ${accState.tg ? 'is-open' : ''}">
+            <button type="button" class="mf-src-acc-header" data-filter-acc-toggle="tg" aria-expanded="${accState.tg ? 'true' : 'false'}">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold">${tgIconSvg}<span>تلگرام (${toPersianDigits(tgTabAccounts.length)})</span></span>
+              ${chevronSvg}
+            </button>
+            <div class="mf-src-acc-body"><div class="mf-src-acc-inner"><div class="mf-src-acc-list">${tgItemsHtml}</div></div></div>
+          </div>`);
+        }
+
+        if (xTabAccounts.length > 0) {
+          const xItemsHtml = [
+            `<button type="button" data-source-filter="__social_x__" class="source-filter-pill ios-press w-full text-right px-2.5 py-1.5 rounded-lg text-[10.5px] flex items-center justify-between transition-all ${pillStyle(xActive)}"><span>همه حساب‌های X</span>${xActive ? '<span class="text-[10px]">✓</span>' : ''}</button>`
+          ].concat(xTabAccounts.map(x => {
+            const cleanH = String(x.handle).replace(/^@+/, '').trim();
+            const fVal = 'x:' + cleanH;
+            const act = state.activeSource === fVal;
+            return `<button type="button" data-source-filter="${escapeHtml(fVal)}" class="source-filter-pill ios-press w-full text-right px-2.5 py-1.5 rounded-lg text-[10.5px] flex items-center justify-between transition-all ${pillStyle(act)}"><span class="inline-flex items-center gap-1.5 min-w-0">${xIconSvg}<span class="ltr-inline truncate" lang="en">${escapeHtml(cleanH)}</span></span>${act ? '<span class="text-[10px]">✓</span>' : ''}</button>`;
+          })).join('');
+          pillsHtml.push(`<div class="mf-src-accordion ${accState.x ? 'is-open' : ''}">
+            <button type="button" class="mf-src-acc-header" data-filter-acc-toggle="x" aria-expanded="${accState.x ? 'true' : 'false'}">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold">${xIconSvg}<span>توییتر / X (${toPersianDigits(xTabAccounts.length)})</span></span>
+              ${chevronSvg}
+            </button>
+            <div class="mf-src-acc-body"><div class="mf-src-acc-inner"><div class="mf-src-acc-list">${xItemsHtml}</div></div></div>
+          </div>`);
+        }
 
         sourceFilterRow.innerHTML = pillsHtml.join('');
 
@@ -12787,7 +12901,6 @@ function normalizePersianGlossaryTerms(rawText) {
         { re: /cointelegraph/i, domain: 'cointelegraph.com' },
         { re: /the\s*block/i, domain: 'theblock.co' },
         { re: /cryptoslate/i, domain: 'cryptoslate.com' },
-        { re: /marketwatch/i, domain: 'marketwatch.com' },
         { re: /techcrunch/i, domain: 'techcrunch.com' },
         { re: /glassnode/i, domain: 'glassnode.com' },
         { re: /newsbtc/i, domain: 'newsbtc.com' },
@@ -14827,6 +14940,17 @@ function normalizePersianGlossaryTerms(rawText) {
 
       if (sourceFilterRow) {
         sourceFilterRow.addEventListener('click', (e) => {
+          const accToggle = e.target.closest('[data-filter-acc-toggle]');
+          if (accToggle) {
+            e.stopPropagation();
+            const gKey = accToggle.getAttribute('data-filter-acc-toggle');
+            const accState = window.__mfFilterAccOpen || (window.__mfFilterAccOpen = { tg: false, x: false });
+            accState[gKey] = !accState[gKey];
+            const wrap = accToggle.closest('.mf-src-accordion');
+            if (wrap) wrap.classList.toggle('is-open', accState[gKey]);
+            accToggle.setAttribute('aria-expanded', String(accState[gKey]));
+            return;
+          }
           const pill = e.target.closest('.source-filter-pill');
           if (!pill) return;
           const nextSrc = pill.dataset.sourceFilter || 'all';
@@ -18754,7 +18878,7 @@ ${JSON.stringify(compactPayload)}`;
       function mergeServerRssSourcesIntoLocal(serverSources, replace = false) {
         if (!Array.isArray(serverSources)) return false;
         const map = new Map();
-        if (!replace || serverSources.length === 0) {
+        if (!replace) {
           const localList = loadCustomRssSources();
           localList.forEach(item => {
             if (!item || !item.url) return;
@@ -19258,37 +19382,52 @@ ${JSON.stringify(compactPayload)}`;
         }
       }
 
+      function renderManagedSourceLogo(name, dom) {
+        const cleanName = String(name || 'S').trim();
+        const initials = (cleanName.replace(/[^A-Za-z0-9\u0600-\u06FF\s]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('') || cleanName.slice(0, 2) || 'RS').toUpperCase();
+        const colors = ['#0284c7', '#4f46e5', '#059669', '#d97706', '#dc2626', '#7c3aed', '#0d9488'];
+        let h = 0;
+        for (let i = 0; i < cleanName.length; i++) h = (h * 31 + cleanName.charCodeAt(i)) >>> 0;
+        const bg = colors[h % colors.length];
+        const badgeHtml = `<span class="${dom ? 'hidden ' : ''}inline-flex items-center justify-center w-3.5 h-3.5 rounded-[4px] text-[7.5px] font-extrabold text-white shrink-0 leading-none" style="background:${bg};" aria-hidden="true">${escapeHtml(initials)}</span>`;
+        if (!dom) return badgeHtml;
+        return `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=32" alt="" loading="lazy" class="w-3.5 h-3.5 rounded-[4px] object-contain shrink-0 bg-white/90 p-[1px]" data-img-fallback="hide-show-next" />${badgeHtml}`;
+      }
+
+      const _managedAccOpen = { tg: false, x: false };
+
       function renderManagedSourcesList() {
         const listEl = document.getElementById('managedSourcesList');
         if (!listEl) return;
         const isAdmin = isServerAdminVerified();
         const disabledBuiltins = loadDisabledBuiltinKeys();
-        const rows = [];
+        const rssRows = [];
+        const tgRows = [];
+        const xRows = [];
         const rssList = loadCustomRssSources();
-        const tgIcon = '<svg class="w-3.5 h-3.5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>';
-        const xIcon = '<svg class="w-3.5 h-3.5 shrink-0 opacity-85" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+        const tgIcon = '<svg class="w-3.5 h-3.5 shrink-0 opacity-85" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>';
+        const xIcon = '<svg class="w-3.5 h-3.5 shrink-0 opacity-90" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+        const chevronSvg = '<svg class="mf-src-acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
 
         const _seenManagedRss = new Set();
-        const _rssGlobeIcon = '<svg class="w-3.5 h-3.5 shrink-0 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
 
-        // 1) Custom RSS sources (deletable)
+        // 1) Custom RSS sources (flat, deletable)
         rssList.forEach(cs => {
           if (!cs || (!cs.name && !cs.url)) return;
           const cKey = cs.url ? canonicalRssKey(cs.url) : String(cs.name || '').trim().toLowerCase();
           if (!cKey || _seenManagedRss.has(cKey)) return;
           _seenManagedRss.add(cKey);
-          const dom = extractManagedFavDomain(cs.url);
-          const fav = dom
-            ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=32" alt="" loading="lazy" class="w-3.5 h-3.5 rounded-[4px] object-contain shrink-0 bg-white/90 p-[1px]" data-img-fallback="hide" />`
-            : _rssGlobeIcon;
+          const shortName = formatShortManagedSourceName(cs.name, cs.url, cKey);
+          const dom = getSourceFaviconDomain(cs.name || shortName, rssList) || extractManagedFavDomain(cs.url);
+          const fav = renderManagedSourceLogo(shortName, dom);
           const tabKey = String(cs.category || cs.targetTab || 'crypto').toLowerCase();
           const isLocalOnly = _serverRssLoaded && !_serverRssUrlsSet.has(cKey);
-          rows.push({
+          rssRows.push({
             key: `rss:${cs.url || cs.name}`,
             kind: 'rss',
             targetId: cs.url || cs.name,
             icon: fav,
-            name: formatShortManagedSourceName(cs.name, cs.url, cKey),
+            name: shortName,
             badge: 'RSS',
             localOnly: isLocalOnly,
             readOnly: false,
@@ -19296,9 +19435,37 @@ ${JSON.stringify(compactPayload)}`;
           });
         });
 
-        // 2) Telegram channels (deletable)
+        // 2) Built-in RSS feeds (flat, strictly deduped, zero faded disabled rows)
+        if (typeof BUILTIN_LIVE_FEEDS !== 'undefined' && Array.isArray(BUILTIN_LIVE_FEEDS)) {
+          BUILTIN_LIVE_FEEDS.forEach(bf => {
+            if (!bf || !bf.url) return;
+            const cKey = canonicalRssKey(bf.url);
+            const bKey = bf.key ? `builtin:${String(bf.key).toLowerCase()}` : '';
+            if ((cKey && _seenManagedRss.has(cKey)) || (bKey && _seenManagedRss.has(bKey))) return;
+            if (cKey) _seenManagedRss.add(cKey);
+            if (bKey) _seenManagedRss.add(bKey);
+            const bfKeyNorm = String(bf.key || '').trim().toLowerCase();
+            if (bfKeyNorm && disabledBuiltins.has(bfKeyNorm)) return;
+            const shortName = formatShortManagedSourceName(bf.shortName || bf.label, bf.url, bKey || cKey);
+            const dom = getSourceFaviconDomain(bf.shortName || bf.label || shortName, rssList) || extractManagedFavDomain(bf.url);
+            const fav = renderManagedSourceLogo(shortName, dom);
+            const tabKey = String(bf.category || 'crypto').toLowerCase();
+            rssRows.push({
+              key: `builtin:${bf.key || bf.url}`,
+              kind: 'builtin',
+              targetId: bfKeyNorm,
+              icon: fav,
+              name: shortName,
+              badge: '',
+              readOnly: true,
+              tabFa: TARGET_TAB_FA_MAP[tabKey] || 'کریپتو'
+            });
+          });
+        }
+
+        // 3) Telegram channels (grouped in collapsible accordion)
         _managedSocialCache.tg.forEach(t => {
-          rows.push({
+          tgRows.push({
             key: `tg:${t.channel}`,
             kind: 'tg',
             targetId: t.channel,
@@ -19309,9 +19476,9 @@ ${JSON.stringify(compactPayload)}`;
           });
         });
 
-        // 3) X accounts (deletable)
+        // 4) X accounts (grouped in collapsible accordion)
         _managedSocialCache.x.forEach(x => {
-          rows.push({
+          xRows.push({
             key: `x:${x.handle}`,
             kind: 'x',
             targetId: x.handle,
@@ -19322,41 +19489,7 @@ ${JSON.stringify(compactPayload)}`;
           });
         });
 
-        // 4) Built-in RSS feeds (read-only with 'پیش‌فرض' badge, strictly deduped)
-        if (typeof BUILTIN_LIVE_FEEDS !== 'undefined' && Array.isArray(BUILTIN_LIVE_FEEDS)) {
-          BUILTIN_LIVE_FEEDS.forEach(bf => {
-            if (!bf || !bf.url) return;
-            const cKey = canonicalRssKey(bf.url);
-            const bKey = bf.key ? `builtin:${String(bf.key).toLowerCase()}` : '';
-            if ((cKey && _seenManagedRss.has(cKey)) || (bKey && _seenManagedRss.has(bKey))) return;
-            if (cKey) _seenManagedRss.add(cKey);
-            if (bKey) _seenManagedRss.add(bKey);
-            const dom = extractManagedFavDomain(bf.url);
-            const fav = dom
-              ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=32" alt="" loading="lazy" class="w-3.5 h-3.5 rounded-[4px] object-contain shrink-0 bg-white/90 p-[1px]" data-img-fallback="hide" />`
-              : _rssGlobeIcon;
-            const tabKey = String(bf.category || 'crypto').toLowerCase();
-            const bfKeyNorm = String(bf.key || '').trim().toLowerCase();
-            const isDisabled = Boolean(bfKeyNorm && disabledBuiltins.has(bfKeyNorm));
-            if (isDisabled) return;
-            rows.push({
-              key: `builtin:${bf.key || bf.url}`,
-              kind: 'builtin',
-              targetId: bfKeyNorm,
-              icon: fav,
-              name: formatShortManagedSourceName(bf.shortName || bf.label, bf.url, bKey || cKey),
-              badge: '',
-              readOnly: true,
-              tabFa: TARGET_TAB_FA_MAP[tabKey] || 'کریپتو'
-            });
-          });
-        }
-
-        if (rows.length === 0) {
-          listEl.innerHTML = `<div class="text-center text-[11px] opacity-65 py-4">${_managedSocialCache.loaded ? 'هنوز منبعی ثبت نشده است.' : 'در حال بارگذاری منابع...'}</div>`;
-          return;
-        }
-        listEl.innerHTML = rows.map(r => {
+        const buildRowHtml = (r) => {
           let actions = '';
           if (r.readOnly) {
             const isPending = _pendingDeleteKey === r.key;
@@ -19391,7 +19524,31 @@ ${JSON.stringify(compactPayload)}`;
             </div>
             ${actions}
           </div>`;
-        }).join('');
+        };
+
+        const buildAccordionHtml = (accKey, labelFa, iconSvg, items) => {
+          const isOpen = Boolean(_managedAccOpen[accKey]);
+          const bodyHtml = items.length > 0
+            ? items.map(buildRowHtml).join('')
+            : `<div class="text-[10.5px] opacity-60 py-1.5 px-2 text-center">موردی ثبت نشده است.</div>`;
+          return `<div class="mf-src-accordion ${isOpen ? 'is-open' : ''}">
+            <button type="button" class="mf-src-acc-header" data-managed-acc-toggle="${accKey}" aria-expanded="${isOpen ? 'true' : 'false'}">
+              <span class="inline-flex items-center gap-1.5 text-[11.5px] font-bold">${iconSvg}<span>${labelFa} (${toPersianDigits(items.length)})</span></span>
+              ${chevronSvg}
+            </button>
+            <div class="mf-src-acc-body"><div class="mf-src-acc-inner"><div class="mf-src-acc-list">${bodyHtml}</div></div></div>
+          </div>`;
+        };
+
+        if (rssRows.length === 0 && tgRows.length === 0 && xRows.length === 0) {
+          listEl.innerHTML = `<div class="text-center text-[11px] opacity-65 py-4">${_managedSocialCache.loaded ? 'هنوز منبعی ثبت نشده است.' : 'در حال بارگذاری منابع...'}</div>`;
+          return;
+        }
+
+        const parts = rssRows.map(buildRowHtml);
+        parts.push(buildAccordionHtml('tg', 'تلگرام', tgIcon, tgRows));
+        parts.push(buildAccordionHtml('x', 'توییتر / X', xIcon, xRows));
+        listEl.innerHTML = parts.join('');
       }
 
       const _tabAddBtn = document.getElementById('srcCardTabAdd');
@@ -19460,6 +19617,17 @@ ${JSON.stringify(compactPayload)}`;
 
       if (_listEl) {
         _listEl.addEventListener('click', async (ev) => {
+          const accBtn = ev.target.closest('[data-managed-acc-toggle]');
+          if (accBtn) {
+            const accKey = accBtn.getAttribute('data-managed-acc-toggle');
+            if (accKey === 'tg' || accKey === 'x') {
+              _managedAccOpen[accKey] = !_managedAccOpen[accKey];
+              const wrap = accBtn.closest('.mf-src-accordion');
+              if (wrap) wrap.classList.toggle('is-open', _managedAccOpen[accKey]);
+              accBtn.setAttribute('aria-expanded', String(_managedAccOpen[accKey]));
+            }
+            return;
+          }
           const armBtn = ev.target.closest('[data-src-arm]');
           if (armBtn) {
             armPendingDelete(armBtn.getAttribute('data-src-arm'), renderManagedSourcesList);
@@ -19743,31 +19911,7 @@ ${JSON.stringify(compactPayload)}`;
       let isRefreshingFeeds = false;
       let isRefreshingTwitter = false;
 
-      const TWITTER_ANALYSTS_23 = [
-        { handle: 'AltstreetBet', label: 'ALTSTREET BETS (@AltstreetBet)', topic: 'Macro' },
-        { handle: 'intocryptoverse', label: 'Benjamin Cowen (@intocryptoverse)', topic: 'Macro' },
-        { handle: 'rektcapital', label: 'Rekt Capital (@rektcapital)', topic: 'TA' },
-        { handle: 'CryptoDonAlt', label: 'DonAlt (@CryptoDonAlt)', topic: 'TA' },
-        { handle: 'woonomic', label: 'Willy Woo (@woonomic)', topic: 'On-Chain' },
-        { handle: '_Checkmatey_', label: 'James Check (@_Checkmatey_)', topic: 'On-Chain' },
-        { handle: 'BobLoukas', label: 'Bob Loukas (@BobLoukas)', topic: 'Macro' },
-        { handle: 'Pentosh1', label: 'Pentoshi (@Pentosh1)', topic: 'TA' },
-        { handle: 'CredibleCrypto', label: 'Credible Crypto (@CredibleCrypto)', topic: 'TA' },
-        { handle: 'glassnode', label: 'Glassnode (@glassnode)', topic: 'On-Chain' },
-        { handle: 'cryptoquant_com', label: 'CryptoQuant (@cryptoquant_com)', topic: 'On-Chain' },
-        { handle: 'lookonchain', label: 'Lookonchain (@lookonchain)', topic: 'On-Chain' },
-        { handle: 'ali_charts', label: 'Ali Martinez (@ali_charts)', topic: 'On-Chain' },
-        { handle: 'CryptoMichNL', label: 'Michaël van de Poppe (@CryptoMichNL)', topic: 'TA' },
-        { handle: 'WClementeIII', label: 'Will Clemente (@WClementeIII)', topic: 'On-Chain' },
-        { handle: 'LynAldenContact', label: 'Lyn Alden (@LynAldenContact)', topic: 'Macro' },
-        { handle: 'BittelJulien', label: 'Julien Bittel (@BittelJulien)', topic: 'Macro' },
-        { handle: 'nic__carter', label: 'Nic Carter (@nic__carter)', topic: 'Macro' },
-        { handle: 'hasufl', label: 'Hasu (@hasufl)', topic: 'Macro' },
-        { handle: 'cobie', label: 'Cobie (@cobie)', topic: 'Macro' },
-        { handle: 'HsakaTrades', label: 'Hsaka (@HsakaTrades)', topic: 'TA' },
-        { handle: 'scottmelker', label: 'Scott Melker (@scottmelker)', topic: 'TA' },
-        { handle: 'XForceGlobal', label: 'XForceGlobal (@XForceGlobal)', topic: 'TA' }
-      ];
+      const TWITTER_ANALYSTS_23 = [];
 
       async function fetchAllTwitterAnalysts({ onProgress = null, onBatchCards = null, silent = false } = {}) {
         if (isRefreshingTwitter) return { added: 0, failed: 0, addedEntries: [] };
@@ -19971,7 +20115,6 @@ ${JSON.stringify(compactPayload)}`;
           'دیتای مشتقات': 'Derivatives Desk',
           'گزارش اقتصاد کلان': 'Fed Watch',
           'داده اقتصادی': 'Bloomberg Macro',
-          'پایش کلان': 'MarketWatch',
           'بازار کالاها': 'Macro Desk',
           'رادار هوش مصنوعی': 'AI Research',
           'تکنولوژی امروز': 'TechCrunch AI',
@@ -25407,8 +25550,8 @@ ${JSON.stringify(compactPayload)}`;
 <script id="myfeed-sw-anticache">
   (function () {
     if (!('serviceWorker' in navigator)) return;
-    var SW_URL = './sw.js?v=20261225';
-    var SW_GUARD_KEY = 'myfeed_sw_reloaded_v17';
+    var SW_URL = './sw.js?v=18-20261225';
+    var SW_GUARD_KEY = 'myfeed_sw_reloaded_v18';
     var swRegPromise = null;
     var hasTriggeredReload = false;
     var hadInitialController = Boolean(navigator.serviceWorker.controller);
