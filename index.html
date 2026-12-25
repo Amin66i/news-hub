@@ -724,24 +724,95 @@
       background: rgba(16, 185, 129, 0.12);
       border: 1px solid rgba(4, 120, 87, 0.18);
     }
+    @keyframes briefingTickerMarquee {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
     #briefingMarketTickersStrip {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
       padding-bottom: 1px;
+      scrollbar-width: none;
     }
     #briefingMarketTickersStrip::-webkit-scrollbar {
       display: none;
     }
+    .briefing-ticker-track {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      width: auto;
+    }
+    .briefing-ticker-group {
+      display: contents;
+    }
+    .briefing-ticker-dup {
+      display: none;
+    }
+    @media (max-width: 639.98px) {
+      #briefingMarketTickersStrip {
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 10px), transparent 100%);
+      }
+      .briefing-ticker-track {
+        flex-wrap: nowrap;
+        gap: 0;
+        width: max-content;
+        will-change: transform;
+        animation: briefingTickerMarquee 22s linear infinite;
+      }
+      .briefing-ticker-group {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 6px;
+        padding-right: 6px;
+        flex-shrink: 0;
+      }
+      .briefing-ticker-dup {
+        display: flex;
+      }
+      #briefingMarketTickersStrip:hover .briefing-ticker-track,
+      #briefingMarketTickersStrip:active .briefing-ticker-track {
+        animation-play-state: paused;
+      }
+    }
+    @media (max-width: 639.98px) and (prefers-reduced-motion: reduce) {
+      #briefingMarketTickersStrip {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      .briefing-ticker-track {
+        animation: none;
+        transform: none;
+      }
+      .briefing-ticker-dup {
+        display: none;
+      }
+    }
     @media (min-width: 640px) {
       #briefingMarketTickersStrip {
+        display: block;
+        overflow: visible;
+      }
+      .briefing-ticker-track {
+        display: flex;
         flex-wrap: wrap;
-        overflow-x: visible;
+        align-items: center;
         gap: 6px;
+        animation: none;
+        transform: none;
+      }
+      .briefing-ticker-group {
+        display: contents;
+      }
+      .briefing-ticker-dup {
+        display: none !important;
       }
     }
     .briefing-ticker-chip {
@@ -7137,13 +7208,6 @@
               <div class="space-y-1.5">
                 <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">اقتصاد کلان</div>
                 <div id="rssPresetGrid_fundamental" class="grid grid-cols-2 gap-2">
-                  <button type="button" data-feed-key="marketwatch" data-rss-url="https://feeds.content.dowjones.io/public/rss/mw_topstories" data-rss-cat="fundamental" data-rss-label="MarketWatch" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
-                    <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=marketwatch.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
-                      <span class="ltr-inline truncate" lang="en">MarketWatch</span>
-                    </span>
-                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
-                  </button>
                   <button type="button" data-feed-key="wsj" data-rss-url="https://feeds.a.dj.com/rss/RSSMarketsMain.xml" data-rss-cat="fundamental" data-rss-label="WSJ" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
                       <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=wsj.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
@@ -11300,6 +11364,7 @@ function normalizePersianGlossaryTerms(rawText) {
           .filter(({ item }) => {
             if (isLowQualityStubItem(item)) return false;
             if (item && item.link && (typeof isGoogleNewsUrl === 'function' ? isGoogleNewsUrl(item.link) : /news\.google\.com/i.test(String(item.link)))) return false;
+            if (item && /(marketwatch\.com|dowjones\.io\/public\/rss\/mw_topstories|\bmarketwatch\b)/i.test(`${item.source || ''} ${item.sourceUrl || ''} ${item.link || ''} ${item.feedKey || ''}`)) return false;
             if (!state.onlyBookmarks && typeof window.isItemFromDisabledBuiltin === 'function' && window.isItemFromDisabledBuiltin(item)) return false;
             if (state.onlyBookmarks) {
               if (!state.bookmarks.has(item.id)) return false;
@@ -11572,7 +11637,7 @@ function normalizePersianGlossaryTerms(rawText) {
       }
 
       const CRYPTO_PRIMARY_SOURCES = ['CryptoSlate', 'The Block', 'CoinDesk', 'Cointelegraph', 'Watcher.Guru'];
-      const FUNDAMENTAL_PRIMARY_SOURCES = ['WSJ', 'The Economist', 'Financial Times', 'CNBC Economy', 'MarketWatch'];
+      const FUNDAMENTAL_PRIMARY_SOURCES = ['WSJ', 'The Economist', 'Financial Times', 'CNBC Economy'];
       const AI_PRIMARY_SOURCES = ['TechCrunch AI', 'The Verge AI', 'VentureBeat AI', 'MIT Tech Review', 'Ars Technica AI'];
       const SOURCE_DOMAIN_MAP = {
         'cryptoslate': 'cryptoslate.com',
@@ -13841,9 +13906,29 @@ function normalizePersianGlossaryTerms(rawText) {
         }
       }
 
+      function syncOnchainMetricsPlacement(isDesktopV4) {
+        if (!onchainMetricsSection) return;
+        if (isDesktopV4) {
+          const sidebarCol = document.querySelector('.desktop-v4-sidebar-col');
+          if (sidebarCol && onchainMetricsSection.parentElement !== sidebarCol) {
+            sidebarCol.appendChild(onchainMetricsSection);
+          }
+        } else {
+          const floatingBar = document.getElementById('floatingFilterBar');
+          const feedCol = document.querySelector('.desktop-v4-feed-col');
+          if (floatingBar && feedCol) {
+            if (onchainMetricsSection.parentElement !== feedCol || floatingBar.nextElementSibling !== onchainMetricsSection) {
+              floatingBar.insertAdjacentElement('afterend', onchainMetricsSection);
+            }
+          }
+        }
+      }
+      window.syncOnchainMetricsPlacement = syncOnchainMetricsPlacement;
+
       function renderOnchainMetrics() {
         if (!onchainMetricsSection) return;
         const isDesktopV4 = (typeof window !== 'undefined') && window.innerWidth >= 1024;
+        syncOnchainMetricsPlacement(isDesktopV4);
         const show = isDesktopV4
           ? (state.activeTab !== 'watchlist')
           : (!state.onlyBookmarks && state.activeTab === 'analysts');
@@ -19249,7 +19334,6 @@ ${JSON.stringify(compactPayload)}`;
         { key: 'cryptoslate', shortName: 'CryptoSlate', url: 'https://cryptoslate.com/feed/', extraUrls: ['https://cryptoslate.com/news/feed/'], category: 'crypto', label: 'CryptoSlate' },
         { key: 'glassnode', shortName: 'Glassnode', url: 'https://insights.glassnode.com/rss/', category: 'analysts', label: 'Glassnode (@glassnode)', defaultTopic: 'On-Chain' },
 
-        { key: 'marketwatch', shortName: 'MarketWatch', url: 'https://feeds.content.dowjones.io/public/rss/mw_topstories', category: 'fundamental', label: 'MarketWatch' },
         { key: 'wsj', shortName: 'WSJ', url: 'https://feeds.a.dj.com/rss/RSSMarketsMain.xml', category: 'fundamental', label: 'WSJ' },
         { key: 'economist', shortName: 'The Economist', url: 'https://www.economist.com/finance-and-economics/rss.xml', category: 'fundamental', label: 'The Economist' },
         { key: 'ft', shortName: 'Financial Times', url: 'https://www.ft.com/rss/home/international', category: 'fundamental', label: 'Financial Times' },
@@ -24297,6 +24381,7 @@ ${JSON.stringify(compactPayload)}`;
     const header = document.querySelector('header.glass-header');
 
     function syncSidebarTop() {
+      if (typeof window.syncOnchainMetricsPlacement === 'function') window.syncOnchainMetricsPlacement(mq.matches);
       if (!mq.matches || !header) return;
       const headerTopOffset = 12;
       const headerGap = 14;
@@ -24316,6 +24401,7 @@ ${JSON.stringify(compactPayload)}`;
 
     function apply() {
       if (!tabBar || !slot || !origParent) return;
+      if (typeof window.syncOnchainMetricsPlacement === 'function') window.syncOnchainMetricsPlacement(mq.matches);
       if (mq.matches) {
         if (tabBar.parentElement !== slot) slot.appendChild(tabBar);
         try {
@@ -24605,13 +24691,18 @@ ${JSON.stringify(compactPayload)}`;
       }).join('');
     }
 
+    function renderMarqueeTrackInner() {
+      const chips = renderChipsInner();
+      return `<div class="briefing-ticker-track"><div class="briefing-ticker-group">${chips}</div><div class="briefing-ticker-group briefing-ticker-dup" aria-hidden="true">${chips}</div></div>`;
+    }
+
     function renderBriefingMarketTickersHtml() {
-      return `<div id="briefingMarketTickersStrip" dir="ltr" aria-label="قیمت زنده BTC، ETH، Gold، WTI، DXY، S&P 500 و US10Y">${renderChipsInner()}</div>`;
+      return `<div id="briefingMarketTickersStrip" dir="ltr" aria-label="قیمت زنده BTC، ETH، Gold، WTI، DXY، S&P 500 و US10Y">${renderMarqueeTrackInner()}</div>`;
     }
 
     function updateDom() {
       const strip = document.getElementById('briefingMarketTickersStrip');
-      if (strip) strip.innerHTML = renderChipsInner();
+      if (strip) strip.innerHTML = renderMarqueeTrackInner();
     }
 
     function parsePayload(data) {
