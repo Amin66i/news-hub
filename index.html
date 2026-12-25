@@ -6651,6 +6651,18 @@
       }
     }
 
+    /* Auto-fade status messages inside Settings -> افزودن منبع خبری */
+    #rssStatusBox,
+    #socialChannelStatus {
+      transition: opacity 0.4s ease;
+      opacity: 1;
+    }
+    #rssStatusBox.is-fading,
+    #socialChannelStatus.is-fading {
+      opacity: 0;
+      pointer-events: none;
+    }
+
 </style>
 
 </head>
@@ -14980,8 +14992,32 @@ function normalizePersianGlossaryTerms(rawText) {
       });
 
       // Live Public RSS Fetch via rss2json
+      let _rssStatusFadeTimer = null;
+      let _rssStatusHideTimer = null;
+      let _socialStatusFadeTimer = null;
+      let _socialStatusHideTimer = null;
+
+      function clearRssStatusTimers() {
+        if (_rssStatusFadeTimer !== null) { clearTimeout(_rssStatusFadeTimer); _rssStatusFadeTimer = null; }
+        if (_rssStatusHideTimer !== null) { clearTimeout(_rssStatusHideTimer); _rssStatusHideTimer = null; }
+      }
+
+      function clearSocialStatusTimers() {
+        if (_socialStatusFadeTimer !== null) { clearTimeout(_socialStatusFadeTimer); _socialStatusFadeTimer = null; }
+        if (_socialStatusHideTimer !== null) { clearTimeout(_socialStatusHideTimer); _socialStatusHideTimer = null; }
+      }
+
       function setRssStatus(msg, type) {
-        rssStatusBox.classList.remove('hidden', 'bg-emerald-500/15', 'border-emerald-400/30', 'text-emerald-200', 'bg-rose-500/15', 'border-rose-400/30', 'text-rose-200', 'bg-sky-500/15', 'border-sky-400/30', 'text-sky-200');
+        if (!rssStatusBox) return;
+        clearRssStatusTimers();
+        const text = msg == null ? '' : String(msg);
+        if (!text) {
+          rssStatusBox.classList.remove('is-fading');
+          rssStatusBox.classList.add('hidden');
+          rssStatusBox.textContent = '';
+          return;
+        }
+        rssStatusBox.classList.remove('hidden', 'is-fading', 'bg-emerald-500/15', 'border-emerald-400/30', 'text-emerald-200', 'bg-rose-500/15', 'border-rose-400/30', 'text-rose-200', 'bg-sky-500/15', 'border-sky-400/30', 'text-sky-200');
         if (type === 'success') {
           rssStatusBox.classList.add('bg-emerald-500/15', 'border-emerald-400/30', 'text-emerald-200');
         } else if (type === 'error') {
@@ -14989,8 +15025,50 @@ function normalizePersianGlossaryTerms(rawText) {
         } else {
           rssStatusBox.classList.add('bg-sky-500/15', 'border-sky-400/30', 'text-sky-200');
         }
-        rssStatusBox.textContent = msg;
+        rssStatusBox.textContent = text;
+        const durationMs = type === 'error' ? 7000 : 4000;
+        _rssStatusFadeTimer = setTimeout(() => {
+          _rssStatusFadeTimer = null;
+          rssStatusBox.classList.add('is-fading');
+          _rssStatusHideTimer = setTimeout(() => {
+            _rssStatusHideTimer = null;
+            rssStatusBox.classList.add('hidden');
+            rssStatusBox.classList.remove('is-fading');
+            rssStatusBox.textContent = '';
+          }, 420);
+        }, durationMs);
       }
+
+      function setSocialChannelStatus(msg, colorOrIsError, explicitDurationMs) {
+        const el = document.getElementById('socialChannelStatus');
+        if (!el) return;
+        clearSocialStatusTimers();
+        const text = msg == null ? '' : String(msg);
+        if (!text) {
+          el.classList.remove('is-fading');
+          el.textContent = '';
+          el.style.color = '';
+          return;
+        }
+        const isBoolErr = colorOrIsError === true;
+        const color = isBoolErr ? '#fb7185' : (typeof colorOrIsError === 'string' ? colorOrIsError : '');
+        el.classList.remove('is-fading');
+        el.textContent = text;
+        el.style.color = color;
+        const isErrorLike = isBoolErr || color === '#fb7185' || color === '#fbbf24';
+        const durationMs = typeof explicitDurationMs === 'number' ? explicitDurationMs : (isErrorLike ? 7000 : 4000);
+        _socialStatusFadeTimer = setTimeout(() => {
+          _socialStatusFadeTimer = null;
+          el.classList.add('is-fading');
+          _socialStatusHideTimer = setTimeout(() => {
+            _socialStatusHideTimer = null;
+            el.textContent = '';
+            el.style.color = '';
+            el.classList.remove('is-fading');
+          }, 420);
+        }, durationMs);
+      }
+      window.__mfSetSocialChannelStatus = setSocialChannelStatus;
 
       function stripHtmlTags(html) {
         const decoded = decodeHtmlEntities(html || '');
@@ -18569,7 +18647,7 @@ ${JSON.stringify(compactPayload)}`;
         }
         if (!canManageGlobal && !wCfg.token) {
           _rssBackfillLastError = 'برای همگام‌سازی خودکار منابع لوکال روی سرور، رمز ادمین لازم است.';
-          if (statusEl && opts.verbose) { statusEl.textContent = _rssBackfillLastError; statusEl.style.color = '#fbbf24'; }
+          if (statusEl && opts.verbose) { setSocialChannelStatus(_rssBackfillLastError, '#fbbf24'); }
           return 0;
         }
 
@@ -18625,13 +18703,12 @@ ${JSON.stringify(compactPayload)}`;
           }
           if (errors.length > 0) {
             _rssBackfillLastError = `خطا در همگام‌سازی منبع لوکال — ${errors[0]}`;
-            if (statusEl) { statusEl.textContent = _rssBackfillLastError; statusEl.style.color = '#fb7185'; }
+            if (statusEl) { setSocialChannelStatus(_rssBackfillLastError, '#fb7185'); }
             console.warn('[myFeed backfill]', errors);
           } else {
             _rssBackfillLastError = '';
             if (syncedCount > 0 && statusEl && opts.verbose) {
-              statusEl.textContent = `${toPersianDigits(syncedCount)} منبع لوکال با موفقیت روی سرور همگام شد.`;
-              statusEl.style.color = '#34d399';
+              setSocialChannelStatus(`${toPersianDigits(syncedCount)} منبع لوکال با موفقیت روی سرور همگام شد.`, '#34d399');
             }
           }
           if (syncedCount > 0) {
@@ -19204,14 +19281,14 @@ ${JSON.stringify(compactPayload)}`;
               });
               const enData = await enRes.json().catch(() => null);
               if (enRes.status === 401 || enRes.status === 403) {
-                if (statusElEn) { statusElEn.textContent = 'رمز ادمین برای فعال‌سازی این منبع پیش‌فرض معتبر نیست (۴۰۱/۴۰۳).'; statusElEn.style.color = '#fb7185'; }
+                if (statusElEn) { setSocialChannelStatus('رمز ادمین برای فعال‌سازی این منبع پیش‌فرض معتبر نیست (۴۰۱/۴۰۳).', '#fb7185'); }
                 showToast('رمز ادمین معتبر لازم است', 'error');
                 renderManagedSourcesList();
                 return;
               }
               if (!enRes.ok || (enData && enData.ok === false)) {
                 const errMsg = (enData && enData.error) || `خطا در فعال‌سازی منبع پیش‌فرض از سرور (${enRes.status}).`;
-                if (statusElEn) { statusElEn.textContent = errMsg; statusElEn.style.color = '#fb7185'; }
+                if (statusElEn) { setSocialChannelStatus(errMsg, '#fb7185'); }
                 showToast('خطا در فعال‌سازی منبع پیش‌فرض', 'error');
                 renderManagedSourcesList();
                 return;
@@ -19226,10 +19303,10 @@ ${JSON.stringify(compactPayload)}`;
               renderManagedSourcesList();
               try { if (typeof renderSourceFilters === 'function') renderSourceFilters(); } catch {}
               try { if (typeof renderFeed === 'function') renderFeed(); } catch {}
-              if (statusElEn) { statusElEn.textContent = `«${bName}» دوباره فعال شد.`; statusElEn.style.color = '#34d399'; }
+              if (statusElEn) { setSocialChannelStatus(`«${bName}» دوباره فعال شد.`, '#34d399'); }
               showToast(`«${bName}» دوباره فعال شد`, 'success');
             } catch {
-              if (statusElEn) { statusElEn.textContent = 'خطای شبکه در فعال‌سازی منبع پیش‌فرض.'; statusElEn.style.color = '#fb7185'; }
+              if (statusElEn) { setSocialChannelStatus('خطای شبکه در فعال‌سازی منبع پیش‌فرض.', '#fb7185'); }
               showToast('خطای شبکه در فعال‌سازی منبع پیش‌فرض', 'error');
               renderManagedSourcesList();
             }
@@ -19258,14 +19335,14 @@ ${JSON.stringify(compactPayload)}`;
               });
               const disData = await disRes.json().catch(() => null);
               if (disRes.status === 401 || disRes.status === 403) {
-                if (statusEl) { statusEl.textContent = 'رمز ادمین برای حذف این منبع پیش‌فرض معتبر نیست (۴۰۱/۴۰۳).'; statusEl.style.color = '#fb7185'; }
+                if (statusEl) { setSocialChannelStatus('رمز ادمین برای حذف این منبع پیش‌فرض معتبر نیست (۴۰۱/۴۰۳).', '#fb7185'); }
                 showToast('رمز ادمین معتبر لازم است', 'error');
                 renderManagedSourcesList();
                 return;
               }
               if (!disRes.ok || (disData && disData.ok === false)) {
                 const errMsg = (disData && disData.error) || `خطا در حذف منبع پیش‌فرض از سرور (${disRes.status}).`;
-                if (statusEl) { statusEl.textContent = errMsg; statusEl.style.color = '#fb7185'; }
+                if (statusEl) { setSocialChannelStatus(errMsg, '#fb7185'); }
                 showToast('خطا در حذف منبع پیش‌فرض', 'error');
                 renderManagedSourcesList();
                 return;
@@ -19280,10 +19357,10 @@ ${JSON.stringify(compactPayload)}`;
               renderManagedSourcesList();
               try { if (typeof renderSourceFilters === 'function') renderSourceFilters(); } catch {}
               try { if (typeof renderFeed === 'function') renderFeed(); } catch {}
-              if (statusEl) { statusEl.textContent = `«${bName}» برای همه کاربران حذف شد.`; statusEl.style.color = '#34d399'; }
+              if (statusEl) { setSocialChannelStatus(`«${bName}» برای همه کاربران حذف شد.`, '#34d399'); }
               showToast(`«${bName}» برای همه کاربران حذف شد`, 'success');
             } catch {
-              if (statusEl) { statusEl.textContent = 'خطای شبکه در حذف منبع پیش‌فرض.'; statusEl.style.color = '#fb7185'; }
+              if (statusEl) { setSocialChannelStatus('خطای شبکه در حذف منبع پیش‌فرض.', '#fb7185'); }
               showToast('خطای شبکه در حذف منبع پیش‌فرض', 'error');
               renderManagedSourcesList();
             }
@@ -19300,18 +19377,18 @@ ${JSON.stringify(compactPayload)}`;
                 body: JSON.stringify({ url: targetId })
               });
               if (delRes.status === 401 || delRes.status === 403) {
-                if (statusEl) { statusEl.textContent = 'رمز ادمین برای حذف این منبع معتبر نیست (۴۰۱/۴۰۳).'; statusEl.style.color = '#fb7185'; }
+                if (statusEl) { setSocialChannelStatus('رمز ادمین برای حذف این منبع معتبر نیست (۴۰۱/۴۰۳).', '#fb7185'); }
                 showToast('رمز ادمین برای حذف منبع لازم است', 'error');
                 renderManagedSourcesList();
                 return;
               }
               if (!delRes.ok) {
-                if (statusEl) { statusEl.textContent = `خطا در حذف منبع از سرور (${delRes.status}).`; statusEl.style.color = '#fb7185'; }
+                if (statusEl) { setSocialChannelStatus(`خطا در حذف منبع از سرور (${delRes.status}).`, '#fb7185'); }
                 renderManagedSourcesList();
                 return;
               }
             } catch {
-              if (statusEl) { statusEl.textContent = 'ارتباط با سرور برای حذف منبع برقرار نشد.'; statusEl.style.color = '#fb7185'; }
+              if (statusEl) { setSocialChannelStatus('ارتباط با سرور برای حذف منبع برقرار نشد.', '#fb7185'); }
               renderManagedSourcesList();
               return;
             }
@@ -19366,12 +19443,12 @@ ${JSON.stringify(compactPayload)}`;
           try {
             const res = await fetch(`${wCfg.url}${ep}`, { method: 'DELETE', headers, body: JSON.stringify(bodyPayload) });
             if (res.status === 401 || res.status === 403) {
-              if (statusEl) { statusEl.textContent = 'رمز ادمین برای حذف این منبع معتبر نیست (۴۰۱/۴۰۳).'; statusEl.style.color = '#fb7185'; }
+              if (statusEl) { setSocialChannelStatus('رمز ادمین برای حذف این منبع معتبر نیست (۴۰۱/۴۰۳).', '#fb7185'); }
               renderManagedSourcesList();
               return;
             }
             if (!res.ok) {
-              if (statusEl) { statusEl.textContent = `خطا در حذف منبع (${res.status}).`; statusEl.style.color = '#fb7185'; }
+              if (statusEl) { setSocialChannelStatus(`خطا در حذف منبع (${res.status}).`, '#fb7185'); }
               renderManagedSourcesList();
               return;
             }
@@ -19380,10 +19457,10 @@ ${JSON.stringify(compactPayload)}`;
             } else {
               _managedSocialCache.x = _managedSocialCache.x.filter(x => x.handle.toLowerCase() !== targetId.toLowerCase());
             }
-            if (statusEl) { statusEl.textContent = `«${cleanSourceDisplayName(targetId)}» حذف شد.`; statusEl.style.color = ''; }
+            if (statusEl) { setSocialChannelStatus(`«${cleanSourceDisplayName(targetId)}» حذف شد.`, ''); }
             renderManagedSourcesList();
           } catch {
-            if (statusEl) { statusEl.textContent = 'اتصال به سرور برای حذف برقرار نشد.'; statusEl.style.color = '#fb7185'; }
+            if (statusEl) { setSocialChannelStatus('اتصال به سرور برای حذف برقرار نشد.', '#fb7185'); }
             renderManagedSourcesList();
           }
         });
@@ -21333,6 +21410,10 @@ ${JSON.stringify(compactPayload)}`;
       }
 
       function setSocialStatus(msg, isError = false) {
+        if (typeof window.__mfSetSocialChannelStatus === 'function') {
+          window.__mfSetSocialChannelStatus(msg, Boolean(isError));
+          return;
+        }
         const el = document.getElementById('socialChannelStatus');
         if (!el) return;
         el.textContent = msg;
@@ -23541,10 +23622,15 @@ ${JSON.stringify(compactPayload)}`;
   </section>
 
   <script id="myfeed-source-profile-js">
+    function getBridge() {
+      return window.__myFeedSPBridge || null;
+    }
+    function esc(s) {
+      const b = getBridge();
+      return b ? b.escapeHtml(s) : String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
     (function () {
-      function getBridge() {
-        return window.__myFeedSPBridge || null;
-      }
       function getLiveState() {
         const b = getBridge();
         if (b && typeof b.getState === 'function') return b.getState();
@@ -23595,9 +23681,6 @@ ${JSON.stringify(compactPayload)}`;
       }
       function faNum(n) {
         const b = getBridge(); return b ? b.toPersianDigits(n) : String(n);
-      }
-      function esc(s) {
-        const b = getBridge(); return b ? b.escapeHtml(s) : String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       }
       function bidi(s) {
         const b = getBridge(); return b ? b.formatBidi(s) : esc(s);
@@ -24247,10 +24330,18 @@ ${JSON.stringify(compactPayload)}`;
           '<div class="ar-skel" style="width:78%;"></div>';
       }
 
-      async function openArticleReader(cardId) {
+      async function openArticleReader(cardOrId) {
         const b = getBridge();
         const st = b && typeof b.getState === 'function' ? b.getState() : null;
-        const item = st && Array.isArray(st.items) ? st.items.find(it => it && it.id === cardId) : null;
+        let cardId = '';
+        let item = null;
+        if (cardOrId && typeof cardOrId === 'object') {
+          item = cardOrId;
+          cardId = String(cardOrId.id || cardOrId.link || cardOrId.url || '');
+        } else {
+          cardId = String(cardOrId || '');
+          item = st && Array.isArray(st.items) ? st.items.find(it => it && String(it.id) === cardId) : null;
+        }
         if (!item) return;
         const articleUrl = safeHttpsUrl(item.link || item.url || '');
         if (!articleUrl) return;
@@ -24397,7 +24488,20 @@ ${JSON.stringify(compactPayload)}`;
         ev.stopPropagation();
         if (trg.disabled || trg.getAttribute('aria-disabled') === 'true') return;
         const cid = trg.getAttribute('data-id');
-        if (cid) openArticleReader(cid);
+        if (cid) {
+          Promise.resolve(openArticleReader(cid)).catch((err) => {
+            console.error('[myFeed Reader] Failed to open article:', err);
+            if (contentEl) {
+              contentEl.innerHTML = '<div class="ar-note" dir="rtl">خطا در باز کردن خبر؛ لطفاً دوباره امتحان کنید.</div>';
+            }
+            if (backdrop && sheet) {
+              backdrop.classList.add('is-open');
+              backdrop.setAttribute('aria-hidden', 'false');
+              sheet.classList.add('is-open');
+              sheet.setAttribute('aria-hidden', 'false');
+            }
+          });
+        }
       }, true);
 
       sheet.addEventListener('touchmove', (ev) => {
@@ -24651,8 +24755,27 @@ ${JSON.stringify(compactPayload)}`;
               art.appendChild(h2);
               if (sumText) art.appendChild(sum);
               art.addEventListener('click', () => {
-                if (typeof openArticleReader === 'function' && it.link) openArticleReader(it);
-                else if (it.link) window.open(it.link, '_blank', 'noopener,noreferrer');
+                if (typeof window.openArticleReader === 'function' && it.link) {
+                  Promise.resolve(window.openArticleReader(it)).catch((err) => {
+                    console.error('[myFeed Reader] Failed to open live article:', err);
+                    const arContent = document.getElementById('arContent');
+                    const arBackdrop = document.getElementById('articleReaderBackdrop');
+                    const arSheet = document.getElementById('articleReaderSheet');
+                    if (arContent && arSheet) {
+                      arContent.innerHTML = '<div class="ar-note" dir="rtl">خطا در باز کردن خبر؛ لطفاً دوباره امتحان کنید.</div>';
+                      if (arBackdrop) {
+                        arBackdrop.classList.add('is-open');
+                        arBackdrop.setAttribute('aria-hidden', 'false');
+                      }
+                      arSheet.classList.add('is-open');
+                      arSheet.setAttribute('aria-hidden', 'false');
+                    } else if (it.link) {
+                      window.open(it.link, '_blank', 'noopener,noreferrer');
+                    }
+                  });
+                } else if (it.link) {
+                  window.open(it.link, '_blank', 'noopener,noreferrer');
+                }
               });
               feedEl.insertBefore(art, feedEl.firstChild);
               // Keep user's exact scroll position when reading lower on the page
