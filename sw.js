@@ -1,13 +1,64 @@
-/* myFeed Service Worker (iOS 16.4+ & Desktop Web Push) */
+/* myFeed Service Worker v17 — Anti-Cache (Network-First HTML) + Web Push (iOS 16.4+, Android, Desktop) */
+const CACHE_NAME = 'myfeed-v17-nocache-20261225';
 const APP_URL = 'https://amin66i.github.io/news-hub/';
 const DEFAULT_ICON = 'https://amin66i.github.io/news-hub/icon.jpg';
+const API_HOST = 'myfeed-api.aminmhr87.workers.dev';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.map((key) => (key !== CACHE_NAME ? caches.delete(key) : null))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (!request || request.method !== 'GET') return;
+
+  let url;
+  try {
+    url = new URL(request.url);
+  } catch (_e) {
+    return;
+  }
+
+  // Never intercept or cache Worker API, any /api/ path, sw.js itself, or manifest.json
+  if (url.hostname === API_HOST || url.pathname.includes('/api/')) return;
+  if (url.pathname.endsWith('/sw.js') || url.pathname.endsWith('/manifest.json')) return;
+
+  // Only handle same-origin navigation / HTML document requests (Network-First, bypassing HTTP cache)
+  if (url.origin !== self.location.origin) return;
+  const accept = request.headers.get('accept') || '';
+  const isHtmlNav = request.mode === 'navigate' || accept.includes('text/html') || url.pathname.endsWith('/') || url.pathname.endsWith('.html');
+  if (!isHtmlNav) return;
+
+  event.respondWith(
+    fetch(request, { cache: 'no-store' })
+      .then((networkResponse) => {
+        if (networkResponse && networkResponse.ok && networkResponse.type === 'basic') {
+          const responseClone = networkResponse.clone();
+          caches.open(CACHE_NAME)
+            .then((cache) => cache.put(request, responseClone))
+            .catch(() => {});
+        }
+        return networkResponse;
+      })
+      .catch(async () => {
+        const cached = await caches.match(request);
+        if (cached) return cached;
+        const rootCached = await caches.match('./');
+        if (rootCached) return rootCached;
+        return new Response('<!DOCTYPE html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>myFeed</title><body style="font-family:sans-serif;text-align:center;padding:3rem"><h3>اتصال اینترنت برقرار نیست</h3><p>لطفاً پس از اتصال دوباره تلاش کنید.</p></body></html>', {
+          status: 503,
+          headers: { 'Content-Type': 'text/html; charset=utf-8' }
+        });
+      })
+  );
 });
 
 self.addEventListener('push', (event) => {
