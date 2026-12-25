@@ -1,0 +1,49 @@
+name: Mirror Glassnode RSS
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-glassnode:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch and validate Glassnode RSS
+        run: |
+          mkdir -p feeds
+          TMP_FILE="$(mktemp)"
+          trap 'rm -f "$TMP_FILE"' EXIT
+
+          curl -fsSL -A "Mozilla/5.0 (compatible; myFeedBot/1.0)" \
+            "https://insights.glassnode.com/rss/" -o "$TMP_FILE"
+
+          if [ ! -s "$TMP_FILE" ]; then
+            echo "Error: downloaded file is empty" >&2
+            exit 1
+          fi
+
+          if ! grep -qiE '<rss|<feed' "$TMP_FILE"; then
+            echo "Error: downloaded content is not valid RSS/Atom XML" >&2
+            exit 1
+          fi
+
+          mv "$TMP_FILE" feeds/glassnode.xml
+
+      - name: Commit and push if changed
+        run: |
+          if [ -n "$(git status --porcelain -- feeds/glassnode.xml)" ] && ! git diff --quiet -- feeds/glassnode.xml 2>/dev/null || [ -z "$(git ls-files -- feeds/glassnode.xml)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add feeds/glassnode.xml
+            git commit -m "chore: update Glassnode RSS mirror"
+            git push
+          else
+            echo "feeds/glassnode.xml unchanged; skipping commit."
+          fi
