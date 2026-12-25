@@ -11656,7 +11656,10 @@ function normalizePersianGlossaryTerms(rawText) {
         'mit tech review': 'technologyreview.com',
         'ars technica ai': 'arstechnica.com',
         'glassnode': 'glassnode.com',
-        'cryptoquant': 'cryptoquant.com'
+        'cryptoquant': 'cryptoquant.com',
+        'newsbtc analysis': 'newsbtc.com',
+        'cryptopotato': 'cryptopotato.com',
+        'chainalysis blog': 'chainalysis.com'
       };
 
       function canonicalSourceLabel(rawSource) {
@@ -11679,6 +11682,9 @@ function normalizePersianGlossaryTerms(rawText) {
         if (low.includes('ars technica') || low.includes('arstechnica')) return 'Ars Technica AI';
         if (low.includes('glassnode')) return 'Glassnode';
         if (low.includes('cryptoquant')) return 'Cryptoquant';
+        if (low.includes('newsbtc')) return 'NewsBTC Analysis';
+        if (low.includes('cryptopotato')) return 'CryptoPotato';
+        if (low.includes('chainalysis')) return 'Chainalysis Blog';
         if (low === 'my feed' || low === 'myfeed') return 'myFeed';
         return s;
       }
@@ -12485,6 +12491,9 @@ function normalizePersianGlossaryTerms(rawText) {
           { match: 'Pentosh1', initials: 'P1', grad: 'from-rose-500 to-pink-600' },
           { match: 'CredibleCrypto', initials: 'CC', grad: 'from-teal-500 to-emerald-600' },
           { match: 'glassnode', initials: 'GN', grad: 'from-sky-600 to-blue-700' },
+          { match: 'NewsBTC', initials: 'NB', grad: 'from-amber-500 to-orange-600' },
+          { match: 'CryptoPotato', initials: 'CP', grad: 'from-yellow-500 to-amber-600' },
+          { match: 'Chainalysis', initials: 'CA', grad: 'from-indigo-500 to-blue-700' },
           { match: 'cryptoquant', initials: 'CQ', grad: 'from-cyan-500 to-teal-600' },
           { match: 'lookonchain', initials: 'LO', grad: 'from-indigo-500 to-blue-600' },
           { match: 'ali_charts', initials: 'AM', grad: 'from-orange-500 to-rose-500' },
@@ -12548,6 +12557,9 @@ function normalizePersianGlossaryTerms(rawText) {
         { re: /marketwatch/i, domain: 'marketwatch.com' },
         { re: /techcrunch/i, domain: 'techcrunch.com' },
         { re: /glassnode/i, domain: 'glassnode.com' },
+        { re: /newsbtc/i, domain: 'newsbtc.com' },
+        { re: /cryptopotato/i, domain: 'cryptopotato.com' },
+        { re: /chainalysis/i, domain: 'chainalysis.com' },
         { re: /cryptoquant/i, domain: 'cryptoquant.com' },
         { re: /eth\s*network/i, domain: 'ethereum.org' },
         { re: /cardano/i, domain: 'cardano.org' },
@@ -18861,8 +18873,8 @@ ${JSON.stringify(compactPayload)}`;
 
       function loadDisabledBuiltinKeys() {
         try {
-          const raw = safeGetStorage(STORAGE_KEY_DISABLED_BUILTIN, '[]');
-          const arr = JSON.parse(raw || '[]');
+          const raw = safeGetStorage(STORAGE_KEY_DISABLED_BUILTIN, []);
+          const arr = Array.isArray(raw) ? raw : JSON.parse(raw || '[]');
           if (!Array.isArray(arr)) return new Set();
           return new Set(arr.map(k => String(k || '').trim().toLowerCase()).filter(Boolean));
         } catch {
@@ -18873,7 +18885,7 @@ ${JSON.stringify(compactPayload)}`;
       function saveDisabledBuiltinKeys(keySet) {
         try {
           const arr = Array.from(keySet || []).map(k => String(k || '').trim().toLowerCase()).filter(Boolean);
-          safeSetStorage(STORAGE_KEY_DISABLED_BUILTIN, JSON.stringify(arr));
+          safeSetStorage(STORAGE_KEY_DISABLED_BUILTIN, arr);
         } catch {}
       }
 
@@ -19030,7 +19042,7 @@ ${JSON.stringify(compactPayload)}`;
               : _rssGlobeIcon;
             const tabKey = String(bf.category || 'crypto').toLowerCase();
             const bfKeyNorm = String(bf.key || '').trim().toLowerCase();
-            if (bfKeyNorm && disabledBuiltins.has(bfKeyNorm)) return;
+            const isDisabled = Boolean(bfKeyNorm && disabledBuiltins.has(bfKeyNorm));
             rows.push({
               key: `builtin:${bf.key || bf.url}`,
               kind: 'builtin',
@@ -19039,7 +19051,7 @@ ${JSON.stringify(compactPayload)}`;
               name: formatShortManagedSourceName(bf.shortName || bf.label, bf.url, bKey || cKey),
               badge: '',
               readOnly: true,
-              disabled: false,
+              disabled: isDisabled,
               tabFa: TARGET_TAB_FA_MAP[tabKey] || 'کریپتو'
             });
           });
@@ -19049,9 +19061,18 @@ ${JSON.stringify(compactPayload)}`;
           listEl.innerHTML = `<div class="text-center text-[11px] opacity-65 py-4">${_managedSocialCache.loaded ? 'هنوز منبعی ثبت نشده است.' : 'در حال بارگذاری منابع...'}</div>`;
           return;
         }
-        listEl.innerHTML = rows.map(r => {
+        const orderedRows = rows.filter(r => !r.disabled).concat(rows.filter(r => r.disabled));
+        listEl.innerHTML = orderedRows.map(r => {
           let actions = '';
-          if (r.readOnly) {
+          if (r.readOnly && r.disabled) {
+            const adminEnable = (isAdmin && r.targetId)
+              ? `<button type="button" class="mf-src-toggle-btn is-disabled ios-press shrink-0" data-src-enable="1" data-src-kind="builtin" data-src-target="${escapeHtml(r.targetId)}" data-src-name="${escapeHtml(r.name)}">فعال‌سازی</button>`
+              : '';
+            actions = `<div class="inline-flex items-center gap-1.5 shrink-0">
+              <span class="text-[9.5px] font-semibold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/25 whitespace-nowrap">غیرفعال</span>
+              ${adminEnable}
+            </div>`;
+          } else if (r.readOnly) {
             const isPending = _pendingDeleteKey === r.key;
             const adminDel = (isAdmin && r.targetId)
               ? (isPending
@@ -19163,6 +19184,55 @@ ${JSON.stringify(compactPayload)}`;
           if (cancelBtn) {
             clearPendingDelete();
             renderManagedSourcesList();
+            return;
+          }
+          const enableBtn = ev.target.closest('[data-src-enable]');
+          if (enableBtn) {
+            const bKey = String(enableBtn.getAttribute('data-src-target') || '').trim().toLowerCase();
+            const bName = enableBtn.getAttribute('data-src-name') || bKey;
+            const statusElEn = document.getElementById('socialChannelStatus');
+            if (!isServerAdminVerified()) {
+              showToast('رمز ادمین معتبر برای فعال‌سازی منبع پیش‌فرض لازم است', 'error');
+              renderManagedSourcesList();
+              return;
+            }
+            const wCfgEn = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://api.myfeed.agency', token: '' };
+            try {
+              const enRes = await fetch(`${wCfgEn.url}/api/default-sources/disable?key=${encodeURIComponent(bKey)}`, {
+                method: 'DELETE',
+                headers: buildWorkerHeaders(wCfgEn.token)
+              });
+              const enData = await enRes.json().catch(() => null);
+              if (enRes.status === 401 || enRes.status === 403) {
+                if (statusElEn) { statusElEn.textContent = 'رمز ادمین برای فعال‌سازی این منبع پیش‌فرض معتبر نیست (۴۰۱/۴۰۳).'; statusElEn.style.color = '#fb7185'; }
+                showToast('رمز ادمین معتبر لازم است', 'error');
+                renderManagedSourcesList();
+                return;
+              }
+              if (!enRes.ok || (enData && enData.ok === false)) {
+                const errMsg = (enData && enData.error) || `خطا در فعال‌سازی منبع پیش‌فرض از سرور (${enRes.status}).`;
+                if (statusElEn) { statusElEn.textContent = errMsg; statusElEn.style.color = '#fb7185'; }
+                showToast('خطا در فعال‌سازی منبع پیش‌فرض', 'error');
+                renderManagedSourcesList();
+                return;
+              }
+              if (enData && Array.isArray(enData.disabledDefaultKeys)) {
+                syncDisabledBuiltinKeysFromServer(enData.disabledDefaultKeys);
+              } else {
+                const ds = loadDisabledBuiltinKeys();
+                ds.delete(bKey);
+                saveDisabledBuiltinKeys(ds);
+              }
+              renderManagedSourcesList();
+              try { if (typeof renderSourceFilters === 'function') renderSourceFilters(); } catch {}
+              try { if (typeof renderFeed === 'function') renderFeed(); } catch {}
+              if (statusElEn) { statusElEn.textContent = `«${bName}» دوباره فعال شد.`; statusElEn.style.color = '#34d399'; }
+              showToast(`«${bName}» دوباره فعال شد`, 'success');
+            } catch {
+              if (statusElEn) { statusElEn.textContent = 'خطای شبکه در فعال‌سازی منبع پیش‌فرض.'; statusElEn.style.color = '#fb7185'; }
+              showToast('خطای شبکه در فعال‌سازی منبع پیش‌فرض', 'error');
+              renderManagedSourcesList();
+            }
             return;
           }
           const confirmBtn = ev.target.closest('[data-src-confirm]');
@@ -19331,8 +19401,11 @@ ${JSON.stringify(compactPayload)}`;
         { key: 'coindesk', shortName: 'CoinDesk', url: 'https://www.coindesk.com/arc/outboundfeeds/rss/', category: 'crypto', label: 'CoinDesk' },
         { key: 'cointelegraph', shortName: 'Cointelegraph', url: 'https://cointelegraph.com/rss', category: 'crypto', label: 'Cointelegraph' },
         { key: 'theblock', shortName: 'The Block', url: 'https://www.theblock.co/rss.xml', category: 'crypto', label: 'The Block' },
-        { key: 'cryptoslate', shortName: 'CryptoSlate', url: 'https://cryptoslate.com/feed/', extraUrls: ['https://cryptoslate.com/news/feed/'], category: 'crypto', label: 'CryptoSlate' },
+        { key: 'cryptoslate', shortName: 'CryptoSlate', url: 'https://cryptoslate.com/feed/', category: 'crypto', label: 'CryptoSlate' },
         { key: 'glassnode', shortName: 'Glassnode', url: 'https://insights.glassnode.com/rss/', category: 'analysts', label: 'Glassnode (@glassnode)', defaultTopic: 'On-Chain' },
+        { key: 'newsbtc_analysis', shortName: 'NewsBTC Analysis', url: 'https://www.newsbtc.com/analysis/feed/', category: 'analysts', label: 'NewsBTC Analysis' },
+        { key: 'cryptopotato', shortName: 'CryptoPotato', url: 'https://cryptopotato.com/feed/', category: 'analysts', label: 'CryptoPotato' },
+        { key: 'chainalysis', shortName: 'Chainalysis Blog', url: 'https://blog.chainalysis.com/feed/', category: 'analysts', label: 'Chainalysis Blog' },
 
         { key: 'wsj', shortName: 'WSJ', url: 'https://feeds.a.dj.com/rss/RSSMarketsMain.xml', category: 'fundamental', label: 'WSJ' },
         { key: 'economist', shortName: 'The Economist', url: 'https://www.economist.com/finance-and-economics/rss.xml', category: 'fundamental', label: 'The Economist' },
