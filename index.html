@@ -80,16 +80,23 @@
       }
       (function () {
         var lockCount = 0;
-        var savedY = 0;
+        var savedBodyOverflow = '';
+        var lockedBackdrop = null;
+        function preventBgTouchMove(ev) {
+          if (ev && ev.cancelable) ev.preventDefault();
+        }
         window.__mfScrollLock = {
           lock: function () {
             if (lockCount === 0) {
-              savedY = window.scrollY || window.pageYOffset || 0;
-              document.documentElement.style.overflow = 'hidden';
-              document.body.style.overflow = 'hidden';
-              document.body.style.position = 'fixed';
-              document.body.style.top = (-savedY) + 'px';
-              document.body.style.width = '100%';
+              savedBodyOverflow = document.body ? document.body.style.overflow : '';
+              if (document.body) {
+                document.body.style.overflow = 'hidden';
+              }
+              lockedBackdrop = document.getElementById('articleReaderBackdrop');
+              if (lockedBackdrop) {
+                lockedBackdrop.style.touchAction = 'none';
+                lockedBackdrop.addEventListener('touchmove', preventBgTouchMove, { passive: false });
+              }
             }
             lockCount++;
           },
@@ -97,25 +104,57 @@
             if (lockCount <= 0) return;
             lockCount--;
             if (lockCount === 0) {
-              document.documentElement.style.overflow = '';
-              document.body.style.overflow = '';
-              document.body.style.position = '';
-              document.body.style.top = '';
-              document.body.style.width = '';
-              window.scrollTo(0, savedY);
+              if (document.body) {
+                document.body.style.overflow = savedBodyOverflow || '';
+              }
+              savedBodyOverflow = '';
+              if (lockedBackdrop) {
+                lockedBackdrop.removeEventListener('touchmove', preventBgTouchMove);
+                lockedBackdrop.style.touchAction = '';
+                lockedBackdrop = null;
+              }
             }
           }
         };
       })();
       (function () {
-        function syncThemeColor() {
-          var meta = document.getElementById('themeColorMeta');
-          if (!meta) return;
+        var savedThemeColor = null;
+        function getBaseThemeColor() {
           var root = document.documentElement;
           var isDark = root.getAttribute('data-theme') === 'dark';
           var isAnd = root.classList.contains('is-android');
-          meta.setAttribute('content', isDark ? (isAnd ? '#111115' : '#0e0d12') : '#f7f2e9');
+          return isDark ? (isAnd ? '#111115' : '#0e0d12') : '#f7f2e9';
         }
+        function getDimmedThemeColor() {
+          var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          return isDark ? '#08070a' : '#c0bcb5';
+        }
+        function syncThemeColor() {
+          var meta = document.getElementById('themeColorMeta');
+          if (!meta) return;
+          if (savedThemeColor !== null) {
+            meta.setAttribute('content', getDimmedThemeColor());
+            return;
+          }
+          meta.setAttribute('content', getBaseThemeColor());
+        }
+        window.__mfThemeColorOverlay = {
+          dim: function () {
+            var meta = document.getElementById('themeColorMeta');
+            if (!meta) return;
+            if (savedThemeColor === null) {
+              savedThemeColor = meta.getAttribute('content') || getBaseThemeColor();
+            }
+            meta.setAttribute('content', getDimmedThemeColor());
+          },
+          restore: function () {
+            var meta = document.getElementById('themeColorMeta');
+            var prev = savedThemeColor;
+            savedThemeColor = null;
+            if (!meta) return;
+            meta.setAttribute('content', prev || getBaseThemeColor());
+          }
+        };
         syncThemeColor();
         if (typeof MutationObserver !== 'undefined') {
           new MutationObserver(syncThemeColor).observe(document.documentElement, {
@@ -5879,9 +5918,12 @@
     /* ===== Minimal Floating Article Reader View (#articleReaderSheet, v30) ===== */
     #articleReaderBackdrop {
       position: fixed;
-      inset: -60px 0 -80px 0;
-      min-height: 100lvh;
-      width: 100vw;
+      inset: 0;
+      width: 100%;
+      height: 100lvh;
+      transform: translate3d(0, 0, 0);
+      -webkit-transform: translate3d(0, 0, 0);
+      touch-action: none;
       z-index: 190;
       background: rgba(20, 18, 15, 0.34);
       opacity: 0;
@@ -24904,9 +24946,10 @@ ${JSON.stringify(compactPayload)}`;
           avatarWrap.innerHTML = globeSvg;
         }
 
-        // Open sheet + lock background scroll
-        if (!sheet.classList.contains('is-open') && window.__mfScrollLock) {
-          window.__mfScrollLock.lock();
+        // Open sheet + lock background scroll + dim theme-color
+        if (!sheet.classList.contains('is-open')) {
+          if (window.__mfScrollLock) window.__mfScrollLock.lock();
+          if (window.__mfThemeColorOverlay) window.__mfThemeColorOverlay.dim();
         }
         backdrop.classList.add('is-open');
         backdrop.setAttribute('aria-hidden', 'false');
@@ -25017,6 +25060,7 @@ ${JSON.stringify(compactPayload)}`;
         sheet.classList.remove('is-open');
         sheet.setAttribute('aria-hidden', 'true');
         if (window.__mfScrollLock) window.__mfScrollLock.unlock();
+        if (window.__mfThemeColorOverlay) window.__mfThemeColorOverlay.restore();
       }
 
       if (copyBtn) {
