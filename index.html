@@ -7429,7 +7429,7 @@
             </div>
             <div id="srcCardAddPane" class="space-y-2.5">
               <div class="space-y-1.5">
-                <input id="unifiedSourceCustomName" type="text" autocomplete="off" placeholder="نام نمایشی سایت (قابل ویرایش)" class="w-full h-9 px-3 text-[11.5px]" />
+                <input id="unifiedSourceCustomName" type="text" dir="auto" style="unicode-bidi: plaintext;" autocomplete="off" placeholder="نام نمایشی سایت (قابل ویرایش)" class="w-full h-9 px-3 text-[11.5px]" />
                 <input id="unifiedSourceInput" type="text" dir="ltr" autocomplete="off" placeholder="لینک وبسایت/RSS، کانال تلگرام یا اکانت X" class="w-full h-10 px-3 text-[12px]" />
                 <div id="unifiedSourceHint" class="text-[10.5px] font-semibold px-0.5 min-h-[14px] text-slate-400"></div>
               </div>
@@ -18580,6 +18580,11 @@ ${JSON.stringify(compactPayload)}`;
       const _unifiedCustomName = document.getElementById('unifiedSourceCustomName');
       const _unifiedAddBtn = document.getElementById('unifiedSourceAddBtn');
       let _customNameDirty = false;
+      function syncInputDirection(el) {
+        if (!el) return;
+        const v = String(el.value || '');
+        el.dir = /[\u0600-\u06FF]/.test(v) ? 'rtl' : (v.trim() ? 'ltr' : 'auto');
+      }
       function updateUnifiedHint() {
         if (!_unifiedInput || !_unifiedHint) return;
         const det = detectUnifiedSourceType(_unifiedInput.value);
@@ -18591,16 +18596,19 @@ ${JSON.stringify(compactPayload)}`;
             const fullUrl = /^https?:\/\//i.test(rawVal) ? rawVal : `https://${rawVal}`;
             if (!_customNameDirty) {
               _unifiedCustomName.value = cleanWebsiteBrandName('', fullUrl);
+              syncInputDirection(_unifiedCustomName);
             }
           } else if (det.type === 'empty') {
             _unifiedCustomName.value = '';
             _customNameDirty = false;
+            syncInputDirection(_unifiedCustomName);
           }
         }
       }
       if (_unifiedCustomName) {
         _unifiedCustomName.addEventListener('input', () => {
           _customNameDirty = true;
+          syncInputDirection(_unifiedCustomName);
         });
         _unifiedCustomName.addEventListener('keydown', (ev) => {
           if (ev.key === 'Enter' && _unifiedAddBtn) { ev.preventDefault(); _unifiedAddBtn.click(); }
@@ -19862,7 +19870,9 @@ ${JSON.stringify(compactPayload)}`;
 
           const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://api.myfeed.agency', token: '' };
           const headers = buildWorkerHeaders(wCfg.token);
-          const ep = kind === 'tg' ? '/api/social-channels' : '/api/x-accounts';
+          const ep = kind === 'tg'
+            ? `/api/social-channels?channel=${encodeURIComponent(targetId)}`
+            : `/api/x-accounts?handle=${encodeURIComponent(targetId)}`;
           const bodyPayload = kind === 'tg' ? { channel: targetId } : { handle: targetId };
           try {
             const res = await fetch(`${wCfg.url}${ep}`, { method: 'DELETE', headers, body: JSON.stringify(bodyPayload) });
