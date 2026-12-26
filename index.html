@@ -6841,7 +6841,7 @@
       .desktop-v4-feed-col > #feedContainer > article:not(:first-child) {
         padding: 18px 20px !important;
       }
-      .desktop-v4-feed-col > #feedContainer > article:not(:first-child):has(> .card-media-wrap) {
+      .desktop-v4-feed-col > #feedContainer > article:not(:first-child):has(> .card-media-wrap:not(.hidden)) {
         display: grid !important;
         grid-template-columns: minmax(0, 1fr) 215px !important;
         grid-auto-flow: dense !important;
@@ -6849,11 +6849,11 @@
         row-gap: 0 !important;
         align-items: start !important;
       }
-      .desktop-v4-feed-col > #feedContainer > article:not(:first-child):has(> .card-media-wrap) > *:not(.card-media-wrap):not(.analysis-panel):not(:last-child) {
+      .desktop-v4-feed-col > #feedContainer > article:not(:first-child):has(> .card-media-wrap:not(.hidden)) > *:not(.card-media-wrap):not(.analysis-panel):not(:last-child) {
         grid-column: 1 !important;
         min-width: 0 !important;
       }
-      .desktop-v4-feed-col > #feedContainer > article:not(:first-child):has(> .card-media-wrap) > .card-media-wrap {
+      .desktop-v4-feed-col > #feedContainer > article:not(:first-child):has(> .card-media-wrap:not(.hidden)) > .card-media-wrap {
         grid-column: 2 !important;
         grid-row: 1 / span 4 !important;
         margin-top: 0 !important;
@@ -6864,30 +6864,30 @@
         align-self: center !important;
         border-radius: 16px !important;
       }
-      .desktop-v4-feed-col > #feedContainer > article:not(:first-child):has(> .card-media-wrap) > h3 {
+      .desktop-v4-feed-col > #feedContainer > article:not(:first-child):has(> .card-media-wrap:not(.hidden)) > h3 {
         font-size: 16.5px !important;
         line-height: 1.48 !important;
         margin-top: 10px !important;
         min-height: 0 !important;
       }
-      .desktop-v4-feed-col > #feedContainer > article:not(:first-child):has(> .card-media-wrap) > p {
+      .desktop-v4-feed-col > #feedContainer > article:not(:first-child):has(> .card-media-wrap:not(.hidden)) > p {
         font-size: 12.5px !important;
         line-height: 1.65 !important;
         margin-top: 6px !important;
         min-height: 0 !important;
         overflow: visible !important;
       }
-      .desktop-v4-feed-col > #feedContainer > article:not(:first-child):has(> .card-media-wrap) > .analysis-panel,
-      .desktop-v4-feed-col > #feedContainer > article:not(:first-child):has(> .card-media-wrap) > div:last-child {
+      .desktop-v4-feed-col > #feedContainer > article:not(:first-child):has(> .card-media-wrap:not(.hidden)) > .analysis-panel,
+      .desktop-v4-feed-col > #feedContainer > article:not(:first-child):has(> .card-media-wrap:not(.hidden)) > div:last-child {
         grid-column: 1 / -1 !important;
         min-width: 0 !important;
       }
-      .desktop-v4-feed-col > #feedContainer > article:not(:first-child):has(> .card-media-wrap) > div:last-child {
+      .desktop-v4-feed-col > #feedContainer > article:not(:first-child):has(> .card-media-wrap:not(.hidden)) > div:last-child {
         margin-top: 12px !important;
       }
       /* Editorial featured top card & Desktop Hero Carousel (Desktop >= 1024px ONLY — ~20% taller) */
-      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap),
-      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap) {
+      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap:not(.hidden)),
+      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap:not(.hidden)) {
         display: grid !important;
         grid-template-columns: minmax(0, 1fr) clamp(320px, 45%, 440px) !important;
         grid-auto-flow: dense !important;
@@ -6897,13 +6897,13 @@
         padding: 28px 30px !important;
         min-height: 480px !important;
       }
-      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap) > *:not(.card-media-wrap):not(.analysis-panel):not(:last-child),
-      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap) > *:not(.card-media-wrap):not(.analysis-panel):not(:last-child) {
+      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap:not(.hidden)) > *:not(.card-media-wrap):not(.analysis-panel):not(:last-child),
+      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap:not(.hidden)) > *:not(.card-media-wrap):not(.analysis-panel):not(:last-child) {
         grid-column: 1 !important;
         min-width: 0 !important;
       }
-      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap) > .card-media-wrap,
-      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap) > .card-media-wrap {
+      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap:not(.hidden)) > .card-media-wrap,
+      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap:not(.hidden)) > .card-media-wrap {
         grid-column: 2 !important;
         grid-row: 1 / span 4 !important;
         margin-top: 0 !important;
@@ -6914,36 +6914,36 @@
         align-self: stretch !important;
         border-radius: 20px !important;
       }
-      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap) > h3,
-      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap) > h3 {
+      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap:not(.hidden)) > h3,
+      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap:not(.hidden)) > h3 {
         font-size: 22px !important;
         line-height: 1.5 !important;
         margin-top: 14px !important;
       }
-      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap) > p,
-      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap) > p {
+      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap:not(.hidden)) > p,
+      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap:not(.hidden)) > p {
         font-size: 13.5px !important;
         line-height: 1.75 !important;
         margin-top: 10px !important;
       }
-      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap) > .analysis-panel,
-      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap) > div:last-child,
-      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap) > .analysis-panel,
-      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap) > div:last-child {
+      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap:not(.hidden)) > .analysis-panel,
+      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap:not(.hidden)) > div:last-child,
+      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap:not(.hidden)) > .analysis-panel,
+      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap:not(.hidden)) > div:last-child {
         grid-column: 1 / -1 !important;
         min-width: 0 !important;
       }
-      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap) > div:last-child,
-      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap) > div:last-child {
+      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap:not(.hidden)) > div:last-child,
+      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap:not(.hidden)) > div:last-child {
         margin-top: 16px !important;
         align-self: end !important;
       }
-      .desktop-v4-feed-col > #feedContainer > article:first-child:not(:has(> .card-media-wrap)) > h3,
-      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:not(:has(> .card-media-wrap)) > h3 {
+      .desktop-v4-feed-col > #feedContainer > article:first-child:not(:has(> .card-media-wrap:not(.hidden))) > h3,
+      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:not(:has(> .card-media-wrap:not(.hidden))) > h3 {
         font-size: 22px !important;
         line-height: 1.5 !important;
       }
-      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:not(:has(> .card-media-wrap)) {
+      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:not(:has(> .card-media-wrap:not(.hidden))) {
         min-height: 480px !important;
         display: flex !important;
         flex-direction: column !important;
@@ -7047,7 +7047,8 @@
       }
       .desktop-v4-sidebar-col #onchainMetricsSection > .glass-surface {
         min-height: 0 !important;
-        height: auto !important;
+        height: calc(100vh - var(--desktop-sticky-top, 175px) - var(--desktop-sticky-gap, 14px)) !important;
+        height: calc(100dvh - var(--desktop-sticky-top, 175px) - var(--desktop-sticky-gap, 14px)) !important;
         max-height: calc(100vh - var(--desktop-sticky-top, 175px) - var(--desktop-sticky-gap, 14px)) !important;
         max-height: calc(100dvh - var(--desktop-sticky-top, 175px) - var(--desktop-sticky-gap, 14px)) !important;
         overflow-y: auto !important;
@@ -7063,20 +7064,33 @@
       }
       .desktop-v4-sidebar-col #mpInlineDashboardMount {
         flex: 1 1 auto !important;
+        min-height: 0 !important;
         display: flex !important;
         flex-direction: column !important;
       }
       .desktop-v4-sidebar-col #mpInlineDashboardMount > div {
         flex: 1 1 auto !important;
+        min-height: 0 !important;
         display: flex !important;
         flex-direction: column !important;
+        justify-content: space-between !important;
         gap: 10px !important;
       }
       .desktop-v4-sidebar-col #mpInlineDashboardMount > div > * + * {
         margin-top: 0 !important;
       }
+      .desktop-v4-sidebar-col #mpInlineDashboardMount > div > .grid:first-child {
+        flex: 1.1 1 auto !important;
+      }
+      .desktop-v4-sidebar-col #mpInlineDashboardMount > div > .grid:nth-child(3) {
+        flex: 0.95 1 auto !important;
+      }
+      .desktop-v4-sidebar-col #mpInlineDashboardMount > div > .mp-slim-pill {
+        flex: 0 0 auto !important;
+      }
       .desktop-v4-sidebar-col #mpInlineDashboardMount .mp-gauge-card {
         min-height: 156px !important;
+        height: 100% !important;
         padding: 12px 12px !important;
         display: flex !important;
         flex-direction: column !important;
@@ -7084,7 +7098,7 @@
         align-items: center !important;
       }
       .desktop-v4-sidebar-col #mpInlineDashboardMount .mp-etf-strip {
-        flex: 1 1 auto !important;
+        flex: 1.15 1 auto !important;
         min-height: 160px !important;
         padding: 14px 16px !important;
         display: flex !important;
@@ -7092,6 +7106,7 @@
       }
       .desktop-v4-sidebar-col #mpInlineDashboardMount .mp-mini-gauge-card {
         min-height: 132px !important;
+        height: 100% !important;
         padding: 11px 10px !important;
         display: flex !important;
         flex-direction: column !important;
@@ -12035,8 +12050,10 @@ function normalizePersianGlossaryTerms(rawText) {
         if (bookmarkCountBadge) bookmarkCountBadge.textContent = toPersianDigits(state.bookmarks.size);
         liveCountBadge.textContent = `${toPersianDigits(state.items.length)} خبر`;
         document.body.classList.toggle('is-watchlist-tab', !state.onlyBookmarks && state.activeTab === 'watchlist');
-        if (!state.onlyBookmarks && state.activeTab === 'analysts' && typeof window.ensureMarketPulseLoaded === 'function') {
-          window.ensureMarketPulseLoaded(false);
+        const _isDesktopV4Tabs = (typeof window !== 'undefined') && window.innerWidth >= 1024;
+        if ((_isDesktopV4Tabs && state.activeTab !== 'watchlist') || (!state.onlyBookmarks && state.activeTab === 'analysts')) {
+          if (typeof window.ensureMarketPulseLoaded === 'function') window.ensureMarketPulseLoaded(false);
+          if (typeof fetchLiveOnchainStats === 'function') fetchLiveOnchainStats(false);
         }
         positionTabActivePill();
       }
@@ -13379,7 +13396,7 @@ function normalizePersianGlossaryTerms(rawText) {
             const wrap = img.closest('.card-media-wrap');
             if (wrap) {
               wrap.classList.add('hidden');
-              wrap.style.display = 'none';
+              wrap.style.setProperty('display', 'none', 'important');
             }
           };
           if (img.complete && img.naturalWidth === 0) {
@@ -13853,7 +13870,7 @@ function normalizePersianGlossaryTerms(rawText) {
         const isDesktopHero = (window.innerWidth >= 1024)
           && !state.onlyBookmarks
           && state.activeTab !== 'watchlist'
-          && (!state.activeFilter || state.activeFilter === 'all')
+          && (!state.activeFilter || String(state.activeFilter).toLowerCase() === 'all')
           && !String(state.searchQuery || '').trim();
 
         let heroHtml = '';
@@ -14603,6 +14620,7 @@ function normalizePersianGlossaryTerms(rawText) {
           renderOnchainMetrics();
         }
       }
+      window.fetchLiveOnchainStats = fetchLiveOnchainStats;
 
       function syncOnchainMetricsPlacement(isDesktopV4) {
         if (!onchainMetricsSection) return;
@@ -14959,8 +14977,10 @@ function normalizePersianGlossaryTerms(rawText) {
             fetchCryptoWatchlist(false);
           } else if (state.activeTab === 'fundamental') {
             generateDailyMacroBriefing({ force: false, silent: true });
-          } else if (state.activeTab === 'analysts') {
-            fetchLiveOnchainStats(false);
+          }
+          if (((typeof window !== 'undefined') && window.innerWidth >= 1024 && state.activeTab !== 'watchlist') || (!state.onlyBookmarks && state.activeTab === 'analysts')) {
+            if (typeof fetchLiveOnchainStats === 'function') fetchLiveOnchainStats(false);
+            if (typeof window.ensureMarketPulseLoaded === 'function') window.ensureMarketPulseLoaded(false);
           }
         });
       });
@@ -23375,9 +23395,12 @@ ${JSON.stringify(compactPayload)}`;
     }
   }
 
+  let _pulseInFlight = false;
+  let _etfInFlight = false;
   async function ensureMarketPulseLoaded(force = false) {
     const now = Date.now();
-    if (force || !pulseCache || now - pulseFetchedAt > 300000) {
+    if ((force || !pulseCache || now - pulseFetchedAt > 300000) && (!_pulseInFlight || force)) {
+      _pulseInFlight = true;
       fetch(`${WORKER_BASE}/api/market-pulse`)
         .then(r => r.ok ? r.json() : null)
         .then(d => {
@@ -23407,9 +23430,11 @@ ${JSON.stringify(compactPayload)}`;
           pulseAttempted = true;
           updateStripUi();
           if (currentSheetKind && currentSheetKind !== 'etf') renderSheet(currentSheetKind);
-        });
+        })
+        .finally(() => { _pulseInFlight = false; });
     }
-    if (force || !etfCache || now - etfFetchedAt > 1800000) {
+    if ((force || !etfCache || now - etfFetchedAt > 1800000) && (!_etfInFlight || force)) {
+      _etfInFlight = true;
       fetch(`${WORKER_BASE}/api/etf-flows`)
         .then(r => r.ok ? r.json() : null)
         .then(d => {
@@ -23420,7 +23445,8 @@ ${JSON.stringify(compactPayload)}`;
             if (currentSheetKind === 'etf') renderSheet('etf');
           }
         })
-        .catch(() => {});
+        .catch(() => {})
+        .finally(() => { _etfInFlight = false; });
     }
   }
   window.ensureMarketPulseLoaded = ensureMarketPulseLoaded;
@@ -25558,12 +25584,18 @@ ${JSON.stringify(compactPayload)}`;
         if (tabBar.parentElement !== slot) slot.appendChild(tabBar);
         try {
           const _ast = (typeof window.__mfGetDesktopState === 'function') ? window.__mfGetDesktopState() : null;
+          const _isDesktopInitialBoot = !window.__mfDesktopMpBooted;
           if (_ast && _ast.activeTab !== 'watchlist') {
             if (!_ast.onchainExpanded && !window.__mfDesktopOnchainInit && typeof window.__mfSetOnchainExpanded === 'function') {
               window.__mfSetOnchainExpanded(true);
               window.__mfDesktopOnchainInit = true;
             }
             if (typeof renderOnchainMetrics === 'function') renderOnchainMetrics();
+          }
+          if (_isDesktopInitialBoot || (_ast && _ast.activeTab !== 'watchlist')) {
+            window.__mfDesktopMpBooted = true;
+            if (typeof window.ensureMarketPulseLoaded === 'function') window.ensureMarketPulseLoaded(false);
+            if (typeof window.fetchLiveOnchainStats === 'function') window.fetchLiveOnchainStats(false);
           }
           if (typeof positionTabActivePill === 'function') { setTimeout(positionTabActivePill, 60); setTimeout(positionTabActivePill, 280); }
         } catch (_e) {}
@@ -25695,7 +25727,7 @@ ${JSON.stringify(compactPayload)}`;
           // Incrementally prepend ONLY matching new card DOM element(s) to #feedContainer without touching existing cards
           const feedEl = document.getElementById('feedContainer');
           const canPrependHere = feedEl && !_pst.onlyBookmarks && _pst.activeTab !== 'watchlist'
-            && (!_pst.activeFilter || _pst.activeFilter === 'all')
+            && (!_pst.activeFilter || String(_pst.activeFilter).toLowerCase() === 'all')
             && !(document.getElementById('searchInput') && String(document.getElementById('searchInput').value || '').trim());
           if (canPrependHere) {
             const matching = freshItems.filter(it => String(it.category || 'crypto') === String(_pst.activeTab));
