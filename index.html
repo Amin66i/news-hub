@@ -23,6 +23,17 @@
     document.addEventListener('error', function (e) {
       var img = e.target;
       if (!img || img.tagName !== 'IMG') return;
+      if (!img.getAttribute('data-img-fallback') && img.closest && img.closest('#articleReaderSheet .ar-body')) {
+        var _arSrc = img.getAttribute('src') || img.currentSrc || '';
+        if (img.dataset.proxied !== '1' && /^https?:\/\//i.test(_arSrc) && !/^https?:\/\/api\.myfeed\.agency(\/|$)/i.test(_arSrc)) {
+          img.dataset.proxied = '1';
+          img.setAttribute('referrerpolicy', 'no-referrer');
+          img.src = 'https://api.myfeed.agency/api/img-proxy?url=' + encodeURIComponent(_arSrc);
+        } else {
+          img.style.display = 'none';
+        }
+        return;
+      }
       var mode = img.getAttribute('data-img-fallback');
       if (!mode) return;
       if (mode === 'hide') {
@@ -6553,9 +6564,13 @@
       }
       .app-shell {
         max-width: 1420px !important;
+        padding-top: 12px !important;
+        padding-bottom: 14px !important;
         padding-left: 24px;
         padding-right: 24px;
         overflow: visible !important;
+        transform: none !important;
+        filter: none !important;
         z-index: auto !important;
       }
       /* Softer, whiter left-side gold glow on desktop Light Mode */
@@ -6574,7 +6589,7 @@
       /* True frosted-glass desktop header, aligned flush (0px offset) with .desktop-v4-grid */
       header.glass-header {
         top: 12px !important;
-        margin: 12px 0 0 !important;
+        margin: 0 !important;
         width: 100% !important;
         box-sizing: border-box !important;
         padding: 10px 16px 10px !important;
@@ -6718,18 +6733,22 @@
         gap: 30px !important;
         align-items: start;
         width: 100% !important;
+        min-height: calc(100vh - var(--desktop-sticky-top, 160px) + 14px);
         margin-left: 0 !important;
         margin-right: 0 !important;
         box-sizing: border-box !important;
         margin-top: 0 !important;
         padding-top: 14px !important;
         overflow: visible !important;
+        transform: none !important;
+        filter: none !important;
       }
       .desktop-v4-feed-col {
         grid-column: 1;
         min-width: 0;
         display: flex;
         flex-direction: column;
+        overflow: visible !important;
       }
       .desktop-v4-sidebar-col {
         grid-column: 2;
@@ -6950,26 +6969,40 @@
         justify-content: space-between !important;
         padding: 28px 30px !important;
       }
+      @keyframes mfHeroDotProgress {
+        from { width: 0%; }
+        to { width: 100%; }
+      }
       .mf-hero-carousel {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
         position: relative;
         width: 100%;
       }
       .mf-hero-slide {
+        grid-area: 1 / 1;
         position: relative;
-        display: none;
         opacity: 0;
-        transform: translateY(6px);
-        transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(10px) scale(0.985);
+        transition:
+          opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0.55s linear;
+        will-change: opacity, transform;
       }
       .mf-hero-slide.is-active {
-        display: block;
         opacity: 1;
-        transform: translateY(0);
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0) scale(1);
+        z-index: 2;
       }
       .mf-hero-section-badge {
         position: absolute;
-        top: 16px;
-        left: 16px;
+        top: -11px;
+        left: 24px;
         z-index: 6;
         padding: 4px 11px;
         border-radius: 9999px;
@@ -6989,6 +7022,8 @@
         border-color: rgba(15, 23, 42, 0.14);
       }
       .mf-hero-dots {
+        grid-row: 2;
+        grid-column: 1;
         position: relative;
         display: flex;
         align-items: center;
@@ -6998,38 +7033,63 @@
         padding-bottom: 2px;
       }
       .mf-hero-dot {
+        position: relative;
+        overflow: hidden;
         width: 8px;
         height: 8px;
         border-radius: 9999px;
         border: 0;
         padding: 0;
         cursor: pointer;
-        background: rgba(148, 163, 184, 0.45);
-        transition: width 0.28s ease, background-color 0.28s ease, opacity 0.28s ease;
+        background: rgba(148, 163, 184, 0.42);
+        transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
       }
       .mf-hero-dot:hover {
-        background: rgba(56, 189, 248, 0.7);
+        background: rgba(56, 189, 248, 0.65);
       }
       .mf-hero-dot.is-active {
-        width: 24px;
+        width: 28px;
+        background: rgba(56, 189, 248, 0.28);
+      }
+      .mf-hero-dot.is-active::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 0%;
+        border-radius: inherit;
         background: #38bdf8;
+        animation: mfHeroDotProgress 13000ms linear forwards;
+      }
+      .mf-hero-carousel:hover .mf-hero-dot.is-active::after {
+        animation-play-state: paused;
       }
       .desktop-v4-feed-col #feedContainer .card-media-wrap img {
         width: 100% !important;
         height: 100% !important;
         object-fit: cover !important;
       }
-      /* Desktop v40 Fix 2: Keep .mf-source-bar compact & aligned on imageless / collapsed-media cards */
+      /* Desktop v43 Fix #6: Ensure collapsed failed media wraps never reserve space */
+      .desktop-v4-feed-col #feedContainer .card-media-wrap.hidden {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      /* Desktop v43 Fix #10: Full-width symmetrical source bar on imageless / collapsed-media cards */
       .desktop-v4-feed-col > #feedContainer > article:not(:has(> .card-media-wrap)) > .mf-source-bar,
       .desktop-v4-feed-col > #feedContainer > article:has(> .card-media-wrap.hidden) > .mf-source-bar,
       .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:not(:has(> .card-media-wrap)) > .mf-source-bar,
       .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap.hidden) > .mf-source-bar {
-        width: fit-content !important;
-        min-width: min(300px, 100%) !important;
-        max-width: min(520px, 100%) !important;
-        gap: 14px !important;
-        align-self: flex-start !important;
-        justify-self: start !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 16px !important;
+        box-sizing: border-box !important;
       }
       .desktop-v4-feed-col > #feedContainer > article:not(:has(> .card-media-wrap)) > .mf-source-bar .mf-source-glass,
       .desktop-v4-feed-col > #feedContainer > article:has(> .card-media-wrap.hidden) > .mf-source-bar .mf-source-glass,
@@ -7037,6 +7097,40 @@
       .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap.hidden) > .mf-source-bar .mf-source-glass {
         flex: 0 0 auto !important;
         width: auto !important;
+      }
+      /* Desktop v43 Fix #9: Double height Radar/Watchlist crypto price capsules on desktop */
+      .desktop-v4-feed-col #cryptoWatchlistSection .watchlist-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+      }
+      .desktop-v4-feed-col #cryptoWatchlistSection .watchlist-card {
+        min-height: 118px !important;
+        padding: 20px 22px !important;
+        border-radius: 24px !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+      }
+      .desktop-v4-feed-col #cryptoWatchlistSection .watchlist-card .wl-symbol {
+        font-size: 16px !important;
+        font-weight: 800 !important;
+      }
+      .desktop-v4-feed-col #cryptoWatchlistSection .watchlist-card .wl-price {
+        font-size: 20px !important;
+        font-weight: 800 !important;
+        margin-top: 10px !important;
+      }
+      .desktop-v4-feed-col #cryptoWatchlistSection .watchlist-card .wl-change {
+        font-size: 13.5px !important;
+        font-weight: 800 !important;
+      }
+      .desktop-v4-feed-col #cryptoWatchlistSection .watchlist-card svg.overflow-visible {
+        width: 96px !important;
+        height: 42px !important;
+      }
+      .desktop-v4-feed-col #cryptoWatchlistSection .radar-card {
+        min-height: 118px !important;
+        padding: 18px 20px !important;
       }
       /* Left gauges card (Desktop v40 Fix 1): symmetric top & bottom gaps with 100dvh fallback and sleek hidden scrollbar */
       .desktop-v4-sidebar-col #onchainMetricsSection {
@@ -13390,20 +13484,44 @@ function normalizePersianGlossaryTerms(rawText) {
 
       function bindCardMediaErrors(scopeEl) {
         if (!scopeEl) return;
-        scopeEl.querySelectorAll('.card-media-img:not([data-err-bound="1"])').forEach(img => {
-          img.setAttribute('data-err-bound', '1');
-          const hideWrap = () => {
+        const _proxyBase = (typeof WORKER_BASE !== 'undefined' && WORKER_BASE)
+          ? WORKER_BASE
+          : (window.WORKER_BASE || 'https://api.myfeed.agency');
+        const tryProxyOrHide = (img, isCardMedia) => {
+          if (!img) return;
+          const origSrc = img.getAttribute('src') || img.currentSrc || '';
+          const canProxy = img.dataset.proxied !== '1'
+            && /^https?:\/\//i.test(origSrc)
+            && !/^https?:\/\/api\.myfeed\.agency(\/|$)/i.test(origSrc);
+          if (canProxy) {
+            img.dataset.proxied = '1';
+            img.setAttribute('referrerpolicy', 'no-referrer');
+            img.src = `${_proxyBase}/api/img-proxy?url=${encodeURIComponent(origSrc)}`;
+            return;
+          }
+          if (isCardMedia) {
             const wrap = img.closest('.card-media-wrap');
             if (wrap) {
               wrap.classList.add('hidden');
               wrap.style.setProperty('display', 'none', 'important');
             }
-          };
-          if (img.complete && img.naturalWidth === 0) {
-            hideWrap();
-            return;
+          } else {
+            img.style.display = 'none';
           }
-          img.addEventListener('error', hideWrap, { once: true });
+        };
+        scopeEl.querySelectorAll('.card-media-img:not([data-err-bound="1"])').forEach(img => {
+          img.setAttribute('data-err-bound', '1');
+          if (!img.hasAttribute('referrerpolicy')) img.setAttribute('referrerpolicy', 'no-referrer');
+          const onErr = () => tryProxyOrHide(img, true);
+          img.addEventListener('error', onErr);
+          if (img.complete && img.naturalWidth === 0) onErr();
+        });
+        scopeEl.querySelectorAll('.ar-body img:not([data-err-bound="1"])').forEach(img => {
+          img.setAttribute('data-err-bound', '1');
+          if (!img.hasAttribute('referrerpolicy')) img.setAttribute('referrerpolicy', 'no-referrer');
+          const onErr = () => tryProxyOrHide(img, false);
+          img.addEventListener('error', onErr);
+          if (img.complete && img.naturalWidth === 0) onErr();
         });
       }
 
@@ -13827,6 +13945,16 @@ function normalizePersianGlossaryTerms(rawText) {
       }
 
       function renderFeed() {
+        if (!state.onlyBookmarks && state.activeTab === 'watchlist') {
+          if (window.__mfHeroCarouselTimer) {
+            clearInterval(window.__mfHeroCarouselTimer);
+            window.__mfHeroCarouselTimer = null;
+          }
+          detachFeedObserver();
+          feedContainer.innerHTML = '';
+          feedContainer.classList.add('hidden');
+          return;
+        }
         const list = getFilteredItems();
         const nextKey = getCurrentFeedFilterKey();
         if (nextKey !== _feedFilterKey) {
@@ -13868,8 +13996,8 @@ function normalizePersianGlossaryTerms(rawText) {
         }
 
         const isDesktopHero = (window.innerWidth >= 1024)
+          && state.activeTab === 'crypto'
           && !state.onlyBookmarks
-          && state.activeTab !== 'watchlist'
           && (!state.activeFilter || String(state.activeFilter).toLowerCase() === 'all')
           && !String(state.searchQuery || '').trim();
 
@@ -13942,7 +14070,15 @@ function normalizePersianGlossaryTerms(rawText) {
             curIdx = ((nextIdx % slideEls.length) + slideEls.length) % slideEls.length;
             carouselEl.setAttribute('data-hero-active', String(curIdx));
             slideEls.forEach((el, i) => el.classList.toggle('is-active', i === curIdx));
-            dotEls.forEach((el, i) => el.classList.toggle('is-active', i === curIdx));
+            dotEls.forEach((el, i) => {
+              if (i === curIdx) {
+                el.classList.remove('is-active');
+                void el.offsetWidth;
+                el.classList.add('is-active');
+              } else {
+                el.classList.remove('is-active');
+              }
+            });
           };
 
           const startHeroTimer = () => {
@@ -14590,32 +14726,55 @@ function normalizePersianGlossaryTerms(rawText) {
           fng: (cached && cached.fng) || null,
           fees: (cached && cached.fees) || null
         };
+        const fetchJsonRetry = async (url, timeoutMs = 10000, retries = 1) => {
+          for (let attempt = 0; attempt <= retries; attempt++) {
+            const ctrl = new AbortController();
+            const tid = setTimeout(() => ctrl.abort(), timeoutMs);
+            try {
+              const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
+              clearTimeout(tid);
+              if (res.ok) return await res.json();
+              if (attempt < retries && (res.status >= 500 || res.status === 429)) {
+                await new Promise(r => setTimeout(r, 600));
+                continue;
+              }
+              throw new Error(`HTTP ${res.status}`);
+            } catch (err) {
+              clearTimeout(tid);
+              if (attempt < retries) {
+                await new Promise(r => setTimeout(r, 600));
+                continue;
+              }
+              throw err;
+            }
+          }
+        };
         try {
           const [fngRes, feeRes] = await Promise.allSettled([
-            fetch('https://api.alternative.me/fng/?limit=1', { cache: 'no-store' }),
-            fetch('https://mempool.space/api/v1/fees/recommended', { cache: 'no-store' })
+            fetchJsonRetry('https://api.alternative.me/fng/?limit=1', 10000, 1),
+            fetchJsonRetry('https://mempool.space/api/v1/fees/recommended', 10000, 1)
           ]);
-          if (fngRes.status === 'fulfilled' && fngRes.value.ok) {
-            const j = await fngRes.value.json();
-            if (j && Array.isArray(j.data) && j.data[0]) {
-              result.fng = {
-                value: Number(j.data[0].value),
-                classification: j.data[0].value_classification || 'Neutral'
-              };
-            }
+          if (fngRes.status === 'fulfilled' && fngRes.value && Array.isArray(fngRes.value.data) && fngRes.value.data[0]) {
+            result.fng = {
+              value: Number(fngRes.value.data[0].value),
+              classification: fngRes.value.data[0].value_classification || 'Neutral'
+            };
+          } else if (fngRes.status === 'rejected') {
+            console.warn('[myFeed] alternative.me F&G fetch failed:', fngRes.reason && fngRes.reason.message || fngRes.reason);
           }
-          if (feeRes.status === 'fulfilled' && feeRes.value.ok) {
-            const fj = await feeRes.value.json();
-            if (fj && Number.isFinite(Number(fj.fastestFee))) {
-              result.fees = {
-                fastest: Number(fj.fastestFee),
-                halfHour: Number(fj.halfHourFee),
-                economy: Number(fj.economyFee)
-              };
-            }
+          if (feeRes.status === 'fulfilled' && feeRes.value && Number.isFinite(Number(feeRes.value.fastestFee))) {
+            result.fees = {
+              fastest: Number(feeRes.value.fastestFee),
+              halfHour: Number(feeRes.value.halfHourFee),
+              economy: Number(feeRes.value.economyFee)
+            };
+          } else if (feeRes.status === 'rejected') {
+            console.warn('[myFeed] mempool.space fees fetch failed:', feeRes.reason && feeRes.reason.message || feeRes.reason);
           }
           safeSetStorage(STORAGE_KEY_ONCHAIN, result);
-        } catch (e) {} finally {
+        } catch (e) {
+          console.error('[myFeed] fetchLiveOnchainStats error:', e);
+        } finally {
           onchainLoading = false;
           renderOnchainMetrics();
         }
@@ -23397,13 +23556,54 @@ ${JSON.stringify(compactPayload)}`;
 
   let _pulseInFlight = false;
   let _etfInFlight = false;
+  async function _mpFetchJsonWithRetry(url, timeoutMs = 10000, retries = 1) {
+    for (let attempt = 0; attempt <= retries; attempt++) {
+      const ctrl = new AbortController();
+      const tid = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
+        clearTimeout(tid);
+        if (res.ok) return await res.json();
+        if (attempt < retries && (res.status >= 500 || res.status === 429)) {
+          await new Promise(r => setTimeout(r, 600));
+          continue;
+        }
+        throw new Error(`HTTP ${res.status}`);
+      } catch (err) {
+        clearTimeout(tid);
+        if (attempt < retries) {
+          await new Promise(r => setTimeout(r, 600));
+          continue;
+        }
+        throw err;
+      }
+    }
+  }
+  async function _applyFngFallback() {
+    try {
+      const j = await _mpFetchJsonWithRetry('https://api.alternative.me/fng/?limit=1', 10000, 1);
+      if (j && Array.isArray(j.data) && j.data[0] && Number.isFinite(Number(j.data[0].value))) {
+        const fgObj = {
+          value: Number(j.data[0].value),
+          classification: j.data[0].value_classification || 'Neutral'
+        };
+        lastFngFallback = fgObj;
+        const prev = pulseCache && typeof pulseCache === 'object' ? pulseCache : {};
+        if (!prev.fearGreed || !Number.isFinite(Number(prev.fearGreed.value))) {
+          pulseCache = Object.assign({}, prev, { fearGreed: fgObj });
+          saveStoredPulseCache(pulseCache);
+        }
+      }
+    } catch (e) {
+      console.warn('[myFeed] alternative.me F&G fallback failed:', e && e.message || e);
+    }
+  }
   async function ensureMarketPulseLoaded(force = false) {
     const now = Date.now();
     if ((force || !pulseCache || now - pulseFetchedAt > 300000) && (!_pulseInFlight || force)) {
       _pulseInFlight = true;
-      fetch(`${WORKER_BASE}/api/market-pulse`)
-        .then(r => r.ok ? r.json() : null)
-        .then(d => {
+      _mpFetchJsonWithRetry(`${WORKER_BASE}/api/market-pulse`, 10000, 1)
+        .then(async d => {
           pulseAttempted = true;
           if (d && typeof d === 'object' && (d.ok || d.funding || d.fearGreed || d.openInterest || d.hashrate || d.fundingRate !== undefined || d.funding_rate !== undefined || Array.isArray(d.data))) {
             const prev = pulseCache && typeof pulseCache === 'object' ? pulseCache : {};
@@ -23423,11 +23623,16 @@ ${JSON.stringify(compactPayload)}`;
             pulseFetchedAt = Date.now();
             saveStoredPulseCache(merged);
           }
+          if (!pulseCache || !pulseCache.fearGreed || !Number.isFinite(Number(pulseCache.fearGreed.value))) {
+            await _applyFngFallback();
+          }
           updateStripUi();
           if (currentSheetKind && currentSheetKind !== 'etf') renderSheet(currentSheetKind);
         })
-        .catch(() => {
+        .catch(async err => {
+          console.error('[myFeed] /api/market-pulse failed:', err && err.message || err);
           pulseAttempted = true;
+          await _applyFngFallback();
           updateStripUi();
           if (currentSheetKind && currentSheetKind !== 'etf') renderSheet(currentSheetKind);
         })
@@ -23435,8 +23640,7 @@ ${JSON.stringify(compactPayload)}`;
     }
     if ((force || !etfCache || now - etfFetchedAt > 1800000) && (!_etfInFlight || force)) {
       _etfInFlight = true;
-      fetch(`${WORKER_BASE}/api/etf-flows`)
-        .then(r => r.ok ? r.json() : null)
+      _mpFetchJsonWithRetry(`${WORKER_BASE}/api/etf-flows`, 10000, 1)
         .then(d => {
           if (d) {
             etfCache = d;
@@ -23445,7 +23649,9 @@ ${JSON.stringify(compactPayload)}`;
             if (currentSheetKind === 'etf') renderSheet('etf');
           }
         })
-        .catch(() => {})
+        .catch(err => {
+          console.warn('[myFeed] /api/etf-flows failed:', err && err.message || err);
+        })
         .finally(() => { _etfInFlight = false; });
     }
   }
@@ -25562,8 +25768,8 @@ ${JSON.stringify(compactPayload)}`;
       if (!mq.matches || !header) return;
       const headerTopOffset = 12;
       const headerGap = 14;
-      const hdrH = header.offsetHeight || header.getBoundingClientRect().height;
-      const topPx = Math.round(hdrH + headerTopOffset + headerGap);
+      const hdrH = header.getBoundingClientRect().height || header.offsetHeight || 0;
+      const topPx = Math.round((headerTopOffset + hdrH + headerGap) * 10) / 10;
       const shieldH = Math.round(hdrH + headerTopOffset + 12);
       document.documentElement.style.setProperty('--desktop-sticky-top', topPx + 'px');
       document.documentElement.style.setProperty('--desktop-sticky-gap', headerGap + 'px');
@@ -25853,8 +26059,9 @@ ${JSON.stringify(compactPayload)}`;
     }
 
     function fmtChange(tk, row) {
+      if (!row || (row.price === null || row.price === undefined)) return { text: '', cls: '' };
       if (tk.kind === 'yield') {
-        if (Number.isFinite(Number(row.changeBps))) {
+        if (row.changeBps !== null && row.changeBps !== undefined && row.changeBps !== '' && Number.isFinite(Number(row.changeBps))) {
           const bps = Number(row.changeBps);
           if (bps !== 0) {
             const sign = bps > 0 ? '+' : '';
@@ -25863,18 +26070,21 @@ ${JSON.stringify(compactPayload)}`;
             return { text: `${sign}${rounded === 0 ? bps.toFixed(1) : rounded}bp`, cls };
           }
         }
-        const chg = Number(row.change);
-        if (Number.isFinite(chg) && chg !== 0) {
-          const sign = chg > 0 ? '+' : '';
-          const cls = chg > 0 ? 'is-up' : 'is-down';
-          if (Math.abs(chg) < 1) {
-            const estBps = Math.round(chg * 100);
-            if (estBps !== 0) return { text: `${sign}${estBps}bp`, cls };
+        if (row.change !== null && row.change !== undefined && row.change !== '' && Number.isFinite(Number(row.change))) {
+          const chg = Number(row.change);
+          if (chg !== 0) {
+            const sign = chg > 0 ? '+' : '';
+            const cls = chg > 0 ? 'is-up' : 'is-down';
+            if (Math.abs(chg) < 1) {
+              const estBps = Math.round(chg * 100);
+              if (estBps !== 0) return { text: `${sign}${estBps}bp`, cls };
+            }
+            return { text: `${sign}${chg.toFixed(2)}%`, cls };
           }
-          return { text: `${sign}${chg.toFixed(2)}%`, cls };
         }
         return { text: '0bp', cls: '' };
       }
+      if (row.change === null || row.change === undefined || row.change === '') return { text: '', cls: '' };
       const n = Number(row.change);
       if (!Number.isFinite(n)) return { text: '', cls: '' };
       const sign = n > 0 ? '+' : '';
@@ -25955,12 +26165,31 @@ ${JSON.stringify(compactPayload)}`;
       if (_inFlight) return;
       _inFlight = true;
       try {
-        const res = await fetch(TICKERS_ENDPOINT, { method: 'GET', cache: 'no-store' });
-        if (!res.ok) return;
-        const json = await res.json();
-        if (parsePayload(json)) updateDom();
-      } catch (_e) {
-        // Silent fail while endpoint is not yet deployed or offline
+        for (let attempt = 0; attempt <= 1; attempt++) {
+          const ctrl = new AbortController();
+          const tid = setTimeout(() => ctrl.abort(), 10000);
+          try {
+            const res = await fetch(TICKERS_ENDPOINT, { method: 'GET', cache: 'no-store', signal: ctrl.signal });
+            clearTimeout(tid);
+            if (!res.ok) {
+              if (attempt === 0 && (res.status >= 500 || res.status === 429)) {
+                await new Promise(r => setTimeout(r, 600));
+                continue;
+              }
+              throw new Error(`HTTP ${res.status}`);
+            }
+            const json = await res.json();
+            if (parsePayload(json)) updateDom();
+            return;
+          } catch (err) {
+            clearTimeout(tid);
+            if (attempt === 0) {
+              await new Promise(r => setTimeout(r, 600));
+              continue;
+            }
+            console.warn('[myFeed] /api/market-tickers failed:', err && err.message || err);
+          }
+        }
       } finally {
         _inFlight = false;
       }
