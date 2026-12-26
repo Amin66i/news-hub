@@ -99,41 +99,131 @@
       }
       (function () {
         var lockCount = 0;
+        var activeKeys = Object.create(null);
         var savedBodyOverflow = '';
+        var savedHtmlOverflow = '';
+        var savedBodyPaddingRight = '';
+        var savedBodyOverscroll = '';
+        var savedHtmlOverscroll = '';
         var lockedBackdrop = null;
-        function preventBgTouchMove(ev) {
+        var SCROLLABLE_OVERLAY_SELECTOR = [
+          '.mp-sheet-body',
+          '#arScroll',
+          '.sp-scroll',
+          '.source-popover.is-open',
+          '.mf-dd-popover.is-open',
+          '#wlAddCoinList',
+          '#manageScrollBody',
+          '.wl-chart-scroll',
+          '.glossary-scroll',
+          '#notifCenterSheet .notif-scroll'
+        ].join(',');
+        function findScrollableParent(el) {
+          while (el && el !== document.body && el !== document.documentElement) {
+            if (el.nodeType === 1 && el.matches && el.matches(SCROLLABLE_OVERLAY_SELECTOR)) {
+              return el;
+            }
+            el = el.parentElement;
+          }
+          return null;
+        }
+        function canScrollElement(el, deltaY) {
+          if (!el) return false;
+          var style = window.getComputedStyle(el);
+          var oy = style.overflowY;
+          if ((oy !== 'auto' && oy !== 'scroll') || el.scrollHeight <= el.clientHeight + 1) return false;
+          if (deltaY < 0 && el.scrollTop <= 0) return false;
+          if (deltaY > 0 && el.scrollTop + el.clientHeight >= el.scrollHeight - 1) return false;
+          return true;
+        }
+        function preventBgWheel(ev) {
+          if (lockCount <= 0) return;
+          var sc = findScrollableParent(ev.target);
+          if (sc && canScrollElement(sc, ev.deltaY)) return;
           if (ev && ev.cancelable) ev.preventDefault();
         }
-        window.__mfScrollLock = {
-          lock: function () {
-            if (lockCount === 0) {
-              savedBodyOverflow = document.body ? document.body.style.overflow : '';
-              if (document.body) {
-                document.body.style.overflow = 'hidden';
-              }
-              lockedBackdrop = document.getElementById('articleReaderBackdrop');
-              if (lockedBackdrop) {
-                lockedBackdrop.style.touchAction = 'none';
-                lockedBackdrop.addEventListener('touchmove', preventBgTouchMove, { passive: false });
-              }
-            }
-            lockCount++;
-          },
-          unlock: function () {
-            if (lockCount <= 0) return;
-            lockCount--;
-            if (lockCount === 0) {
-              if (document.body) {
-                document.body.style.overflow = savedBodyOverflow || '';
-              }
-              savedBodyOverflow = '';
-              if (lockedBackdrop) {
-                lockedBackdrop.removeEventListener('touchmove', preventBgTouchMove);
-                lockedBackdrop.style.touchAction = '';
-                lockedBackdrop = null;
-              }
+        function preventBgTouchMove(ev) {
+          if (lockCount <= 0) return;
+          var sc = findScrollableParent(ev.target);
+          if (sc && sc.scrollHeight > sc.clientHeight + 1) return;
+          if (ev && ev.cancelable) ev.preventDefault();
+        }
+        function applyLock() {
+          var root = document.documentElement;
+          var body = document.body;
+          savedHtmlOverflow = root ? root.style.overflow : '';
+          savedHtmlOverscroll = root ? root.style.overscrollBehavior : '';
+          savedBodyOverflow = body ? body.style.overflow : '';
+          savedBodyOverscroll = body ? body.style.overscrollBehavior : '';
+          savedBodyPaddingRight = body ? body.style.paddingRight : '';
+          var sbw = root ? (window.innerWidth - root.clientWidth) : 0;
+          if (root) {
+            root.classList.add('mf-scroll-locked');
+            root.style.overflow = 'hidden';
+            root.style.overscrollBehavior = 'none';
+          }
+          if (body) {
+            body.style.overflow = 'hidden';
+            body.style.overscrollBehavior = 'none';
+            if (sbw > 0 && window.innerWidth >= 1024) {
+              var curPr = parseFloat(window.getComputedStyle(body).paddingRight) || 0;
+              body.style.paddingRight = (curPr + sbw) + 'px';
             }
           }
+          lockedBackdrop = document.getElementById('articleReaderBackdrop');
+          if (lockedBackdrop) {
+            lockedBackdrop.style.touchAction = 'none';
+            lockedBackdrop.addEventListener('touchmove', preventBgTouchMove, { passive: false });
+          }
+          window.addEventListener('wheel', preventBgWheel, { passive: false, capture: true });
+          window.addEventListener('touchmove', preventBgTouchMove, { passive: false, capture: true });
+        }
+        function releaseLock() {
+          var root = document.documentElement;
+          var body = document.body;
+          if (root) {
+            root.classList.remove('mf-scroll-locked');
+            root.style.overflow = savedHtmlOverflow || '';
+            root.style.overscrollBehavior = savedHtmlOverscroll || '';
+          }
+          if (body) {
+            body.style.overflow = savedBodyOverflow || '';
+            body.style.overscrollBehavior = savedBodyOverscroll || '';
+            body.style.paddingRight = savedBodyPaddingRight || '';
+          }
+          savedHtmlOverflow = '';
+          savedHtmlOverscroll = '';
+          savedBodyOverflow = '';
+          savedBodyOverscroll = '';
+          savedBodyPaddingRight = '';
+          if (lockedBackdrop) {
+            lockedBackdrop.removeEventListener('touchmove', preventBgTouchMove);
+            lockedBackdrop.style.touchAction = '';
+            lockedBackdrop = null;
+          }
+          window.removeEventListener('wheel', preventBgWheel, { capture: true });
+          window.removeEventListener('touchmove', preventBgTouchMove, { capture: true });
+        }
+        window.__mfScrollLock = {
+          lock: function (key) {
+            if (key) {
+              if (activeKeys[key]) return;
+              activeKeys[key] = true;
+            }
+            if (lockCount === 0) applyLock();
+            lockCount++;
+          },
+          unlock: function (key) {
+            if (key) {
+              if (!activeKeys[key]) return;
+              delete activeKeys[key];
+            }
+            if (lockCount <= 0) return;
+            lockCount--;
+            if (lockCount === 0) releaseLock();
+          },
+          isLocked: function () { return lockCount > 0; },
+          count: function () { return lockCount; }
         };
       })();
       (function () {
@@ -6837,6 +6927,10 @@
         position: relative !important;
         z-index: 10 !important;
       }
+      #feedContainer.hidden,
+      .desktop-v4-feed-col > #feedContainer.hidden {
+        display: none !important;
+      }
       .desktop-v4-feed-col > #feedContainer > article {
         width: 100% !important;
         max-width: 100% !important;
@@ -7098,39 +7192,40 @@
         flex: 0 0 auto !important;
         width: auto !important;
       }
-      /* Desktop v43 Fix #9: Double height Radar/Watchlist crypto price capsules on desktop */
+      /* Desktop v44 Fix #2: 4-column Radar/Watchlist crypto price capsules on desktop */
       .desktop-v4-feed-col #cryptoWatchlistSection .watchlist-grid {
         display: grid !important;
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
         gap: 14px !important;
       }
       .desktop-v4-feed-col #cryptoWatchlistSection .watchlist-card {
-        min-height: 118px !important;
-        padding: 20px 22px !important;
-        border-radius: 24px !important;
+        min-height: 116px !important;
+        padding: 16px 18px !important;
+        border-radius: 22px !important;
         align-items: stretch !important;
-        gap: 12px !important;
+        gap: 10px !important;
+        position: relative;
       }
       .desktop-v4-feed-col #cryptoWatchlistSection .watchlist-card .wl-symbol {
-        font-size: 16px !important;
+        font-size: 15px !important;
         font-weight: 800 !important;
       }
       .desktop-v4-feed-col #cryptoWatchlistSection .watchlist-card .wl-price {
-        font-size: 20px !important;
+        font-size: 18px !important;
         font-weight: 800 !important;
         margin-top: 10px !important;
       }
       .desktop-v4-feed-col #cryptoWatchlistSection .watchlist-card .wl-change {
-        font-size: 13.5px !important;
+        font-size: 12.5px !important;
         font-weight: 800 !important;
       }
       .desktop-v4-feed-col #cryptoWatchlistSection .watchlist-card svg.overflow-visible {
-        width: 96px !important;
-        height: 42px !important;
+        width: 82px !important;
+        height: 36px !important;
       }
       .desktop-v4-feed-col #cryptoWatchlistSection .radar-card {
-        min-height: 118px !important;
-        padding: 18px 20px !important;
+        min-height: 116px !important;
+        padding: 16px 18px !important;
       }
       /* Left gauges card (Desktop v40 Fix 1): symmetric top & bottom gaps with 100dvh fallback and sleek hidden scrollbar */
       .desktop-v4-sidebar-col #onchainMetricsSection {
@@ -7282,6 +7377,205 @@
       opacity: 0;
       pointer-events: none;
     }
+    /* === v44: Custom Coin Remove Button & Search Modal === */
+    .watchlist-card { position: relative; }
+    .wl-custom-remove-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.55);
+      color: #cbd5e1;
+      font-size: 12px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.68;
+      cursor: pointer;
+      z-index: 4;
+      transition: opacity 0.14s ease, background 0.14s ease, color 0.14s ease;
+    }
+    .wl-custom-remove-btn:hover {
+      opacity: 1;
+      background: rgba(220, 38, 38, 0.9);
+      border-color: rgba(248, 113, 113, 0.7);
+      color: #ffffff;
+    }
+    html[data-theme="light"] .wl-custom-remove-btn {
+      background: rgba(255, 255, 255, 0.88);
+      color: #475569;
+      border-color: rgba(15, 23, 42, 0.14);
+    }
+    html[data-theme="light"] .wl-custom-remove-btn:hover {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+    }
+    #wlAddCoinBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 94;
+      background: rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    #wlAddCoinBackdrop.is-open { opacity: 1; pointer-events: auto; }
+    #wlAddCoinModal {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      z-index: 95;
+      width: min(460px, calc(100vw - 28px));
+      max-height: min(76dvh, 560px);
+      transform: translate(-50%, -46%) scale(0.97);
+      opacity: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(20, 22, 30, 0.94);
+      backdrop-filter: blur(28px) saturate(1.45);
+      -webkit-backdrop-filter: blur(28px) saturate(1.45);
+      color: #f8fafc;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+    #wlAddCoinModal.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    html[data-theme="light"] #wlAddCoinModal {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: rgba(15, 23, 42, 0.12);
+      color: #0f172a;
+      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.16);
+    }
+    .wl-add-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      background: rgba(14, 165, 233, 0.12);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .wl-add-btn:hover { background: rgba(14, 165, 233, 0.22); }
+    html[data-theme="light"] .wl-add-btn {
+      color: #0284c7;
+      border-color: rgba(2, 132, 199, 0.28);
+      background: rgba(14, 165, 233, 0.10);
+    }
+
+    /* === v44 Fix #5: ETF Flows modal fits inside ONE desktop screen (zero scroll) === */
+    @media (min-width: 1024px) {
+      #mpModalSheet.is-etf-tall {
+        left: 50% !important;
+        right: auto !important;
+        bottom: 50% !important;
+        width: min(760px, calc(100vw - 48px)) !important;
+        max-width: 760px !important;
+        min-height: 0 !important;
+        max-height: calc(100dvh - 32px) !important;
+        margin: 0 !important;
+        border-radius: 26px !important;
+        border-bottom: 1px solid rgba(255, 248, 238, 0.12) !important;
+        padding-bottom: 10px !important;
+        transform: translate(-50%, calc(50% + 22px)) scale(0.985) !important;
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease !important;
+        opacity: 0;
+        pointer-events: none;
+      }
+      #mpModalSheet.is-etf-tall.is-open {
+        transform: translate(-50%, 50%) scale(1) !important;
+        opacity: 1;
+        pointer-events: auto;
+      }
+      #mpModalSheet.is-etf-tall .mp-sheet-body {
+        padding: 4px 18px 12px !important;
+        overflow-y: auto;
+      }
+      #mpModalSheet.is-etf-tall .mp-sheet-body > * + * {
+        margin-top: 8px !important;
+      }
+      #mpModalSheet.is-etf-tall .etf-top-summary-grid {
+        display: grid !important;
+        grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+      #mpModalSheet.is-etf-tall .etf-top-summary-grid .mp-stat-card {
+        padding: 7px 9px !important;
+        border-radius: 13px !important;
+      }
+      #mpModalSheet.is-etf-tall .etf-top-summary-grid .text-base {
+        font-size: 13.5px !important;
+        line-height: 1.25 !important;
+      }
+      #mpModalSheet.is-etf-tall .etf-controls-row {
+        display: grid !important;
+        grid-template-columns: auto auto auto !important;
+        gap: 8px !important;
+        align-items: center !important;
+      }
+      #mpModalSheet.is-etf-tall .etf-controls-row .mp-seg-track {
+        padding: 2px !important;
+        border-radius: 11px !important;
+      }
+      #mpModalSheet.is-etf-tall .etf-controls-row .mp-chip-btn {
+        padding: 4px 8px !important;
+        font-size: 10px !important;
+      }
+      #mpModalSheet.is-etf-tall .mp-chart-wrap {
+        padding: 8px 12px 7px !important;
+        border-radius: 16px !important;
+      }
+      #mpModalSheet.is-etf-tall .mp-chart-wrap svg.etf-main-svg {
+        max-height: 235px !important;
+        width: 100% !important;
+        height: auto !important;
+      }
+      #mpModalSheet.is-etf-tall .etf-bottom-stats-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+      #mpModalSheet.is-etf-tall .etf-bottom-stats-grid .mp-stat-card {
+        padding: 7px 10px !important;
+        border-radius: 13px !important;
+      }
+      #mpModalSheet.is-etf-tall .etf-bottom-stats-grid .etf-pos-neg-row {
+        grid-column: 1 / -1 !important;
+        padding: 7px 12px !important;
+      }
+      /* Keep #mpModalSheet header compact on desktop ETF modal */
+      #mpModalSheet.is-etf-tall > div:first-child {
+        padding-top: 10px !important;
+        padding-bottom: 6px !important;
+      }
+    }
+    /* Unified scroll-lock indicator */
+    html.mf-scroll-locked,
+    html.mf-scroll-locked body {
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
+    }
+
 
 </style>
 
@@ -8877,8 +9171,227 @@ function normalizePersianGlossaryTerms(rawText) {
         { id: 'litecoin', symbol: 'LTC', fallbackBg: 'bg-slate-500 text-white', fallbackPrice: 84.50, fallbackChange: 2.6, fallbackSpark: [82.3,81.9,82.5,82.8,83.2,83.6,83.9,84.2,84.5] },
         { id: 'the-graph', symbol: 'GRT', fallbackBg: 'bg-violet-600 text-white', fallbackPrice: 0.1420, fallbackChange: 5.2, fallbackSpark: [0.135,0.134,0.136,0.137,0.138,0.139,0.140,0.141,0.142] }
       ];
+      const STORAGE_KEY_WATCHLIST_CUSTOM = 'persian_news_hub_watchlist_custom_v1';
       const WATCHLIST_CACHE_TTL_MS = 3 * 60 * 1000;
+      const WL_CUSTOM_BGS = [
+        'bg-sky-600 text-white',
+        'bg-emerald-600 text-white',
+        'bg-violet-600 text-white',
+        'bg-amber-600 text-white',
+        'bg-rose-600 text-white',
+        'bg-cyan-600 text-white',
+        'bg-indigo-600 text-white',
+        'bg-teal-600 text-white'
+      ];
       let watchlistLoading = false;
+
+      function getCustomWatchlistCoins() {
+        const raw = safeGetStorage(STORAGE_KEY_WATCHLIST_CUSTOM, []);
+        if (!Array.isArray(raw)) return [];
+        const baseIds = new Set(WATCHLIST_COINS.map(c => c.id));
+        const seen = new Set();
+        const out = [];
+        for (const item of raw) {
+          if (!item || typeof item !== 'object') continue;
+          const id = String(item.id || '').trim().toLowerCase();
+          const symbol = String(item.symbol || '').trim().toUpperCase();
+          const name = String(item.name || symbol || id).trim();
+          if (!id || !symbol || baseIds.has(id) || seen.has(id)) continue;
+          seen.add(id);
+          out.push({ id, symbol, name });
+        }
+        return out;
+      }
+
+      function saveCustomWatchlistCoins(list) {
+        safeSetStorage(STORAGE_KEY_WATCHLIST_CUSTOM, Array.isArray(list) ? list : []);
+      }
+
+      function getMergedWatchlistCoins() {
+        const custom = getCustomWatchlistCoins();
+        const base = WATCHLIST_COINS.map(c => Object.assign({}, c, { isCustom: false, name: c.name || c.symbol }));
+        const extra = custom.map((c, idx) => ({
+          id: c.id,
+          symbol: c.symbol,
+          name: c.name || c.symbol,
+          isCustom: true,
+          fallbackBg: WL_CUSTOM_BGS[idx % WL_CUSTOM_BGS.length],
+          fallbackPrice: NaN,
+          fallbackChange: 0,
+          fallbackSpark: [1, 1]
+        }));
+        return base.concat(extra);
+      }
+
+      function addCustomWatchlistCoin(coin) {
+        if (!coin || !coin.id || !coin.symbol) return false;
+        const id = String(coin.id).trim().toLowerCase();
+        const symbol = String(coin.symbol).trim().toUpperCase();
+        const name = String(coin.name || symbol).trim();
+        const allIds = new Set(getMergedWatchlistCoins().map(c => c.id));
+        if (allIds.has(id)) {
+          showToast('این ارز در واچ‌لیست موجود است', 'info');
+          return false;
+        }
+        const cur = getCustomWatchlistCoins();
+        cur.push({ id, symbol, name });
+        saveCustomWatchlistCoins(cur);
+        const host = document.getElementById('cryptoWatchlistSection');
+        if (host) host.dataset.wlSig = '';
+        renderCryptoWatchlist();
+        fetchCryptoWatchlist(true, false);
+        showToast(`${symbol} به واچ‌لیست اضافه شد`, 'success');
+        return true;
+      }
+
+      function removeCustomWatchlistCoin(coinId) {
+        const id = String(coinId || '').trim().toLowerCase();
+        if (!id) return;
+        const cur = getCustomWatchlistCoins();
+        const next = cur.filter(c => c.id !== id);
+        if (next.length === cur.length) return;
+        saveCustomWatchlistCoins(next);
+        const host = document.getElementById('cryptoWatchlistSection');
+        if (host) host.dataset.wlSig = '';
+        renderCryptoWatchlist();
+        showToast('ارز از واچ‌لیست حذف شد', 'info');
+      }
+
+      let _wlAddCoinSearchTimer = null;
+      let _wlAddCoinAbortCtrl = null;
+      function ensureWlAddCoinModal() {
+        let backdrop = document.getElementById('wlAddCoinBackdrop');
+        let modal = document.getElementById('wlAddCoinModal');
+        if (backdrop && modal) return { backdrop, modal };
+
+        backdrop = document.createElement('div');
+        backdrop.id = 'wlAddCoinBackdrop';
+        backdrop.setAttribute('aria-hidden', 'true');
+
+        modal = document.createElement('div');
+        modal.id = 'wlAddCoinModal';
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.setAttribute('aria-label', 'افزودن ارز به واچ‌لیست');
+        modal.innerHTML = `
+          <div class="flex items-center justify-between gap-2 px-4 pt-3.5 pb-2.5 border-b border-white/10">
+            <div>
+              <h3 class="text-sm font-extrabold">افزودن ارز به رادار</h3>
+              <p class="text-[10px] opacity-65 mt-0.5">جستجو در CoinGecko (نام یا نماد ارز)</p>
+            </div>
+            <button type="button" id="wlAddCoinCloseBtn" aria-label="بستن" class="w-8 h-8 rounded-full flex items-center justify-center bg-white/10 hover:bg-white/20 text-sm font-bold">✕</button>
+          </div>
+          <div class="p-3.5 pb-2">
+            <input type="search" id="wlAddCoinInput" placeholder="مثال: BTC, XRP, SUI, Dogecoin..." autocomplete="off" dir="ltr" class="w-full h-10 px-3 rounded-xl text-xs font-semibold bg-white/10 border border-white/15 focus:outline-none focus:border-sky-400" />
+          </div>
+          <div id="wlAddCoinList" class="px-3.5 pb-3.5 space-y-1.5 overflow-y-auto flex-1 min-h-[140px]">
+            <p class="text-[11px] opacity-60 text-center py-8">نام یا نماد ارز را تایپ کنید...</p>
+          </div>
+        `;
+        document.body.appendChild(backdrop);
+        document.body.appendChild(modal);
+
+        const close = () => closeWlAddCoinModal();
+        backdrop.addEventListener('click', close);
+        modal.querySelector('#wlAddCoinCloseBtn').addEventListener('click', close);
+        document.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Escape' && modal.classList.contains('is-open')) close();
+        });
+
+        const inputEl = modal.querySelector('#wlAddCoinInput');
+        const listEl = modal.querySelector('#wlAddCoinList');
+
+        inputEl.addEventListener('input', () => {
+          const q = inputEl.value.trim();
+          if (_wlAddCoinSearchTimer) clearTimeout(_wlAddCoinSearchTimer);
+          if (_wlAddCoinAbortCtrl) { try { _wlAddCoinAbortCtrl.abort(); } catch (_e) {} _wlAddCoinAbortCtrl = null; }
+          if (q.length < 2) {
+            listEl.innerHTML = '<p class="text-[11px] opacity-60 text-center py-8">حداقل ۲ کاراکتر وارد کنید...</p>';
+            return;
+          }
+          listEl.innerHTML = '<div class="py-8 flex flex-col items-center gap-2"><span class="w-5 h-5 border-2 border-sky-400/30 border-t-sky-400 rounded-full animate-spin"></span><span class="text-[11px] opacity-70">در حال جستجو در CoinGecko...</span></div>';
+          _wlAddCoinSearchTimer = setTimeout(async () => {
+            const ctrl = new AbortController();
+            _wlAddCoinAbortCtrl = ctrl;
+            const tid = setTimeout(() => ctrl.abort(), 7000);
+            try {
+              const res = await fetch(`https://api.coingecko.com/api/v3/search?query=${encodeURIComponent(q)}`, { signal: ctrl.signal });
+              clearTimeout(tid);
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              const data = await res.json();
+              const coins = Array.isArray(data && data.coins) ? data.coins.slice(0, 18) : [];
+              if (!coins.length) {
+                listEl.innerHTML = '<p class="text-[11px] opacity-60 text-center py-8">ارزی با این نام پیدا نشد.</p>';
+                return;
+              }
+              const existingIds = new Set(getMergedWatchlistCoins().map(c => c.id));
+              listEl.innerHTML = coins.map(c => {
+                const cid = String(c.id || '').toLowerCase();
+                const sym = String(c.symbol || '').toUpperCase();
+                const nm = String(c.name || sym);
+                const thumb = sanitizeImageUrl(c.thumb || c.large || '');
+                const added = existingIds.has(cid);
+                const rank = c.market_cap_rank ? `#${c.market_cap_rank}` : '';
+                return `
+                  <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl border border-white/10 bg-white/[0.04]" dir="ltr">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      ${thumb ? `<img src="${escapeHtml(thumb)}" alt="" referrerpolicy="no-referrer" class="w-6 h-6 rounded-full object-contain shrink-0" />` : `<span class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-400 text-[9px] font-black flex items-center justify-center shrink-0">${escapeHtml(sym.slice(0, 2))}</span>`}
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-1.5">
+                          <span class="text-xs font-extrabold truncate">${escapeHtml(sym)}</span>
+                          ${rank ? `<span class="text-[9.5px] opacity-55">${escapeHtml(rank)}</span>` : ''}
+                        </div>
+                        <div class="text-[10px] opacity-65 truncate">${escapeHtml(nm)}</div>
+                      </div>
+                    </div>
+                    ${added
+                      ? `<span class="text-[10px] font-bold opacity-55 px-2.5 py-1 rounded-full border border-white/10">افزوده‌شده</span>`
+                      : `<button type="button" data-wl-add-id="${escapeHtml(cid)}" data-wl-add-sym="${escapeHtml(sym)}" data-wl-add-name="${escapeHtml(nm)}" class="px-3 py-1 rounded-full text-[10.5px] font-extrabold bg-sky-500/20 border border-sky-400/40 text-sky-400 hover:bg-sky-500/30 shrink-0">+ افزودن</button>`}
+                  </div>
+                `;
+              }).join('');
+              listEl.querySelectorAll('[data-wl-add-id]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                  const ok = addCustomWatchlistCoin({
+                    id: btn.getAttribute('data-wl-add-id'),
+                    symbol: btn.getAttribute('data-wl-add-sym'),
+                    name: btn.getAttribute('data-wl-add-name')
+                  });
+                  if (ok) {
+                    btn.outerHTML = '<span class="text-[10px] font-bold text-emerald-400 px-2.5 py-1 rounded-full border border-emerald-400/30">افزوده شد ✓</span>';
+                  }
+                });
+              });
+            } catch (err) {
+              clearTimeout(tid);
+              if (err && err.name === 'AbortError') return;
+              listEl.innerHTML = '<p class="text-[11px] text-rose-400 text-center py-8">خطا در ارتباط با CoinGecko. لحظاتی دیگر دوباره تلاش کنید.</p>';
+            }
+          }, 320);
+        });
+
+        return { backdrop, modal };
+      }
+
+      function openWlAddCoinModal() {
+        const { backdrop, modal } = ensureWlAddCoinModal();
+        backdrop.classList.add('is-open');
+        backdrop.setAttribute('aria-hidden', 'false');
+        modal.classList.add('is-open');
+        if (window.__mfScrollLock) window.__mfScrollLock.lock('wl-add-coin');
+        const inputEl = modal.querySelector('#wlAddCoinInput');
+        if (inputEl) setTimeout(() => inputEl.focus(), 60);
+      }
+
+      function closeWlAddCoinModal() {
+        const backdrop = document.getElementById('wlAddCoinBackdrop');
+        const modal = document.getElementById('wlAddCoinModal');
+        if (!modal || !modal.classList.contains('is-open')) return;
+        backdrop && backdrop.classList.remove('is-open');
+        backdrop && backdrop.setAttribute('aria-hidden', 'true');
+        modal.classList.remove('is-open');
+        if (window.__mfScrollLock) window.__mfScrollLock.unlock('wl-add-coin');
+      }
 
       function formatWatchlistPrice(val) {
         const n = Number(val);
@@ -8924,11 +9437,13 @@ function normalizePersianGlossaryTerms(rawText) {
             if (c && c.id) byId.set(c.id, c);
           });
         }
-        const coins = WATCHLIST_COINS.map(meta => {
+        const coins = getMergedWatchlistCoins().map(meta => {
           const live = byId.get(meta.id);
           return {
             id: meta.id,
             symbol: meta.symbol,
+            name: meta.name || meta.symbol,
+            isCustom: Boolean(meta.isCustom),
             fallbackBg: meta.fallbackBg,
             image: live && live.image ? sanitizeImageUrl(live.image) : '',
             price: live && Number.isFinite(Number(live.current_price)) ? Number(live.current_price) : meta.fallbackPrice,
@@ -10260,7 +10775,22 @@ function normalizePersianGlossaryTerms(rawText) {
         feedContainer.classList.toggle('hidden', isWatchlistTab);
         const qfWrap = quickFilterRow && quickFilterRow.parentElement;
         if (qfWrap) qfWrap.classList.toggle('hidden', isWatchlistTab);
-        if (!isWatchlistTab) return;
+        const sentinelEl = document.getElementById('feedSentinel');
+        const srcBarEl = document.getElementById('sourceActionBar');
+        if (isWatchlistTab) {
+          if (window.__mfHeroCarouselTimer) {
+            clearInterval(window.__mfHeroCarouselTimer);
+            window.__mfHeroCarouselTimer = null;
+          }
+          if (typeof detachFeedObserver === 'function') detachFeedObserver();
+          feedContainer.innerHTML = '';
+          feedContainer.classList.add('hidden');
+          if (sentinelEl) sentinelEl.classList.add('hidden');
+          if (srcBarEl) srcBarEl.classList.add('hidden');
+        } else {
+          if (sentinelEl) sentinelEl.classList.remove('hidden');
+          return;
+        }
 
         // Normalize sub-view: 'radar' (contract tracker) | 'mine' (watchlist) | 'screener' (live DEX screener)
         const mode = (watchlistSubView === 'radar' || watchlistSubView === 'screener') ? watchlistSubView : 'mine';
@@ -10300,8 +10830,12 @@ function normalizePersianGlossaryTerms(rawText) {
                 const capFallback = `https://assets.coincap.io/assets/icons/${capSym}@2x.png`;
                 const primaryImg = c.image || capFallback;
                 const iconHtml = `<img decoding="async" src="${escapeHtml(primaryImg)}" alt="${escapeHtml(c.symbol)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-contain rounded-full" data-fb="${escapeHtml(capFallback)}" data-img-fallback="try-fb" /><span class="hidden w-full h-full ${c.fallbackBg} flex items-center justify-center rounded-full">${escapeHtml(fallbackLetter)}</span>`;
+                const removeBtnHtml = c.isCustom
+                  ? `<button type="button" class="wl-custom-remove-btn" data-wl-remove="${escapeHtml(c.id)}" title="حذف ${escapeHtml(c.symbol)}" aria-label="حذف ${escapeHtml(c.symbol)}">×</button>`
+                  : '';
                 return `
                   <div class="watchlist-card ios-press flex items-center justify-between gap-1.5" role="button" tabindex="0" data-wl-id="${escapeHtml(c.id)}" dir="ltr" lang="en">
+                    ${removeBtnHtml}
                     <div class="min-w-0 flex flex-col justify-between">
                       <div class="flex items-center gap-1.5">
                         <div class="relative w-[21px] h-[21px] rounded-full bg-transparent text-[9.5px] font-black flex items-center justify-center shrink-0 overflow-hidden">
@@ -10530,11 +11064,14 @@ function normalizePersianGlossaryTerms(rawText) {
                 <h2 class="text-xs sm:text-sm font-extrabold">${titleText}</h2>
                 <p class="text-[10px] opacity-65 mt-0.5 truncate">${escapeHtml(subText)}</p>
               </div>
-              <button type="button" id="refreshWatchlistBtn" ${isSpinning ? 'disabled' : ''} aria-label="بروزرسانی" title="بروزرسانی" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-sky-400 shrink-0 active:scale-95">
-                <svg class="w-3.5 h-3.5 ${isSpinning ? 'animate-spin' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                </svg>
-              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${isMine ? `<button type="button" id="addWatchlistCoinBtn" class="wl-add-btn ios-press" aria-label="افزودن ارز" title="افزودن ارز به واچ‌لیست"><span>+</span><span>افزودن ارز</span></button>` : ''}
+                <button type="button" id="refreshWatchlistBtn" ${isSpinning ? 'disabled' : ''} aria-label="بروزرسانی" title="بروزرسانی" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-sky-400 shrink-0 active:scale-95">
+                  <svg class="w-3.5 h-3.5 ${isSpinning ? 'animate-spin' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                </button>
+              </div>
             </div>
 
             <div class="wl-mode-seg" role="tablist" aria-label="بخش رادار">
@@ -10571,6 +11108,19 @@ function normalizePersianGlossaryTerms(rawText) {
           });
         }
 
+        // Add custom coin button
+        const addCoinBtn = document.getElementById('addWatchlistCoinBtn');
+        if (addCoinBtn) {
+          addCoinBtn.addEventListener('click', () => openWlAddCoinModal());
+        }
+        // Remove custom coin buttons
+        host.querySelectorAll('[data-wl-remove]').forEach(rmBtn => {
+          rmBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const rid = rmBtn.getAttribute('data-wl-remove');
+            if (rid) removeCustomWatchlistCoin(rid);
+          });
+        });
         // Watchlist card clicks
         host.querySelectorAll('.watchlist-card[data-wl-id]').forEach(cardEl => {
           cardEl.addEventListener('click', () => {
@@ -10670,7 +11220,8 @@ function normalizePersianGlossaryTerms(rawText) {
         watchlistLoading = true;
         renderCryptoWatchlist();
         try {
-          const ids = WATCHLIST_COINS.map(c => c.id).join(',');
+          const mergedCoins = getMergedWatchlistCoins();
+          const ids = mergedCoins.map(c => c.id).join(',');
           const url = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${encodeURIComponent(ids)}&sparkline=true&price_change_percentage=24h`;
           const res = await fetch(url);
           if (!res.ok) throw new Error('CoinGecko HTTP ' + res.status);
@@ -10689,7 +11240,7 @@ function normalizePersianGlossaryTerms(rawText) {
             }));
             // Overlay live Binance 24h ticker prices/changes so cards & chart match the exact same source (Binance)
             try {
-              const binSyms = WATCHLIST_COINS
+              const binSyms = mergedCoins
                 .filter(m => !FORCE_COINGECKO_IDS.has(m.id))
                 .map(m => `${(m.spotSymbol || WL_SPOT_SYMBOL_MAP[m.id] || m.symbol).toUpperCase()}USDT`);
               if (binSyms.length > 0) {
@@ -10702,7 +11253,7 @@ function normalizePersianGlossaryTerms(rawText) {
                     bRows.forEach(r => { if (r && r.symbol) bMap.set(r.symbol, r); });
                     compact.forEach(c => {
                       if (FORCE_COINGECKO_IDS.has(c.id)) return;
-                      const meta = WATCHLIST_COINS.find(m => m.id === c.id);
+                      const meta = mergedCoins.find(m => m.id === c.id);
                       if (!meta) return;
                       const pair = `${(meta.spotSymbol || WL_SPOT_SYMBOL_MAP[c.id] || meta.symbol).toUpperCase()}USDT`;
                       const tick = bMap.get(pair);
@@ -12721,19 +13272,35 @@ function normalizePersianGlossaryTerms(rawText) {
 
         sourceFilterRow.innerHTML = pillsHtml.join('');
 
-        // Wire popover open/close once
+        // Wire popover open/close once (with unified scroll-lock)
         if (sourceMenuBtn && sourcePopover && !sourceMenuBtn.dataset.popoverBound) {
           sourceMenuBtn.dataset.popoverBound = '1';
+          const setSourcePopoverOpen = (open) => {
+            const isOpenNow = sourcePopover.classList.contains('is-open');
+            if (open === isOpenNow) return;
+            sourcePopover.classList.toggle('is-open', open);
+            sourceMenuBtn.setAttribute('aria-expanded', String(open));
+            if (window.__mfScrollLock) {
+              if (open) window.__mfScrollLock.lock('source-popover');
+              else window.__mfScrollLock.unlock('source-popover');
+            }
+          };
           sourceMenuBtn.addEventListener('click', (ev) => {
             ev.stopPropagation();
-            const willOpen = !sourcePopover.classList.contains('is-open');
-            sourcePopover.classList.toggle('is-open', willOpen);
-            sourceMenuBtn.setAttribute('aria-expanded', String(willOpen));
+            setSourcePopoverOpen(!sourcePopover.classList.contains('is-open'));
+          });
+          sourcePopover.addEventListener('click', (ev) => {
+            const pill = ev.target && ev.target.closest && ev.target.closest('[data-source-filter]');
+            if (pill) setSourcePopoverOpen(false);
           });
           document.addEventListener('click', (ev) => {
             if (sourcePopover.classList.contains('is-open') && !sourcePopover.contains(ev.target) && !sourceMenuBtn.contains(ev.target)) {
-              sourcePopover.classList.remove('is-open');
-              sourceMenuBtn.setAttribute('aria-expanded', 'false');
+              setSourcePopoverOpen(false);
+            }
+          });
+          document.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Escape' && sourcePopover.classList.contains('is-open')) {
+              setSourcePopoverOpen(false);
             }
           });
         }
@@ -13490,7 +14057,9 @@ function normalizePersianGlossaryTerms(rawText) {
         const tryProxyOrHide = (img, isCardMedia) => {
           if (!img) return;
           const origSrc = img.getAttribute('src') || img.currentSrc || '';
-          const canProxy = img.dataset.proxied !== '1'
+          const isVid = /\.(mp4|webm|mov|m4v|m3u8|ogv|ogg)([?#]|$)/i.test(origSrc);
+          const canProxy = !isVid
+            && img.dataset.proxied !== '1'
             && /^https?:\/\//i.test(origSrc)
             && !/^https?:\/\/api\.myfeed\.agency(\/|$)/i.test(origSrc);
           if (canProxy) {
@@ -13953,8 +14522,11 @@ function normalizePersianGlossaryTerms(rawText) {
           detachFeedObserver();
           feedContainer.innerHTML = '';
           feedContainer.classList.add('hidden');
+          const sentinelEl = document.getElementById('feedSentinel');
+          if (sentinelEl) sentinelEl.classList.add('hidden');
           return;
         }
+        feedContainer.classList.remove('hidden');
         const list = getFilteredItems();
         const nextKey = getCurrentFeedFilterKey();
         if (nextKey !== _feedFilterKey) {
@@ -14993,6 +15565,20 @@ function normalizePersianGlossaryTerms(rawText) {
         try { renderOnchainMetrics(); } catch (_ocErr) { console.warn('[onchain]', _ocErr); }
         if (state.onlyBookmarks || state.activeTab !== 'watchlist') {
           renderFeed();
+        } else {
+          if (window.__mfHeroCarouselTimer) {
+            clearInterval(window.__mfHeroCarouselTimer);
+            window.__mfHeroCarouselTimer = null;
+          }
+          if (typeof detachFeedObserver === 'function') detachFeedObserver();
+          if (feedContainer) {
+            feedContainer.innerHTML = '';
+            feedContainer.classList.add('hidden');
+          }
+          const sentinelEl = document.getElementById('feedSentinel');
+          if (sentinelEl) sentinelEl.classList.add('hidden');
+          const qfWrap = quickFilterRow && quickFilterRow.parentElement;
+          if (qfWrap) qfWrap.classList.add('hidden');
         }
       }
 
@@ -15010,26 +15596,34 @@ function normalizePersianGlossaryTerms(rawText) {
           Boolean(document.getElementById('notifCenterSheet') && document.getElementById('notifCenterSheet').classList.contains('is-open')) ||
           Boolean(document.getElementById('mpModalSheet') && document.getElementById('mpModalSheet').classList.contains('is-open'))
         );
+        const isDesktopLock = (window.innerWidth || 0) >= 1024;
         if (anyOpen && !_isBodyScrollLocked) {
           _savedBodyScrollY = window.scrollY || window.pageYOffset || 0;
           _isBodyScrollLocked = true;
           document.body.classList.add('sheet-open');
-          document.body.style.position = 'fixed';
-          document.body.style.top = `-${_savedBodyScrollY}px`;
-          document.body.style.left = '0';
-          document.body.style.right = '0';
-          document.body.style.width = '100%';
-          document.body.style.overflow = 'hidden';
+          if (isDesktopLock && window.__mfScrollLock) {
+            window.__mfScrollLock.lock('legacy-sheet');
+          } else {
+            document.body.style.position = 'fixed';
+            document.body.style.top = `-${_savedBodyScrollY}px`;
+            document.body.style.left = '0';
+            document.body.style.right = '0';
+            document.body.style.width = '100%';
+            document.body.style.overflow = 'hidden';
+          }
         } else if (!anyOpen && _isBodyScrollLocked) {
           _isBodyScrollLocked = false;
           document.body.classList.remove('sheet-open');
-          document.body.style.position = '';
-          document.body.style.top = '';
-          document.body.style.left = '';
-          document.body.style.right = '';
-          document.body.style.width = '';
-          document.body.style.overflow = '';
-          window.scrollTo(0, _savedBodyScrollY);
+          if (window.__mfScrollLock) window.__mfScrollLock.unlock('legacy-sheet');
+          if (document.body.style.position === 'fixed') {
+            document.body.style.position = '';
+            document.body.style.top = '';
+            document.body.style.left = '';
+            document.body.style.right = '';
+            document.body.style.width = '';
+            document.body.style.overflow = '';
+            window.scrollTo(0, _savedBodyScrollY);
+          }
         }
       }
 
@@ -16299,9 +16893,15 @@ function normalizePersianGlossaryTerms(rawText) {
         return null;
       }
 
+      function isVideoAssetUrl(url) {
+        const s = String(url || '').trim().split(/[?#]/)[0];
+        return /\.(mp4|webm|mov|m4v|m3u8|ogv|ogg)$/i.test(s);
+      }
+
       function sanitizeImageUrl(url) {
         const raw = String(url || '').trim();
         if (!raw) return '';
+        if (isVideoAssetUrl(raw)) return '';
         if (/^https:\/\//i.test(raw) || /^data:image\/(png|jpe?g|webp|gif|avif);base64,/i.test(raw)) return raw;
         if (/^http:\/\//i.test(raw)) return raw.replace(/^http:\/\//i, 'https://');
         return '';
@@ -23057,6 +23657,7 @@ ${JSON.stringify(compactPayload)}`;
 (function initMarketPulseModule() {
   const WORKER_BASE = 'https://api.myfeed.agency';
   const STORAGE_KEY_MP_CACHE = 'myfeed_market_pulse_cache_v1';
+  const STORAGE_KEY_ETF_CACHE = 'myfeed_etf_flows_cache_v1';
   const toFiniteNum = (v) => {
     if (v === null || v === undefined || v === '') return null;
     const n = Number(v);
@@ -23101,29 +23702,56 @@ ${JSON.stringify(compactPayload)}`;
     }
     return toFiniteNum(out.ratePct) !== null ? out : null;
   };
-  const readStoredPulseCache = () => {
+  const readStoredPulseEnvelope = () => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY_MP_CACHE);
-      if (!raw) return null;
+      if (!raw) return { data: null, savedAt: 0 };
       const parsed = JSON.parse(raw);
-      if (!parsed || typeof parsed !== 'object') return null;
-      const fu = normalizeFundingPayload(parsed);
-      if (fu) parsed.funding = fu;
-      return parsed;
+      if (!parsed || typeof parsed !== 'object') return { data: null, savedAt: 0 };
+      const data = (parsed.payload && typeof parsed.payload === 'object') ? parsed.payload : parsed;
+      const savedAt = Number(parsed.savedAt || parsed._savedAt || 0) || 0;
+      const fu = normalizeFundingPayload(data);
+      if (fu) data.funding = fu;
+      return { data, savedAt };
     } catch (_e) {
-      return null;
+      return { data: null, savedAt: 0 };
     }
   };
   const saveStoredPulseCache = (obj) => {
     try {
-      if (obj && typeof obj === 'object') localStorage.setItem(STORAGE_KEY_MP_CACHE, JSON.stringify(obj));
+      if (obj && typeof obj === 'object') {
+        const stamped = Object.assign({}, obj, { _savedAt: Date.now() });
+        localStorage.setItem(STORAGE_KEY_MP_CACHE, JSON.stringify(stamped));
+      }
     } catch (_e) {}
   };
-  let pulseCache = readStoredPulseCache();
-  let pulseAttempted = false;
-  let pulseFetchedAt = 0;
-  let etfCache = null;
-  let etfFetchedAt = 0;
+  const readStoredEtfEnvelope = () => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_ETF_CACHE);
+      if (!raw) return { data: null, savedAt: 0 };
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return { data: null, savedAt: 0 };
+      const data = (parsed.payload && typeof parsed.payload === 'object') ? parsed.payload : parsed;
+      const savedAt = Number(parsed.savedAt || parsed._savedAt || 0) || 0;
+      return { data: (data && data.ok && Array.isArray(data.rows)) ? data : null, savedAt };
+    } catch (_e) {
+      return { data: null, savedAt: 0 };
+    }
+  };
+  const saveStoredEtfCache = (obj) => {
+    try {
+      if (obj && typeof obj === 'object') {
+        localStorage.setItem(STORAGE_KEY_ETF_CACHE, JSON.stringify({ payload: obj, savedAt: Date.now() }));
+      }
+    } catch (_e) {}
+  };
+  const _initPulseEnv = readStoredPulseEnvelope();
+  const _initEtfEnv = readStoredEtfEnvelope();
+  let pulseCache = _initPulseEnv.data;
+  let pulseAttempted = Boolean(pulseCache);
+  let pulseFetchedAt = _initPulseEnv.savedAt || 0;
+  let etfCache = _initEtfEnv.data;
+  let etfFetchedAt = _initEtfEnv.savedAt || 0;
   let currentSheetKind = null;
   let currentHrRange = 30;
   let currentEtfFilter = 'all';
@@ -23556,7 +24184,7 @@ ${JSON.stringify(compactPayload)}`;
 
   let _pulseInFlight = false;
   let _etfInFlight = false;
-  async function _mpFetchJsonWithRetry(url, timeoutMs = 10000, retries = 1) {
+  async function _mpFetchJsonWithRetry(url, timeoutMs = 5000, retries = 1) {
     for (let attempt = 0; attempt <= retries; attempt++) {
       const ctrl = new AbortController();
       const tid = setTimeout(() => ctrl.abort(), timeoutMs);
@@ -23581,7 +24209,7 @@ ${JSON.stringify(compactPayload)}`;
   }
   async function _applyFngFallback() {
     try {
-      const j = await _mpFetchJsonWithRetry('https://api.alternative.me/fng/?limit=1', 10000, 1);
+      const j = await _mpFetchJsonWithRetry('https://api.alternative.me/fng/?limit=1', 5000, 1);
       if (j && Array.isArray(j.data) && j.data[0] && Number.isFinite(Number(j.data[0].value))) {
         const fgObj = {
           value: Number(j.data[0].value),
@@ -23602,7 +24230,7 @@ ${JSON.stringify(compactPayload)}`;
     const now = Date.now();
     if ((force || !pulseCache || now - pulseFetchedAt > 300000) && (!_pulseInFlight || force)) {
       _pulseInFlight = true;
-      _mpFetchJsonWithRetry(`${WORKER_BASE}/api/market-pulse`, 10000, 1)
+      _mpFetchJsonWithRetry(`${WORKER_BASE}/api/market-pulse`, 5000, 1)
         .then(async d => {
           pulseAttempted = true;
           if (d && typeof d === 'object' && (d.ok || d.funding || d.fearGreed || d.openInterest || d.hashrate || d.fundingRate !== undefined || d.funding_rate !== undefined || Array.isArray(d.data))) {
@@ -23640,11 +24268,12 @@ ${JSON.stringify(compactPayload)}`;
     }
     if ((force || !etfCache || now - etfFetchedAt > 1800000) && (!_etfInFlight || force)) {
       _etfInFlight = true;
-      _mpFetchJsonWithRetry(`${WORKER_BASE}/api/etf-flows`, 10000, 1)
+      _mpFetchJsonWithRetry(`${WORKER_BASE}/api/etf-flows`, 5000, 1)
         .then(d => {
           if (d) {
             etfCache = d;
             etfFetchedAt = Date.now();
+            saveStoredEtfCache(d);
             updateStripUi();
             if (currentSheetKind === 'etf') renderSheet('etf');
           }
@@ -23656,6 +24285,13 @@ ${JSON.stringify(compactPayload)}`;
     }
   }
   window.ensureMarketPulseLoaded = ensureMarketPulseLoaded;
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && currentSheetKind) closeSheet();
+  });
+  // Hydrate gauges immediately from localStorage cache on load
+  if (pulseCache || etfCache) {
+    setTimeout(() => { try { updateStripUi(); } catch (_e) {} }, 0);
+  }
 
   function buildArcPath(cx, cy, r, startDeg, endDeg) {
     const rad = (d) => ((d - 90) * Math.PI) / 180;
@@ -24170,7 +24806,7 @@ ${JSON.stringify(compactPayload)}`;
     ];
 
     body.innerHTML = `
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+      <div class="etf-top-summary-grid grid grid-cols-2 sm:grid-cols-3 gap-2">
         <div class="mp-stat-card">
           <div class="text-[10px] opacity-65">مجموع آخرین روز</div>
           <div class="text-base font-black mt-0.5 ${flowTone(Number(latest.total) || 0)}" dir="ltr">${fmtEtfM(Number(latest.total) || 0, true)}</div>
@@ -24190,7 +24826,7 @@ ${JSON.stringify(compactPayload)}`;
         }).join('')}
       </div>
 
-      <div class="space-y-1.5">
+      <div class="etf-controls-row space-y-1.5 lg:space-y-0">
         <div class="mp-seg-track">
           <button type="button" class="mp-chip-btn ${currentEtfFilter === 'all' ? 'is-active' : ''}" data-etf-filter="all">همه</button>
           ${assets.map(a => `<button type="button" class="mp-chip-btn inline-flex items-center justify-center gap-1 ${currentEtfFilter === a ? 'is-active' : ''}" data-etf-filter="${a}" dir="ltr"><span class="w-2 h-2 rounded-full shrink-0" style="background:${colors[a] || '#64748b'}"></span>${tickers[a] || a.toUpperCase()}</button>`).join('')}
@@ -24220,7 +24856,7 @@ ${JSON.stringify(compactPayload)}`;
             </div>
           </div>
         </div>
-        <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto block" dir="ltr">
+        <svg viewBox="0 0 ${w} ${h}" class="etf-main-svg w-full h-auto block" dir="ltr">
           ${gridSvg}
           ${rightAxisSvg}
           ${crosshairSvg}
@@ -24239,7 +24875,7 @@ ${JSON.stringify(compactPayload)}`;
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-2">
+      <div class="etf-bottom-stats-grid grid grid-cols-2 gap-2">
         <div class="mp-stat-card">
           <div class="text-[10px] opacity-65">جمع خالص بازه</div>
           <div class="text-sm font-black mt-0.5 ${flowTone(stats.net)}" dir="ltr">${fmtEtfM(stats.net, true)}</div>
@@ -24258,7 +24894,7 @@ ${JSON.stringify(compactPayload)}`;
           <div class="text-xs font-black text-red-600 mt-0.5" dir="ltr">${stats.peakOut ? fmtEtfM(stats.peakOut.val, true) : '—'}</div>
           <div class="text-[9px] opacity-55" dir="ltr">${stats.peakOut ? stats.peakOut.date : ''}</div>
         </div>
-        <div class="mp-stat-card col-span-2 flex items-center justify-between text-[11px] font-bold">
+        <div class="mp-stat-card etf-pos-neg-row col-span-2 flex items-center justify-between text-[11px] font-bold">
           <span class="opacity-70">روزهای مثبت / منفی</span>
           <span dir="ltr"><span class="text-emerald-600">${stats.posDays}+</span> / <span class="text-red-600">${stats.negDays}-</span></span>
         </div>
@@ -24284,8 +24920,10 @@ ${JSON.stringify(compactPayload)}`;
     if (!sheet || !bd) return;
     sheet.classList.toggle('is-etf-tall', kind === 'etf');
     renderSheet(kind);
+    const wasOpen = sheet.classList.contains('is-open');
     bd.classList.add('is-open');
     sheet.classList.add('is-open');
+    if (!wasOpen && window.__mfScrollLock) window.__mfScrollLock.lock('mp-modal');
     if (typeof syncBodyScrollLock === 'function') syncBodyScrollLock();
     ensureMarketPulseLoaded(false);
   }
@@ -24294,8 +24932,10 @@ ${JSON.stringify(compactPayload)}`;
     currentSheetKind = null;
     const sheet = document.getElementById('mpModalSheet');
     const bd = document.getElementById('mpModalBackdrop');
+    const wasOpen = sheet && sheet.classList.contains('is-open');
     if (bd) bd.classList.remove('is-open');
     if (sheet) sheet.classList.remove('is-open');
+    if (wasOpen && window.__mfScrollLock) window.__mfScrollLock.unlock('mp-modal');
     if (typeof syncBodyScrollLock === 'function') syncBodyScrollLock();
   }
 
@@ -24305,7 +24945,7 @@ ${JSON.stringify(compactPayload)}`;
       openSheet(openBtn.getAttribute('data-mp-open'));
       return;
     }
-    if (e.target.id === 'mpModalBackdrop' || e.target.id === 'mpModalCloseBtn') {
+    if (e.target.id === 'mpModalBackdrop' || (e.target.closest && e.target.closest('#mpModalCloseBtn'))) {
       closeSheet();
       return;
     }
@@ -24404,6 +25044,13 @@ ${JSON.stringify(compactPayload)}`;
 
   <script>
     (function initUnifiedCustomDropdowns() {
+      function syncUnifiedDropdownScrollLock() {
+        if (!window.__mfScrollLock) return;
+        const anyOpen = document.querySelectorAll('.mf-dd-popover.is-open').length > 0;
+        if (anyOpen) window.__mfScrollLock.lock('mf-dropdown');
+        else window.__mfScrollLock.unlock('mf-dropdown');
+      }
+
       function closeAllUnifiedDropdowns(exceptPopover) {
         document.querySelectorAll('.mf-dd-popover.is-open').forEach(pop => {
           if (exceptPopover && pop === exceptPopover) return;
@@ -24412,6 +25059,7 @@ ${JSON.stringify(compactPayload)}`;
           const btn = wrap && wrap.querySelector('.mf-dd-trigger');
           if (btn) btn.setAttribute('aria-expanded', 'false');
         });
+        syncUnifiedDropdownScrollLock();
       }
 
       function renderUnifiedDropdownOptions(selectEl, btnEl, popEl) {
@@ -24477,10 +25125,14 @@ ${JSON.stringify(compactPayload)}`;
             pop.classList.toggle('is-dropup', spaceBelow < 220 && rect.top > 200);
             // Also close منبع popover if open
             const srcPop = document.getElementById('sourcePopover');
-            if (srcPop) srcPop.classList.remove('is-open');
+            if (srcPop && srcPop.classList.contains('is-open')) {
+              srcPop.classList.remove('is-open');
+              if (window.__mfScrollLock) window.__mfScrollLock.unlock('source-popover');
+            }
           }
           pop.classList.toggle('is-open', willOpen);
           btn.setAttribute('aria-expanded', String(willOpen));
+          syncUnifiedDropdownScrollLock();
         });
 
         pop.addEventListener('click', (ev) => {
@@ -24495,6 +25147,7 @@ ${JSON.stringify(compactPayload)}`;
           renderUnifiedDropdownOptions(selectEl, btn, pop);
           pop.classList.remove('is-open');
           btn.setAttribute('aria-expanded', 'false');
+          syncUnifiedDropdownScrollLock();
         });
 
         selectEl.addEventListener('change', () => {
@@ -24842,7 +25495,7 @@ ${JSON.stringify(compactPayload)}`;
         renderSheetArticles();
 
         if (!sheet.classList.contains('is-open') && window.__mfScrollLock) {
-          window.__mfScrollLock.lock();
+          window.__mfScrollLock.lock('source-profile');
         }
         backdrop.classList.add('is-open');
         backdrop.setAttribute('aria-hidden', 'false');
@@ -24859,7 +25512,7 @@ ${JSON.stringify(compactPayload)}`;
         sheet.classList.remove('is-dragging');
         sheet.setAttribute('aria-hidden', 'true');
         sheet.style.transform = '';
-        if (window.__mfScrollLock) window.__mfScrollLock.unlock();
+        if (window.__mfScrollLock) window.__mfScrollLock.unlock('source-profile');
       }
 
       // Event delegation (capture phase) for all card source logo/name/channel triggers
@@ -25543,7 +26196,7 @@ ${JSON.stringify(compactPayload)}`;
 
         // Open sheet + lock background scroll + dim theme-color
         if (!sheet.classList.contains('is-open')) {
-          if (window.__mfScrollLock) window.__mfScrollLock.lock();
+          if (window.__mfScrollLock) window.__mfScrollLock.lock('article-reader');
           if (window.__mfThemeColorOverlay) window.__mfThemeColorOverlay.dim();
         }
         backdrop.classList.add('is-open');
@@ -25654,7 +26307,7 @@ ${JSON.stringify(compactPayload)}`;
         backdrop.setAttribute('aria-hidden', 'true');
         sheet.classList.remove('is-open');
         sheet.setAttribute('aria-hidden', 'true');
-        if (window.__mfScrollLock) window.__mfScrollLock.unlock();
+        if (window.__mfScrollLock) window.__mfScrollLock.unlock('article-reader');
         if (window.__mfThemeColorOverlay) window.__mfThemeColorOverlay.restore();
       }
 
