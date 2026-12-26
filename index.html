@@ -6721,23 +6721,21 @@
         position: sticky !important;
         top: var(--desktop-sticky-top, 175px) !important;
         align-self: start !important;
-        max-height: calc(100vh - var(--desktop-sticky-top, 175px) - var(--desktop-sidebar-gap, 20px)) !important;
-        max-height: calc(100dvh - var(--desktop-sticky-top, 175px) - var(--desktop-sidebar-gap, 20px)) !important;
-        overflow-y: auto !important;
-        overscroll-behavior: contain;
-        scrollbar-width: thin;
-        scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+        max-height: calc(100vh - var(--desktop-sticky-top, 175px) - var(--desktop-sticky-gap, 14px));
+        max-height: calc(100dvh - var(--desktop-sticky-top, 175px) - var(--desktop-sticky-gap, 14px));
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        border-radius: 22px;
+        box-sizing: border-box;
         z-index: 10 !important;
       }
-      .desktop-v4-sidebar-col::-webkit-scrollbar {
-        width: 5px;
-      }
-      .desktop-v4-sidebar-col::-webkit-scrollbar-thumb {
-        background: rgba(148, 163, 184, 0.28);
-        border-radius: 9999px;
-      }
-      .desktop-v4-sidebar-col::-webkit-scrollbar-track {
-        background: transparent;
+      .desktop-v4-sidebar-col::-webkit-scrollbar,
+      .desktop-v4-sidebar-col #onchainMetricsSection > .glass-surface::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        height: 0;
       }
       /* Full-width layout when Radar/Watchlist tab is active */
       .desktop-v4-grid.is-full-width {
@@ -7005,7 +7003,26 @@
         height: 100% !important;
         object-fit: cover !important;
       }
-      /* Left gauges card: symmetric top & bottom gaps with clean breathing room below کارمزد شبکه */
+      /* Desktop v40 Fix 2: Keep .mf-source-bar compact & aligned on imageless / collapsed-media cards */
+      .desktop-v4-feed-col > #feedContainer > article:not(:has(> .card-media-wrap)) > .mf-source-bar,
+      .desktop-v4-feed-col > #feedContainer > article:has(> .card-media-wrap.hidden) > .mf-source-bar,
+      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:not(:has(> .card-media-wrap)) > .mf-source-bar,
+      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap.hidden) > .mf-source-bar {
+        width: fit-content !important;
+        min-width: min(300px, 100%) !important;
+        max-width: min(520px, 100%) !important;
+        gap: 14px !important;
+        align-self: flex-start !important;
+        justify-self: start !important;
+      }
+      .desktop-v4-feed-col > #feedContainer > article:not(:has(> .card-media-wrap)) > .mf-source-bar .mf-source-glass,
+      .desktop-v4-feed-col > #feedContainer > article:has(> .card-media-wrap.hidden) > .mf-source-bar .mf-source-glass,
+      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:not(:has(> .card-media-wrap)) > .mf-source-bar .mf-source-glass,
+      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap.hidden) > .mf-source-bar .mf-source-glass {
+        flex: 0 0 auto !important;
+        width: auto !important;
+      }
+      /* Left gauges card (Desktop v40 Fix 1): symmetric top & bottom gaps with 100dvh fallback and sleek hidden scrollbar */
       .desktop-v4-sidebar-col #onchainMetricsSection {
         padding-left: 0 !important;
         padding-right: 0 !important;
@@ -7013,23 +7030,20 @@
         padding-bottom: 0 !important;
       }
       .desktop-v4-sidebar-col #onchainMetricsSection > .glass-surface {
-        min-height: calc(100vh - var(--desktop-sticky-top, 175px) - var(--desktop-sidebar-gap, 20px)) !important;
-        min-height: calc(100dvh - var(--desktop-sticky-top, 175px) - var(--desktop-sidebar-gap, 20px)) !important;
+        min-height: 0 !important;
         height: auto !important;
+        max-height: calc(100vh - var(--desktop-sticky-top, 175px) - var(--desktop-sticky-gap, 14px)) !important;
+        max-height: calc(100dvh - var(--desktop-sticky-top, 175px) - var(--desktop-sticky-gap, 14px)) !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
         display: flex !important;
         flex-direction: column !important;
         justify-content: flex-start !important;
         gap: 12px !important;
-        padding: 14px 16px 20px !important;
+        padding: 14px 16px 16px !important;
         box-sizing: border-box !important;
-      }
-      /* Compact aligned source bar on imageless / collapsed-image desktop cards */
-      .desktop-v4-feed-col #feedContainer article:not(:has(> .card-media-wrap)) .mf-source-bar,
-      .desktop-v4-feed-col #feedContainer article:has(> .card-media-wrap.hidden) .mf-source-bar {
-        width: fit-content !important;
-        min-width: min(100%, 280px) !important;
-        max-width: min(100%, 440px) !important;
-        align-self: flex-start !important;
       }
       .desktop-v4-sidebar-col #mpInlineDashboardMount {
         flex: 1 1 auto !important;
@@ -7068,7 +7082,28 @@
         justify-content: space-between !important;
       }
       .desktop-v4-sidebar-col #mpInlineDashboardMount > div > :last-child {
-        margin-top: auto !important;
+        margin-top: 0 !important;
+      }
+      @media (max-height: 780px) {
+        .desktop-v4-sidebar-col #onchainMetricsSection > .glass-surface {
+          gap: 8px !important;
+          padding: 12px 14px 14px !important;
+        }
+        .desktop-v4-sidebar-col #mpInlineDashboardMount > div {
+          gap: 8px !important;
+        }
+        .desktop-v4-sidebar-col #mpInlineDashboardMount .mp-gauge-card {
+          min-height: 128px !important;
+          padding: 10px 10px !important;
+        }
+        .desktop-v4-sidebar-col #mpInlineDashboardMount .mp-etf-strip {
+          min-height: 112px !important;
+          padding: 10px 12px !important;
+        }
+        .desktop-v4-sidebar-col #mpInlineDashboardMount .mp-mini-gauge-card {
+          min-height: 108px !important;
+          padding: 9px 8px !important;
+        }
       }
 
       /* Frosted-glass desktop new-news toast (bottom-left, subtle, dismissible) */
@@ -25469,19 +25504,19 @@ ${JSON.stringify(compactPayload)}`;
       if (typeof window.syncOnchainMetricsPlacement === 'function') window.syncOnchainMetricsPlacement(mq.matches);
       if (!mq.matches || !header) return;
       const headerTopOffset = 12;
-      const headerGap = 20;
+      const headerGap = 14;
       const hdrH = header.offsetHeight || header.getBoundingClientRect().height;
       const topPx = Math.round(hdrH + headerTopOffset + headerGap);
       const shieldH = Math.round(hdrH + headerTopOffset + 12);
-      document.documentElement.style.setProperty('--desktop-sidebar-gap', headerGap + 'px');
       document.documentElement.style.setProperty('--desktop-sticky-top', topPx + 'px');
+      document.documentElement.style.setProperty('--desktop-sticky-gap', headerGap + 'px');
       document.documentElement.style.setProperty('--desktop-shield-h', shieldH + 'px');
       const shieldEl = document.getElementById('desktopHeaderBackdropShield');
       if (shieldEl) shieldEl.style.height = shieldH + 'px';
       const sb = document.querySelector('.desktop-v4-sidebar-col');
       if (sb) {
         sb.style.top = topPx + 'px';
-        sb.style.maxHeight = 'calc(100vh - ' + (topPx + headerGap) + 'px)';
+        sb.style.removeProperty('max-height');
       }
     }
 
