@@ -23852,13 +23852,18 @@ ${JSON.stringify(compactPayload)}`;
   };
   const readStoredEtfEnvelope = () => {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY_ETF_CACHE);
+      let raw = localStorage.getItem(STORAGE_KEY_ETF_CACHE);
+      let isLegacy = false;
+      if (!raw) {
+        raw = localStorage.getItem('myfeed_etf_flows_cache_v1');
+        isLegacy = Boolean(raw);
+      }
       if (!raw) return { data: null, savedAt: 0 };
       const parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== 'object') return { data: null, savedAt: 0 };
       const data = (parsed.payload && typeof parsed.payload === 'object') ? parsed.payload : parsed;
-      const savedAt = Number(parsed.savedAt || parsed._savedAt || 0) || 0;
-      return { data: (data && data.ok && Array.isArray(data.rows)) ? data : null, savedAt };
+      const savedAt = isLegacy ? 0 : (Number(parsed.savedAt || parsed._savedAt || 0) || 0);
+      return { data: (data && data.ok && Array.isArray(data.rows) && data.rows.length > 0) ? data : null, savedAt };
     } catch (_e) {
       return { data: null, savedAt: 0 };
     }
@@ -24394,9 +24399,9 @@ ${JSON.stringify(compactPayload)}`;
     const _etfCacheShallow = !(etfCache && etfCache.ok && Array.isArray(etfCache.rows) && etfCache.rows.length >= 60);
     if ((force || _etfCacheShallow || now - etfFetchedAt > 1800000) && (!_etfInFlight || force)) {
       _etfInFlight = true;
-      _mpFetchJsonWithRetry(`${WORKER_BASE}/api/etf-flows`, 5000, 1)
+      _mpFetchJsonWithRetry(`${WORKER_BASE}/api/etf-flows`, 15000, 2)
         .then(d => {
-          if (d) {
+          if (d && d.ok && Array.isArray(d.rows) && d.rows.length > 0) {
             etfCache = d;
             etfFetchedAt = Date.now();
             saveStoredEtfCache(d);
