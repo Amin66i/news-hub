@@ -6721,10 +6721,23 @@
         position: sticky !important;
         top: var(--desktop-sticky-top, 175px) !important;
         align-self: start !important;
-        max-height: calc(100vh - var(--desktop-sticky-top, 175px) - 14px);
-        overflow-y: auto;
+        max-height: calc(100vh - var(--desktop-sticky-top, 175px) - var(--desktop-sidebar-gap, 20px)) !important;
+        max-height: calc(100dvh - var(--desktop-sticky-top, 175px) - var(--desktop-sidebar-gap, 20px)) !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain;
         scrollbar-width: thin;
+        scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
         z-index: 10 !important;
+      }
+      .desktop-v4-sidebar-col::-webkit-scrollbar {
+        width: 5px;
+      }
+      .desktop-v4-sidebar-col::-webkit-scrollbar-thumb {
+        background: rgba(148, 163, 184, 0.28);
+        border-radius: 9999px;
+      }
+      .desktop-v4-sidebar-col::-webkit-scrollbar-track {
+        background: transparent;
       }
       /* Full-width layout when Radar/Watchlist tab is active */
       .desktop-v4-grid.is-full-width {
@@ -6992,7 +7005,7 @@
         height: 100% !important;
         object-fit: cover !important;
       }
-      /* Left gauges card: symmetric 14px top & bottom gaps at 1440x900 with roomy ETF Trackers */
+      /* Left gauges card: symmetric top & bottom gaps with clean breathing room below کارمزد شبکه */
       .desktop-v4-sidebar-col #onchainMetricsSection {
         padding-left: 0 !important;
         padding-right: 0 !important;
@@ -7000,14 +7013,23 @@
         padding-bottom: 0 !important;
       }
       .desktop-v4-sidebar-col #onchainMetricsSection > .glass-surface {
-        min-height: calc(100vh - var(--desktop-sticky-top, 175px) - 14px) !important;
+        min-height: calc(100vh - var(--desktop-sticky-top, 175px) - var(--desktop-sidebar-gap, 20px)) !important;
+        min-height: calc(100dvh - var(--desktop-sticky-top, 175px) - var(--desktop-sidebar-gap, 20px)) !important;
         height: auto !important;
         display: flex !important;
         flex-direction: column !important;
         justify-content: flex-start !important;
         gap: 12px !important;
-        padding: 14px 16px !important;
+        padding: 14px 16px 20px !important;
         box-sizing: border-box !important;
+      }
+      /* Compact aligned source bar on imageless / collapsed-image desktop cards */
+      .desktop-v4-feed-col #feedContainer article:not(:has(> .card-media-wrap)) .mf-source-bar,
+      .desktop-v4-feed-col #feedContainer article:has(> .card-media-wrap.hidden) .mf-source-bar {
+        width: fit-content !important;
+        min-width: min(100%, 280px) !important;
+        max-width: min(100%, 440px) !important;
+        align-self: flex-start !important;
       }
       .desktop-v4-sidebar-col #mpInlineDashboardMount {
         flex: 1 1 auto !important;
@@ -25447,10 +25469,11 @@ ${JSON.stringify(compactPayload)}`;
       if (typeof window.syncOnchainMetricsPlacement === 'function') window.syncOnchainMetricsPlacement(mq.matches);
       if (!mq.matches || !header) return;
       const headerTopOffset = 12;
-      const headerGap = 14;
+      const headerGap = 20;
       const hdrH = header.offsetHeight || header.getBoundingClientRect().height;
       const topPx = Math.round(hdrH + headerTopOffset + headerGap);
       const shieldH = Math.round(hdrH + headerTopOffset + 12);
+      document.documentElement.style.setProperty('--desktop-sidebar-gap', headerGap + 'px');
       document.documentElement.style.setProperty('--desktop-sticky-top', topPx + 'px');
       document.documentElement.style.setProperty('--desktop-shield-h', shieldH + 'px');
       const shieldEl = document.getElementById('desktopHeaderBackdropShield');
