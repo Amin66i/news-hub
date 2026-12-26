@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
+  <script>
+    (function () {
+      var h = location.hostname;
+      if ((h === 'myfeed.agency' || h === 'www.myfeed.agency') && (location.protocol === 'http:' || h === 'www.myfeed.agency')) {
+        location.replace('https://myfeed.agency' + location.pathname + location.search + location.hash);
+      }
+    })();
+  </script>
   <meta charset="UTF-8" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
