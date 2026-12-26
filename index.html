@@ -14100,7 +14100,7 @@ function normalizePersianGlossaryTerms(rawText) {
         }
       }
 
-      const PROACTIVE_PROXY_HOSTS_RE = /(^|\.)(mihanblockchain|bitcoinmagazine|gizmodo|techcrunch)\.com$/i;
+      const PROACTIVE_PROXY_HOSTS_RE = /(^|\.)(mihanblockchain|bitcoinmagazine|techcrunch)\.com$/i;
       function shouldProactiveProxyImg(rawUrl) {
         if (!rawUrl || !/^https?:\/\//i.test(rawUrl)) return false;
         if (/\/api\/img-proxy(\?|$)/i.test(rawUrl)) return false;
@@ -14140,6 +14140,14 @@ function normalizePersianGlossaryTerms(rawText) {
           const origSrc = img.getAttribute('src') || img.currentSrc || '';
           const isVid = /\.(mp4|webm|mov|m4v|m3u8|ogv|ogg)([?#]|$)/i.test(origSrc);
           const alreadyProxied = img.dataset.proxied === '1' || /\/api\/img-proxy(\?|$)/i.test(origSrc);
+          const origDirect = img.getAttribute('data-orig-src') || '';
+          const directTried = img.dataset.directTried === '1';
+          if (alreadyProxied && !directTried && /^https?:\/\//i.test(origDirect) && !/\/api\/img-proxy(\?|$)/i.test(origDirect)) {
+            img.dataset.directTried = '1';
+            img.setAttribute('referrerpolicy', 'no-referrer');
+            img.src = origDirect;
+            return;
+          }
           const canProxy = !isVid
             && !alreadyProxied
             && /^https?:\/\//i.test(origSrc)
@@ -14332,7 +14340,7 @@ function normalizePersianGlossaryTerms(rawText) {
                     const rImg = resolveCardImgUrl(u);
                     return `
                     <button type="button" class="tg-gallery-item ios-press" data-tg-open-idx="${i}" aria-label="مشاهده تصویر ${i + 1}">
-                      <img decoding="async" src="${escapeHtml(rImg.src)}"${rImg.proxied ? ' data-proxied="1"' : ''} alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" />
+                      <img decoding="async" src="${escapeHtml(rImg.src)}"${rImg.proxied ? ` data-proxied="1" data-orig-src="${escapeHtml(u)}"` : ''} alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" />
                       ${extraCount > 0 && i === showImgs.length - 1 ? `<span class="tg-gallery-more">+${extraCount}</span>` : ''}
                     </button>`;
                   }).join('')}</div>`;
@@ -14344,7 +14352,7 @@ function normalizePersianGlossaryTerms(rawText) {
                 return `
                   <div class="card-media-wrap mt-3 aspect-[16/9] w-full rounded-2xl overflow-hidden border border-white/15 bg-slate-200/40 dark:bg-slate-800/40 shadow-sm">
                     <button type="button" class="block w-full h-full p-0 border-0 bg-transparent cursor-zoom-in" data-tg-gallery="${encodedOne}" data-tg-open-idx="0" aria-label="بزرگ‌نمایی تصویر">
-                      <img decoding="async" src="${escapeHtml(resolvedSingle.src)}"${resolvedSingle.proxied ? ' data-proxied="1"' : ''} alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" class="card-media-img w-full h-full object-cover block" />
+                      <img decoding="async" src="${escapeHtml(resolvedSingle.src)}"${resolvedSingle.proxied ? ` data-proxied="1" data-orig-src="${escapeHtml(singleImg)}"` : ''} alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" class="card-media-img w-full h-full object-cover block" />
                     </button>
                   </div>`;
               })()}
@@ -23774,7 +23782,7 @@ ${JSON.stringify(compactPayload)}`;
 (function initMarketPulseModule() {
   const WORKER_BASE = 'https://api.myfeed.agency';
   const STORAGE_KEY_MP_CACHE = 'myfeed_market_pulse_cache_v1';
-  const STORAGE_KEY_ETF_CACHE = 'myfeed_etf_flows_cache_v1';
+  const STORAGE_KEY_ETF_CACHE = 'myfeed_etf_flows_cache_v2';
   const toFiniteNum = (v) => {
     if (v === null || v === undefined || v === '') return null;
     const n = Number(v);
@@ -24383,7 +24391,8 @@ ${JSON.stringify(compactPayload)}`;
         })
         .finally(() => { _pulseInFlight = false; });
     }
-    if ((force || !etfCache || now - etfFetchedAt > 1800000) && (!_etfInFlight || force)) {
+    const _etfCacheShallow = !(etfCache && etfCache.ok && Array.isArray(etfCache.rows) && etfCache.rows.length >= 60);
+    if ((force || _etfCacheShallow || now - etfFetchedAt > 1800000) && (!_etfInFlight || force)) {
       _etfInFlight = true;
       _mpFetchJsonWithRetry(`${WORKER_BASE}/api/etf-flows`, 5000, 1)
         .then(d => {
