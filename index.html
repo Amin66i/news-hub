@@ -6583,6 +6583,25 @@
       header.glass-header::before {
         display: none !important;
       }
+      /* Keep Settings modal cleanly above sticky desktop header (z-index: 45) */
+      #manageModal {
+        z-index: 120 !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 24px !important;
+      }
+      #manageDrawer {
+        margin: 24px auto !important;
+        max-height: calc(100vh - 48px) !important;
+        max-height: calc(100dvh - 48px) !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      #manageScrollBody {
+        overflow-y: auto !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+      }
       /* Compact sleek single top row: right (logo+badge) | center (tabs capsule) | left (utility buttons) */
       .desktop-header-top-row {
         display: flex !important;
@@ -6829,10 +6848,7 @@
         line-height: 1.65 !important;
         margin-top: 6px !important;
         min-height: 0 !important;
-        display: -webkit-box !important;
-        -webkit-line-clamp: 2 !important;
-        -webkit-box-orient: vertical !important;
-        overflow: hidden !important;
+        overflow: visible !important;
       }
       .desktop-v4-feed-col > #feedContainer > article:not(:first-child):has(> .card-media-wrap) > .analysis-panel,
       .desktop-v4-feed-col > #feedContainer > article:not(:first-child):has(> .card-media-wrap) > div:last-child {
@@ -6842,54 +6858,134 @@
       .desktop-v4-feed-col > #feedContainer > article:not(:first-child):has(> .card-media-wrap) > div:last-child {
         margin-top: 12px !important;
       }
-      /* Editorial featured top card (Desktop >= 1024px ONLY — ~1.6x taller than Card 2+) */
-      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap) {
+      /* Editorial featured top card & Desktop Hero Carousel (Desktop >= 1024px ONLY — ~20% taller) */
+      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap),
+      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap) {
         display: grid !important;
-        grid-template-columns: minmax(0, 1fr) clamp(310px, 44%, 420px) !important;
+        grid-template-columns: minmax(0, 1fr) clamp(320px, 45%, 440px) !important;
         grid-auto-flow: dense !important;
-        column-gap: 26px !important;
+        column-gap: 28px !important;
         row-gap: 0 !important;
         align-items: start !important;
-        padding: 26px 28px !important;
-        min-height: 400px !important;
+        padding: 28px 30px !important;
+        min-height: 480px !important;
       }
-      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap) > *:not(.card-media-wrap):not(.analysis-panel):not(:last-child) {
+      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap) > *:not(.card-media-wrap):not(.analysis-panel):not(:last-child),
+      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap) > *:not(.card-media-wrap):not(.analysis-panel):not(:last-child) {
         grid-column: 1 !important;
         min-width: 0 !important;
       }
-      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap) > .card-media-wrap {
+      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap) > .card-media-wrap,
+      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap) > .card-media-wrap {
         grid-column: 2 !important;
         grid-row: 1 / span 4 !important;
         margin-top: 0 !important;
         width: 100% !important;
-        height: 300px !important;
-        max-height: 310px !important;
+        height: 360px !important;
+        max-height: 375px !important;
         aspect-ratio: auto !important;
         align-self: stretch !important;
         border-radius: 20px !important;
       }
-      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap) > h3 {
+      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap) > h3,
+      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap) > h3 {
         font-size: 22px !important;
         line-height: 1.5 !important;
         margin-top: 14px !important;
       }
-      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap) > p {
+      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap) > p,
+      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap) > p {
         font-size: 13.5px !important;
         line-height: 1.75 !important;
         margin-top: 10px !important;
       }
       .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap) > .analysis-panel,
-      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap) > div:last-child {
+      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap) > div:last-child,
+      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap) > .analysis-panel,
+      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap) > div:last-child {
         grid-column: 1 / -1 !important;
         min-width: 0 !important;
       }
-      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap) > div:last-child {
+      .desktop-v4-feed-col > #feedContainer > article:first-child:has(> .card-media-wrap) > div:last-child,
+      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:has(> .card-media-wrap) > div:last-child {
         margin-top: 16px !important;
         align-self: end !important;
       }
-      .desktop-v4-feed-col > #feedContainer > article:first-child:not(:has(> .card-media-wrap)) > h3 {
+      .desktop-v4-feed-col > #feedContainer > article:first-child:not(:has(> .card-media-wrap)) > h3,
+      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:not(:has(> .card-media-wrap)) > h3 {
         font-size: 22px !important;
         line-height: 1.5 !important;
+      }
+      .desktop-v4-feed-col > #feedContainer > #desktopHeroCarousel .mf-hero-slide > article:not(:has(> .card-media-wrap)) {
+        min-height: 480px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        padding: 28px 30px !important;
+      }
+      .mf-hero-carousel {
+        position: relative;
+        width: 100%;
+      }
+      .mf-hero-slide {
+        position: relative;
+        display: none;
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .mf-hero-slide.is-active {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .mf-hero-section-badge {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        z-index: 6;
+        padding: 4px 11px;
+        border-radius: 9999px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.01em;
+        color: #f8fafc;
+        background: rgba(15, 23, 42, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        pointer-events: none;
+      }
+      html[data-theme="light"] .mf-hero-section-badge {
+        color: #0f172a;
+        background: rgba(255, 255, 255, 0.88);
+        border-color: rgba(15, 23, 42, 0.14);
+      }
+      .mf-hero-dots {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 10px;
+        padding-bottom: 2px;
+      }
+      .mf-hero-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 9999px;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        background: rgba(148, 163, 184, 0.45);
+        transition: width 0.28s ease, background-color 0.28s ease, opacity 0.28s ease;
+      }
+      .mf-hero-dot:hover {
+        background: rgba(56, 189, 248, 0.7);
+      }
+      .mf-hero-dot.is-active {
+        width: 24px;
+        background: #38bdf8;
       }
       .desktop-v4-feed-col #feedContainer .card-media-wrap img {
         width: 100% !important;
@@ -7508,35 +7604,35 @@
                 <div id="rssPresetGrid_crypto" class="grid grid-cols-2 gap-2">
                   <button type="button" data-feed-key="watcher" data-rss-url="https://watcher.guru/news/feed" data-rss-cat="crypto" data-rss-label="Watcher.Guru" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=watcher.guru&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
+                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=watcher.guru&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">Watcher.Guru</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="coindesk" data-rss-url="https://www.coindesk.com/arc/outboundfeeds/rss/" data-rss-cat="crypto" data-rss-label="CoinDesk" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=coindesk.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
+                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=coindesk.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">CoinDesk</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="cointelegraph" data-rss-url="https://cointelegraph.com/rss" data-rss-cat="crypto" data-rss-label="Cointelegraph" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cointelegraph.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
+                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cointelegraph.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">Cointelegraph</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="theblock" data-rss-url="https://www.theblock.co/rss.xml" data-rss-cat="crypto" data-rss-label="The Block" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=theblock.co&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
+                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=theblock.co&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">The Block</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="cryptoslate" data-rss-url="https://cryptoslate.com/feed/" data-rss-cat="crypto" data-rss-label="CryptoSlate" class="rss-preset-btn ios-press col-span-2 w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cryptoslate.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
+                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cryptoslate.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">CryptoSlate</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
@@ -7550,14 +7646,14 @@
                 <div id="rssPresetGrid_analysts" class="grid grid-cols-2 gap-2">
                   <button type="button" data-feed-key="cryptopotato" data-rss-url="https://cryptopotato.com/feed/" data-rss-cat="analysts" data-rss-label="CryptoPotato" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cryptopotato.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
+                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cryptopotato.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">CryptoPotato</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="chainalysis" data-rss-url="https://blog.chainalysis.com/feed/" data-rss-cat="analysts" data-rss-label="Chainalysis Blog" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=chainalysis.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
+                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=chainalysis.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">Chainalysis</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
@@ -7571,28 +7667,28 @@
                 <div id="rssPresetGrid_fundamental" class="grid grid-cols-2 gap-2">
                   <button type="button" data-feed-key="wsj" data-rss-url="https://feeds.a.dj.com/rss/RSSMarketsMain.xml" data-rss-cat="fundamental" data-rss-label="WSJ" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=wsj.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
+                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=wsj.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">WSJ</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="economist" data-rss-url="https://www.economist.com/finance-and-economics/rss.xml" data-rss-cat="fundamental" data-rss-label="The Economist" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=economist.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
+                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=economist.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">The Economist</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="ft" data-rss-url="https://www.ft.com/rss/home/international" data-rss-cat="fundamental" data-rss-label="Financial Times" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=ft.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
+                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=ft.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">Financial Times</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="cnbc" data-rss-url="https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258" data-rss-cat="fundamental" data-rss-label="CNBC Economy" class="rss-preset-btn ios-press col-span-2 w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cnbc.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
+                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cnbc.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">CNBC Economy</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
@@ -7606,35 +7702,35 @@
                 <div id="rssPresetGrid_ai" class="grid grid-cols-2 gap-2">
                   <button type="button" data-feed-key="techcrunch" data-rss-url="https://techcrunch.com/category/artificial-intelligence/feed/" data-rss-cat="ai" data-rss-label="TechCrunch AI" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=techcrunch.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
+                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=techcrunch.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">TechCrunch AI</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="theverge" data-rss-url="https://www.theverge.com/rss/ai-artificial-intelligence/index.xml" data-rss-cat="ai" data-rss-label="The Verge AI" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=theverge.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
+                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=theverge.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">The Verge AI</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="venturebeat" data-rss-url="https://venturebeat.com/category/ai/feed/" data-rss-cat="ai" data-rss-label="VentureBeat AI" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=venturebeat.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
+                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=venturebeat.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">VentureBeat AI</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="mittech" data-rss-url="https://www.technologyreview.com/topic/artificial-intelligence/feed" data-rss-cat="ai" data-rss-label="MIT Tech Review" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=technologyreview.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
+                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=technologyreview.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">MIT Tech Review</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
                   </button>
                   <button type="button" data-feed-key="arstechnica" data-rss-url="https://feeds.arstechnica.com/arstechnica/technology-lab" data-rss-cat="ai" data-rss-label="Ars Technica AI" class="rss-preset-btn ios-press col-span-2 w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
                     <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=arstechnica.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
+                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=arstechnica.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
                       <span class="ltr-inline truncate" lang="en">Ars Technica AI</span>
                     </span>
                     <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
@@ -10113,7 +10209,7 @@ function normalizePersianGlossaryTerms(rawText) {
               <div class="mf-rx-card space-y-3">
                 <div class="flex items-center justify-between gap-2">
                   <div class="min-w-0 flex items-center gap-2">
-                    ${tk.logo ? `<img src="${escapeHtml(tk.logo)}" alt="" class="w-8 h-8 rounded-full object-contain shrink-0 bg-white/80 p-[1px]" data-img-fallback="remove" />` : ''}
+                    ${tk.logo ? `<img referrerpolicy="no-referrer" src="${escapeHtml(tk.logo)}" alt="" class="w-8 h-8 rounded-full object-contain shrink-0 bg-white/80 p-[1px]" data-img-fallback="remove" />` : ''}
                     <div class="min-w-0">
                       <div class="flex items-center gap-1.5" dir="ltr">
                         <span class="text-sm font-black truncate">${escapeHtml(tk.symbol)}</span>
@@ -11186,7 +11282,7 @@ function normalizePersianGlossaryTerms(rawText) {
         const hasOriginal = hasDistinctEnglishOriginal(item);
         const showingOriginal = hasOriginal && state.showOriginalIds.has(item.id);
         const displayTitle = showingOriginal ? item.originalTitle : item.title;
-        const displaySummary = showingOriginal ? (item.originalSummary || item.summary) : item.summary;
+        const displaySummary = String(showingOriginal ? (item.originalSummary || item.summary) : item.summary || '').replace(/\s*\[\s*(?:…|\.\.\.|&#8230;|&#x2026;|&hellip;)\s*\]\s*$/gi, '').trim();
         const isTitleLtr = showingOriginal || isMostlyEnglishText(displayTitle);
         const isSummaryLtr = showingOriginal || isMostlyEnglishText(displaySummary);
 
@@ -12398,7 +12494,7 @@ function normalizePersianGlossaryTerms(rawText) {
           const isLtr = /^[@A-Za-z]/.test(src);
           const favDom = getSourceFaviconDomain(src, customRssCache);
           const logoHtml = favDom
-            ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(favDom)}&sz=32" alt="" loading="lazy" class="w-3.5 h-3.5 rounded-[4px] object-contain shrink-0 bg-white/90 p-[1px]" data-img-fallback="remove" />`
+            ? `<img referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(favDom)}&sz=32" alt="" loading="lazy" class="w-3.5 h-3.5 rounded-[4px] object-contain shrink-0 bg-white/90 p-[1px]" data-img-fallback="remove" />`
             : '';
           return `<button type="button" data-source-filter="${escapeHtml(src)}" class="source-filter-pill ios-press w-full text-right px-3 py-1.5 rounded-xl text-[11px] flex items-center justify-between transition-all ${cls}"><span class="inline-flex items-center gap-1.5 min-w-0">${logoHtml}<span class="${isLtr ? 'ltr-inline' : ''} truncate" ${isLtr ? 'lang="en"' : ''}>${isLtr ? escapeHtml(cleanSrc) : formatBidi(cleanSrc)}</span></span>${active ? '<span class="text-[10px]">✓</span>' : ''}</button>`;
         }));
@@ -13206,10 +13302,18 @@ function normalizePersianGlossaryTerms(rawText) {
         if (!scopeEl) return;
         scopeEl.querySelectorAll('.card-media-img:not([data-err-bound="1"])').forEach(img => {
           img.setAttribute('data-err-bound', '1');
-          img.addEventListener('error', () => {
+          const hideWrap = () => {
             const wrap = img.closest('.card-media-wrap');
-            if (wrap) wrap.classList.add('hidden');
-          }, { once: true });
+            if (wrap) {
+              wrap.classList.add('hidden');
+              wrap.style.display = 'none';
+            }
+          };
+          if (img.complete && img.naturalWidth === 0) {
+            hideWrap();
+            return;
+          }
+          img.addEventListener('error', hideWrap, { once: true });
         });
       }
 
@@ -13246,7 +13350,7 @@ function normalizePersianGlossaryTerms(rawText) {
           const hasOriginal = hasDistinctEnglishOriginal(item);
           const showingOriginal = hasOriginal && state.showOriginalIds.has(item.id);
           const displayTitle = showingOriginal ? item.originalTitle : item.title;
-          const displaySummary = showingOriginal ? (item.originalSummary || item.summary) : item.summary;
+          const displaySummary = String(showingOriginal ? (item.originalSummary || item.summary) : item.summary || '').replace(/\s*\[\s*(?:…|\.\.\.|&#8230;|&#x2026;|&hellip;)\s*\]\s*$/gi, '').trim();
           const isTitleLtr = showingOriginal || isMostlyEnglishText(displayTitle);
           const isSummaryLtr = showingOriginal || isMostlyEnglishText(displaySummary);
           const needsTranslation = !_titleHasFa && (/[A-Za-z]/.test(String(item.title || '')) || /انگلیسی/.test(String(item.tag || '')));
@@ -13668,13 +13772,116 @@ function normalizePersianGlossaryTerms(rawText) {
           return;
         }
 
-        _feedRenderedCount = Math.min(Math.max(_feedRenderedCount, FEED_PAGE_SIZE), list.length);
-        const initialSlice = list.slice(0, _feedRenderedCount);
-        feedContainer.innerHTML = initialSlice.map(renderFeedCardHtml).join('');
+        if (window.__mfHeroCarouselTimer) {
+          clearInterval(window.__mfHeroCarouselTimer);
+          window.__mfHeroCarouselTimer = null;
+        }
+
+        const isDesktopHero = (window.innerWidth >= 1024)
+          && !state.onlyBookmarks
+          && state.activeTab !== 'watchlist'
+          && (!state.activeFilter || state.activeFilter === 'all')
+          && !String(state.searchQuery || '').trim();
+
+        let heroHtml = '';
+        let feedListForGrid = list;
+
+        if (isDesktopHero) {
+          const HERO_SECTIONS = [
+            { key: 'crypto', label: 'اخبار کریپتو' },
+            { key: 'analysts', label: 'تحلیل' },
+            { key: 'fundamental', label: 'فاندامنتال' },
+            { key: 'ai', label: 'Tech & AI' }
+          ];
+          const allReady = (Array.isArray(state.items) ? state.items : []).filter(it => {
+            if (!it) return false;
+            if (typeof isCardUntranslatedEnglish === 'function' && isCardUntranslatedEnglish(it)) return false;
+            return true;
+          });
+          const slides = [];
+          for (const sec of HERO_SECTIONS) {
+            const catMatches = allReady
+              .filter(it => String(it.category || '').toLowerCase() === sec.key)
+              .sort((a, b) => {
+                const am = Number(a.pubMs) || (a.publishedAt ? (Date.parse(String(a.publishedAt)) || 0) : 0);
+                const bm = Number(b.pubMs) || (b.publishedAt ? (Date.parse(String(b.publishedAt)) || 0) : 0);
+                return bm - am;
+              });
+            if (catMatches.length > 0) {
+              slides.push({ key: sec.key, label: sec.label, item: catMatches[0] });
+            }
+          }
+          if (slides.length >= 2) {
+            const activeTabKey = String(state.activeTab || 'crypto').toLowerCase();
+            let activeSlideIdx = slides.findIndex(s => s.key === activeTabKey);
+            if (activeSlideIdx < 0) activeSlideIdx = 0;
+            const currentTabHeroId = slides[activeSlideIdx] && slides[activeSlideIdx].item ? String(slides[activeSlideIdx].item.id) : '';
+            if (currentTabHeroId) {
+              feedListForGrid = list.filter(it => String(it && it.id) !== currentTabHeroId);
+            }
+            const slidesHtml = slides.map((s, idx) => `
+              <div class="mf-hero-slide${idx === activeSlideIdx ? ' is-active' : ''}" data-hero-idx="${idx}" data-hero-section="${escapeHtml(s.key)}">
+                <span class="mf-hero-section-badge" dir="${s.key === 'ai' ? 'ltr' : 'rtl'}">${escapeHtml(s.label)}</span>
+                ${renderFeedCardHtml(s.item)}
+              </div>
+            `).join('');
+            const dotsHtml = slides.map((s, idx) => `
+              <button type="button" class="mf-hero-dot${idx === activeSlideIdx ? ' is-active' : ''}" data-hero-dot="${idx}" aria-label="${escapeHtml(s.label)}" title="${escapeHtml(s.label)}"></button>
+            `).join('');
+            heroHtml = `<div id="desktopHeroCarousel" class="mf-hero-carousel" data-hero-active="${activeSlideIdx}">${slidesHtml}<div class="mf-hero-dots" role="tablist" aria-label="بخش‌های برتر">${dotsHtml}</div></div>`;
+          }
+        }
+
+        _feedRenderedCount = Math.min(Math.max(_feedRenderedCount, FEED_PAGE_SIZE), feedListForGrid.length);
+        const initialSlice = feedListForGrid.slice(0, _feedRenderedCount);
+        feedContainer.innerHTML = heroHtml + initialSlice.map(renderFeedCardHtml).join('');
         bindCardMediaErrors(feedContainer);
         observeCardsForGlass(feedContainer);
         hydrateTweetEmbeds(feedContainer);
-        updateFeedSentinel(list.length);
+        updateFeedSentinel(feedListForGrid.length);
+
+        const carouselEl = document.getElementById('desktopHeroCarousel');
+        if (carouselEl) {
+          const slideEls = Array.from(carouselEl.querySelectorAll('.mf-hero-slide'));
+          const dotEls = Array.from(carouselEl.querySelectorAll('.mf-hero-dot'));
+          let curIdx = Number(carouselEl.getAttribute('data-hero-active') || 0);
+          let hovered = false;
+
+          const showSlide = (nextIdx) => {
+            if (!slideEls.length) return;
+            curIdx = ((nextIdx % slideEls.length) + slideEls.length) % slideEls.length;
+            carouselEl.setAttribute('data-hero-active', String(curIdx));
+            slideEls.forEach((el, i) => el.classList.toggle('is-active', i === curIdx));
+            dotEls.forEach((el, i) => el.classList.toggle('is-active', i === curIdx));
+          };
+
+          const startHeroTimer = () => {
+            if (window.__mfHeroCarouselTimer) {
+              clearInterval(window.__mfHeroCarouselTimer);
+              window.__mfHeroCarouselTimer = null;
+            }
+            if (slideEls.length >= 2) {
+              window.__mfHeroCarouselTimer = setInterval(() => {
+                if (!document.body.contains(carouselEl)) {
+                  clearInterval(window.__mfHeroCarouselTimer);
+                  window.__mfHeroCarouselTimer = null;
+                  return;
+                }
+                if (!hovered && !document.hidden) showSlide(curIdx + 1);
+              }, 13000);
+            }
+          };
+
+          dotEls.forEach((dot, i) => {
+            dot.addEventListener('click', () => {
+              showSlide(i);
+              startHeroTimer();
+            });
+          });
+          carouselEl.addEventListener('mouseenter', () => { hovered = true; });
+          carouselEl.addEventListener('mouseleave', () => { hovered = false; });
+          startHeroTimer();
+        }
       }
 
       function renderSheetUI() {
@@ -18861,7 +19068,7 @@ ${JSON.stringify(compactPayload)}`;
             btn.dataset.rssCat = cat;
             btn.dataset.rssLabel = label;
             const favHtml = dom
-              ? `<img decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />`
+              ? `<img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />`
               : '';
             const _isLocalPill = _serverRssLoaded && !_serverRssUrlsSet.has(canonicalRssKey(cs.url));
             btn.title = _isLocalPill ? `${label} (فقط لوکال — با سرور همگام نشده)` : label;
@@ -19449,7 +19656,7 @@ ${JSON.stringify(compactPayload)}`;
         const bg = colors[h % colors.length];
         const badgeHtml = `<span class="${dom ? 'hidden ' : ''}inline-flex items-center justify-center w-3.5 h-3.5 rounded-[4px] text-[7.5px] font-extrabold text-white shrink-0 leading-none" style="background:${bg};" aria-hidden="true">${escapeHtml(initials)}</span>`;
         if (!dom) return badgeHtml;
-        return `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=32" alt="" loading="lazy" class="w-3.5 h-3.5 rounded-[4px] object-contain shrink-0 bg-white/90 p-[1px]" data-img-fallback="hide-show-next" />${badgeHtml}`;
+        return `<img referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=32" alt="" loading="lazy" class="w-3.5 h-3.5 rounded-[4px] object-contain shrink-0 bg-white/90 p-[1px]" data-img-fallback="hide-show-next" />${badgeHtml}`;
       }
 
       const _managedAccOpen = { tg: false, x: false };
@@ -24277,7 +24484,7 @@ ${JSON.stringify(compactPayload)}`;
                 <h3 class="text-[13px] font-bold leading-snug line-clamp-2 flex-1">${bidi(title)}</h3>
                 ${sentBadge}
               </div>
-              ${summary ? `<p class="text-[11.5px] sp-muted-text leading-relaxed mt-1.5 line-clamp-2">${bidi(summary)}</p>` : ''}
+              ${summary ? `<p class="text-[11.5px] sp-muted-text leading-relaxed mt-1.5">${bidi(String(summary).replace(/\s*\[\s*(?:…|\.\.\.|&#8230;|&#x2026;|&hellip;)\s*\]\s*$/gi, "").trim())}</p>` : ''}
               <div class="text-[10px] sp-muted-text mt-2 flex items-center justify-between gap-2">
                 <span>${esc(timeStr || 'هم‌اکنون')}</span>
                 ${(st && st.bookmarks && st.bookmarks.has(it.id)) ? '<span class="text-amber-500 font-bold">ذخیره‌شده</span>' : ''}
@@ -25409,7 +25616,7 @@ ${JSON.stringify(compactPayload)}`;
               art.className = 'glass-card rounded-[24px] p-4 sm:p-5 mf-new-card-in cursor-pointer';
               art.setAttribute('data-card-id', String(it.id));
               const titleText = String((it.titleFa && it.titleFa.trim()) || it.title || '').trim();
-              const sumText = String((it.summaryFa && it.summaryFa.trim()) || it.summary || '').trim();
+              const sumText = String((it.summaryFa && it.summaryFa.trim()) || it.summary || '').replace(/\s*\[\s*(?:…|\.\.\.|&#8230;|&#x2026;|&hellip;)\s*\]\s*$/gi, '').trim();
               const srcText = String(it.source || 'myFeed').trim();
               const timeText = String(it.time || 'تازه منتشرشده').trim();
               art.innerHTML = '';
@@ -25428,7 +25635,7 @@ ${JSON.stringify(compactPayload)}`;
               h2.textContent = titleText;
               const sum = document.createElement('p');
               sum.setAttribute('dir', 'auto');
-              sum.className = 'news-summary text-[12.5px] leading-relaxed opacity-85 line-clamp-2';
+              sum.className = 'news-summary text-[12.5px] leading-relaxed opacity-85';
               sum.textContent = sumText;
               art.appendChild(meta);
               art.appendChild(h2);
