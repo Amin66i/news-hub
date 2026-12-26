@@ -946,21 +946,49 @@
     @media (min-width: 640px) {
       #briefingMarketTickersStrip {
         display: block;
-        overflow: visible;
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
       }
       .briefing-ticker-track {
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         align-items: center;
-        gap: 6px;
+        gap: 0;
+        width: max-content;
+        will-change: transform;
+        animation: briefingTickerMarquee var(--ticker-marquee-dur, 28s) linear infinite;
+      }
+      .briefing-ticker-group {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 8px;
+        padding-right: 8px;
+        flex-shrink: 0;
+      }
+      .briefing-ticker-dup {
+        display: flex;
+      }
+      #briefingMarketTickersStrip:hover .briefing-ticker-track,
+      #briefingMarketTickersStrip:focus-within .briefing-ticker-track {
+        animation-play-state: paused;
+      }
+    }
+    @media (min-width: 640px) and (prefers-reduced-motion: reduce) {
+      #briefingMarketTickersStrip {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      .briefing-ticker-track {
         animation: none;
         transform: none;
       }
-      .briefing-ticker-group {
-        display: contents;
-      }
       .briefing-ticker-dup {
-        display: none !important;
+        display: none;
       }
     }
     .briefing-ticker-chip {
@@ -7164,13 +7192,19 @@
         height: 100% !important;
         object-fit: cover !important;
       }
-      /* Desktop v43 Fix #6: Ensure collapsed failed media wraps never reserve space */
-      .desktop-v4-feed-col #feedContainer .card-media-wrap.hidden {
+      /* Desktop v43/v45: Ensure collapsed failed media wraps never reserve space */
+      .card-media-wrap.hidden,
+      .card-media-wrap[data-media-failed="1"],
+      .desktop-v4-feed-col #feedContainer .card-media-wrap.hidden,
+      .desktop-v4-feed-col #feedContainer .card-media-wrap[data-media-failed="1"] {
         display: none !important;
         width: 0 !important;
         height: 0 !important;
         margin: 0 !important;
         padding: 0 !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        pointer-events: none !important;
       }
       /* Desktop v43 Fix #10: Full-width symmetrical source bar on imageless / collapsed-media cards */
       .desktop-v4-feed-col > #feedContainer > article:not(:has(> .card-media-wrap)) > .mf-source-bar,
@@ -7483,20 +7517,20 @@
       background: rgba(14, 165, 233, 0.10);
     }
 
-    /* === v44 Fix #5: ETF Flows modal fits inside ONE desktop screen (zero scroll) === */
+    /* === v45 Fix #2: ETF Flows modal symmetrically enlarged on desktop (zero clipping, zero scroll) === */
     @media (min-width: 1024px) {
       #mpModalSheet.is-etf-tall {
         left: 50% !important;
         right: auto !important;
         bottom: 50% !important;
-        width: min(760px, calc(100vw - 48px)) !important;
-        max-width: 760px !important;
+        width: min(1040px, calc(100vw - 48px)) !important;
+        max-width: min(1040px, calc(100vw - 48px)) !important;
         min-height: 0 !important;
         max-height: calc(100dvh - 32px) !important;
         margin: 0 !important;
         border-radius: 26px !important;
         border-bottom: 1px solid rgba(255, 248, 238, 0.12) !important;
-        padding-bottom: 10px !important;
+        padding-bottom: 12px !important;
         transform: translate(-50%, calc(50% + 22px)) scale(0.985) !important;
         transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease !important;
         opacity: 0;
@@ -7508,65 +7542,82 @@
         pointer-events: auto;
       }
       #mpModalSheet.is-etf-tall .mp-sheet-body {
-        padding: 4px 18px 12px !important;
+        padding: 6px 22px 14px !important;
         overflow-y: auto;
       }
       #mpModalSheet.is-etf-tall .mp-sheet-body > * + * {
-        margin-top: 8px !important;
+        margin-top: 10px !important;
       }
       #mpModalSheet.is-etf-tall .etf-top-summary-grid {
         display: grid !important;
-        grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-        gap: 8px !important;
+        grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)) !important;
+        gap: 10px !important;
       }
       #mpModalSheet.is-etf-tall .etf-top-summary-grid .mp-stat-card {
-        padding: 7px 9px !important;
-        border-radius: 13px !important;
+        padding: 8px 11px !important;
+        border-radius: 14px !important;
       }
       #mpModalSheet.is-etf-tall .etf-top-summary-grid .text-base {
-        font-size: 13.5px !important;
+        font-size: 14px !important;
         line-height: 1.25 !important;
       }
       #mpModalSheet.is-etf-tall .etf-controls-row {
-        display: grid !important;
-        grid-template-columns: auto auto auto !important;
-        gap: 8px !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
         align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
       }
       #mpModalSheet.is-etf-tall .etf-controls-row .mp-seg-track {
-        padding: 2px !important;
-        border-radius: 11px !important;
+        display: inline-flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        width: auto !important;
+        max-width: 100% !important;
+        gap: 3px !important;
+        padding: 3px !important;
+        border-radius: 12px !important;
+        overflow: visible !important;
       }
       #mpModalSheet.is-etf-tall .etf-controls-row .mp-chip-btn {
-        padding: 4px 8px !important;
-        font-size: 10px !important;
+        flex: 0 0 auto !important;
+        padding: 5px 10px !important;
+        font-size: 11px !important;
+        white-space: nowrap !important;
       }
       #mpModalSheet.is-etf-tall .mp-chart-wrap {
-        padding: 8px 12px 7px !important;
-        border-radius: 16px !important;
+        padding: 12px 16px 10px !important;
+        border-radius: 18px !important;
       }
       #mpModalSheet.is-etf-tall .mp-chart-wrap svg.etf-main-svg {
-        max-height: 235px !important;
+        max-height: clamp(270px, 42dvh, 410px) !important;
         width: 100% !important;
         height: auto !important;
       }
       #mpModalSheet.is-etf-tall .etf-bottom-stats-grid {
         display: grid !important;
         grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-        gap: 8px !important;
+        gap: 10px !important;
       }
       #mpModalSheet.is-etf-tall .etf-bottom-stats-grid .mp-stat-card {
-        padding: 7px 10px !important;
-        border-radius: 13px !important;
+        padding: 8px 12px !important;
+        border-radius: 14px !important;
       }
       #mpModalSheet.is-etf-tall .etf-bottom-stats-grid .etf-pos-neg-row {
         grid-column: 1 / -1 !important;
-        padding: 7px 12px !important;
+        padding: 8px 14px !important;
       }
       /* Keep #mpModalSheet header compact on desktop ETF modal */
       #mpModalSheet.is-etf-tall > div:first-child {
-        padding-top: 10px !important;
-        padding-bottom: 6px !important;
+        padding-top: 12px !important;
+        padding-bottom: 8px !important;
+      }
+    }
+    /* === v45 Fix #3: Hide «جمع‌کردن» button on desktop «نبض بازار» header === */
+    @media (min-width: 1024px) {
+      #toggleOnchainPanelBtn {
+        display: none !important;
       }
     }
     /* Unified scroll-lock indicator */
@@ -14049,6 +14100,36 @@ function normalizePersianGlossaryTerms(rawText) {
         }
       }
 
+      const PROACTIVE_PROXY_HOSTS_RE = /(^|\.)(mihanblockchain|bitcoinmagazine|gizmodo|techcrunch)\.com$/i;
+      function shouldProactiveProxyImg(rawUrl) {
+        if (!rawUrl || !/^https?:\/\//i.test(rawUrl)) return false;
+        if (/\/api\/img-proxy(\?|$)/i.test(rawUrl)) return false;
+        if (/^https?:\/\/api\.myfeed\.agency(\/|$)/i.test(rawUrl)) return false;
+        if (/\.(mp4|webm|mov|m4v|m3u8|ogv|ogg)([?#]|$)/i.test(rawUrl)) return false;
+        try {
+          const parsed = new URL(rawUrl);
+          return PROACTIVE_PROXY_HOSTS_RE.test(parsed.hostname);
+        } catch (_e) {
+          return false;
+        }
+      }
+      function resolveCardImgUrl(rawUrl) {
+        const _proxyBase = (typeof WORKER_BASE !== 'undefined' && WORKER_BASE)
+          ? WORKER_BASE
+          : (window.WORKER_BASE || 'https://api.myfeed.agency');
+        if (!rawUrl) return { src: '', proxied: false };
+        if (shouldProactiveProxyImg(rawUrl)) {
+          return {
+            src: `${_proxyBase}/api/img-proxy?url=${encodeURIComponent(rawUrl)}`,
+            proxied: true
+          };
+        }
+        return {
+          src: rawUrl,
+          proxied: /\/api\/img-proxy(\?|$)/i.test(rawUrl)
+        };
+      }
+
       function bindCardMediaErrors(scopeEl) {
         if (!scopeEl) return;
         const _proxyBase = (typeof WORKER_BASE !== 'undefined' && WORKER_BASE)
@@ -14058,8 +14139,9 @@ function normalizePersianGlossaryTerms(rawText) {
           if (!img) return;
           const origSrc = img.getAttribute('src') || img.currentSrc || '';
           const isVid = /\.(mp4|webm|mov|m4v|m3u8|ogv|ogg)([?#]|$)/i.test(origSrc);
+          const alreadyProxied = img.dataset.proxied === '1' || /\/api\/img-proxy(\?|$)/i.test(origSrc);
           const canProxy = !isVid
-            && img.dataset.proxied !== '1'
+            && !alreadyProxied
             && /^https?:\/\//i.test(origSrc)
             && !/^https?:\/\/api\.myfeed\.agency(\/|$)/i.test(origSrc);
           if (canProxy) {
@@ -14072,7 +14154,10 @@ function normalizePersianGlossaryTerms(rawText) {
             const wrap = img.closest('.card-media-wrap');
             if (wrap) {
               wrap.classList.add('hidden');
+              wrap.setAttribute('data-media-failed', '1');
+              wrap.setAttribute('aria-hidden', 'true');
               wrap.style.setProperty('display', 'none', 'important');
+              wrap.innerHTML = '';
             }
           } else {
             img.style.display = 'none';
@@ -14083,6 +14168,19 @@ function normalizePersianGlossaryTerms(rawText) {
           if (!img.hasAttribute('referrerpolicy')) img.setAttribute('referrerpolicy', 'no-referrer');
           const onErr = () => tryProxyOrHide(img, true);
           img.addEventListener('error', onErr);
+          img.addEventListener('load', () => {
+            if (img.naturalWidth === 0) onErr();
+          });
+          if (img.complete && img.naturalWidth === 0) onErr();
+        });
+        scopeEl.querySelectorAll('.tg-gallery-item img:not([data-err-bound="1"])').forEach(img => {
+          img.setAttribute('data-err-bound', '1');
+          if (!img.hasAttribute('referrerpolicy')) img.setAttribute('referrerpolicy', 'no-referrer');
+          const onErr = () => tryProxyOrHide(img, false);
+          img.addEventListener('error', onErr);
+          img.addEventListener('load', () => {
+            if (img.naturalWidth === 0) onErr();
+          });
           if (img.complete && img.naturalWidth === 0) onErr();
         });
         scopeEl.querySelectorAll('.ar-body img:not([data-err-bound="1"])').forEach(img => {
@@ -14090,6 +14188,9 @@ function normalizePersianGlossaryTerms(rawText) {
           if (!img.hasAttribute('referrerpolicy')) img.setAttribute('referrerpolicy', 'no-referrer');
           const onErr = () => tryProxyOrHide(img, false);
           img.addEventListener('error', onErr);
+          img.addEventListener('load', () => {
+            if (img.naturalWidth === 0) onErr();
+          });
           if (img.complete && img.naturalWidth === 0) onErr();
         });
       }
@@ -14223,22 +14324,27 @@ function normalizePersianGlossaryTerms(rawText) {
                 const uniqImgs = [...new Set(rawImgs)];
                 if (uniqImgs.length >= 2) {
                   const showImgs = uniqImgs.slice(0, 4);
+                  const resolvedList = uniqImgs.map(u => resolveCardImgUrl(u).src);
                   const extraCount = uniqImgs.length - showImgs.length;
                   const gridCls = showImgs.length === 2 ? 'tg-gallery-2' : (showImgs.length === 3 ? 'tg-gallery-3' : 'tg-gallery-4');
-                  const encodedList = escapeHtml(JSON.stringify(uniqImgs));
-                  return `<div class="tg-gallery ${gridCls}" data-tg-gallery="${encodedList}">${showImgs.map((u, i) => `
+                  const encodedList = escapeHtml(JSON.stringify(resolvedList));
+                  return `<div class="tg-gallery ${gridCls}" data-tg-gallery="${encodedList}">${showImgs.map((u, i) => {
+                    const rImg = resolveCardImgUrl(u);
+                    return `
                     <button type="button" class="tg-gallery-item ios-press" data-tg-open-idx="${i}" aria-label="مشاهده تصویر ${i + 1}">
-                      <img decoding="async" src="${escapeHtml(u)}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" />
+                      <img decoding="async" src="${escapeHtml(rImg.src)}"${rImg.proxied ? ' data-proxied="1"' : ''} alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" />
                       ${extraCount > 0 && i === showImgs.length - 1 ? `<span class="tg-gallery-more">+${extraCount}</span>` : ''}
-                    </button>`).join('')}</div>`;
+                    </button>`;
+                  }).join('')}</div>`;
                 }
                 const singleImg = uniqImgs[0] || sanitizeImageUrl(item.image);
                 if (!singleImg) return '';
-                const encodedOne = escapeHtml(JSON.stringify([singleImg]));
+                const resolvedSingle = resolveCardImgUrl(singleImg);
+                const encodedOne = escapeHtml(JSON.stringify([resolvedSingle.src]));
                 return `
                   <div class="card-media-wrap mt-3 aspect-[16/9] w-full rounded-2xl overflow-hidden border border-white/15 bg-slate-200/40 dark:bg-slate-800/40 shadow-sm">
                     <button type="button" class="block w-full h-full p-0 border-0 bg-transparent cursor-zoom-in" data-tg-gallery="${encodedOne}" data-tg-open-idx="0" aria-label="بزرگ‌نمایی تصویر">
-                      <img decoding="async" src="${escapeHtml(singleImg)}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" class="card-media-img w-full h-full object-cover block" />
+                      <img decoding="async" src="${escapeHtml(resolvedSingle.src)}"${resolvedSingle.proxied ? ' data-proxied="1"' : ''} alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" class="card-media-img w-full h-full object-cover block" />
                     </button>
                   </div>`;
               })()}
@@ -14612,7 +14718,7 @@ function normalizePersianGlossaryTerms(rawText) {
             const slidesHtml = slides.map((s, idx) => `
               <div class="mf-hero-slide${idx === activeSlideIdx ? ' is-active' : ''}" data-hero-idx="${idx}" data-hero-section="${escapeHtml(s.key)}">
                 <span class="mf-hero-section-badge" dir="${s.key === 'ai' ? 'ltr' : 'rtl'}">${escapeHtml(s.label)}</span>
-                ${renderFeedCardHtml(s.item)}
+                ${renderFeedCardHtml(s.item).replace(/loading="lazy"(\s+referrerpolicy="no-referrer"\s+class="card-media-img)/, 'loading="eager" fetchpriority="high"$1')}
               </div>
             `).join('');
             const dotsHtml = slides.map((s, idx) => `
@@ -14642,6 +14748,14 @@ function normalizePersianGlossaryTerms(rawText) {
             curIdx = ((nextIdx % slideEls.length) + slideEls.length) % slideEls.length;
             carouselEl.setAttribute('data-hero-active', String(curIdx));
             slideEls.forEach((el, i) => el.classList.toggle('is-active', i === curIdx));
+            if (slideEls[curIdx]) {
+              bindCardMediaErrors(slideEls[curIdx]);
+              slideEls[curIdx].querySelectorAll('.card-media-img').forEach(img => {
+                if (img.complete && img.naturalWidth === 0) {
+                  img.dispatchEvent(new Event('error'));
+                }
+              });
+            }
             dotEls.forEach((el, i) => {
               if (i === curIdx) {
                 el.classList.remove('is-active');
@@ -15373,6 +15487,9 @@ function normalizePersianGlossaryTerms(rawText) {
       window.syncOnchainMetricsPlacement = syncOnchainMetricsPlacement;
 
       function renderOnchainMetrics() {
+        if (typeof window !== 'undefined' && window.innerWidth >= 1024 && !state.onchainExpanded) {
+          state.onchainExpanded = true;
+        }
         if (!onchainMetricsSection) return;
         const isDesktopV4 = (typeof window !== 'undefined') && window.innerWidth >= 1024;
         syncOnchainMetricsPlacement(isDesktopV4);
@@ -24602,9 +24719,23 @@ ${JSON.stringify(compactPayload)}`;
         </div>`;
       return;
     }
-    const assets = etfCache.availableAssets || ['btc', 'eth'];
-    const colors = { btc: '#f7931a', eth: '#3b82f6', sol: '#a855f7', hyp: '#10b981', zec: '#eab308', xrp: '#06b6d4' };
-    const tickers = { btc: 'BTC', eth: 'ETH', sol: 'SOL', hyp: 'HYPE', zec: 'ZEC', xrp: 'XRP' };
+    const _baseAssets = Array.isArray(etfCache.availableAssets) && etfCache.availableAssets.length
+      ? etfCache.availableAssets.map(a => String(a || '').toLowerCase()).filter(Boolean)
+      : ['btc', 'eth'];
+    const _skipKeys = new Set(['date', 'total', 'ts', 'timestamp', 'updatedat', 'id']);
+    const _rowKeys = [];
+    if (Array.isArray(etfCache.rows)) {
+      etfCache.rows.forEach(r => {
+        if (!r || typeof r !== 'object') return;
+        Object.keys(r).forEach(k => {
+          const lk = String(k).toLowerCase();
+          if (!_skipKeys.has(lk) && Number.isFinite(Number(r[k])) && !_rowKeys.includes(lk)) _rowKeys.push(lk);
+        });
+      });
+    }
+    const assets = [...new Set([..._baseAssets, ..._rowKeys])];
+    const colors = { btc: '#f7931a', eth: '#3b82f6', sol: '#a855f7', hyp: '#10b981', zec: '#eab308', near: '#00c08b', xrp: '#06b6d4', doge: '#d97706', ltc: '#64748b', avax: '#ef4444', sui: '#38bdf8' };
+    const tickers = { btc: 'BTC', eth: 'ETH', sol: 'SOL', hyp: 'HYPE', zec: 'ZEC', near: 'NEAR', xrp: 'XRP', doge: 'DOGE', ltc: 'LTC', avax: 'AVAX', sui: 'SUI' };
     const allRows = etfCache.rows;
     let latest = etfCache.latestSummary || allRows[allRows.length - 1];
     if (!etfCache.latestSummary) {
@@ -24649,7 +24780,9 @@ ${JSON.stringify(compactPayload)}`;
     const maxNeg = rawMin * 1.08;
     const span = (maxPos - maxNeg) || 1;
 
-    const w = 384, h = 222;
+    const isDesktopEtf = typeof window !== 'undefined' && window.innerWidth >= 1024;
+    const w = isDesktopEtf ? 680 : 384;
+    const h = isDesktopEtf ? 248 : 222;
     const padL = 62;
     const padR = showCum ? 54 : 24;
     const padT = 14, padB = 34;
@@ -26745,10 +26878,53 @@ ${JSON.stringify(compactPayload)}`;
       return { text: `${sign}${n.toFixed(1)}%`, cls };
     }
 
+    let _dynamicKeys = [];
+
+    function inferTickerKind(id, obj) {
+      const lk = String(id || '').toLowerCase();
+      if (/10y|2y|30y|yield|tnx|us\d+y/.test(lk)) return 'yield';
+      if (/eur|gbp|jpy|chf|cad|aud|nzd|usd\/|\/usd|fx/.test(lk)) return 'fx';
+      if (/dxy|dx-y|vix/.test(lk)) return 'idx2';
+      if (/sp500|spx|nasdaq|ndx|ixic|dji|dow|nikkei|ftse|dax|rut/.test(lk)) return 'idx0';
+      if (obj && Number.isFinite(Number(obj.price ?? obj.last ?? obj.value ?? obj.usd ?? obj.close))) {
+        const v = Number(obj.price ?? obj.last ?? obj.value ?? obj.usd ?? obj.close);
+        if (v > 0 && v < 20) return 'usd2';
+      }
+      return 'usd';
+    }
+
+    function prettifyTickerLabel(rawKey, obj) {
+      if (obj && typeof obj.label === 'string' && obj.label.trim()) return obj.label.trim();
+      const s = String(rawKey || '').trim();
+      const map = {
+        spx: 'S&P 500', sp500: 'S&P 500', ndx: 'Nasdaq', nasdaq: 'Nasdaq', ixic: 'Nasdaq',
+        dji: 'Dow', dow: 'Dow', wti: 'WTI', brent: 'Brent', ng: 'NatGas', natgas: 'NatGas',
+        copper: 'Copper', hg: 'Copper', silver: 'Silver', xag: 'Silver', gold: 'Gold', xau: 'Gold',
+        eurusd: 'EUR/USD', usdjpy: 'USD/JPY', gbpusd: 'GBP/USD', us10y: 'US10Y', us2y: 'US2Y', vix: 'VIX'
+      };
+      const lk = s.toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (map[lk]) return map[lk];
+      return s.toUpperCase();
+    }
+
+    function getAllActiveKeys() {
+      return [...TARGET_KEYS, ..._dynamicKeys];
+    }
+
+    function fmtTickerPrice(tk, val) {
+      const n = Number(val);
+      if (!Number.isFinite(n) || n <= 0) return '—';
+      if (tk.kind === 'fx') {
+        if (n >= 50) return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return n.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+      }
+      return fmtPrice(tk, val);
+    }
+
     function renderChipsInner() {
-      return TARGET_KEYS.map(tk => {
+      return getAllActiveKeys().map(tk => {
         const row = _tickerState[tk.id] || {};
-        const pText = fmtPrice(tk, row.price);
+        const pText = fmtTickerPrice(tk, row.price);
         const ch = fmtChange(tk, row);
         const chHtml = ch.text
           ? `<span class="briefing-ticker-chg ${ch.cls}" dir="ltr">${ch.text}</span>`
@@ -26758,8 +26934,10 @@ ${JSON.stringify(compactPayload)}`;
     }
 
     function renderMarqueeTrackInner() {
+      const keys = getAllActiveKeys();
       const chips = renderChipsInner();
-      return `<div class="briefing-ticker-track"><div class="briefing-ticker-group">${chips}</div><div class="briefing-ticker-group briefing-ticker-dup" aria-hidden="true">${chips}</div></div>`;
+      const durSec = Math.max(24, Math.round(keys.length * 3.1));
+      return `<div class="briefing-ticker-track" style="--ticker-marquee-dur:${durSec}s;"><div class="briefing-ticker-group">${chips}</div><div class="briefing-ticker-group briefing-ticker-dup" aria-hidden="true">${chips}</div></div>`;
     }
 
     function renderBriefingMarketTickersHtml() {
@@ -26792,9 +26970,11 @@ ${JSON.stringify(compactPayload)}`;
         });
       }
 
+      const matchedEntryKeys = new Set();
       TARGET_KEYS.forEach(tk => {
         const hit = entries.find(([k]) => tk.aliases.includes(k));
         if (!hit) return;
+        matchedEntryKeys.add(hit[0]);
         const obj = hit[1];
         const rawP = obj.price ?? obj.last ?? obj.value ?? obj.usd ?? obj.close;
         const rawC = obj.change24h ?? obj.changePct ?? obj.change_24h ?? obj.percentChange ?? obj.change;
@@ -26811,6 +26991,33 @@ ${JSON.stringify(compactPayload)}`;
           foundAny = true;
         }
       });
+      // Dynamically append any additional tickers returned by /api/market-tickers
+      const newDyn = [];
+      entries.forEach(([k, obj]) => {
+        if (matchedEntryKeys.has(k) || !obj || typeof obj !== 'object') return;
+        const rawP = obj.price ?? obj.last ?? obj.value ?? obj.usd ?? obj.close;
+        const rawC = obj.change24h ?? obj.changePct ?? obj.change_24h ?? obj.percentChange ?? obj.change;
+        const rawBps = obj.changeBps ?? obj.bps;
+        const p = (rawP !== undefined && rawP !== null && rawP !== '') ? Number(rawP) : null;
+        const c = (rawC !== undefined && rawC !== null && rawC !== '') ? Number(rawC) : null;
+        const bps = (rawBps !== undefined && rawBps !== null && rawBps !== '') ? Number(rawBps) : null;
+        if (!Number.isFinite(p) || p <= 0) return;
+        const id = k.replace(/[^a-z0-9]/gi, '_').toUpperCase();
+        if (TARGET_KEYS.some(t => t.id.toUpperCase() === id) || newDyn.some(t => t.id === id)) return;
+        newDyn.push({
+          id,
+          label: prettifyTickerLabel(obj.symbol || obj.name || k, obj),
+          kind: inferTickerKind(k, obj),
+          aliases: [k]
+        });
+        _tickerState[id] = {
+          price: p,
+          change: Number.isFinite(c) ? c : null,
+          changeBps: Number.isFinite(bps) ? bps : null
+        };
+        foundAny = true;
+      });
+      if (newDyn.length || _dynamicKeys.length) _dynamicKeys = newDyn;
       return foundAny;
     }
 
