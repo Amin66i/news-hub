@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- myFeed Frontend v49 -->
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
   <script>
@@ -911,7 +912,7 @@
         gap: 0;
         width: max-content;
         will-change: transform;
-        animation: briefingTickerMarquee 22s linear infinite;
+        animation: briefingTickerMarquee var(--ticker-marquee-dur, 43s) linear infinite;
       }
       .briefing-ticker-group {
         display: flex;
@@ -7503,19 +7504,11 @@
       border-radius: 9999px;
       font-size: 11px;
       font-weight: 800;
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      background: rgba(14, 165, 233, 0.12);
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.15s ease, transform 0.15s ease;
+      transition: background 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
     }
-    .wl-add-btn:hover { background: rgba(14, 165, 233, 0.22); }
-    html[data-theme="light"] .wl-add-btn {
-      color: #0284c7;
-      border-color: rgba(2, 132, 199, 0.28);
-      background: rgba(14, 165, 233, 0.10);
-    }
+    .wl-add-btn:hover { opacity: 0.92; }
 
     /* === v45 Fix #2: ETF Flows modal symmetrically enlarged on desktop (zero clipping, zero scroll) === */
     @media (min-width: 1024px) {
@@ -9223,6 +9216,8 @@ function normalizePersianGlossaryTerms(rawText) {
         { id: 'the-graph', symbol: 'GRT', fallbackBg: 'bg-violet-600 text-white', fallbackPrice: 0.1420, fallbackChange: 5.2, fallbackSpark: [0.135,0.134,0.136,0.137,0.138,0.139,0.140,0.141,0.142] }
       ];
       const STORAGE_KEY_WATCHLIST_CUSTOM = 'persian_news_hub_watchlist_custom_v1';
+      const STORAGE_KEY_WATCHLIST_HIDDEN = 'persian_news_hub_watchlist_hidden_v1';
+      const STORAGE_KEY_WATCHLIST_SERVER = 'persian_news_hub_watchlist_server_v1';
       const WATCHLIST_CACHE_TTL_MS = 3 * 60 * 1000;
       const WL_CUSTOM_BGS = [
         'bg-sky-600 text-white',
@@ -9235,11 +9230,66 @@ function normalizePersianGlossaryTerms(rawText) {
         'bg-teal-600 text-white'
       ];
       let watchlistLoading = false;
+      let _serverWatchlistCoins = null;
+      let _serverWatchlistFetchPromise = null;
+
+      function getServerWatchlistCoins() {
+        if (Array.isArray(_serverWatchlistCoins) && _serverWatchlistCoins.length > 0) {
+          return _serverWatchlistCoins;
+        }
+        const cached = safeGetStorage(STORAGE_KEY_WATCHLIST_SERVER, null);
+        if (Array.isArray(cached) && cached.length > 0) {
+          const clean = [];
+          const seen = new Set();
+          for (const item of cached) {
+            if (!item || typeof item !== 'object') continue;
+            const id = String(item.id || '').trim().toLowerCase();
+            const symbol = String(item.symbol || '').trim().toUpperCase();
+            const name = String(item.name || symbol || id).trim();
+            if (!id || !symbol || seen.has(symbol)) continue;
+            seen.add(symbol);
+            clean.push({ id, symbol, name });
+          }
+          if (clean.length > 0) {
+            _serverWatchlistCoins = clean;
+            return clean;
+          }
+        }
+        return WATCHLIST_COINS.map(c => ({ id: c.id, symbol: c.symbol, name: c.name || c.symbol }));
+      }
+
+      function saveServerWatchlistCoins(list) {
+        if (!Array.isArray(list) || list.length === 0) return;
+        const clean = [];
+        const seen = new Set();
+        for (const item of list) {
+          if (!item || typeof item !== 'object') continue;
+          const id = String(item.id || '').trim().toLowerCase();
+          const symbol = String(item.symbol || '').trim().toUpperCase();
+          const name = String(item.name || symbol || id).trim();
+          if (!id || !symbol || seen.has(symbol)) continue;
+          seen.add(symbol);
+          clean.push({ id, symbol, name });
+        }
+        if (clean.length === 0) return;
+        _serverWatchlistCoins = clean;
+        safeSetStorage(STORAGE_KEY_WATCHLIST_SERVER, clean);
+      }
+
+      function getLocalHiddenWatchlistSymbols() {
+        const raw = safeGetStorage(STORAGE_KEY_WATCHLIST_HIDDEN, []);
+        if (!Array.isArray(raw)) return new Set();
+        return new Set(raw.map(s => String(s || '').trim().toUpperCase()).filter(Boolean));
+      }
+
+      function saveLocalHiddenWatchlistSymbols(setOrArr) {
+        const arr = Array.from(setOrArr || []).map(s => String(s || '').trim().toUpperCase()).filter(Boolean);
+        safeSetStorage(STORAGE_KEY_WATCHLIST_HIDDEN, arr);
+      }
 
       function getCustomWatchlistCoins() {
         const raw = safeGetStorage(STORAGE_KEY_WATCHLIST_CUSTOM, []);
         if (!Array.isArray(raw)) return [];
-        const baseIds = new Set(WATCHLIST_COINS.map(c => c.id));
         const seen = new Set();
         const out = [];
         for (const item of raw) {
@@ -9247,8 +9297,8 @@ function normalizePersianGlossaryTerms(rawText) {
           const id = String(item.id || '').trim().toLowerCase();
           const symbol = String(item.symbol || '').trim().toUpperCase();
           const name = String(item.name || symbol || id).trim();
-          if (!id || !symbol || baseIds.has(id) || seen.has(id)) continue;
-          seen.add(id);
+          if (!id || !symbol || seen.has(symbol)) continue;
+          seen.add(symbol);
           out.push({ id, symbol, name });
         }
         return out;
@@ -9259,53 +9309,281 @@ function normalizePersianGlossaryTerms(rawText) {
       }
 
       function getMergedWatchlistCoins() {
-        const custom = getCustomWatchlistCoins();
-        const base = WATCHLIST_COINS.map(c => Object.assign({}, c, { isCustom: false, name: c.name || c.symbol }));
-        const extra = custom.map((c, idx) => ({
-          id: c.id,
-          symbol: c.symbol,
-          name: c.name || c.symbol,
-          isCustom: true,
-          fallbackBg: WL_CUSTOM_BGS[idx % WL_CUSTOM_BGS.length],
-          fallbackPrice: NaN,
-          fallbackChange: 0,
-          fallbackSpark: [1, 1]
-        }));
-        return base.concat(extra);
+        const builtinById = new Map(WATCHLIST_COINS.map(c => [c.id, c]));
+        const serverList = getServerWatchlistCoins();
+        const localHidden = getLocalHiddenWatchlistSymbols();
+        const localCoins = getCustomWatchlistCoins();
+        const seenSymbols = new Set();
+        const merged = [];
+        let colorIdx = 0;
+
+        for (const c of serverList) {
+          const sym = String(c.symbol || '').trim().toUpperCase();
+          if (!sym || localHidden.has(sym) || seenSymbols.has(sym)) continue;
+          seenSymbols.add(sym);
+          const builtin = builtinById.get(c.id);
+          if (builtin) {
+            merged.push(Object.assign({}, builtin, {
+              isCustom: false,
+              isServer: true,
+              name: c.name || builtin.name || builtin.symbol
+            }));
+          } else {
+            merged.push({
+              id: c.id,
+              symbol: sym,
+              name: c.name || sym,
+              isCustom: false,
+              isServer: true,
+              fallbackBg: WL_CUSTOM_BGS[(colorIdx++) % WL_CUSTOM_BGS.length],
+              fallbackPrice: NaN,
+              fallbackChange: 0,
+              fallbackSpark: [1, 1]
+            });
+          }
+        }
+
+        for (const c of localCoins) {
+          const sym = String(c.symbol || '').trim().toUpperCase();
+          if (!sym || seenSymbols.has(sym)) continue;
+          seenSymbols.add(sym);
+          const builtin = builtinById.get(c.id);
+          merged.push(builtin
+            ? Object.assign({}, builtin, { isCustom: true, isServer: false, name: c.name || builtin.name || sym })
+            : {
+                id: c.id,
+                symbol: sym,
+                name: c.name || sym,
+                isCustom: true,
+                isServer: false,
+                fallbackBg: WL_CUSTOM_BGS[(colorIdx++) % WL_CUSTOM_BGS.length],
+                fallbackPrice: NaN,
+                fallbackChange: 0,
+                fallbackSpark: [1, 1]
+              });
+        }
+
+        return merged;
       }
 
-      function addCustomWatchlistCoin(coin) {
+      async function fetchServerWatchlist(force) {
+        if (_serverWatchlistFetchPromise && !force) return _serverWatchlistFetchPromise;
+        const wCfg = (typeof getMyFeedWorkerConfig === 'function')
+          ? getMyFeedWorkerConfig()
+          : { url: 'https://api.myfeed.agency', token: '' };
+        const baseUrl = String(wCfg && wCfg.url || 'https://api.myfeed.agency').replace(/\/+$/, '');
+        _serverWatchlistFetchPromise = (async () => {
+          try {
+            const res = await fetch(`${baseUrl}/api/watchlist`, { method: 'GET', cache: 'no-store' });
+            if (!res.ok) return null;
+            const data = await res.json().catch(() => null);
+            if (!data || !data.ok || !Array.isArray(data.coins) || data.coins.length === 0) return null;
+            saveServerWatchlistCoins(data.coins);
+            const host = document.getElementById('cryptoWatchlistSection');
+            if (host) host.dataset.wlSig = '';
+            renderCryptoWatchlist();
+            return data.coins;
+          } catch (_err) {
+            return null;
+          } finally {
+            _serverWatchlistFetchPromise = null;
+          }
+        })();
+        return _serverWatchlistFetchPromise;
+      }
+
+      function isWatchlistAdmin() {
+        try {
+          const wCfg = (typeof getMyFeedWorkerConfig === 'function') ? getMyFeedWorkerConfig() : { token: '' };
+          return Boolean(String(wCfg && wCfg.token || '').trim());
+        } catch (_err) {
+          return false;
+        }
+      }
+
+      function askWatchlistScopeChoice(opts) {
+        return new Promise(resolve => {
+          const old = document.getElementById('wlScopeChoiceOverlay');
+          if (old) old.remove();
+          const overlay = document.createElement('div');
+          overlay.id = 'wlScopeChoiceOverlay';
+          overlay.setAttribute('role', 'dialog');
+          overlay.setAttribute('aria-modal', 'true');
+          overlay.style.cssText = 'position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,0.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);';
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          const cardBg = isDark ? 'rgba(15,23,42,0.95)' : 'rgba(255,255,255,0.97)';
+          const cardText = isDark ? '#f1f5f9' : '#0f172a';
+          const cardBorder = isDark ? 'rgba(148,163,184,0.22)' : 'rgba(15,23,42,0.12)';
+          const btnSubBg = isDark ? 'rgba(51,65,85,0.75)' : 'rgba(241,245,249,0.95)';
+          const btnPrimaryBg = opts.danger ? '#dc2626' : '#0284c7';
+          overlay.innerHTML = `
+            <div dir="rtl" style="width:100%;max-width:340px;background:${cardBg};color:${cardText};border:1px solid ${cardBorder};border-radius:18px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,0.28);font-family:inherit;">
+              <div style="font-size:14px;font-weight:800;margin-bottom:6px;">${escapeHtml(opts.title || 'انتخاب محدوده')}</div>
+              <div style="font-size:12px;opacity:0.78;margin-bottom:14px;line-height:1.6;">${escapeHtml(opts.message || '')}</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <button type="button" data-wl-scope="server" style="width:100%;padding:10px 12px;border-radius:12px;border:none;background:${btnPrimaryBg};color:#fff;font-size:12px;font-weight:700;cursor:pointer;">${escapeHtml(opts.serverLabel || 'روی سرور (برای همه)')}</button>
+                <button type="button" data-wl-scope="local" style="width:100%;padding:10px 12px;border-radius:12px;border:1px solid ${cardBorder};background:${btnSubBg};color:${cardText};font-size:12px;font-weight:700;cursor:pointer;">${escapeHtml(opts.localLabel || 'لوکال (فقط برای خودم)')}</button>
+                <button type="button" data-wl-scope="cancel" style="width:100%;padding:8px 12px;border-radius:12px;border:none;background:transparent;color:${cardText};opacity:0.65;font-size:11px;font-weight:600;cursor:pointer;">انصراف</button>
+              </div>
+            </div>
+          `;
+          const finish = val => {
+            overlay.remove();
+            resolve(val);
+          };
+          overlay.addEventListener('click', e => {
+            if (e.target === overlay) finish('cancel');
+          });
+          overlay.querySelectorAll('[data-wl-scope]').forEach(btn => {
+            btn.addEventListener('click', () => finish(btn.getAttribute('data-wl-scope') || 'cancel'));
+          });
+          document.body.appendChild(overlay);
+        });
+      }
+
+      async function addCustomWatchlistCoin(coin) {
         if (!coin || !coin.id || !coin.symbol) return false;
         const id = String(coin.id).trim().toLowerCase();
         const symbol = String(coin.symbol).trim().toUpperCase();
         const name = String(coin.name || symbol).trim();
-        const allIds = new Set(getMergedWatchlistCoins().map(c => c.id));
-        if (allIds.has(id)) {
+        const alreadyVisible = getMergedWatchlistCoins().some(c => c.id === id || c.symbol === symbol);
+        if (alreadyVisible) {
           showToast('این ارز در واچ‌لیست موجود است', 'info');
           return false;
         }
-        const cur = getCustomWatchlistCoins();
-        cur.push({ id, symbol, name });
-        saveCustomWatchlistCoins(cur);
+
+        let scope = 'local';
+        if (isWatchlistAdmin()) {
+          scope = await askWatchlistScopeChoice({
+            title: `افزودن ${symbol}`,
+            message: 'این ارز روی سرور (برای همه کاربران) اضافه شود یا فقط لوکال (برای خودتان)؟',
+            serverLabel: 'روی سرور (برای همه)',
+            localLabel: 'لوکال (فقط برای خودم)',
+            danger: false
+          });
+          if (scope === 'cancel') return false;
+        }
+
+        if (scope === 'server') {
+          const wCfg = getMyFeedWorkerConfig();
+          const baseUrl = String(wCfg.url || 'https://api.myfeed.agency').replace(/\/+$/, '');
+          try {
+            const res = await fetch(`${baseUrl}/api/watchlist`, {
+              method: 'POST',
+              headers: buildWorkerHeaders(wCfg.token),
+              body: JSON.stringify({ id, symbol, name })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.ok) {
+              showToast(data.error || 'خطا در افزودن ارز روی سرور', 'error');
+              return false;
+            }
+            if (Array.isArray(data.coins)) saveServerWatchlistCoins(data.coins);
+            const hidden = getLocalHiddenWatchlistSymbols();
+            if (hidden.has(symbol)) {
+              hidden.delete(symbol);
+              saveLocalHiddenWatchlistSymbols(hidden);
+            }
+            const localNext = getCustomWatchlistCoins().filter(c => c.symbol !== symbol && c.id !== id);
+            saveCustomWatchlistCoins(localNext);
+            const host = document.getElementById('cryptoWatchlistSection');
+            if (host) host.dataset.wlSig = '';
+            renderCryptoWatchlist();
+            fetchCryptoWatchlist(true, false);
+            showToast(`${symbol} روی سرور برای همه اضافه شد`, 'success');
+            return true;
+          } catch (_err) {
+            showToast('خطای ارتباط با سرور در افزودن ارز', 'error');
+            return false;
+          }
+        }
+
+        const hidden = getLocalHiddenWatchlistSymbols();
+        const isServerCoin = getServerWatchlistCoins().some(c => c.symbol === symbol || c.id === id);
+        if (isServerCoin && hidden.has(symbol)) {
+          hidden.delete(symbol);
+          saveLocalHiddenWatchlistSymbols(hidden);
+        } else {
+          const cur = getCustomWatchlistCoins();
+          cur.push({ id, symbol, name });
+          saveCustomWatchlistCoins(cur);
+        }
         const host = document.getElementById('cryptoWatchlistSection');
         if (host) host.dataset.wlSig = '';
         renderCryptoWatchlist();
         fetchCryptoWatchlist(true, false);
-        showToast(`${symbol} به واچ‌لیست اضافه شد`, 'success');
+        showToast(`${symbol} به صورت لوکال اضافه شد`, 'success');
         return true;
       }
 
-      function removeCustomWatchlistCoin(coinId) {
+      async function removeCustomWatchlistCoin(coinId) {
         const id = String(coinId || '').trim().toLowerCase();
         if (!id) return;
-        const cur = getCustomWatchlistCoins();
-        const next = cur.filter(c => c.id !== id);
-        if (next.length === cur.length) return;
-        saveCustomWatchlistCoins(next);
+        const target = getMergedWatchlistCoins().find(c => c.id === id);
+        const symbol = target ? String(target.symbol || '').trim().toUpperCase() : '';
+        const isServer = Boolean(target && target.isServer);
+
+        if (!isServer) {
+          const cur = getCustomWatchlistCoins();
+          const next = cur.filter(c => c.id !== id);
+          if (next.length === cur.length) return;
+          saveCustomWatchlistCoins(next);
+          const host = document.getElementById('cryptoWatchlistSection');
+          if (host) host.dataset.wlSig = '';
+          renderCryptoWatchlist();
+          showToast('ارز لوکال از واچ‌لیست حذف شد', 'info');
+          return;
+        }
+
+        let scope = 'local';
+        if (isWatchlistAdmin()) {
+          scope = await askWatchlistScopeChoice({
+            title: `حذف ${symbol || id}`,
+            message: 'این ارز از سرور (برای همه کاربران) حذف شود یا فقط برای خودتان مخفی شود؟',
+            serverLabel: 'حذف از سرور (برای همه)',
+            localLabel: 'مخفی‌سازی لوکال (فقط خودم)',
+            danger: true
+          });
+          if (scope === 'cancel') return;
+        }
+
+        if (scope === 'server') {
+          const wCfg = getMyFeedWorkerConfig();
+          const baseUrl = String(wCfg.url || 'https://api.myfeed.agency').replace(/\/+$/, '');
+          try {
+            const res = await fetch(`${baseUrl}/api/watchlist`, {
+              method: 'DELETE',
+              headers: buildWorkerHeaders(wCfg.token),
+              body: JSON.stringify({ id, symbol })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.ok) {
+              showToast(data.error || 'خطا در حذف ارز از سرور', 'error');
+              return;
+            }
+            if (Array.isArray(data.coins)) saveServerWatchlistCoins(data.coins);
+            const hidden = getLocalHiddenWatchlistSymbols();
+            if (symbol && hidden.has(symbol)) {
+              hidden.delete(symbol);
+              saveLocalHiddenWatchlistSymbols(hidden);
+            }
+            const host = document.getElementById('cryptoWatchlistSection');
+            if (host) host.dataset.wlSig = '';
+            renderCryptoWatchlist();
+            showToast(`${symbol || id} از سرور برای همه حذف شد`, 'info');
+          } catch (_err) {
+            showToast('خطای ارتباط با سرور در حذف ارز', 'error');
+          }
+          return;
+        }
+
+        const hidden = getLocalHiddenWatchlistSymbols();
+        if (symbol) hidden.add(symbol);
+        saveLocalHiddenWatchlistSymbols(hidden);
         const host = document.getElementById('cryptoWatchlistSection');
         if (host) host.dataset.wlSig = '';
         renderCryptoWatchlist();
-        showToast('ارز از واچ‌لیست حذف شد', 'info');
+        showToast(`${symbol || id} فقط برای شما مخفی شد`, 'info');
       }
 
       let _wlAddCoinSearchTimer = null;
@@ -9402,8 +9680,8 @@ function normalizePersianGlossaryTerms(rawText) {
                 `;
               }).join('');
               listEl.querySelectorAll('[data-wl-add-id]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                  const ok = addCustomWatchlistCoin({
+                btn.addEventListener('click', async () => {
+                  const ok = await addCustomWatchlistCoin({
                     id: btn.getAttribute('data-wl-add-id'),
                     symbol: btn.getAttribute('data-wl-add-sym'),
                     name: btn.getAttribute('data-wl-add-name')
@@ -10881,9 +11159,7 @@ function normalizePersianGlossaryTerms(rawText) {
                 const capFallback = `https://assets.coincap.io/assets/icons/${capSym}@2x.png`;
                 const primaryImg = c.image || capFallback;
                 const iconHtml = `<img decoding="async" src="${escapeHtml(primaryImg)}" alt="${escapeHtml(c.symbol)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-contain rounded-full" data-fb="${escapeHtml(capFallback)}" data-img-fallback="try-fb" /><span class="hidden w-full h-full ${c.fallbackBg} flex items-center justify-center rounded-full">${escapeHtml(fallbackLetter)}</span>`;
-                const removeBtnHtml = c.isCustom
-                  ? `<button type="button" class="wl-custom-remove-btn" data-wl-remove="${escapeHtml(c.id)}" title="حذف ${escapeHtml(c.symbol)}" aria-label="حذف ${escapeHtml(c.symbol)}">×</button>`
-                  : '';
+                const removeBtnHtml = `<button type="button" class="wl-custom-remove-btn" data-wl-remove="${escapeHtml(c.id)}" title="حذف ${escapeHtml(c.symbol)}" aria-label="حذف ${escapeHtml(c.symbol)}">×</button>`;
                 return `
                   <div class="watchlist-card ios-press flex items-center justify-between gap-1.5" role="button" tabindex="0" data-wl-id="${escapeHtml(c.id)}" dir="ltr" lang="en">
                     ${removeBtnHtml}
@@ -11116,8 +11392,8 @@ function normalizePersianGlossaryTerms(rawText) {
                 <p class="text-[10px] opacity-65 mt-0.5 truncate">${escapeHtml(subText)}</p>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                ${isMine ? `<button type="button" id="addWatchlistCoinBtn" class="wl-add-btn ios-press" aria-label="افزودن ارز" title="افزودن ارز به واچ‌لیست"><span>+</span><span>افزودن ارز</span></button>` : ''}
-                <button type="button" id="refreshWatchlistBtn" ${isSpinning ? 'disabled' : ''} aria-label="بروزرسانی" title="بروزرسانی" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-sky-400 shrink-0 active:scale-95">
+                ${isMine ? `<button type="button" id="addWatchlistCoinBtn" class="wl-add-btn glass-refresh-btn ios-press text-sky-300" aria-label="افزودن ارز" title="افزودن ارز به واچ‌لیست"><span>+</span><span>افزودن ارز</span></button>` : ''}
+                <button type="button" id="refreshWatchlistBtn" ${isSpinning ? 'disabled' : ''} aria-label="بروزرسانی" title="بروزرسانی" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-sky-300 shrink-0 active:scale-95">
                   <svg class="w-3.5 h-3.5 ${isSpinning ? 'animate-spin' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                   </svg>
@@ -11262,6 +11538,7 @@ function normalizePersianGlossaryTerms(rawText) {
       }
 
       async function fetchCryptoWatchlist(force = false, notify = false) {
+        fetchServerWatchlist(force);
         if (watchlistLoading) return false;
         const cached = safeGetStorage(STORAGE_KEY_WATCHLIST, null);
         if (!force && cached && cached.fetchedAt && (Date.now() - cached.fetchedAt) < WATCHLIST_CACHE_TTL_MS && Array.isArray(cached.coins) && cached.coins.length > 0) {
@@ -14100,7 +14377,7 @@ function normalizePersianGlossaryTerms(rawText) {
         }
       }
 
-      const PROACTIVE_PROXY_HOSTS_RE = /(^|\.)(mihanblockchain|bitcoinmagazine|techcrunch)\.com$/i;
+      const PROACTIVE_PROXY_HOSTS_RE = /(^|\.)(mihanblockchain|bitcoinmagazine|techcrunch|chainalysis)\.com$/i;
       function shouldProactiveProxyImg(rawUrl) {
         if (!rawUrl || !/^https?:\/\//i.test(rawUrl)) return false;
         if (/\/api\/img-proxy(\?|$)/i.test(rawUrl)) return false;
