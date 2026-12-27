@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- myFeed Frontend v52 -->
+<!-- myFeed Frontend v53 -->
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
   <script>
@@ -10405,14 +10405,17 @@ function normalizePersianGlossaryTerms(rawText) {
             }
           };
 
-          // Primary parallel race (independent 3500ms timeouts): CoinGecko + data-api.binance.vision
-          const primaryTasks = [
-            () => withProviderTimeout(sig => fetchWlFromCoinGecko(coinId, tf, mode, sig), 3500)
-          ];
-          if (spotSym) {
-            primaryTasks.push(() => withProviderTimeout(sig => fetchWlFromBinance(spotSym, tf, sig), 3500));
-          }
-          res = await raceProviders(primaryTasks);
+          // Primary parallel fetch (independent 3500ms timeouts): Binance-preferred, CoinGecko immediate fallback
+          const cgTask = withProviderTimeout(sig => fetchWlFromCoinGecko(coinId, tf, mode, sig), 3500)
+            .then(acceptIfMatched)
+            .catch(() => null);
+          const binTask = spotSym
+            ? withProviderTimeout(sig => fetchWlFromBinance(spotSym, tf, sig), 3500)
+                .then(acceptIfMatched)
+                .catch(() => null)
+            : Promise.resolve(null);
+          const [binRes, cgRes] = await Promise.all([binTask, cgTask]);
+          res = binRes || cgRes || null;
 
           // Secondary parallel fallback (independent 3500ms timeouts): ONLY if both primary sources fail
           if (!res && spotSym && reqId === wlChartState.activeReqId && !ctrl.signal.aborted) {
@@ -11746,8 +11749,10 @@ function normalizePersianGlossaryTerms(rawText) {
 
           let binOk = false;
           let cgOk = false;
+          const binFilledIds = new Set();
 
-          // Fire Binance (6s) and CoinGecko (7s) simultaneously for fast progressive paint
+          // Fire Binance (6s) and CoinGecko (7s) simultaneously for fast progressive paint.
+          // Strict priority: Binance > CoinGecko > DexScreener (per coin via binFilledIds).
           const binPromise = (binSyms.length > 0)
             ? fetchWithTimeout(`https://data-api.binance.vision/api/v3/ticker/24hr?symbols=${encodeURIComponent(JSON.stringify(binSyms))}`, 6000)
                 .then(res => (res && res.ok) ? res.json() : null)
@@ -11765,6 +11770,7 @@ function normalizePersianGlossaryTerms(rawText) {
                       if (Number.isFinite(Number(tick.priceChangePercent))) {
                         entry.price_change_percentage_24h = Number(tick.priceChangePercent);
                       }
+                      binFilledIds.add(meta.id);
                       binOk = true;
                     }
                   });
@@ -11786,8 +11792,7 @@ function normalizePersianGlossaryTerms(rawText) {
                 if (row.sparkline_in_7d && Array.isArray(row.sparkline_in_7d.price) && row.sparkline_in_7d.price.length > 0) {
                   entry.sparkline_in_7d = { price: row.sparkline_in_7d.price.slice(-48) };
                 }
-                const hasBinancePrice = binOk && !FORCE_COINGECKO_IDS.has(row.id) && Number.isFinite(Number(entry.current_price)) && Number(entry.current_price) > 0;
-                if (!hasBinancePrice && Number.isFinite(Number(row.current_price)) && Number(row.current_price) > 0) {
+                if (!binFilledIds.has(row.id) && Number.isFinite(Number(row.current_price)) && Number(row.current_price) > 0) {
                   entry.current_price = Number(row.current_price);
                   if (Number.isFinite(Number(row.price_change_percentage_24h))) {
                     entry.price_change_percentage_24h = Number(row.price_change_percentage_24h);
