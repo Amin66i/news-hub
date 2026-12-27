@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- myFeed Frontend v54 -->
+<!-- myFeed Frontend v56 -->
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
   <script>
@@ -910,17 +910,30 @@
       display: none;
     }
     .briefing-ticker-track {
-      display: flex;
+      display: inline-flex;
+      flex-direction: row;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      width: auto;
+      flex-wrap: nowrap;
+      gap: 0;
+      width: max-content;
+      min-width: max-content;
+      flex-shrink: 0;
+      direction: ltr;
     }
     .briefing-ticker-group {
-      display: contents;
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 8px;
+      padding-right: 8px;
+      width: max-content;
+      min-width: max-content;
+      flex: 0 0 auto;
+      direction: ltr;
     }
     .briefing-ticker-dup {
-      display: none;
+      display: inline-flex;
     }
     @media (max-width: 639.98px) {
       #briefingMarketTickersStrip {
@@ -1023,7 +1036,9 @@
       line-height: 1.2;
       font-weight: 700;
       white-space: nowrap;
-      flex-shrink: 0;
+      flex: 0 0 auto;
+      width: auto;
+      min-width: max-content;
       direction: ltr;
       unicode-bidi: isolate;
       font-variant-numeric: tabular-nums;
@@ -7445,12 +7460,17 @@
       border: 1px solid rgba(148, 163, 184, 0.28);
       background: rgba(15, 23, 42, 0.55);
       color: #cbd5e1;
-      font-size: 12px;
-      line-height: 1;
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 0;
       display: none;
       align-items: center;
       justify-content: center;
-      opacity: 0.9;
+      opacity: 0.92;
       cursor: pointer;
       z-index: 4;
       transition: opacity 0.14s ease, background 0.14s ease, color 0.14s ease;
@@ -7538,8 +7558,37 @@
     }
     .wl-add-btn:hover { opacity: 0.92; }
 
-    /* === v45 Fix #2: ETF Flows modal symmetrically enlarged on desktop (zero clipping, zero scroll) === */
+    /* === v55 Fix #1: Center ALL Market Pulse modals symmetrically on desktop (zero bottom clipping) === */
     @media (min-width: 1024px) {
+      #mpModalSheet {
+        left: 50% !important;
+        right: auto !important;
+        bottom: 50% !important;
+        width: min(600px, calc(100vw - 48px)) !important;
+        max-width: min(600px, calc(100vw - 48px)) !important;
+        min-height: 0 !important;
+        max-height: calc(100dvh - 48px) !important;
+        margin: 0 !important;
+        border-radius: 26px !important;
+        border-bottom: 1px solid rgba(255, 248, 238, 0.12) !important;
+        padding-bottom: 14px !important;
+        transform: translate(-50%, calc(50% + 22px)) scale(0.985) !important;
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease !important;
+        opacity: 0;
+        pointer-events: none;
+      }
+      #mpModalSheet.is-open {
+        transform: translate(-50%, 50%) scale(1) !important;
+        opacity: 1;
+        pointer-events: auto;
+      }
+      html[data-theme="light"] #mpModalSheet {
+        border-bottom: 1px solid rgba(30, 29, 27, 0.08) !important;
+      }
+      #mpModalSheet .mp-sheet-body {
+        overflow-y: auto;
+      }
+      /* === v45 Fix #2: ETF Flows modal symmetrically enlarged on desktop === */
       #mpModalSheet.is-etf-tall {
         left: 50% !important;
         right: auto !important;
@@ -11334,7 +11383,7 @@ function normalizePersianGlossaryTerms(rawText) {
                    </button>
                  </div>`
               : ''}
-            <p class="text-[10px] text-slate-400 text-center pt-0.5">منبع قیمت زنده و نمودار ۲۴ ساعته: <span class="ltr-inline" lang="en">Binance / CoinGecko API</span></p>
+            <p class="text-[10px] text-slate-400 text-center mt-3.5 pt-2.5">منبع قیمت زنده و نمودار ۲۴ ساعته: <span class="ltr-inline" lang="en">Binance / OKX / CoinGecko</span></p>
           `;
         } else if (isRadar) {
           const savedChips = rxSavedTokens.map(tk => {
@@ -24481,7 +24530,11 @@ ${JSON.stringify(compactPayload)}`;
       const savedAt = Number(parsed.savedAt || parsed._savedAt || 0) || 0;
       const fu = normalizeFundingPayload(data);
       if (fu) data.funding = fu;
-      return { data, savedAt };
+      // Treat cache missing history series as stale so fresh Worker history is always fetched
+      const hasOiHist = data.openInterest && Array.isArray(data.openInterest.series) && data.openInterest.series.length >= 2;
+      const hasFuHist = data.funding && Array.isArray(data.funding.series) && data.funding.series.length >= 2;
+      const effectiveSavedAt = (hasOiHist && hasFuHist) ? savedAt : 0;
+      return { data, savedAt: effectiveSavedAt };
     } catch (_e) {
       return { data: null, savedAt: 0 };
     }
@@ -24695,7 +24748,7 @@ ${JSON.stringify(compactPayload)}`;
     const fuDotSvg = fuVal === null ? '' : `
       <circle cx="${fuTipX.toFixed(2)}" cy="${fuTipY.toFixed(2)}" r="7.5" fill="${fuBadgeHex}" opacity="0.22"/>
       <circle cx="${fuTipX.toFixed(2)}" cy="${fuTipY.toFixed(2)}" r="4.6" fill="${fuBadgeHex}" stroke="#FFFFFF" stroke-width="1.8"/>`;
-    const fuText = fuVal !== null ? `${fuVal > 0 ? '+' : ''}${fuVal.toFixed(2)}%` : '';
+    const fuText = fuVal !== null ? `${fuVal > 0 ? '+' : ''}${(fuVal !== 0 && Math.abs(fuVal) < 0.01 ? fuVal.toFixed(4) : fuVal.toFixed(2))}%` : '';
     const fuSrc = fu && fu.source ? String(fu.source).charAt(0).toUpperCase() + String(fu.source).slice(1) : '';
     const fuSubHtml = fuSrc
       ? `<span class="text-[9px] opacity-60 mt-1 leading-none whitespace-nowrap" dir="ltr">${fuSrc}</span>`
@@ -24731,10 +24784,13 @@ ${JSON.stringify(compactPayload)}`;
     const oiSparkColor = oiDelta !== null ? (oiDelta >= 0 ? '#059669' : '#DC2626') : '#059669';
     const oiArcSvg = buildMiniArcGauge(seriesPosFrac(oiSeriesVals, 0.55), oiSparkColor);
     const oiSparkSvg = buildMiniSparklineSvg(oiSeriesVals, oiSparkColor);
+    const oiBtcShort = oi && Number.isFinite(oi.btc) && oi.btc > 0 ? `${(oi.btc / 1000).toFixed(1)}K BTC` : '';
     const oiValHtml = oi && Number.isFinite(oi.usd)
-      ? `<div class="flex items-baseline justify-between gap-1.5 min-w-0" dir="ltr">
-          <span class="text-[14px] font-black tabular-nums leading-tight truncate">${fmtUsdShort(oi.usd)}</span>
-          ${oiDelta !== null ? `<span class="text-[9.5px] font-bold tabular-nums shrink-0 ${oiDelta >= 0 ? 'text-emerald-600' : 'text-red-600'}">${oiDelta >= 0 ? '+' : ''}${oiDelta.toFixed(1)}%</span>` : ''}
+      ? `<div class="flex items-baseline justify-between gap-1 min-w-0 w-full" dir="ltr">
+          <span class="text-[13.5px] font-black tabular-nums leading-tight truncate">${fmtUsdShort(oi.usd)}</span>
+          ${oiDelta !== null
+            ? `<span class="text-[9.5px] font-bold tabular-nums shrink-0 ${oiDelta >= 0 ? 'text-emerald-600' : 'text-red-600'}">${oiDelta >= 0 ? '+' : ''}${oiDelta.toFixed(1)}%</span>`
+            : (oiBtcShort ? `<span class="text-[9px] font-semibold tabular-nums opacity-65 shrink-0">${oiBtcShort}</span>` : '')}
          </div>`
       : (pulseAttempted ? '<span class="text-[10px] font-semibold opacity-55">در دسترس نیست</span>' : '<span class="mp-shimmer" aria-label="در حال بارگذاری"></span>');
 
@@ -24804,10 +24860,10 @@ ${JSON.stringify(compactPayload)}`;
         <div class="grid grid-cols-2 gap-1.5">
           <button type="button" class="mp-gauge-card" data-mp-open="fng">
             <span class="mp-gauge-label text-[10px] mb-0.5" dir="ltr">Fear and Greed</span>
-            <div class="relative w-full max-w-[132px]" style="aspect-ratio: 156 / 80;">
-              <svg viewBox="0 0 156 80" class="w-full h-full block" dir="ltr">
-                <path class="mp-gauge-track" d="${arcPath}" fill="none" stroke-width="9.5" stroke-linecap="round"/>
-                ${fgVal !== null ? `<path class="mp-arc-anim" d="${arcPath}" fill="none" stroke="${fgCol}" stroke-width="9.5" stroke-linecap="round" stroke-dasharray="${semiLen.toFixed(2)}" stroke-dashoffset="${fgOffset.toFixed(2)}"/>
+            <div class="relative w-full max-w-[152px]" style="aspect-ratio: 156 / 78;">
+              <svg viewBox="0 0 156 78" class="w-full h-full block" dir="ltr">
+                <path class="mp-gauge-track" d="${arcPath}" fill="none" stroke-width="10.5" stroke-linecap="round"/>
+                ${fgVal !== null ? `<path class="mp-arc-anim" d="${arcPath}" fill="none" stroke="${fgCol}" stroke-width="10.5" stroke-linecap="round" stroke-dasharray="${semiLen.toFixed(2)}" stroke-dashoffset="${fgOffset.toFixed(2)}"/>
                 <circle cx="${fgTipX.toFixed(2)}" cy="${fgTipY.toFixed(2)}" r="7.5" fill="${fgCol}" opacity="0.22"/>
                 <circle cx="${fgTipX.toFixed(2)}" cy="${fgTipY.toFixed(2)}" r="4.6" fill="${fgCol}" stroke="#FFFFFF" stroke-width="1.8"/>` : ''}
               </svg>
@@ -24823,8 +24879,8 @@ ${JSON.stringify(compactPayload)}`;
 
           <button type="button" class="mp-gauge-card" data-mp-open="funding">
             <span class="mp-gauge-label text-[10px] mb-0.5" dir="ltr">Funding Rate</span>
-            <div class="relative w-full max-w-[132px]" style="aspect-ratio: 156 / 80;">
-              <svg viewBox="0 0 156 80" class="w-full h-full block" dir="ltr">
+            <div class="relative w-full max-w-[152px]" style="aspect-ratio: 156 / 78;">
+              <svg viewBox="0 0 156 78" class="w-full h-full block" dir="ltr">
                 <defs>
                   <linearGradient id="mpFundGradLG" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stop-color="#059669"/>
@@ -24834,7 +24890,7 @@ ${JSON.stringify(compactPayload)}`;
                     <stop offset="100%" stop-color="#DC2626"/>
                   </linearGradient>
                 </defs>
-                <path d="${arcPath}" fill="none" stroke="url(#mpFundGradLG)" stroke-width="9.5" stroke-linecap="round" opacity="0.95"/>
+                <path d="${arcPath}" fill="none" stroke="url(#mpFundGradLG)" stroke-width="10.5" stroke-linecap="round" opacity="0.95"/>
                 ${fuDotSvg}
               </svg>
               <div class="absolute inset-0 flex flex-col items-center justify-end pb-0.5 pointer-events-none">
@@ -25232,7 +25288,7 @@ ${JSON.stringify(compactPayload)}`;
     const fuVal = fu ? toFiniteNum(fu.ratePct) : null;
     const hasVal = fuVal !== null;
     const col = fuVal === null ? '#64748B' : (fuVal < 0 ? '#059669' : (fuVal > 0.02 ? '#DC2626' : '#D97706'));
-    const cx = 140, cy = 132, r = 104;
+    const cx = 140, cy = 142, r = 104;
     const arcPath = `M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`;
     const tipA = fuVal === null ? Math.PI / 2 : (Math.PI / 2 - (Math.max(-0.05, Math.min(0.05, fuVal)) / 0.05) * (Math.PI / 2));
     const tipX = cx + r * Math.cos(tipA);
@@ -25244,8 +25300,8 @@ ${JSON.stringify(compactPayload)}`;
 
     body.innerHTML = `
       <div class="flex flex-col items-center pt-1">
-        <div class="relative w-full max-w-[290px]" style="aspect-ratio: 280 / 154;">
-          <svg viewBox="0 0 280 154" class="w-full h-full block" dir="ltr">
+        <div class="relative w-full max-w-[290px]" style="aspect-ratio: 280 / 168;">
+          <svg viewBox="0 0 280 168" class="w-full h-full block" dir="ltr">
             <defs>
               <linearGradient id="mpFundGradMod" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stop-color="#059669"/>
@@ -25257,7 +25313,7 @@ ${JSON.stringify(compactPayload)}`;
             </defs>
             <path d="${arcPath}" fill="none" stroke="url(#mpFundGradMod)" stroke-width="14" stroke-linecap="round"/>
             <line x1="${cx}" y1="${cy - r - 9}" x2="${cx}" y2="${cy - r + 9}" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>
-            <text x="140" y="18" font-size="9.5" text-anchor="middle" fill="currentColor" opacity="0.58">0%</text>
+            <text x="140" y="14" font-size="9.5" font-weight="600" text-anchor="middle" fill="currentColor" opacity="0.62">0%</text>
             ${fuVal !== null ? `<circle class="mp-beacon-halo" cx="${tipX.toFixed(2)}" cy="${tipY.toFixed(2)}" r="8"/>
             <circle class="mp-beacon-core" cx="${tipX.toFixed(2)}" cy="${tipY.toFixed(2)}" r="6.5"/>` : ''}
           </svg>
@@ -25380,7 +25436,10 @@ ${JSON.stringify(compactPayload)}`;
 
   function renderEtfSheet(body, titleEl, subEl) {
     titleEl.textContent = 'جریان سرمایه ETFها';
-    subEl.textContent = 'Daily Spot ETF Net Flows (Farside Investors)';
+    const _hasSoso = Boolean(etfCache && (etfCache.sosovalueConfigured || String(etfCache.source || '').includes('sosovalue')));
+    subEl.textContent = _hasSoso
+      ? 'Daily Spot ETF Net Flows (Farside / SoSoValue)'
+      : 'Daily Spot ETF Net Flows (Farside Investors)';
     if (!etfCache || !etfCache.ok || !Array.isArray(etfCache.rows) || !etfCache.rows.length) {
       body.innerHTML = `
         <div class="mp-stat-card text-center py-8 space-y-2">
@@ -25404,8 +25463,11 @@ ${JSON.stringify(compactPayload)}`;
       });
     }
     const assets = [...new Set([..._baseAssets, ..._rowKeys])];
-    const colors = { btc: '#f7931a', eth: '#3b82f6', sol: '#a855f7', hyp: '#10b981', zec: '#eab308', near: '#00c08b', xrp: '#06b6d4', doge: '#d97706', ltc: '#64748b', avax: '#ef4444', sui: '#38bdf8' };
-    const tickers = { btc: 'BTC', eth: 'ETH', sol: 'SOL', hyp: 'HYPE', zec: 'ZEC', near: 'NEAR', xrp: 'XRP', doge: 'DOGE', ltc: 'LTC', avax: 'AVAX', sui: 'SUI' };
+    const priorityOrder = ['btc', 'eth', 'sol', 'xrp', 'hyp', 'avax', 'link', 'doge', 'zec', 'near', 'bnb', 'trx', 'hbar', 'ltc', 'dot'];
+    const liveAssetSet = new Set(assets);
+    const orderedPillAssets = [...new Set([...priorityOrder, ...assets])];
+    const colors = { btc: '#f7931a', eth: '#3b82f6', sol: '#a855f7', xrp: '#06b6d4', hyp: '#10b981', avax: '#ef4444', link: '#2a5ada', doge: '#d97706', zec: '#eab308', near: '#00c08b', bnb: '#f0b90b', trx: '#ef0027', hbar: '#64748b', ltc: '#94a3b8', dot: '#e6007a', sui: '#38bdf8' };
+    const tickers = { btc: 'BTC', eth: 'ETH', sol: 'SOL', xrp: 'XRP', hyp: 'HYPE', avax: 'AVAX', link: 'LINK', doge: 'DOGE', zec: 'ZEC', near: 'NEAR', bnb: 'BNB', trx: 'TRX', hbar: 'HBAR', ltc: 'LTC', dot: 'DOT', sui: 'SUI' };
     const allRows = etfCache.rows;
     let latest = etfCache.latestSummary || allRows[allRows.length - 1];
     if (!etfCache.latestSummary) {
@@ -25630,9 +25692,23 @@ ${JSON.stringify(compactPayload)}`;
       </div>
 
       <div class="etf-controls-row space-y-1.5 lg:space-y-0">
-        <div class="mp-seg-track">
-          <button type="button" class="mp-chip-btn ${currentEtfFilter === 'all' ? 'is-active' : ''}" data-etf-filter="all">همه</button>
-          ${assets.map(a => `<button type="button" class="mp-chip-btn inline-flex items-center justify-center gap-1 ${currentEtfFilter === a ? 'is-active' : ''}" data-etf-filter="${a}" dir="ltr"><span class="w-2 h-2 rounded-full shrink-0" style="background:${colors[a] || '#64748b'}"></span>${tickers[a] || a.toUpperCase()}</button>`).join('')}
+        <div class="mp-seg-track flex-nowrap overflow-x-auto max-w-full" style="scrollbar-width:none;-webkit-overflow-scrolling:touch;">
+          <button type="button" class="mp-chip-btn shrink-0 ${currentEtfFilter === 'all' ? 'is-active' : ''}" data-etf-filter="all">همه</button>
+          ${orderedPillAssets.map(a => {
+            if (liveAssetSet.has(a)) {
+              const _st = etfCache && etfCache.assetStatus && etfCache.assetStatus[a];
+              const _srcTip = _st && _st.source ? `منبع: ${_st.source === 'sosovalue' ? 'SoSoValue' : 'Farside'}` : '';
+              return `<button type="button" class="mp-chip-btn shrink-0 inline-flex items-center justify-center gap-1 ${currentEtfFilter === a ? 'is-active' : ''}" data-etf-filter="${a}"${_srcTip ? ` title="${_srcTip}"` : ''} dir="ltr"><span class="w-2 h-2 rounded-full shrink-0" style="background:${colors[a] || '#64748b'}"></span>${tickers[a] || a.toUpperCase()}</button>`;
+            }
+            const _st = etfCache && etfCache.assetStatus && etfCache.assetStatus[a];
+            const _err = _st && _st.error ? String(_st.error) : '';
+            let _tip = 'نیازمند کلید رایگان SoSoValue API در Worker';
+            if (_err === 'not_supported' || _err === 'empty_data') _tip = 'این کوین فعلاً در SoSoValue پوشش داده نمی‌شود';
+            else if (_err === 'rate_limited') _tip = 'محدودیت نرخ موقت SoSoValue API';
+            else if (_err === 'auth_error' || _err === 'forbidden') _tip = 'خطای دسترسی کلید SoSoValue API';
+            else if (_err) _tip = 'داده این کوین موقتاً در دسترس نیست';
+            return `<button type="button" class="mp-chip-btn shrink-0 inline-flex items-center justify-center gap-1 opacity-45 cursor-not-allowed" disabled title="${_tip}" dir="ltr"><span class="w-2 h-2 rounded-full shrink-0" style="background:${colors[a] || '#64748b'}"></span>${tickers[a] || a.toUpperCase()}</button>`;
+          }).join('')}
         </div>
         <div class="mp-seg-track">
           ${rangePills.map(p => `<button type="button" class="mp-chip-btn ${currentEtfRange === p.k ? 'is-active' : ''}" data-etf-range="${p.k}">${p.lbl}</button>`).join('')}
@@ -27582,7 +27658,16 @@ ${JSON.stringify(compactPayload)}`;
     }
 
     function getAllActiveKeys() {
-      return [...TARGET_KEYS, ..._dynamicKeys];
+      const seen = new Set();
+      const out = [];
+      for (const tk of [...TARGET_KEYS, ..._dynamicKeys]) {
+        if (!tk) continue;
+        const sig = String(tk.label || tk.id || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (!sig || seen.has(sig)) continue;
+        seen.add(sig);
+        out.push(tk);
+      }
+      return out;
     }
 
     function fmtTickerPrice(tk, val) {
