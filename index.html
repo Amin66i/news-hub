@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- myFeed Frontend v49 -->
+<!-- myFeed Frontend v50 -->
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
   <script>
@@ -731,6 +731,27 @@
     }
     html[data-theme="light"] .wl-mode-seg-btn {
       color: #475569;
+    }
+    /* Smooth GPU-accelerated panel content transition across tabs (no sliding pill thumbs) */
+    @keyframes mfPanelEnter {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 6px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+    .mf-panel-enter {
+      animation: mfPanelEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: opacity, transform;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mf-panel-enter {
+        animation: none !important;
+        will-change: auto;
+      }
     }
     html[data-theme="light"] .wl-mode-seg-btn.is-active {
       background: rgba(255, 255, 255, 0.88);
@@ -9219,6 +9240,19 @@ function normalizePersianGlossaryTerms(rawText) {
       const STORAGE_KEY_WATCHLIST_HIDDEN = 'persian_news_hub_watchlist_hidden_v1';
       const STORAGE_KEY_WATCHLIST_SERVER = 'persian_news_hub_watchlist_server_v1';
       const WATCHLIST_CACHE_TTL_MS = 3 * 60 * 1000;
+      function triggerMfPanelEnter(el) {
+        if (!el || !el.classList) return;
+        try {
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        } catch (_err) {}
+        el.classList.remove('mf-panel-enter');
+        void el.offsetWidth;
+        el.classList.add('mf-panel-enter');
+      }
+      window.triggerMfPanelEnter = triggerMfPanelEnter;
+      let _mfAnimateNextWlPanel = false;
+      let _mfPrevSheetTab = null;
+      let _mfPrevAddMode = null;
       const WL_CUSTOM_BGS = [
         'bg-sky-600 text-white',
         'bg-emerald-600 text-white',
@@ -9382,6 +9416,14 @@ function normalizePersianGlossaryTerms(rawText) {
             const host = document.getElementById('cryptoWatchlistSection');
             if (host) host.dataset.wlSig = '';
             renderCryptoWatchlist();
+            const _cachedWl = safeGetStorage(STORAGE_KEY_WATCHLIST, null);
+            const _pricedIds = new Set(((_cachedWl && Array.isArray(_cachedWl.coins)) ? _cachedWl.coins : [])
+              .filter(c => c && Number.isFinite(Number(c.current_price)) && Number(c.current_price) > 0)
+              .map(c => c.id));
+            const _hasUnpricedServerCoin = data.coins.some(c => c && c.id && !_pricedIds.has(c.id));
+            if (_hasUnpricedServerCoin && !watchlistLoading && typeof fetchCryptoWatchlist === 'function') {
+              fetchCryptoWatchlist(true, false);
+            }
             return data.coins;
           } catch (_err) {
             return null;
@@ -11407,9 +11449,10 @@ function normalizePersianGlossaryTerms(rawText) {
               <button type="button" role="tab" aria-selected="${isScreener}" data-wl-subview="screener" class="wl-mode-seg-btn ${isScreener ? 'is-active' : ''}" lang="en">Screener</button>
             </div>
 
-            ${bodyHtml}
+            <div class="wl-subview-panel${_mfAnimateNextWlPanel ? ' mf-panel-enter' : ''}">${bodyHtml}</div>
           </div>
         `;
+        _mfAnimateNextWlPanel = false;
 
         // Bind 3-way segmented switch
         host.querySelectorAll('[data-wl-subview]').forEach(btn => {
@@ -11418,6 +11461,7 @@ function normalizePersianGlossaryTerms(rawText) {
             if (!next || next === mode) return;
             watchlistSubView = next;
             scrDropdownOpen = false;
+            _mfAnimateNextWlPanel = true;
             host.dataset.wlSig = '';
             renderCryptoWatchlist();
             if (next === 'screener') fetchRxScreener(false);
@@ -11537,6 +11581,47 @@ function normalizePersianGlossaryTerms(rawText) {
         });
       }
 
+      async function fetchWithTimeout(url, timeoutMs = 6000) {
+        const ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+        const tid = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+        try {
+          return await fetch(url, ctrl ? { signal: ctrl.signal } : undefined);
+        } finally {
+          if (tid) clearTimeout(tid);
+        }
+      }
+
+      async function fetchDexScreenerFallbackForSymbol(symbol) {
+        const cleanSym = String(symbol || '').trim().toUpperCase();
+        if (!cleanSym) return null;
+        try {
+          const res = await fetchWithTimeout(`https://api.dexscreener.com/latest/dex/search?q=${encodeURIComponent(cleanSym)}`, 6000);
+          if (!res || !res.ok) return null;
+          const data = await res.json().catch(() => null);
+          const pairs = Array.isArray(data && data.pairs) ? data.pairs : [];
+          let best = null;
+          let bestLiq = -1;
+          for (const p of pairs) {
+            const bSym = String(p && p.baseToken && p.baseToken.symbol || '').trim().toUpperCase();
+            const price = Number(p && p.priceUsd);
+            if (bSym !== cleanSym || !Number.isFinite(price) || price <= 0) continue;
+            const liq = Number(p && p.liquidity && p.liquidity.usd) || 0;
+            if (liq > bestLiq) {
+              bestLiq = liq;
+              best = {
+                priceUsd: price,
+                change24h: Number.isFinite(Number(p && p.priceChange && p.priceChange.h24))
+                  ? Number(p.priceChange.h24)
+                  : null
+              };
+            }
+          }
+          return best;
+        } catch (_de) {
+          return null;
+        }
+      }
+
       async function fetchCryptoWatchlist(force = false, notify = false) {
         fetchServerWatchlist(force);
         if (watchlistLoading) return false;
@@ -11550,58 +11635,132 @@ function normalizePersianGlossaryTerms(rawText) {
         try {
           const mergedCoins = getMergedWatchlistCoins();
           const ids = mergedCoins.map(c => c.id).join(',');
-          const url = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${encodeURIComponent(ids)}&sparkline=true&price_change_percentage=24h`;
-          const res = await fetch(url);
-          if (!res.ok) throw new Error('CoinGecko HTTP ' + res.status);
-          const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) {
-            const compact = data.map(row => ({
-              id: row.id,
-              image: row.image || '',
-              current_price: row.current_price,
-              price_change_percentage_24h: row.price_change_percentage_24h,
-              sparkline_in_7d: {
-                price: (row.sparkline_in_7d && Array.isArray(row.sparkline_in_7d.price))
-                  ? row.sparkline_in_7d.price.slice(-48)
-                  : []
+          const binSyms = mergedCoins
+            .filter(m => !FORCE_COINGECKO_IDS.has(m.id))
+            .map(m => `${(m.spotSymbol || WL_SPOT_SYMBOL_MAP[m.id] || m.symbol).toUpperCase()}USDT`);
+
+          const byId = new Map();
+          if (cached && Array.isArray(cached.coins)) {
+            cached.coins.forEach(c => {
+              if (c && c.id) {
+                byId.set(c.id, {
+                  id: c.id,
+                  image: c.image || '',
+                  current_price: c.current_price,
+                  price_change_percentage_24h: c.price_change_percentage_24h,
+                  sparkline_in_7d: {
+                    price: (c.sparkline_in_7d && Array.isArray(c.sparkline_in_7d.price))
+                      ? c.sparkline_in_7d.price.slice(-48)
+                      : []
+                  }
+                });
               }
-            }));
-            // Overlay live Binance 24h ticker prices/changes so cards & chart match the exact same source (Binance)
-            try {
-              const binSyms = mergedCoins
-                .filter(m => !FORCE_COINGECKO_IDS.has(m.id))
-                .map(m => `${(m.spotSymbol || WL_SPOT_SYMBOL_MAP[m.id] || m.symbol).toUpperCase()}USDT`);
-              if (binSyms.length > 0) {
-                const qs = encodeURIComponent(JSON.stringify(binSyms));
-                const bRes = await fetch(`https://data-api.binance.vision/api/v3/ticker/24hr?symbols=${qs}`);
-                if (bRes && bRes.ok) {
-                  const bRows = await bRes.json();
-                  if (Array.isArray(bRows)) {
-                    const bMap = new Map();
-                    bRows.forEach(r => { if (r && r.symbol) bMap.set(r.symbol, r); });
-                    compact.forEach(c => {
-                      if (FORCE_COINGECKO_IDS.has(c.id)) return;
-                      const meta = mergedCoins.find(m => m.id === c.id);
-                      if (!meta) return;
-                      const pair = `${(meta.spotSymbol || WL_SPOT_SYMBOL_MAP[c.id] || meta.symbol).toUpperCase()}USDT`;
-                      const tick = bMap.get(pair);
-                      if (tick && Number.isFinite(Number(tick.lastPrice)) && Number(tick.lastPrice) > 0) {
-                        c.current_price = Number(tick.lastPrice);
-                        if (Number.isFinite(Number(tick.priceChangePercent))) {
-                          c.price_change_percentage_24h = Number(tick.priceChangePercent);
-                        }
+            });
+          }
+          const ensureEntry = (id) => {
+            if (!byId.has(id)) {
+              byId.set(id, { id, image: '', current_price: NaN, price_change_percentage_24h: 0, sparkline_in_7d: { price: [] } });
+            }
+            return byId.get(id);
+          };
+          const saveAndPaint = () => {
+            const out = mergedCoins.map(m => byId.get(m.id)).filter(Boolean);
+            if (out.length > 0) {
+              safeSetStorage(STORAGE_KEY_WATCHLIST, { fetchedAt: Date.now(), coins: out });
+              const host = document.getElementById('cryptoWatchlistSection');
+              if (host) host.dataset.wlSig = '';
+              renderCryptoWatchlist();
+            }
+          };
+
+          let binOk = false;
+          let cgOk = false;
+
+          // Fire Binance (6s) and CoinGecko (7s) simultaneously for fast progressive paint
+          const binPromise = (binSyms.length > 0)
+            ? fetchWithTimeout(`https://data-api.binance.vision/api/v3/ticker/24hr?symbols=${encodeURIComponent(JSON.stringify(binSyms))}`, 6000)
+                .then(res => (res && res.ok) ? res.json() : null)
+                .then(bRows => {
+                  if (!Array.isArray(bRows) || bRows.length === 0) return false;
+                  const bMap = new Map();
+                  bRows.forEach(r => { if (r && r.symbol) bMap.set(r.symbol, r); });
+                  mergedCoins.forEach(meta => {
+                    if (FORCE_COINGECKO_IDS.has(meta.id)) return;
+                    const pair = `${(meta.spotSymbol || WL_SPOT_SYMBOL_MAP[meta.id] || meta.symbol).toUpperCase()}USDT`;
+                    const tick = bMap.get(pair);
+                    if (tick && Number.isFinite(Number(tick.lastPrice)) && Number(tick.lastPrice) > 0) {
+                      const entry = ensureEntry(meta.id);
+                      entry.current_price = Number(tick.lastPrice);
+                      if (Number.isFinite(Number(tick.priceChangePercent))) {
+                        entry.price_change_percentage_24h = Number(tick.priceChangePercent);
                       }
-                    });
+                      binOk = true;
+                    }
+                  });
+                  if (binOk) saveAndPaint();
+                  return binOk;
+                })
+                .catch(() => false)
+            : Promise.resolve(false);
+
+          const cgUrl = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${encodeURIComponent(ids)}&sparkline=true&price_change_percentage=24h`;
+          const cgPromise = fetchWithTimeout(cgUrl, 7000)
+            .then(res => (res && res.ok) ? res.json() : null)
+            .then(data => {
+              if (!Array.isArray(data) || data.length === 0) return false;
+              data.forEach(row => {
+                if (!row || !row.id) return;
+                const entry = ensureEntry(row.id);
+                if (row.image) entry.image = row.image;
+                if (row.sparkline_in_7d && Array.isArray(row.sparkline_in_7d.price) && row.sparkline_in_7d.price.length > 0) {
+                  entry.sparkline_in_7d = { price: row.sparkline_in_7d.price.slice(-48) };
+                }
+                const hasBinancePrice = binOk && !FORCE_COINGECKO_IDS.has(row.id) && Number.isFinite(Number(entry.current_price)) && Number(entry.current_price) > 0;
+                if (!hasBinancePrice && Number.isFinite(Number(row.current_price)) && Number(row.current_price) > 0) {
+                  entry.current_price = Number(row.current_price);
+                  if (Number.isFinite(Number(row.price_change_percentage_24h))) {
+                    entry.price_change_percentage_24h = Number(row.price_change_percentage_24h);
                   }
                 }
+              });
+              cgOk = true;
+              saveAndPaint();
+              return true;
+            })
+            .catch(() => false);
+
+          await Promise.allSettled([binPromise, cgPromise]);
+
+          // DEX fallback ONLY for coins still missing a valid price after Binance + CoinGecko
+          const missingCoins = mergedCoins.filter(m => {
+            const entry = byId.get(m.id);
+            return !entry || !Number.isFinite(Number(entry.current_price)) || Number(entry.current_price) <= 0;
+          });
+          let dexOk = false;
+          if (missingCoins.length > 0) {
+            const dexResults = await Promise.allSettled(
+              missingCoins.map(m => fetchDexScreenerFallbackForSymbol(m.symbol).then(res => ({ id: m.id, res })))
+            );
+            dexResults.forEach(r => {
+              if (r.status === 'fulfilled' && r.value && r.value.res) {
+                const entry = ensureEntry(r.value.id);
+                entry.current_price = r.value.res.priceUsd;
+                if (r.value.res.change24h !== null) {
+                  entry.price_change_percentage_24h = r.value.res.change24h;
+                }
+                dexOk = true;
               }
-            } catch (_be) {}
-            safeSetStorage(STORAGE_KEY_WATCHLIST, { fetchedAt: Date.now(), coins: compact });
+            });
+            if (dexOk) saveAndPaint();
+          }
+
+          if (binOk || cgOk || dexOk) {
             if (notify) showToast('قیمت‌های واچ‌لیست بروزرسانی شد', 'success');
             return true;
           }
-        } catch (e) {
-          if (notify) showToast('محدودیت موقت CoinGecko؛ نمایش آخرین قیمت کش‌شده', 'info');
+          if (notify) showToast('محدودیت موقت دریافت قیمت؛ نمایش آخرین قیمت کش‌شده', 'info');
+        } catch (_e) {
+          if (notify) showToast('محدودیت موقت دریافت قیمت؛ نمایش آخرین قیمت کش‌شده', 'info');
         } finally {
           watchlistLoading = false;
           renderCryptoWatchlist();
@@ -15088,13 +15247,20 @@ function normalizePersianGlossaryTerms(rawText) {
             active ? 'mf-seg-active font-extrabold' : 'font-bold'
           );
         });
+        const _sheetTabChanged = _mfPrevSheetTab !== null && _mfPrevSheetTab !== state.sheetTab;
+        _mfPrevSheetTab = state.sheetTab;
         sheetTabAdd.classList.toggle('hidden', state.sheetTab !== 'add');
         sheetTabRss.classList.toggle('hidden', state.sheetTab !== 'rss');
         if (sheetTabPwa) sheetTabPwa.classList.add('hidden');
+        if (_sheetTabChanged) {
+          triggerMfPanelEnter(state.sheetTab === 'add' ? sheetTabAdd : sheetTabRss);
+        }
 
         const isManual = state.addMode === 'manual';
         const isJson = state.addMode === 'json';
         const isBriefing = state.addMode === 'briefing';
+        const _addModeChanged = _mfPrevAddMode !== null && _mfPrevAddMode !== state.addMode;
+        _mfPrevAddMode = state.addMode;
         modeManualBtn.className = 'mf-mode-pill ios-press py-2 px-1.5 rounded-xl text-[11px] font-bold transition-all' + (isManual ? ' mf-mode-active' : '');
         modeJsonBtn.className = 'mf-mode-pill ios-press py-2 px-1.5 rounded-xl text-[11px] font-bold transition-all' + (isJson ? ' mf-mode-active' : '');
         if (modeBriefingBtn) {
@@ -15103,6 +15269,9 @@ function normalizePersianGlossaryTerms(rawText) {
         manualAddForm.classList.toggle('hidden', !isManual);
         jsonPastePanel.classList.toggle('hidden', !isJson);
         if (briefingAddPanel) briefingAddPanel.classList.toggle('hidden', !isBriefing);
+        if (_addModeChanged) {
+          triggerMfPanelEnter(isManual ? manualAddForm : (isJson ? jsonPastePanel : briefingAddPanel));
+        }
       }
 
       const ONCHAIN_GLOSSARY = {
@@ -15523,6 +15692,7 @@ function normalizePersianGlossaryTerms(rawText) {
             });
             if (encSearchInput && encSearchInput.value) encSearchInput.value = '';
             renderEncyclopediaGrid();
+            if (typeof triggerMfPanelEnter === 'function') triggerMfPanelEnter(document.getElementById('encGrid') || glossarySheetBody);
             if (glossarySheetBody) glossarySheetBody.scrollTop = 0;
           });
         });
@@ -16127,6 +16297,11 @@ function normalizePersianGlossaryTerms(rawText) {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }
           renderAll();
+          if (state.activeTab === 'watchlist') {
+            triggerMfPanelEnter(document.getElementById('cryptoWatchlistSection'));
+          } else {
+            triggerMfPanelEnter(document.getElementById('feedContainer'));
+          }
 
           if (state.activeTab === 'watchlist') {
             fetchCryptoWatchlist(false);
@@ -21093,6 +21268,9 @@ ${JSON.stringify(compactPayload)}`;
         if (_tabListBtn) { _tabListBtn.classList.toggle('is-active', _managedTab === 'list'); _tabListBtn.setAttribute('aria-selected', String(_managedTab === 'list')); }
         if (_paneAdd) _paneAdd.classList.toggle('hidden', _managedTab !== 'add');
         if (_paneList) _paneList.classList.toggle('hidden', _managedTab !== 'list');
+        if (typeof triggerMfPanelEnter === 'function') {
+          triggerMfPanelEnter(_managedTab === 'add' ? _paneAdd : _paneList);
+        }
         if (_managedTab === 'list') {
           clearPendingDelete();
           renderManagedSourcesList();
@@ -25383,6 +25561,7 @@ ${JSON.stringify(compactPayload)}`;
     if (fngRngBtn) {
       currentFngRange = Number(fngRngBtn.getAttribute('data-fng-range')) || 90;
       renderSheet('fng');
+      if (typeof window.triggerMfPanelEnter === 'function') window.triggerMfPanelEnter(document.querySelector('#mpModalSheet .mp-chart-wrap'));
       return;
     }
     const etfBtn = e.target.closest && e.target.closest('[data-etf-filter]');
@@ -25390,6 +25569,7 @@ ${JSON.stringify(compactPayload)}`;
       currentEtfFilter = etfBtn.getAttribute('data-etf-filter') || 'all';
       currentEtfSelectedIdx = -1;
       renderSheet('etf');
+      if (typeof window.triggerMfPanelEnter === 'function') window.triggerMfPanelEnter(document.querySelector('#mpModalSheet .mp-chart-wrap'));
       return;
     }
     const etfRngBtn = e.target.closest && e.target.closest('[data-etf-range]');
@@ -25397,12 +25577,14 @@ ${JSON.stringify(compactPayload)}`;
       currentEtfRange = etfRngBtn.getAttribute('data-etf-range') || '30';
       currentEtfSelectedIdx = -1;
       renderSheet('etf');
+      if (typeof window.triggerMfPanelEnter === 'function') window.triggerMfPanelEnter(document.querySelector('#mpModalSheet .mp-chart-wrap'));
       return;
     }
     const etfOvBtn = e.target.closest && e.target.closest('[data-etf-overlay]');
     if (etfOvBtn) {
       currentEtfOverlay = etfOvBtn.getAttribute('data-etf-overlay') || 'ma7';
       renderSheet('etf');
+      if (typeof window.triggerMfPanelEnter === 'function') window.triggerMfPanelEnter(document.querySelector('#mpModalSheet .mp-chart-wrap'));
       return;
     }
     const etfBar = e.target.closest && e.target.closest('[data-etf-bar]');
