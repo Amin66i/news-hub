@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- myFeed Frontend v51 -->
+<!-- myFeed Frontend v52 -->
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
   <script>
@@ -12647,30 +12647,40 @@ function normalizePersianGlossaryTerms(rawText) {
         }, { passive: true });
       }
 
-      const MAX_STORED_FEED_ITEMS = 260;
+      const MAX_STORED_FEED_ITEMS = 500;
+      const STORAGE_ANALYSTS_FLOOR = 30;
       function _trimFeedItemsForStorage(items, nonBookmarkCap) {
         if (!Array.isArray(items)) return [];
         const bmSet = (state && state.bookmarks instanceof Set) ? state.bookmarks : new Set();
         const saved = [];
+        const analysts = [];
         const others = [];
         for (let i = 0; i < items.length; i++) {
           const it = items[i];
           if (!it || typeof it !== 'object') continue;
-          if (bmSet.has(it.id)) saved.push(it);
-          else others.push(it);
+          if (bmSet.has(it.id)) {
+            saved.push(it);
+          } else if (String(it.category || '').toLowerCase() === 'analysts' || String(it.targetTab || '').toLowerCase() === 'analysts' || (typeof isOnchainItem === 'function' && isOnchainItem(it))) {
+            analysts.push(it);
+          } else {
+            others.push(it);
+          }
         }
+        analysts.sort((a, b) => getItemSortTimestamp(b, 0) - getItemSortTimestamp(a, 0));
         others.sort((a, b) => getItemSortTimestamp(b, 0) - getItemSortTimestamp(a, 0));
-        return [...saved, ...others.slice(0, nonBookmarkCap)];
+        const reservedAnalysts = analysts.slice(0, Math.min(STORAGE_ANALYSTS_FLOOR, nonBookmarkCap));
+        const overflowAnalysts = analysts.slice(reservedAnalysts.length);
+        const remainingCap = Math.max(0, nonBookmarkCap - reservedAnalysts.length);
+        const pool = [...overflowAnalysts, ...others];
+        pool.sort((a, b) => getItemSortTimestamp(b, 0) - getItemSortTimestamp(a, 0));
+        return [...saved, ...reservedAnalysts, ...pool.slice(0, remainingCap)];
       }
 
       function persistItems() {
-        const tiers = [MAX_STORED_FEED_ITEMS, 180, 120, 80];
+        const tiers = [MAX_STORED_FEED_ITEMS, 260, 180, 120, 80];
         for (let i = 0; i < tiers.length; i++) {
           const trimmed = _trimFeedItemsForStorage(state.items, tiers[i]);
           if (safeSetStorage(STORAGE_KEY_ITEMS, trimmed)) {
-            if (i === 0 && state.items.length > trimmed.length) {
-              state.items = trimmed;
-            }
             return true;
           }
         }
@@ -24564,8 +24574,8 @@ ${JSON.stringify(compactPayload)}`;
     // Tile 2: Funding Rate (smooth gradient arc crimson -> neutral slate -> emerald + glowing ringed dot)
     const fu = pulseCache && pulseCache.funding;
     const fuVal = fu ? toFiniteNum(fu.ratePct) : null;
-    const fuCol = fuVal === null ? '#64748B' : (fuVal < -0.005 ? '#DC2626' : (fuVal > 0.015 ? '#059669' : '#059669'));
-    const fuBadgeHex = fuVal === null ? '#64748B' : (fuVal < -0.005 ? '#DC2626' : (fuVal > 0.02 ? '#D97706' : '#059669'));
+    const fuCol = fuVal === null ? '#64748B' : (fuVal < 0 ? '#059669' : (fuVal > 0.02 ? '#DC2626' : '#D97706'));
+    const fuBadgeHex = fuCol;
     const fuPillTone = pillBgForHex(fuBadgeHex);
     const fuStatus = fuVal === null
       ? (pulseAttempted ? 'در دسترس نیست' : 'در حال دریافت')
@@ -24709,9 +24719,11 @@ ${JSON.stringify(compactPayload)}`;
               <svg viewBox="0 0 156 80" class="w-full h-full block" dir="ltr">
                 <defs>
                   <linearGradient id="mpFundGradLG" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#DC2626"/>
-                    <stop offset="50%" stop-color="#94A3B8"/>
-                    <stop offset="100%" stop-color="#059669"/>
+                    <stop offset="0%" stop-color="#059669"/>
+                    <stop offset="46%" stop-color="#94A3B8"/>
+                    <stop offset="54%" stop-color="#94A3B8"/>
+                    <stop offset="78%" stop-color="#D97706"/>
+                    <stop offset="100%" stop-color="#DC2626"/>
                   </linearGradient>
                 </defs>
                 <path d="${arcPath}" fill="none" stroke="url(#mpFundGradLG)" stroke-width="9.5" stroke-linecap="round" opacity="0.95"/>
@@ -24964,7 +24976,7 @@ ${JSON.stringify(compactPayload)}`;
     if (!Array.isArray(points) || points.length < 2) {
       return '<div class="text-center text-xs opacity-60 py-6">داده تاریخی کافی در دسترس نیست</div>';
     }
-    const w = 320, padL = 10, padR = 10, padT = 14, padB = 26;
+    const w = 320, padL = 16, padR = 16, padT = 14, padB = 26;
     const vals = points.map(p => p.v);
     const rawMin = Math.min(...vals), rawMax = Math.max(...vals);
     const baseSpan = rawMax === rawMin ? Math.max(1, Math.abs(rawMax) * 0.05) : (rawMax - rawMin);
@@ -25015,7 +25027,7 @@ ${JSON.stringify(compactPayload)}`;
     const hasVal = fg && Number.isFinite(Number(fg.value));
     const fgVal = hasVal ? Math.max(0, Math.min(100, Number(fg.value))) : null;
     const col = fgVal !== null ? fngColor(fgVal) : '#64748B';
-    const cx = 140, cy = 132, r = 104;
+    const cx = 140, cy = 126, r = 104;
     const arcPath = `M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`;
     const semiLen = Math.PI * r;
     const frac = fgVal !== null ? fgVal / 100 : 0.5;
@@ -25051,20 +25063,20 @@ ${JSON.stringify(compactPayload)}`;
     body.innerHTML = `
       <div class="mp-stat-card space-y-2" style="${fgVal !== null ? `box-shadow:0 0 28px ${col}24;border-color:${col}38;` : ''}">
         <div class="flex flex-col items-center pt-1">
-          <div class="relative w-full max-w-[290px]" style="aspect-ratio: 280 / 150;">
-            <svg viewBox="0 0 280 150" class="w-full h-full block" dir="ltr">
+          <div class="relative w-full max-w-[290px] mx-auto" style="aspect-ratio: 280 / 144;">
+            <svg viewBox="0 0 280 144" class="w-full h-full block" dir="ltr">
               <path class="mp-gauge-track" d="${arcPath}" fill="none" stroke-width="14" stroke-linecap="round"/>
               ${fgVal !== null ? `<path class="mp-arc-anim" d="${arcPath}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${semiLen.toFixed(2)}" stroke-dashoffset="${(semiLen * (1 - (fgVal / 100))).toFixed(2)}"/>
               <circle cx="${tipX.toFixed(2)}" cy="${tipY.toFixed(2)}" r="10.5" fill="${col}" opacity="0.22"/>
               <circle cx="${tipX.toFixed(2)}" cy="${tipY.toFixed(2)}" r="6.4" fill="${col}" stroke="#FFFFFF" stroke-width="2.2"/>` : ''}
             </svg>
-            <div class="absolute inset-0 flex flex-col items-center justify-end pb-3 pointer-events-none">
+            <div class="absolute inset-0 flex flex-col items-center justify-end pb-2 pointer-events-none">
               ${fgVal !== null ? `<div class="mp-gauge-hero text-[46px]" dir="ltr">${fgVal}</div>` : (pulseAttempted ? '<span class="text-xs font-bold opacity-55 mb-2">در دسترس نیست</span>' : '<span class="mp-shimmer mb-2"></span>')}
               <div class="text-sm font-bold mt-1" style="color:${col}">${fgVal !== null ? fngLabelFa(fgVal, fg.classification) : (pulseAttempted ? 'در دسترس نیست' : 'در حال دریافت')}</div>
             </div>
           </div>
         </div>
-        <div class="fng-zone-bar">
+        <div class="fng-zone-bar" dir="ltr">
           ${zones.map((z, i) => `<div class="fng-zone-seg ${i === activeZone ? 'is-active' : ''}" style="color:${z.c};${i === activeZone ? `background:${z.c}1F;border-color:${z.c}55;` : ''}">${z.lbl}</div>`).join('')}
         </div>
       </div>
@@ -25081,12 +25093,12 @@ ${JSON.stringify(compactPayload)}`;
       <div class="space-y-1.5">
         <div class="text-[11px] font-bold opacity-70 px-0.5">آمار سال</div>
         <div class="grid grid-cols-2 gap-2">
-          <div class="mp-stat-card">
+          <div class="mp-stat-card text-center">
             <div class="text-[10px] opacity-65">سقف سال</div>
             <div class="text-base font-black text-emerald-600 mt-0.5" dir="ltr">${(pulseCache && pulseCache.fearGreed && pulseCache.fearGreed.yearHigh) ? pulseCache.fearGreed.yearHigh.value : (pulseAttempted ? '<span class="text-[11px] font-semibold opacity-55">در دسترس نیست</span>' : '<span class="mp-shimmer"></span>')}</div>
             <div class="text-[9.5px] opacity-60" dir="ltr">${(pulseCache && pulseCache.fearGreed && pulseCache.fearGreed.yearHigh) ? pulseCache.fearGreed.yearHigh.date : ''}</div>
           </div>
-          <div class="mp-stat-card">
+          <div class="mp-stat-card text-center">
             <div class="text-[10px] opacity-65">کف سال</div>
             <div class="text-base font-black text-rose-600 mt-0.5" dir="ltr">${(pulseCache && pulseCache.fearGreed && pulseCache.fearGreed.yearLow) ? pulseCache.fearGreed.yearLow.value : (pulseAttempted ? '<span class="text-[11px] font-semibold opacity-55">در دسترس نیست</span>' : '<span class="mp-shimmer"></span>')}</div>
             <div class="text-[9.5px] opacity-60" dir="ltr">${(pulseCache && pulseCache.fearGreed && pulseCache.fearGreed.yearLow) ? pulseCache.fearGreed.yearLow.date : ''}</div>
@@ -25153,11 +25165,11 @@ ${JSON.stringify(compactPayload)}`;
       </div>
 
       <div class="grid grid-cols-2 gap-2">
-        <div class="mp-stat-card">
+        <div class="mp-stat-card text-center">
           <div class="text-[10px] opacity-65">نرخ سالانه‌شده</div>
           <div class="text-sm font-black mt-0.5" dir="ltr">${fu ? `${annSign}${Number(fu.annualizedPct || 0).toFixed(2)}%` : (pulseAttempted ? '<span class="text-xs font-semibold opacity-55">در دسترس نیست</span>' : '<span class="mp-shimmer"></span>')}</div>
         </div>
-        <div class="mp-stat-card">
+        <div class="mp-stat-card text-center">
           <div class="text-[10px] opacity-65">وضعیت تعادل</div>
           <div class="text-xs font-extrabold mt-0.5">${statusText}</div>
         </div>
@@ -25169,7 +25181,7 @@ ${JSON.stringify(compactPayload)}`;
 
       <div class="mp-chart-wrap">
         <div class="text-[10.5px] font-bold opacity-70 mb-1 px-1">تاریخچه فاندینگ ریت</div>
-        ${pts.length > 1 ? buildAreaSvg(pts, col, v => `${v.toFixed(4)}%`, 118) : '<div class="text-center text-[11px] opacity-60 py-6">داده لحظه‌ای فاندینگ در حال حاضر از سرور در دسترس نیست.</div>'}
+        ${pts.length > 1 ? buildAreaSvg(pts, col, v => `${v.toFixed(4)}%`, 118) : '<div class="text-center text-[11px] opacity-60 py-6">تاریخچه فاندینگ در حال حاضر از سرور در دسترس نیست.</div>'}
       </div>`;
   }
 
@@ -25177,22 +25189,28 @@ ${JSON.stringify(compactPayload)}`;
     titleEl.textContent = 'Open Interest';
     subEl.textContent = 'BTC Open Interest (USD)';
     const oi = pulseCache && pulseCache.openInterest;
+    const hasDelta = Boolean(oi && Number.isFinite(oi.change24hPct));
+    const hasBtc = Boolean(oi && Number.isFinite(oi.btc) && oi.btc > 0);
     const pos = oi ? (oi.change24hPct ?? 0) >= 0 : true;
     const pts = (oi && Array.isArray(oi.series)) ? oi.series.map(p => ({ v: p.usd / 1e9, t: p.t })) : [];
+    const topCardLayout = (hasDelta || hasBtc) ? 'flex items-center justify-between gap-4' : 'flex flex-col items-center justify-center text-center';
     body.innerHTML = `
-      <div class="mp-stat-card flex items-center justify-between gap-2">
-        <div>
+      <div class="mp-stat-card ${topCardLayout}">
+        <div class="${(hasDelta || hasBtc) ? 'text-right' : 'text-center'}">
           <div class="text-[10.5px] opacity-65">ارزش کل قراردادهای باز</div>
           <div class="text-3xl font-black mt-0.5 tabular-nums" dir="ltr">${oi && Number.isFinite(oi.usd) ? fmtUsdShort(oi.usd) : (pulseAttempted ? '<span class="text-sm font-bold opacity-55">در دسترس نیست</span>' : '<span class="mp-shimmer"></span>')}</div>
         </div>
-        ${oi && Number.isFinite(oi.change24hPct) ? `<span class="px-3 py-1 rounded-full text-xs font-extrabold ${pos ? 'bg-emerald-500/15 text-emerald-600' : 'bg-rose-500/15 text-rose-600'}" dir="ltr">${pos ? '+' : ''}${oi.change24hPct.toFixed(2)}%</span>` : ''}
+        ${(hasDelta || hasBtc) ? `<div class="flex flex-col items-start gap-1 shrink-0">
+          ${hasDelta ? `<span class="px-3 py-1 rounded-full text-xs font-extrabold ${pos ? 'bg-emerald-500/15 text-emerald-600' : 'bg-rose-500/15 text-rose-600'}" dir="ltr">${pos ? '+' : ''}${oi.change24hPct.toFixed(2)}%</span>` : ''}
+          ${hasBtc ? `<span class="text-[11px] font-bold opacity-65 tabular-nums" dir="ltr">${Math.round(oi.btc).toLocaleString('en-US')} BTC</span>` : ''}
+        </div>` : ''}
       </div>
       <div class="mp-stat-card text-[11px] leading-relaxed opacity-80">
         رشد هم‌زمان قیمت و قراردادهای باز نشان‌دهنده ورود نقدینگی و اهرم تازه است؛ افت ناگهانی آن معمولاً نشانه لیکوییدشدن یا بسته شدن پوزیشن‌هاست.
       </div>
       <div class="mp-chart-wrap">
         <div class="text-[10.5px] font-bold opacity-70 mb-1 px-1">روند ۳۰ روز اخیر (میلیارد دلار)</div>
-        ${pts.length > 1 ? buildAreaSvg(pts, '#2563EB', v => `$${v.toFixed(2)}B`, 148) : '<div class="text-center text-[11px] opacity-60 py-8">داده لحظه‌ای قراردادهای باز در حال حاضر در دسترس نیست.</div>'}
+        ${pts.length > 1 ? buildAreaSvg(pts, '#2563EB', v => `$${v.toFixed(2)}B`, 148) : '<div class="text-center text-[11px] opacity-60 py-8">تاریخچه ۳۰ روزه قراردادهای باز برای منبع فعلی در دسترس نیست.</div>'}
       </div>`;
   }
 
@@ -25206,21 +25224,25 @@ ${JSON.stringify(compactPayload)}`;
     const col = hr && (hr.change7dPct ?? 0) < 0 ? '#DC2626' : '#059669';
     const fmtPct = (v) => Number.isFinite(v) ? `${v >= 0 ? '+' : ''}${v.toFixed(2)}%` : '—';
     body.innerHTML = `
-      <div class="mp-stat-card flex items-center justify-between gap-2">
-        <div>
+      <div class="mp-stat-card flex items-center justify-between gap-4">
+        <div class="text-right">
           <div class="text-[10.5px] opacity-65">قدرت فعلی شبکه</div>
           <div class="text-3xl font-black mt-0.5 tabular-nums" dir="ltr">${hr && Number.isFinite(hr.currentEh) ? `${hr.currentEh.toFixed(1)} EH/s` : (pulseAttempted ? '<span class="text-sm font-bold opacity-55">در دسترس نیست</span>' : '<span class="mp-shimmer"></span>')}</div>
         </div>
-        <div class="text-left space-y-1">
-          <div class="text-[10px] font-bold ${hr && (hr.change7dPct ?? 0) >= 0 ? 'text-emerald-600' : 'text-rose-600'}" dir="ltr">7D: ${hr ? fmtPct(hr.change7dPct) : '—'}</div>
-          <div class="text-[10px] font-bold ${hr && (hr.change30dPct ?? 0) >= 0 ? 'text-emerald-600' : 'text-rose-600'}" dir="ltr">30D: ${hr ? fmtPct(hr.change30dPct) : '—'}</div>
+        <div class="flex flex-col items-end gap-1 shrink-0">
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold tabular-nums ${hr && (hr.change7dPct ?? 0) >= 0 ? 'bg-emerald-500/15 text-emerald-600' : 'bg-rose-500/15 text-rose-600'}" dir="ltr">7D: ${hr ? fmtPct(hr.change7dPct) : '—'}</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold tabular-nums ${hr && (hr.change30dPct ?? 0) >= 0 ? 'bg-emerald-500/15 text-emerald-600' : 'bg-rose-500/15 text-rose-600'}" dir="ltr">30D: ${hr ? fmtPct(hr.change30dPct) : '—'}</span>
         </div>
       </div>
-      <div class="flex items-center gap-1.5">
+      <div class="flex items-center justify-end gap-1.5" dir="ltr">
         ${[7, 30, 90].map(r => `<button type="button" class="mp-chip-btn ${currentHrRange === r ? 'is-active' : ''}" data-hr-range="${r}" dir="ltr">${r}D</button>`).join('')}
       </div>
       <div class="mp-chart-wrap">
-        ${pts.length > 1 ? buildAreaSvg(pts, col, v => `${Math.round(v)} EH/s`, 156) : '<div class="text-center text-[11px] opacity-60 py-8">داده لحظه‌ای هش‌ریت در حال حاضر در دسترس نیست.</div>'}
+        <div class="flex items-center justify-between text-[10.5px] font-bold opacity-70 mb-1 px-1">
+          <span>روند هش‌ریت</span>
+          <span dir="ltr" class="opacity-60">EH/s</span>
+        </div>
+        ${pts.length > 1 ? buildAreaSvg(pts, col, v => `${Math.round(v)}`, 156) : '<div class="text-center text-[11px] opacity-60 py-8">داده لحظه‌ای هش‌ریت در حال حاضر در دسترس نیست.</div>'}
       </div>`;
   }
 
