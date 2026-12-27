@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- myFeed Frontend v60 (Merged v59 production fixes + v58 mobile Liquid Glass scroll-collapse nav) -->
+<!-- myFeed Frontend v61 (Dynamic D1 Sources + Cross-Tab Dedupe + Refresh Tab-Jump Fix + v60 Mobile Liquid Glass Nav Intact) -->
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
   <script>
@@ -8383,41 +8383,7 @@
               <div class="space-y-1.5">
                 <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">کریپتو</div>
                 <div id="rssPresetGrid_crypto" class="grid grid-cols-2 gap-2">
-                  <button type="button" data-feed-key="watcher" data-rss-url="https://watcher.guru/news/feed" data-rss-cat="crypto" data-rss-label="Watcher.Guru" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
-                    <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=watcher.guru&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
-                      <span class="ltr-inline truncate" lang="en">Watcher.Guru</span>
-                    </span>
-                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
-                  </button>
-                  <button type="button" data-feed-key="coindesk" data-rss-url="https://www.coindesk.com/arc/outboundfeeds/rss/" data-rss-cat="crypto" data-rss-label="CoinDesk" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
-                    <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=coindesk.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
-                      <span class="ltr-inline truncate" lang="en">CoinDesk</span>
-                    </span>
-                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
-                  </button>
-                  <button type="button" data-feed-key="cointelegraph" data-rss-url="https://cointelegraph.com/rss" data-rss-cat="crypto" data-rss-label="Cointelegraph" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
-                    <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cointelegraph.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
-                      <span class="ltr-inline truncate" lang="en">Cointelegraph</span>
-                    </span>
-                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
-                  </button>
-                  <button type="button" data-feed-key="theblock" data-rss-url="https://www.theblock.co/rss.xml" data-rss-cat="crypto" data-rss-label="The Block" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
-                    <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=theblock.co&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
-                      <span class="ltr-inline truncate" lang="en">The Block</span>
-                    </span>
-                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
-                  </button>
-                  <button type="button" data-feed-key="cryptoslate" data-rss-url="https://cryptoslate.com/feed/" data-rss-cat="crypto" data-rss-label="CryptoSlate" class="rss-preset-btn ios-press col-span-2 w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
-                    <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cryptoslate.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
-                      <span class="ltr-inline truncate" lang="en">CryptoSlate</span>
-                    </span>
-                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
-                  </button>
+                  <!-- Dynamic sources rendered from GET /api/rss-sources -->
                 </div>
               </div>
 
@@ -8425,20 +8391,7 @@
               <div class="space-y-1.5">
                 <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">تحلیل</div>
                 <div id="rssPresetGrid_analysts" class="grid grid-cols-2 gap-2">
-                  <button type="button" data-feed-key="cryptopotato" data-rss-url="https://cryptopotato.com/feed/" data-rss-cat="analysts" data-rss-label="CryptoPotato" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
-                    <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cryptopotato.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
-                      <span class="ltr-inline truncate" lang="en">CryptoPotato</span>
-                    </span>
-                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
-                  </button>
-                  <button type="button" data-feed-key="chainalysis" data-rss-url="https://blog.chainalysis.com/feed/" data-rss-cat="analysts" data-rss-label="Chainalysis Blog" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
-                    <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=chainalysis.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
-                      <span class="ltr-inline truncate" lang="en">Chainalysis</span>
-                    </span>
-                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
-                  </button>
+                  <!-- Dynamic sources rendered from GET /api/rss-sources -->
                 </div>
               </div>
 
@@ -8446,34 +8399,7 @@
               <div class="space-y-1.5">
                 <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">اقتصاد کلان</div>
                 <div id="rssPresetGrid_fundamental" class="grid grid-cols-2 gap-2">
-                  <button type="button" data-feed-key="wsj" data-rss-url="https://feeds.a.dj.com/rss/RSSMarketsMain.xml" data-rss-cat="fundamental" data-rss-label="WSJ" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
-                    <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=wsj.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
-                      <span class="ltr-inline truncate" lang="en">WSJ</span>
-                    </span>
-                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
-                  </button>
-                  <button type="button" data-feed-key="economist" data-rss-url="https://www.economist.com/finance-and-economics/rss.xml" data-rss-cat="fundamental" data-rss-label="The Economist" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
-                    <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=economist.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
-                      <span class="ltr-inline truncate" lang="en">The Economist</span>
-                    </span>
-                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
-                  </button>
-                  <button type="button" data-feed-key="ft" data-rss-url="https://www.ft.com/rss/home/international" data-rss-cat="fundamental" data-rss-label="Financial Times" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
-                    <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=ft.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
-                      <span class="ltr-inline truncate" lang="en">Financial Times</span>
-                    </span>
-                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
-                  </button>
-                  <button type="button" data-feed-key="cnbc" data-rss-url="https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258" data-rss-cat="fundamental" data-rss-label="CNBC Economy" class="rss-preset-btn ios-press col-span-2 w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
-                    <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=cnbc.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
-                      <span class="ltr-inline truncate" lang="en">CNBC Economy</span>
-                    </span>
-                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
-                  </button>
+                  <!-- Dynamic sources rendered from GET /api/rss-sources -->
                 </div>
               </div>
 
@@ -8481,41 +8407,7 @@
               <div class="space-y-1.5">
                 <div class="text-[9.5px] font-bold text-slate-400/90 px-0.5">تکنولوژی و AI</div>
                 <div id="rssPresetGrid_ai" class="grid grid-cols-2 gap-2">
-                  <button type="button" data-feed-key="techcrunch" data-rss-url="https://techcrunch.com/category/artificial-intelligence/feed/" data-rss-cat="ai" data-rss-label="TechCrunch AI" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
-                    <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=techcrunch.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
-                      <span class="ltr-inline truncate" lang="en">TechCrunch AI</span>
-                    </span>
-                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
-                  </button>
-                  <button type="button" data-feed-key="theverge" data-rss-url="https://www.theverge.com/rss/ai-artificial-intelligence/index.xml" data-rss-cat="ai" data-rss-label="The Verge AI" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
-                    <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=theverge.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
-                      <span class="ltr-inline truncate" lang="en">The Verge AI</span>
-                    </span>
-                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
-                  </button>
-                  <button type="button" data-feed-key="venturebeat" data-rss-url="https://venturebeat.com/category/ai/feed/" data-rss-cat="ai" data-rss-label="VentureBeat AI" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
-                    <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=venturebeat.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
-                      <span class="ltr-inline truncate" lang="en">VentureBeat AI</span>
-                    </span>
-                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
-                  </button>
-                  <button type="button" data-feed-key="mittech" data-rss-url="https://www.technologyreview.com/topic/artificial-intelligence/feed" data-rss-cat="ai" data-rss-label="MIT Tech Review" class="rss-preset-btn ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
-                    <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=technologyreview.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
-                      <span class="ltr-inline truncate" lang="en">MIT Tech Review</span>
-                    </span>
-                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
-                  </button>
-                  <button type="button" data-feed-key="arstechnica" data-rss-url="https://feeds.arstechnica.com/arstechnica/technology-lab" data-rss-cat="ai" data-rss-label="Ars Technica AI" class="rss-preset-btn ios-press col-span-2 w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0">
-                    <span class="inline-flex items-center gap-1.5 min-w-0">
-                      <img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=arstechnica.com&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />
-                      <span class="ltr-inline truncate" lang="en">Ars Technica AI</span>
-                    </span>
-                    <span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-slate-400/60 shrink-0"></span>
-                  </button>
+                  <!-- Dynamic sources rendered from GET /api/rss-sources -->
                 </div>
               </div>
 
@@ -13847,7 +13739,14 @@ function normalizePersianGlossaryTerms(rawText) {
           const u = new URL(withProto);
           host = u.hostname.toLowerCase().replace(/^www\./, '');
           pathPart = u.pathname.replace(/\/{2,}/g, '/').replace(/\/+$/, '').toLowerCase();
-          searchPart = (u.search || '').toLowerCase();
+          const _cleanP = new URLSearchParams();
+          u.searchParams.forEach((v, k) => {
+            const kl = String(k || '').toLowerCase();
+            if (kl === 'outputtype' || kl === 'ref' || kl === 'fbclid' || kl === 'gclid' || kl === 'mc_cid' || kl === 'mc_eid' || kl.startsWith('utm_')) return;
+            _cleanP.append(k, v);
+          });
+          const _qs = _cleanP.toString();
+          searchPart = _qs ? `?${_qs.toLowerCase()}` : '';
         } catch {
           const stripped = withProto.split('#')[0].replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/{2,}/g, '/').replace(/\/+$/, '').toLowerCase();
           return stripped;
@@ -14054,13 +13953,43 @@ function normalizePersianGlossaryTerms(rawText) {
         return false;
       }
 
+      function getAuthoritativeRssSources() {
+        const serverList = (typeof _serverCanonicalSources !== 'undefined' && Array.isArray(_serverCanonicalSources) && _serverCanonicalSources.length > 0)
+          ? _serverCanonicalSources
+          : null;
+        if (serverList) {
+          return serverList.map(s => ({
+            id: s.id || '',
+            key: String(s.key || '').toLowerCase(),
+            shortName: String(s.name || ''),
+            label: String(s.name || ''),
+            url: String(s.url || ''),
+            fallbackUrl: String(s.fallbackUrl || s.fallback_url || ''),
+            category: String(s.category || s.targetTab || 'crypto').toLowerCase(),
+            isBuiltin: Boolean(s.isBuiltin || s.is_builtin)
+          })).filter(f => f.url);
+        }
+        return (typeof getActiveBuiltinFeeds === 'function') ? getActiveBuiltinFeeds() : BUILTIN_LIVE_FEEDS;
+      }
+
       function findBuiltinFeedForSource(sourceLabel, tab) {
         const low = String(sourceLabel || '').trim().toLowerCase();
-        return BUILTIN_LIVE_FEEDS.find(f =>
-          (f.shortName && f.shortName.toLowerCase() === low) ||
-          (f.label && f.label.toLowerCase().includes(low)) ||
-          (SOURCE_DOMAIN_MAP[low] && f.url.toLowerCase().includes(SOURCE_DOMAIN_MAP[low]))
-        ) || null;
+        const tabLow = String(tab || '').trim().toLowerCase();
+        if (!low) return null;
+        const pool = getAuthoritativeRssSources();
+        const matchesSource = (f) => Boolean(
+          f && (
+            (f.shortName && f.shortName.toLowerCase() === low) ||
+            (f.label && f.label.toLowerCase() === low) ||
+            (f.label && f.label.toLowerCase().includes(low)) ||
+            (SOURCE_DOMAIN_MAP[low] && String(f.url || '').toLowerCase().includes(SOURCE_DOMAIN_MAP[low]))
+          )
+        );
+        if (tabLow) {
+          const exactTabHit = pool.find(f => matchesSource(f) && String(f.category || '').toLowerCase() === tabLow);
+          if (exactTabHit) return exactTabHit;
+        }
+        return pool.find(matchesSource) || null;
       }
 
       let refreshingSingleSource = false;
@@ -20579,9 +20508,10 @@ ${JSON.stringify(compactPayload)}`;
           state.items = deduplicateItems(state.items);
           persistItems();
           state.onlyBookmarks = false;
-          state.activeTab = targetCat;
-          state.activeFilter = 'All';
-          if (opts.keepSourceFilter) {
+          if (!opts.keepSourceFilter) {
+            state.activeTab = targetCat;
+            state.activeFilter = 'All';
+          } else {
             state.activeSource = opts.keepSourceFilter;
           }
           renderAll();
@@ -20921,50 +20851,95 @@ ${JSON.stringify(compactPayload)}`;
         }
         return false;
       }
+      let _serverCanonicalSources = [];
+      const _EXCLUDED_DEAD_KEYS = new Set(['watcher', 'coindesk', 'nobitex', 'economist', 'cnbc']);
+      function _isExcludedDeadSource(s) {
+        if (!s) return true;
+        const k = String(s.key || '').trim().toLowerCase();
+        if (_EXCLUDED_DEAD_KEYS.has(k)) return true;
+        const u = canonicalRssKey(s.url || '');
+        if (u.includes('watcher.guru') || u.includes('coindesk.com') || u.includes('economist.com') || u.includes('search.cnbc.com') || u.includes('mihanblockchain.com/category/news') || u.includes('nobitex.ir/mag/category/') || u === 'cryptopotato.com') return true;
+        return false;
+      }
+
       function renderSettingsCustomRssPills() {
         const cats = ['crypto', 'analysts', 'fundamental', 'ai'];
-        const customList = loadCustomRssSources();
+        const disabledBuiltins = (typeof loadDisabledBuiltinKeys === 'function') ? loadDisabledBuiltinKeys() : new Set();
+        const combinedPool = [];
+        // 1) Authoritative server sources from GET /api/rss-sources
+        if (Array.isArray(_serverCanonicalSources) && _serverCanonicalSources.length > 0) {
+          _serverCanonicalSources.forEach(s => {
+            if (!s || !s.url || _isExcludedDeadSource(s)) return;
+            const sk = String(s.key || '').trim().toLowerCase();
+            if (sk && disabledBuiltins.has(sk)) return;
+            combinedPool.push({
+              id: s.id || '',
+              key: sk,
+              name: String(s.name || ''),
+              url: String(s.url),
+              fallbackUrl: String(s.fallbackUrl || s.fallback_url || ''),
+              category: String(s.category || s.targetTab || 'crypto').toLowerCase(),
+              isBuiltin: Boolean(s.isBuiltin || s.is_builtin),
+              isServer: true
+            });
+          });
+        } else if (typeof BUILTIN_LIVE_FEEDS !== 'undefined' && Array.isArray(BUILTIN_LIVE_FEEDS)) {
+          // Safe initial render before first GET /api/rss-sources resolves
+          BUILTIN_LIVE_FEEDS.forEach(bf => {
+            if (!bf || !bf.url || _isExcludedDeadSource(bf)) return;
+            const bk = String(bf.key || '').trim().toLowerCase();
+            if (bk && disabledBuiltins.has(bk)) return;
+            combinedPool.push({
+              id: `src_${bk}`,
+              key: bk,
+              name: String(bf.shortName || bf.label || ''),
+              url: String(bf.url),
+              fallbackUrl: String(bf.fallbackUrl || ''),
+              category: String(bf.category || 'crypto').toLowerCase(),
+              isBuiltin: true,
+              isServer: false
+            });
+          });
+        }
+        // Global cross-tab canonical dedupe set (shared across ALL tabs!)
+        const globalSeenKeys = new Set();
+        const byCat = { crypto: [], analysts: [], fundamental: [], ai: [] };
+        combinedPool.forEach(cs => {
+          const cat = byCat[cs.category] ? cs.category : 'crypto';
+          const ck = canonicalRssKey(cs.url);
+          const fk = cs.key ? `key:${cs.key}` : '';
+          if (!ck || globalSeenKeys.has(ck) || (fk && globalSeenKeys.has(fk))) return;
+          globalSeenKeys.add(ck);
+          if (fk) globalSeenKeys.add(fk);
+          byCat[cat].push(cs);
+        });
         cats.forEach(cat => {
           const grid = document.getElementById(`rssPresetGrid_${cat}`);
           if (!grid) return;
-          grid.querySelectorAll('.rss-custom-pill').forEach(el => el.remove());
-          const seenKeys = new Set();
-          grid.querySelectorAll('.rss-preset-btn:not(.rss-custom-pill)').forEach(el => {
-            const bu = el.dataset.rssUrl || '';
-            const fk = el.dataset.feedKey || '';
-            const ck = canonicalRssKey(bu);
-            if (ck) seenKeys.add(ck);
-            if (fk) seenKeys.add(`builtin:${fk.toLowerCase()}`);
-          });
-          const matches = customList.filter(cs => {
-            if (!cs || !cs.url) return false;
-            if (String(cs.category || cs.targetTab || 'crypto').toLowerCase() !== cat) return false;
-            const ck = canonicalRssKey(cs.url);
-            if (!ck || seenKeys.has(ck) || ck.startsWith('builtin:')) return false;
-            seenKeys.add(ck);
-            return true;
-          });
-          matches.forEach(cs => {
+          grid.innerHTML = '';
+          const matches = byCat[cat] || [];
+          matches.forEach((cs, idx) => {
             let dom = '';
             try { dom = new URL(normalizeRssUrl(cs.url)).hostname.replace(/^www\./i, ''); } catch {}
             const label = String(cs.name || dom || cs.url);
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'rss-preset-btn rss-custom-pill ios-press w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0';
+            const spanClass = (matches.length % 2 === 1 && idx === matches.length - 1) ? ' col-span-2' : '';
+            btn.className = `rss-preset-btn rss-custom-pill ios-press${spanClass} w-full flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 shadow-none text-[11px] font-bold text-slate-200 min-w-0`;
+            if (cs.key) btn.dataset.feedKey = cs.key;
             btn.dataset.rssUrl = cs.url;
             btn.dataset.rssCat = cat;
             btn.dataset.rssLabel = label;
             const favHtml = dom
               ? `<img referrerpolicy="no-referrer" decoding="async" loading="lazy" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dom)}&sz=64" alt="" class="w-3.5 h-3.5 rounded-full bg-white object-contain p-[1px] shrink-0" data-img-fallback="hide" />`
               : '';
-            const _isLocalPill = _serverRssLoaded && !_serverRssUrlsSet.has(canonicalRssKey(cs.url));
-            btn.title = _isLocalPill ? `${label} (فقط لوکال — با سرور همگام نشده)` : label;
-            btn.innerHTML = `<span class="inline-flex items-center gap-1.5 min-w-0">${favHtml}<span class="ltr-inline truncate" lang="en">${escapeHtml(label)}</span></span><span class="rss-pill-dot w-1.5 h-1.5 rounded-full ${_isLocalPill ? 'bg-rose-400' : 'bg-emerald-400'} shrink-0"></span>`;
+            btn.title = label;
+            btn.innerHTML = `<span class="inline-flex items-center gap-1.5 min-w-0">${favHtml}<span class="ltr-inline truncate" lang="en">${escapeHtml(label)}</span></span><span class="rss-pill-dot w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>`;
             btn.addEventListener('click', () => {
               const _uIn = document.getElementById('unifiedSourceInput');
               if (_uIn) { _uIn.value = cs.url; _uIn.dispatchEvent(new Event('input')); }
               if (rssTargetCategory) rssTargetCategory.value = cat;
-              fetchLiveRss(cs.url, cat, label, { maxItems: 20 });
+              fetchLiveRss(cs.url, cat, label, { fallbackUrl: cs.fallbackUrl || '', maxItems: 20 });
             });
             grid.appendChild(btn);
           });
@@ -21099,14 +21074,20 @@ ${JSON.stringify(compactPayload)}`;
       }
       function updateServerRssSet(serverSources) {
         const nextSet = new Set();
+        const nextList = [];
+        const seenCanon = new Set();
         if (Array.isArray(serverSources)) {
           serverSources.forEach(item => {
-            if (!item || !item.url) return;
+            if (!item || !item.url || _isExcludedDeadSource(item)) return;
             const k = canonicalRssKey(item.url);
-            if (k) nextSet.add(k);
+            if (!k || seenCanon.has(k)) return;
+            seenCanon.add(k);
+            nextSet.add(k);
+            nextList.push(item);
           });
         }
         _serverRssUrlsSet = nextSet;
+        _serverCanonicalSources = nextList;
         _serverRssLoaded = true;
       }
 
@@ -21472,6 +21453,7 @@ ${JSON.stringify(compactPayload)}`;
         }
         saveDisabledBuiltinKeys(cleanSet);
         if (changed) {
+          try { if (typeof renderSettingsCustomRssPills === 'function') renderSettingsCustomRssPills(); } catch {}
           if (typeof renderManagedSourcesList === 'function') renderManagedSourcesList();
           try { if (typeof renderSourceFilters === 'function') renderSourceFilters(); } catch {}
           try { if (typeof renderFeed === 'function') renderFeed(); } catch {}
@@ -21563,57 +21545,36 @@ ${JSON.stringify(compactPayload)}`;
 
         const _seenManagedRss = new Set();
 
-        // 1) Custom RSS sources (flat, deletable)
-        rssList.forEach(cs => {
-          if (!cs || (!cs.name && !cs.url)) return;
-          const cKey = cs.url ? canonicalRssKey(cs.url) : String(cs.name || '').trim().toLowerCase();
-          if (!cKey || _seenManagedRss.has(cKey)) return;
-          _seenManagedRss.add(cKey);
-          const shortName = formatShortManagedSourceName(cs.name, cs.url, cKey);
-          const dom = getSourceFaviconDomain(cs.name || shortName, rssList) || extractManagedFavDomain(cs.url);
+        // Authoritative unified RSS sources list (global cross-tab dedupe, all deletable by admin)
+        const _unifiedManagedPool = (Array.isArray(_serverCanonicalSources) && _serverCanonicalSources.length > 0)
+          ? _serverCanonicalSources
+          : (typeof BUILTIN_LIVE_FEEDS !== 'undefined' ? BUILTIN_LIVE_FEEDS : []);
+        _unifiedManagedPool.forEach(s => {
+          if (!s || (!s.name && !s.shortName && !s.label && !s.url) || _isExcludedDeadSource(s)) return;
+          const cKey = s.url ? canonicalRssKey(s.url) : '';
+          const bfKeyNorm = String(s.key || '').trim().toLowerCase();
+          if (bfKeyNorm && disabledBuiltins.has(bfKeyNorm)) return;
+          if ((cKey && _seenManagedRss.has(cKey)) || (bfKeyNorm && _seenManagedRss.has(`key:${bfKeyNorm}`))) return;
+          if (cKey) _seenManagedRss.add(cKey);
+          if (bfKeyNorm) _seenManagedRss.add(`key:${bfKeyNorm}`);
+          const displayLabel = s.name || s.shortName || s.label || s.url;
+          const shortName = formatShortManagedSourceName(displayLabel, s.url, bfKeyNorm ? `builtin:${bfKeyNorm}` : cKey);
+          const dom = getSourceFaviconDomain(displayLabel || shortName, rssList) || extractManagedFavDomain(s.url);
           const fav = renderManagedSourceLogo(shortName, dom);
-          const tabKey = String(cs.category || cs.targetTab || 'crypto').toLowerCase();
-          const isLocalOnly = _serverRssLoaded && !_serverRssUrlsSet.has(cKey);
+          const tabKey = String(s.category || s.targetTab || 'crypto').toLowerCase();
+          const isBuilt = Boolean(s.isBuiltin || s.is_builtin || (bfKeyNorm && !String(s.id || '').startsWith('rss_')));
           rssRows.push({
-            key: `rss:${cs.url || cs.name}`,
-            kind: 'rss',
-            targetId: cs.url || cs.name,
+            key: isBuilt ? `builtin:${bfKeyNorm || s.url}` : `rss:${s.url || displayLabel}`,
+            kind: isBuilt ? 'builtin' : 'rss',
+            targetId: isBuilt ? bfKeyNorm : (s.url || displayLabel),
             icon: fav,
             name: shortName,
-            badge: 'RSS',
-            localOnly: isLocalOnly,
-            readOnly: false,
+            badge: isBuilt ? '' : 'RSS',
+            localOnly: false,
+            readOnly: isBuilt,
             tabFa: TARGET_TAB_FA_MAP[tabKey] || 'کریپتو'
           });
         });
-
-        // 2) Built-in RSS feeds (flat, strictly deduped, zero faded disabled rows)
-        if (typeof BUILTIN_LIVE_FEEDS !== 'undefined' && Array.isArray(BUILTIN_LIVE_FEEDS)) {
-          BUILTIN_LIVE_FEEDS.forEach(bf => {
-            if (!bf || !bf.url) return;
-            const cKey = canonicalRssKey(bf.url);
-            const bKey = bf.key ? `builtin:${String(bf.key).toLowerCase()}` : '';
-            if ((cKey && _seenManagedRss.has(cKey)) || (bKey && _seenManagedRss.has(bKey))) return;
-            if (cKey) _seenManagedRss.add(cKey);
-            if (bKey) _seenManagedRss.add(bKey);
-            const bfKeyNorm = String(bf.key || '').trim().toLowerCase();
-            if (bfKeyNorm && disabledBuiltins.has(bfKeyNorm)) return;
-            const shortName = formatShortManagedSourceName(bf.shortName || bf.label, bf.url, bKey || cKey);
-            const dom = getSourceFaviconDomain(bf.shortName || bf.label || shortName, rssList) || extractManagedFavDomain(bf.url);
-            const fav = renderManagedSourceLogo(shortName, dom);
-            const tabKey = String(bf.category || 'crypto').toLowerCase();
-            rssRows.push({
-              key: `builtin:${bf.key || bf.url}`,
-              kind: 'builtin',
-              targetId: bfKeyNorm,
-              icon: fav,
-              name: shortName,
-              badge: '',
-              readOnly: true,
-              tabFa: TARGET_TAB_FA_MAP[tabKey] || 'کریپتو'
-            });
-          });
-        }
 
         // 3) Telegram channels (grouped in collapsible accordion)
         _managedSocialCache.tg.forEach(t => {
@@ -21885,8 +21846,8 @@ ${JSON.stringify(compactPayload)}`;
             const bName = confirmBtn.getAttribute('data-src-name') || targetId;
             const wCfgB = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://api.myfeed.agency', token: '' };
             try {
-              const disRes = await fetch(`${wCfgB.url}/api/default-sources/disable`, {
-                method: 'POST',
+              const disRes = await fetch(`${wCfgB.url}/api/rss-sources`, {
+                method: 'DELETE',
                 headers: buildWorkerHeaders(wCfgB.token),
                 body: JSON.stringify({ key: targetId })
               });
@@ -21904,6 +21865,9 @@ ${JSON.stringify(compactPayload)}`;
                 renderManagedSourcesList();
                 return;
               }
+              if (disData && Array.isArray(disData.sources)) {
+                updateServerRssSet(disData.sources);
+              }
               if (disData && Array.isArray(disData.disabledDefaultKeys)) {
                 syncDisabledBuiltinKeysFromServer(disData.disabledDefaultKeys);
               } else {
@@ -21911,6 +21875,7 @@ ${JSON.stringify(compactPayload)}`;
                 ds.add(String(targetId || '').trim().toLowerCase());
                 saveDisabledBuiltinKeys(ds);
               }
+              renderSettingsCustomRssPills();
               renderManagedSourcesList();
               try { if (typeof renderSourceFilters === 'function') renderSourceFilters(); } catch {}
               try { if (typeof renderFeed === 'function') renderFeed(); } catch {}
@@ -21939,10 +21904,14 @@ ${JSON.stringify(compactPayload)}`;
                 renderManagedSourcesList();
                 return;
               }
-              if (!delRes.ok) {
-                if (statusEl) { setSocialChannelStatus(`خطا در حذف منبع از سرور (${delRes.status}).`, '#fb7185'); }
+              const delData = await delRes.json().catch(() => null);
+              if (!delRes.ok || (delData && delData.ok === false)) {
+                if (statusEl) { setSocialChannelStatus((delData && delData.error) || `خطا در حذف منبع از سرور (${delRes.status}).`, '#fb7185'); }
                 renderManagedSourcesList();
                 return;
+              }
+              if (delData && Array.isArray(delData.sources)) {
+                updateServerRssSet(delData.sources);
               }
             } catch {
               if (statusEl) { setSocialChannelStatus('ارتباط با سرور برای حذف منبع برقرار نشد.', '#fb7185'); }
@@ -22033,22 +22002,35 @@ ${JSON.stringify(compactPayload)}`;
 
       // --- Pull-to-Refresh & Built-in Live RSS Sync ---
       const BUILTIN_LIVE_FEEDS = [
-        { key: 'watcher', shortName: 'Watcher.Guru', url: 'https://watcher.guru/news/feed', category: 'crypto', label: 'Watcher.Guru' },
-        { key: 'coindesk', shortName: 'CoinDesk', url: 'https://www.coindesk.com/arc/outboundfeeds/rss/', category: 'crypto', label: 'CoinDesk' },
+        // Crypto (10)
         { key: 'cointelegraph', shortName: 'Cointelegraph', url: 'https://cointelegraph.com/rss', category: 'crypto', label: 'Cointelegraph' },
         { key: 'theblock', shortName: 'The Block', url: 'https://www.theblock.co/rss.xml', category: 'crypto', label: 'The Block' },
         { key: 'cryptoslate', shortName: 'CryptoSlate', url: 'https://cryptoslate.com/feed/', category: 'crypto', label: 'CryptoSlate' },
-        { key: 'cryptopotato', shortName: 'CryptoPotato', url: 'https://cryptopotato.com/feed/', category: 'analysts', label: 'CryptoPotato' },
+        { key: 'thedefiant', shortName: 'The Defiant', url: 'https://thedefiant.io/rss', fallbackUrl: 'https://thedefiant.io/feed/', category: 'crypto', label: 'The Defiant' },
+        { key: 'mihanblockchain', shortName: 'Mihanblockchain', url: 'https://mihanblockchain.com/feed', category: 'crypto', label: 'Mihanblockchain' },
+        { key: 'decrypt', shortName: 'Decrypt', url: 'https://decrypt.co/feed', category: 'crypto', label: 'Decrypt' },
+        { key: 'hackread', shortName: 'Hackread', url: 'https://www.hackread.com/feed/', category: 'crypto', label: 'Hackread' },
+        { key: 'bitcoinmagazine', shortName: 'Bitcoin Magazine', url: 'https://bitcoinmagazine.com/feed', fallbackUrl: 'https://bitcoinmagazine.com/.rss/full/', category: 'crypto', label: 'Bitcoin Magazine' },
+        { key: 'blockworks', shortName: 'Blockworks', url: 'https://blockworks.co/feed/', category: 'crypto', label: 'Blockworks' },
+        { key: 'cryptopotato', shortName: 'CryptoPotato', url: 'https://cryptopotato.com/feed/', category: 'crypto', label: 'CryptoPotato' },
+        // Analysts (4)
         { key: 'chainalysis', shortName: 'Chainalysis Blog', url: 'https://blog.chainalysis.com/feed/', category: 'analysts', label: 'Chainalysis Blog' },
-
-        { key: 'wsj', shortName: 'WSJ', url: 'https://feeds.a.dj.com/rss/RSSMarketsMain.xml', category: 'fundamental', label: 'WSJ' },
-        { key: 'economist', shortName: 'The Economist', url: 'https://www.economist.com/finance-and-economics/rss.xml', category: 'fundamental', label: 'The Economist' },
+        { key: 'glassnode', shortName: 'Glassnode Research', url: 'https://research.glassnode.com/rss/', fallbackUrl: 'https://insights.glassnode.com/rss/', category: 'analysts', label: 'Glassnode Research' },
+        { key: 'defillama', shortName: 'DefiLlama', url: 'https://defillama.com/research/feed.xml', category: 'analysts', label: 'DefiLlama' },
+        { key: 'coinmetrics', shortName: 'CoinMetrics', url: 'https://coinmetrics.substack.com/feed', category: 'analysts', label: 'CoinMetrics' },
+        // Fundamental / Macro (4)
         { key: 'ft', shortName: 'Financial Times', url: 'https://www.ft.com/rss/home/international', category: 'fundamental', label: 'Financial Times' },
-        { key: 'cnbc', shortName: 'CNBC Economy', url: 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258', category: 'fundamental', label: 'CNBC Economy' },
+        { key: 'oilprice', shortName: 'Oilprice', url: 'https://oilprice.com/rss/main', category: 'fundamental', label: 'Oilprice' },
+        { key: 'wsj', shortName: 'WSJ', url: 'https://feeds.a.dj.com/rss/RSSMarketsMain.xml', category: 'fundamental', label: 'WSJ' },
+        { key: 'cmegroup', shortName: 'CME Group', url: 'https://www.cmegroup.com/rss/openmarkets.xml', category: 'fundamental', label: 'CME Group' },
+        // AI / Tech (8)
+        { key: 'wired', shortName: 'Wired', url: 'https://www.wired.com/feed/rss', category: 'ai', label: 'Wired' },
+        { key: 'thedecoder', shortName: 'The Decoder', url: 'https://the-decoder.com/feed/', category: 'ai', label: 'The Decoder' },
         { key: 'techcrunch', shortName: 'TechCrunch AI', url: 'https://techcrunch.com/category/artificial-intelligence/feed/', category: 'ai', label: 'TechCrunch AI' },
+        { key: 'gizmodo', shortName: 'Gizmodo', url: 'https://gizmodo.com/feed', category: 'ai', label: 'Gizmodo' },
         { key: 'theverge', shortName: 'The Verge AI', url: 'https://www.theverge.com/rss/ai-artificial-intelligence/index.xml', category: 'ai', label: 'The Verge AI' },
-        { key: 'venturebeat', shortName: 'VentureBeat AI', url: 'https://venturebeat.com/category/ai/feed/', category: 'ai', label: 'VentureBeat AI' },
         { key: 'mittech', shortName: 'MIT Tech Review', url: 'https://www.technologyreview.com/topic/artificial-intelligence/feed', category: 'ai', label: 'MIT Tech Review' },
+        { key: 'venturebeat', shortName: 'VentureBeat AI', url: 'https://venturebeat.com/category/ai/feed/', category: 'ai', label: 'VentureBeat AI' },
         { key: 'arstechnica', shortName: 'Ars Technica AI', url: 'https://feeds.arstechnica.com/arstechnica/technology-lab', fallbackUrl: 'https://arstechnica.com/ai/feed/', category: 'ai', label: 'Ars Technica AI' }
       ];
 
