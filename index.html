@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- myFeed Frontend v56 -->
+<!-- myFeed Frontend v57 -->
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
   <script>
@@ -7636,11 +7636,11 @@
         flex-wrap: wrap !important;
         align-items: center !important;
         justify-content: space-between !important;
-        gap: 10px !important;
+        gap: 8px 10px !important;
       }
       #mpModalSheet.is-etf-tall .etf-controls-row .mp-seg-track {
         display: inline-flex !important;
-        flex-wrap: wrap !important;
+        flex-wrap: nowrap !important;
         align-items: center !important;
         justify-content: flex-start !important;
         width: auto !important;
@@ -7648,7 +7648,27 @@
         gap: 3px !important;
         padding: 3px !important;
         border-radius: 12px !important;
-        overflow: visible !important;
+        overflow-x: auto !important;
+        scrollbar-width: none !important;
+      }
+      #mpModalSheet.is-etf-tall .etf-controls-row .etf-asset-track {
+        display: flex !important;
+        flex: 1 0 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        flex-wrap: nowrap !important;
+        justify-content: space-between !important;
+        overflow-x: auto !important;
+        scrollbar-width: none !important;
+        box-sizing: border-box !important;
+      }
+      #mpModalSheet.is-etf-tall .etf-controls-row .etf-sub-controls {
+        display: flex !important;
+        flex: 1 0 100% !important;
+        width: 100% !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
       }
       #mpModalSheet.is-etf-tall .etf-controls-row .mp-chip-btn {
         flex: 0 0 auto !important;
@@ -25692,7 +25712,7 @@ ${JSON.stringify(compactPayload)}`;
       </div>
 
       <div class="etf-controls-row space-y-1.5 lg:space-y-0">
-        <div class="mp-seg-track flex-nowrap overflow-x-auto max-w-full" style="scrollbar-width:none;-webkit-overflow-scrolling:touch;">
+        <div class="mp-seg-track etf-asset-track flex-nowrap overflow-x-auto w-full max-w-full" style="scrollbar-width:none;-webkit-overflow-scrolling:touch;">
           <button type="button" class="mp-chip-btn shrink-0 ${currentEtfFilter === 'all' ? 'is-active' : ''}" data-etf-filter="all">همه</button>
           ${orderedPillAssets.map(a => {
             if (liveAssetSet.has(a)) {
@@ -25710,11 +25730,13 @@ ${JSON.stringify(compactPayload)}`;
             return `<button type="button" class="mp-chip-btn shrink-0 inline-flex items-center justify-center gap-1 opacity-45 cursor-not-allowed" disabled title="${_tip}" dir="ltr"><span class="w-2 h-2 rounded-full shrink-0" style="background:${colors[a] || '#64748b'}"></span>${tickers[a] || a.toUpperCase()}</button>`;
           }).join('')}
         </div>
-        <div class="mp-seg-track">
-          ${rangePills.map(p => `<button type="button" class="mp-chip-btn ${currentEtfRange === p.k ? 'is-active' : ''}" data-etf-range="${p.k}">${p.lbl}</button>`).join('')}
-        </div>
-        <div class="mp-seg-track">
-          ${overlayPills.map(o => `<button type="button" class="mp-chip-btn inline-flex items-center justify-center gap-1 ${currentEtfOverlay === o.k ? 'is-active' : ''}" data-etf-overlay="${o.k}" dir="ltr">${o.dot ? `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${o.dot}"></span>` : ''}${o.lbl}</button>`).join('')}
+        <div class="etf-sub-controls flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 w-full">
+          <div class="mp-seg-track">
+            ${rangePills.map(p => `<button type="button" class="mp-chip-btn ${currentEtfRange === p.k ? 'is-active' : ''}" data-etf-range="${p.k}">${p.lbl}</button>`).join('')}
+          </div>
+          <div class="mp-seg-track">
+            ${overlayPills.map(o => `<button type="button" class="mp-chip-btn inline-flex items-center justify-center gap-1 ${currentEtfOverlay === o.k ? 'is-active' : ''}" data-etf-overlay="${o.k}" dir="ltr">${o.dot ? `<span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${o.dot}"></span>` : ''}${o.lbl}</button>`).join('')}
+          </div>
         </div>
       </div>
 
