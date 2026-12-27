@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- myFeed Frontend v53 -->
+<!-- myFeed Frontend v54 -->
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
   <script>
@@ -7447,13 +7447,20 @@
       color: #cbd5e1;
       font-size: 12px;
       line-height: 1;
-      display: inline-flex;
+      display: none;
       align-items: center;
       justify-content: center;
-      opacity: 0.68;
+      opacity: 0.9;
       cursor: pointer;
       z-index: 4;
       transition: opacity 0.14s ease, background 0.14s ease, color 0.14s ease;
+    }
+    .watchlist-grid.is-edit-mode .wl-custom-remove-btn {
+      display: inline-flex;
+    }
+    #watchlistManageBtn.is-active {
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.72), 0 4px 12px rgba(14, 165, 233, 0.25);
+      background: rgba(14, 165, 233, 0.18);
     }
     .wl-custom-remove-btn:hover {
       opacity: 1;
@@ -9264,6 +9271,7 @@ function normalizePersianGlossaryTerms(rawText) {
         'bg-teal-600 text-white'
       ];
       let watchlistLoading = false;
+      let watchlistEditMode = false;
       let _serverWatchlistCoins = null;
       let _serverWatchlistFetchPromise = null;
 
@@ -10405,17 +10413,40 @@ function normalizePersianGlossaryTerms(rawText) {
             }
           };
 
-          // Primary parallel fetch (independent 3500ms timeouts): Binance-preferred, CoinGecko immediate fallback
-          const cgTask = withProviderTimeout(sig => fetchWlFromCoinGecko(coinId, tf, mode, sig), 3500)
-            .then(acceptIfMatched)
-            .catch(() => null);
-          const binTask = spotSym
-            ? withProviderTimeout(sig => fetchWlFromBinance(spotSym, tf, sig), 3500)
-                .then(acceptIfMatched)
-                .catch(() => null)
-            : Promise.resolve(null);
-          const [binRes, cgRes] = await Promise.all([binTask, cgTask]);
-          res = binRes || cgRes || null;
+          // 0) Worker proxy FIRST (/api/crypto-chart): zero client-side 451/429/CORS spam
+          try {
+            const wCfg = (typeof getMyFeedWorkerConfig === 'function') ? getMyFeedWorkerConfig() : null;
+            const wBase = String((wCfg && wCfg.url) || '').trim().replace(/\/+$/, '');
+            if (wBase) {
+              const wChartUrl = `${wBase}/api/crypto-chart?id=${encodeURIComponent(coinId)}&sym=${encodeURIComponent(spotSym || '')}&tf=${encodeURIComponent(tf)}`;
+              const wRes = await withProviderTimeout(async (sig) => {
+                const r = await fetch(wChartUrl, { signal: sig });
+                if (!r || !r.ok) return null;
+                const j = await r.json().catch(() => null);
+                if (!j || !j.ok || !Array.isArray(j.points) || j.points.length < 2) return null;
+                return {
+                  series: j.isCandle ? j.points : j.points.map(p => [p[0], p[4] ?? p[1]]),
+                  isCandle: !!j.isCandle,
+                  sourceLabel: j.source || 'chart'
+                };
+              }, 6000);
+              res = acceptIfMatched(wRes);
+            }
+          } catch (_wChartErr) { res = null; }
+
+          // 1) Client-side fallback ONLY if Worker endpoint is unreachable
+          if (!res && reqId === wlChartState.activeReqId && !ctrl.signal.aborted) {
+            const cgTask = withProviderTimeout(sig => fetchWlFromCoinGecko(coinId, tf, mode, sig), 3500)
+              .then(acceptIfMatched)
+              .catch(() => null);
+            const binTask = spotSym
+              ? withProviderTimeout(sig => fetchWlFromBinance(spotSym, tf, sig), 3500)
+                  .then(acceptIfMatched)
+                  .catch(() => null)
+              : Promise.resolve(null);
+            const [binRes, cgRes] = await Promise.all([binTask, cgTask]);
+            res = binRes || cgRes || null;
+          }
 
           // Secondary parallel fallback (independent 3500ms timeouts): ONLY if both primary sources fail
           if (!res && spotSym && reqId === wlChartState.activeReqId && !ctrl.signal.aborted) {
@@ -10488,7 +10519,7 @@ function normalizePersianGlossaryTerms(rawText) {
           }
           if (wlChartSourceHint) wlChartSourceHint.textContent = res.sourceLabel;
           if (res.isSparklineFallback) {
-            setWlNotice('اتصال زنده نمودار در دسترس نبود؛ نمودار کش‌شده ۷ روزه نمایش داده شد.');
+            setWlNotice('');
           } else if (mode === 'candle' && !res.isCandle) {
             setWlNotice('نمودار کندلی برای این بازه در دسترس نبود؛ حالت خطی نمایش داده شد.');
           } else {
@@ -11265,7 +11296,7 @@ function normalizePersianGlossaryTerms(rawText) {
         let bodyHtml = '';
         if (isMine) {
           bodyHtml = `
-            <div class="watchlist-grid" dir="ltr" lang="en">
+            <div class="watchlist-grid${watchlistEditMode ? ' is-edit-mode' : ''}" dir="ltr" lang="en">
               ${coins.map(c => {
                 const isPos = c.change24h >= 0;
                 const pctText = `${isPos ? '+' : ''}${c.change24h.toFixed(1)}%`;
@@ -11296,7 +11327,14 @@ function normalizePersianGlossaryTerms(rawText) {
                 `;
               }).join('')}
             </div>
-            <p class="text-[10px] text-slate-400 text-center pt-0.5">منبع قیمت زنده و نمودار ۲۴ ساعته: <span class="ltr-inline" lang="en">CoinGecko API</span></p>
+            ${watchlistEditMode && getLocalHiddenWatchlistSymbols().size > 0
+              ? `<div class="pt-1.5 flex justify-center">
+                   <button type="button" id="restoreHiddenWlBtn" class="ios-press glass-refresh-btn px-3 py-1.5 rounded-full text-[10.5px] font-bold text-sky-300">
+                     بازگردانی ارزهای مخفی (${toPersianDigits(getLocalHiddenWatchlistSymbols().size)})
+                   </button>
+                 </div>`
+              : ''}
+            <p class="text-[10px] text-slate-400 text-center pt-0.5">منبع قیمت زنده و نمودار ۲۴ ساعته: <span class="ltr-inline" lang="en">Binance / CoinGecko API</span></p>
           `;
         } else if (isRadar) {
           const savedChips = rxSavedTokens.map(tk => {
@@ -11508,6 +11546,12 @@ function normalizePersianGlossaryTerms(rawText) {
                 <p class="text-[10px] opacity-65 mt-0.5 truncate">${escapeHtml(subText)}</p>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
+                ${isMine ? `<button type="button" id="watchlistManageBtn" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-sky-300 shrink-0 active:scale-95 ${watchlistEditMode ? 'is-active' : ''}" aria-label="مدیریت واچ‌لیست" aria-pressed="${watchlistEditMode}" title="${watchlistEditMode ? 'پایان ویرایش' : 'مدیریت واچ‌لیست'}">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </button>` : ''}
                 ${isMine ? `<button type="button" id="addWatchlistCoinBtn" class="wl-add-btn glass-refresh-btn ios-press text-sky-300" aria-label="افزودن ارز" title="افزودن ارز به واچ‌لیست"><span>+</span><span>افزودن ارز</span></button>` : ''}
                 <button type="button" id="refreshWatchlistBtn" ${isSpinning ? 'disabled' : ''} aria-label="بروزرسانی" title="بروزرسانی" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-sky-300 shrink-0 active:scale-95">
                   <svg class="w-3.5 h-3.5 ${isSpinning ? 'animate-spin' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -11534,6 +11578,7 @@ function normalizePersianGlossaryTerms(rawText) {
             const next = btn.dataset.wlSubview;
             if (!next || next === mode) return;
             watchlistSubView = next;
+            if (next !== 'mine') watchlistEditMode = false;
             scrDropdownOpen = false;
             _mfAnimateNextWlPanel = true;
             host.dataset.wlSig = '';
@@ -11553,6 +11598,26 @@ function normalizePersianGlossaryTerms(rawText) {
           });
         }
 
+        // Manage / Edit mode gear button
+        const manageWlBtn = document.getElementById('watchlistManageBtn');
+        if (manageWlBtn) {
+          manageWlBtn.addEventListener('click', () => {
+            watchlistEditMode = !watchlistEditMode;
+            host.dataset.wlSig = '';
+            renderCryptoWatchlist();
+          });
+        }
+        // Restore locally hidden server coins
+        const restoreHiddenBtn = document.getElementById('restoreHiddenWlBtn');
+        if (restoreHiddenBtn) {
+          restoreHiddenBtn.addEventListener('click', () => {
+            saveLocalHiddenWatchlistSymbols(new Set());
+            host.dataset.wlSig = '';
+            renderCryptoWatchlist();
+            fetchCryptoWatchlist(true, false);
+            if (typeof showToast === 'function') showToast('ارزهای مخفی بازگردانی شدند', 'success');
+          });
+        }
         // Add custom coin button
         const addCoinBtn = document.getElementById('addWatchlistCoinBtn');
         if (addCoinBtn) {
@@ -11747,12 +11812,50 @@ function normalizePersianGlossaryTerms(rawText) {
             }
           };
 
+          // 0) Worker proxy FIRST (/api/crypto-prices): zero client-side 451/429/CORS console spam
+          try {
+            const wCfg = (typeof getMyFeedWorkerConfig === 'function') ? getMyFeedWorkerConfig() : null;
+            const wBase = String((wCfg && wCfg.url) || '').trim().replace(/\/+$/, '');
+            if (wBase && mergedCoins.length > 0) {
+              const symsParam = mergedCoins.map(c => String(c.spotSymbol || WL_SPOT_SYMBOL_MAP[c.id] || c.symbol || '').toUpperCase()).join(',');
+              const idsParam = mergedCoins.map(c => String(c.id || '').toLowerCase()).join(',');
+              const wPricesUrl = `${wBase}/api/crypto-prices?symbols=${encodeURIComponent(symsParam)}&ids=${encodeURIComponent(idsParam)}`;
+              const wRes = await fetchWithTimeout(wPricesUrl, 6000);
+              if (wRes && wRes.ok) {
+                const wJson = await wRes.json().catch(() => null);
+                if (wJson && wJson.ok && Array.isArray(wJson.coins) && wJson.coins.length > 0) {
+                  let workerFilledCount = 0;
+                  wJson.coins.forEach(row => {
+                    if (!row || !row.id) return;
+                    const entry = ensureEntry(row.id);
+                    if (row.image) entry.image = row.image;
+                    if (row.sparkline_in_7d && Array.isArray(row.sparkline_in_7d.price) && row.sparkline_in_7d.price.length > 0) {
+                      entry.sparkline_in_7d = { price: row.sparkline_in_7d.price.slice(-48) };
+                    }
+                    const px = Number(row.current_price);
+                    if (Number.isFinite(px) && px > 0) {
+                      entry.current_price = px;
+                      if (Number.isFinite(Number(row.price_change_percentage_24h))) {
+                        entry.price_change_percentage_24h = Number(row.price_change_percentage_24h);
+                      }
+                      workerFilledCount++;
+                    }
+                  });
+                  if (workerFilledCount > 0) {
+                    saveAndPaint();
+                    if (notify) showToast('قیمت‌های واچ‌لیست بروزرسانی شد', 'success');
+                    return true;
+                  }
+                }
+              }
+            }
+          } catch (_wPxErr) { /* fall through to direct client-side chain */ }
+
           let binOk = false;
           let cgOk = false;
           const binFilledIds = new Set();
 
-          // Fire Binance (6s) and CoinGecko (7s) simultaneously for fast progressive paint.
-          // Strict priority: Binance > CoinGecko > DexScreener (per coin via binFilledIds).
+          // Fallback ONLY if Worker proxy is unreachable: Binance > CoinGecko > DexScreener (per coin via binFilledIds).
           const binPromise = (binSyms.length > 0)
             ? fetchWithTimeout(`https://data-api.binance.vision/api/v3/ticker/24hr?symbols=${encodeURIComponent(JSON.stringify(binSyms))}`, 6000)
                 .then(res => (res && res.ok) ? res.json() : null)
