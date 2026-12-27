@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- myFeed Frontend v50 -->
+<!-- myFeed Frontend v51 -->
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
   <script>
@@ -10172,8 +10172,7 @@ function normalizePersianGlossaryTerms(rawText) {
         const pair = `${spotSym}USDT`;
         const qs = `symbol=${encodeURIComponent(pair)}&interval=${cfg.interval}&limit=${cfg.limit}`;
         const urls = [
-          `https://data-api.binance.vision/api/v3/klines?${qs}`,
-          `https://api.binance.com/api/v3/klines?${qs}`
+          `https://data-api.binance.vision/api/v3/klines?${qs}`
         ];
         for (const url of urls) {
           try {
@@ -10339,7 +10338,48 @@ function normalizePersianGlossaryTerms(rawText) {
         if (wlChartLoading) wlChartLoading.classList.remove('hidden');
         const ctrl = new AbortController();
         wlChartAbortCtrl = ctrl;
-        const timer = setTimeout(() => { try { ctrl.abort(); } catch (_e) {} }, 12000);
+        const timer = setTimeout(() => { try { ctrl.abort(); } catch (_e) {} }, 10000);
+
+        const withProviderTimeout = (runner, ms = 3500) => {
+          const pCtrl = new AbortController();
+          const onOuterAbort = () => { try { pCtrl.abort(); } catch (_e) {} };
+          if (ctrl.signal.aborted) onOuterAbort();
+          else ctrl.signal.addEventListener('abort', onOuterAbort, { once: true });
+          const pTimer = setTimeout(() => { try { pCtrl.abort(); } catch (_e) {} }, ms);
+          return Promise.resolve()
+            .then(() => runner(pCtrl.signal))
+            .finally(() => {
+              clearTimeout(pTimer);
+              ctrl.signal.removeEventListener('abort', onOuterAbort);
+            });
+        };
+
+        const formatChartLiveLabel = (src) => {
+          const s = String(src || '');
+          if (/binance/i.test(s)) return 'Binance live';
+          if (/coingecko/i.test(s)) return 'CoinGecko live';
+          if (/okx/i.test(s)) return 'OKX live';
+          if (/cryptocompare/i.test(s)) return 'CryptoCompare live';
+          return s || 'Chart live';
+        };
+
+        const buildCachedSparklineFallback = () => {
+          try {
+            const store = safeGetStorage(STORAGE_KEY_WATCHLIST, null);
+            const row = (store && Array.isArray(store.coins)) ? store.coins.find(c => c && c.id === coinId) : null;
+            const prices = (row && row.sparkline_in_7d && Array.isArray(row.sparkline_in_7d.price))
+              ? row.sparkline_in_7d.price.map(Number).filter(n => Number.isFinite(n) && n > 0)
+              : [];
+            if (prices.length < 2) return null;
+            const endTs = Number(store.fetchedAt) || Date.now();
+            const spanMs = 7 * 24 * 60 * 60 * 1000;
+            const stepMs = spanMs / Math.max(1, prices.length - 1);
+            const series = prices.map((p, i) => [Math.round(endTs - spanMs + i * stepMs), p]);
+            return { series, isCandle: false, sourceLabel: 'نمودار کش‌شده (۷ روزه)', isSparklineFallback: true };
+          } catch (_e) {
+            return null;
+          }
+        };
 
         try {
           const spotSym = forceCg ? '' : (WL_SPOT_SYMBOL_MAP[coinId] || wlChartState.spotSymbol || '');
@@ -10347,19 +10387,45 @@ function normalizePersianGlossaryTerms(rawText) {
           const acceptIfMatched = (candidate) => {
             if (!candidate || !Array.isArray(candidate.series) || !candidate.series.length) return null;
             if (isSeriesPriceMismatched(candidate.series, !!candidate.isCandle, refCardPrice)) return null;
-            return candidate;
+            return Object.assign({}, candidate, { sourceLabel: formatChartLiveLabel(candidate.sourceLabel) });
           };
+
+          const raceProviders = async (tasks) => {
+            if (!tasks.length) return null;
+            try {
+              return await Promise.any(tasks.map(fn =>
+                fn().then(cand => {
+                  const ok = acceptIfMatched(cand);
+                  if (!ok) throw new Error('provider_empty_or_mismatch');
+                  return ok;
+                })
+              ));
+            } catch (_e) {
+              return null;
+            }
+          };
+
+          // Primary parallel race (independent 3500ms timeouts): CoinGecko + data-api.binance.vision
+          const primaryTasks = [
+            () => withProviderTimeout(sig => fetchWlFromCoinGecko(coinId, tf, mode, sig), 3500)
+          ];
           if (spotSym) {
-            res = acceptIfMatched(await fetchWlFromBinance(spotSym, tf, ctrl.signal));
-            if (!res && reqId === wlChartState.activeReqId) {
-              res = acceptIfMatched(await fetchWlFromOkx(spotSym, tf, ctrl.signal));
-            }
-            if (!res && reqId === wlChartState.activeReqId) {
-              res = acceptIfMatched(await fetchWlFromCryptoCompare(spotSym, tf, ctrl.signal));
-            }
+            primaryTasks.push(() => withProviderTimeout(sig => fetchWlFromBinance(spotSym, tf, sig), 3500));
           }
+          res = await raceProviders(primaryTasks);
+
+          // Secondary parallel fallback (independent 3500ms timeouts): ONLY if both primary sources fail
+          if (!res && spotSym && reqId === wlChartState.activeReqId && !ctrl.signal.aborted) {
+            const fallbackTasks = [
+              () => withProviderTimeout(sig => fetchWlFromOkx(spotSym, tf, sig), 3500),
+              () => withProviderTimeout(sig => fetchWlFromCryptoCompare(spotSym, tf, sig), 3500)
+            ];
+            res = await raceProviders(fallbackTasks);
+          }
+
+          // Last-resort cached sparkline_in_7d fallback (avoid blank error screen)
           if (!res && reqId === wlChartState.activeReqId) {
-            res = await fetchWlFromCoinGecko(coinId, tf, mode, ctrl.signal);
+            res = buildCachedSparklineFallback();
           }
 
           if (reqId !== wlChartState.activeReqId || wlChartState.coinId !== coinId || wlChartState.tf !== tf) return;
@@ -10370,13 +10436,15 @@ function normalizePersianGlossaryTerms(rawText) {
           wlChartState.series = res.series;
           wlChartState.isCandleData = !!res.isCandle;
           wlChartState.scrubIndex = -1;
-          writeWlChartCache(cacheKey, {
-            ts: Date.now(),
-            coinId,
-            series: res.series,
-            isCandleData: !!res.isCandle,
-            sourceLabel: res.sourceLabel
-          });
+          if (!res.isSparklineFallback) {
+            writeWlChartCache(cacheKey, {
+              ts: Date.now(),
+              coinId,
+              series: res.series,
+              isCandleData: !!res.isCandle,
+              sourceLabel: res.sourceLabel
+            });
+          }
           const refP = res.series[0][1];
           const lastP = res.isCandle ? res.series[res.series.length - 1][4] : res.series[res.series.length - 1][1];
           [wlChartPrice, wlChartDelta, wlChartCanvas].forEach(el => {
@@ -10416,7 +10484,9 @@ function normalizePersianGlossaryTerms(rawText) {
             }
           }
           if (wlChartSourceHint) wlChartSourceHint.textContent = res.sourceLabel;
-          if (mode === 'candle' && !res.isCandle) {
+          if (res.isSparklineFallback) {
+            setWlNotice('اتصال زنده نمودار در دسترس نبود؛ نمودار کش‌شده ۷ روزه نمایش داده شد.');
+          } else if (mode === 'candle' && !res.isCandle) {
             setWlNotice('نمودار کندلی برای این بازه در دسترس نبود؛ حالت خطی نمایش داده شد.');
           } else {
             setWlNotice('');
@@ -10426,6 +10496,7 @@ function normalizePersianGlossaryTerms(rawText) {
         } catch (_err) {
           if (reqId !== wlChartState.activeReqId || wlChartState.coinId !== coinId) return;
           if (!wlChartState.series.length) {
+            if (wlChartSourceHint) wlChartSourceHint.textContent = 'خطا در دریافت نمودار';
             resetWlHeaderDeltaForLoading();
             setWlNotice('دریافت داده نمودار ممکن نشد؛ کمی بعد دوباره تلاش کنید.');
           }
