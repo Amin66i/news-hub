@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- index_v75_final.html — myFeed Frontend v75 (Clean NEAR Admin Pill + Sleeker Liquid Glass 4-Tab Capsule w/ GPU Sliding Active Pill + Mobile Bottom-Nav Collapse-Lock + Fixed Screener Item Click Bug + All v74 Invariants Intact)
+<!-- index_v76_final.html — myFeed Frontend v76 (Fixed /api/whales Worker Base URL + Persistent GPU Sliding Pill Across All 4 Tabs + Ultra-Minimal 3-Preset In-App Screener w/ Real Signal Badges & Bottom Sheet + Watchlist Add + Dead Code Cleanup + All v75 Invariants Intact)
+     Prev: index_v75_final.html — myFeed Frontend v75 (Clean NEAR Admin Pill + Sleeker Liquid Glass 4-Tab Capsule w/ GPU Sliding Active Pill + Mobile Bottom-Nav Collapse-Lock + Fixed Screener Item Click Bug + All v74 Invariants Intact)
      Prev: index_v74_final.html — myFeed Frontend v74 (Silky 820ms Two-Piece Liquid Glass Mobile Bottom-Nav Split Morph from c_a0cbb33637963b7a + All v73 Invariants Intact)
      Prev: index_v73_final.html — myFeed Frontend v73 (Verbatim Approved Design #1 4-Tab Full-Pill Radar Bar Copied from c_571944194c13f32f: Solid Humpback Whale w/ Throat Grooves, Exact Star/Terminal/Sonar SVGs, Full-Pill Warm Ivory/Obsidian Capsule + All v72 Invariants Intact)
      Prev: index_v72_final.html — myFeed Frontend v72 (Pointer Events Drag & Drop Reordering Inside Watchlist Manage Mode w/ localStorage Persistence `myfeed_wl_order_v1` + All v71 Invariants Intact)
@@ -713,39 +714,7 @@
     .wl-neg { color: #f87171; }
     .wl-spark-pos { stroke: #34d399; }
     .wl-spark-neg { stroke: #f87171; }
-    /* Watchlist / Market Radar Segmented Switch */
-    .wl-mode-seg {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      padding: 3px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-    html[data-theme="light"] .wl-mode-seg {
-      background: rgba(255, 255, 255, 0.44);
-      border-color: rgba(255, 255, 255, 0.72);
-      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
-    }
-    .wl-mode-seg-btn {
-      height: 32px;
-      border-radius: 13px;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #CBD5E1;
-      transition: background-color 0.18s ease, color 0.18s ease, transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .wl-mode-seg-btn:active { transform: scale(0.97); }
-    .wl-mode-seg-btn.is-active {
-      background: rgba(255, 255, 255, 0.18);
-      color: #FFFFFF;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.26);
-    }
-    html[data-theme="light"] .wl-mode-seg-btn {
-      color: #475569;
-    }
-    /* Smooth GPU-accelerated panel content transition across tabs (no sliding pill thumbs) */
+    /* Smooth GPU-accelerated panel content transition across tabs */
     @keyframes mfPanelEnter {
       from {
         opacity: 0;
@@ -765,11 +734,6 @@
         animation: none !important;
         will-change: auto;
       }
-    }
-    html[data-theme="light"] .wl-mode-seg-btn.is-active {
-      background: rgba(255, 255, 255, 0.88);
-      color: #0F172A;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08), inset 0 1px 0 #FFFFFF;
     }
     /* Lightweight Market Radar Cards (GPU-cached, zero scroll lag) */
     .radar-card {
@@ -5611,6 +5575,179 @@
     }
     html[data-theme="light"] .mf-scr-buybar > span { background: #0E9266; }
 
+    /* === v76 Screener Ultra-Minimal Presets, Signal Badges & In-App Detail Sheet === */
+    .mf-scr-preset-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .mf-scr-preset-bar::-webkit-scrollbar { display: none; }
+    .mf-scr-preset-pill {
+      padding: 5px 11px;
+      border-radius: 9999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .mf-scr-preset-pill.is-active {
+      background: rgba(255, 255, 255, 0.90);
+      color: #0f172a;
+      border-color: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+    html[data-theme="light"] .mf-scr-preset-pill {
+      background: rgba(255, 255, 255, 0.50);
+      border-color: rgba(15, 23, 42, 0.08);
+      color: #475569;
+    }
+    html[data-theme="light"] .mf-scr-preset-pill.is-active {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: rgba(15, 23, 42, 0.10);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07);
+    }
+    .mf-scr-sig-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      font-size: 9px;
+      font-weight: 800;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+    .mf-scr-sig-whale {
+      background: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.30);
+    }
+    html[data-theme="light"] .mf-scr-sig-whale {
+      background: rgba(2, 132, 199, 0.10);
+      color: #0369a1;
+      border-color: rgba(2, 132, 199, 0.24);
+    }
+    .mf-scr-sig-buy {
+      background: rgba(14, 146, 102, 0.16);
+      color: #4BB892;
+      border: 1px solid rgba(75, 184, 146, 0.30);
+    }
+    html[data-theme="light"] .mf-scr-sig-buy {
+      background: rgba(14, 146, 102, 0.10);
+      color: #0E9266;
+      border-color: rgba(14, 146, 102, 0.24);
+    }
+    .mf-scr-sig-vol {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.30);
+    }
+    html[data-theme="light"] .mf-scr-sig-vol {
+      background: rgba(217, 119, 6, 0.10);
+      color: #b45309;
+      border-color: rgba(217, 119, 6, 0.24);
+    }
+    .mf-scr-sig-sync {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.30);
+    }
+    html[data-theme="light"] .mf-scr-sig-sync {
+      background: rgba(5, 150, 105, 0.10);
+      color: #047857;
+      border-color: rgba(5, 150, 105, 0.24);
+    }
+    .mf-scr-pct-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1.5px 7px;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .mf-scr-pct-pill.is-pos {
+      background: rgba(14, 146, 102, 0.15);
+      color: #4BB892;
+    }
+    html[data-theme="light"] .mf-scr-pct-pill.is-pos { color: #0E9266; }
+    .mf-scr-pct-pill.is-neg {
+      background: rgba(209, 56, 83, 0.15);
+      color: #E2788A;
+    }
+    html[data-theme="light"] .mf-scr-pct-pill.is-neg { color: #D13853; }
+    .mf-scr-caption {
+      font-size: 10px;
+      line-height: 1.5;
+      opacity: 0.68;
+      padding: 0 2px;
+    }
+    .mf-scr-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .mf-scr-detail-cell {
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    html[data-theme="light"] .mf-scr-detail-cell {
+      background: rgba(255, 253, 249, 0.90);
+      border-color: rgba(15, 23, 42, 0.075);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
+    }
+    .mf-scr-detail-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0.68;
+    }
+    .mf-scr-detail-val {
+      font-size: 14px;
+      font-weight: 900;
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .mf-scr-detail-hint {
+      font-size: 9.5px;
+      line-height: 1.45;
+      opacity: 0.60;
+      margin-top: 3px;
+    }
+    .mf-scr-add-wl-btn {
+      width: 100%;
+      height: 44px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #0284c7;
+      color: #ffffff;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.28);
+      transition: transform 140ms ease, opacity 140ms ease;
+    }
+    .mf-scr-add-wl-btn:disabled {
+      opacity: 0.62;
+      background: rgba(14, 146, 102, 0.20);
+      color: #0E9266;
+      border-color: rgba(14, 146, 102, 0.30);
+      box-shadow: none;
+    }
+    html[data-theme="dark"] .mf-scr-add-wl-btn:disabled { color: #4BB892; }
+
     /* === Analysis Modals: Tall ETF height & Warm Translucent Inner Cards (Android flat opaque) === */
     
     /* === v64.1 Liquidations 24h Card & Modal (Approved Neutral Frosted Glass) === */
@@ -9602,6 +9739,21 @@
   </div>
 
   <!-- Watchlist Coin Chart Bottom Sheet (TradingView x Liquid Glass) -->
+  <div id="scrDetailBackdrop" class="wl-chart-backdrop" aria-hidden="true"></div>
+  <div id="scrDetailSheet" class="wl-chart-sheet" role="dialog" aria-modal="true" aria-labelledby="scrDetailTitle">
+    <div class="w-10 h-1 rounded-full bg-slate-400/40 mx-auto mb-3"></div>
+    <div class="flex items-start justify-between gap-2 mb-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 min-w-0" dir="ltr">
+          <h3 id="scrDetailTitle" class="text-base font-black truncate">—</h3>
+          <span id="scrDetailChain" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/15 text-sky-500 shrink-0">—</span>
+        </div>
+        <p id="scrDetailSub" class="text-[11px] opacity-65 mt-0.5 truncate">—</p>
+      </div>
+      <button type="button" id="scrDetailCloseBtn" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center shrink-0" aria-label="بستن">×</button>
+    </div>
+    <div id="scrDetailBody" class="space-y-3 pb-3"></div>
+  </div>
   <div id="wlChartBackdrop" class="wl-chart-backdrop" aria-hidden="true"></div>
   <div id="wlChartSheet" class="wl-chart-sheet" role="dialog" aria-modal="true" aria-labelledby="wlChartName">
     <div id="wlChartDragZone" class="wl-drag-zone shrink-0">
@@ -12270,29 +12422,9 @@ function normalizePersianGlossaryTerms(rawText) {
         }
       }
 
-      // === Phase 1: Contract Radar & Live Screener (Real Data Only) ===
-      const STORAGE_KEY_RADAR_TOKENS = 'myfeed_radar_tokens_v1';
-      let rxSavedTokens = (() => {
-        const arr = safeGetStorage(STORAGE_KEY_RADAR_TOKENS, []);
-        return Array.isArray(arr) ? arr.filter(x => x && x.address) : [];
-      })();
-      let rxActiveAddress = rxSavedTokens.length ? rxSavedTokens[0].address : '';
-      let rxActiveNetwork = rxSavedTokens.length ? (rxSavedTokens[0].chain || '') : '';
-      let rxData = null;
-      let rxLoading = false;
-      let rxError = '';
-      let rxTradeFilter = 'all'; // 'all' | 'sell' | 'buy' | '10k'
-      let rxArmedRemoveAddr = '';
-      let rxArmedRemoveTimer = null;
-
+      // === v76: Ultra-Minimal Live Screener State (Real Data Only, Zero Mock Numbers) ===
       let scrChain = 'all'; // 'all' | 'solana' | 'ethereum' | 'base' | 'bsc' | 'arbitrum'
-      let scrSort = 'volumeH24'; // 'volumeH24' | 'changeH24' | 'changeH1' | 'losers' | 'liquidityUsd' | 'volLiq' | 'buyRatio' | 'inflow'
-      let scrMinLiq = 0; // 0 | 50000 | 250000 | 1000000
-      let scrMinVol = 0; // 0 | 100000 | 500000 | 2000000
-      let scrBuy55 = false;
-      let scrVol10 = false;
-      let scrMomentum1h = false;
-      let scrFiltersOpen = false;
+      let scrPreset = 'hot'; // 'hot' | 'gainers' | 'volatility'
       let scrRows = [];
       let scrLoading = false;
       let scrError = '';
@@ -12354,13 +12486,6 @@ function normalizePersianGlossaryTerms(rawText) {
         if (diffHr < 24) return `${diffHr}h پیش`;
         return `${Math.round(diffHr / 24)}d پیش`;
       }
-      function rxFilterTrades(trades, mode) {
-        const list = Array.isArray(trades) ? trades : [];
-        if (mode === 'sell') return list.filter(t => t && t.kind === 'sell');
-        if (mode === 'buy') return list.filter(t => t && t.kind === 'buy');
-        if (mode === '10k') return list.filter(t => t && Number(t.amountUsd) >= 10000);
-        return list;
-      }
       function rxInflowScore(r) {
         const ch = Number(r && r.changeH24) || 0;
         const vol = Math.max(10, Number(r && r.volumeH24) || 0);
@@ -12397,129 +12522,190 @@ function normalizePersianGlossaryTerms(rawText) {
         if (fdv !== null && fdv > 0) return { label: 'FDV', value: fdv };
         return null;
       }
-      function rxFilterScreenerRows(rows, opts) {
-        const list = Array.isArray(rows) ? rows : [];
-        const minLiq = Number(opts && opts.minLiq) || 0;
-        const minVol = Number(opts && opts.minVol) || 0;
-        const buy55 = Boolean(opts && opts.buy55);
-        const vol10 = Boolean(opts && opts.vol10);
-        const momentum1h = Boolean(opts && opts.momentum1h);
-        return list.filter(r => {
-          if (!r) return false;
-          if (minLiq > 0 && (Number(r.liquidityUsd) || 0) < minLiq) return false;
-          if (minVol > 0 && (Number(r.volumeH24) || 0) < minVol) return false;
-          if (buy55) {
-            const br = rxBuyRatioVal(r);
-            if (br === null || br < 0.55) return false;
-          }
-          if (vol10 && Math.abs(Number(r.changeH24) || 0) < 10) return false;
-          if (momentum1h) {
-            const h1 = rxFiniteOrNull(r.changeH1);
-            if (h1 === null || h1 <= 0 || (Number(r.changeH24) || 0) <= 0) return false;
-          }
-          return true;
-        });
-      }
-      function rxSortScreenerRows(rows, sortKey) {
-        const copy = Array.isArray(rows) ? rows.slice() : [];
-        if (sortKey === 'losers') {
-          copy.sort((a, b) => {
-            const ca = Number(a && a.changeH24) || 0;
-            const cb = Number(b && b.changeH24) || 0;
+      function scrApplyPreset(rows, presetKey) {
+        const list = Array.isArray(rows) ? rows.filter(Boolean).slice() : [];
+        if (presetKey === 'gainers') {
+          const pos = list.filter(r => (Number(r.changeH24) || 0) > 0);
+          const pool = pos.length > 0 ? pos : list;
+          pool.sort((a, b) => (Number(b.changeH24) || 0) - (Number(a.changeH24) || 0));
+          return pool;
+        }
+        if (presetKey === 'volatility') {
+          const highVol = list.filter(r => Math.abs(Number(r.changeH24) || 0) >= 10 || (Number(r.changeH24) || 0) < 0);
+          const pool = highVol.length > 0 ? highVol : list;
+          pool.sort((a, b) => {
+            const ca = Number(a.changeH24) || 0;
+            const cb = Number(b.changeH24) || 0;
             const aNeg = ca < 0 ? 0 : 1;
             const bNeg = cb < 0 ? 0 : 1;
             if (aNeg !== bNeg) return aNeg - bNeg;
-            return ca - cb;
+            if (aNeg === 0) return ca - cb;
+            return Math.abs(cb) - Math.abs(ca);
           });
-          return copy;
+          return pool;
         }
-        if (sortKey === 'changeH1') {
-          return copy
-            .filter(r => rxFiniteOrNull(r && r.changeH1) !== null)
-            .sort((a, b) => rxFiniteOrNull(b.changeH1) - rxFiniteOrNull(a.changeH1));
-        }
-        if (sortKey === 'volLiq') {
-          return copy
-            .filter(r => (Number(r && r.liquidityUsd) || 0) > 0)
-            .sort((a, b) => rxVolLiqRatio(b) - rxVolLiqRatio(a));
-        }
-        if (sortKey === 'buyRatio') {
-          return copy
-            .filter(r => ((Number(r && r.buysH24) || 0) + (Number(r && r.sellsH24) || 0)) > 0)
-            .sort((a, b) => rxBuyRatioVal(b) - rxBuyRatioVal(a));
-        }
-        if (sortKey === 'inflow') {
-          return copy
-            .filter(r => (Number(r && r.changeH24) || 0) > 1)
-            .sort((a, b) => rxInflowScore(b) - rxInflowScore(a));
-        }
-        const key = (sortKey === 'changeH24' || sortKey === 'liquidityUsd') ? sortKey : 'volumeH24';
-        copy.sort((a, b) => (Number(b && b[key]) || 0) - (Number(a && a[key]) || 0));
-        return copy;
+        // 'hot' (default): sort by 24h volume descending
+        list.sort((a, b) => (Number(b.volumeH24) || 0) - (Number(a.volumeH24) || 0));
+        return list;
       }
-      function rxSaveToken(entry) {
-        if (!entry || !entry.address) return;
-        const low = entry.address.toLowerCase();
-        rxSavedTokens = rxSavedTokens.filter(x => String(x.address || '').toLowerCase() !== low);
-        rxSavedTokens.unshift({
-          address: entry.address,
-          symbol: entry.symbol || entry.address.slice(0, 6),
-          chain: entry.chain || ''
-        });
-        rxSavedTokens = rxSavedTokens.slice(0, 12);
-        safeSetStorage(STORAGE_KEY_RADAR_TOKENS, rxSavedTokens);
-      }
-      function rxRemoveToken(addr) {
-        const low = String(addr || '').toLowerCase();
-        rxSavedTokens = rxSavedTokens.filter(x => String(x.address || '').toLowerCase() !== low);
-        safeSetStorage(STORAGE_KEY_RADAR_TOKENS, rxSavedTokens);
-        if (rxActiveAddress.toLowerCase() === low) {
-          rxActiveAddress = rxSavedTokens.length ? rxSavedTokens[0].address : '';
-          rxActiveNetwork = rxSavedTokens.length ? (rxSavedTokens[0].chain || '') : '';
-          rxData = null;
-          rxError = '';
+      function scrDeriveSignals(r, whalesArr) {
+        const signals = [];
+        if (!r) return signals;
+        const sym = String(r.symbol || '').toUpperCase();
+        const ch24 = Number(r.changeH24) || 0;
+        const h1 = rxFiniteOrNull(r.changeH1);
+        const br = rxBuyRatioVal(r);
+        const whales = Array.isArray(whalesArr) ? whalesArr : [];
+        const matchedWhales = whales.filter(w => w && String(w.symbol || '').toUpperCase() === sym && (Number(w.amountUsd) || 0) >= 25000000);
+        if (matchedWhales.length > 0) {
+          const totalUsd = matchedWhales.reduce((sum, w) => sum + (Number(w.amountUsd) || 0), 0);
+          signals.push({
+            key: 'whale',
+            cls: 'mf-scr-sig-whale',
+            label: 'فعالیت نهنگ',
+            desc: `${toPersianDigits(matchedWhales.length)} تراکنش بزرگ بالای ۲۵M دلار (مجموع ${formatWhaleUsdCompact(totalUsd)}) در هشدار نهنگ‌ها ثبت شده است.`
+          });
         }
-      }
-      async function fetchRxToken(address, network = '') {
-        const cleanAddr = String(address || '').trim();
-        if (!/^[A-Za-z0-9]{20,64}$/.test(cleanAddr)) {
-          rxError = 'لطفاً یک آدرس کانترکت معتبر وارد کنید.';
-          rxLoading = false;
-          const host = document.getElementById('cryptoWatchlistSection');
-          if (host) { host.dataset.wlSig = ''; renderCryptoWatchlist(); }
-          return;
+        if (br !== null && br >= 0.55) {
+          signals.push({
+            key: 'buy',
+            cls: 'mf-scr-sig-buy',
+            label: 'فشار خرید',
+            desc: `نسبت خرید به کل معاملات ۲۴ ساعت گذشته ${toPersianDigits(Math.round(br * 100))}٪ است.`
+          });
         }
-        rxActiveAddress = cleanAddr;
-        rxActiveNetwork = network || '';
-        rxLoading = true;
-        rxError = '';
-        const host = document.getElementById('cryptoWatchlistSection');
-        if (host) { host.dataset.wlSig = ''; renderCryptoWatchlist(); }
-        try {
-          const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://api.myfeed.agency' };
-          const q = `address=${encodeURIComponent(cleanAddr)}${network ? `&network=${encodeURIComponent(network)}` : ''}`;
-          const res = await fetch(`${wCfg.url}/api/radar/token?${q}`);
-          if (res.status === 404) {
-            rxData = null;
-            rxError = 'اندپوینت /api/radar/token هنوز روی کلودفلر دیپلوی نشده است.';
-          } else {
-            const json = await res.json();
-            if (json && json.ok && json.token) {
-              rxData = json;
-              rxError = '';
-              rxSaveToken({ address: json.token.address || cleanAddr, symbol: json.token.symbol, chain: json.token.chain });
-            } else {
-              rxData = null;
-              rxError = (json && json.error) || 'داده‌ای برای این کانترکت یافت نشد.';
+        if (Math.abs(ch24) >= 10) {
+          signals.push({
+            key: 'vol',
+            cls: 'mf-scr-sig-vol',
+            label: 'نوسان شدید',
+            desc: `تغییر قیمت ۲۴ ساعت گذشته (${ch24 >= 0 ? '+' : ''}${ch24.toFixed(1)}٪) فراتر از ۱۰٪ است.`
+          });
+        }
+        if (h1 !== null && h1 > 0 && ch24 > 0) {
+          signals.push({
+            key: 'sync',
+            cls: 'mf-scr-sig-sync',
+            label: 'رشد هم‌زمان',
+            desc: `هم در ۱ ساعت اخیر (+${h1.toFixed(1)}٪) و هم در ۲۴ ساعت (+${ch24.toFixed(1)}٪) مثبت بوده است.`
+          });
+        }
+        return signals;
+      }
+      function closeScreenerDetailSheet() {
+        const sheet = document.getElementById('scrDetailSheet');
+        const bd = document.getElementById('scrDetailBackdrop');
+        if (sheet) sheet.classList.remove('open');
+        if (bd) bd.classList.remove('open');
+        if (typeof syncBodyScrollLock === 'function') syncBodyScrollLock();
+      }
+      function openScreenerDetailSheet(row) {
+        const sheet = document.getElementById('scrDetailSheet');
+        const bd = document.getElementById('scrDetailBackdrop');
+        const titleEl = document.getElementById('scrDetailTitle');
+        const chainEl = document.getElementById('scrDetailChain');
+        const subEl = document.getElementById('scrDetailSub');
+        const bodyEl = document.getElementById('scrDetailBody');
+        if (!sheet || !bd || !bodyEl || !row) return;
+
+        const sym = String(row.symbol || '').toUpperCase();
+        const name = String(row.name || sym);
+        const chainLbl = RX_CHAIN_LABELS[row.chain] || String(row.chain || 'all').toUpperCase();
+        const ch24 = Number(row.changeH24) || 0;
+        const pos24 = ch24 >= 0;
+        const h1 = rxFiniteOrNull(row.changeH1);
+        const liq = Number(row.liquidityUsd) || 0;
+        const vol24 = Number(row.volumeH24) || 0;
+        const valInfo = rxPickValuation(row);
+        const vl = rxVolLiqRatio(row);
+        const br = rxBuyRatioVal(row);
+        const bPct = br !== null ? Math.round(br * 100) : null;
+        const signals = scrDeriveSignals(row, whaleItems);
+        const alreadyInWl = (typeof getMergedWatchlistCoins === 'function')
+          ? getMergedWatchlistCoins().some(c => String(c.symbol || '').toUpperCase() === sym || (row.address && String(c.id || '').toLowerCase() === String(row.address).toLowerCase()))
+          : false;
+
+        if (titleEl) titleEl.textContent = sym;
+        if (chainEl) chainEl.textContent = chainLbl;
+        if (subEl) subEl.textContent = `${name} • ${rxFmtPrice(row.priceUsd)}`;
+
+        const metricCells = [
+          `<div class="mf-scr-detail-cell">
+             <div class="mf-scr-detail-lbl">قیمت لحظه‌ای</div>
+             <div class="mf-scr-detail-val" dir="ltr">${escapeHtml(rxFmtPrice(row.priceUsd))}</div>
+             <div class="mf-scr-detail-hint ${pos24 ? 'mf-scr-pos-text' : 'mf-scr-neg-text'}" dir="ltr">${pos24 ? '+' : ''}${ch24.toFixed(2)}% (۲۴h)${h1 !== null ? ` • ${h1 >= 0 ? '+' : ''}${h1.toFixed(1)}% (۱h)` : ''}</div>
+           </div>`,
+          `<div class="mf-scr-detail-cell">
+             <div class="mf-scr-detail-lbl">حجم معاملات ۲۴h</div>
+             <div class="mf-scr-detail-val" dir="ltr">${escapeHtml(rxFmtUsdCompact(vol24))}</div>
+             <div class="mf-scr-detail-hint">مجموع معاملات ثبت‌شده در ۲۴ ساعت اخیر.</div>
+           </div>`
+        ];
+        if (valInfo) {
+          metricCells.push(`<div class="mf-scr-detail-cell">
+             <div class="mf-scr-detail-lbl">${valInfo.label === 'MCap' ? 'ارزش بازار (MCap)' : 'ارزش رقیق‌شده (FDV)'}</div>
+             <div class="mf-scr-detail-val" dir="ltr">${escapeHtml(rxFmtUsdCompact(valInfo.value))}</div>
+             <div class="mf-scr-detail-hint">${valInfo.label === 'MCap' ? 'ارزش کل عرضه در گردش.' : 'ارزش کل در صورت آزادسازی تمام توکن‌ها.'}</div>
+           </div>`);
+        }
+        if (liq > 0) {
+          metricCells.push(`<div class="mf-scr-detail-cell">
+             <div class="mf-scr-detail-lbl">نقدینگی استخر</div>
+             <div class="mf-scr-detail-val" dir="ltr">${escapeHtml(rxFmtUsdCompact(liq))}</div>
+             <div class="mf-scr-detail-hint">عمق استخر نقدینگی در صرافی غیرمتمرکز.</div>
+           </div>`);
+        }
+        if (vl !== null) {
+          metricCells.push(`<div class="mf-scr-detail-cell">
+             <div class="mf-scr-detail-lbl">نسبت حجم به نقدینگی (V/L)</div>
+             <div class="mf-scr-detail-val" dir="ltr">${escapeHtml(rxFmtVlRatio(vl))}</div>
+             <div class="mf-scr-detail-hint">گردش بالای ۱x نشانه تحرک شدید معامله‌گران است.</div>
+           </div>`);
+        }
+        if (bPct !== null) {
+          metricCells.push(`<div class="mf-scr-detail-cell">
+             <div class="mf-scr-detail-lbl">فشار خرید ۲۴h</div>
+             <div class="mf-scr-detail-val flex items-center gap-2" dir="ltr"><span>${bPct}%</span><span class="mf-scr-buybar" style="width:48px;height:6px;"><span style="width:${Math.max(0, Math.min(100, bPct))}%"></span></span></div>
+             <div class="mf-scr-detail-hint">${toPersianDigits(Number(row.buysH24) || 0)} خرید در برابر ${toPersianDigits(Number(row.sellsH24) || 0)} فروش.</div>
+           </div>`);
+        }
+
+        const sigHtml = signals.length
+          ? `<div class="space-y-1.5">
+               <div class="text-[11px] font-extrabold opacity-80">سیگنال‌های زنده تشخیص‌داده‌شده</div>
+               ${signals.map(sg => `<div class="mf-scr-detail-cell flex items-start gap-2">
+                 <span class="mf-scr-sig-badge ${sg.cls} shrink-0">${escapeHtml(sg.label)}</span>
+                 <span class="text-[10.5px] leading-relaxed opacity-80">${escapeHtml(sg.desc)}</span>
+               </div>`).join('')}
+             </div>`
+          : `<div class="mf-scr-detail-cell text-[10.5px] opacity-70">در حال حاضر سیگنال خاصی (نهنگ، فشار خرید بالای ۵۵٪، نوسان بالای ۱۰٪ یا رشد هم‌زمان) برای این توکن فعال نیست.</div>`;
+
+        const coinId = String(row.address || sym).trim().toLowerCase();
+        bodyEl.innerHTML = `
+          <div class="mf-scr-detail-grid">${metricCells.join('')}</div>
+          ${sigHtml}
+          <button type="button" id="scrDetailAddWlBtn" class="mf-scr-add-wl-btn ios-press" ${alreadyInWl ? 'disabled' : ''}>
+            ${alreadyInWl ? '✓ در واچ‌لیست شما موجود است' : '+ افزودن به واچ‌لیست'}
+          </button>
+        `;
+
+        const addBtn = document.getElementById('scrDetailAddWlBtn');
+        if (addBtn && !alreadyInWl) {
+          addBtn.addEventListener('click', async () => {
+            if (typeof addCustomWatchlistCoin !== 'function') return;
+            const added = await addCustomWatchlistCoin({ id: coinId, symbol: sym, name });
+            if (added) {
+              addBtn.disabled = true;
+              addBtn.textContent = '✓ در واچ‌لیست شما موجود است';
             }
-          }
-        } catch {
-          rxData = null;
-          rxError = 'خطا در دریافت داده زنده رادار. لطفاً اتصال یا دیپلوی Worker را بررسی کنید.';
-        } finally {
-          rxLoading = false;
-          if (host) { host.dataset.wlSig = ''; renderCryptoWatchlist(); }
+          });
         }
+
+        requestAnimationFrame(() => {
+          bd.classList.add('open');
+          sheet.classList.add('open');
+          if (typeof syncBodyScrollLock === 'function') requestAnimationFrame(syncBodyScrollLock);
+        });
       }
       async function fetchRxScreener(force = false) {
         if (scrLoading) return;
@@ -12667,7 +12853,7 @@ function normalizePersianGlossaryTerms(rawText) {
         } finally {
           ttAdminStatusLoading = false;
           if (watchlistSubView === 'radar') {
-            const host = document.getElementById('watchlistContainer');
+            const host = document.getElementById('cryptoWatchlistSection');
             if (host) { host.dataset.wlSig = ''; renderCryptoWatchlist(); }
           }
         }
@@ -12696,7 +12882,7 @@ function normalizePersianGlossaryTerms(rawText) {
         } finally {
           ttAdminSyncing = false;
           if (watchlistSubView === 'radar') {
-            const host = document.getElementById('watchlistContainer');
+            const host = document.getElementById('cryptoWatchlistSection');
             if (host) { host.dataset.wlSig = ''; renderCryptoWatchlist(); }
           }
         }
@@ -12732,7 +12918,7 @@ function normalizePersianGlossaryTerms(rawText) {
         if (prev && prev.loading) return;
         if (!force && prev && prev.data && (Date.now() - (prev.data.updatedAt || 0)) < 120000) return;
         ttDataMap[tok.id] = { loading: true, error: '', data: prev ? prev.data : null };
-        const host = document.getElementById('watchlistContainer');
+        const host = document.getElementById('cryptoWatchlistSection');
         if (host && watchlistSubView === 'radar') {
           host.dataset.wlSig = '';
           renderCryptoWatchlist();
@@ -12756,7 +12942,7 @@ function normalizePersianGlossaryTerms(rawText) {
         } catch (err) {
           ttDataMap[tok.id] = { loading: false, error: (err && err.message) || 'خطا در ارتباط با سرور', data: prev ? prev.data : null };
         } finally {
-          const h2 = document.getElementById('watchlistContainer');
+          const h2 = document.getElementById('cryptoWatchlistSection');
           if (h2 && watchlistSubView === 'radar') {
             h2.dataset.wlSig = '';
             renderCryptoWatchlist();
@@ -13009,7 +13195,8 @@ function normalizePersianGlossaryTerms(rawText) {
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), 8000);
         try {
-          const base = (typeof API_BASE === 'string' && API_BASE) ? API_BASE : '';
+          const wCfg = (typeof getMyFeedWorkerConfig === 'function') ? getMyFeedWorkerConfig() : { url: 'https://api.myfeed.agency' };
+          const base = String((wCfg && wCfg.url) || 'https://api.myfeed.agency').trim().replace(/\/+$/, '');
           const resp = await fetch(`${base}/api/whales${force ? '?refresh=1' : ''}`, { signal: ctrl.signal });
           if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
           const data = await resp.json();
@@ -13080,7 +13267,7 @@ function normalizePersianGlossaryTerms(rawText) {
           : (isRadar
               ? `tt|${ttIsAdmin()?1:0}|${ttFormOpen?1:0}|${ttFormChain}|${ttTokens.length}|${ttAdminStatus?JSON.stringify(ttAdminStatus):''}|${ttTokens.map(t => `${t.id}:${(ttDataMap[t.id]&&ttDataMap[t.id].loading)?1:0}:${(ttDataMap[t.id]&&ttDataMap[t.id].data&&ttDataMap[t.id].data.updatedAt)||0}`).join(',')}`
               : (isScreener
-                  ? `scr|${scrChain}|${scrSort}|${scrMinLiq}|${scrMinVol}|${scrBuy55?1:0}|${scrVol10?1:0}|${scrMomentum1h?1:0}|${scrFiltersOpen?1:0}|${scrLoading?1:0}|${scrError}|${scrUpdatedAt}|${scrDropdownOpen?1:0}|${scrRows.length}|${scrSource}|${scrStale?1:0}`
+                  ? `scr|${scrChain}|${scrPreset}|${scrLoading?1:0}|${scrError}|${scrUpdatedAt}|${scrDropdownOpen?1:0}|${scrRows.length}|${scrSource}|${scrStale?1:0}|${whaleItems.length}`
                   : `mine|${watchlistEditMode ? 1 : 0}|${fetchedAt || 0}|${watchlistLoading ? 1 : 0}|${coins.length}|${coins.map(c => `${c.id}:${c.symbol}:${c.price}:${c.change24h}`).join(',')}`));
         if (host.dataset.wlSig === wlSig && host.querySelector('.wl-mode-seg')) {
           return;
@@ -13095,7 +13282,7 @@ function normalizePersianGlossaryTerms(rawText) {
           : (isRadar
               ? 'پایش کانترکت‌ها و کیف‌پول‌ها (NEAR بدون کلید + فعال‌سازی خودکار کلیدهای رایگان)'
               : (isScreener
-                  ? `توکن‌های فعال ${scrSource === 'dexscreener' ? 'DexScreener' : (scrSource === 'coingecko-trending' ? 'CoinGecko' : 'GeckoTerminal')}${scrStale ? ' (داده قبلی)' : ''} — برای ورود به رادار لمس کنید`
+                  ? `توکن‌های فعال ${scrSource === 'dexscreener' ? 'DexScreener' : (scrSource === 'coingecko-trending' ? 'CoinGecko' : 'GeckoTerminal')}${scrStale ? ' (داده قبلی)' : ''} — برای جزئیات و سیگنال‌ها لمس کنید`
                   : (fetchedAt ? `آخرین بروزرسانی: ${formatFullPersianDateTime(new Date(fetchedAt).toISOString())}` : 'در انتظار دریافت قیمت زنده از CoinGecko...')));
 
         let bodyHtml = '';
@@ -13144,7 +13331,7 @@ function normalizePersianGlossaryTerms(rawText) {
         } else if (isRadar) {
           bodyHtml = buildTokenTerminalPanelHtml();
         } else if (isScreener) {
-          // Screener sub-view
+          // v76 Ultra-Minimal 3-Preset Screener (100% In-App)
           const netOpts = ['all', 'solana', 'ethereum', 'base', 'bsc', 'arbitrum'];
           const netPopHtml = scrDropdownOpen ? `
             <div class="source-popover is-open p-1.5 space-y-0.5 min-w-[148px]" style="display:flex;flex-direction:column;" role="listbox">
@@ -13154,76 +13341,19 @@ function normalizePersianGlossaryTerms(rawText) {
               }).join('')}
             </div>` : '';
 
-          const sortPills = [
-            { k: 'volumeH24', lbl: 'حجم ۲۴h' },
-            { k: 'changeH24', lbl: 'رشد ۲۴h' },
-            { k: 'changeH1', lbl: 'شتاب ۱h' },
-            { k: 'losers', lbl: 'ریزش ۲۴h' },
-            { k: 'liquidityUsd', lbl: 'نقدینگی' },
-            { k: 'volLiq', lbl: 'داغ‌ترین (V/L)' },
-            { k: 'buyRatio', lbl: 'فشار خرید' },
-            { k: 'inflow', lbl: 'ورود پول / جهش' }
-          ].map(s => `<button type="button" data-scr-sort="${s.k}" class="mf-rx-chip ios-press shrink-0 px-2 sm:px-2.5 py-1 text-[10px] sm:text-[10.5px] font-bold whitespace-nowrap ${scrSort === s.k ? 'is-active' : ''}">${s.lbl}</button>`).join('');
+          const presetPills = [
+            { k: 'hot', lbl: 'داغ‌ترین‌ها' },
+            { k: 'gainers', lbl: 'رشد سریع' },
+            { k: 'volatility', lbl: 'نوسان / ریزش' }
+          ].map(p => `<button type="button" data-scr-preset="${p.k}" aria-pressed="${scrPreset === p.k}" class="mf-scr-preset-pill ios-press ${scrPreset === p.k ? 'is-active' : ''}">${p.lbl}</button>`).join('');
 
-          const activeFilterCount = (scrMinLiq > 0 ? 1 : 0) + (scrMinVol > 0 ? 1 : 0) + (scrBuy55 ? 1 : 0) + (scrVol10 ? 1 : 0) + (scrMomentum1h ? 1 : 0);
-          const hasActiveFilter = activeFilterCount > 0;
-          const liqOpts = [
-            { v: 0, lbl: 'همه' },
-            { v: 50000, lbl: '>$50K' },
-            { v: 250000, lbl: '>$250K' },
-            { v: 1000000, lbl: '>$1M' }
-          ];
-          const volOpts = [
-            { v: 0, lbl: 'همه' },
-            { v: 100000, lbl: '>$100K' },
-            { v: 500000, lbl: '>$500K' },
-            { v: 2000000, lbl: '>$2M' }
-          ];
-          const filterBarHtml = scrFiltersOpen ? `
-            <div class="mf-scr-filter-panel" id="scrProFilterPanel">
-              <div class="mf-scr-filter-row">
-                <span class="mf-scr-filter-lbl">حداقل نقدینگی:</span>
-                ${liqOpts.map(o => `<button type="button" data-scr-minliq="${o.v}" class="mf-rx-chip mf-scr-chip-sm ios-press ${scrMinLiq === o.v ? 'is-active' : ''}" dir="${o.v > 0 ? 'ltr' : 'rtl'}">${o.lbl}</button>`).join('')}
-              </div>
-              <div class="mf-scr-filter-row">
-                <span class="mf-scr-filter-lbl">حداقل حجم:</span>
-                ${volOpts.map(o => `<button type="button" data-scr-minvol="${o.v}" class="mf-rx-chip mf-scr-chip-sm ios-press ${scrMinVol === o.v ? 'is-active' : ''}" dir="${o.v > 0 ? 'ltr' : 'rtl'}">${o.lbl}</button>`).join('')}
-              </div>
-              <div class="mf-scr-filter-row">
-                <button type="button" data-scr-toggle="buy55" aria-pressed="${scrBuy55}" class="mf-rx-chip mf-scr-chip-sm ios-press ${scrBuy55 ? 'is-active' : ''}">خرید ≥ ۵۵٪</button>
-                <button type="button" data-scr-toggle="vol10" aria-pressed="${scrVol10}" class="mf-rx-chip mf-scr-chip-sm ios-press ${scrVol10 ? 'is-active' : ''}">|تغییر| ≥ ۱۰٪</button>
-                <button type="button" data-scr-toggle="momentum1h" aria-pressed="${scrMomentum1h}" class="mf-rx-chip mf-scr-chip-sm ios-press ${scrMomentum1h ? 'is-active' : ''}">شتاب تازه (۱h+ و ۲۴h+)</button>
-              </div>
-            </div>` : '';
-
-          const filteredRows = rxFilterScreenerRows(scrRows, {
-            minLiq: scrMinLiq,
-            minVol: scrMinVol,
-            buy55: scrBuy55,
-            vol10: scrVol10,
-            momentum1h: scrMomentum1h
-          });
-          const sorted = rxSortScreenerRows(filteredRows, scrSort);
-          const totalCount = scrRows.length;
-          const shownCount = sorted.length;
-          const hasH1Data = scrRows.some(r => rxFiniteOrNull(r && r.changeH1) !== null);
-          const isCgTrending = scrSource === 'coingecko-trending' || (totalCount > 0 && scrRows.every(r => (Number(r && r.liquidityUsd) || 0) === 0 && ((Number(r && r.buysH24) || 0) + (Number(r && r.sellsH24) || 0)) === 0));
-          const liqOrBuyActive = scrMinLiq > 0 || scrBuy55 || scrSort === 'volLiq' || scrSort === 'buyRatio';
-          const h1Active = scrMomentum1h || scrSort === 'changeH1';
-          const showCgNote = isCgTrending && liqOrBuyActive && shownCount < totalCount;
-          const showNoH1Note = totalCount > 0 && !hasH1Data && h1Active;
-          const cgNoteHtml = showCgNote
-            ? `<div class="mf-scr-note" id="scrCgTrendingNote">منبع فعلی (<span dir="ltr" class="font-bold">CoinGecko Trending</span>) داده نقدینگی و نسبت خرید/فروش ندارد؛ فیلترهای مربوطه برخی ردیف‌ها را پنهان کرده‌اند.</div>`
-            : '';
-          const noH1NoteHtml = showNoH1Note
-            ? `<div class="mf-scr-note" id="scrNoH1Note">منبع فعلی داده تغییر <span dir="ltr" class="font-bold">1h</span> ارائه نمی‌دهد؛ پس از فعال‌شدن داده‌های ساعتی، مرتب‌سازی و فیلتر شتاب ۱h نمایش داده می‌شود.</div>`
-            : '';
-          const metaBarHtml = (totalCount > 0 && !scrError)
-            ? `<div class="mf-scr-meta-row">
-                 <span class="opacity-65 font-bold" id="scrResultCount">${toPersianDigits(shownCount)} از ${toPersianDigits(totalCount)} استخر</span>
-                 ${hasActiveFilter ? `<button type="button" id="scrResetFiltersBtn" class="mf-scr-reset-btn ios-press">پاک‌کردن فیلترها</button>` : ''}
-               </div>`
-            : '';
+          const sorted = scrApplyPreset(scrRows, scrPreset);
+          const isCgTrending = scrChain === 'all' || scrSource === 'coingecko-trending';
+          const captionHtml = `<div class="mf-scr-caption">${
+            isCgTrending
+              ? 'نقدینگی و فشار خرید روی شبکه‌های DEX (مثل Solana) به‌صورت زنده نمایش داده می‌شوند.'
+              : 'داده‌های زنده استخر نقدینگی و نسبت خرید/فروش ۲۴ ساعته از صرافی غیرمتمرکز.'
+          }</div>`;
 
           let scrContent = '';
           if (scrLoading && !scrRows.length) {
@@ -13236,58 +13366,42 @@ function normalizePersianGlossaryTerms(rawText) {
               <p class="text-xs font-bold text-red-500">${escapeHtml(scrError)}</p>
               <button type="button" id="scrRetryBtn" class="mf-rx-chip ios-press px-3 py-1 text-[11px] font-bold">تلاش مجدد</button>
             </div>`;
+          } else if (!sorted.length) {
+            scrContent = `<div class="mf-rx-card text-center py-6 text-xs opacity-65">توکنی یافت نشد.</div>`;
           } else {
-            const emptyMsg = hasActiveFilter
-              ? 'استخری با فیلترهای انتخاب‌شده یافت نشد.'
-              : (scrSort === 'changeH1'
-                  ? 'داده‌ای برای شتاب ۱ ساعته یافت نشد.'
-                  : (scrSort === 'inflow'
-                      ? 'توکنی با جهش بالای ۱٪ در ۲۴ ساعت اخیر یافت نشد.'
-                      : (scrSort === 'volLiq'
-                          ? 'استخری با داده نقدینگی معتبر برای محاسبه V/L یافت نشد.'
-                          : (scrSort === 'buyRatio'
-                              ? 'استخری با داده خرید/فروش ۲۴ ساعته یافت نشد.'
-                              : 'توکنی یافت نشد.'))));
-            scrContent = sorted.length === 0
-              ? `<div class="mf-rx-card text-center py-6 text-xs opacity-65">${emptyMsg}</div>`
-              : `<div class="space-y-2">${sorted.map(r => {
-                  const ch = Number(r.changeH24) || 0;
-                  const pos = ch >= 0;
-                  const h1 = rxFiniteOrNull(r.changeH1);
-                  const h1Pos = h1 !== null && h1 >= 0;
-                  const liq = Number(r.liquidityUsd) || 0;
-                  const vl = rxVolLiqRatio(r);
-                  const valInfo = rxPickValuation(r);
-                  const br = rxBuyRatioVal(r);
-                  const bPct = br !== null ? Math.round(br * 100) : null;
-
-                  const volChip = `<span class="mf-scr-badge mf-scr-badge-meta" dir="ltr">Vol ${rxFmtUsdCompact(r.volumeH24)}</span>`;
-                  const liqChip = liq > 0 ? `<span class="mf-scr-badge mf-scr-badge-meta" dir="ltr">Liq ${rxFmtUsdCompact(liq)}</span>` : '';
-                  const valChip = valInfo ? `<span class="mf-scr-badge mf-scr-badge-meta" dir="ltr">${valInfo.label} ${rxFmtUsdCompact(valInfo.value)}</span>` : '';
-                  const vlChip = vl !== null ? `<span class="mf-scr-badge mf-scr-badge-vl" dir="ltr">V/L ${rxFmtVlRatio(vl)}</span>` : '';
-                  const buyChipCls = bPct === null ? '' : (bPct >= 55 ? 'mf-scr-badge-buy-pos' : (bPct <= 45 ? 'mf-scr-badge-buy-neg' : 'mf-scr-badge-buy-neu'));
-                  const buyChip = bPct !== null
-                    ? `<span class="mf-scr-badge ${buyChipCls}" dir="ltr"><span>Buy ${bPct}%</span><span class="mf-scr-buybar"><span style="width:${Math.max(0, Math.min(100, bPct))}%"></span></span></span>`
-                    : '';
-                  const h1Pill = h1 !== null
-                    ? `<span class="mf-scr-badge ${h1Pos ? 'mf-scr-badge-buy-pos' : 'mf-scr-badge-buy-neg'}" dir="ltr">1h ${h1Pos ? '+' : ''}${h1.toFixed(1)}%</span>`
-                    : '';
-
-                  return `<div class="mf-rx-card mf-scr-card ios-press cursor-pointer" role="button" tabindex="0" data-scr-open-addr="${escapeHtml(r.address)}" data-scr-open-chain="${escapeHtml(r.chain || '')}">
-                    <div class="mf-scr-card-main">
-                      <div class="flex items-center gap-1.5 min-w-0" dir="ltr">
-                        <span class="text-xs font-black truncate">${escapeHtml(r.symbol)}</span>
-                        <span class="px-1.5 py-0.5 rounded-md text-[8.5px] font-bold bg-sky-500/15 text-sky-500 shrink-0">${escapeHtml(RX_CHAIN_LABELS[r.chain] || r.chain)}</span>
-                      </div>
-                      <div class="mf-scr-badges" dir="ltr">${volChip}${liqChip}${valChip}${vlChip}${buyChip}</div>
-                    </div>
-                    <div class="mf-scr-card-price" dir="ltr">
-                      <div class="text-xs font-black tabular-nums">${rxFmtPrice(r.priceUsd)}</div>
-                      <div class="text-[10.5px] font-bold tabular-nums ${pos ? 'mf-scr-pos-text' : 'mf-scr-neg-text'}">${pos ? '+' : ''}${ch.toFixed(2)}%</div>
-                      ${h1Pill}
-                    </div>
-                  </div>`;
-                }).join('')}</div>`;
+            scrContent = `<div class="space-y-2">${sorted.map((r, idx) => {
+              const ch = Number(r.changeH24) || 0;
+              const pos = ch >= 0;
+              const liq = Number(r.liquidityUsd) || 0;
+              const br = rxBuyRatioVal(r);
+              const bPct = br !== null ? Math.round(br * 100) : null;
+              const signals = scrDeriveSignals(r, whaleItems);
+              const sigBadgesHtml = signals.length
+                ? `<div class="flex items-center flex-wrap gap-1 mt-1">${signals.map(sg => `<span class="mf-scr-sig-badge ${sg.cls}">${escapeHtml(sg.label)}</span>`).join('')}</div>`
+                : '';
+              const buyBarHtml = bPct !== null
+                ? `<span class="mf-scr-badge ${bPct >= 55 ? 'mf-scr-badge-buy-pos' : (bPct <= 45 ? 'mf-scr-badge-buy-neg' : 'mf-scr-badge-buy-neu')}" dir="ltr"><span>خرید ${toPersianDigits(bPct)}٪</span><span class="mf-scr-buybar"><span style="width:${Math.max(0, Math.min(100, bPct))}%"></span></span></span>`
+                : '';
+              return `<div class="mf-rx-card mf-scr-card ios-press cursor-pointer" role="button" tabindex="0" data-scr-idx="${idx}" data-scr-open-addr="${escapeHtml(r.address)}" data-scr-open-chain="${escapeHtml(r.chain || '')}">
+                <div class="mf-scr-card-main">
+                  <div class="flex items-center gap-1.5 min-w-0" dir="ltr">
+                    <span class="text-xs font-black truncate">${escapeHtml(r.symbol)}</span>
+                    ${r.name && r.name !== r.symbol ? `<span class="text-[10.5px] opacity-60 truncate">${escapeHtml(r.name)}</span>` : ''}
+                    <span class="px-1.5 py-0.5 rounded-md text-[8.5px] font-bold bg-sky-500/15 text-sky-500 shrink-0">${escapeHtml(RX_CHAIN_LABELS[r.chain] || r.chain)}</span>
+                  </div>
+                  <div class="mf-scr-badges mt-0.5">
+                    <span class="mf-scr-badge mf-scr-badge-meta">حجم ۲۴h: <span dir="ltr">${escapeHtml(rxFmtUsdCompact(r.volumeH24))}</span></span>
+                    ${liq > 0 ? `<span class="mf-scr-badge mf-scr-badge-meta">نقدینگی: <span dir="ltr">${escapeHtml(rxFmtUsdCompact(liq))}</span></span>` : ''}
+                    ${buyBarHtml}
+                  </div>
+                  ${sigBadgesHtml}
+                </div>
+                <div class="mf-scr-card-price" dir="ltr">
+                  <div class="text-xs font-black tabular-nums">${escapeHtml(rxFmtPrice(r.priceUsd))}</div>
+                  <span class="mf-scr-pct-pill ${pos ? 'is-pos' : 'is-neg'}">${pos ? '+' : ''}${ch.toFixed(2)}%</span>
+                </div>
+              </div>`;
+            }).join('')}</div>`;
           }
 
           bodyHtml = `
@@ -13300,102 +13414,135 @@ function normalizePersianGlossaryTerms(rawText) {
                   </button>
                   ${netPopHtml}
                 </div>
-                <button type="button" id="scrFilterToggleBtn" aria-expanded="${scrFiltersOpen}" class="mf-scr-filter-toggle ios-press ${(scrFiltersOpen || hasActiveFilter) ? 'is-active' : ''}">
-                  <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
-                  <span>فیلتر</span>
-                  ${hasActiveFilter ? `<span class="mf-scr-filter-count-dot">${toPersianDigits(activeFilterCount)}</span>` : ''}
-                </button>
-                <div class="mf-scr-scroll-row">${sortPills}</div>
+                <div class="mf-scr-preset-bar" role="group" aria-label="فیلتر سریع اسکرینر">${presetPills}</div>
               </div>
-              ${filterBarHtml}
-              ${metaBarHtml}
-              ${cgNoteHtml}
-              ${noH1NoteHtml}
+              ${captionHtml}
               ${scrContent}
             </div>`;
-        } else if (isWhales) {
+                } else if (isWhales) {
           bodyHtml = buildWhaleAlertPanelHtml();
         }
 
-        host.innerHTML = `
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2 px-0.5">
-              <div class="min-w-0">
-                <h2 class="text-xs sm:text-sm font-extrabold">${titleText}</h2>
-                <p class="text-[10px] opacity-65 mt-0.5 truncate">${escapeHtml(subText)}</p>
+        const headerBtnsHtml = `
+          ${isMine ? `<button type="button" id="watchlistManageBtn" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-sky-300 shrink-0 active:scale-95 ${watchlistEditMode ? 'is-active' : ''}" aria-label="مدیریت واچ‌لیست" aria-pressed="${watchlistEditMode}" title="${watchlistEditMode ? 'پایان ویرایش' : 'مدیریت واچ‌لیست'}">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>` : ''}
+          ${isMine ? `<button type="button" id="addWatchlistCoinBtn" class="wl-add-btn glass-refresh-btn ios-press text-sky-300" aria-label="افزودن ارز" title="افزودن ارز به واچ‌لیست"><span>+</span><span>افزودن ارز</span></button>` : ''}
+          <button type="button" id="refreshWatchlistBtn" ${isSpinning ? 'disabled' : ''} aria-label="بروزرسانی" title="بروزرسانی" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-sky-300 shrink-0 active:scale-95">
+            <svg class="w-3.5 h-3.5 ${isSpinning ? 'animate-spin' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>`;
+
+        // v76: Persistent .wl-mode-seg shell — NEVER wipe .wl-seg-slider during loading/data re-renders!
+        const _curWlIdx = wlTabIndexOf(mode);
+        const _shellExists = Boolean(host.querySelector('.wl-mode-seg') && host.querySelector('.wl-subview-panel'));
+        if (!_shellExists) {
+          host.innerHTML = `
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2 px-0.5">
+                <div class="min-w-0">
+                  <h2 id="wlHeaderTitle" class="text-xs sm:text-sm font-extrabold">${titleText}</h2>
+                  <p id="wlHeaderSub" class="text-[10px] opacity-65 mt-0.5 truncate">${escapeHtml(subText)}</p>
+                </div>
+                <div id="wlHeaderBtns" class="flex items-center gap-1.5 shrink-0">${headerBtnsHtml}</div>
               </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                ${isMine ? `<button type="button" id="watchlistManageBtn" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-sky-300 shrink-0 active:scale-95 ${watchlistEditMode ? 'is-active' : ''}" aria-label="مدیریت واچ‌لیست" aria-pressed="${watchlistEditMode}" title="${watchlistEditMode ? 'پایان ویرایش' : 'مدیریت واچ‌لیست'}">
-                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                </button>` : ''}
-                ${isMine ? `<button type="button" id="addWatchlistCoinBtn" class="wl-add-btn glass-refresh-btn ios-press text-sky-300" aria-label="افزودن ارز" title="افزودن ارز به واچ‌لیست"><span>+</span><span>افزودن ارز</span></button>` : ''}
-                <button type="button" id="refreshWatchlistBtn" ${isSpinning ? 'disabled' : ''} aria-label="بروزرسانی" title="بروزرسانی" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-sky-300 shrink-0 active:scale-95">
-                  <svg class="w-3.5 h-3.5 ${isSpinning ? 'animate-spin' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                  </svg>
+
+              <div class="wl-mode-seg" role="tablist" aria-label="بخش رادار">
+                <span class="wl-seg-slider" aria-hidden="true" style="transform:${wlSliderTransform(_wlPrevSubViewIdx)}"></span>
+                <button type="button" role="tab" aria-selected="${isMine}" data-wl-subview="mine" class="wl-mode-seg-btn ${isMine ? 'is-active' : ''}" lang="en" dir="ltr">
+                  <span class="wl-tab-icon-slot" aria-hidden="true">
+                    <svg class="wl-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                    </svg>
+                  </span>
+                  <span class="wl-tab-lbl">Watchlist</span>
+                </button>
+                <button type="button" role="tab" aria-selected="${isWhales}" data-wl-subview="whales" class="wl-mode-seg-btn ${isWhales ? 'is-active' : ''}" lang="en" dir="ltr">
+                  <span class="wl-tab-icon-slot" aria-hidden="true">
+                    <svg class="wl-tab-ico is-whale" viewBox="0 0 64 42" fill="none">
+                      <path d="M5 4 C3.5 9, 5.5 13.5, 10 15.5 C12 16.4, 13.2 17.5, 13.4 19.6 C14 27.2, 19.2 32.8, 27.6 34.4 C31.4 35.1, 35.4 35.1, 39.2 34.3 C48.4 32.3, 55.6 26.8, 57.9 18.9 C58.6 16.5, 58.6 14.2, 57.6 13.1 C56.1 11.4, 52.3 10.6, 47.6 10.9 C41.6 11.3, 35.7 13.9, 30.4 17 C26.6 19.2, 23.1 20.6, 20.2 19.7 C18.1 19, 17 17.3, 17.3 15 C19.5 14.8, 21.8 14.1, 23.6 12.6 C24.6 11.8, 25.1 10.7, 25 9.7 C22.3 11.1, 19.1 11.3, 16.3 10.3 C15.4 10, 14.6 9.5, 13.9 9 C11.9 11.4, 8.7 11.3, 6.4 8.2 C5.8 7.3, 5.4 5.9, 5 4 Z" fill="currentColor"/>
+                      <path d="M40.5 29.8 C46.4 27.6, 51.6 23.3, 54.4 17.2" stroke="var(--tab-cut)" stroke-width="1.6" stroke-linecap="round"/>
+                      <path d="M42.8 25.2 C47.1 23.4, 50.8 20.2, 53 16" stroke="var(--tab-cut)" stroke-width="1.3" stroke-linecap="round"/>
+                      <path d="M31.5 27.2 C30.4 31.8, 27.2 35.8, 22.8 38.4 C27.8 38.1, 32.8 35.6, 35.6 31.2 C36.2 30.2, 36.6 29.1, 36.7 28" fill="currentColor" stroke="var(--tab-cut)" stroke-width="1.3" stroke-linejoin="round"/>
+                      <path d="M44.2 32.6 C44.1 34.8, 43.4 36.8, 42.3 38.2 C45.2 37.3, 47.4 35.1, 48.1 32.1 Z" fill="currentColor"/>
+                    </svg>
+                  </span>
+                  <span class="wl-tab-lbl">Whale Alert</span>
+                </button>
+                <button type="button" role="tab" aria-selected="${isRadar}" data-wl-subview="radar" class="wl-mode-seg-btn ${isRadar ? 'is-active' : ''}" lang="en" dir="ltr">
+                  <span class="wl-tab-icon-slot" aria-hidden="true">
+                    <svg class="wl-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="16" rx="4.2"></rect>
+                      <path d="m7.5 10.6 3 2.4-3 2.4"></path>
+                      <line x1="12.6" y1="15.4" x2="16.4" y2="15.4"></line>
+                      <circle cx="17.1" cy="8.1" r="1.15" fill="currentColor" stroke="none"></circle>
+                    </svg>
+                  </span>
+                  <span class="wl-tab-lbl">Token Terminal</span>
+                </button>
+                <button type="button" role="tab" aria-selected="${isScreener}" data-wl-subview="screener" class="wl-mode-seg-btn ${isScreener ? 'is-active' : ''}" lang="en" dir="ltr">
+                  <span class="wl-tab-icon-slot" aria-hidden="true">
+                    <svg class="wl-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="8.5"></circle>
+                      <path d="M12 7.2a4.8 4.8 0 1 0 4.8 4.8" stroke-opacity="0.72"></path>
+                      <line x1="12" y1="12" x2="17.9" y2="6.1"></line>
+                      <circle cx="12" cy="12" r="1.45" fill="currentColor" stroke="none"></circle>
+                      <circle cx="8.6" cy="8.6" r="1.35" fill="currentColor" stroke="none"></circle>
+                    </svg>
+                  </span>
+                  <span class="wl-tab-lbl">Screener</span>
                 </button>
               </div>
-            </div>
 
-            <div class="wl-mode-seg" role="tablist" aria-label="بخش رادار">
-              <span class="wl-seg-slider" aria-hidden="true" style="transform:${wlSliderTransform(_wlPrevSubViewIdx)}"></span>
-              <button type="button" role="tab" aria-selected="${isMine}" data-wl-subview="mine" class="wl-mode-seg-btn ${isMine ? 'is-active' : ''}" lang="en" dir="ltr">
-                <span class="wl-tab-icon-slot" aria-hidden="true">
-                  <svg class="wl-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
-                  </svg>
-                </span>
-                <span class="wl-tab-lbl">Watchlist</span>
-              </button>
-              <button type="button" role="tab" aria-selected="${isWhales}" data-wl-subview="whales" class="wl-mode-seg-btn ${isWhales ? 'is-active' : ''}" lang="en" dir="ltr">
-                <span class="wl-tab-icon-slot" aria-hidden="true">
-                  <svg class="wl-tab-ico is-whale" viewBox="0 0 64 42" fill="none">
-                    <path d="M5 4 C3.5 9, 5.5 13.5, 10 15.5 C12 16.4, 13.2 17.5, 13.4 19.6 C14 27.2, 19.2 32.8, 27.6 34.4 C31.4 35.1, 35.4 35.1, 39.2 34.3 C48.4 32.3, 55.6 26.8, 57.9 18.9 C58.6 16.5, 58.6 14.2, 57.6 13.1 C56.1 11.4, 52.3 10.6, 47.6 10.9 C41.6 11.3, 35.7 13.9, 30.4 17 C26.6 19.2, 23.1 20.6, 20.2 19.7 C18.1 19, 17 17.3, 17.3 15 C19.5 14.8, 21.8 14.1, 23.6 12.6 C24.6 11.8, 25.1 10.7, 25 9.7 C22.3 11.1, 19.1 11.3, 16.3 10.3 C15.4 10, 14.6 9.5, 13.9 9 C11.9 11.4, 8.7 11.3, 6.4 8.2 C5.8 7.3, 5.4 5.9, 5 4 Z" fill="currentColor"/>
-                    <path d="M40.5 29.8 C46.4 27.6, 51.6 23.3, 54.4 17.2" stroke="var(--tab-cut)" stroke-width="1.6" stroke-linecap="round"/>
-                    <path d="M42.8 25.2 C47.1 23.4, 50.8 20.2, 53 16" stroke="var(--tab-cut)" stroke-width="1.3" stroke-linecap="round"/>
-                    <path d="M31.5 27.2 C30.4 31.8, 27.2 35.8, 22.8 38.4 C27.8 38.1, 32.8 35.6, 35.6 31.2 C36.2 30.2, 36.6 29.1, 36.7 28" fill="currentColor" stroke="var(--tab-cut)" stroke-width="1.3" stroke-linejoin="round"/>
-                    <path d="M44.2 32.6 C44.1 34.8, 43.4 36.8, 42.3 38.2 C45.2 37.3, 47.4 35.1, 48.1 32.1 Z" fill="currentColor"/>
-                  </svg>
-                </span>
-                <span class="wl-tab-lbl">Whale Alert</span>
-              </button>
-              <button type="button" role="tab" aria-selected="${isRadar}" data-wl-subview="radar" class="wl-mode-seg-btn ${isRadar ? 'is-active' : ''}" lang="en" dir="ltr">
-                <span class="wl-tab-icon-slot" aria-hidden="true">
-                  <svg class="wl-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="18" height="16" rx="4.2"></rect>
-                    <path d="m7.5 10.6 3 2.4-3 2.4"></path>
-                    <line x1="12.6" y1="15.4" x2="16.4" y2="15.4"></line>
-                    <circle cx="17.1" cy="8.1" r="1.15" fill="currentColor" stroke="none"></circle>
-                  </svg>
-                </span>
-                <span class="wl-tab-lbl">Token Terminal</span>
-              </button>
-              <button type="button" role="tab" aria-selected="${isScreener}" data-wl-subview="screener" class="wl-mode-seg-btn ${isScreener ? 'is-active' : ''}" lang="en" dir="ltr">
-                <span class="wl-tab-icon-slot" aria-hidden="true">
-                  <svg class="wl-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="8.5"></circle>
-                    <path d="M12 7.2a4.8 4.8 0 1 0 4.8 4.8" stroke-opacity="0.72"></path>
-                    <line x1="12" y1="12" x2="17.9" y2="6.1"></line>
-                    <circle cx="12" cy="12" r="1.45" fill="currentColor" stroke="none"></circle>
-                    <circle cx="8.6" cy="8.6" r="1.35" fill="currentColor" stroke="none"></circle>
-                  </svg>
-                </span>
-                <span class="wl-tab-lbl">Screener</span>
-              </button>
+              <div class="wl-subview-panel">${bodyHtml}</div>
             </div>
-
-            <div class="wl-subview-panel${_mfAnimateNextWlPanel ? ' mf-panel-enter' : ''}">${bodyHtml}</div>
-          </div>
-        `;
+          `;
+          // Bind persistent 4-way Design #1 segmented switch ONCE when shell is created
+          host.querySelectorAll('[data-wl-subview]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const next = btn.dataset.wlSubview;
+              const curMode = (watchlistSubView === 'whales' || watchlistSubView === 'radar' || watchlistSubView === 'screener') ? watchlistSubView : 'mine';
+              if (!next || next === curMode) return;
+              _wlPrevSubViewIdx = wlTabIndexOf(curMode);
+              watchlistSubView = next;
+              if (next !== 'mine') watchlistEditMode = false;
+              scrDropdownOpen = false;
+              _mfAnimateNextWlPanel = true;
+              host.dataset.wlSig = '';
+              renderCryptoWatchlist();
+              if (next === 'whales') fetchWhaleAlerts(false);
+              else if (next === 'screener') fetchRxScreener(false);
+              else if (next === 'radar') { if (ttIsAdmin()) { ttFetchAdminStatus(); ttLoadAdminList(false).then(() => ttRefreshAllTokens(false)); } else { ttRefreshAllTokens(false); } }
+            });
+          });
+        } else {
+          const hTitle = document.getElementById('wlHeaderTitle');
+          const hSub = document.getElementById('wlHeaderSub');
+          const hBtns = document.getElementById('wlHeaderBtns');
+          if (hTitle) hTitle.textContent = titleText;
+          if (hSub) hSub.textContent = subText;
+          if (hBtns) hBtns.innerHTML = headerBtnsHtml;
+          host.querySelectorAll('[data-wl-subview]').forEach(btn => {
+            const act = btn.dataset.wlSubview === mode;
+            btn.classList.toggle('is-active', act);
+            btn.setAttribute('aria-selected', String(act));
+          });
+          const panelEl = host.querySelector('.wl-subview-panel');
+          if (panelEl) panelEl.innerHTML = bodyHtml;
+        }
+        const _panelEl = host.querySelector('.wl-subview-panel');
+        if (_mfAnimateNextWlPanel && _panelEl) {
+          triggerMfPanelEnter(_panelEl);
+        }
         _mfAnimateNextWlPanel = false;
-        // Glide sliding frosted active pill smoothly from previous tab index to current tab index
-        const _curWlIdx = wlTabIndexOf(mode);
+        // Glide persistent sliding frosted active pill smoothly on GPU (never destroyed!)
         const _sliderEl = host.querySelector('.wl-seg-slider');
         if (_sliderEl) {
-          if (_wlPrevSubViewIdx !== _curWlIdx) {
+          if (!_shellExists && _wlPrevSubViewIdx !== _curWlIdx) {
             requestAnimationFrame(() => {
               requestAnimationFrame(() => {
                 _sliderEl.style.transform = wlSliderTransform(_curWlIdx);
@@ -13406,24 +13553,6 @@ function normalizePersianGlossaryTerms(rawText) {
           }
         }
         _wlPrevSubViewIdx = _curWlIdx;
-
-        // Bind 4-way Design #1 segmented switch
-        host.querySelectorAll('[data-wl-subview]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const next = btn.dataset.wlSubview;
-            if (!next || next === mode) return;
-            _wlPrevSubViewIdx = wlTabIndexOf(mode);
-            watchlistSubView = next;
-            if (next !== 'mine') watchlistEditMode = false;
-            scrDropdownOpen = false;
-            _mfAnimateNextWlPanel = true;
-            host.dataset.wlSig = '';
-            renderCryptoWatchlist();
-            if (next === 'whales') fetchWhaleAlerts(false);
-            else if (next === 'screener') fetchRxScreener(false);
-            else if (next === 'radar') { if (ttIsAdmin()) { ttFetchAdminStatus(); ttLoadAdminList(false).then(() => ttRefreshAllTokens(false)); } else { ttRefreshAllTokens(false); } }
-          });
-        });
 
         // Bind Whale Alert filter pills (zero sliding animation)
         if (isWhales) {
@@ -13662,48 +13791,7 @@ function normalizePersianGlossaryTerms(rawText) {
           }
         }
 
-        // Radar bindings
-        const scanBtn = document.getElementById('rxScanBtn');
-        const rxIn = document.getElementById('rxContractInput');
-        if (scanBtn && rxIn) {
-          scanBtn.addEventListener('click', () => fetchRxToken(rxIn.value.trim(), ''));
-          rxIn.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') { e.preventDefault(); fetchRxToken(rxIn.value.trim(), ''); }
-          });
-        }
-        host.querySelectorAll('[data-rx-pick]').forEach(b => {
-          b.addEventListener('click', () => fetchRxToken(b.dataset.rxPick, b.dataset.rxChain || ''));
-        });
-        host.querySelectorAll('[data-rx-del]').forEach(b => {
-          b.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const addr = b.dataset.rxDel || '';
-            if (rxArmedRemoveAddr.toLowerCase() === addr.toLowerCase()) {
-              if (rxArmedRemoveTimer) clearTimeout(rxArmedRemoveTimer);
-              rxArmedRemoveAddr = '';
-              rxRemoveToken(addr);
-            } else {
-              rxArmedRemoveAddr = addr;
-              if (rxArmedRemoveTimer) clearTimeout(rxArmedRemoveTimer);
-              rxArmedRemoveTimer = setTimeout(() => {
-                rxArmedRemoveAddr = '';
-                host.dataset.wlSig = '';
-                renderCryptoWatchlist();
-              }, 4500);
-            }
-            host.dataset.wlSig = '';
-            renderCryptoWatchlist();
-          });
-        });
-        host.querySelectorAll('[data-rx-tfilter]').forEach(b => {
-          b.addEventListener('click', () => {
-            rxTradeFilter = b.dataset.rxTfilter || 'all';
-            host.dataset.wlSig = '';
-            renderCryptoWatchlist();
-          });
-        });
-
-        // Screener bindings
+        // Screener bindings (v76: 3-preset + 100% in-app bottom sheet, zero window.open!)
         const scrChainBtn = document.getElementById('scrChainBtn');
         if (scrChainBtn) {
           scrChainBtn.addEventListener('click', (e) => {
@@ -13722,72 +13810,37 @@ function normalizePersianGlossaryTerms(rawText) {
             fetchRxScreener(true);
           });
         });
-        host.querySelectorAll('[data-scr-sort]').forEach(b => {
+        host.querySelectorAll('[data-scr-preset]').forEach(b => {
           b.addEventListener('click', () => {
-            scrSort = b.dataset.scrSort || 'volumeH24';
+            const p = b.dataset.scrPreset || 'hot';
+            if (p === scrPreset) return;
+            scrPreset = p;
             host.dataset.wlSig = '';
             renderCryptoWatchlist();
           });
         });
-        const scrFilterToggleBtn = document.getElementById('scrFilterToggleBtn');
-        if (scrFilterToggleBtn) {
-          scrFilterToggleBtn.addEventListener('click', () => {
-            scrFiltersOpen = !scrFiltersOpen;
-            host.dataset.wlSig = '';
-            renderCryptoWatchlist();
-          });
-        }
-        host.querySelectorAll('[data-scr-minliq]').forEach(b => {
-          b.addEventListener('click', () => {
-            scrMinLiq = Number(b.dataset.scrMinliq) || 0;
-            host.dataset.wlSig = '';
-            renderCryptoWatchlist();
-          });
-        });
-        host.querySelectorAll('[data-scr-minvol]').forEach(b => {
-          b.addEventListener('click', () => {
-            scrMinVol = Number(b.dataset.scrMinvol) || 0;
-            host.dataset.wlSig = '';
-            renderCryptoWatchlist();
-          });
-        });
-        host.querySelectorAll('[data-scr-toggle]').forEach(b => {
-          b.addEventListener('click', () => {
-            const key = b.dataset.scrToggle;
-            if (key === 'buy55') scrBuy55 = !scrBuy55;
-            else if (key === 'vol10') scrVol10 = !scrVol10;
-            else if (key === 'momentum1h') scrMomentum1h = !scrMomentum1h;
-            host.dataset.wlSig = '';
-            renderCryptoWatchlist();
-          });
-        });
-        const scrResetBtn = document.getElementById('scrResetFiltersBtn');
-        if (scrResetBtn) {
-          scrResetBtn.addEventListener('click', () => {
-            scrMinLiq = 0;
-            scrMinVol = 0;
-            scrBuy55 = false;
-            scrVol10 = false;
-            scrMomentum1h = false;
-            host.dataset.wlSig = '';
-            renderCryptoWatchlist();
-          });
-        }
         const scrRetry = document.getElementById('scrRetryBtn');
         if (scrRetry) scrRetry.addEventListener('click', () => fetchRxScreener(true));
         host.querySelectorAll('[data-scr-open-addr]').forEach(card => {
           card.addEventListener('click', () => {
             const addr = String(card.dataset.scrOpenAddr || '').trim();
-            const ch = String(card.dataset.scrOpenChain || '').trim().toLowerCase();
             if (!addr) return;
-            const chainMap = { eth: 'eth', ethereum: 'eth', bsc: 'bsc', base: 'base', arbitrum: 'arbitrum', solana: 'solana', polygon: 'polygon_pos', polygon_pos: 'polygon_pos' };
-            const gtNet = chainMap[ch] || '';
-            const rowMatch = Array.isArray(scrRows) ? scrRows.find(r => r && String(r.address || '').toLowerCase() === addr.toLowerCase()) : null;
-            const directUrl = (rowMatch && rowMatch.url && /^https?:\/\//i.test(rowMatch.url)) ? rowMatch.url : '';
-            const poolUrl = directUrl || (gtNet ? `https://www.geckoterminal.com/${gtNet}/pools/${encodeURIComponent(addr)}` : `https://dexscreener.com/search?q=${encodeURIComponent(addr)}`);
-            window.open(poolUrl, '_blank', 'noopener,noreferrer');
+            const rowMatch = Array.isArray(scrRows)
+              ? scrRows.find(r => r && String(r.address || '').toLowerCase() === addr.toLowerCase())
+              : null;
+            if (rowMatch) openScreenerDetailSheet(rowMatch);
           });
         });
+        const scrCloseBtn = document.getElementById('scrDetailCloseBtn');
+        const scrBd = document.getElementById('scrDetailBackdrop');
+        if (scrCloseBtn && !scrCloseBtn.dataset.bound) {
+          scrCloseBtn.dataset.bound = '1';
+          scrCloseBtn.addEventListener('click', closeScreenerDetailSheet);
+        }
+        if (scrBd && !scrBd.dataset.bound) {
+          scrBd.dataset.bound = '1';
+          scrBd.addEventListener('click', closeScreenerDetailSheet);
+        }
       }
 
       async function fetchWithTimeout(url, timeoutMs = 6000) {
@@ -18496,6 +18549,7 @@ function normalizePersianGlossaryTerms(rawText) {
         const anyOpen = Boolean(
           (manageModal && manageModal.classList.contains('open')) ||
           (wlChartSheet && wlChartSheet.classList.contains('open')) ||
+          Boolean(document.getElementById('scrDetailSheet') && document.getElementById('scrDetailSheet').classList.contains('open')) ||
           (glossarySheet && glossarySheet.classList.contains('open')) ||
           (typeof desktopMenuDrawer !== 'undefined' && desktopMenuDrawer && desktopMenuDrawer.classList.contains('open')) ||
           Boolean(document.getElementById('notifCenterSheet') && document.getElementById('notifCenterSheet').classList.contains('is-open')) ||
