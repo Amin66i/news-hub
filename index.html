@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- myFeed Frontend v64 (Production Liquidations 24h Card & Modal + Live /api/liquidations + v63 Invariants Intact) -->
+<!-- myFeed Frontend v65 (Anti-Stale Hardening + Worker BTC Fees & Dominance + Global Offline/Stale Pill + Honest Partial Liquidations Badge + Resilient /api/screener + v64 Invariants Intact) -->
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
   <script>
@@ -8027,10 +8027,58 @@
         }
       }
     }
-  </style>
+  
+    /* v65: Global subtle offline / stale status pill (auto-hides when online & fresh) */
+    #mfStatusPill {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 8px);
+      left: 50%;
+      transform: translate(-50%, -10px);
+      z-index: 9990;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      background: rgba(248, 244, 236, 0.86);
+      color: #5c4b32;
+      border: 1px solid rgba(140, 110, 68, 0.24);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="dark"] #mfStatusPill {
+      background: rgba(15, 23, 42, 0.82);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+    }
+    #mfStatusPill.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    #mfStatusPill .mf-status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #d97706;
+      flex-shrink: 0;
+    }
+    #mfStatusPill.is-offline .mf-status-dot {
+      background: #ef4444;
+    }
+</style>
 
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
+  <div id="mfStatusPill" role="status" aria-live="polite" aria-hidden="true"><span class="mf-status-dot"></span><span id="mfStatusPillText"></span></div>
   <div class="mf-statusbar-scrim" aria-hidden="true"></div>
   <div id="ambientBg" class="ambient-bg"></div>
   <div id="desktopHeaderBackdropShield" aria-hidden="true"></div>
@@ -11374,6 +11422,8 @@ function normalizePersianGlossaryTerms(rawText) {
       let scrLoading = false;
       let scrError = '';
       let scrUpdatedAt = 0;
+      let scrSource = '';
+      let scrStale = false;
       let scrDropdownOpen = false;
 
       const RX_CHAIN_LABELS = {
@@ -11516,23 +11566,32 @@ function normalizePersianGlossaryTerms(rawText) {
         try {
           const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://api.myfeed.agency' };
           const q = scrChain && scrChain !== 'all' ? `?chain=${encodeURIComponent(scrChain)}` : '';
-          const res = await fetch(`${wCfg.url}/api/screener${q}`);
+          const res = await fetch(`${wCfg.url}/api/screener${q}`, { cache: 'no-store' });
           if (res.status === 404) {
             scrRows = [];
+            scrSource = '';
+            scrStale = false;
             scrError = 'اندپوینت /api/screener هنوز روی کلودفلر دیپلوی نشده است.';
           } else {
             const json = await res.json();
-            if (json && json.ok && Array.isArray(json.rows)) {
+            if (json && json.ok && Array.isArray(json.rows) && json.rows.length > 0) {
               scrRows = json.rows;
+              scrSource = String(json.source || 'geckoterminal');
+              scrStale = Boolean(json.stale);
               scrUpdatedAt = Date.now();
               scrError = '';
+              if (typeof window.__mfSetStaleFlag === 'function') window.__mfSetStaleFlag('screener', scrStale);
             } else {
               scrRows = [];
+              scrSource = '';
+              scrStale = false;
               scrError = (json && json.error) || 'داده اسکرینر در دسترس نیست.';
             }
           }
         } catch {
           scrRows = [];
+          scrSource = '';
+          scrStale = false;
           scrError = 'خطا در دریافت داده اسکرینر از سرور.';
         } finally {
           scrLoading = false;
@@ -11576,7 +11635,7 @@ function normalizePersianGlossaryTerms(rawText) {
         const wlSig = isRadar
           ? `rx|${rxActiveAddress}|${rxLoading?1:0}|${rxError}|${rxTradeFilter}|${rxArmedRemoveAddr}|${rxSavedTokens.length}|${rxData && rxData.updatedAt || ''}`
           : (isScreener
-              ? `scr|${scrChain}|${scrSort}|${scrLoading?1:0}|${scrError}|${scrUpdatedAt}|${scrDropdownOpen?1:0}|${scrRows.length}`
+              ? `scr|${scrChain}|${scrSort}|${scrLoading?1:0}|${scrError}|${scrUpdatedAt}|${scrDropdownOpen?1:0}|${scrRows.length}|${scrSource}|${scrStale?1:0}`
               : `mine|${fetchedAt || 0}|${watchlistLoading ? 1 : 0}|${coins.length}|${coins.map(c => `${c.id}:${c.price}:${c.change24h}`).join(',')}`);
         if (host.dataset.wlSig === wlSig && host.querySelector('.wl-mode-seg')) {
           return;
@@ -11587,7 +11646,7 @@ function normalizePersianGlossaryTerms(rawText) {
         const subText = isRadar
           ? 'رصد خرید و فروش‌های بزرگ بر اساس آدرس کانترکت'
           : (isScreener
-              ? 'توکن‌های فعال GeckoTerminal — برای ورود به رادار لمس کنید'
+              ? `توکن‌های فعال ${scrSource === 'dexscreener' ? 'DexScreener' : (scrSource === 'coingecko-trending' ? 'CoinGecko' : 'GeckoTerminal')}${scrStale ? ' (داده قبلی)' : ''} — برای ورود به رادار لمس کنید`
               : (fetchedAt ? `آخرین بروزرسانی: ${formatFullPersianDateTime(new Date(fetchedAt).toISOString())}` : 'در انتظار دریافت قیمت زنده از CoinGecko...'));
 
         let bodyHtml = '';
@@ -16435,9 +16494,12 @@ function normalizePersianGlossaryTerms(rawText) {
           }
         };
         try {
+          const workerFees = (window.__mfPulseBtcFees && Number.isFinite(Number(window.__mfPulseBtcFees.fastestFee)))
+            ? window.__mfPulseBtcFees
+            : null;
           const [fngRes, feeRes] = await Promise.allSettled([
             fetchJsonRetry('https://api.alternative.me/fng/?limit=1', 10000, 1),
-            fetchJsonRetry('https://mempool.space/api/v1/fees/recommended', 10000, 1)
+            workerFees ? Promise.resolve(workerFees) : fetchJsonRetry('https://mempool.space/api/v1/fees/recommended', 10000, 1)
           ]);
           if (fngRes.status === 'fulfilled' && fngRes.value && Array.isArray(fngRes.value.data) && fngRes.value.data[0]) {
             result.fng = {
@@ -25307,7 +25369,7 @@ ${JSON.stringify(compactPayload)}`;
     const liqDomIsLong = liqLong >= liqShort;
     const liqDomPct = liqDomIsLong ? liqLongPct : liqShortPct;
     const liqBadgeHtml = liqHasData
-      ? (liqCoin.partial ? '<span class="mp-liq-badge-subtle">جزئی</span>' : (liqCoin.stale ? '<span class="mp-liq-badge-subtle">داده قبلی</span>' : ''))
+      ? (liqCoin.partial ? '<span class="mp-liq-badge-subtle" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px;" title="داده جزئی (بر اساس رویدادهای اخیر)">داده جزئی (بر اساس رویدادهای اخیر)</span>' : (liqCoin.stale ? '<span class="mp-liq-badge-subtle" style="white-space:nowrap;">داده قبلی</span>' : ''))
       : '';
     const liqInlineInnerHtml = liqHasData
       ? `<div class="flex items-center justify-between gap-2 min-w-0">
@@ -25483,8 +25545,10 @@ ${JSON.stringify(compactPayload)}`;
       }
       const dom = pulseCache.dominance;
       const domEl = document.getElementById('mpDomVal');
-      if (dom && Number.isFinite(dom.btcDominance) && domEl) {
-        domEl.textContent = `${dom.btcDominance.toFixed(1)}%`;
+      if (dom && Number.isFinite(Number(dom.btcDominance)) && domEl) {
+        const domNum = Number(dom.btcDominance);
+        domEl.textContent = `${domNum.toFixed(1)}%`;
+        domEl.title = (pulseCache.dominanceStale || dom.stale) ? 'BTC Dominance (آخرین داده ذخیره‌شده)' : 'BTC Dominance';
       }
     }
     const etfEl = document.getElementById('mpEtfVal');
@@ -25566,7 +25630,28 @@ ${JSON.stringify(compactPayload)}`;
             if (!d.fearGreed && prev.fearGreed) merged.fearGreed = prev.fearGreed;
             if (!d.openInterest && prev.openInterest) merged.openInterest = prev.openInterest;
             if (!d.hashrate && prev.hashrate) merged.hashrate = prev.hashrate;
+            if (!d.dominance && prev.dominance) merged.dominance = prev.dominance;
             if (!Number.isFinite(d.ethGasGwei) && Number.isFinite(prev.ethGasGwei)) merged.ethGasGwei = prev.ethGasGwei;
+            if (d.btcFees && Number.isFinite(Number(d.btcFees.fastestFee))) {
+              window.__mfPulseBtcFees = d.btcFees;
+              merged.btcFees = d.btcFees;
+              try {
+                const rawOc = localStorage.getItem('myfeed_onchain_cache_v1');
+                const ocObj = rawOc ? JSON.parse(rawOc) : {};
+                ocObj.fees = {
+                  fastest: Number(d.btcFees.fastestFee),
+                  halfHour: Number(d.btcFees.halfHourFee),
+                  economy: Number(d.btcFees.economyFee)
+                };
+                localStorage.setItem('myfeed_onchain_cache_v1', JSON.stringify(ocObj));
+              } catch (_ocErr) { /* best-effort ignore */ }
+            } else if (prev.btcFees) {
+              merged.btcFees = prev.btcFees;
+              window.__mfPulseBtcFees = prev.btcFees;
+            }
+            if (typeof window.__mfSetStaleFlag === 'function') {
+              window.__mfSetStaleFlag('pulse', Boolean(d.stale || d.dominanceStale || d.btcFeesStale));
+            }
             pulseCache = merged;
             pulseFetchedAt = Date.now();
             saveStoredPulseCache(merged);
@@ -25612,6 +25697,9 @@ ${JSON.stringify(compactPayload)}`;
           if (d && d.ok) {
             liqCache = d;
             liqFetchedAt = Date.now();
+            if (typeof window.__mfSetStaleFlag === 'function') {
+              window.__mfSetStaleFlag('liquidations', Boolean(d.stale));
+            }
             if (d.available) saveStoredLiqCache(d);
             updateStripUi();
             if (currentSheetKind === 'liq') renderSheet('liq');
@@ -26333,7 +26421,7 @@ ${JSON.stringify(compactPayload)}`;
     const domPct = domIsLong ? longPct : shortPct;
 
     const statusNotes = [];
-    if (cData.partial) statusNotes.push('داده جزئی از رویدادهای زنده');
+    if (cData.partial) statusNotes.push('داده جزئی (بر اساس رویدادهای اخیر)');
     if (cData.stale) statusNotes.push('نمایش آخرین داده ذخیره‌شده');
     const noteHtml = statusNotes.length
       ? `<div class="flex items-center gap-1.5 flex-wrap">${statusNotes.map(n => `<span class="mp-liq-badge-subtle">${n}</span>`).join('')}</div>`
@@ -28820,6 +28908,44 @@ ${JSON.stringify(compactPayload)}`;
     // Initial sync
     syncActiveTabIcon();
     setTimeout(syncActiveTabIcon, 180);
+  })();
+</script>
+
+<script>
+  (function () {
+    const staleSources = new Set();
+    let isOffline = (typeof navigator !== 'undefined' && navigator.onLine === false);
+    function renderStatusPill() {
+      const el = document.getElementById('mfStatusPill');
+      const txt = document.getElementById('mfStatusPillText');
+      if (!el || !txt) return;
+      if (isOffline) {
+        txt.textContent = 'آفلاین — نمایش داده ذخیره‌شده';
+        el.classList.add('is-visible', 'is-offline');
+        el.setAttribute('aria-hidden', 'false');
+      } else if (staleSources.size > 0) {
+        txt.textContent = 'داده قبلی — در انتظار بروزرسانی';
+        el.classList.remove('is-offline');
+        el.classList.add('is-visible');
+        el.setAttribute('aria-hidden', 'false');
+      } else {
+        txt.textContent = '';
+        el.classList.remove('is-visible', 'is-offline');
+        el.setAttribute('aria-hidden', 'true');
+      }
+    }
+    window.__mfSetStaleFlag = function (key, isStale) {
+      if (!key) return;
+      if (isStale) staleSources.add(String(key));
+      else staleSources.delete(String(key));
+      renderStatusPill();
+    };
+    window.__mfGetStatusPillState = function () {
+      return { offline: isOffline, stale: staleSources.size > 0, sources: Array.from(staleSources) };
+    };
+    window.addEventListener('offline', function () { isOffline = true; renderStatusPill(); });
+    window.addEventListener('online', function () { isOffline = false; renderStatusPill(); });
+    renderStatusPill();
   })();
 </script>
 </body>
