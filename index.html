@@ -1,5 +1,9 @@
 <!DOCTYPE html>
-<!-- index_v70_final.html — myFeed Frontend v70 (Plug & Play Token Terminal: Zero-Key NEAR Day-0 + Auto-Activating Secrets + localStorage per User + Private Admin D1 Sync + Admin-Only Setup Strip + v69 Invariants Intact)
+<!-- index_v74_final.html — myFeed Frontend v74 (Silky 820ms Two-Piece Liquid Glass Mobile Bottom-Nav Split Morph from c_a0cbb33637963b7a + All v73 Invariants Intact)
+     Prev: index_v73_final.html — myFeed Frontend v73 (Verbatim Approved Design #1 4-Tab Full-Pill Radar Bar Copied from c_571944194c13f32f: Solid Humpback Whale w/ Throat Grooves, Exact Star/Terminal/Sonar SVGs, Full-Pill Warm Ivory/Obsidian Capsule + All v72 Invariants Intact)
+     Prev: index_v72_final.html — myFeed Frontend v72 (Pointer Events Drag & Drop Reordering Inside Watchlist Manage Mode w/ localStorage Persistence `myfeed_wl_order_v1` + All v71 Invariants Intact)
+     Prev: index_v71_final.html — myFeed Frontend v71 (Design #1 Stacked Vertical 4-Tab Radar Bar: 19px Icons Above Single-Line Labels, Humpback Whale Silhouette, Balanced 390px Mobile Spacing + All v70 Invariants Intact)
+     Prev: index_v70_final.html — myFeed Frontend v70 (Plug & Play Token Terminal: Zero-Key NEAR Day-0 + Auto-Activating Secrets + localStorage per User + Private Admin D1 Sync + Admin-Only Setup Strip + v69 Invariants Intact)
      Prev: index_v69_final.html — myFeed Frontend v69 (Design #1 4-Tab Radar Bar [Watchlist / Whale Alert / Token Terminal / Screener] + Live /api/whales Ultra-Minimal Panel w/ Anti-Fake Footer + Slim Dominance Row Above Open Interest/Network Hash + Compact Desktop ETF Strip + #mfStatusPill Suppressed + v68 Invariants Intact)
      Prev: index_v68_final.html — myFeed Frontend v68 (Pro-Grade DEX Screener: 8 Sorts incl. V/L, Buy Pressure & 1h Momentum + Toggleable Pro Filter Bar [minLiq/minVol/buy55/vol10/momentum1h/Reset/Count] + MCap/FDV & 1h Badges [null-safe for Worker v58] + Warm Ivory/Obsidian Frosted Glass Polish + Graceful CoinGecko-Trending Notice + v67 Invariants Intact) -->
 <html lang="fa" dir="rtl" data-theme="light">
@@ -5077,48 +5081,106 @@
       color: #DC2626;
       border: 1px solid rgba(220, 38, 38, 0.28);
     }
-    /* === v69: Design #1 4-Tab Bar (Watchlist / Whale Alert / Token Terminal / Screener) === */
+    /* === v73: Verbatim Approved Design #1 Full-Pill 4-Tab Bar (from c_571944194c13f32f) === */
     .wl-mode-seg {
       display: grid !important;
       grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-      gap: 3px !important;
-      padding: 3px !important;
+      gap: 4px !important;
+      padding: 5px !important;
+      border-radius: 999px !important;
+      background: rgba(255, 255, 255, 0.065) !important;
+      border: 1px solid rgba(255, 255, 255, 0.07) !important;
+      direction: rtl;
+    }
+    html[data-theme="light"] .wl-mode-seg {
+      background: rgba(229, 226, 218, 0.56) !important;
+      border: 1px solid rgba(74, 68, 56, 0.06) !important;
+      box-shadow: inset 0 1px 2px rgba(48, 42, 30, 0.04) !important;
     }
     .wl-mode-seg-btn {
-      display: inline-flex !important;
+      --tab-cut: #1b2230;
+      appearance: none;
+      border: 0 !important;
+      background: transparent !important;
+      color: #94a3b8 !important;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      display: flex !important;
+      flex-direction: column !important;
       align-items: center !important;
       justify-content: center !important;
-      gap: 4px !important;
-      height: 34px !important;
-      padding: 0 3px !important;
-      border-radius: 13px !important;
-      font-size: 9.2px !important;
-      font-weight: 700 !important;
-      letter-spacing: -0.01em !important;
+      gap: 5px !important;
+      height: auto !important;
+      min-height: 60px !important;
+      padding: 8px 3px !important;
+      border-radius: 999px !important;
+      font-size: 9.8px !important;
+      font-weight: 600 !important;
+      line-height: 1.15 !important;
+      letter-spacing: -0.02em !important;
       white-space: nowrap !important;
       overflow: hidden !important;
       min-width: 0 !important;
-      transition: background-color 0.16s ease, color 0.16s ease !important;
+      text-align: center !important;
+      box-shadow: none !important;
+      transition: background-color 0.14s ease, color 0.14s ease !important;
+    }
+    html[data-theme="light"] .wl-mode-seg-btn {
+      --tab-cut: #ebe7df;
+      color: #475569 !important;
+    }
+    .wl-mode-seg-btn.is-active {
+      --tab-cut: #30394b;
+      background: rgba(255, 255, 255, 0.14) !important;
+      color: #f8fafc !important;
+      font-weight: 700 !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+    }
+    html[data-theme="light"] .wl-mode-seg-btn.is-active {
+      --tab-cut: #ffffff;
+      background: #ffffff !important;
+      color: #0f172a !important;
+      font-weight: 700 !important;
+      box-shadow: 0 3px 10px rgba(48, 42, 30, 0.09), 0 1px 2px rgba(48, 42, 30, 0.04) !important;
     }
     @media (min-width: 1024px) {
+      .wl-mode-seg {
+        padding: 6px !important;
+      }
       .wl-mode-seg-btn {
-        font-size: 10.2px !important;
-        gap: 5px !important;
-        padding: 0 6px !important;
+        font-size: 10.8px !important;
+        letter-spacing: -0.01em !important;
+        padding: 9px 6px !important;
+        min-height: 64px !important;
+        gap: 6px !important;
       }
     }
-    .wl-mode-seg-btn .wl-tab-ico {
-      width: 13.5px;
-      height: 13.5px;
+    .wl-mode-seg-btn .wl-tab-icon-slot {
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
-      opacity: 0.78;
+    }
+    .wl-mode-seg-btn .wl-tab-ico {
+      display: block;
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      opacity: 0.84;
+    }
+    .wl-mode-seg-btn .wl-tab-ico.is-whale {
+      width: 28px;
+      height: 20px;
     }
     .wl-mode-seg-btn.is-active .wl-tab-ico {
       opacity: 1;
     }
     .wl-mode-seg-btn .wl-tab-lbl {
+      display: block;
+      direction: ltr;
+      unicode-bidi: isolate;
       white-space: nowrap;
-      line-height: 1;
+      line-height: 1.15;
     }
     /* Ultra-Minimal Whale Alert Panel (Warm Ivory Light / Obsidian Dark) */
     .mf-wh-wrap {
@@ -8193,6 +8255,42 @@
     .watchlist-grid.is-edit-mode .wl-custom-remove-btn {
       display: inline-flex;
     }
+    /* === v72: Pointer Events Drag & Drop (strictly inside Manage Mode) === */
+    .watchlist-grid.is-edit-mode .watchlist-card {
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      border-style: dashed;
+      border-color: rgba(56, 189, 248, 0.34);
+    }
+    html[data-theme="light"] .watchlist-grid.is-edit-mode .watchlist-card {
+      border-color: rgba(15, 23, 42, 0.22);
+    }
+    .watchlist-grid.is-edit-mode .watchlist-card.is-dragging {
+      cursor: grabbing;
+      opacity: 0.72;
+      z-index: 25;
+      border-style: solid;
+      border-color: rgba(56, 189, 248, 0.78);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.30);
+      transition: none !important;
+      pointer-events: none;
+    }
+    html[data-theme="light"] .watchlist-grid.is-edit-mode .watchlist-card.is-dragging {
+      border-color: rgba(14, 165, 233, 0.72);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.16);
+    }
+    .watchlist-grid.is-edit-mode .watchlist-card.is-drag-over {
+      border-style: solid;
+      border-color: rgba(56, 189, 248, 0.88);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.40);
+      transform: scale(0.985);
+    }
+    html[data-theme="light"] .watchlist-grid.is-edit-mode .watchlist-card.is-drag-over {
+      border-color: rgba(14, 165, 233, 0.78);
+      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.28);
+    }
     #watchlistManageBtn.is-active {
       box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.72), 0 4px 12px rgba(14, 165, 233, 0.25);
       background: rgba(14, 165, 233, 0.18);
@@ -8470,12 +8568,15 @@
 
 
 
-    /* ===== v58 Experimental: Mobile Liquid Glass Scroll-Collapse Bottom Nav (<= 1023px ONLY) ===== */
+    /* ===== v74: Silky 820ms Two-Piece Liquid Glass Scroll-Collapse Bottom Nav (from c_a0cbb33637963b7a, <= 1023px ONLY) ===== */
     .liquid-nav-collapsed {
       display: none;
     }
     @media (max-width: 1023px) {
       .bottom-nav-wrap {
+        --mf-morph-dur: 820ms;
+        --mf-morph-curve: cubic-bezier(0.22, 1, 0.36, 1);
+        --mf-fade-dur: 210ms;
         padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
         overflow-x: clip;
       }
@@ -8487,57 +8588,72 @@
       .liquid-nav-shell {
         position: relative;
         width: 100%;
-        min-height: 56px;
+        min-height: 60px;
         display: flex;
         align-items: center;
         justify-content: center;
       }
       .liquid-nav-shell #bottomTabBar {
         width: 100%;
-        transform: translate3d(0, 0, 0) scale(1);
+        transform: scale(1);
         opacity: 1;
         transform-origin: center center;
         will-change: transform, opacity;
         transition:
-          transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+          opacity calc(var(--mf-morph-dur) * 0.48) var(--mf-morph-curve) calc(var(--mf-morph-dur) * 0.14),
+          transform var(--mf-morph-dur) var(--mf-morph-curve),
+          background-color 320ms ease,
+          border-color 320ms ease,
+          box-shadow 320ms ease;
       }
       .bottom-nav-wrap.is-liquid-collapsed .liquid-nav-shell #bottomTabBar {
-        transform: translate3d(0, 12px, 0) scale(0.84);
+        transform: scaleX(0.94) scaleY(0.88);
         opacity: 0;
         pointer-events: none;
+        transition:
+          opacity calc(var(--mf-morph-dur) * 0.28) ease 0ms,
+          transform calc(var(--mf-morph-dur) * 0.52) var(--mf-morph-curve) 0ms,
+          background-color 320ms ease,
+          border-color 320ms ease,
+          box-shadow 320ms ease;
       }
 
-      /* Collapsed Liquid Glass dual-circle layer (GPU-only transform + opacity) */
+      /* Two-piece split morph layer (half-capsules -> two 54px frosted circles at 820ms) */
       .liquid-nav-collapsed {
         position: absolute;
         inset: 0;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0 2px;
+        display: block;
         pointer-events: none;
         z-index: 2;
       }
       .liquid-nav-circle {
-        width: 52px;
-        height: 52px;
-        border-radius: 9999px;
-        display: inline-flex;
+        position: absolute;
+        bottom: 0;
+        width: calc(50% - 2px);
+        height: 60px;
+        border-radius: 24px;
+        display: flex;
         align-items: center;
         justify-content: center;
         padding: 0;
         margin: 0;
         cursor: pointer;
+        overflow: hidden;
         pointer-events: none;
         opacity: 0;
         transform-origin: center center;
-        will-change: transform, opacity;
+        will-change: transform, width, height, border-radius, opacity;
         -webkit-tap-highlight-color: transparent;
         transition:
-          transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-        /* Fallback dark glass matching .glass-tabbar */
+          width var(--mf-morph-dur) var(--mf-morph-curve),
+          height var(--mf-morph-dur) var(--mf-morph-curve),
+          bottom var(--mf-morph-dur) var(--mf-morph-curve),
+          border-radius var(--mf-morph-dur) var(--mf-morph-curve),
+          transform var(--mf-morph-dur) var(--mf-morph-curve),
+          opacity calc(var(--mf-morph-dur) * 0.28) ease calc(var(--mf-morph-dur) * 0.08),
+          background-color 320ms ease,
+          border-color 320ms ease,
+          box-shadow 320ms ease;
         background: rgba(255, 255, 255, 0.12);
         backdrop-filter: blur(26px) saturate(165%);
         -webkit-backdrop-filter: blur(26px) saturate(165%);
@@ -8548,6 +8664,25 @@
           inset 0 -1px 0 rgba(255, 255, 255, 0.08);
         color: #F5F5F7;
       }
+      /* RTL: Active tab icon circle splits to RIGHT edge; ↑ scroll-to-top circle splits to LEFT edge */
+      .liquid-nav-circle--active {
+        right: 2px;
+        border-top-left-radius: 12px;
+        border-bottom-left-radius: 12px;
+      }
+      .liquid-nav-circle--action {
+        left: 2px;
+        border-top-right-radius: 12px;
+        border-bottom-right-radius: 12px;
+      }
+      .liquid-nav-circle > svg,
+      .liquid-nav-circle > span {
+        opacity: 0;
+        transform: scale(0.78);
+        transition:
+          opacity calc(var(--mf-morph-dur) * 0.22) ease 0ms,
+          transform calc(var(--mf-morph-dur) * 0.40) var(--mf-morph-curve) 0ms;
+      }
       .liquid-nav-circle svg {
         width: 22px;
         height: 22px;
@@ -8555,29 +8690,43 @@
         display: block;
         flex-shrink: 0;
       }
-      /* RTL: start (active tab pill) sits on the right, opposite button sits on the left */
-      .liquid-nav-circle--active {
-        transform: translate3d(-18px, 10px, 0) scale(0.76);
-      }
-      .liquid-nav-circle--action {
-        transform: translate3d(18px, 10px, 0) scale(0.76);
-      }
       .bottom-nav-wrap.is-liquid-collapsed .liquid-nav-circle {
+        width: 54px;
+        height: 54px;
+        bottom: 3px;
+        border-radius: 9999px;
         opacity: 1;
         pointer-events: auto;
-        transform: translate3d(0, 0, 0) scale(1);
+        transition:
+          width var(--mf-morph-dur) var(--mf-morph-curve),
+          height var(--mf-morph-dur) var(--mf-morph-curve),
+          bottom var(--mf-morph-dur) var(--mf-morph-curve),
+          border-radius var(--mf-morph-dur) var(--mf-morph-curve),
+          transform var(--mf-morph-dur) var(--mf-morph-curve),
+          opacity var(--mf-fade-dur) ease 0ms,
+          background-color 320ms ease,
+          border-color 320ms ease,
+          box-shadow 320ms ease;
+      }
+      .bottom-nav-wrap.is-liquid-collapsed .liquid-nav-circle > svg,
+      .bottom-nav-wrap.is-liquid-collapsed .liquid-nav-circle > span {
+        opacity: 1;
+        transform: scale(1);
+        transition:
+          opacity calc(var(--mf-morph-dur) * 0.42) ease calc(var(--mf-morph-dur) * 0.26),
+          transform calc(var(--mf-morph-dur) * 0.72) var(--mf-morph-curve) calc(var(--mf-morph-dur) * 0.12);
       }
       .bottom-nav-wrap.is-liquid-collapsed .liquid-nav-circle:active {
-        transform: translate3d(0, 0, 0) scale(0.92);
-        transition-duration: 0.12s;
+        transform: scale(0.92);
+        transition-duration: 120ms;
       }
 
-      /* Preserve myFeed Light & Dark Liquid Glass styling */
+      /* Preserve myFeed Light & Dark Liquid Glass styling with crisp white rim border */
       html:not(.is-android)[data-theme="light"] .liquid-nav-circle {
         background: rgba(255, 255, 255, 0.80) !important;
         backdrop-filter: blur(28px) saturate(1.75) !important;
         -webkit-backdrop-filter: blur(28px) saturate(1.75) !important;
-        border: 1px solid rgba(255, 255, 255, 0.94) !important;
+        border: 1px solid rgba(255, 255, 255, 0.88) !important;
         box-shadow:
           0 10px 28px rgba(15, 23, 42, 0.10),
           inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
@@ -8587,16 +8736,16 @@
         background: rgba(20, 19, 24, 0.84) !important;
         backdrop-filter: blur(28px) saturate(1.55) !important;
         -webkit-backdrop-filter: blur(28px) saturate(1.55) !important;
-        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        border: 1px solid rgba(255, 255, 255, 0.16) !important;
         box-shadow:
           0 12px 32px rgba(0, 0, 0, 0.42),
-          inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+          inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
         color: #F5F5F7 !important;
       }
       /* Strictly flat opaque Android mode (ZERO backdrop-filter) */
       html.is-android[data-theme="light"] .liquid-nav-circle {
         background: #FFFFFF !important;
-        border: 1px solid rgba(28, 25, 23, 0.10) !important;
+        border: 1px solid rgba(28, 25, 23, 0.12) !important;
         box-shadow: none !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
@@ -8604,7 +8753,7 @@
       }
       html.is-android[data-theme="dark"] .liquid-nav-circle {
         background: #14161C !important;
-        border: 1px solid rgba(255, 255, 255, 0.10) !important;
+        border: 1px solid rgba(255, 255, 255, 0.14) !important;
         box-shadow: none !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
@@ -8614,7 +8763,9 @@
       /* Respect prefers-reduced-motion */
       @media (prefers-reduced-motion: reduce) {
         .liquid-nav-shell #bottomTabBar,
-        .liquid-nav-circle {
+        .liquid-nav-circle,
+        .liquid-nav-circle > svg,
+        .liquid-nav-circle > span {
           transition: none !important;
         }
       }
@@ -10734,6 +10885,90 @@ function normalizePersianGlossaryTerms(rawText) {
         return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" class="overflow-visible shrink-0" aria-hidden="true"><polyline points="${pts}" class="${strokeCls}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>`;
       }
 
+      // === v72: Watchlist Custom Order Persistence (localStorage `myfeed_wl_order_v1`) ===
+      const STORAGE_KEY_WL_ORDER = 'myfeed_wl_order_v1';
+      let _wlSuppressClickUntil = 0;
+
+      function loadWatchlistCustomOrder() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_WL_ORDER);
+          if (!raw) return [];
+          const arr = JSON.parse(raw);
+          if (!Array.isArray(arr)) return [];
+          const out = [];
+          const seen = new Set();
+          for (let i = 0; i < arr.length; i++) {
+            const sym = String(arr[i] || '').trim().toUpperCase();
+            if (!sym || seen.has(sym)) continue;
+            seen.add(sym);
+            out.push(sym);
+          }
+          return out;
+        } catch (_e) {
+          return [];
+        }
+      }
+
+      function saveWatchlistCustomOrder(symbols) {
+        try {
+          const out = [];
+          const seen = new Set();
+          if (Array.isArray(symbols)) {
+            for (let i = 0; i < symbols.length; i++) {
+              const sym = String(symbols[i] || '').trim().toUpperCase();
+              if (!sym || seen.has(sym)) continue;
+              seen.add(sym);
+              out.push(sym);
+            }
+          }
+          localStorage.setItem(STORAGE_KEY_WL_ORDER, JSON.stringify(out));
+          return out;
+        } catch (_e) {
+          return [];
+        }
+      }
+
+      function applyWatchlistCustomOrder(coins, savedOrder) {
+        if (!Array.isArray(coins) || coins.length <= 1) return Array.isArray(coins) ? coins : [];
+        if (!Array.isArray(savedOrder) || savedOrder.length === 0) return coins;
+        const bySym = new Map();
+        coins.forEach(c => {
+          const s = String((c && c.symbol) || '').trim().toUpperCase();
+          if (s && !bySym.has(s)) bySym.set(s, c);
+        });
+        const ordered = [];
+        const placed = new Set();
+        for (let i = 0; i < savedOrder.length; i++) {
+          const sym = String(savedOrder[i] || '').trim().toUpperCase();
+          const hit = bySym.get(sym);
+          if (hit && !placed.has(sym)) {
+            ordered.push(hit);
+            placed.add(sym);
+          }
+        }
+        for (let i = 0; i < coins.length; i++) {
+          const c = coins[i];
+          const sym = String((c && c.symbol) || '').trim().toUpperCase();
+          if (!placed.has(sym)) ordered.push(c);
+        }
+        return ordered;
+      }
+
+      function reorderWatchlistSymbols(currentSymbols, fromSym, toSym) {
+        const list = Array.isArray(currentSymbols)
+          ? currentSymbols.map(s => String(s || '').trim().toUpperCase()).filter(Boolean)
+          : [];
+        const f = String(fromSym || '').trim().toUpperCase();
+        const t = String(toSym || '').trim().toUpperCase();
+        const fromIdx = list.indexOf(f);
+        const toIdx = list.indexOf(t);
+        if (fromIdx < 0 || toIdx < 0 || fromIdx === toIdx) return list;
+        const next = list.slice();
+        const [moved] = next.splice(fromIdx, 1);
+        next.splice(toIdx, 0, moved);
+        return next;
+      }
+
       function getWatchlistDisplayData() {
         const cached = safeGetStorage(STORAGE_KEY_WATCHLIST, null);
         const byId = new Map();
@@ -10742,7 +10977,7 @@ function normalizePersianGlossaryTerms(rawText) {
             if (c && c.id) byId.set(c.id, c);
           });
         }
-        const coins = getMergedWatchlistCoins().map(meta => {
+        const rawCoins = getMergedWatchlistCoins().map(meta => {
           const live = byId.get(meta.id);
           return {
             id: meta.id,
@@ -10758,6 +10993,7 @@ function normalizePersianGlossaryTerms(rawText) {
               : meta.fallbackSpark
           };
         });
+        const coins = applyWatchlistCustomOrder(rawCoins, loadWatchlistCustomOrder());
         return {
           coins,
           fetchedAt: cached && cached.fetchedAt ? cached.fetchedAt : null
@@ -12805,7 +13041,7 @@ function normalizePersianGlossaryTerms(rawText) {
               ? `tt|${ttIsAdmin()?1:0}|${ttFormOpen?1:0}|${ttFormChain}|${ttTokens.length}|${ttAdminStatus?JSON.stringify(ttAdminStatus):''}|${ttTokens.map(t => `${t.id}:${(ttDataMap[t.id]&&ttDataMap[t.id].loading)?1:0}:${(ttDataMap[t.id]&&ttDataMap[t.id].data&&ttDataMap[t.id].data.updatedAt)||0}`).join(',')}`
               : (isScreener
                   ? `scr|${scrChain}|${scrSort}|${scrMinLiq}|${scrMinVol}|${scrBuy55?1:0}|${scrVol10?1:0}|${scrMomentum1h?1:0}|${scrFiltersOpen?1:0}|${scrLoading?1:0}|${scrError}|${scrUpdatedAt}|${scrDropdownOpen?1:0}|${scrRows.length}|${scrSource}|${scrStale?1:0}`
-                  : `mine|${fetchedAt || 0}|${watchlistLoading ? 1 : 0}|${coins.length}|${coins.map(c => `${c.id}:${c.price}:${c.change24h}`).join(',')}`));
+                  : `mine|${watchlistEditMode ? 1 : 0}|${fetchedAt || 0}|${watchlistLoading ? 1 : 0}|${coins.length}|${coins.map(c => `${c.id}:${c.symbol}:${c.price}:${c.change24h}`).join(',')}`));
         if (host.dataset.wlSig === wlSig && host.querySelector('.wl-mode-seg')) {
           return;
         }
@@ -12837,7 +13073,7 @@ function normalizePersianGlossaryTerms(rawText) {
                 const iconHtml = `<img decoding="async" src="${escapeHtml(primaryImg)}" alt="${escapeHtml(c.symbol)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-contain rounded-full" data-fb="${escapeHtml(capFallback)}" data-img-fallback="try-fb" /><span class="hidden w-full h-full ${c.fallbackBg} flex items-center justify-center rounded-full">${escapeHtml(fallbackLetter)}</span>`;
                 const removeBtnHtml = `<button type="button" class="wl-custom-remove-btn" data-wl-remove="${escapeHtml(c.id)}" title="حذف ${escapeHtml(c.symbol)}" aria-label="حذف ${escapeHtml(c.symbol)}">×</button>`;
                 return `
-                  <div class="watchlist-card ios-press flex items-center justify-between gap-1.5" role="button" tabindex="0" data-wl-id="${escapeHtml(c.id)}" dir="ltr" lang="en">
+                  <div class="watchlist-card ios-press flex items-center justify-between gap-1.5" role="button" tabindex="0" data-wl-id="${escapeHtml(c.id)}" data-wl-symbol="${escapeHtml(String(c.symbol || '').toUpperCase())}" dir="ltr" lang="en">
                     ${removeBtnHtml}
                     <div class="min-w-0 flex flex-col justify-between">
                       <div class="flex items-center gap-1.5">
@@ -13066,19 +13302,46 @@ function normalizePersianGlossaryTerms(rawText) {
 
             <div class="wl-mode-seg" role="tablist" aria-label="بخش رادار">
               <button type="button" role="tab" aria-selected="${isMine}" data-wl-subview="mine" class="wl-mode-seg-btn ${isMine ? 'is-active' : ''}" lang="en" dir="ltr">
-                <svg class="wl-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.76 5.59 6.17.9-4.46 4.35 1.05 6.14L12 16.88l-5.52 2.9 1.05-6.14-4.46-4.35 6.17-.9L12 2.8z"/></svg>
+                <span class="wl-tab-icon-slot" aria-hidden="true">
+                  <svg class="wl-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                  </svg>
+                </span>
                 <span class="wl-tab-lbl">Watchlist</span>
               </button>
               <button type="button" role="tab" aria-selected="${isWhales}" data-wl-subview="whales" class="wl-mode-seg-btn ${isWhales ? 'is-active' : ''}" lang="en" dir="ltr">
-                <svg class="wl-tab-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.2 12.2c-1.1 3.7-4.8 6.3-9.3 6.3-2.6 0-5-.8-6.7-2.2-.7-.6-1.2-1.4-1.5-2.2-.6.1-1.3.2-1.9.1.5-.9.9-1.8 1-2.7-.8-.8-1.3-1.8-1.4-2.8 1.2.4 2.2 1 2.9 1.8.8-.6 1.8-.9 2.8-.9-.3-1.2-.2-2.4.3-3.5.9.8 1.5 1.8 1.8 2.9 1-.3 2.1-.4 3.2-.3 4.8.3 8.9 2.6 9.9 6-.2.2-.7.4-1.1-.5zm-7.9 1.2c.6.8 1.4 1.3 2.4 1.4-.3-1-.9-1.8-1.8-2.3-.3.3-.5.6-.6.9zm3.6-.8a.9.9 0 100-1.8.9.9 0 000 1.8z"/></svg>
+                <span class="wl-tab-icon-slot" aria-hidden="true">
+                  <svg class="wl-tab-ico is-whale" viewBox="0 0 64 42" fill="none">
+                    <path d="M5 4 C3.5 9, 5.5 13.5, 10 15.5 C12 16.4, 13.2 17.5, 13.4 19.6 C14 27.2, 19.2 32.8, 27.6 34.4 C31.4 35.1, 35.4 35.1, 39.2 34.3 C48.4 32.3, 55.6 26.8, 57.9 18.9 C58.6 16.5, 58.6 14.2, 57.6 13.1 C56.1 11.4, 52.3 10.6, 47.6 10.9 C41.6 11.3, 35.7 13.9, 30.4 17 C26.6 19.2, 23.1 20.6, 20.2 19.7 C18.1 19, 17 17.3, 17.3 15 C19.5 14.8, 21.8 14.1, 23.6 12.6 C24.6 11.8, 25.1 10.7, 25 9.7 C22.3 11.1, 19.1 11.3, 16.3 10.3 C15.4 10, 14.6 9.5, 13.9 9 C11.9 11.4, 8.7 11.3, 6.4 8.2 C5.8 7.3, 5.4 5.9, 5 4 Z" fill="currentColor"/>
+                    <path d="M40.5 29.8 C46.4 27.6, 51.6 23.3, 54.4 17.2" stroke="var(--tab-cut)" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M42.8 25.2 C47.1 23.4, 50.8 20.2, 53 16" stroke="var(--tab-cut)" stroke-width="1.3" stroke-linecap="round"/>
+                    <path d="M31.5 27.2 C30.4 31.8, 27.2 35.8, 22.8 38.4 C27.8 38.1, 32.8 35.6, 35.6 31.2 C36.2 30.2, 36.6 29.1, 36.7 28" fill="currentColor" stroke="var(--tab-cut)" stroke-width="1.3" stroke-linejoin="round"/>
+                    <path d="M44.2 32.6 C44.1 34.8, 43.4 36.8, 42.3 38.2 C45.2 37.3, 47.4 35.1, 48.1 32.1 Z" fill="currentColor"/>
+                  </svg>
+                </span>
                 <span class="wl-tab-lbl">Whale Alert</span>
               </button>
               <button type="button" role="tab" aria-selected="${isRadar}" data-wl-subview="radar" class="wl-mode-seg-btn ${isRadar ? 'is-active' : ''}" lang="en" dir="ltr">
-                <svg class="wl-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4.5"/><path d="M7.5 10l2.5 2-2.5 2M12.5 14h3.5"/><circle cx="17.5" cy="7.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+                <span class="wl-tab-icon-slot" aria-hidden="true">
+                  <svg class="wl-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="16" rx="4.2"></rect>
+                    <path d="m7.5 10.6 3 2.4-3 2.4"></path>
+                    <line x1="12.6" y1="15.4" x2="16.4" y2="15.4"></line>
+                    <circle cx="17.1" cy="8.1" r="1.15" fill="currentColor" stroke="none"></circle>
+                  </svg>
+                </span>
                 <span class="wl-tab-lbl">Token Terminal</span>
               </button>
               <button type="button" role="tab" aria-selected="${isScreener}" data-wl-subview="screener" class="wl-mode-seg-btn ${isScreener ? 'is-active' : ''}" lang="en" dir="ltr">
-                <svg class="wl-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6.5a5.5 5.5 0 015.5 5.5"/><line x1="12" y1="12" x2="17.8" y2="6.2"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="16.2" cy="10.2" r="1.2" fill="currentColor" stroke="none"/></svg>
+                <span class="wl-tab-icon-slot" aria-hidden="true">
+                  <svg class="wl-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="8.5"></circle>
+                    <path d="M12 7.2a4.8 4.8 0 1 0 4.8 4.8" stroke-opacity="0.72"></path>
+                    <line x1="12" y1="12" x2="17.9" y2="6.1"></line>
+                    <circle cx="12" cy="12" r="1.45" fill="currentColor" stroke="none"></circle>
+                    <circle cx="8.6" cy="8.6" r="1.35" fill="currentColor" stroke="none"></circle>
+                  </svg>
+                </span>
                 <span class="wl-tab-lbl">Screener</span>
               </button>
             </div>
@@ -13252,13 +13515,95 @@ function normalizePersianGlossaryTerms(rawText) {
             if (rid) removeCustomWatchlistCoin(rid);
           });
         });
-        // Watchlist card clicks
+        // Watchlist card clicks (suppressed in Manage Mode / right after drag)
         host.querySelectorAll('.watchlist-card[data-wl-id]').forEach(cardEl => {
           cardEl.addEventListener('click', () => {
+            if (watchlistEditMode || Date.now() < _wlSuppressClickUntil) return;
             const cid = cardEl.dataset.wlId;
             if (cid) openWatchlistChartSheet(cid);
           });
         });
+
+        // === v72: Smooth Pointer Events Drag & Drop (strictly gated behind Manage Mode) ===
+        if (isMine && watchlistEditMode) {
+          const gridEl = host.querySelector('.watchlist-grid.is-edit-mode');
+          if (gridEl) {
+            let dragState = null;
+            const clearDragVisuals = () => {
+              gridEl.querySelectorAll('.is-dragging, .is-drag-over').forEach(el => {
+                el.classList.remove('is-dragging', 'is-drag-over');
+                if (el.style) el.style.transform = '';
+              });
+            };
+            const finishDrag = (commit) => {
+              if (!dragState) return;
+              const { activeEl, fromSym, hoverSym, pointerId, moved } = dragState;
+              try { if (activeEl && activeEl.releasePointerCapture) activeEl.releasePointerCapture(pointerId); } catch (_e) {}
+              clearDragVisuals();
+              dragState = null;
+              if (moved) _wlSuppressClickUntil = Date.now() + 260;
+              if (commit && moved && fromSym && hoverSym && fromSym !== hoverSym) {
+                const currentOrder = Array.from(gridEl.querySelectorAll('.watchlist-card[data-wl-symbol]'))
+                  .map(el => String(el.getAttribute('data-wl-symbol') || '').toUpperCase())
+                  .filter(Boolean);
+                const nextOrder = reorderWatchlistSymbols(currentOrder, fromSym, hoverSym);
+                saveWatchlistCustomOrder(nextOrder);
+                host.dataset.wlSig = '';
+                renderCryptoWatchlist();
+              }
+            };
+            gridEl.querySelectorAll('.watchlist-card[data-wl-symbol]').forEach(cardEl => {
+              cardEl.addEventListener('pointerdown', (e) => {
+                if (!watchlistEditMode) return;
+                if (e.target && e.target.closest('.wl-custom-remove-btn, [data-wl-remove]')) return;
+                if (e.pointerType === 'mouse' && e.button !== 0) return;
+                const fromSym = String(cardEl.getAttribute('data-wl-symbol') || '').toUpperCase();
+                if (!fromSym) return;
+                dragState = {
+                  activeEl: cardEl,
+                  fromSym,
+                  hoverSym: fromSym,
+                  pointerId: e.pointerId,
+                  startX: e.clientX,
+                  startY: e.clientY,
+                  moved: false
+                };
+                try { if (cardEl.setPointerCapture) cardEl.setPointerCapture(e.pointerId); } catch (_e) {}
+              });
+              cardEl.addEventListener('pointermove', (e) => {
+                if (!dragState || e.pointerId !== dragState.pointerId) return;
+                const dx = e.clientX - dragState.startX;
+                const dy = e.clientY - dragState.startY;
+                if (!dragState.moved) {
+                  if (Math.hypot(dx, dy) < 4) return;
+                  dragState.moved = true;
+                  dragState.activeEl.classList.add('is-dragging');
+                }
+                e.preventDefault();
+                dragState.activeEl.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(1.035)`;
+                const under = document.elementFromPoint(e.clientX, e.clientY);
+                const targetCard = under && under.closest ? under.closest('.watchlist-card[data-wl-symbol]') : null;
+                gridEl.querySelectorAll('.is-drag-over').forEach(el => {
+                  if (el !== targetCard) el.classList.remove('is-drag-over');
+                });
+                if (targetCard && targetCard !== dragState.activeEl && gridEl.contains(targetCard)) {
+                  targetCard.classList.add('is-drag-over');
+                  dragState.hoverSym = String(targetCard.getAttribute('data-wl-symbol') || '').toUpperCase();
+                } else {
+                  dragState.hoverSym = dragState.fromSym;
+                }
+              });
+              cardEl.addEventListener('pointerup', (e) => {
+                if (!dragState || e.pointerId !== dragState.pointerId) return;
+                finishDrag(true);
+              });
+              cardEl.addEventListener('pointercancel', (e) => {
+                if (!dragState || e.pointerId !== dragState.pointerId) return;
+                finishDrag(false);
+              });
+            });
+          }
+        }
 
         // Radar bindings
         const scanBtn = document.getElementById('rxScanBtn');
