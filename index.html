@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- myFeed Frontend v61 (Dynamic D1 Sources + Cross-Tab Dedupe + Refresh Tab-Jump Fix + v60 Mobile Liquid Glass Nav Intact) -->
+<!-- myFeed Frontend v62 (Strict Server isBuiltin + Source URL Subtitle + Full {id,key,url} DELETE + 404/0-Row Error Guard + v61 Invariants Intact) -->
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
   <script>
@@ -21562,13 +21562,30 @@ ${JSON.stringify(compactPayload)}`;
           const dom = getSourceFaviconDomain(displayLabel || shortName, rssList) || extractManagedFavDomain(s.url);
           const fav = renderManagedSourceLogo(shortName, dom);
           const tabKey = String(s.category || s.targetTab || 'crypto').toLowerCase();
-          const isBuilt = Boolean(s.isBuiltin || s.is_builtin || (bfKeyNorm && !String(s.id || '').startsWith('rss_')));
+          const isBuilt = Boolean(s.isBuiltin || s.is_builtin);
+          const rawSrcUrl = String(s.url || '').trim();
+          const compactSubtitle = (() => {
+            if (!rawSrcUrl) return '';
+            try {
+              const u = new URL(/^https?:\/\//i.test(rawSrcUrl) ? rawSrcUrl : `https://${rawSrcUrl}`);
+              const host = u.hostname.replace(/^www\./i, '').toLowerCase();
+              const p = u.pathname && u.pathname !== '/' ? u.pathname : '';
+              const full = host + p;
+              return full.length > 52 ? `${full.slice(0, 49)}...` : full;
+            } catch {
+              return rawSrcUrl.replace(/^https?:\/\/(www\.)?/i, '').slice(0, 52);
+            }
+          })();
           rssRows.push({
-            key: isBuilt ? `builtin:${bfKeyNorm || s.url}` : `rss:${s.url || displayLabel}`,
+            key: isBuilt ? `builtin:${bfKeyNorm || rawSrcUrl}` : `rss:${rawSrcUrl || displayLabel}`,
             kind: isBuilt ? 'builtin' : 'rss',
-            targetId: isBuilt ? bfKeyNorm : (s.url || displayLabel),
+            srcId: String(s.id || '').trim(),
+            srcKey: bfKeyNorm,
+            srcUrl: rawSrcUrl,
+            targetId: isBuilt ? (bfKeyNorm || rawSrcUrl) : (rawSrcUrl || displayLabel),
             icon: fav,
             name: shortName,
+            subtitle: compactSubtitle,
             badge: isBuilt ? '' : 'RSS',
             localOnly: false,
             readOnly: isBuilt,
@@ -21604,12 +21621,13 @@ ${JSON.stringify(compactPayload)}`;
 
         const buildRowHtml = (r) => {
           let actions = '';
+          const delTarget = (r.kind === 'builtin' || r.kind === 'rss') ? (r.srcUrl || r.targetId || '') : (r.targetId || '');
           if (r.readOnly) {
             const isPending = _pendingDeleteKey === r.key;
-            const adminDel = (isAdmin && r.targetId)
+            const adminDel = (isAdmin && (r.srcId || r.srcKey || delTarget))
               ? (isPending
                   ? `<div class="inline-flex items-center gap-1 shrink-0">
-                       <button type="button" class="mf-src-confirm-btn ios-press" data-src-confirm="${escapeHtml(r.key)}" data-src-kind="builtin" data-src-target="${escapeHtml(r.targetId)}" data-src-name="${escapeHtml(r.name)}">تایید حذف</button>
+                       <button type="button" class="mf-src-confirm-btn ios-press" data-src-confirm="${escapeHtml(r.key)}" data-src-kind="builtin" data-src-id="${escapeHtml(r.srcId || '')}" data-src-key="${escapeHtml(r.srcKey || '')}" data-src-target="${escapeHtml(delTarget)}" data-src-name="${escapeHtml(r.name)}">تایید حذف</button>
                        <button type="button" class="mf-src-cancel-btn ios-press" data-src-cancel="1">انصراف</button>
                      </div>`
                   : `<button type="button" class="mf-src-del-btn ios-press shrink-0" data-src-arm="${escapeHtml(r.key)}">حذف</button>`)
@@ -21622,18 +21640,26 @@ ${JSON.stringify(compactPayload)}`;
             const isPending = _pendingDeleteKey === r.key;
             actions = isPending
               ? `<div class="inline-flex items-center gap-1 shrink-0">
-                   <button type="button" class="mf-src-confirm-btn ios-press" data-src-confirm="${escapeHtml(r.key)}" data-src-kind="${r.kind}" data-src-target="${escapeHtml(r.targetId)}">تایید حذف</button>
+                   <button type="button" class="mf-src-confirm-btn ios-press" data-src-confirm="${escapeHtml(r.key)}" data-src-kind="${r.kind}" data-src-id="${escapeHtml(r.srcId || '')}" data-src-key="${escapeHtml(r.srcKey || '')}" data-src-target="${escapeHtml(delTarget)}" data-src-name="${escapeHtml(r.name)}">تایید حذف</button>
                    <button type="button" class="mf-src-cancel-btn ios-press" data-src-cancel="1">انصراف</button>
                  </div>`
               : `<button type="button" class="mf-src-del-btn ios-press shrink-0" data-src-arm="${escapeHtml(r.key)}">حذف</button>`;
           }
+          const subtitleHtml = r.subtitle
+            ? `<div class="text-[9.5px] opacity-55 truncate ltr-inline leading-tight mt-0.5" dir="ltr" lang="en" title="${escapeHtml(r.srcUrl || r.subtitle)}">${escapeHtml(r.subtitle)}</div>`
+            : '';
           return `<div class="mf-src-row">
             <div class="inline-flex items-center gap-1.5 min-w-0 flex-1">
               ${r.icon}
-              ${r.badge ? `<span class="text-[8.5px] font-extrabold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 shrink-0" dir="ltr">${escapeHtml(r.badge)}</span>` : ''}
-              ${r.localOnly ? `<span class="text-[8.5px] font-extrabold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-400 border border-rose-500/30 shrink-0">لوکال</span>` : ''}
-              <span class="text-[11.5px] font-bold truncate ltr-inline" lang="en">${escapeHtml(r.name)}</span>
-              <span class="text-[9.5px] font-semibold opacity-60 shrink-0">${escapeHtml(r.tabFa)}</span>
+              <div class="min-w-0 flex-1">
+                <div class="inline-flex items-center gap-1.5 min-w-0 max-w-full">
+                  ${r.badge ? `<span class="text-[8.5px] font-extrabold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 shrink-0" dir="ltr">${escapeHtml(r.badge)}</span>` : ''}
+                  ${r.localOnly ? `<span class="text-[8.5px] font-extrabold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-400 border border-rose-500/30 shrink-0">لوکال</span>` : ''}
+                  <span class="text-[11.5px] font-bold truncate ltr-inline" lang="en">${escapeHtml(r.name)}</span>
+                  <span class="text-[9.5px] font-semibold opacity-60 shrink-0">${escapeHtml(r.tabFa)}</span>
+                </div>
+                ${subtitleHtml}
+              </div>
             </div>
             ${actions}
           </div>`;
@@ -21834,6 +21860,8 @@ ${JSON.stringify(compactPayload)}`;
           if (!confirmBtn) return;
           const kind = confirmBtn.getAttribute('data-src-kind');
           const targetId = confirmBtn.getAttribute('data-src-target') || '';
+          const srcId = String(confirmBtn.getAttribute('data-src-id') || '').trim();
+          const srcKey = String(confirmBtn.getAttribute('data-src-key') || '').trim().toLowerCase();
           const statusEl = document.getElementById('socialChannelStatus');
           clearPendingDelete();
 
@@ -21843,13 +21871,18 @@ ${JSON.stringify(compactPayload)}`;
               renderManagedSourcesList();
               return;
             }
-            const bName = confirmBtn.getAttribute('data-src-name') || targetId;
+            const bName = confirmBtn.getAttribute('data-src-name') || srcKey || targetId;
             const wCfgB = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://api.myfeed.agency', token: '' };
+            const delBodyB = {
+              id: srcId,
+              key: srcKey || (!/^https?:\/\//i.test(targetId) ? String(targetId || '').trim().toLowerCase() : ''),
+              url: /^https?:\/\//i.test(targetId) ? targetId : ''
+            };
             try {
               const disRes = await fetch(`${wCfgB.url}/api/rss-sources`, {
                 method: 'DELETE',
                 headers: buildWorkerHeaders(wCfgB.token),
-                body: JSON.stringify({ key: targetId })
+                body: JSON.stringify(delBodyB)
               });
               const disData = await disRes.json().catch(() => null);
               if (disRes.status === 401 || disRes.status === 403) {
@@ -21858,10 +21891,10 @@ ${JSON.stringify(compactPayload)}`;
                 renderManagedSourcesList();
                 return;
               }
-              if (!disRes.ok || (disData && disData.ok === false)) {
-                const errMsg = (disData && disData.error) || `خطا در حذف منبع پیش‌فرض از سرور (${disRes.status}).`;
+              if (!disRes.ok || !disData || disData.ok === false || disData.removed === false || disData.removedCount === 0) {
+                const errMsg = (disData && disData.error) || 'منبع موردنظر برای حذف پیدا نشد.';
                 if (statusEl) { setSocialChannelStatus(errMsg, '#fb7185'); }
-                showToast('خطا در حذف منبع پیش‌فرض', 'error');
+                showToast(errMsg, 'error');
                 renderManagedSourcesList();
                 return;
               }
@@ -21870,9 +21903,9 @@ ${JSON.stringify(compactPayload)}`;
               }
               if (disData && Array.isArray(disData.disabledDefaultKeys)) {
                 syncDisabledBuiltinKeysFromServer(disData.disabledDefaultKeys);
-              } else {
+              } else if (delBodyB.key) {
                 const ds = loadDisabledBuiltinKeys();
-                ds.add(String(targetId || '').trim().toLowerCase());
+                ds.add(delBodyB.key);
                 saveDisabledBuiltinKeys(ds);
               }
               renderSettingsCustomRssPills();
@@ -21892,11 +21925,16 @@ ${JSON.stringify(compactPayload)}`;
           if (kind === 'rss') {
             const wCfgRss = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://api.myfeed.agency', token: '' };
             const headersRss = buildWorkerHeaders(wCfgRss.token);
+            const delBodyRss = {
+              id: srcId,
+              key: srcKey,
+              url: targetId
+            };
             try {
               const delRes = await fetch(`${wCfgRss.url}/api/rss-sources`, {
                 method: 'DELETE',
                 headers: headersRss,
-                body: JSON.stringify({ url: targetId })
+                body: JSON.stringify(delBodyRss)
               });
               if (delRes.status === 401 || delRes.status === 403) {
                 if (statusEl) { setSocialChannelStatus('رمز ادمین برای حذف این منبع معتبر نیست (۴۰۱/۴۰۳).', '#fb7185'); }
@@ -21905,8 +21943,10 @@ ${JSON.stringify(compactPayload)}`;
                 return;
               }
               const delData = await delRes.json().catch(() => null);
-              if (!delRes.ok || (delData && delData.ok === false)) {
-                if (statusEl) { setSocialChannelStatus((delData && delData.error) || `خطا در حذف منبع از سرور (${delRes.status}).`, '#fb7185'); }
+              if (!delRes.ok || !delData || delData.ok === false || delData.removed === false || delData.removedCount === 0) {
+                const errMsg = (delData && delData.error) || 'منبع موردنظر برای حذف پیدا نشد.';
+                if (statusEl) { setSocialChannelStatus(errMsg, '#fb7185'); }
+                showToast(errMsg, 'error');
                 renderManagedSourcesList();
                 return;
               }
@@ -21915,6 +21955,7 @@ ${JSON.stringify(compactPayload)}`;
               }
             } catch {
               if (statusEl) { setSocialChannelStatus('ارتباط با سرور برای حذف منبع برقرار نشد.', '#fb7185'); }
+              showToast('ارتباط با سرور برای حذف منبع برقرار نشد.', 'error');
               renderManagedSourcesList();
               return;
             }
