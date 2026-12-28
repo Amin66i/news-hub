@@ -9085,6 +9085,218 @@
       }
     }
   
+
+    /* ===== v80: Seamless Radar BG, Single-Row TT Status Strip, Accordion Glass, Whale Detail Sheet & Screener Hunters ===== */
+    #cryptoWatchlistSection,
+    #cryptoWatchlistSection .mf-tt-wrap,
+    #cryptoWatchlistSection .mf-wh-wrap {
+      background: transparent !important;
+      background-image: none !important;
+    }
+    .mf-tt-status-strip {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      align-items: center !important;
+      gap: 6px !important;
+      padding: 6px 10px !important;
+      border-radius: 14px !important;
+      background: rgba(255, 255, 255, 0.62) !important;
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+    }
+    .mf-tt-status-strip::-webkit-scrollbar { display: none; }
+    html[data-theme="dark"] .mf-tt-status-strip {
+      background: rgba(255, 255, 255, 0.05) !important;
+      border-color: rgba(255, 255, 255, 0.10) !important;
+    }
+    .mf-tt-acc-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      color: inherit;
+    }
+    .mf-tt-chevron {
+      display: inline-flex;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0.65;
+    }
+    .mf-tt-card.is-open .mf-tt-chevron {
+      transform: rotate(180deg);
+    }
+    .mf-tt-acc-body {
+      display: none;
+      padding-top: 10px;
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    html[data-theme="dark"] .mf-tt-acc-body {
+      border-top-color: rgba(255, 255, 255, 0.08);
+    }
+    .mf-tt-card.is-open .mf-tt-acc-body {
+      display: block;
+    }
+    .mf-tt-sig-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .mf-tt-sig-badge.is-acc { background: rgba(16,185,129,0.14); color: #047857; border-color: rgba(16,185,129,0.28); }
+    .mf-tt-sig-badge.is-dist { background: rgba(244,63,94,0.14); color: #be123c; border-color: rgba(244,63,94,0.28); }
+    .mf-tt-sig-badge.is-neu { background: rgba(100,116,139,0.12); color: #475569; border-color: rgba(100,116,139,0.2); }
+    html[data-theme="dark"] .mf-tt-sig-badge.is-acc { color: #34d399; }
+    html[data-theme="dark"] .mf-tt-sig-badge.is-dist { color: #fb7185; }
+    html[data-theme="dark"] .mf-tt-sig-badge.is-neu { color: #cbd5e1; }
+    .mf-tt-tag-pill {
+      display: inline-flex;
+      padding: 1px 5px;
+      border-radius: 999px;
+      font-size: 8.5px;
+      font-weight: 800;
+      margin-left: 4px;
+    }
+    .mf-tt-tag-pill.is-burn { background: rgba(245,158,11,0.15); color: #b45309; }
+    .mf-tt-tag-pill.is-dex { background: rgba(59,130,246,0.14); color: #1d4ed8; }
+    .mf-tt-tag-pill.is-cex { background: rgba(244,63,94,0.14); color: #be123c; }
+    html[data-theme="dark"] .mf-tt-tag-pill.is-burn { color: #fbbf24; }
+    html[data-theme="dark"] .mf-tt-tag-pill.is-dex { color: #60a5fa; }
+    html[data-theme="dark"] .mf-tt-tag-pill.is-cex { color: #fb7185; }
+    .mf-tt-dualbar {
+      display: flex;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(100,116,139,0.18);
+    }
+    .mf-tt-dualbar-buy { background: linear-gradient(90deg, #10b981, #34d399); height: 100%; }
+    .mf-tt-dualbar-sell { background: linear-gradient(90deg, #fb7185, #e11d48); height: 100%; }
+    .mf-tt-flow-chips {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .mf-tt-flow-chip {
+      padding: 6px 8px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(15,23,42,0.06);
+      text-align: center;
+    }
+    html[data-theme="dark"] .mf-tt-flow-chip {
+      background: rgba(255,255,255,0.04);
+      border-color: rgba(255,255,255,0.08);
+    }
+    /* Whale Alert Liquid Glass Capsules */
+    .mf-wh-row {
+      display: flex !important;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+      text-align: right;
+      border-radius: 16px !important;
+      padding: 11px 13px !important;
+      background: rgba(255, 255, 255, 0.72) !important;
+      backdrop-filter: blur(18px) saturate(1.5);
+      -webkit-backdrop-filter: blur(18px) saturate(1.5);
+      border: 1px solid rgba(255, 255, 255, 0.88) !important;
+      border-right: 3px solid rgba(16, 185, 129, 0.85) !important;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      cursor: pointer;
+    }
+    .mf-wh-row.is-dump-card {
+      border-right-color: rgba(244, 63, 94, 0.85) !important;
+    }
+    html[data-theme="dark"] .mf-wh-row {
+      background: rgba(22, 22, 28, 0.76) !important;
+      border-color: rgba(255, 255, 255, 0.10) !important;
+      border-right: 3px solid rgba(52, 211, 153, 0.85) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    html[data-theme="dark"] .mf-wh-row.is-dump-card {
+      border-right-color: rgba(251, 113, 133, 0.85) !important;
+    }
+    /* Whale Detail Sheet */
+    #whDetailBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9980;
+      background: rgba(15, 23, 42, 0.36);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+    }
+    #whDetailBackdrop.open { opacity: 1; pointer-events: auto; }
+    #whDetailSheet {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translate(-50%, 104%);
+      width: min(520px, calc(100vw - 16px));
+      max-height: 84vh;
+      overflow-y: auto;
+      z-index: 9981;
+      border-radius: 26px 26px 18px 18px;
+      padding: 18px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+      background: rgba(250, 248, 244, 0.94);
+      backdrop-filter: blur(30px) saturate(1.7);
+      -webkit-backdrop-filter: blur(30px) saturate(1.7);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 -10px 40px rgba(15, 23, 42, 0.14);
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html[data-theme="dark"] #whDetailSheet {
+      background: rgba(18, 19, 24, 0.94);
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 -12px 44px rgba(0, 0, 0, 0.55);
+      color: #f4f4f5;
+    }
+    #whDetailSheet.open { transform: translate(-50%, -10px); }
+    /* Screener Hunters section */
+    .mf-scr-hunter-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 2px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.06);
+    }
+    html[data-theme="dark"] .mf-scr-hunter-tabs { background: rgba(255, 255, 255, 0.08); }
+    .mf-scr-hunter-tab {
+      border: 0;
+      background: transparent;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 800;
+      cursor: pointer;
+      opacity: 0.65;
+      color: inherit;
+    }
+    .mf-scr-hunter-tab.is-active {
+      background: rgba(255, 255, 255, 0.92);
+      opacity: 1;
+      color: #0f172a;
+    }
+    html[data-theme="dark"] .mf-scr-hunter-tab.is-active {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
     /* v67: #mfStatusPill suppressed per user preference */
     #mfStatusPill,
     #mfStatusPill.is-visible {
@@ -12838,6 +13050,19 @@ function normalizePersianGlossaryTerms(rawText) {
           ${gridHtml}
           ${buyBarHtml}
           ${sigHtml}
+          <div class="mf-scr-detail-cell space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold">هانترهای برتر</span>
+              <div class="mf-scr-hunter-tabs" role="tablist">
+                <button type="button" class="mf-scr-hunter-tab is-active" data-hunter-tf="7d">7D</button>
+                <button type="button" class="mf-scr-hunter-tab" data-hunter-tf="30d">30D</button>
+              </div>
+            </div>
+            <div id="scrHuntersBody" class="text-[10px] opacity-70 leading-relaxed">
+              آماده اتصال به داده‌های Win Rate و PnL پس از فعال‌سازی GMGN_API_KEY. می‌توانید همین حالا این توکن را در ترمینال پایش کنید.
+            </div>
+            <button type="button" id="scrDetailTrackTtBtn" class="mf-rx-chip ios-press w-full h-8 text-[10.5px] font-extrabold">پایش در ترمینال</button>
+          </div>
           <button type="button" id="scrDetailAddWlBtn" class="mf-scr-add-wl-btn ios-press" ${alreadyInWl ? 'disabled' : ''}>
             ${alreadyInWl ? '✓ در واچ‌لیست موجود است' : '+ افزودن به واچ‌لیست'}
           </button>
@@ -13198,8 +13423,32 @@ function normalizePersianGlossaryTerms(rawText) {
               if (data.warning) {
                 blocks.push(`<div class="text-[10px] opacity-70 leading-relaxed">${escapeHtml(data.warning)}</div>`);
               }
+              if (data.flow && data.flow.buyPct24h !== null) {
+                const bp = Math.max(0, Math.min(100, Number(data.flow.buyPct24h) || 0));
+                const sp = 100 - bp;
+                blocks.push(`<div class="space-y-1">
+                  <div class="flex items-center justify-between text-[9.5px] font-bold">
+                    <span class="text-emerald-500">خرید ${toPersianDigits(bp)}٪ (${toPersianDigits(Number(data.flow.buys24h)||0)})</span>
+                    <span class="opacity-60" dir="ltr">Vol: ${escapeHtml(rxFmtUsdCompact(data.flow.volume24h || 0))}</span>
+                    <span class="text-rose-500">فروش ${toPersianDigits(sp)}٪ (${toPersianDigits(Number(data.flow.sells24h)||0)})</span>
+                  </div>
+                  <div class="mf-tt-dualbar"><div class="mf-tt-dualbar-buy" style="width:${bp}%"></div><div class="mf-tt-dualbar-sell" style="width:${sp}%"></div></div>
+                </div>`);
+              }
+              const fmtDelta = (v) => (typeof v === 'number' && Number.isFinite(v)) ? `<span dir="ltr" class="${v >= 0 ? 'text-emerald-500' : 'text-rose-500'} font-black">${v >= 0 ? '+' : ''}${v.toFixed(1)}%</span>` : '<span class="opacity-55 text-[9px]">در حال ثبت</span>';
+              blocks.push(`<div class="mf-tt-flow-chips">
+                <div class="mf-tt-flow-chip"><div class="text-[9px] opacity-60 font-bold">1D Flow</div><div class="text-[10.5px] mt-0.5">${fmtDelta(data.delta1d)}</div></div>
+                <div class="mf-tt-flow-chip"><div class="text-[9px] opacity-60 font-bold">7D Flow</div><div class="text-[10.5px] mt-0.5">${fmtDelta(data.delta7d)}</div></div>
+                <div class="mf-tt-flow-chip"><div class="text-[9px] opacity-60 font-bold">30D Flow</div><div class="text-[10.5px] mt-0.5">${fmtDelta(data.delta30d)}</div></div>
+              </div>`);
               if (holders.length > 0) {
-                blocks.push(`<div class="space-y-1"><div class="text-[10px] font-extrabold opacity-75">هولدرهای برتر</div>${holders.map(h => `<div class="mf-tt-subrow" dir="ltr"><span class="font-mono opacity-80 truncate">#${h.rank} ${escapeHtml(ttShortAddr(h.address))}</span><span class="font-bold tabular-nums">${escapeHtml(ttFmtAmt(h.balance))}</span></div>`).join('')}</div>`);
+                blocks.push(`<div class="space-y-1"><div class="text-[10px] font-extrabold opacity-75">هولدرهای برتر</div>${holders.map(h => {
+                  const tagCls = h.tag === 'burn' ? 'is-burn' : (h.tag === 'dex' ? 'is-dex' : (h.tag === 'cex' ? 'is-cex' : ''));
+                  const tagHtml = h.tagLabel ? `<span class="mf-tt-tag-pill ${tagCls}">${escapeHtml(h.tagLabel)}</span>` : '';
+                  const pctHtml = (typeof h.pctSupply === 'number' && Number.isFinite(h.pctSupply)) ? `<span class="text-[9px] opacity-60 ml-1.5 tabular-nums">${h.pctSupply.toFixed(1)}%</span>` : '';
+                  const balStr = h.balanceFormatted ? String(h.balanceFormatted) : ttFmtAmt(h.balance);
+                  return `<div class="mf-tt-subrow" dir="ltr"><span class="font-mono opacity-85 truncate">#${h.rank} ${escapeHtml(ttShortAddr(h.address))}${tagHtml}</span><span class="shrink-0 inline-flex items-center">${pctHtml}<span class="font-bold tabular-nums">${escapeHtml(balStr)}</span></span></div>`;
+                }).join('')}</div>`);
               }
               if (transfers.length > 0) {
                 blocks.push(`<div class="space-y-1"><div class="text-[10px] font-extrabold opacity-75">تراکنش‌های اخیر</div>${transfers.map(tr => `<div class="mf-tt-subrow" dir="ltr"><span class="font-mono opacity-75 truncate">${escapeHtml(ttShortAddr(tr.from))} → ${escapeHtml(ttShortAddr(tr.to))}</span><span class="inline-flex items-center gap-1.5 shrink-0"><span class="font-bold tabular-nums">${escapeHtml(ttFmtAmt(tr.amount))}</span>${tr.txUrl ? `<a href="${escapeHtml(tr.txUrl)}" target="_blank" rel="noopener noreferrer" class="text-sky-500 underline text-[9.5px]">Tx</a>` : ''}</span></div>`).join('')}</div>`);
@@ -13214,28 +13463,37 @@ function normalizePersianGlossaryTerms(rawText) {
               ? `<div class="flex flex-wrap gap-1 pt-1" dir="ltr">${walletsArr.map(w => `<span class="px-2 py-0.5 rounded-full text-[9.5px] font-mono bg-black/[0.04] dark:bg-white/[0.06]">${escapeHtml(ttShortAddr(w))}</span>`).join('')}</div>`
               : '';
 
+            const sigText = (data && data.signalBadge) ? String(data.signalBadge) : 'Neutral';
+            const sigCls = /accum|outflow/i.test(sigText) ? 'is-acc' : (/dist|inflow/i.test(sigText) ? 'is-dist' : 'is-neu');
+            let openMap = {};
+            try { openMap = JSON.parse(localStorage.getItem('myfeed_tt_open_v1') || '{}') || {}; } catch (_e) {}
+            const isOpen = openMap[tok.id] !== undefined ? Boolean(openMap[tok.id]) : (ttTokens.length <= 1);
             return `
-              <div class="mf-tt-card space-y-2.5" data-tt-card="${escapeHtml(tok.id)}">
-                <div class="flex items-start justify-between gap-2">
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-1.5 flex-wrap" dir="ltr">
-                      <span class="text-xs font-black truncate">${escapeHtml(displaySym)}</span>
-                      <span class="mf-tt-net-badge">${escapeHtml(cm.label)}</span>
-                      ${displayName && displayName !== displaySym ? `<span class="text-[10px] opacity-60 truncate">${escapeHtml(displayName)}</span>` : ''}
-                    </div>
-                    <div class="flex items-center gap-1.5 mt-1" dir="ltr">
+              <div class="mf-tt-card space-y-2 ${isOpen ? 'is-open' : ''}" data-tt-card="${escapeHtml(tok.id)}">
+                <button type="button" class="mf-tt-acc-head" data-tt-acc-toggle="${escapeHtml(tok.id)}" aria-expanded="${isOpen ? 'true' : 'false'}">
+                  <div class="flex items-center gap-2 min-w-0" dir="ltr">
+                    <span class="w-7 h-7 rounded-full bg-black/[0.06] dark:bg-white/[0.1] flex items-center justify-center text-[10px] font-black shrink-0">${escapeHtml(String(displaySym).slice(0, 2).toUpperCase())}</span>
+                    <span class="text-xs font-black truncate">${escapeHtml(displaySym)}</span>
+                    <span class="mf-tt-net-badge">${escapeHtml(cm.label)}</span>
+                    <span class="mf-tt-sig-badge ${sigCls}">${escapeHtml(sigText)}</span>
+                  </div>
+                  <span class="mf-tt-chevron" aria-hidden="true">▾</span>
+                </button>
+                <div class="mf-tt-acc-body space-y-2.5">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div class="flex items-center gap-1.5" dir="ltr">
                       <span class="text-[10px] font-mono opacity-65">${escapeHtml(ttShortAddr(tok.contract))}</span>
                       <button type="button" data-tt-copy="${escapeHtml(tok.contract)}" class="text-[9.5px] font-bold text-sky-500 hover:underline">Copy</button>
                     </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <a href="${escapeHtml(expUrl)}" target="_blank" rel="noopener noreferrer" class="mf-rx-chip h-7 px-2 inline-flex items-center text-[9.5px] font-bold whitespace-nowrap" dir="ltr">${escapeHtml(cm.explorerName)} ↗</a>
+                      <button type="button" data-tt-refresh="${escapeHtml(tok.id)}" class="mf-rx-chip w-7 h-7 inline-flex items-center justify-center text-[11px]" title="بروزرسانی" aria-label="بروزرسانی">↻</button>
+                      <button type="button" data-tt-del="${escapeHtml(tok.id)}" class="mf-rx-chip w-7 h-7 inline-flex items-center justify-center text-[12px] opacity-65 hover:opacity-100" title="حذف" aria-label="حذف">×</button>
+                    </div>
                   </div>
-                  <div class="flex items-center gap-1 shrink-0">
-                    <a href="${escapeHtml(expUrl)}" target="_blank" rel="noopener noreferrer" class="mf-rx-chip h-7 px-2 inline-flex items-center text-[9.5px] font-bold whitespace-nowrap" dir="ltr">${escapeHtml(cm.explorerName)} ↗</a>
-                    <button type="button" data-tt-refresh="${escapeHtml(tok.id)}" class="mf-rx-chip w-7 h-7 inline-flex items-center justify-center text-[11px]" title="بروزرسانی" aria-label="بروزرسانی">↻</button>
-                    <button type="button" data-tt-del="${escapeHtml(tok.id)}" class="mf-rx-chip w-7 h-7 inline-flex items-center justify-center text-[12px] opacity-65 hover:opacity-100" title="حذف" aria-label="حذف">×</button>
-                  </div>
+                  ${liveBody}
+                  ${pendingWalletsHtml}
                 </div>
-                ${liveBody}
-                ${pendingWalletsHtml}
               </div>`;
           }).join('')}</div>`;
         }
@@ -13317,11 +13575,9 @@ function normalizePersianGlossaryTerms(rawText) {
               : ((!line2Parts && it.direction === 'outflow' && venue)
                 ? `<span class="mf-wh-tag">${escapeHtml(venue)} ← ${escapeHtml(it.toLabel || 'کیف‌پول ناشناس')}</span>`
                 : '');
-            const safeUrl = (typeof it.url === 'string' && /^https:\/\//i.test(it.url)) ? it.url : '';
-            const tagOpen = safeUrl
-              ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="mf-wh-row ios-press">`
-              : `<div class="mf-wh-row">`;
-            const tagClose = safeUrl ? `</a>` : `</div>`;
+            const rowIdx = list.indexOf(it);
+            const tagOpen = `<button type="button" data-wh-detail-idx="${rowIdx}" class="mf-wh-row ${isDump ? 'is-dump-card' : 'is-acc-card'} ios-press">`;
+            const tagClose = `</button>`;
             return `${tagOpen}
               <div class="flex items-center justify-between gap-2 min-w-0">
                 <div class="flex items-center gap-1.5 min-w-0">
@@ -13728,7 +13984,11 @@ function normalizePersianGlossaryTerms(rawText) {
           }
           const chainSel = document.getElementById('ttChainSelect');
           if (chainSel) {
-            chainSel.addEventListener('change', () => { ttFormChain = chainSel.value; });
+            chainSel.addEventListener('change', () => {
+              ttFormChain = chainSel.value;
+              const curCon = document.getElementById('ttContractInput');
+              if (curCon && curCon.value.trim().length >= 6) runTtLookup(curCon.value);
+            });
           }
           const symInp = document.getElementById('ttSymbolInput');
           if (symInp) symInp.addEventListener('input', () => {
@@ -13754,7 +14014,10 @@ function normalizePersianGlossaryTerms(rawText) {
             if (previewEl) previewEl.innerHTML = ttLookupHtml;
             try {
               const { url } = ttGetWorkerInfo();
-              const chParam = (detected && detected !== 'evm') ? detected : (chainSel ? chainSel.value : '');
+              const selVal = chainSel ? String(chainSel.value || '').toLowerCase() : '';
+              const chParam = (detected === 'evm' && (selVal === 'near' || selVal === 'solana'))
+                ? 'auto'
+                : ((detected && detected !== 'evm') ? detected : (selVal || 'auto'));
               const res = await fetch(`${url}/api/token-terminal/lookup?contract=${encodeURIComponent(addr)}&chain=${encodeURIComponent(chParam)}`, { cache: 'no-store' });
               const j = await res.json().catch(() => null);
               if (myReqId !== ttLookupReqId) return;
@@ -31026,6 +31289,127 @@ ${JSON.stringify(compactPayload)}`;
     window.addEventListener('offline', function () { isOffline = true; renderStatusPill(); });
     window.addEventListener('online', function () { isOffline = false; renderStatusPill(); });
     renderStatusPill();
+  })();
+</script>
+
+<div id="whDetailBackdrop" aria-hidden="true"></div>
+<div id="whDetailSheet" role="dialog" aria-modal="true" aria-labelledby="whDetailTitle">
+  <div class="flex items-start justify-between gap-2 mb-3">
+    <div class="min-w-0">
+      <div id="whDetailTitle" class="text-sm font-black">جزئیات انتقال نهنگ</div>
+      <div id="whDetailSub" class="text-[10.5px] opacity-65 mt-0.5"></div>
+    </div>
+    <button type="button" id="whDetailCloseBtn" class="mf-rx-chip w-8 h-8 rounded-full inline-flex items-center justify-center text-sm font-bold" aria-label="بستن">×</button>
+  </div>
+  <div id="whDetailBody" class="space-y-3"></div>
+</div>
+<script>
+  (function () {
+    function closeWhSheet() {
+      var s = document.getElementById('whDetailSheet');
+      var b = document.getElementById('whDetailBackdrop');
+      if (s) s.classList.remove('open');
+      if (b) b.classList.remove('open');
+      if (typeof syncBodyScrollLock === 'function') syncBodyScrollLock();
+    }
+    function openWhSheet(item) {
+      var s = document.getElementById('whDetailSheet');
+      var b = document.getElementById('whDetailBackdrop');
+      var sub = document.getElementById('whDetailSub');
+      var body = document.getElementById('whDetailBody');
+      if (!s || !b || !body || !item) return;
+      var isDump = item.kind === 'dump_risk';
+      var sym = String(item.symbol || '').toUpperCase();
+      var amtUsd = Number(item.amountUsd) || 0;
+      var usdStr = amtUsd >= 1e9 ? ('$' + (amtUsd / 1e9).toFixed(2) + 'B') : (amtUsd >= 1e6 ? ('$' + (amtUsd / 1e6).toFixed(1) + 'M') : ('$' + Math.round(amtUsd).toLocaleString()));
+      var badgeCls = isDump ? 'is-dist' : 'is-acc';
+      var badgeTxt = isDump ? 'فشار فروش / ورود به صرافی' : 'انباشت / خروج از صرافی';
+      var fromTxt = String(item.fromLabel || 'کیف‌پول ناشناس');
+      var toTxt = String(item.toLabel || 'کیف‌پول ناشناس');
+      var safeUrl = (typeof item.url === 'string' && /^https:\/\//i.test(item.url)) ? item.url : '';
+      if (sub) {
+        sub.textContent = (typeof formatFullPersianDateTime === 'function' && item.timestamp)
+          ? formatFullPersianDateTime(item.timestamp)
+          : '';
+      }
+      var esc = (typeof escapeHtml === 'function') ? escapeHtml : function (x) { return String(x || ''); };
+      body.innerHTML =
+        '<div class="mf-scr-detail-cell text-center space-y-1.5">' +
+          '<div class="text-xl font-black tabular-nums" dir="ltr">' + esc(usdStr) + ' <span class="text-sm opacity-75">' + esc(sym) + '</span></div>' +
+          '<span class="mf-tt-sig-badge ' + badgeCls + '">' + esc(badgeTxt) + '</span>' +
+        '</div>' +
+        '<div class="mf-scr-detail-cell flex items-center justify-between gap-2 text-[11px] font-bold">' +
+          '<span class="truncate">' + esc(fromTxt) + '</span>' +
+          '<span class="opacity-50 shrink-0">←</span>' +
+          '<span class="truncate">' + esc(toTxt) + '</span>' +
+        '</div>' +
+        '<div class="mf-scr-detail-cell text-[10.5px] opacity-80 leading-relaxed">' +
+          (isDump
+            ? 'انتقال سنگین به صرافی معمولاً می‌تواند نشانه آماده‌سازی برای فروش یا پوشش ریسک کوتاه‌مدت باشد.'
+            : 'خروج سرمایه سنگین از صرافی به کیف‌پول شخصی معمولاً به کاهش عرضه در صرافی و فاز انباشت اشاره دارد.') +
+        '</div>' +
+        '<div class="flex items-center gap-2">' +
+          '<button type="button" id="whCopyBtn" class="mf-rx-chip flex-1 h-9 text-[11px] font-bold">کپی خلاصه انتقال</button>' +
+          (safeUrl ? '<a href="' + esc(safeUrl) + '" target="_blank" rel="noopener noreferrer" class="mf-rx-chip h-9 px-3 inline-flex items-center text-[10.5px] font-bold opacity-80">منبع ↗</a>' : '') +
+        '</div>';
+      var copyBtn = document.getElementById('whCopyBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var txt = usdStr + ' ' + sym + ' | ' + fromTxt + ' -> ' + toTxt;
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(function () {});
+          if (typeof showToast === 'function') showToast('کپی شد');
+        });
+      }
+      b.classList.add('open');
+      s.classList.add('open');
+      if (typeof syncBodyScrollLock === 'function') requestAnimationFrame(syncBodyScrollLock);
+    }
+    var bdEl = document.getElementById('whDetailBackdrop');
+    var clEl = document.getElementById('whDetailCloseBtn');
+    if (bdEl) bdEl.addEventListener('click', closeWhSheet);
+    if (clEl) clEl.addEventListener('click', closeWhSheet);
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      // 1) Token Terminal accordion toggle (persisted in localStorage)
+      var accBtn = t.closest('[data-tt-acc-toggle]');
+      if (accBtn) {
+        var id = accBtn.getAttribute('data-tt-acc-toggle');
+        var card = accBtn.closest('.mf-tt-card');
+        if (card && id) {
+          var nowOpen = card.classList.toggle('is-open');
+          accBtn.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
+          try {
+            var map = JSON.parse(localStorage.getItem('myfeed_tt_open_v1') || '{}') || {};
+            map[id] = nowOpen;
+            localStorage.setItem('myfeed_tt_open_v1', JSON.stringify(map));
+          } catch (_e) {}
+        }
+        return;
+      }
+      // 2) Whale Alert in-app detail sheet
+      var whBtn = t.closest('[data-wh-detail-idx]');
+      if (whBtn) {
+        e.preventDefault();
+        var idx = Number(whBtn.getAttribute('data-wh-detail-idx'));
+        if (typeof whaleItems !== 'undefined' && Array.isArray(whaleItems) && whaleItems[idx]) {
+          openWhSheet(whaleItems[idx]);
+        }
+        return;
+      }
+      // 3) Screener hunter 7D/30D tab switch
+      var hTab = t.closest('[data-hunter-tf]');
+      if (hTab) {
+        var wrap = hTab.parentElement;
+        if (wrap) wrap.querySelectorAll('.mf-scr-hunter-tab').forEach(function (b) { b.classList.remove('is-active'); });
+        hTab.classList.add('is-active');
+        var hb = document.getElementById('scrHuntersBody');
+        if (hb) {
+          var tf = hTab.getAttribute('data-hunter-tf') === '30d' ? '30D' : '7D';
+          hb.textContent = 'بازه ' + tf + ': آماده اتصال به داده‌های Win Rate و PnL پس از فعال‌سازی GMGN_API_KEY.';
+        }
+      }
+    });
   })();
 </script>
 </body>
