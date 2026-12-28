@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- myFeed Frontend v62 (Strict Server isBuiltin + Source URL Subtitle + Full {id,key,url} DELETE + 404/0-Row Error Guard + v61 Invariants Intact) -->
+<!-- myFeed Frontend v64 (Production Liquidations 24h Card & Modal + Live /api/liquidations + v63 Invariants Intact) -->
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
   <script>
@@ -5074,6 +5074,163 @@
     }
 
     /* === Analysis Modals: Tall ETF height & Warm Translucent Inner Cards (Android flat opaque) === */
+    
+    /* === v64.1 Liquidations 24h Card & Modal (Approved Neutral Frosted Glass) === */
+    :root {
+      --liq-long: #D13853;
+      --liq-short: #0E9266;
+      --liq-bar-track: rgba(15, 23, 42, 0.08);
+      --liq-kpi-bg: rgba(255, 253, 249, 0.72);
+      --liq-kpi-border: rgba(15, 23, 42, 0.08);
+      --liq-pill-bg: rgba(15, 23, 42, 0.055);
+      --liq-pill-active-bg: rgba(15, 23, 42, 0.90);
+      --liq-pill-active-fg: #FFFFFF;
+    }
+    html[data-theme="dark"] {
+      --liq-long: #E2788A;
+      --liq-short: #4BB892;
+      --liq-bar-track: rgba(255, 255, 255, 0.09);
+      --liq-kpi-bg: rgba(28, 28, 32, 0.68);
+      --liq-kpi-border: rgba(255, 255, 255, 0.09);
+      --liq-pill-bg: rgba(255, 255, 255, 0.075);
+      --liq-pill-active-bg: rgba(248, 250, 252, 0.92);
+      --liq-pill-active-fg: #111318;
+    }
+    .mp-liq-card {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      text-align: right;
+      padding: 11px 12px;
+      border-radius: 18px;
+      background: var(--liq-kpi-bg);
+      border: 1px solid var(--liq-kpi-border);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.18s ease;
+    }
+    .mp-liq-card:active { transform: scale(0.985); }
+    .mp-liq-split-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--liq-bar-track);
+      gap: 1.5px;
+    }
+    .mp-liq-split-long {
+      height: 100%;
+      background: var(--liq-long);
+      border-radius: 999px 0 0 999px;
+      transition: width 0.28s ease;
+    }
+    .mp-liq-split-short {
+      height: 100%;
+      background: var(--liq-short);
+      border-radius: 0 999px 999px 0;
+      transition: width 0.28s ease;
+    }
+    .mp-liq-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      shrink: 0;
+      flex-shrink: 0;
+    }
+    .mp-liq-dot.is-long { background: var(--liq-long); }
+    .mp-liq-dot.is-short { background: var(--liq-short); }
+    .mp-liq-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .mp-liq-kpi-card {
+      background: var(--liq-kpi-bg);
+      border: 1px solid var(--liq-kpi-border);
+      border-radius: 14px;
+      padding: 10px 11px;
+      min-width: 0;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .mp-liq-kpi-label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      opacity: 0.72;
+      line-height: 1.25;
+    }
+    .mp-liq-kpi-val {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .mp-liq-kpi-val.is-long { color: var(--liq-long); }
+    .mp-liq-kpi-val.is-short { color: var(--liq-short); }
+    .mp-liq-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .mp-liq-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--liq-kpi-border);
+      background: var(--liq-pill-bg);
+      color: inherit;
+      cursor: pointer;
+      line-height: 1.2;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+    .mp-liq-pill.is-active {
+      background: var(--liq-pill-active-bg);
+      color: var(--liq-pill-active-fg);
+      border-color: transparent;
+    }
+    .mp-liq-legend-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 0 2px 6px;
+    }
+    .mp-liq-tooltip {
+      margin-top: 6px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--liq-kpi-bg);
+      border: 1px solid var(--liq-kpi-border);
+      font-size: 10.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mp-liq-badge-subtle {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      background: var(--liq-pill-bg);
+      opacity: 0.78;
+      white-space: nowrap;
+    }
+
     #mpModalSheet.is-etf-tall {
       min-height: 78dvh !important;
       max-height: 92dvh !important;
@@ -21619,6 +21776,12 @@ ${JSON.stringify(compactPayload)}`;
           });
         });
 
+        const _rssNameCounts = new Map();
+        rssRows.forEach(r => {
+          const nk = String(r.name || '').trim().toLowerCase();
+          if (nk) _rssNameCounts.set(nk, (_rssNameCounts.get(nk) || 0) + 1);
+        });
+
         const buildRowHtml = (r) => {
           let actions = '';
           const delTarget = (r.kind === 'builtin' || r.kind === 'rss') ? (r.srcUrl || r.targetId || '') : (r.targetId || '');
@@ -21626,37 +21789,38 @@ ${JSON.stringify(compactPayload)}`;
             const isPending = _pendingDeleteKey === r.key;
             const adminDel = (isAdmin && (r.srcId || r.srcKey || delTarget))
               ? (isPending
-                  ? `<div class="inline-flex items-center gap-1 shrink-0">
+                  ? `<div class="inline-flex items-center gap-1 shrink-0" style="display:flex;align-items:center;gap:4px;flex-shrink:0;white-space:nowrap;">
                        <button type="button" class="mf-src-confirm-btn ios-press" data-src-confirm="${escapeHtml(r.key)}" data-src-kind="builtin" data-src-id="${escapeHtml(r.srcId || '')}" data-src-key="${escapeHtml(r.srcKey || '')}" data-src-target="${escapeHtml(delTarget)}" data-src-name="${escapeHtml(r.name)}">تایید حذف</button>
                        <button type="button" class="mf-src-cancel-btn ios-press" data-src-cancel="1">انصراف</button>
                      </div>`
                   : `<button type="button" class="mf-src-del-btn ios-press shrink-0" data-src-arm="${escapeHtml(r.key)}">حذف</button>`)
               : '';
-            actions = `<div class="inline-flex items-center gap-1.5 shrink-0">
+            actions = `<div class="inline-flex items-center gap-1.5 shrink-0" style="display:flex;align-items:center;gap:6px;flex-shrink:0;white-space:nowrap;">
               <span class="text-[9.5px] font-semibold px-2 py-0.5 rounded-full bg-slate-500/15 opacity-70 whitespace-nowrap">پیش‌فرض</span>
               ${adminDel}
             </div>`;
           } else if (isAdmin) {
             const isPending = _pendingDeleteKey === r.key;
             actions = isPending
-              ? `<div class="inline-flex items-center gap-1 shrink-0">
+              ? `<div class="inline-flex items-center gap-1 shrink-0" style="display:flex;align-items:center;gap:4px;flex-shrink:0;white-space:nowrap;">
                    <button type="button" class="mf-src-confirm-btn ios-press" data-src-confirm="${escapeHtml(r.key)}" data-src-kind="${r.kind}" data-src-id="${escapeHtml(r.srcId || '')}" data-src-key="${escapeHtml(r.srcKey || '')}" data-src-target="${escapeHtml(delTarget)}" data-src-name="${escapeHtml(r.name)}">تایید حذف</button>
                    <button type="button" class="mf-src-cancel-btn ios-press" data-src-cancel="1">انصراف</button>
                  </div>`
-              : `<button type="button" class="mf-src-del-btn ios-press shrink-0" data-src-arm="${escapeHtml(r.key)}">حذف</button>`;
+              : `<div class="inline-flex items-center gap-1.5 shrink-0" style="display:flex;align-items:center;gap:6px;flex-shrink:0;white-space:nowrap;"><button type="button" class="mf-src-del-btn ios-press shrink-0" data-src-arm="${escapeHtml(r.key)}">حذف</button></div>`;
           }
-          const subtitleHtml = r.subtitle
-            ? `<div class="text-[9.5px] opacity-55 truncate ltr-inline leading-tight mt-0.5" dir="ltr" lang="en" title="${escapeHtml(r.srcUrl || r.subtitle)}">${escapeHtml(r.subtitle)}</div>`
+          const isDuplicateRssName = (r.kind === 'builtin' || r.kind === 'rss') && ((_rssNameCounts.get(String(r.name || '').trim().toLowerCase()) || 0) > 1);
+          const subtitleHtml = (isDuplicateRssName && r.subtitle)
+            ? `<div dir="ltr" lang="en" title="${escapeHtml(r.srcUrl || r.subtitle)}" style="font-size:11px;line-height:1.3;opacity:0.58;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;width:100%;text-align:right;font-family:'Plus Jakarta Sans','Vazirmatn',-apple-system,BlinkMacSystemFont,sans-serif;font-feature-settings:'ss01' 0,'locl' 0;font-variant-numeric:lining-nums tabular-nums;">${escapeHtml(r.subtitle)}</div>`
             : '';
           return `<div class="mf-src-row">
-            <div class="inline-flex items-center gap-1.5 min-w-0 flex-1">
+            <div style="display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 0%;overflow:hidden;">
               ${r.icon}
-              <div class="min-w-0 flex-1">
-                <div class="inline-flex items-center gap-1.5 min-w-0 max-w-full">
+              <div style="display:flex;flex-direction:column;min-width:0;flex:1 1 0%;gap:2px;overflow:hidden;">
+                <div style="display:flex;align-items:center;gap:6px;min-width:0;width:100%;">
                   ${r.badge ? `<span class="text-[8.5px] font-extrabold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 shrink-0" dir="ltr">${escapeHtml(r.badge)}</span>` : ''}
                   ${r.localOnly ? `<span class="text-[8.5px] font-extrabold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-400 border border-rose-500/30 shrink-0">لوکال</span>` : ''}
-                  <span class="text-[11.5px] font-bold truncate ltr-inline" lang="en">${escapeHtml(r.name)}</span>
-                  <span class="text-[9.5px] font-semibold opacity-60 shrink-0">${escapeHtml(r.tabFa)}</span>
+                  <span class="text-[11.5px] font-bold" dir="ltr" lang="en" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:isolate;font-family:'Plus Jakarta Sans','Vazirmatn',-apple-system,BlinkMacSystemFont,sans-serif;font-feature-settings:'ss01' 0,'locl' 0;font-variant-numeric:lining-nums tabular-nums;">${escapeHtml(r.name)}</span>
+                  <span class="text-[9.5px] font-semibold opacity-60 shrink-0" style="flex-shrink:0;white-space:nowrap;">${escapeHtml(r.tabFa)}</span>
                 </div>
                 ${subtitleHtml}
               </div>
@@ -24719,6 +24883,41 @@ ${JSON.stringify(compactPayload)}`;
   const WORKER_BASE = 'https://api.myfeed.agency';
   const STORAGE_KEY_MP_CACHE = 'myfeed_market_pulse_cache_v1';
   const STORAGE_KEY_ETF_CACHE = 'myfeed_etf_flows_cache_v2';
+  const STORAGE_KEY_LIQ_CACHE = 'myfeed_liquidations_cache_v1';
+  let liqCache = null;
+  let liqFetchedAt = 0;
+  let liqAttempted = false;
+  let _liqInFlight = false;
+  let currentLiqCoin = 'ALL';
+  let currentLiqRange = '24H';
+  let currentLiqSelectedIdx = -1;
+  try {
+    const _rawLiq = localStorage.getItem(STORAGE_KEY_LIQ_CACHE);
+    if (_rawLiq) {
+      const _parsedLiq = JSON.parse(_rawLiq);
+      if (_parsedLiq && _parsedLiq.payload && _parsedLiq.payload.ok) {
+        liqCache = _parsedLiq.payload;
+        liqFetchedAt = Number(_parsedLiq.savedAt) || 0;
+      }
+    }
+  } catch (_e) {}
+  function saveStoredLiqCache(payload) {
+    try { localStorage.setItem(STORAGE_KEY_LIQ_CACHE, JSON.stringify({ payload, savedAt: Date.now() })); } catch (_e) {}
+  }
+  function fmtLiqUsd(v) {
+    const n = Number(v);
+    if (!Number.isFinite(n) || n <= 0) return '$0';
+    if (n >= 1e9) return `$${(n / 1e9).toFixed(2)}B`;
+    if (n >= 1e6) return `$${(n / 1e6).toFixed(n >= 1e8 ? 0 : 1)}M`;
+    if (n >= 1e3) return `$${(n / 1e3).toFixed(n >= 1e5 ? 0 : 1)}K`;
+    return `$${Math.round(n)}`;
+  }
+  function getLiqCoinData(sym) {
+    if (!liqCache || !liqCache.ok || !liqCache.available || !liqCache.coins) return null;
+    const key = sym || 'ALL';
+    if (liqCache.coins[key]) return liqCache.coins[key];
+    return liqCache.coins.ALL || null;
+  }
   const toFiniteNum = (v) => {
     if (v === null || v === undefined || v === '') return null;
     const n = Number(v);
@@ -25097,6 +25296,47 @@ ${JSON.stringify(compactPayload)}`;
           <span class="text-[9.5px] opacity-60">داده لحظه‌ای ETF فعلاً در دسترس نیست</span>
          </div>`;
 
+    // Liquidations 24h summary card (live /api/liquidations, zero mock data)
+    const liqCoin = getLiqCoinData(currentLiqCoin);
+    const liqHasData = Boolean(liqCoin && Number.isFinite(Number(liqCoin.totalUsd)) && Number(liqCoin.totalUsd) > 0);
+    const liqLong = liqHasData ? Number(liqCoin.longUsd) || 0 : 0;
+    const liqShort = liqHasData ? Number(liqCoin.shortUsd) || 0 : 0;
+    const liqTotal = liqHasData ? Math.max(liqLong + liqShort, Number(liqCoin.totalUsd) || 0) : 0;
+    const liqLongPct = liqTotal > 0 ? Math.round((liqLong / liqTotal) * 100) : 50;
+    const liqShortPct = 100 - liqLongPct;
+    const liqDomIsLong = liqLong >= liqShort;
+    const liqDomPct = liqDomIsLong ? liqLongPct : liqShortPct;
+    const liqBadgeHtml = liqHasData
+      ? (liqCoin.partial ? '<span class="mp-liq-badge-subtle">جزئی</span>' : (liqCoin.stale ? '<span class="mp-liq-badge-subtle">داده قبلی</span>' : ''))
+      : '';
+    const liqInlineInnerHtml = liqHasData
+      ? `<div class="flex items-center justify-between gap-2 min-w-0">
+           <div class="flex items-center gap-1.5 min-w-0">
+             <span class="text-[11px] font-bold truncate">لیکوییدیشن ۲۴ ساعته</span>
+             ${liqBadgeHtml}
+           </div>
+           <span class="text-[12.5px] font-black tabular-nums shrink-0" dir="ltr">${fmtLiqUsd(liqTotal)}</span>
+         </div>
+         <div class="mp-liq-split-track" dir="ltr" aria-hidden="true">
+           <span class="mp-liq-split-long" style="width:${liqLongPct}%"></span>
+           <span class="mp-liq-split-short" style="width:${liqShortPct}%"></span>
+         </div>
+         <div class="flex items-center justify-between gap-2 text-[9.5px] font-semibold flex-wrap">
+           <span class="inline-flex items-center gap-1" dir="ltr">
+             <span class="mp-liq-dot is-long"></span>
+             <span style="color:var(--liq-long)">${fmtLiqUsd(liqLong)} (${liqLongPct}%)</span>
+           </span>
+           <span class="opacity-70">بیشترین لیکویید: <span style="color:${liqDomIsLong ? 'var(--liq-long)' : 'var(--liq-short)'}">${liqDomIsLong ? 'لانگ' : 'شورت'} (${liqDomPct}%)</span></span>
+           <span class="inline-flex items-center gap-1" dir="ltr">
+             <span style="color:var(--liq-short)">${fmtLiqUsd(liqShort)} (${liqShortPct}%)</span>
+             <span class="mp-liq-dot is-short"></span>
+           </span>
+         </div>`
+      : `<div class="flex items-center justify-between gap-2 min-w-0">
+           <span class="text-[11px] font-bold truncate">لیکوییدیشن ۲۴ ساعته</span>
+           <span class="text-[9.5px] opacity-60 shrink-0">${liqAttempted ? 'داده لحظه‌ای فعلاً در دسترس نیست' : 'در حال دریافت...'}</span>
+         </div>`;
+
     return `
       <div class="space-y-1.5">
         <!-- Row 1: Two Compact Liquid-Glass Semicircular Arc Gauges -->
@@ -25178,6 +25418,11 @@ ${JSON.stringify(compactPayload)}`;
             </div>
           </button>
         </div>
+
+        <!-- Row 4: Live Liquidations 24h Card (v64.1 approved design) -->
+        <button type="button" class="mp-liq-card" data-mp-open="liq" aria-label="لیکوییدیشن ۲۴ ساعته">
+          ${liqInlineInnerHtml}
+        </button>
 
         <!-- Row 5: Compact Network Fees Strip -->
         <div class="mp-slim-pill mp-slim-pill-compact">
@@ -25358,6 +25603,27 @@ ${JSON.stringify(compactPayload)}`;
           console.warn('[myFeed] /api/etf-flows failed:', err && err.message || err);
         })
         .finally(() => { _etfInFlight = false; });
+    }
+    if ((force || !liqCache || now - liqFetchedAt > 360000) && (!_liqInFlight || force)) {
+      _liqInFlight = true;
+      _mpFetchJsonWithRetry(`${WORKER_BASE}/api/liquidations`, 12000, 1)
+        .then(d => {
+          liqAttempted = true;
+          if (d && d.ok) {
+            liqCache = d;
+            liqFetchedAt = Date.now();
+            if (d.available) saveStoredLiqCache(d);
+            updateStripUi();
+            if (currentSheetKind === 'liq') renderSheet('liq');
+          }
+        })
+        .catch(err => {
+          liqAttempted = true;
+          console.warn('[myFeed] /api/liquidations failed:', err && err.message || err);
+          updateStripUi();
+          if (currentSheetKind === 'liq') renderSheet('liq');
+        })
+        .finally(() => { _liqInFlight = false; });
     }
   }
   window.ensureMarketPulseLoaded = ensureMarketPulseLoaded;
@@ -26025,6 +26291,173 @@ ${JSON.stringify(compactPayload)}`;
       </div>`;
   }
 
+  function renderLiqSheet(body, titleEl, subEl) {
+    titleEl.textContent = 'لیکوییدیشن ۲۴ ساعته';
+    const availableSyms = (liqCache && liqCache.coins) ? Object.keys(liqCache.coins).filter(k => k !== 'ALL') : [];
+    const pillCoins = ['ALL', 'BTC', 'ETH', 'SOL'];
+    const coinLabels = { ALL: 'کل بازار', BTC: 'BTC', ETH: 'ETH', SOL: 'SOL' };
+    const activeSym = pillCoins.includes(currentLiqCoin) ? currentLiqCoin : 'ALL';
+    const cData = (liqCache && liqCache.available && liqCache.coins) ? (liqCache.coins[activeSym] || null) : null;
+    subEl.textContent = cData
+      ? (activeSym === 'ALL'
+          ? `MarginPad · ${(Array.isArray(cData.includedSymbols) && cData.includedSymbols.length ? cData.includedSymbols.join(' + ') : availableSyms.join(' + ') || 'Market')}`
+          : `MarginPad · ${activeSym}${cData.partial ? ' · live window' : ''}${cData.stale ? ' · stale cache' : ''}`)
+      : 'MarginPad';
+
+    const coinPillsHtml = pillCoins.map(sym => {
+      const active = sym === activeSym ? ' is-active' : '';
+      return `<button type="button" class="mp-liq-pill${active}" data-liq-coin="${sym}">${coinLabels[sym]}</button>`;
+    }).join('');
+
+    const tfPillsHtml = ['1H', '4H', '24H'].map(tf => {
+      const active = tf === currentLiqRange ? ' is-active' : '';
+      return `<button type="button" class="mp-liq-pill${active}" data-liq-range="${tf}" dir="ltr">${tf}</button>`;
+    }).join('');
+
+    if (!cData || !Number.isFinite(Number(cData.totalUsd)) || Number(cData.totalUsd) <= 0) {
+      body.innerHTML = `
+        <div class="mp-liq-pills">${coinPillsHtml}</div>
+        <div class="mp-liq-kpi-card text-center py-8">
+          <div class="text-xs font-bold opacity-80">${liqAttempted ? 'داده لحظه‌ای لیکوییدیشن فعلاً در دسترس نیست' : 'در حال دریافت داده‌های زنده...'}</div>
+          <div class="text-[10.5px] opacity-55 mt-1.5">منبع داده واقعی: MarginPad</div>
+        </div>`;
+      return;
+    }
+
+    const longUsd = Number(cData.longUsd) || 0;
+    const shortUsd = Number(cData.shortUsd) || 0;
+    const totalUsd = Math.max(longUsd + shortUsd, Number(cData.totalUsd) || 0);
+    const longPct = totalUsd > 0 ? Math.round((longUsd / totalUsd) * 100) : 50;
+    const shortPct = 100 - longPct;
+    const domIsLong = longUsd >= shortUsd;
+    const domPct = domIsLong ? longPct : shortPct;
+
+    const statusNotes = [];
+    if (cData.partial) statusNotes.push('داده جزئی از رویدادهای زنده');
+    if (cData.stale) statusNotes.push('نمایش آخرین داده ذخیره‌شده');
+    const noteHtml = statusNotes.length
+      ? `<div class="flex items-center gap-1.5 flex-wrap">${statusNotes.map(n => `<span class="mp-liq-badge-subtle">${n}</span>`).join('')}</div>`
+      : '';
+
+    const rawSeries = (cData.series && Array.isArray(cData.series[currentLiqRange])) ? cData.series[currentLiqRange] : [];
+    const hasBars = rawSeries.some(b => (Number(b.longUsd) || 0) > 0 || (Number(b.shortUsd) || 0) > 0);
+    let chartHtml = '';
+    if (!hasBars) {
+      chartHtml = '<div class="text-center text-[11px] opacity-60 py-6">رویداد زمانی کافی برای رسم نمودار این بازه موجود نیست</div>';
+    } else {
+      const w = 320, h = 152, padL = 8, padR = 8, padT = 12, padB = 22;
+      const midY = padT + (h - padT - padB) / 2;
+      const maxHalf = (h - padT - padB) / 2 - 4;
+      const maxVal = Math.max(1, ...rawSeries.map(b => Math.max(Number(b.longUsd) || 0, Number(b.shortUsd) || 0)));
+      const n = rawSeries.length;
+      const slotW = (w - padL - padR) / n;
+      const barW = Math.max(3, Math.min(14, slotW * 0.68));
+      const selIdx = (currentLiqSelectedIdx >= 0 && currentLiqSelectedIdx < n) ? currentLiqSelectedIdx : -1;
+
+      const barsSvg = rawSeries.map((b, i) => {
+        const x = padL + i * slotW + (slotW - barW) / 2;
+        const lv = Number(b.longUsd) || 0;
+        const sv = Number(b.shortUsd) || 0;
+        const sH = sv > 0 ? Math.max(2, (sv / maxVal) * maxHalf) : 0;
+        const lH = lv > 0 ? Math.max(2, (lv / maxVal) * maxHalf) : 0;
+        const op = (selIdx === -1 || selIdx === i) ? '1' : '0.35';
+        return `<g data-liq-bar="${i}" style="cursor:pointer;opacity:${op}">
+          <rect x="${(padL + i * slotW).toFixed(1)}" y="${padT}" width="${slotW.toFixed(1)}" height="${(h - padT - padB).toFixed(1)}" fill="transparent"/>
+          ${sH > 0 ? `<rect x="${x.toFixed(1)}" y="${(midY - sH).toFixed(1)}" width="${barW.toFixed(1)}" height="${sH.toFixed(1)}" rx="2.5" fill="var(--liq-short)"/>` : ''}
+          ${lH > 0 ? `<rect x="${x.toFixed(1)}" y="${midY.toFixed(1)}" width="${barW.toFixed(1)}" height="${lH.toFixed(1)}" rx="2.5" fill="var(--liq-long)"/>` : ''}
+        </g>`;
+      }).join('');
+
+      const tickIdxs = Array.from(new Set([0, Math.floor((n - 1) / 2), n - 1]));
+      const ticksSvg = tickIdxs.map(i => {
+        const x = padL + i * slotW + slotW / 2;
+        const lbl = rawSeries[i] && rawSeries[i].label ? rawSeries[i].label : '';
+        return `<text x="${x.toFixed(1)}" y="${(h - 5).toFixed(1)}" text-anchor="middle" font-size="8.5" fill="currentColor" opacity="0.52">${lbl}</text>`;
+      }).join('');
+
+      let tooltipHtml = '<div class="text-[10px] opacity-55 mt-1.5 text-center">برای جزئیات، روی هر ستون ضربه بزنید</div>';
+      if (selIdx !== -1) {
+        const sb = rawSeries[selIdx];
+        const sL = Number(sb.longUsd) || 0;
+        const sS = Number(sb.shortUsd) || 0;
+        const bDomLong = sL >= sS;
+        tooltipHtml = `<div class="mp-liq-tooltip">
+          <span class="font-bold opacity-75" dir="ltr">${sb.label} UTC</span>
+          <span class="font-semibold">بیشترین: <span style="color:${bDomLong ? 'var(--liq-long)' : 'var(--liq-short)'}">${bDomLong ? 'لانگ' : 'شورت'}</span></span>
+          <span class="inline-flex items-center gap-2 font-bold tabular-nums" dir="ltr">
+            <span style="color:var(--liq-short)">S ${fmtLiqUsd(sS)}</span>
+            <span style="color:var(--liq-long)">L ${fmtLiqUsd(sL)}</span>
+          </span>
+        </div>`;
+      }
+
+      chartHtml = `
+        <div class="mp-liq-legend-row">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="mp-liq-dot is-short"></span>
+            <span>شورت لیکوییدشده <span class="opacity-65" dir="ltr">(Short ↑)</span></span>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="mp-liq-dot is-long"></span>
+            <span>لانگ لیکوییدشده <span class="opacity-65" dir="ltr">(Long ↓)</span></span>
+          </span>
+        </div>
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto block" dir="ltr">
+          <line x1="${padL}" y1="${midY.toFixed(1)}" x2="${w - padR}" y2="${midY.toFixed(1)}" stroke="currentColor" stroke-opacity="0.16" stroke-dasharray="3 3"/>
+          ${barsSvg}
+          ${ticksSvg}
+        </svg>
+        ${tooltipHtml}`;
+    }
+
+    body.innerHTML = `
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="mp-liq-pills">${coinPillsHtml}</div>
+        ${noteHtml}
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="mp-liq-split-track" dir="ltr" aria-hidden="true">
+          <span class="mp-liq-split-long" style="width:${longPct}%"></span>
+          <span class="mp-liq-split-short" style="width:${shortPct}%"></span>
+        </div>
+        <div class="flex items-center justify-between text-[10px] font-bold tabular-nums" dir="ltr">
+          <span style="color:var(--liq-long)">Long ${longPct}%</span>
+          <span style="color:var(--liq-short)">Short ${shortPct}%</span>
+        </div>
+      </div>
+
+      <div class="mp-liq-kpi-grid">
+        <div class="mp-liq-kpi-card">
+          <div class="mp-liq-kpi-label">کل ۲۴ ساعته</div>
+          <div class="mp-liq-kpi-val" dir="ltr">${fmtLiqUsd(totalUsd)}</div>
+        </div>
+        <div class="mp-liq-kpi-card">
+          <div class="mp-liq-kpi-label">بیشترین لیکویید</div>
+          <div class="mp-liq-kpi-val inline-flex items-center gap-1.5">
+            <span class="mp-liq-dot ${domIsLong ? 'is-long' : 'is-short'}"></span>
+            <span class="${domIsLong ? 'is-long' : 'is-short'}" style="color:${domIsLong ? 'var(--liq-long)' : 'var(--liq-short)'}">${domIsLong ? 'لانگ' : 'شورت'} (${domPct}%)</span>
+          </div>
+        </div>
+        <div class="mp-liq-kpi-card">
+          <div class="mp-liq-kpi-label"><span class="mp-liq-dot is-long"></span><span>لانگ لیکوییدشده</span></div>
+          <div class="mp-liq-kpi-val is-long" dir="ltr">${fmtLiqUsd(longUsd)}</div>
+        </div>
+        <div class="mp-liq-kpi-card">
+          <div class="mp-liq-kpi-label"><span class="mp-liq-dot is-short"></span><span>شورت لیکوییدشده</span></div>
+          <div class="mp-liq-kpi-val is-short" dir="ltr">${fmtLiqUsd(shortUsd)}</div>
+        </div>
+      </div>
+
+      <div class="mp-liq-kpi-card">
+        <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
+          <span class="text-[11px] font-bold">روند لیکوییدیشن</span>
+          <div class="mp-liq-pills">${tfPillsHtml}</div>
+        </div>
+        <div class="mp-chart-wrap">${chartHtml}</div>
+      </div>`;
+  }
+
   function renderSheet(kind) {
     const body = document.getElementById('mpModalBody');
     const titleEl = document.getElementById('mpModalTitle');
@@ -26035,6 +26468,7 @@ ${JSON.stringify(compactPayload)}`;
     else if (kind === 'oi') renderOiSheet(body, titleEl, subEl);
     else if (kind === 'hashrate') renderHashrateSheet(body, titleEl, subEl);
     else if (kind === 'etf') renderEtfSheet(body, titleEl, subEl);
+    else if (kind === 'liq') renderLiqSheet(body, titleEl, subEl);
   }
 
   function openSheet(kind) {
@@ -26114,6 +26548,27 @@ ${JSON.stringify(compactPayload)}`;
       const idx = Number(etfBar.getAttribute('data-etf-bar'));
       currentEtfSelectedIdx = (currentEtfSelectedIdx === idx) ? -1 : idx;
       renderSheet('etf');
+      return;
+    }
+    const liqCoinBtn = e.target.closest && e.target.closest('[data-liq-coin]');
+    if (liqCoinBtn) {
+      currentLiqCoin = liqCoinBtn.getAttribute('data-liq-coin') || 'ALL';
+      currentLiqSelectedIdx = -1;
+      renderSheet('liq');
+      return;
+    }
+    const liqRngBtn = e.target.closest && e.target.closest('[data-liq-range]');
+    if (liqRngBtn) {
+      currentLiqRange = liqRngBtn.getAttribute('data-liq-range') || '24H';
+      currentLiqSelectedIdx = -1;
+      renderSheet('liq');
+      return;
+    }
+    const liqBar = e.target.closest && e.target.closest('[data-liq-bar]');
+    if (liqBar) {
+      const idx = Number(liqBar.getAttribute('data-liq-bar'));
+      currentLiqSelectedIdx = (currentLiqSelectedIdx === idx) ? -1 : idx;
+      renderSheet('liq');
       return;
     }
   });
