@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- index_v76_final.html — myFeed Frontend v76 (Fixed /api/whales Worker Base URL + Persistent GPU Sliding Pill Across All 4 Tabs + Ultra-Minimal 3-Preset In-App Screener w/ Real Signal Badges & Bottom Sheet + Watchlist Add + Dead Code Cleanup + All v75 Invariants Intact)
+<!-- index_v77_final.html — myFeed Frontend v77 (Explosive Low-Cap Gems Radar: Compact 2-Line Frosted Rows w/ 34px Logos + 3 Presets [برترین‌ها / ورود پول / کم‌کپ داغ] + Symmetrical 2×2 Padded #scrDetailSheet + GMGN Ready Hook + Zero Chain Dropdown Clutter + All v76 Invariants Intact)
+     Prev: index_v76_final.html — myFeed Frontend v76 (Fixed /api/whales Worker Base URL + Persistent GPU Sliding Pill Across All 4 Tabs + Ultra-Minimal 3-Preset In-App Screener w/ Real Signal Badges & Bottom Sheet + Watchlist Add + Dead Code Cleanup + All v75 Invariants Intact)
      Prev: index_v75_final.html — myFeed Frontend v75 (Clean NEAR Admin Pill + Sleeker Liquid Glass 4-Tab Capsule w/ GPU Sliding Active Pill + Mobile Bottom-Nav Collapse-Lock + Fixed Screener Item Click Bug + All v74 Invariants Intact)
      Prev: index_v74_final.html — myFeed Frontend v74 (Silky 820ms Two-Piece Liquid Glass Mobile Bottom-Nav Split Morph from c_a0cbb33637963b7a + All v73 Invariants Intact)
      Prev: index_v73_final.html — myFeed Frontend v73 (Verbatim Approved Design #1 4-Tab Full-Pill Radar Bar Copied from c_571944194c13f32f: Solid Humpback Whale w/ Throat Grooves, Exact Star/Terminal/Sonar SVGs, Full-Pill Warm Ivory/Obsidian Capsule + All v72 Invariants Intact)
@@ -5690,10 +5691,99 @@
       opacity: 0.68;
       padding: 0 2px;
     }
+    .mf-gem-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      min-width: 0;
+    }
+    html[data-theme="light"] .mf-gem-row {
+      background: rgba(255, 253, 249, 0.88);
+      border-color: rgba(15, 23, 42, 0.075);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04), inset 0 1px 0 #ffffff;
+    }
+    html.is-android .mf-gem-row { background: #1c202a !important; }
+    html.is-android[data-theme="light"] .mf-gem-row { background: #fffdf9 !important; }
+    .mf-gem-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      background: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    html[data-theme="light"] .mf-gem-logo {
+      background: rgba(2, 132, 199, 0.10);
+      color: #0369a1;
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+    .mf-gem-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .mf-gem-chain-pill {
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 1.5px 5.5px;
+      border-radius: 6px;
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+    html[data-theme="light"] .mf-gem-chain-pill {
+      background: rgba(15, 23, 42, 0.06);
+      color: #475569;
+    }
+    .mf-gem-stats {
+      font-size: 9.8px;
+      opacity: 0.68;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mf-gem-microbar {
+      width: 44px;
+      height: 4px;
+      border-radius: 9999px;
+      overflow: hidden;
+      background: rgba(209, 56, 83, 0.72);
+      display: inline-flex;
+      flex-shrink: 0;
+    }
+    .mf-gem-microbar > span {
+      height: 100%;
+      background: #4BB892;
+      display: block;
+    }
+    html[data-theme="light"] .mf-gem-microbar > span { background: #0E9266; }
+    #scrDetailSheet {
+      padding: 12px 18px calc(24px + env(safe-area-inset-bottom)) !important;
+      border-top-left-radius: 24px !important;
+      border-top-right-radius: 24px !important;
+      box-sizing: border-box !important;
+    }
     .mf-scr-detail-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      gap: 9px;
     }
     .mf-scr-detail-cell {
       padding: 10px 12px;
@@ -5725,19 +5815,25 @@
     }
     .mf-scr-add-wl-btn {
       width: 100%;
-      height: 44px;
-      border-radius: 9999px;
-      font-size: 13px;
+      height: 42px;
+      border-radius: 14px;
+      font-size: 12.5px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      background: #0284c7;
+      background: rgba(14, 165, 233, 0.16);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 140ms ease, opacity 140ms ease, background-color 140ms ease;
+    }
+    html[data-theme="light"] .mf-scr-add-wl-btn {
+      background: rgba(15, 23, 42, 0.90);
       color: #ffffff;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.28);
-      transition: transform 140ms ease, opacity 140ms ease;
+      border-color: rgba(15, 23, 42, 0.92);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
     }
     .mf-scr-add-wl-btn:disabled {
       opacity: 0.62;
@@ -9741,18 +9837,21 @@
   <!-- Watchlist Coin Chart Bottom Sheet (TradingView x Liquid Glass) -->
   <div id="scrDetailBackdrop" class="wl-chart-backdrop" aria-hidden="true"></div>
   <div id="scrDetailSheet" class="wl-chart-sheet" role="dialog" aria-modal="true" aria-labelledby="scrDetailTitle">
-    <div class="w-10 h-1 rounded-full bg-slate-400/40 mx-auto mb-3"></div>
-    <div class="flex items-start justify-between gap-2 mb-3">
-      <div class="min-w-0">
-        <div class="flex items-center gap-2 min-w-0" dir="ltr">
-          <h3 id="scrDetailTitle" class="text-base font-black truncate">—</h3>
-          <span id="scrDetailChain" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/15 text-sky-500 shrink-0">—</span>
+    <div class="w-10 h-1 rounded-full bg-slate-400/40 mx-auto mb-3.5"></div>
+    <div class="flex items-center justify-between gap-3 mb-3.5">
+      <div class="flex items-center gap-2.5 min-w-0" dir="ltr">
+        <div id="scrDetailLogo" class="mf-gem-logo" style="width:36px;height:36px;font-size:12px;">—</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <h3 id="scrDetailTitle" class="text-[15px] font-black truncate">—</h3>
+            <span id="scrDetailChain" class="mf-gem-chain-pill">—</span>
+          </div>
+          <p id="scrDetailSub" class="text-[11px] opacity-65 mt-0.5 truncate">—</p>
         </div>
-        <p id="scrDetailSub" class="text-[11px] opacity-65 mt-0.5 truncate">—</p>
       </div>
-      <button type="button" id="scrDetailCloseBtn" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center shrink-0" aria-label="بستن">×</button>
+      <button type="button" id="scrDetailCloseBtn" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-base leading-none shrink-0" aria-label="بستن">×</button>
     </div>
-    <div id="scrDetailBody" class="space-y-3 pb-3"></div>
+    <div id="scrDetailBody" class="space-y-3"></div>
   </div>
   <div id="wlChartBackdrop" class="wl-chart-backdrop" aria-hidden="true"></div>
   <div id="wlChartSheet" class="wl-chart-sheet" role="dialog" aria-modal="true" aria-labelledby="wlChartName">
@@ -12422,16 +12521,14 @@ function normalizePersianGlossaryTerms(rawText) {
         }
       }
 
-      // === v76: Ultra-Minimal Live Screener State (Real Data Only, Zero Mock Numbers) ===
-      let scrChain = 'all'; // 'all' | 'solana' | 'ethereum' | 'base' | 'bsc' | 'arbitrum'
-      let scrPreset = 'hot'; // 'hot' | 'gainers' | 'volatility'
+      // === v77: Explosive Low-Cap Gems Radar State (DexScreener Keyless Multi-Chain) ===
+      let scrPreset = 'top'; // 'top' | 'inflow' | 'lowcap'
       let scrRows = [];
       let scrLoading = false;
       let scrError = '';
       let scrUpdatedAt = 0;
       let scrSource = '';
       let scrStale = false;
-      let scrDropdownOpen = false;
 
       const RX_CHAIN_LABELS = {
         all: 'همه شبکه‌ها',
@@ -12522,73 +12619,80 @@ function normalizePersianGlossaryTerms(rawText) {
         if (fdv !== null && fdv > 0) return { label: 'FDV', value: fdv };
         return null;
       }
+      const SCR_SHORT_CHAIN = {
+        solana: 'SOL',
+        base: 'BASE',
+        ethereum: 'ETH',
+        eth: 'ETH',
+        bsc: 'BSC',
+        arbitrum: 'ARB',
+        polygon: 'MATIC',
+        polygon_pos: 'MATIC',
+        optimism: 'OP',
+        avalanche: 'AVAX'
+      };
+      function scrShortChain(ch) {
+        const k = String(ch || '').trim().toLowerCase();
+        return SCR_SHORT_CHAIN[k] || (k && k !== 'all' ? k.toUpperCase().slice(0, 5) : 'DEX');
+      }
+      function scrBuildLogoHtml(row, sizePx = 34) {
+        const sym = String((row && row.symbol) || '?').toUpperCase();
+        const mono = escapeHtml(sym.slice(0, 2));
+        const imgUrl = (row && typeof row.imageUrl === 'string' && /^https:\/\//i.test(row.imageUrl)) ? row.imageUrl : '';
+        if (!imgUrl) {
+          return `<div class="mf-gem-logo" style="width:${sizePx}px;height:${sizePx}px;">${mono}</div>`;
+        }
+        return `<div class="mf-gem-logo" style="width:${sizePx}px;height:${sizePx}px;"><img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(sym)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();this.parentNode.textContent='${mono}';" /></div>`;
+      }
       function scrApplyPreset(rows, presetKey) {
         const list = Array.isArray(rows) ? rows.filter(Boolean).slice() : [];
-        if (presetKey === 'gainers') {
-          const pos = list.filter(r => (Number(r.changeH24) || 0) > 0);
-          const pool = pos.length > 0 ? pos : list;
-          pool.sort((a, b) => (Number(b.changeH24) || 0) - (Number(a.changeH24) || 0));
-          return pool;
-        }
-        if (presetKey === 'volatility') {
-          const highVol = list.filter(r => Math.abs(Number(r.changeH24) || 0) >= 10 || (Number(r.changeH24) || 0) < 0);
-          const pool = highVol.length > 0 ? highVol : list;
-          pool.sort((a, b) => {
-            const ca = Number(a.changeH24) || 0;
-            const cb = Number(b.changeH24) || 0;
-            const aNeg = ca < 0 ? 0 : 1;
-            const bNeg = cb < 0 ? 0 : 1;
-            if (aNeg !== bNeg) return aNeg - bNeg;
-            if (aNeg === 0) return ca - cb;
-            return Math.abs(cb) - Math.abs(ca);
+        if (presetKey === 'inflow') {
+          list.sort((a, b) => {
+            const va = Number(a.vlRatio) || (Number(a.liquidityUsd) > 0 ? (Number(a.volumeH24) || 0) / Number(a.liquidityUsd) : 0);
+            const vb = Number(b.vlRatio) || (Number(b.liquidityUsd) > 0 ? (Number(b.volumeH24) || 0) / Number(b.liquidityUsd) : 0);
+            return vb - va;
           });
-          return pool;
+          return list.slice(0, 8);
         }
-        // 'hot' (default): sort by 24h volume descending
-        list.sort((a, b) => (Number(b.volumeH24) || 0) - (Number(a.volumeH24) || 0));
-        return list;
+        if (presetKey === 'lowcap') {
+          const hot = list.filter(r => {
+            const mc = Number(r.marketCapUsd) || Number(r.fdvUsd) || 0;
+            const br = (r.buyRatio !== null && r.buyRatio !== undefined) ? Number(r.buyRatio) : rxBuyRatioVal(r);
+            return mc > 0 && mc < 20000000 && br !== null && br >= 0.55;
+          });
+          const pool = hot.length > 0 ? hot : list.filter(r => (Number(r.marketCapUsd) || Number(r.fdvUsd) || 0) > 0);
+          pool.sort((a, b) => (Number(a.marketCapUsd) || Number(a.fdvUsd) || 9e15) - (Number(b.marketCapUsd) || Number(b.fdvUsd) || 9e15));
+          return pool.slice(0, 8);
+        }
+        // 'top' (default): highest real inflowScore
+        list.sort((a, b) => (Number(b.inflowScore) || 0) - (Number(a.inflowScore) || 0));
+        return list.slice(0, 8);
       }
       function scrDeriveSignals(r, whalesArr) {
         const signals = [];
         if (!r) return signals;
         const sym = String(r.symbol || '').toUpperCase();
         const ch24 = Number(r.changeH24) || 0;
-        const h1 = rxFiniteOrNull(r.changeH1);
-        const br = rxBuyRatioVal(r);
+        const vl = Number(r.vlRatio) || (Number(r.liquidityUsd) > 0 ? (Number(r.volumeH24) || 0) / Number(r.liquidityUsd) : 0);
+        const br = (r.buyRatio !== null && r.buyRatio !== undefined) ? Number(r.buyRatio) : rxBuyRatioVal(r);
+        const mc = Number(r.marketCapUsd) || Number(r.fdvUsd) || 0;
         const whales = Array.isArray(whalesArr) ? whalesArr : [];
         const matchedWhales = whales.filter(w => w && String(w.symbol || '').toUpperCase() === sym && (Number(w.amountUsd) || 0) >= 25000000);
         if (matchedWhales.length > 0) {
           const totalUsd = matchedWhales.reduce((sum, w) => sum + (Number(w.amountUsd) || 0), 0);
-          signals.push({
-            key: 'whale',
-            cls: 'mf-scr-sig-whale',
-            label: 'فعالیت نهنگ',
-            desc: `${toPersianDigits(matchedWhales.length)} تراکنش بزرگ بالای ۲۵M دلار (مجموع ${formatWhaleUsdCompact(totalUsd)}) در هشدار نهنگ‌ها ثبت شده است.`
-          });
+          signals.push({ key: 'whale', cls: 'mf-scr-sig-whale', label: 'نهنگ', desc: `${toPersianDigits(matchedWhales.length)} تراکنش بالای ۲۵M دلار (${formatWhaleUsdCompact(totalUsd)})` });
+        }
+        if (vl >= 2) {
+          signals.push({ key: 'inflow', cls: 'mf-scr-sig-whale', label: 'ورود پول', desc: `نسبت حجم به نقدینگی ${rxFmtVlRatio(vl)} (گردش بالای استخر)` });
         }
         if (br !== null && br >= 0.55) {
-          signals.push({
-            key: 'buy',
-            cls: 'mf-scr-sig-buy',
-            label: 'فشار خرید',
-            desc: `نسبت خرید به کل معاملات ۲۴ ساعت گذشته ${toPersianDigits(Math.round(br * 100))}٪ است.`
-          });
+          signals.push({ key: 'buy', cls: 'mf-scr-sig-buy', label: 'فشار خرید', desc: `${toPersianDigits(Math.round(br * 100))}٪ معاملات ۲۴h خرید بوده است` });
+        }
+        if (mc > 0 && mc < 20000000) {
+          signals.push({ key: 'lowcap', cls: 'mf-scr-sig-sync', label: 'کم‌کپ داغ', desc: `ارزش بازار زیر ۲۰ میلیون دلار (${rxFmtUsdCompact(mc)})` });
         }
         if (Math.abs(ch24) >= 10) {
-          signals.push({
-            key: 'vol',
-            cls: 'mf-scr-sig-vol',
-            label: 'نوسان شدید',
-            desc: `تغییر قیمت ۲۴ ساعت گذشته (${ch24 >= 0 ? '+' : ''}${ch24.toFixed(1)}٪) فراتر از ۱۰٪ است.`
-          });
-        }
-        if (h1 !== null && h1 > 0 && ch24 > 0) {
-          signals.push({
-            key: 'sync',
-            cls: 'mf-scr-sig-sync',
-            label: 'رشد هم‌زمان',
-            desc: `هم در ۱ ساعت اخیر (+${h1.toFixed(1)}٪) و هم در ۲۴ ساعت (+${ch24.toFixed(1)}٪) مثبت بوده است.`
-          });
+          signals.push({ key: 'vol', cls: 'mf-scr-sig-vol', label: 'نوسان شدید', desc: `تغییر ۲۴ ساعته ${ch24 >= 0 ? '+' : ''}${ch24.toFixed(1)}٪` });
         }
         return signals;
       }
@@ -12602,6 +12706,7 @@ function normalizePersianGlossaryTerms(rawText) {
       function openScreenerDetailSheet(row) {
         const sheet = document.getElementById('scrDetailSheet');
         const bd = document.getElementById('scrDetailBackdrop');
+        const logoEl = document.getElementById('scrDetailLogo');
         const titleEl = document.getElementById('scrDetailTitle');
         const chainEl = document.getElementById('scrDetailChain');
         const subEl = document.getElementById('scrDetailSub');
@@ -12610,82 +12715,86 @@ function normalizePersianGlossaryTerms(rawText) {
 
         const sym = String(row.symbol || '').toUpperCase();
         const name = String(row.name || sym);
-        const chainLbl = RX_CHAIN_LABELS[row.chain] || String(row.chain || 'all').toUpperCase();
+        const chainShort = scrShortChain(row.chain);
         const ch24 = Number(row.changeH24) || 0;
         const pos24 = ch24 >= 0;
         const h1 = rxFiniteOrNull(row.changeH1);
         const liq = Number(row.liquidityUsd) || 0;
         const vol24 = Number(row.volumeH24) || 0;
-        const valInfo = rxPickValuation(row);
-        const vl = rxVolLiqRatio(row);
-        const br = rxBuyRatioVal(row);
+        const mcVal = (Number(row.marketCapUsd) > 0) ? Number(row.marketCapUsd) : (Number(row.fdvUsd) || 0);
+        const vl = Number(row.vlRatio) || (liq > 0 ? vol24 / liq : 0);
+        const br = (row.buyRatio !== null && row.buyRatio !== undefined) ? Number(row.buyRatio) : rxBuyRatioVal(row);
         const bPct = br !== null ? Math.round(br * 100) : null;
         const signals = scrDeriveSignals(row, whaleItems);
         const alreadyInWl = (typeof getMergedWatchlistCoins === 'function')
           ? getMergedWatchlistCoins().some(c => String(c.symbol || '').toUpperCase() === sym || (row.address && String(c.id || '').toLowerCase() === String(row.address).toLowerCase()))
           : false;
 
+        if (logoEl) {
+          const imgUrl = (typeof row.imageUrl === 'string' && /^https:\/\//i.test(row.imageUrl)) ? row.imageUrl : '';
+          const mono = escapeHtml(sym.slice(0, 2));
+          logoEl.innerHTML = imgUrl
+            ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(sym)}" referrerpolicy="no-referrer" onerror="this.remove();this.parentNode.textContent='${mono}';" />`
+            : mono;
+        }
         if (titleEl) titleEl.textContent = sym;
-        if (chainEl) chainEl.textContent = chainLbl;
-        if (subEl) subEl.textContent = `${name} • ${rxFmtPrice(row.priceUsd)}`;
+        if (chainEl) chainEl.textContent = chainShort;
+        if (subEl) subEl.textContent = name !== sym ? name : `شبکه ${chainShort}`;
 
-        const metricCells = [
-          `<div class="mf-scr-detail-cell">
-             <div class="mf-scr-detail-lbl">قیمت لحظه‌ای</div>
-             <div class="mf-scr-detail-val" dir="ltr">${escapeHtml(rxFmtPrice(row.priceUsd))}</div>
-             <div class="mf-scr-detail-hint ${pos24 ? 'mf-scr-pos-text' : 'mf-scr-neg-text'}" dir="ltr">${pos24 ? '+' : ''}${ch24.toFixed(2)}% (۲۴h)${h1 !== null ? ` • ${h1 >= 0 ? '+' : ''}${h1.toFixed(1)}% (۱h)` : ''}</div>
-           </div>`,
-          `<div class="mf-scr-detail-cell">
-             <div class="mf-scr-detail-lbl">حجم معاملات ۲۴h</div>
-             <div class="mf-scr-detail-val" dir="ltr">${escapeHtml(rxFmtUsdCompact(vol24))}</div>
-             <div class="mf-scr-detail-hint">مجموع معاملات ثبت‌شده در ۲۴ ساعت اخیر.</div>
-           </div>`
-        ];
-        if (valInfo) {
-          metricCells.push(`<div class="mf-scr-detail-cell">
-             <div class="mf-scr-detail-lbl">${valInfo.label === 'MCap' ? 'ارزش بازار (MCap)' : 'ارزش رقیق‌شده (FDV)'}</div>
-             <div class="mf-scr-detail-val" dir="ltr">${escapeHtml(rxFmtUsdCompact(valInfo.value))}</div>
-             <div class="mf-scr-detail-hint">${valInfo.label === 'MCap' ? 'ارزش کل عرضه در گردش.' : 'ارزش کل در صورت آزادسازی تمام توکن‌ها.'}</div>
-           </div>`);
-        }
-        if (liq > 0) {
-          metricCells.push(`<div class="mf-scr-detail-cell">
-             <div class="mf-scr-detail-lbl">نقدینگی استخر</div>
-             <div class="mf-scr-detail-val" dir="ltr">${escapeHtml(rxFmtUsdCompact(liq))}</div>
-             <div class="mf-scr-detail-hint">عمق استخر نقدینگی در صرافی غیرمتمرکز.</div>
-           </div>`);
-        }
-        if (vl !== null) {
-          metricCells.push(`<div class="mf-scr-detail-cell">
-             <div class="mf-scr-detail-lbl">نسبت حجم به نقدینگی (V/L)</div>
-             <div class="mf-scr-detail-val" dir="ltr">${escapeHtml(rxFmtVlRatio(vl))}</div>
-             <div class="mf-scr-detail-hint">گردش بالای ۱x نشانه تحرک شدید معامله‌گران است.</div>
-           </div>`);
-        }
-        if (bPct !== null) {
-          metricCells.push(`<div class="mf-scr-detail-cell">
-             <div class="mf-scr-detail-lbl">فشار خرید ۲۴h</div>
-             <div class="mf-scr-detail-val flex items-center gap-2" dir="ltr"><span>${bPct}%</span><span class="mf-scr-buybar" style="width:48px;height:6px;"><span style="width:${Math.max(0, Math.min(100, bPct))}%"></span></span></div>
-             <div class="mf-scr-detail-hint">${toPersianDigits(Number(row.buysH24) || 0)} خرید در برابر ${toPersianDigits(Number(row.sellsH24) || 0)} فروش.</div>
-           </div>`);
-        }
+        // Symmetrical 2x2 grid (4 even cards — zero blank hole!)
+        const gridHtml = `<div class="mf-scr-detail-grid">
+          <div class="mf-scr-detail-cell">
+            <div class="mf-scr-detail-lbl">قیمت لحظه‌ای</div>
+            <div class="mf-scr-detail-val" dir="ltr">${escapeHtml(rxFmtPrice(row.priceUsd))}</div>
+            <div class="mf-scr-detail-hint ${pos24 ? 'mf-scr-pos-text' : 'mf-scr-neg-text'}" dir="ltr">${pos24 ? '+' : ''}${ch24.toFixed(2)}% (24h)${h1 !== null ? ` · ${h1 >= 0 ? '+' : ''}${h1.toFixed(1)}% (1h)` : ''}</div>
+          </div>
+          <div class="mf-scr-detail-cell">
+            <div class="mf-scr-detail-lbl">ارزش بازار (MCap)</div>
+            <div class="mf-scr-detail-val" dir="ltr">${mcVal > 0 ? escapeHtml(rxFmtUsdCompact(mcVal)) : '—'}</div>
+            <div class="mf-scr-detail-hint">ارزش کل عرضه توکن</div>
+          </div>
+          <div class="mf-scr-detail-cell">
+            <div class="mf-scr-detail-lbl">حجم ۲۴h</div>
+            <div class="mf-scr-detail-val" dir="ltr">${escapeHtml(rxFmtUsdCompact(vol24))}</div>
+            <div class="mf-scr-detail-hint">گردش معاملات ۲۴ ساعت</div>
+          </div>
+          <div class="mf-scr-detail-cell">
+            <div class="mf-scr-detail-lbl">نقدینگی استخر</div>
+            <div class="mf-scr-detail-val" dir="ltr">${liq > 0 ? escapeHtml(rxFmtUsdCompact(liq)) : '—'}</div>
+            <div class="mf-scr-detail-hint">${vl > 0 ? `نسبت V/L: ${escapeHtml(rxFmtVlRatio(vl))}` : 'عمق استخر DEX'}</div>
+          </div>
+        </div>`;
+
+        const buyBarHtml = bPct !== null
+          ? `<div class="mf-scr-detail-cell space-y-1.5">
+               <div class="flex items-center justify-between text-[10.5px] font-bold">
+                 <span class="opacity-75">فشار خرید ۲۴ ساعته</span>
+                 <span class="${bPct >= 55 ? 'mf-scr-pos-text' : (bPct <= 45 ? 'mf-scr-neg-text' : 'opacity-80')}">${toPersianDigits(bPct)}٪ خرید</span>
+               </div>
+               <div class="mf-gem-microbar" style="width:100%;height:6px;"><span style="width:${Math.max(0, Math.min(100, bPct))}%"></span></div>
+               <div class="flex items-center justify-between text-[9.5px] opacity-60">
+                 <span>${toPersianDigits(Number(row.buysH24) || 0)} خرید</span>
+                 <span>${toPersianDigits(Number(row.sellsH24) || 0)} فروش</span>
+               </div>
+             </div>`
+          : '';
 
         const sigHtml = signals.length
           ? `<div class="space-y-1.5">
-               <div class="text-[11px] font-extrabold opacity-80">سیگنال‌های زنده تشخیص‌داده‌شده</div>
-               ${signals.map(sg => `<div class="mf-scr-detail-cell flex items-start gap-2">
+               ${signals.slice(0, 3).map(sg => `<div class="mf-scr-detail-cell flex items-center gap-2" style="padding:8px 11px;">
                  <span class="mf-scr-sig-badge ${sg.cls} shrink-0">${escapeHtml(sg.label)}</span>
-                 <span class="text-[10.5px] leading-relaxed opacity-80">${escapeHtml(sg.desc)}</span>
+                 <span class="text-[10.5px] opacity-80 truncate">${escapeHtml(sg.desc)}</span>
                </div>`).join('')}
              </div>`
-          : `<div class="mf-scr-detail-cell text-[10.5px] opacity-70">در حال حاضر سیگنال خاصی (نهنگ، فشار خرید بالای ۵۵٪، نوسان بالای ۱۰٪ یا رشد هم‌زمان) برای این توکن فعال نیست.</div>`;
+          : '';
 
         const coinId = String(row.address || sym).trim().toLowerCase();
         bodyEl.innerHTML = `
-          <div class="mf-scr-detail-grid">${metricCells.join('')}</div>
+          ${gridHtml}
+          ${buyBarHtml}
           ${sigHtml}
           <button type="button" id="scrDetailAddWlBtn" class="mf-scr-add-wl-btn ios-press" ${alreadyInWl ? 'disabled' : ''}>
-            ${alreadyInWl ? '✓ در واچ‌لیست شما موجود است' : '+ افزودن به واچ‌لیست'}
+            ${alreadyInWl ? '✓ در واچ‌لیست موجود است' : '+ افزودن به واچ‌لیست'}
           </button>
         `;
 
@@ -12696,7 +12805,7 @@ function normalizePersianGlossaryTerms(rawText) {
             const added = await addCustomWatchlistCoin({ id: coinId, symbol: sym, name });
             if (added) {
               addBtn.disabled = true;
-              addBtn.textContent = '✓ در واچ‌لیست شما موجود است';
+              addBtn.textContent = '✓ در واچ‌لیست موجود است';
             }
           });
         }
@@ -12716,8 +12825,7 @@ function normalizePersianGlossaryTerms(rawText) {
         if (host) { host.dataset.wlSig = ''; renderCryptoWatchlist(); }
         try {
           const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://api.myfeed.agency' };
-          const q = scrChain && scrChain !== 'all' ? `?chain=${encodeURIComponent(scrChain)}` : '';
-          const res = await fetch(`${wCfg.url}/api/screener${q}`, { cache: 'no-store' });
+          const res = await fetch(`${wCfg.url}/api/screener`, { cache: 'no-store' });
           if (res.status === 404) {
             scrRows = [];
             scrSource = '';
@@ -13267,7 +13375,7 @@ function normalizePersianGlossaryTerms(rawText) {
           : (isRadar
               ? `tt|${ttIsAdmin()?1:0}|${ttFormOpen?1:0}|${ttFormChain}|${ttTokens.length}|${ttAdminStatus?JSON.stringify(ttAdminStatus):''}|${ttTokens.map(t => `${t.id}:${(ttDataMap[t.id]&&ttDataMap[t.id].loading)?1:0}:${(ttDataMap[t.id]&&ttDataMap[t.id].data&&ttDataMap[t.id].data.updatedAt)||0}`).join(',')}`
               : (isScreener
-                  ? `scr|${scrChain}|${scrPreset}|${scrLoading?1:0}|${scrError}|${scrUpdatedAt}|${scrDropdownOpen?1:0}|${scrRows.length}|${scrSource}|${scrStale?1:0}|${whaleItems.length}`
+                  ? `scr|${scrPreset}|${scrLoading?1:0}|${scrError}|${scrUpdatedAt}|${scrRows.length}|${scrSource}|${scrStale?1:0}|${whaleItems.length}`
                   : `mine|${watchlistEditMode ? 1 : 0}|${fetchedAt || 0}|${watchlistLoading ? 1 : 0}|${coins.length}|${coins.map(c => `${c.id}:${c.symbol}:${c.price}:${c.change24h}`).join(',')}`));
         if (host.dataset.wlSig === wlSig && host.querySelector('.wl-mode-seg')) {
           return;
@@ -13282,7 +13390,7 @@ function normalizePersianGlossaryTerms(rawText) {
           : (isRadar
               ? 'پایش کانترکت‌ها و کیف‌پول‌ها (NEAR بدون کلید + فعال‌سازی خودکار کلیدهای رایگان)'
               : (isScreener
-                  ? `توکن‌های فعال ${scrSource === 'dexscreener' ? 'DexScreener' : (scrSource === 'coingecko-trending' ? 'CoinGecko' : 'GeckoTerminal')}${scrStale ? ' (داده قبلی)' : ''} — برای جزئیات و سیگنال‌ها لمس کنید`
+                  ? `توکن‌های کم‌کپ با ورود پول واقعی (DEX)${scrStale ? ' · داده قبلی' : ''}`
                   : (fetchedAt ? `آخرین بروزرسانی: ${formatFullPersianDateTime(new Date(fetchedAt).toISOString())}` : 'در انتظار دریافت قیمت زنده از CoinGecko...')));
 
         let bodyHtml = '';
@@ -13331,35 +13439,19 @@ function normalizePersianGlossaryTerms(rawText) {
         } else if (isRadar) {
           bodyHtml = buildTokenTerminalPanelHtml();
         } else if (isScreener) {
-          // v76 Ultra-Minimal 3-Preset Screener (100% In-App)
-          const netOpts = ['all', 'solana', 'ethereum', 'base', 'bsc', 'arbitrum'];
-          const netPopHtml = scrDropdownOpen ? `
-            <div class="source-popover is-open p-1.5 space-y-0.5 min-w-[148px]" style="display:flex;flex-direction:column;" role="listbox">
-              ${netOpts.map(nk => {
-                const act = scrChain === nk;
-                return `<button type="button" data-scr-chain="${nk}" class="source-filter-pill ios-press w-full text-right px-2.5 py-1.5 rounded-xl text-[11px] flex items-center justify-between ${act ? 'bg-sky-500/20 text-sky-400 border border-sky-400/40 font-extrabold' : 'border border-transparent font-semibold hover:bg-white/[0.08]'}"><span>${RX_CHAIN_LABELS[nk]}</span>${act ? '<span class="text-[10px]">✓</span>' : ''}</button>`;
-              }).join('')}
-            </div>` : '';
-
+          // v77 Explosive Low-Cap Gems Radar (max 8 compact 2-line frosted rows, zero dropdown clutter)
           const presetPills = [
-            { k: 'hot', lbl: 'داغ‌ترین‌ها' },
-            { k: 'gainers', lbl: 'رشد سریع' },
-            { k: 'volatility', lbl: 'نوسان / ریزش' }
+            { k: 'top', lbl: 'برترین‌ها' },
+            { k: 'inflow', lbl: 'ورود پول' },
+            { k: 'lowcap', lbl: 'کم‌کپ داغ' }
           ].map(p => `<button type="button" data-scr-preset="${p.k}" aria-pressed="${scrPreset === p.k}" class="mf-scr-preset-pill ios-press ${scrPreset === p.k ? 'is-active' : ''}">${p.lbl}</button>`).join('');
 
           const sorted = scrApplyPreset(scrRows, scrPreset);
-          const isCgTrending = scrChain === 'all' || scrSource === 'coingecko-trending';
-          const captionHtml = `<div class="mf-scr-caption">${
-            isCgTrending
-              ? 'نقدینگی و فشار خرید روی شبکه‌های DEX (مثل Solana) به‌صورت زنده نمایش داده می‌شوند.'
-              : 'داده‌های زنده استخر نقدینگی و نسبت خرید/فروش ۲۴ ساعته از صرافی غیرمتمرکز.'
-          }</div>`;
-
           let scrContent = '';
           if (scrLoading && !scrRows.length) {
             scrContent = `<div class="mf-rx-card py-10 flex flex-col items-center gap-2.5">
               <span class="w-6 h-6 border-2 border-sky-400/30 border-t-sky-500 rounded-full animate-spin"></span>
-              <span class="text-xs font-bold opacity-75">در حال دریافت توکن‌های فعال...</span>
+              <span class="text-xs font-bold opacity-75">در حال اسکن توکن‌های کم‌کپ DEX...</span>
             </div>`;
           } else if (scrError) {
             scrContent = `<div class="mf-rx-card text-center py-6 space-y-2">
@@ -13367,38 +13459,39 @@ function normalizePersianGlossaryTerms(rawText) {
               <button type="button" id="scrRetryBtn" class="mf-rx-chip ios-press px-3 py-1 text-[11px] font-bold">تلاش مجدد</button>
             </div>`;
           } else if (!sorted.length) {
-            scrContent = `<div class="mf-rx-card text-center py-6 text-xs opacity-65">توکنی یافت نشد.</div>`;
+            scrContent = `<div class="mf-rx-card text-center py-6 text-xs opacity-65">فعلاً توکن کم‌کپ واجد شرایط یافت نشد.</div>`;
           } else {
-            scrContent = `<div class="space-y-2">${sorted.map((r, idx) => {
+            scrContent = `<div class="space-y-2">${sorted.map(r => {
               const ch = Number(r.changeH24) || 0;
               const pos = ch >= 0;
               const liq = Number(r.liquidityUsd) || 0;
-              const br = rxBuyRatioVal(r);
+              const mc = (Number(r.marketCapUsd) > 0) ? Number(r.marketCapUsd) : (Number(r.fdvUsd) || 0);
+              const br = (r.buyRatio !== null && r.buyRatio !== undefined) ? Number(r.buyRatio) : rxBuyRatioVal(r);
               const bPct = br !== null ? Math.round(br * 100) : null;
               const signals = scrDeriveSignals(r, whaleItems);
-              const sigBadgesHtml = signals.length
-                ? `<div class="flex items-center flex-wrap gap-1 mt-1">${signals.map(sg => `<span class="mf-scr-sig-badge ${sg.cls}">${escapeHtml(sg.label)}</span>`).join('')}</div>`
-                : '';
-              const buyBarHtml = bPct !== null
-                ? `<span class="mf-scr-badge ${bPct >= 55 ? 'mf-scr-badge-buy-pos' : (bPct <= 45 ? 'mf-scr-badge-buy-neg' : 'mf-scr-badge-buy-neu')}" dir="ltr"><span>خرید ${toPersianDigits(bPct)}٪</span><span class="mf-scr-buybar"><span style="width:${Math.max(0, Math.min(100, bPct))}%"></span></span></span>`
-                : '';
-              return `<div class="mf-rx-card mf-scr-card ios-press cursor-pointer" role="button" tabindex="0" data-scr-idx="${idx}" data-scr-open-addr="${escapeHtml(r.address)}" data-scr-open-chain="${escapeHtml(r.chain || '')}">
-                <div class="mf-scr-card-main">
-                  <div class="flex items-center gap-1.5 min-w-0" dir="ltr">
-                    <span class="text-xs font-black truncate">${escapeHtml(r.symbol)}</span>
-                    ${r.name && r.name !== r.symbol ? `<span class="text-[10.5px] opacity-60 truncate">${escapeHtml(r.name)}</span>` : ''}
-                    <span class="px-1.5 py-0.5 rounded-md text-[8.5px] font-bold bg-sky-500/15 text-sky-500 shrink-0">${escapeHtml(RX_CHAIN_LABELS[r.chain] || r.chain)}</span>
+              const topSig = signals.length ? signals[0] : null;
+              const statParts = [];
+              if (mc > 0) statParts.push(`MCap ${rxFmtUsdCompact(mc)}`);
+              statParts.push(`Vol ${rxFmtUsdCompact(r.volumeH24)}`);
+              if (liq > 0) statParts.push(`Liq ${rxFmtUsdCompact(liq)}`);
+              return `<div class="mf-gem-row ios-press" role="button" tabindex="0" data-scr-open-addr="${escapeHtml(r.address)}">
+                <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                  ${scrBuildLogoHtml(r, 34)}
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      <span class="text-[12.5px] font-black truncate" dir="ltr">${escapeHtml(r.symbol)}</span>
+                      <span class="mf-gem-chain-pill" dir="ltr">${escapeHtml(scrShortChain(r.chain))}</span>
+                      ${topSig ? `<span class="mf-scr-sig-badge ${topSig.cls}">${escapeHtml(topSig.label)}</span>` : ''}
+                    </div>
+                    <div class="mf-gem-stats mt-0.5" dir="ltr">${escapeHtml(statParts.join(' · '))}</div>
                   </div>
-                  <div class="mf-scr-badges mt-0.5">
-                    <span class="mf-scr-badge mf-scr-badge-meta">حجم ۲۴h: <span dir="ltr">${escapeHtml(rxFmtUsdCompact(r.volumeH24))}</span></span>
-                    ${liq > 0 ? `<span class="mf-scr-badge mf-scr-badge-meta">نقدینگی: <span dir="ltr">${escapeHtml(rxFmtUsdCompact(liq))}</span></span>` : ''}
-                    ${buyBarHtml}
-                  </div>
-                  ${sigBadgesHtml}
                 </div>
-                <div class="mf-scr-card-price" dir="ltr">
-                  <div class="text-xs font-black tabular-nums">${escapeHtml(rxFmtPrice(r.priceUsd))}</div>
-                  <span class="mf-scr-pct-pill ${pos ? 'is-pos' : 'is-neg'}">${pos ? '+' : ''}${ch.toFixed(2)}%</span>
+                <div class="flex flex-col items-end justify-center gap-1 shrink-0" dir="ltr">
+                  <span class="text-[12px] font-black tabular-nums">${escapeHtml(rxFmtPrice(r.priceUsd))}</span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="mf-scr-pct-pill ${pos ? 'is-pos' : 'is-neg'}" style="padding:1px 6px;font-size:9.5px;">${pos ? '+' : ''}${ch.toFixed(1)}%</span>
+                  </div>
+                  ${bPct !== null ? `<span class="mf-gem-microbar" title="خرید ${bPct}%"><span style="width:${Math.max(0, Math.min(100, bPct))}%"></span></span>` : ''}
                 </div>
               </div>`;
             }).join('')}</div>`;
@@ -13406,18 +13499,9 @@ function normalizePersianGlossaryTerms(rawText) {
 
           bodyHtml = `
             <div class="space-y-2">
-              <div class="mf-scr-toolbar">
-                <div class="relative shrink-0">
-                  <button type="button" id="scrChainBtn" class="ios-press mf-filter-pill h-7 px-2.5 rounded-full text-[10.5px] font-bold inline-flex items-center gap-1 whitespace-nowrap">
-                    <span>${escapeHtml(RX_CHAIN_LABELS[scrChain] || 'همه شبکه‌ها')}</span>
-                    ${RX_CHEVRON_SVG}
-                  </button>
-                  ${netPopHtml}
-                </div>
-                <div class="mf-scr-preset-bar" role="group" aria-label="فیلتر سریع اسکرینر">${presetPills}</div>
-              </div>
-              ${captionHtml}
+              <div class="mf-scr-preset-bar" role="group" aria-label="فیلتر سریع اسکرینر">${presetPills}</div>
               ${scrContent}
+              <p class="text-[9.5px] opacity-55 text-center pt-1">بر پایه ردپای واقعی ورود حجم و فشار خرید در DEX</p>
             </div>`;
                 } else if (isWhales) {
           bodyHtml = buildWhaleAlertPanelHtml();
@@ -13510,7 +13594,6 @@ function normalizePersianGlossaryTerms(rawText) {
               _wlPrevSubViewIdx = wlTabIndexOf(curMode);
               watchlistSubView = next;
               if (next !== 'mine') watchlistEditMode = false;
-              scrDropdownOpen = false;
               _mfAnimateNextWlPanel = true;
               host.dataset.wlSig = '';
               renderCryptoWatchlist();
@@ -13791,28 +13874,10 @@ function normalizePersianGlossaryTerms(rawText) {
           }
         }
 
-        // Screener bindings (v76: 3-preset + 100% in-app bottom sheet, zero window.open!)
-        const scrChainBtn = document.getElementById('scrChainBtn');
-        if (scrChainBtn) {
-          scrChainBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            scrDropdownOpen = !scrDropdownOpen;
-            host.dataset.wlSig = '';
-            renderCryptoWatchlist();
-          });
-        }
-        host.querySelectorAll('[data-scr-chain]').forEach(b => {
-          b.addEventListener('click', (e) => {
-            e.stopPropagation();
-            scrChain = b.dataset.scrChain || 'all';
-            scrDropdownOpen = false;
-            host.dataset.wlSig = '';
-            fetchRxScreener(true);
-          });
-        });
+        // Screener bindings (v77: 3-preset Explosive Gems + 100% in-app bottom sheet, zero window.open!)
         host.querySelectorAll('[data-scr-preset]').forEach(b => {
           b.addEventListener('click', () => {
-            const p = b.dataset.scrPreset || 'hot';
+            const p = b.dataset.scrPreset || 'top';
             if (p === scrPreset) return;
             scrPreset = p;
             host.dataset.wlSig = '';
