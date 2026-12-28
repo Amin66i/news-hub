@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- index_v74_final.html — myFeed Frontend v74 (Silky 820ms Two-Piece Liquid Glass Mobile Bottom-Nav Split Morph from c_a0cbb33637963b7a + All v73 Invariants Intact)
+<!-- index_v75_final.html — myFeed Frontend v75 (Clean NEAR Admin Pill + Sleeker Liquid Glass 4-Tab Capsule w/ GPU Sliding Active Pill + Mobile Bottom-Nav Collapse-Lock + Fixed Screener Item Click Bug + All v74 Invariants Intact)
+     Prev: index_v74_final.html — myFeed Frontend v74 (Silky 820ms Two-Piece Liquid Glass Mobile Bottom-Nav Split Morph from c_a0cbb33637963b7a + All v73 Invariants Intact)
      Prev: index_v73_final.html — myFeed Frontend v73 (Verbatim Approved Design #1 4-Tab Full-Pill Radar Bar Copied from c_571944194c13f32f: Solid Humpback Whale w/ Throat Grooves, Exact Star/Terminal/Sonar SVGs, Full-Pill Warm Ivory/Obsidian Capsule + All v72 Invariants Intact)
      Prev: index_v72_final.html — myFeed Frontend v72 (Pointer Events Drag & Drop Reordering Inside Watchlist Manage Mode w/ localStorage Persistence `myfeed_wl_order_v1` + All v71 Invariants Intact)
      Prev: index_v71_final.html — myFeed Frontend v71 (Design #1 Stacked Vertical 4-Tab Radar Bar: 19px Icons Above Single-Line Labels, Humpback Whale Silhouette, Balanced 390px Mobile Spacing + All v70 Invariants Intact)
@@ -5081,23 +5082,53 @@
       color: #DC2626;
       border: 1px solid rgba(220, 38, 38, 0.28);
     }
-    /* === v73: Verbatim Approved Design #1 Full-Pill 4-Tab Bar (from c_571944194c13f32f) === */
+    /* === v75: Sleeker Liquid Glass 4-Tab Capsule + GPU Sliding Active Pill (from approved Design #1) === */
     .wl-mode-seg {
+      position: relative;
       display: grid !important;
       grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
       gap: 4px !important;
-      padding: 5px !important;
+      padding: 4px !important;
       border-radius: 999px !important;
-      background: rgba(255, 255, 255, 0.065) !important;
-      border: 1px solid rgba(255, 255, 255, 0.07) !important;
+      background: rgba(255, 255, 255, 0.08) !important;
+      backdrop-filter: blur(22px) saturate(165%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 6px 18px rgba(0, 0, 0, 0.22) !important;
       direction: rtl;
+      overflow: hidden;
     }
     html[data-theme="light"] .wl-mode-seg {
-      background: rgba(229, 226, 218, 0.56) !important;
-      border: 1px solid rgba(74, 68, 56, 0.06) !important;
-      box-shadow: inset 0 1px 2px rgba(48, 42, 30, 0.04) !important;
+      background: rgba(255, 255, 255, 0.36) !important;
+      backdrop-filter: blur(22px) saturate(165%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.55) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 4px 16px rgba(48, 42, 30, 0.06) !important;
+    }
+    /* GPU-accelerated sliding frosted active pill behind the 4 RTL tabs */
+    .wl-seg-slider {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      right: 4px;
+      width: calc((100% - 20px) / 4);
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 0;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      will-change: transform;
+      transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html[data-theme="light"] .wl-seg-slider {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 3px 10px rgba(48, 42, 30, 0.08), inset 0 1px 0 #ffffff;
     }
     .wl-mode-seg-btn {
+      position: relative;
+      z-index: 1;
       --tab-cut: #1b2230;
       appearance: none;
       border: 0 !important;
@@ -5108,12 +5139,12 @@
       flex-direction: column !important;
       align-items: center !important;
       justify-content: center !important;
-      gap: 5px !important;
+      gap: 4px !important;
       height: auto !important;
-      min-height: 60px !important;
-      padding: 8px 3px !important;
+      min-height: 54px !important;
+      padding: 6px 3px !important;
       border-radius: 999px !important;
-      font-size: 9.8px !important;
+      font-size: 9.5px !important;
       font-weight: 600 !important;
       line-height: 1.15 !important;
       letter-spacing: -0.02em !important;
@@ -5122,36 +5153,33 @@
       min-width: 0 !important;
       text-align: center !important;
       box-shadow: none !important;
-      transition: background-color 0.14s ease, color 0.14s ease !important;
+      transition: color 220ms ease, opacity 220ms ease !important;
     }
     html[data-theme="light"] .wl-mode-seg-btn {
-      --tab-cut: #ebe7df;
+      --tab-cut: #f3efe7;
       color: #475569 !important;
     }
     .wl-mode-seg-btn.is-active {
       --tab-cut: #30394b;
-      background: rgba(255, 255, 255, 0.14) !important;
+      background: transparent !important;
       color: #f8fafc !important;
       font-weight: 700 !important;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+      box-shadow: none !important;
     }
     html[data-theme="light"] .wl-mode-seg-btn.is-active {
       --tab-cut: #ffffff;
-      background: #ffffff !important;
+      background: transparent !important;
       color: #0f172a !important;
       font-weight: 700 !important;
-      box-shadow: 0 3px 10px rgba(48, 42, 30, 0.09), 0 1px 2px rgba(48, 42, 30, 0.04) !important;
+      box-shadow: none !important;
     }
     @media (min-width: 1024px) {
-      .wl-mode-seg {
-        padding: 6px !important;
-      }
       .wl-mode-seg-btn {
-        font-size: 10.8px !important;
+        font-size: 10.6px !important;
         letter-spacing: -0.01em !important;
-        padding: 9px 6px !important;
-        min-height: 64px !important;
-        gap: 6px !important;
+        padding: 7px 6px !important;
+        min-height: 58px !important;
+        gap: 5px !important;
       }
     }
     .wl-mode-seg-btn .wl-tab-icon-slot {
@@ -5167,6 +5195,7 @@
       height: 22px;
       flex-shrink: 0;
       opacity: 0.84;
+      transition: opacity 220ms ease;
     }
     .wl-mode-seg-btn .wl-tab-ico.is-whale {
       width: 28px;
@@ -5181,6 +5210,13 @@
       unicode-bidi: isolate;
       white-space: nowrap;
       line-height: 1.15;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wl-seg-slider,
+      .wl-mode-seg-btn,
+      .wl-mode-seg-btn .wl-tab-ico {
+        transition: none !important;
+      }
     }
     /* Ultra-Minimal Whale Alert Panel (Warm Ivory Light / Obsidian Dark) */
     .mf-wh-wrap {
@@ -10335,6 +10371,7 @@ function normalizePersianGlossaryTerms(rawText) {
       }
       window.triggerMfPanelEnter = triggerMfPanelEnter;
       let _mfAnimateNextWlPanel = false;
+      let _wlPrevSubViewIdx = 0;
       let _mfPrevSheetTab = null;
       let _mfPrevAddMode = null;
       const WL_CUSTOM_BGS = [
@@ -12746,7 +12783,7 @@ function normalizePersianGlossaryTerms(rawText) {
           statusStripHtml = `
             <div class="mf-tt-status-strip" id="ttAdminStatusStrip">
               <span class="text-[9.5px] font-extrabold opacity-65 ml-1">وضعیت کلیدها (ادمین):</span>
-              ${items.map(it => `<span class="mf-tt-pill ${it.ready ? 'is-ready' : 'is-wait'}" title="${it.ready ? 'فعال' : escapeHtml(it.secret)}"><span dir="ltr">${it.label}</span><span>${it.ready ? 'آماده' : 'منتظر کلید'}</span></span>`).join('')}
+              ${items.map(it => `<span class="mf-tt-pill ${it.ready ? 'is-ready' : 'is-wait'}" title="${it.ready ? 'فعال' : escapeHtml(it.secret)}"><span dir="ltr">${it.label}</span>${it.ready ? '' : '<span>منتظر کلید</span>'}</span>`).join('')}
             </div>`;
         }
 
@@ -13026,6 +13063,9 @@ function normalizePersianGlossaryTerms(rawText) {
           return;
         }
 
+        // v75: RTL sliding pill index helper (0=mine right -> 3=screener left)
+        const wlTabIndexOf = (v) => (v === 'whales' ? 1 : (v === 'radar' ? 2 : (v === 'screener' ? 3 : 0)));
+        const wlSliderTransform = (idx) => `translateX(calc(-${idx} * (100% + 4px)))`;
         // Normalize sub-view: 'mine' (Watchlist) | 'whales' (Whale Alert) | 'radar' (Token Terminal) | 'screener' (Screener)
         const mode = (watchlistSubView === 'whales' || watchlistSubView === 'radar' || watchlistSubView === 'screener') ? watchlistSubView : 'mine';
         const isWhales = mode === 'whales';
@@ -13301,6 +13341,7 @@ function normalizePersianGlossaryTerms(rawText) {
             </div>
 
             <div class="wl-mode-seg" role="tablist" aria-label="بخش رادار">
+              <span class="wl-seg-slider" aria-hidden="true" style="transform:${wlSliderTransform(_wlPrevSubViewIdx)}"></span>
               <button type="button" role="tab" aria-selected="${isMine}" data-wl-subview="mine" class="wl-mode-seg-btn ${isMine ? 'is-active' : ''}" lang="en" dir="ltr">
                 <span class="wl-tab-icon-slot" aria-hidden="true">
                   <svg class="wl-tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
@@ -13350,12 +13391,28 @@ function normalizePersianGlossaryTerms(rawText) {
           </div>
         `;
         _mfAnimateNextWlPanel = false;
+        // Glide sliding frosted active pill smoothly from previous tab index to current tab index
+        const _curWlIdx = wlTabIndexOf(mode);
+        const _sliderEl = host.querySelector('.wl-seg-slider');
+        if (_sliderEl) {
+          if (_wlPrevSubViewIdx !== _curWlIdx) {
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                _sliderEl.style.transform = wlSliderTransform(_curWlIdx);
+              });
+            });
+          } else {
+            _sliderEl.style.transform = wlSliderTransform(_curWlIdx);
+          }
+        }
+        _wlPrevSubViewIdx = _curWlIdx;
 
         // Bind 4-way Design #1 segmented switch
         host.querySelectorAll('[data-wl-subview]').forEach(btn => {
           btn.addEventListener('click', () => {
             const next = btn.dataset.wlSubview;
             if (!next || next === mode) return;
+            _wlPrevSubViewIdx = wlTabIndexOf(mode);
             watchlistSubView = next;
             if (next !== 'mine') watchlistEditMode = false;
             scrDropdownOpen = false;
@@ -13720,12 +13777,15 @@ function normalizePersianGlossaryTerms(rawText) {
         if (scrRetry) scrRetry.addEventListener('click', () => fetchRxScreener(true));
         host.querySelectorAll('[data-scr-open-addr]').forEach(card => {
           card.addEventListener('click', () => {
-            const addr = card.dataset.scrOpenAddr || '';
-            const ch = card.dataset.scrOpenChain || '';
+            const addr = String(card.dataset.scrOpenAddr || '').trim();
+            const ch = String(card.dataset.scrOpenChain || '').trim().toLowerCase();
             if (!addr) return;
-            watchlistSubView = 'radar';
-            host.dataset.wlSig = '';
-            fetchRxToken(addr, ch);
+            const chainMap = { eth: 'eth', ethereum: 'eth', bsc: 'bsc', base: 'base', arbitrum: 'arbitrum', solana: 'solana', polygon: 'polygon_pos', polygon_pos: 'polygon_pos' };
+            const gtNet = chainMap[ch] || '';
+            const rowMatch = Array.isArray(scrRows) ? scrRows.find(r => r && String(r.address || '').toLowerCase() === addr.toLowerCase()) : null;
+            const directUrl = (rowMatch && rowMatch.url && /^https?:\/\//i.test(rowMatch.url)) ? rowMatch.url : '';
+            const poolUrl = directUrl || (gtNet ? `https://www.geckoterminal.com/${gtNet}/pools/${encodeURIComponent(addr)}` : `https://dexscreener.com/search?q=${encodeURIComponent(addr)}`);
+            window.open(poolUrl, '_blank', 'noopener,noreferrer');
           });
         });
       }
@@ -30567,31 +30627,23 @@ ${JSON.stringify(compactPayload)}`;
         return;
       }
 
-      // Always expand near top of page
-      if (y <= 60) {
+      // v75 Collapse-Lock: ONLY auto-expand when scrolled all the way back to the very top (y <= 10)
+      if (y <= 10) {
         setCollapsed(false);
         lastScrollY = y;
         anchorY = y;
         return;
       }
 
-      const stepDelta = y - lastScrollY;
-      // Reset anchor when direction reverses so hysteresis responds smoothly
-      if ((stepDelta > 0 && lastScrollY < anchorY) || (stepDelta < 0 && lastScrollY > anchorY)) {
-        anchorY = lastScrollY;
-      }
       const deltaFromAnchor = y - anchorY;
       const now = performance.now();
 
-      // Hysteresis cooldown prevents micro-bounce flicker
-      if (now - lastToggleAt > 140) {
-        if (!isCollapsed && y > 80 && deltaFromAnchor > 12) {
-          setCollapsed(true);
-          anchorY = y;
-        } else if (isCollapsed && deltaFromAnchor < -10) {
-          setCollapsed(false);
-          anchorY = y;
-        }
+      // Once scrolled down past 60px, collapse and STAY LOCKED in the two circles (ignore scroll-up / rubber-band bounce!)
+      if (!isCollapsed && now - lastToggleAt > 140 && y > 60 && deltaFromAnchor > 12) {
+        setCollapsed(true);
+        anchorY = y;
+      } else if (!isCollapsed && y < anchorY) {
+        anchorY = y;
       }
       lastScrollY = y;
     }
