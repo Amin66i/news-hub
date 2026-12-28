@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- index_v77_final.html — myFeed Frontend v77 (Explosive Low-Cap Gems Radar: Compact 2-Line Frosted Rows w/ 34px Logos + 3 Presets [برترین‌ها / ورود پول / کم‌کپ داغ] + Symmetrical 2×2 Padded #scrDetailSheet + GMGN Ready Hook + Zero Chain Dropdown Clutter + All v76 Invariants Intact)
+<!-- index_v78_final.html — myFeed Frontend v78 (Token Terminal Auto-Lookup & Auto-Fill + Crisp 220ms GPU 5-Tab Enter Transition + GPU-Only Lag-Free Mobile Bottom-Nav Morph w/ Intentional 36px Scroll-Up Expand + All v77 Invariants Intact)
+     Prev: index_v77_final.html — myFeed Frontend v77 (Explosive Low-Cap Gems Radar: Compact 2-Line Frosted Rows w/ 34px Logos + 3 Presets [برترین‌ها / ورود پول / کم‌کپ داغ] + Symmetrical 2×2 Padded #scrDetailSheet + GMGN Ready Hook + Zero Chain Dropdown Clutter + All v76 Invariants Intact)
      Prev: index_v76_final.html — myFeed Frontend v76 (Fixed /api/whales Worker Base URL + Persistent GPU Sliding Pill Across All 4 Tabs + Ultra-Minimal 3-Preset In-App Screener w/ Real Signal Badges & Bottom Sheet + Watchlist Add + Dead Code Cleanup + All v75 Invariants Intact)
      Prev: index_v75_final.html — myFeed Frontend v75 (Clean NEAR Admin Pill + Sleeker Liquid Glass 4-Tab Capsule w/ GPU Sliding Active Pill + Mobile Bottom-Nav Collapse-Lock + Fixed Screener Item Click Bug + All v74 Invariants Intact)
      Prev: index_v74_final.html — myFeed Frontend v74 (Silky 820ms Two-Piece Liquid Glass Mobile Bottom-Nav Split Morph from c_a0cbb33637963b7a + All v73 Invariants Intact)
@@ -725,6 +726,17 @@
         opacity: 1;
         transform: translate3d(0, 0, 0);
       }
+    }
+    @keyframes mfMainTabEnter {
+      from { opacity: 0; transform: translate3d(0, 6px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .mf-main-tab-enter {
+      animation: mfMainTabEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: opacity, transform;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mf-main-tab-enter { animation: none !important; will-change: auto; }
     }
     .mf-panel-enter {
       animation: mfPanelEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -8864,27 +8876,21 @@
       }
       .liquid-nav-shell #bottomTabBar {
         width: 100%;
-        transform: scale(1);
+        transform: translate3d(0, 0, 0) scale(1);
         opacity: 1;
         transform-origin: center center;
         will-change: transform, opacity;
         transition:
-          opacity calc(var(--mf-morph-dur) * 0.48) var(--mf-morph-curve) calc(var(--mf-morph-dur) * 0.14),
-          transform var(--mf-morph-dur) var(--mf-morph-curve),
-          background-color 320ms ease,
-          border-color 320ms ease,
-          box-shadow 320ms ease;
+          transform 440ms cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 240ms ease;
       }
       .bottom-nav-wrap.is-liquid-collapsed .liquid-nav-shell #bottomTabBar {
-        transform: scaleX(0.94) scaleY(0.88);
+        transform: translate3d(0, 6px, 0) scale(0.92);
         opacity: 0;
         pointer-events: none;
         transition:
-          opacity calc(var(--mf-morph-dur) * 0.28) ease 0ms,
-          transform calc(var(--mf-morph-dur) * 0.52) var(--mf-morph-curve) 0ms,
-          background-color 320ms ease,
-          border-color 320ms ease,
-          box-shadow 320ms ease;
+          transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 180ms ease;
       }
 
       /* Two-piece split morph layer (half-capsules -> two 54px frosted circles at 820ms) */
@@ -8897,10 +8903,10 @@
       }
       .liquid-nav-circle {
         position: absolute;
-        bottom: 0;
-        width: calc(50% - 2px);
-        height: 60px;
-        border-radius: 24px;
+        bottom: 3px;
+        width: 54px;
+        height: 54px;
+        border-radius: 9999px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -8911,18 +8917,11 @@
         pointer-events: none;
         opacity: 0;
         transform-origin: center center;
-        will-change: transform, width, height, border-radius, opacity;
+        will-change: transform, opacity;
         -webkit-tap-highlight-color: transparent;
         transition:
-          width var(--mf-morph-dur) var(--mf-morph-curve),
-          height var(--mf-morph-dur) var(--mf-morph-curve),
-          bottom var(--mf-morph-dur) var(--mf-morph-curve),
-          border-radius var(--mf-morph-dur) var(--mf-morph-curve),
-          transform var(--mf-morph-dur) var(--mf-morph-curve),
-          opacity calc(var(--mf-morph-dur) * 0.28) ease calc(var(--mf-morph-dur) * 0.08),
-          background-color 320ms ease,
-          border-color 320ms ease,
-          box-shadow 320ms ease;
+          transform 440ms cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 240ms ease;
         background: rgba(255, 255, 255, 0.12);
         backdrop-filter: blur(26px) saturate(165%);
         -webkit-backdrop-filter: blur(26px) saturate(165%);
@@ -8933,24 +8932,22 @@
           inset 0 -1px 0 rgba(255, 255, 255, 0.08);
         color: #F5F5F7;
       }
-      /* RTL: Active tab icon circle splits to RIGHT edge; ↑ scroll-to-top circle splits to LEFT edge */
+      /* RTL: Active tab icon circle glides to RIGHT edge; ↑ circle glides to LEFT edge (GPU transform ONLY!) */
       .liquid-nav-circle--active {
         right: 2px;
-        border-top-left-radius: 12px;
-        border-bottom-left-radius: 12px;
+        transform: translate3d(-44px, 0, 0) scale(0.76);
       }
       .liquid-nav-circle--action {
         left: 2px;
-        border-top-right-radius: 12px;
-        border-bottom-right-radius: 12px;
+        transform: translate3d(44px, 0, 0) scale(0.76);
       }
       .liquid-nav-circle > svg,
       .liquid-nav-circle > span {
         opacity: 0;
-        transform: scale(0.78);
+        transform: scale(0.8);
         transition:
-          opacity calc(var(--mf-morph-dur) * 0.22) ease 0ms,
-          transform calc(var(--mf-morph-dur) * 0.40) var(--mf-morph-curve) 0ms;
+          opacity 180ms ease,
+          transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
       }
       .liquid-nav-circle svg {
         width: 22px;
@@ -8960,22 +8957,12 @@
         flex-shrink: 0;
       }
       .bottom-nav-wrap.is-liquid-collapsed .liquid-nav-circle {
-        width: 54px;
-        height: 54px;
-        bottom: 3px;
-        border-radius: 9999px;
         opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
         pointer-events: auto;
         transition:
-          width var(--mf-morph-dur) var(--mf-morph-curve),
-          height var(--mf-morph-dur) var(--mf-morph-curve),
-          bottom var(--mf-morph-dur) var(--mf-morph-curve),
-          border-radius var(--mf-morph-dur) var(--mf-morph-curve),
-          transform var(--mf-morph-dur) var(--mf-morph-curve),
-          opacity var(--mf-fade-dur) ease 0ms,
-          background-color 320ms ease,
-          border-color 320ms ease,
-          box-shadow 320ms ease;
+          transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 220ms ease;
       }
       .bottom-nav-wrap.is-liquid-collapsed .liquid-nav-circle > svg,
       .bottom-nav-wrap.is-liquid-collapsed .liquid-nav-circle > span {
@@ -12873,6 +12860,18 @@ function normalizePersianGlossaryTerms(rawText) {
       let ttFormContract = '';
       let ttFormSymbol = '';
       let ttFormWallets = '';
+      let ttSymbolManual = false;
+      let ttLookupTimer = null;
+      let ttLookupReqId = 0;
+      let ttLookupHtml = '';
+
+      function ttDetectChainClient(rawContract) {
+        const c = String(rawContract || '').trim();
+        if (/\.near$/i.test(c)) return 'near';
+        if (/^0x[a-fA-F0-9]{40}$/.test(c)) return 'evm';
+        if (/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(c)) return 'solana';
+        return '';
+      }
       let ttAdminStatus = null; // { near, solana, polygon, bsc, coinstats }
       let ttAdminStatusLoading = false;
       let ttAdminSyncing = false;
@@ -13093,6 +13092,7 @@ function normalizePersianGlossaryTerms(rawText) {
               <input id="ttSymbolInput" type="text" dir="ltr" value="${escapeHtml(ttFormSymbol)}" placeholder="Symbol / Label (اختیاری)" class="mf-tt-input h-9 px-3 text-[11px]" />
               <input id="ttContractInput" type="text" dir="ltr" value="${escapeHtml(ttFormContract)}" placeholder="Contract Address" class="mf-tt-input h-9 px-3 text-[11px]" />
             </div>
+            <div id="ttLookupPreview" class="min-h-[16px] text-[10px] opacity-75 px-0.5 flex items-center gap-1.5">${ttLookupHtml}</div>
             <textarea id="ttWalletsInput" dir="ltr" rows="2" placeholder="Watched Wallets (اختیاری، با کاما یا خط جدید جدا کنید)" class="mf-tt-textarea w-full px-3 py-2 text-[10.5px]">${escapeHtml(ttFormWallets)}</textarea>
             <div class="flex items-center justify-end gap-2">
               <button type="button" id="ttCancelAddBtn" class="mf-rx-chip ios-press h-8 px-3 text-[10.5px] font-bold">انصراف</button>
@@ -13673,9 +13673,72 @@ function normalizePersianGlossaryTerms(rawText) {
             chainSel.addEventListener('change', () => { ttFormChain = chainSel.value; });
           }
           const symInp = document.getElementById('ttSymbolInput');
-          if (symInp) symInp.addEventListener('input', () => { ttFormSymbol = symInp.value; });
+          if (symInp) symInp.addEventListener('input', () => {
+            ttFormSymbol = symInp.value;
+            ttSymbolManual = symInp.value.trim().length > 0;
+          });
           const conInp = document.getElementById('ttContractInput');
-          if (conInp) conInp.addEventListener('input', () => { ttFormContract = conInp.value; });
+          const runTtLookup = async (rawAddr) => {
+            const addr = String(rawAddr || '').trim();
+            const previewEl = document.getElementById('ttLookupPreview');
+            if (addr.length < 6) {
+              ttLookupHtml = '';
+              if (previewEl) previewEl.innerHTML = '';
+              return;
+            }
+            const detected = ttDetectChainClient(addr);
+            if ((detected === 'near' || detected === 'solana') && chainSel && chainSel.value !== detected) {
+              chainSel.value = detected;
+              ttFormChain = detected;
+            }
+            const myReqId = ++ttLookupReqId;
+            ttLookupHtml = '<span class="opacity-70">در حال بررسی...</span>';
+            if (previewEl) previewEl.innerHTML = ttLookupHtml;
+            try {
+              const { url } = ttGetWorkerInfo();
+              const chParam = (detected && detected !== 'evm') ? detected : (chainSel ? chainSel.value : '');
+              const res = await fetch(`${url}/api/token-terminal/lookup?contract=${encodeURIComponent(addr)}&chain=${encodeURIComponent(chParam)}`, { cache: 'no-store' });
+              const j = await res.json().catch(() => null);
+              if (myReqId !== ttLookupReqId) return;
+              const livePreview = document.getElementById('ttLookupPreview');
+              if (j && j.ok && (j.symbol || j.name)) {
+                const detChain = String(j.detectedChain || '').toLowerCase();
+                if ((detChain === 'near' || detChain === 'solana' || detChain === 'polygon' || detChain === 'bsc') && chainSel) {
+                  chainSel.value = detChain;
+                  ttFormChain = detChain;
+                }
+                const liveSym = document.getElementById('ttSymbolInput');
+                if (!ttSymbolManual && liveSym && !liveSym.value.trim()) {
+                  const autoLabel = String(j.symbol || j.name || '').trim();
+                  liveSym.value = autoLabel;
+                  ttFormSymbol = autoLabel;
+                }
+                const safeImg = (typeof j.imageUrl === 'string' && (/^https:\/\//i.test(j.imageUrl) || /^data:image\//i.test(j.imageUrl)))
+                  ? `<img src="${escapeHtml(j.imageUrl)}" alt="" class="w-4 h-4 rounded-full object-cover shrink-0" />`
+                  : '';
+                ttLookupHtml = `${safeImg}<span dir="ltr" class="font-bold text-emerald-500">${escapeHtml(j.symbol || '')}</span>${j.name && j.name !== j.symbol ? `<span dir="ltr" class="opacity-75">· ${escapeHtml(j.name)}</span>` : ''}${j.detectedChain ? `<span dir="ltr" class="mf-gem-chain-pill">${escapeHtml(String(j.detectedChain).toUpperCase())}</span>` : ''}`;
+              } else {
+                ttLookupHtml = `<span class="opacity-65">${escapeHtml((j && j.warning) || 'پیدا نشد — دستی وارد کنید')}</span>`;
+              }
+              if (livePreview) livePreview.innerHTML = ttLookupHtml;
+            } catch (_e) {
+              if (myReqId !== ttLookupReqId) return;
+              ttLookupHtml = '<span class="opacity-65">پیدا نشد — دستی وارد کنید</span>';
+              const livePreview = document.getElementById('ttLookupPreview');
+              if (livePreview) livePreview.innerHTML = ttLookupHtml;
+            }
+          };
+          if (conInp) {
+            conInp.addEventListener('input', () => {
+              ttFormContract = conInp.value;
+              if (ttLookupTimer) clearTimeout(ttLookupTimer);
+              ttLookupTimer = setTimeout(() => runTtLookup(conInp.value), 500);
+            });
+            conInp.addEventListener('blur', () => {
+              if (ttLookupTimer) clearTimeout(ttLookupTimer);
+              if (conInp.value.trim().length >= 6) runTtLookup(conInp.value);
+            });
+          }
           const walInp = document.getElementById('ttWalletsInput');
           if (walInp) walInp.addEventListener('input', () => { ttFormWallets = walInp.value; });
           const saveBtn = document.getElementById('ttSaveTokenBtn');
@@ -13703,6 +13766,8 @@ function normalizePersianGlossaryTerms(rawText) {
               ttFormContract = '';
               ttFormSymbol = '';
               ttFormWallets = '';
+              ttSymbolManual = false;
+              ttLookupHtml = '';
               host.dataset.wlSig = '';
               renderCryptoWatchlist();
               ttFetchTokenData(newTok, true);
@@ -30746,7 +30811,7 @@ ${JSON.stringify(compactPayload)}`;
         return;
       }
 
-      // v75 Collapse-Lock: ONLY auto-expand when scrolled all the way back to the very top (y <= 10)
+      // v78 Scroll Hysteresis: y <= 10 expands; down > 60px collapses; intentional scroll-up >= 36px expands!
       if (y <= 10) {
         setCollapsed(false);
         lastScrollY = y;
@@ -30757,12 +30822,20 @@ ${JSON.stringify(compactPayload)}`;
       const deltaFromAnchor = y - anchorY;
       const now = performance.now();
 
-      // Once scrolled down past 60px, collapse and STAY LOCKED in the two circles (ignore scroll-up / rubber-band bounce!)
-      if (!isCollapsed && now - lastToggleAt > 140 && y > 60 && deltaFromAnchor > 12) {
-        setCollapsed(true);
-        anchorY = y;
-      } else if (!isCollapsed && y < anchorY) {
-        anchorY = y;
+      if (!isCollapsed) {
+        if (now - lastToggleAt > 140 && y > 60 && deltaFromAnchor > 12) {
+          setCollapsed(true);
+          anchorY = y;
+        } else if (y < anchorY) {
+          anchorY = y;
+        }
+      } else {
+        if (now - lastToggleAt > 180 && deltaFromAnchor <= -36) {
+          setCollapsed(false);
+          anchorY = y;
+        } else if (y > anchorY) {
+          anchorY = y;
+        }
       }
       lastScrollY = y;
     }
@@ -30791,10 +30864,23 @@ ${JSON.stringify(compactPayload)}`;
       window.scrollTo({ top: 0, behavior: behavior });
     });
 
-    // Switching tabs -> expand and sync icon
+    // v78: Crisp 220ms GPU-only content-enter animation when switching between the 5 main bottom tabs
+    function triggerMainTabEnter() {
+      if (mqReduced.matches) return;
+      const targets = [document.getElementById('feedContainer'), document.getElementById('cryptoWatchlistSection')];
+      targets.forEach(function (el) {
+        if (!el || el.classList.contains('hidden')) return;
+        el.classList.remove('mf-main-tab-enter');
+        void el.offsetWidth;
+        el.classList.add('mf-main-tab-enter');
+      });
+    }
+
+    // Switching tabs -> expand, sync icon, and trigger 220ms GPU tab-enter transition
     tabBar.addEventListener('click', function (e) {
       if (e.target && e.target.closest && e.target.closest('.tab-btn')) {
         setCollapsed(false);
+        requestAnimationFrame(triggerMainTabEnter);
         setTimeout(syncActiveTabIcon, 30);
       }
     });
