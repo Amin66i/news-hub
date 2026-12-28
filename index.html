@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- myFeed Frontend v65 (Anti-Stale Hardening + Worker BTC Fees & Dominance + Global Offline/Stale Pill + Honest Partial Liquidations Badge + Resilient /api/screener + v64 Invariants Intact) -->
+<!-- index_v66_final.html — myFeed Frontend v66 (Active Custom Source Dropdown & Tombstone Guard + Add Source Persian Validation/Warning Feedback + v65 Invariants Intact) -->
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
   <script>
@@ -14124,6 +14124,19 @@ function normalizePersianGlossaryTerms(rawText) {
           seen.add(k);
           sites.push(clean);
         };
+        const _isActiveServerSource = (s) => Boolean(s && s.enabled !== 0 && s.enabled !== false && !s.deleted_at);
+        if (typeof _serverCanonicalSources !== 'undefined' && Array.isArray(_serverCanonicalSources)) {
+          _serverCanonicalSources.forEach(ss => {
+            if (!_isActiveServerSource(ss)) return;
+            const ssTab = String(ss.targetTab || ss.category || 'crypto').trim().toLowerCase() || 'crypto';
+            if (ssTab !== tab) return;
+            const isBuiltinSrv = Boolean(ss.isBuiltin === true || Number(ss.is_builtin) === 1);
+            if (isBuiltinSrv && typeof window.isBuiltinFeedDisabled === 'function' && window.isBuiltinFeedDisabled(ss.key)) return;
+            const ssName = String(ss.name || ss.shortName || ss.label || '').trim() || (ss.url && typeof cleanWebsiteBrandName === 'function' ? cleanWebsiteBrandName('', ss.url) : '');
+            if (!ssName) return;
+            addSite(ssName);
+          });
+        }
         if (typeof BUILTIN_LIVE_FEEDS !== 'undefined' && Array.isArray(BUILTIN_LIVE_FEEDS)) {
           BUILTIN_LIVE_FEEDS.filter(f => f && f.category === tab && !(typeof window.isBuiltinFeedDisabled === 'function' && window.isBuiltinFeedDisabled(f.key))).forEach(f => addSite(f.shortName || f.label));
         }
@@ -17658,16 +17671,18 @@ function normalizePersianGlossaryTerms(rawText) {
           rssStatusBox.textContent = '';
           return;
         }
-        rssStatusBox.classList.remove('hidden', 'is-fading', 'bg-emerald-500/15', 'border-emerald-400/30', 'text-emerald-200', 'bg-rose-500/15', 'border-rose-400/30', 'text-rose-200', 'bg-sky-500/15', 'border-sky-400/30', 'text-sky-200');
+        rssStatusBox.classList.remove('hidden', 'is-fading', 'bg-emerald-500/15', 'border-emerald-400/30', 'text-emerald-200', 'bg-rose-500/15', 'border-rose-400/30', 'text-rose-200', 'bg-amber-500/15', 'border-amber-400/30', 'text-amber-200', 'bg-sky-500/15', 'border-sky-400/30', 'text-sky-200');
         if (type === 'success') {
           rssStatusBox.classList.add('bg-emerald-500/15', 'border-emerald-400/30', 'text-emerald-200');
         } else if (type === 'error') {
           rssStatusBox.classList.add('bg-rose-500/15', 'border-rose-400/30', 'text-rose-200');
+        } else if (type === 'warning') {
+          rssStatusBox.classList.add('bg-amber-500/15', 'border-amber-400/30', 'text-amber-200');
         } else {
           rssStatusBox.classList.add('bg-sky-500/15', 'border-sky-400/30', 'text-sky-200');
         }
         rssStatusBox.textContent = text;
-        const durationMs = type === 'error' ? 7000 : 4000;
+        const durationMs = (type === 'error' || type === 'warning') ? 8500 : 4500;
         _rssStatusFadeTimer = setTimeout(() => {
           _rssStatusFadeTimer = null;
           rssStatusBox.classList.add('is-fading');
@@ -21031,10 +21046,12 @@ ${JSON.stringify(compactPayload)}`;
               showToast('منبع روی سرور ذخیره نشد', 'error');
               return;
             }
+            let savedUrlForPreview = normUrl;
             try {
               const savedName = (srvData && srvData.source && srvData.source.name) ? srvData.source.name : postName;
-              const savedUrl = (srvData && srvData.source && srvData.source.url) ? srvData.source.url : normUrl;
+              const savedUrl = (srvData && srvData.source && srvData.source.url) ? srvData.source.url : ((srvData && srvData.resolvedUrl) || normUrl);
               const savedTab = (srvData && srvData.source && srvData.source.targetTab) ? srvData.source.targetTab : postTab;
+              savedUrlForPreview = savedUrl;
               if (Array.isArray(srvData && srvData.sources)) {
                 updateServerRssSet(srvData.sources);
                 mergeServerRssSourcesIntoLocal(srvData.sources, true);
@@ -21044,10 +21061,25 @@ ${JSON.stringify(compactPayload)}`;
                 saveCustomRssSource(savedName, savedUrl, savedTab);
               }
             } catch {}
-            setRssStatus(`سایت ${postName} توسط سرور تایید شد.`, 'success');
-            showToast('منبع خبری جدید توسط سرور تایید شد', 'success');
+            const srvWarning = String((srvData && srvData.warning) || '').trim();
+            const srvStaleOnly = Boolean(srvData && srvData.staleOnly);
+            const srvAutoResolved = Boolean(srvData && srvData.autoResolved && srvData.resolvedUrl);
+            const srvResolutionNote = String((srvData && srvData.resolutionNote) || '').trim();
+            if (srvWarning || srvStaleOnly) {
+              const warnPrefix = srvAutoResolved ? `${srvResolutionNote || `آدرس به ${srvData.resolvedUrl} تبدیل شد.`} ` : '';
+              const warnMsg = `${warnPrefix}${srvWarning || 'این فید معتبر است اما مطالب آن قدیمی‌تر از بازه نگهداری (۷ روز) است.'}`;
+              setRssStatus(warnMsg, 'warning');
+              showToast(`سایت ${postName} ثبت شد — مطالب فعلی قدیمی‌تر از ۷ روز هستند`, 'info');
+            } else if (srvAutoResolved) {
+              const resMsg = srvResolutionNote || `لینک خودکار به فید RSS تبدیل و تایید شد: ${srvData.resolvedUrl}`;
+              setRssStatus(resMsg, 'success');
+              showToast('لینک به فید RSS تبدیل و روی سرور ثبت شد', 'success');
+            } else {
+              setRssStatus(`سایت ${postName} توسط سرور تایید شد.`, 'success');
+              showToast('منبع خبری جدید توسط سرور تایید شد', 'success');
+            }
             // Non-blocking client preview fetch after server confirms registration (CORS/timeout never blocks saving)
-            fetchLiveRss(fullUrl, postTab, postName).catch(() => {});
+            fetchLiveRss(savedUrlForPreview || fullUrl, postTab, postName).catch(() => {});
             _unifiedInput.value = '';
             _customNameDirty = false;
             if (_unifiedCustomName) _unifiedCustomName.value = '';
@@ -21698,7 +21730,30 @@ ${JSON.stringify(compactPayload)}`;
         const disabled = loadDisabledBuiltinKeys();
         if (disabled.size === 0) return false;
         const srcLow = String(item.source || '').trim().toLowerCase();
+        const srcKeyLow = String(item.sourceKey || item.key || '').trim().toLowerCase();
         const linkLow = String(item.link || item.sourceUrl || '').trim().toLowerCase();
+        // Never hide an item that matches an active custom source in _serverCanonicalSources
+        if (typeof _serverCanonicalSources !== 'undefined' && Array.isArray(_serverCanonicalSources) && _serverCanonicalSources.length > 0) {
+          let itemHost = '';
+          try {
+            if (linkLow) itemHost = new URL(linkLow).hostname.replace(/^www\./i, '').toLowerCase();
+          } catch {}
+          for (const cs of _serverCanonicalSources) {
+            if (!cs || cs.enabled === 0 || cs.enabled === false || cs.deleted_at) continue;
+            const isCustom = !(cs.isBuiltin === true || Number(cs.is_builtin) === 1);
+            if (!isCustom) continue;
+            const csNameLow = String(cs.name || cs.shortName || '').trim().toLowerCase();
+            const csKeyLow = String(cs.key || '').trim().toLowerCase();
+            if (srcKeyLow && csKeyLow && srcKeyLow === csKeyLow) return false;
+            if (srcLow && csNameLow && (srcLow === csNameLow || srcLow.includes(csNameLow))) return false;
+            if (itemHost && itemHost !== 'news.google.com' && cs.url) {
+              try {
+                const csHost = new URL(String(cs.url)).hostname.replace(/^www\./i, '').toLowerCase();
+                if (csHost && csHost !== 'news.google.com' && itemHost === csHost) return false;
+              } catch {}
+            }
+          }
+        }
         for (const bf of BUILTIN_LIVE_FEEDS) {
           if (!bf || !bf.key) continue;
           const bKey = String(bf.key).toLowerCase();
