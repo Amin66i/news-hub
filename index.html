@@ -3737,30 +3737,33 @@
         padding: 1px 6px !important;
       }
     }
+    /* Canonical Single Source of Truth: Velvety iOS Sheet Hamburger Drawer (open 520ms, close 460ms) */
     #desktopDrawerBackdrop {
       display: block;
       position: fixed;
       inset: 0;
       z-index: 92;
-      background: rgba(8, 10, 18, 0.44);
-      backdrop-filter: blur(0px);
-      -webkit-backdrop-filter: blur(0px);
+      background: rgba(6, 8, 15, 0.46);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       opacity: 0;
-      visibility: hidden;
+      visibility: visible;
       pointer-events: none;
-      will-change: opacity, backdrop-filter;
-      transition: opacity 500ms cubic-bezier(0.4, 0, 0.2, 1), backdrop-filter 500ms cubic-bezier(0.4, 0, 0.2, 1), -webkit-backdrop-filter 500ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 500ms;
+      will-change: opacity;
+      transition: opacity 460ms cubic-bezier(0.25, 0.1, 0.25, 1);
     }
     #desktopDrawerBackdrop.open {
       opacity: 1;
-      visibility: visible;
       pointer-events: auto;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), backdrop-filter 600ms cubic-bezier(0.22, 1, 0.36, 1), -webkit-backdrop-filter 600ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+      transition: opacity 520ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    #desktopDrawerBackdrop.is-closing {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 460ms cubic-bezier(0.25, 0.1, 0.25, 1);
     }
     html[data-theme="light"] #desktopDrawerBackdrop {
-      background: rgba(15, 23, 42, 0.24);
+      background: rgba(15, 23, 42, 0.22);
     }
 
     #desktopMenuDrawer {
@@ -3770,55 +3773,45 @@
       top: max(12px, env(safe-area-inset-top));
       bottom: max(12px, env(safe-area-inset-bottom));
       right: 12px;
-      width: min(322px, calc(100vw - 24px));
+      width: min(334px, calc(100vw - 22px));
       z-index: 93;
-      border-radius: 26px;
-      padding: 16px 14px;
-      background: rgba(20, 21, 29, 0.88);
-      backdrop-filter: blur(32px) saturate(155%);
-      -webkit-backdrop-filter: blur(32px) saturate(155%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: -12px 18px 48px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+      border-radius: 28px;
+      padding: 14px 12px 12px;
+      background: rgba(18, 20, 27, 0.86);
+      backdrop-filter: blur(36px) saturate(165%);
+      -webkit-backdrop-filter: blur(36px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: -14px 20px 54px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.16);
       color: #F1F5F9;
       transform: translate3d(calc(100% + 28px), 0, 0) scale(0.985);
       opacity: 0;
-      visibility: hidden;
+      visibility: visible;
       pointer-events: none;
       will-change: transform, opacity;
       touch-action: pan-y;
-      transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1), opacity 500ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 500ms;
+      transition: transform 460ms cubic-bezier(0.25, 0.1, 0.25, 1), opacity 460ms cubic-bezier(0.25, 0.1, 0.25, 1);
     }
     #desktopMenuDrawer.open {
       transform: translate3d(0, 0, 0) scale(1);
       opacity: 1;
-      visibility: visible;
       pointer-events: auto;
-      transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+      transition: transform 520ms cubic-bezier(0.32, 0.72, 0, 1), opacity 520ms cubic-bezier(0.32, 0.72, 0, 1);
     }
     #desktopMenuDrawer.is-closing {
       transform: translate3d(calc(100% + 28px), 0, 0) scale(0.985);
       opacity: 0;
-      visibility: visible;
       pointer-events: none;
-      transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1), opacity 500ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 500ms;
-    }
-    #desktopDrawerBackdrop.is-closing {
-      opacity: 0;
-      visibility: visible;
-      pointer-events: none;
-      backdrop-filter: blur(0px);
-      -webkit-backdrop-filter: blur(0px);
-      transition: opacity 500ms cubic-bezier(0.4, 0, 0.2, 1), backdrop-filter 500ms cubic-bezier(0.4, 0, 0.2, 1), -webkit-backdrop-filter 500ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 500ms;
+      transition: transform 460ms cubic-bezier(0.25, 0.1, 0.25, 1), opacity 460ms cubic-bezier(0.25, 0.1, 0.25, 1);
     }
     #desktopMenuDrawer.is-swiping {
       transition: none !important;
     }
     html[data-theme="light"] #desktopMenuDrawer {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(32px) saturate(165%);
-      -webkit-backdrop-filter: blur(32px) saturate(165%);
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      box-shadow: -10px 18px 46px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(36px) saturate(175%);
+      -webkit-backdrop-filter: blur(36px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: -12px 20px 50px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.05), inset 0 1px 0 #FFFFFF;
       color: #0F172A;
     }
     #desktopMenuDrawer .mf-drawer-brand { color: #FFFFFF; }
@@ -11741,58 +11734,7 @@
     }
 
     /* ===================== myFeed v89 LIQUID GLASS UPGRADES ===================== */
-    /* 1) Redesigned Grouped-Card Liquid Glass Hamburger Menu (Springy Open/Close) */
-    #desktopDrawerBackdrop {
-      background: rgba(6, 8, 15, 0.46);
-      backdrop-filter: blur(0px);
-      -webkit-backdrop-filter: blur(0px);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 500ms cubic-bezier(0.4, 0, 0.2, 1), backdrop-filter 500ms cubic-bezier(0.4, 0, 0.2, 1), -webkit-backdrop-filter 500ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 500ms;
-    }
-    #desktopDrawerBackdrop.open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), backdrop-filter 600ms cubic-bezier(0.22, 1, 0.36, 1), -webkit-backdrop-filter 600ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
-    }
-    html[data-theme="light"] #desktopDrawerBackdrop {
-      background: rgba(15, 23, 42, 0.22);
-    }
-
-    #desktopMenuDrawer {
-      background: rgba(18, 20, 27, 0.86);
-      backdrop-filter: blur(36px) saturate(165%);
-      -webkit-backdrop-filter: blur(36px) saturate(165%);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      box-shadow: -14px 20px 54px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      width: min(334px, calc(100vw - 22px));
-      padding: 14px 12px 12px;
-      border-radius: 28px;
-      transform: translate3d(calc(100% + 26px), 0, 0) scale(0.97);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1), opacity 500ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 500ms;
-    }
-    #desktopMenuDrawer.open {
-      transform: translate3d(0, 0, 0) scale(1);
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
-    }
-    html[data-theme="light"] #desktopMenuDrawer {
-      background: rgba(255, 255, 255, 0.84);
-      backdrop-filter: blur(36px) saturate(175%);
-      -webkit-backdrop-filter: blur(36px) saturate(175%);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow: -12px 20px 50px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.05), inset 0 1px 0 #FFFFFF;
-      color: #0F172A;
-    }
+    /* 1) Duplicate #desktopDrawerBackdrop/#desktopMenuDrawer overrides consolidated into canonical block above */
     #desktopMenuDrawer .mf-drawer-scroll {
       flex: 1;
       overflow-y: auto;
@@ -12283,6 +12225,172 @@
       }
     }
       .v86-glossary-svg svg, .v86-glossary-svg svg text { direction: ltr !important; unicode-bidi: isolate !important; }
+
+    /* === myFeed v97: True Horizontal LiqMap Ribbons + Alive 2D Pan/Zoom + Clean 2-Row Toolbar === */
+    #v86LmCanvas, #v86LmCanvasWrap {
+      touch-action: none !important;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    .v97-lm-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+      margin-bottom: 2px;
+    }
+    .v97-lm-row1, .v97-lm-row2 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+      flex-wrap: nowrap;
+    }
+    .v97-lm-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+    .v97-lm-row1 .v91-sym-trigger,
+    .v97-lm-row1 .v86-icon-btn,
+    .v97-tf-btn {
+      height: 32px !important;
+      min-height: 32px !important;
+      box-sizing: border-box;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 4px;
+      margin: 0 !important;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .v97-lm-row1 .v86-icon-btn {
+      width: 32px !important;
+      padding: 0 !important;
+      border-radius: 999px;
+    }
+    .v97-tf-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .v97-tf-btn {
+      background: var(--v86-surface-2, rgba(15,23,42,0.05));
+      border: 1px solid var(--v86-border, rgba(15,23,42,0.12));
+      color: var(--v86-text, #0f172a);
+      cursor: pointer;
+    }
+    html.dark .v97-tf-btn {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.14);
+      color: #f1f5f9;
+    }
+    .v97-tf-popover {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 196px;
+      padding: 6px;
+      border-radius: 12px;
+      background: var(--v86-card, #ffffff);
+      border: 1px solid var(--v86-border, rgba(15,23,42,0.12));
+      box-shadow: 0 12px 30px rgba(15,23,42,0.16);
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+    }
+    html.dark .v97-tf-popover {
+      background: #151b26;
+      border-color: rgba(255,255,255,0.12);
+    }
+    .v97-tf-popover.is-open { display: flex; }
+    .v97-tf-opt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--v86-text, #0f172a);
+      background: transparent;
+      border: 0;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+    }
+    .v97-tf-opt.is-active {
+      background: rgba(14,146,102,0.12);
+      color: #0E9266;
+    }
+    html.dark .v97-tf-opt.is-active {
+      background: rgba(75,184,146,0.16);
+      color: #4BB892;
+    }
+    .v97-tf-opt:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .v97-tf-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      opacity: 0.85;
+      white-space: nowrap;
+    }
+    .v97-lm-row2 .v94-lm-pointer-seg {
+      height: 28px !important;
+      padding: 2px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      box-sizing: border-box;
+    }
+    .v97-lm-row2 .v94-lm-pointer-btn {
+      height: 22px !important;
+      line-height: 22px !important;
+      padding: 0 9px !important;
+      font-size: 11px !important;
+    }
+    .v97-zoom-btn, .v97-lm-row2 .v94-lm-reset-btn {
+      height: 28px !important;
+      min-height: 28px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box;
+      margin: 0 !important;
+      border-radius: 999px;
+      border: 1px solid var(--v86-border, rgba(15,23,42,0.12));
+      background: var(--v86-surface-2, rgba(15,23,42,0.04));
+      color: var(--v86-text, #0f172a);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 9px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .v97-zoom-btn {
+      width: 28px !important;
+      padding: 0 !important;
+      font-size: 14px;
+    }
+    html.dark .v97-zoom-btn, html.dark .v97-lm-row2 .v94-lm-reset-btn {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.14);
+      color: #f1f5f9;
+    }
 </style>
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
@@ -29786,26 +29894,36 @@ ${JSON.stringify(compactPayload)}`;
       }
 
       let _mfDrawerCloseTimer = null;
+      let _mfDrawerOpenRaf = 0;
       function openDesktopMenu() {
         const { btn, drawer, backdrop } = getDesktopDrawerEls();
         if (!drawer || !backdrop) return;
         if (_mfDrawerCloseTimer) { clearTimeout(_mfDrawerCloseTimer); _mfDrawerCloseTimer = null; }
+        if (_mfDrawerOpenRaf) { cancelAnimationFrame(_mfDrawerOpenRaf); _mfDrawerOpenRaf = 0; }
         syncDesktopDrawerActive();
-        drawer.classList.remove('is-swiping', 'is-closing');
-        backdrop.classList.remove('is-closing');
+        drawer.classList.remove('is-swiping', 'is-closing', 'open');
+        backdrop.classList.remove('is-closing', 'open');
         drawer.style.transform = '';
         backdrop.style.opacity = '';
-        backdrop.classList.add('open');
-        drawer.classList.add('open');
+        // Force resting offscreen frame paint before adding .open (fixes iOS Safari transition skip)
+        void drawer.offsetWidth;
         backdrop.setAttribute('aria-hidden', 'false');
         drawer.setAttribute('aria-hidden', 'false');
         if (btn) btn.setAttribute('aria-expanded', 'true');
+        _mfDrawerOpenRaf = requestAnimationFrame(() => {
+          _mfDrawerOpenRaf = requestAnimationFrame(() => {
+            _mfDrawerOpenRaf = 0;
+            backdrop.classList.add('open');
+            drawer.classList.add('open');
+          });
+        });
         if (typeof syncBodyScrollLock === 'function') syncBodyScrollLock();
       }
 
       function closeDesktopMenu() {
         const { btn, drawer, backdrop } = getDesktopDrawerEls();
         if (!drawer || !backdrop) return;
+        if (_mfDrawerOpenRaf) { cancelAnimationFrame(_mfDrawerOpenRaf); _mfDrawerOpenRaf = 0; }
         drawer.classList.remove('is-swiping');
         drawer.style.transform = '';
         backdrop.style.opacity = '';
@@ -29821,7 +29939,7 @@ ${JSON.stringify(compactPayload)}`;
           _mfDrawerCloseTimer = null;
           drawer.classList.remove('is-closing');
           backdrop.classList.remove('is-closing');
-        }, 520);
+        }, 480);
         if (typeof syncBodyScrollLock === 'function') syncBodyScrollLock();
       }
 
@@ -30201,19 +30319,7 @@ ${JSON.stringify(compactPayload)}`;
               <svg class="mf-drawer-chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
             </span>
           </button>
-          <button type="button" data-v86-action="liqmap" class="desktop-drawer-item">
-            <span class="flex items-center gap-2.5 min-w-0">
-              <span class="mf-drawer-ico-circle is-danger"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 16v-4m4 4V8m4 8v-6m4 6V5"/></svg></span>
-              <span class="min-w-0">
-                <span class="block mf-drawer-row-title truncate">هیت‌مپ لیکوییدیشن</span>
-                <span class="block mf-drawer-row-sub truncate">مناطق نقدینگی لانگ و شورت</span>
-              </span>
-            </span>
-            <span class="flex items-center gap-1.5 shrink-0">
-              <span class="mf-v86-drawer-tag" dir="ltr">BTC/ETH</span>
-              <svg class="mf-drawer-chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-            </span>
-          </button>
+          
         </div>
       </div>
 
@@ -37252,6 +37358,9 @@ ${JSON.stringify(compactPayload)}`;
       measureEndX: null,
       measureEndY: null,
       selectedLevelPrice: null,
+      zoomX: 1,
+      zoomY: 1,
+      timeframe: '24h',
       lockedMinP: null,
       lockedMaxP: null,
       _drawRaf: 0
@@ -37381,12 +37490,20 @@ ${JSON.stringify(compactPayload)}`;
       if (ico) ico.classList.add('animate-spin');
       setLmOverlay('در حال دریافت نقشه نقدینگی ' + sym + '...', false);
       try {
-        const url = `${LM_API_BASE}/api/liqmap?symbol=${encodeURIComponent(sym)}&timeframe=24h`;
-        const res = await fetch(url, { cache: 'no-cache' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const tf = lmState.timeframe || '24h';
+        const url = `${LM_API_BASE}/api/liqmap?symbol=${encodeURIComponent(sym)}&timeframe=${encodeURIComponent(tf)}`;
+        const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        const tId = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (_) {} }, 12000) : 0;
+        let res;
+        try {
+          res = await fetch(url, { cache: 'no-cache', signal: ctrl ? ctrl.signal : undefined });
+        } finally {
+          if (tId) clearTimeout(tId);
+        }
+        if (!res.ok) throw new Error('خطای سرور (HTTP ' + res.status + ')');
         const json = await res.json();
         if (!json || json.ok === false || (!Array.isArray(json.levels) && !json.heatmap)) {
-          throw new Error('داده نامعتبر از سرور');
+          throw new Error('داده نقشه نقدینگی برای این جفت‌ارز در دسترس نیست');
         }
         if (!Array.isArray(json.priceSeries) || json.priceSeries.length < 2) {
           const klines = await fetchBinanceKlines(sym);
@@ -37432,7 +37549,7 @@ ${JSON.stringify(compactPayload)}`;
       if (canvas) canvas.setAttribute('data-pointer-mode', lmState.pointerMode);
       const resetBtn = document.getElementById('v94LmResetViewBtn');
       if (resetBtn) {
-        const dirty = Math.abs(lmState.panX) > 2 || Math.abs(lmState.panY) > 2 || lmState.measureStartX !== null;
+        const dirty = Math.abs(lmState.panX) > 2 || Math.abs(lmState.panY) > 2 || lmState.zoomX > 1.01 || lmState.zoomY > 1.01 || lmState.measureStartX !== null;
         resetBtn.classList.toggle('hidden', !dirty);
       }
     }
@@ -37696,7 +37813,7 @@ ${JSON.stringify(compactPayload)}`;
         box.innerHTML = '';
         return;
       }
-      if (st) st.textContent = d.stale ? 'داده قبلی' : (d.cached ? 'کش تازه' : 'زنده');
+      if (st) st.textContent = '';
       if (upd) upd.textContent = d.updatedAt ? new Date(d.updatedAt).toLocaleTimeString('fa-IR', {hour:'2-digit',minute:'2-digit'}) : '';
       const s = d.summary || {};
       const real = s.realLiquidations24h || (d.realLiquidations && d.realLiquidations.last24hTotals) || {};
@@ -37800,13 +37917,19 @@ ${JSON.stringify(compactPayload)}`;
         lmState.lockedMaxP = baseMaxP;
       }
       const baseRangeP = Math.max(1e-9, baseMaxP - baseMinP);
-      // Apply vertical pan ONLY when user explicitly drags vertically (panY !== 0)
-      const priceShift = (Math.abs(lmState.panY) > 1 ? (lmState.panY / Math.max(1, plotH)) * baseRangeP : 0);
-      minP = Math.max(0, baseMinP + priceShift);
-      maxP = Math.max(minP + baseRangeP * 0.1, baseMaxP + priceShift);
+      const zoomX = Math.max(1, Math.min(4, Number(lmState.zoomX) || 1));
+      const zoomY = Math.max(1, Math.min(4, Number(lmState.zoomY) || 1));
+      const scaledW = plotW * zoomX;
+      const visRangeP = baseRangeP / zoomY;
+      const midBaseP = (baseMinP + baseMaxP) * 0.5;
+      // Live vertical pan (full pan when zoomed in, gentle responsive rubber-band at 1.0x)
+      const priceShift = (lmState.panY / Math.max(1, plotH)) * visRangeP;
+      minP = Math.max(0, midBaseP - visRangeP * 0.5 + priceShift);
+      maxP = Math.max(minP + baseRangeP * 0.05, midBaseP + visRangeP * 0.5 + priceShift);
       const rangeP = maxP - minP;
       const yOf = (price) => padT + (1 - (price - minP) / rangeP) * plotH;
-      const xPan = lmState.panX;
+      const xPan = Number(lmState.panX) || 0;
+      const xOfFrac = (frac) => padL + frac * scaledW + xPan;
       const thr = lmState.threshold / 100;
 
       // Clip plotting area cleanly so panned cells/candles never bleed over axes
@@ -37827,174 +37950,143 @@ ${JSON.stringify(compactPayload)}`;
         ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
       }
 
-      // Draw Liquidation Map according to selected Lens (solid jagged time-stepped 2D cells when available)
+      // Draw TRUE CoinGlass Horizontal Liquidation Ribbons (NEVER coarse vertical barcode columns!)
+      // Uses high-resolution d.levels (120 real price levels) pinned strictly to Y=price, width >> height!
       if (lmState.liqMap) {
+        const minCut = thr > 0 ? thr : 0.03;
+        const maxCut = (Number(lmState.thresholdMax ?? 100)) / 100;
         const maxLvlUsd = Math.max(1, ...levels.map(l => Number(l.totalUsd) || 0));
+
+        // Optional per-band temporal profile from coarse heatmap.cells ONLY to modulate horizontal ribbon left-edge build-up
+        const bandProfiles = [];
         const rawCells = (d.heatmap && Array.isArray(d.heatmap.cells)) ? d.heatmap.cells : [];
-        if (rawCells.length > 0) {
-          const bands = Array.isArray(d.heatmap.bandPrices) ? d.heatmap.bandPrices : [];
-          const cols = Math.max(1, (d.heatmap.xLabels && d.heatmap.xLabels.length) || 48);
-          let maxAbsVal = 0;
-          let bandStep = 0;
-          if (bands.length >= 2) {
-            const sortedB = bands.map(Number).filter(Number.isFinite).sort((a, b) => a - b);
-            if (sortedB.length >= 2) {
-              const diffs = [];
-              for (let k = 1; k < sortedB.length; k++) {
-                const df = sortedB[k] - sortedB[k - 1];
-                if (df > 0) diffs.push(df);
-              }
-              if (diffs.length) {
-                diffs.sort((a, b) => a - b);
-                bandStep = diffs[Math.floor(diffs.length / 2)];
-              }
-            }
-          }
-          const parsedCells = [];
+        const hBands = (d.heatmap && Array.isArray(d.heatmap.bandPrices)) ? d.heatmap.bandPrices.map(Number).filter(Number.isFinite) : [];
+        const hCols = Math.max(1, (d.heatmap && Array.isArray(d.heatmap.xLabels) && d.heatmap.xLabels.length) || 48);
+        if (rawCells.length && hBands.length) {
+          for (let b = 0; b < hBands.length; b++) bandProfiles.push(new Array(hCols).fill(0));
           for (let i = 0; i < rawCells.length; i++) {
             const c = rawCells[i];
-            if (!c) continue;
-            const xi = Array.isArray(c) ? Number(c[0]) : Number(c.x ?? c.col ?? c.t ?? 0);
-            let bp = NaN;
-            if (Array.isArray(c)) {
-              const yRaw = Number(c[1]);
-              if (Number.isInteger(yRaw) && yRaw >= 0 && yRaw < bands.length && Number.isFinite(Number(bands[yRaw]))) {
-                bp = Number(bands[yRaw]);
-              } else {
-                bp = yRaw;
-              }
-            } else {
-              const yIdx = c.y ?? c.row;
-              bp = Number(c.price ?? c.p ?? (yIdx !== undefined ? bands[yIdx] : NaN));
+            if (!Array.isArray(c)) continue;
+            const xi = Math.max(0, Math.min(hCols - 1, Math.floor(Number(c[0]) || 0)));
+            const yi = Math.floor(Number(c[1]) || 0);
+            if (yi >= 0 && yi < bandProfiles.length) {
+              bandProfiles[yi][xi] = Math.max(bandProfiles[yi][xi], Math.abs(Number(c[2]) || 0));
             }
-            const rawV = Array.isArray(c) ? Number(c[2]) : Number(c.intensity ?? c.v ?? c.value ?? c.usd ?? 0);
-            const absV = Math.abs(rawV);
-            if (!Number.isFinite(xi) || !Number.isFinite(bp) || !Number.isFinite(absV) || absV <= 0) continue;
-            if (absV > maxAbsVal) maxAbsVal = absV;
-            const side = rawV < 0 ? 'long' : (rawV > 0 ? 'short' : (bp >= curPrice ? 'short' : 'long'));
-            parsedCells.push({ xi, bp, absV, side });
           }
-          const normDiv = Math.max(maxAbsVal, 1e-9);
-          const cw = plotW / cols;
-          const stepPx = bandStep > 0 ? Math.abs(yOf(curPrice) - yOf(curPrice + bandStep)) : (plotH / Math.max(12, bands.length || 18));
-          const ch = Math.max(4, Math.min(34, stepPx));
-          const minCut = thr > 0 ? thr : 0.03;
-          const maxCut = (Number(lmState.thresholdMax ?? 100)) / 100;
-
-          // Compute active column span to eliminate leading empty gaps when cells start after col 0
-          let minCellX = Infinity, maxCellX = -Infinity;
-          for (let i = 0; i < parsedCells.length; i++) {
-            const cx = parsedCells[i].xi;
-            if (cx < minCellX) minCellX = cx;
-            if (cx > maxCellX) maxCellX = cx;
+        }
+        const findBandProfile = (price) => {
+          if (!bandProfiles.length) return null;
+          let bestIdx = 0, bestD = Infinity;
+          for (let b = 0; b < hBands.length; b++) {
+            const df = Math.abs(hBands[b] - price);
+            if (df < bestD) { bestD = df; bestIdx = b; }
           }
-          const hasTrimSpan = Number.isFinite(minCellX) && Number.isFinite(maxCellX) && maxCellX > minCellX;
-          const activeCols = hasTrimSpan ? (maxCellX - minCellX + 1) : cols;
-          const cellColStart = hasTrimSpan ? minCellX : 0;
-          const cwTrim = plotW / Math.max(1, activeCols);
+          return bandProfiles[bestIdx];
+        };
 
-          if (lmState.lens === 'Heat' || lmState.lens === 'Blocks') {
-            const isHeat = lmState.lens === 'Heat';
-            const overlap = isHeat ? 0.85 : 0.0;
-            const gap = isHeat ? 0 : 0.75;
-            parsedCells.forEach(cell => {
-              const inten = Math.max(0, Math.min(1, cell.absV / normDiv));
-              if (inten < minCut || inten > maxCut || cell.bp + bandStep * 0.5 < minP || cell.bp - bandStep * 0.5 > maxP) return;
-              const yTop = yOf(cell.bp) - ch / 2;
-              const drawY = Math.max(padT, yTop);
-              const drawH = Math.min(padT + plotH, yTop + ch) - drawY;
-              if (drawH <= 0.5) return;
-              const _ap = (typeof _lmAnimProgress === 'number') ? _lmAnimProgress : 1;
-              if ((cell.xi - cellColStart) / Math.max(1, activeCols - 1) > Math.min(1, _ap * 1.15)) return;
-              // Clean horizontal ribbon opacity: light bins stay airy on white, high bins glow deep
-              const alpha = isLight()
-                ? Math.min(0.96, (0.28 + Math.pow(inten, 0.8) * 0.68) * Math.min(1, _ap * 1.25))
-                : Math.min(0.96, (0.36 + Math.pow(inten, 0.8) * 0.60) * Math.min(1, _ap * 1.25));
-              ctx.fillStyle = getLmColor(inten, cell.side, alpha);
-              const snappedX = Math.floor(padL + (cell.xi - cellColStart) * cwTrim + xPan);
-              const snappedY = Math.floor(drawY);
-              const drawW = Math.ceil(cwTrim - gap + overlap);
-              const drawHFill = Math.ceil(drawH - gap * 0.5 + (isHeat ? 0.5 : 0));
-              if (snappedX + drawW >= padL && snappedX <= padL + plotW) {
-                ctx.fillRect(snappedX, snappedY, Math.max(2, drawW), Math.max(2, drawHFill));
-              }
-            });
-          } else {
-            // Aggregate per price band for Bands / Walls / Levels lenses
-            const bandAgg = new Map();
-            parsedCells.forEach(cell => {
-              if (cell.bp + bandStep * 0.5 < minP || cell.bp - bandStep * 0.5 > maxP) return;
-              const key = cell.bp.toFixed(6);
-              const prev = bandAgg.get(key) || { bp: cell.bp, maxAbs: 0, sumAbs: 0, count: 0, side: cell.side };
-              if (cell.absV > prev.maxAbs) { prev.maxAbs = cell.absV; prev.side = cell.side; }
-              prev.sumAbs += cell.absV;
-              prev.count += 1;
-              bandAgg.set(key, prev);
-            });
-            bandAgg.forEach(b => {
-              const inten = Math.max(0, Math.min(1, (lmState.lens === 'Bands' ? (b.sumAbs / Math.max(1, b.count)) : b.maxAbs) / normDiv));
-              if (inten < minCut) return;
-              const y = yOf(b.bp);
-              if (lmState.lens === 'Bands') {
-                const yTop = Math.max(padT, y - ch * 0.48);
-                const drawH = Math.min(padT + plotH, y + ch * 0.48) - yTop;
-                if (drawH <= 0.5) return;
-                ctx.fillStyle = getLmColor(inten, b.side, Math.min(0.92, 0.30 + inten * 0.62));
-                ctx.fillRect(padL, yTop, plotW, drawH);
-              } else if (lmState.lens === 'Walls') {
-                const wallW = Math.max(14, plotW * Math.min(1, inten * 0.94));
-                const yTop = Math.max(padT, y - ch * 0.42);
-                const drawH = Math.min(padT + plotH, y + ch * 0.42) - yTop;
-                if (drawH <= 0.5) return;
-                ctx.fillStyle = getLmColor(inten, b.side, Math.min(0.95, 0.42 + inten * 0.54));
-                ctx.fillRect(padL + plotW - wallW, yTop, wallW, drawH);
-              } else if (lmState.lens === 'Levels') {
-                ctx.strokeStyle = getLmColor(inten, b.side, Math.min(0.98, 0.48 + inten * 0.50));
-                ctx.lineWidth = Math.max(1.8, 1.5 + inten * 3.0);
-                ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
-              }
-            });
-          }
-        } else {
-          levels.forEach(l => {
-            const price = Number(l.price);
-            const usd = Number(l.totalUsd) || 0;
-            const inten = Number.isFinite(Number(l.intensity)) ? Number(l.intensity) : (usd / maxLvlUsd);
-            if (!Number.isFinite(inten) || inten <= Math.max(thr, 0.08)) return;
-            const side = l.side || (price >= curPrice ? 'short' : 'long');
-            const y = yOf(price);
-            const barH = Math.max(2.5, Math.min(18, (plotH / Math.max(12, levels.length)) * 0.86));
-
-            if (lmState.lens === 'Heat') {
-              const grad = ctx.createLinearGradient(padL, 0, padL + plotW, 0);
-              const col = getLmColor(inten, side, 0.22 + inten * 0.68);
-              grad.addColorStop(0, getLmColor(inten, side, 0.05 + inten * 0.20));
-              grad.addColorStop(0.65, col);
-              grad.addColorStop(1, col);
-              ctx.fillStyle = grad;
-              ctx.fillRect(padL, y - barH / 2, plotW, barH);
-            } else if (lmState.lens === 'Bands') {
-              ctx.fillStyle = getLmColor(inten, side, 0.24 + inten * 0.56);
-              ctx.fillRect(padL, y - barH * 0.6, plotW, barH * 1.2);
-            } else if (lmState.lens === 'Blocks') {
-              const segs = 18;
-              const sw = plotW / segs;
-              for (let s = 0; s < segs; s++) {
-                const wave = 0.6 + 0.4 * Math.sin(s * 0.9 + price * 0.01);
-                ctx.fillStyle = getLmColor(inten * wave, side, 0.22 + inten * 0.62 * wave);
-                ctx.fillRect(padL + s * sw + 1, y - barH / 2, sw - 2, barH);
-              }
-            } else if (lmState.lens === 'Walls') {
-              const wallW = Math.max(12, plotW * Math.min(1, inten * 0.92));
-              ctx.fillStyle = getLmColor(inten, side, 0.35 + inten * 0.60);
-              ctx.fillRect(padL + plotW - wallW, y - barH / 2, wallW, barH);
-            } else if (lmState.lens === 'Levels') {
-              ctx.strokeStyle = getLmColor(inten, side, 0.45 + inten * 0.55);
-              ctx.lineWidth = 1.2 + inten * 2.2;
-              ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
-            }
+        // Filter & collect visible levels inside [minP, maxP] and [minCut, maxCut]
+        const visLevels = [];
+        for (let i = 0; i < levels.length; i++) {
+          const l = levels[i];
+          const price = Number(l.price);
+          if (!Number.isFinite(price) || price <= 0 || price < minP || price > maxP) continue;
+          const usd = Number(l.totalUsd) || 0;
+          const inten = Number.isFinite(Number(l.intensity)) ? Number(l.intensity) : (usd / maxLvlUsd);
+          if (!Number.isFinite(inten) || inten <= 0 || inten < minCut || inten > maxCut) continue;
+          visLevels.push({
+            price,
+            usd,
+            inten: Math.max(0, Math.min(1, inten)),
+            side: l.side || (price >= curPrice ? 'short' : 'long'),
+            idx: i
           });
         }
+
+        // Crisp CoinGlass horizontal ribbon thickness: strictly 2.5px..5.5px tall (width >> height!)
+        const ribbonH = Math.max(2.5, Math.min(5.5, plotH / Math.max(52, visLevels.length || 60)));
+        const _ap = (typeof _lmAnimProgress === 'number') ? _lmAnimProgress : 1;
+
+        visLevels.forEach(lv => {
+          const yCenter = yOf(lv.price);
+          const drawY = Math.round((yCenter - ribbonH / 2) * 2) / 2;
+          if (drawY + ribbonH < padT || drawY > padT + plotH) return;
+          const side = lv.side;
+          const inten = lv.inten;
+
+          // Deterministic organic horizontal left-edge stagger (stronger clusters reach further left)
+          const hash = Math.abs(Math.sin(lv.price * 0.0173 + lv.idx * 2.13));
+          const baseStartFrac = Math.max(0.03, Math.min(0.84, 0.06 + (1 - Math.pow(inten, 0.62)) * 0.56 + (hash - 0.5) * 0.24));
+          const alpha = isLight()
+            ? Math.min(0.95, (0.38 + Math.pow(inten, 0.72) * 0.57) * Math.min(1, _ap * 1.25))
+            : Math.min(0.95, (0.42 + Math.pow(inten, 0.72) * 0.53) * Math.min(1, _ap * 1.25));
+
+          if (lmState.lens === 'Levels') {
+            ctx.strokeStyle = getLmColor(inten, side, alpha);
+            ctx.lineWidth = Math.max(1.4, 1.0 + inten * 2.0);
+            ctx.beginPath();
+            ctx.moveTo(xOfFrac(0), yCenter);
+            ctx.lineTo(xOfFrac(1), yCenter);
+            ctx.stroke();
+          } else if (lmState.lens === 'Walls') {
+            const wallFrac = Math.max(0.08, Math.min(0.95, inten * 0.92));
+            const x1 = xOfFrac(1 - wallFrac);
+            const x2 = xOfFrac(1);
+            ctx.fillStyle = getLmColor(inten, side, alpha);
+            ctx.fillRect(x1, drawY, Math.max(4, x2 - x1), ribbonH);
+          } else if (lmState.lens === 'Bands') {
+            const x1 = xOfFrac(0);
+            const x2 = xOfFrac(1);
+            ctx.fillStyle = getLmColor(inten, side, Math.min(0.9, alpha * 0.85));
+            ctx.fillRect(x1, drawY, Math.max(4, x2 - x1), Math.max(ribbonH, 4.5));
+          } else if (lmState.lens === 'Blocks') {
+            // Horizontal segmented blocks (each block width >> height)
+            const segs = 8;
+            const spanFrac = Math.max(0.18, 1 - baseStartFrac);
+            const segFrac = spanFrac / segs;
+            for (let s = 0; s < segs; s++) {
+              const f0 = baseStartFrac + s * segFrac;
+              const f1 = f0 + segFrac * 0.86;
+              const wave = 0.58 + 0.42 * (s / Math.max(1, segs - 1));
+              const sx = xOfFrac(f0);
+              const sw = Math.max(4, xOfFrac(f1) - sx);
+              ctx.fillStyle = getLmColor(Math.min(1, inten * wave), side, alpha * wave);
+              ctx.fillRect(sx, drawY, sw, ribbonH);
+            }
+          } else {
+            // DEFAULT 'Heat' — Authentic CoinGlass Horizontal Multi-Stop Liquidation Ribbons!
+            // Faint base ribbon stretching from startFrac → right edge, building intensity across 3 horizontal tiers
+            const prof = findBandProfile(lv.price);
+            const profMax = prof ? Math.max(1e-9, ...prof) : 1;
+            const segCount = prof ? 4 : 3;
+            const spanFrac = Math.max(0.16, 1 - baseStartFrac) * Math.min(1, _ap * 1.15);
+            const xStart = xOfFrac(baseStartFrac);
+            const xEnd = xOfFrac(baseStartFrac + spanFrac);
+            const totalW = xEnd - xStart;
+            if (totalW > 2) {
+              // Layer 1: pale continuous base ribbon
+              const lowInten = Math.max(0.08, inten * 0.45);
+              ctx.fillStyle = getLmColor(lowInten, side, Math.min(0.85, alpha * 0.65));
+              ctx.fillRect(xStart, drawY, totalW, ribbonH);
+              // Layer 2 & 3: brighter horizontal build-up segments toward the right
+              for (let s = 0; s < segCount; s++) {
+                const segStartF = baseStartFrac + (spanFrac * s) / segCount;
+                const segEndF = baseStartFrac + (spanFrac * (s + 1)) / segCount;
+                let mult = 0.55 + (s / segCount) * 0.50;
+                if (prof && prof.length) {
+                  const pIdx = Math.min(prof.length - 1, Math.floor(((segStartF + segEndF) * 0.5) * prof.length));
+                  const pNorm = prof[pIdx] / profMax;
+                  mult = 0.45 + 0.60 * Math.max(pNorm, s / segCount);
+                }
+                const sInten = Math.max(0, Math.min(1, inten * mult));
+                if (sInten < minCut) continue;
+                const sx = xOfFrac(segStartF);
+                const sw = Math.max(3, xOfFrac(segEndF) - sx);
+                ctx.fillStyle = getLmColor(sInten, side, alpha);
+                ctx.fillRect(sx, drawY, sw, ribbonH);
+              }
+            }
+          }
+        });
       }
 
       // Key levels dashed highlight
@@ -38021,7 +38113,7 @@ ${JSON.stringify(compactPayload)}`;
         return Number.isFinite(p) && p > 0;
       });
       if (lmState.priceMode !== 'Hidden' && validSeries.length >= 2) {
-        const xStep = plotW / Math.max(1, validSeries.length - 1);
+        const xStep = scaledW / Math.max(1, validSeries.length - 1);
         if (lmState.priceMode === 'Candles') {
           const cw = Math.max(2.5, Math.min(9, xStep * 0.66));
           validSeries.forEach((pt, idx) => {
@@ -38092,7 +38184,8 @@ ${JSON.stringify(compactPayload)}`;
         ctx.textBaseline = 'top';
         const step = Math.max(1, Math.floor(xl.length / 5));
         for (let i = 0; i < xl.length; i += step) {
-          const rawX = padL + (i / (xl.length - 1)) * plotW;
+          const rawX = padL + (i / (xl.length - 1)) * scaledW + xPan;
+          if (rawX < padL - 6 || rawX > padL + plotW + 6) continue;
           const x = Math.max(padL + 16, Math.min(padL + plotW - 16, rawX));
           ctx.fillText(String(xl[i]), x, padT + plotH + 8);
         }
@@ -38356,12 +38449,104 @@ ${JSON.stringify(compactPayload)}`;
         renderLmKeyLevelsStrip();
         drawLiqMap();
       });
-      right.appendChild(resetViewBtn);
-      right.appendChild(ptrSeg);
-      if (refBtn) right.appendChild(refBtn);
-      if (setBtn) right.appendChild(setBtn);
-      toolbar.appendChild(left);
-      toolbar.appendChild(right);
+      // Build honest interactive Timeframe Dropdown (24h live, others clearly marked premium-only)
+      const tfWrap = document.createElement('div');
+      tfWrap.className = 'v97-tf-wrap';
+      tfWrap.setAttribute('dir', 'ltr');
+      const tfBtn = document.createElement('button');
+      tfBtn.type = 'button';
+      tfBtn.id = 'v97LmTfBtn';
+      tfBtn.className = 'v97-tf-btn';
+      tfBtn.setAttribute('aria-expanded', 'false');
+      tfBtn.setAttribute('aria-label', 'انتخاب تایم‌فریم نقشه نقدینگی');
+      tfBtn.innerHTML = '<span>24 hour</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>';
+      const tfPop = document.createElement('div');
+      tfPop.id = 'v97LmTfPopover';
+      tfPop.className = 'v97-tf-popover';
+      tfPop.innerHTML = `
+        <button type="button" class="v97-tf-opt is-active" data-tf="24h"><span>24 hour</span><span class="v97-tf-badge">زنده · رایگان</span></button>
+        <button type="button" class="v97-tf-opt" disabled><span>12 hour</span><span class="v97-tf-badge">فید پرمیوم</span></button>
+        <button type="button" class="v97-tf-opt" disabled><span>48 hour</span><span class="v97-tf-badge">فید پرمیوم</span></button>
+        <button type="button" class="v97-tf-opt" disabled><span>7 day</span><span class="v97-tf-badge">فید پرمیوم</span></button>
+      `;
+      tfBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = tfPop.classList.toggle('is-open');
+        tfBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('click', (e) => {
+        if (!tfWrap.contains(e.target)) {
+          tfPop.classList.remove('is-open');
+          tfBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      tfPop.querySelectorAll('[data-tf]').forEach(opt => opt.addEventListener('click', () => {
+        lmState.timeframe = opt.getAttribute('data-tf') || '24h';
+        tfPop.classList.remove('is-open');
+        tfBtn.setAttribute('aria-expanded', 'false');
+        fetchLiqMap(true);
+      }));
+      tfWrap.appendChild(tfBtn);
+      tfWrap.appendChild(tfPop);
+
+      // Remove stray old green tag pill from `left`
+      left.querySelectorAll('.mf-v86-drawer-tag').forEach(el => el.remove());
+
+      // Compact [-] / [+] zoom controls
+      const zoomOutBtn = document.createElement('button');
+      zoomOutBtn.type = 'button';
+      zoomOutBtn.id = 'v97LmZoomOut';
+      zoomOutBtn.className = 'v97-zoom-btn';
+      zoomOutBtn.setAttribute('aria-label', 'کوچک‌نمایی نمودار');
+      zoomOutBtn.textContent = '−';
+      zoomOutBtn.addEventListener('click', () => window.__v97LmZoom && window.__v97LmZoom(0.8));
+
+      const zoomInBtn = document.createElement('button');
+      zoomInBtn.type = 'button';
+      zoomInBtn.id = 'v97LmZoomIn';
+      zoomInBtn.className = 'v97-zoom-btn';
+      zoomInBtn.setAttribute('aria-label', 'بزرگ‌نمایی نمودار');
+      zoomInBtn.textContent = '+';
+      zoomInBtn.addEventListener('click', () => window.__v97LmZoom && window.__v97LmZoom(1.25));
+
+      resetViewBtn.addEventListener('click', () => {
+        lmState.zoomX = 1; lmState.zoomY = 1;
+      });
+
+      // Row 1: [BTC ▾] [24 hour ▾]  |  [↻] [⚙️]
+      const row1 = document.createElement('div');
+      row1.className = 'v97-lm-row1';
+      row1.setAttribute('dir', 'ltr');
+      const r1Left = document.createElement('div');
+      r1Left.className = 'v97-lm-group';
+      const symWrapV97 = left.querySelector('.v91-sym-picker-wrap');
+      if (symWrapV97) r1Left.appendChild(symWrapV97);
+      r1Left.appendChild(tfWrap);
+      const r1Right = document.createElement('div');
+      r1Right.className = 'v97-lm-group';
+      if (refBtn) r1Right.appendChild(refBtn);
+      if (setBtn) r1Right.appendChild(setBtn);
+      row1.appendChild(r1Left);
+      row1.appendChild(r1Right);
+
+      // Row 2: [Pan | Measure]  |  [−] [+] [Reset]  |  • زنده / کش تازه
+      const row2 = document.createElement('div');
+      row2.className = 'v97-lm-row2';
+      row2.setAttribute('dir', 'ltr');
+      const r2Left = document.createElement('div');
+      r2Left.className = 'v97-lm-group';
+      r2Left.appendChild(ptrSeg);
+      r2Left.appendChild(zoomOutBtn);
+      r2Left.appendChild(zoomInBtn);
+      r2Left.appendChild(resetViewBtn);
+      // Remove visible cache/status badge from top toolbar for clean minimal CoinGlass layout
+      const oldStatus = left.querySelector('#v86LmStatusBadge');
+      if (oldStatus) oldStatus.remove();
+      row2.appendChild(r2Left);
+
+      toolbar.className = 'v97-lm-toolbar';
+      toolbar.appendChild(row1);
+      toolbar.appendChild(row2);
       host.innerHTML = '';
       host.appendChild(toolbar);
       host.appendChild(shell);
@@ -38564,13 +38749,25 @@ ${JSON.stringify(compactPayload)}`;
         } else if (lmState.isDragging && lmState.pointerMode === 'Pan') {
           lmState.hoverX = null;
           lmState.hoverY = null;
-          const maxPanX = 0; // Data spans 100% of plot width — clamp strictly to 0 so no empty left/right wall ever opens!
-          lmState.panX = Math.max(-maxPanX, Math.min(maxPanX, lmState.dragStartPanX + (pt.x - lmState.dragStartX)));
-          // Keep Y-axis strictly locked inside safe envelope (max ±10% of plot height)
+          const rect = lmCanvas.getBoundingClientRect();
+          const plotWNow = Math.max(160, (rect.width || 320) - 100);
+          const plotHNow = Math.max(180, (rect.height || 340) - 44);
+          const zX = Math.max(1, Math.min(4, Number(lmState.zoomX) || 1));
+          const zY = Math.max(1, Math.min(4, Number(lmState.zoomY) || 1));
+          const dx = pt.x - lmState.dragStartX;
           const dy = pt.y - lmState.dragStartY;
-          if (Math.abs(dy) > 18) {
-            const maxPanY = 24;
-            lmState.panY = Math.max(-maxPanY, Math.min(maxPanY, lmState.dragStartPanY + dy * 0.25));
+          if (zX > 1.01) {
+            const maxPanX = plotWNow * (zX - 1);
+            lmState.panX = Math.max(-maxPanX, Math.min(0, lmState.dragStartPanX + dx));
+          } else {
+            // Live damped rubber-band drag at 1.0x so chart ALWAYS feels alive and responsive
+            lmState.panX = Math.max(-42, Math.min(42, lmState.dragStartPanX + dx * 0.45));
+          }
+          if (zY > 1.01) {
+            const maxPanY = plotHNow * (zY - 1) * 0.5;
+            lmState.panY = Math.max(-maxPanY, Math.min(maxPanY, lmState.dragStartPanY + dy));
+          } else {
+            lmState.panY = Math.max(-48, Math.min(48, lmState.dragStartPanY + dy * 0.55));
           }
           syncLmPointerUi();
         } else {
@@ -38593,7 +38790,54 @@ ${JSON.stringify(compactPayload)}`;
         endPointer();
         drawLiqMap();
       });
+      const applyLmZoom = (factor) => {
+        const nextX = Math.max(1, Math.min(4, (Number(lmState.zoomX) || 1) * factor));
+        const nextY = Math.max(1, Math.min(4, (Number(lmState.zoomY) || 1) * factor));
+        const rect = lmCanvas.getBoundingClientRect();
+        const plotWNow = Math.max(160, (rect.width || 320) - 100);
+        const plotHNow = Math.max(180, (rect.height || 340) - 44);
+        lmState.zoomX = nextX;
+        lmState.zoomY = nextY;
+        if (nextX <= 1.01) lmState.panX = 0;
+        else lmState.panX = Math.max(-plotWNow * (nextX - 1), Math.min(0, lmState.panX));
+        if (nextY <= 1.01) lmState.panY = 0;
+        else {
+          const maxY = plotHNow * (nextY - 1) * 0.5;
+          lmState.panY = Math.max(-maxY, Math.min(maxY, lmState.panY));
+        }
+        syncLmPointerUi();
+        scheduleLmDraw();
+      };
+      window.__v97LmZoom = applyLmZoom;
+      lmCanvas.addEventListener('wheel', (ev) => {
+        ev.preventDefault();
+        applyLmZoom(ev.deltaY < 0 ? 1.15 : 0.87);
+      }, { passive: false });
+      const activeTouches = new Map();
+      let lastPinchDist = 0;
+      lmCanvas.addEventListener('touchstart', (ev) => {
+        if (ev.touches.length === 2) {
+          const dx = ev.touches[0].clientX - ev.touches[1].clientX;
+          const dy = ev.touches[0].clientY - ev.touches[1].clientY;
+          lastPinchDist = Math.hypot(dx, dy);
+          lmState.isDragging = false;
+        }
+      }, { passive: true });
+      lmCanvas.addEventListener('touchmove', (ev) => {
+        if (ev.touches.length === 2 && lastPinchDist > 10) {
+          ev.preventDefault();
+          const dx = ev.touches[0].clientX - ev.touches[1].clientX;
+          const dy = ev.touches[0].clientY - ev.touches[1].clientY;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 10) {
+            applyLmZoom(dist / lastPinchDist);
+            lastPinchDist = dist;
+          }
+        }
+      }, { passive: false });
+      lmCanvas.addEventListener('touchend', () => { lastPinchDist = 0; activeTouches.clear(); }, { passive: true });
       lmCanvas.addEventListener('dblclick', () => {
+        lmState.zoomX = 1; lmState.zoomY = 1;
         lmState.panX = 0; lmState.panY = 0;
         lmState.lockedMinP = null; lmState.lockedMaxP = null;
         lmState.measureStartX = lmState.measureStartY = lmState.measureEndX = lmState.measureEndY = null;
