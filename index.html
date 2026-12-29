@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- index_v87_final.html — myFeed Frontend v87 (7-Day Screener Journal «رصد ۷ روزه» w/ Timeframe/Sort Filters & Discovery Detail Box | All v86/v85 Invariants Intact)
-  myFeed Frontend v88 — Fix Hamburger Drawer (DOM Order + Smooth Animation + Theme Match) & #scrDetailSheet Track-in-Terminal + Live Top Hunters (1h/4h/24h/7d)
+  myFeed Frontend v90 — Screener Anti-Fake Search + Dedicated Screener Watchlist (Glass Star) + Interactive Token Price Chart (GMGN/GeckoTerminal) | All v89/v88/v87/v86/v85 Features Intact
      Prev: index_v86_final.html — myFeed Frontend v86 (Unified Desktop+Mobile 4-Group Hamburger Drawer w/ 3 Live Trade Calculators | Illustrated Visual Glossary w/ Lazy ./glossary.json & 15 Theme-Adaptive SVGs | Zero-API Squarified Crypto Market Heatmap (Treemap) | CoinGlass Magma-Style Liquidation Heatmap (LiqMap) w/ 5 Lenses, 9 Palettes & Settings Drawer | All v85/v84/v83/v82 Invariants Intact)
      Prev: index_v85_final.html — myFeed Frontend v85 (Desktop Vertically Centered #whDetailSheet/#scrDetailSheet/.wl-chart-sheet Modals | #whDetailSheet Clean Volume Share Copy | Upgraded Balanced 48h Whale Sentiment Glass Banner w/ Ratio Bar & 4-Card Net Flow | Roomier Premium Whale Alert Capsules w/ Larger Crisp Logos/Type/Hover Glass | Whiter Cooler Frosted Glass Token Terminal Capsules | All v84/v83/v82 Invariants Intact)
      Prev: index_v84_final.html — myFeed Frontend v84 (myFeed Screener Header Cleanup + Real Logos w/ Chain Mini-Badge + LTR Monogram Fix + Minimal Diamond Gem Icon + Theme-Matched Pills + 6 Legacy #0284c7 Cleanup + #whDetailSheet 100% In-App & Volume Share + 4-Trigger Notification Center)
@@ -377,7 +377,256 @@
     html[data-theme="light"] .tab-btn[data-tab="crypto"].is-tab-active .mf-news-icon { color: #334155; }
     html[data-theme="dark"] .tab-btn[data-tab="crypto"] .mf-news-icon { color: rgba(245, 245, 247, 0.72); }
     html[data-theme="dark"] .tab-btn[data-tab="crypto"].is-tab-active .mf-news-icon { color: #F5F5F7; }
-</style>
+
+    /* === v90: Screener Search, Dedicated Screener Watchlist & Token Chart === */
+    .mf-scr-hdr-btn {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #e2e8f0;
+    }
+    html[data-theme="light"] .mf-scr-hdr-btn {
+      color: #0f172a;
+    }
+    .mf-scr-hdr-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+    .mf-scr-hdr-btn.has-items {
+      color: #4BB892;
+    }
+    html[data-theme="light"] .mf-scr-hdr-btn.has-items {
+      color: #0E9266;
+    }
+    .mf-scr-wl-badge {
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 3.5px;
+      border-radius: 9999px;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 15px;
+      text-align: center;
+      background: #4BB892;
+      color: #091310;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+    }
+    html[data-theme="light"] .mf-scr-wl-badge {
+      background: #0E9266;
+      color: #ffffff;
+    }
+    .mf-scr-wl-badge.hidden {
+      display: none !important;
+    }
+    .mf-scr-star-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(226, 232, 240, 0.65);
+      cursor: pointer;
+      transition: transform 0.14s ease, color 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    html[data-theme="light"] .mf-scr-star-btn {
+      border-color: rgba(15, 23, 42, 0.12);
+      background: rgba(15, 23, 42, 0.04);
+      color: rgba(15, 23, 42, 0.45);
+    }
+    .mf-scr-star-btn:active {
+      transform: scale(0.9);
+    }
+    .mf-scr-star-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+    .mf-scr-star-btn.is-starred {
+      color: #4BB892;
+      border-color: rgba(75, 184, 146, 0.42);
+      background: rgba(75, 184, 146, 0.14);
+    }
+    html[data-theme="light"] .mf-scr-star-btn.is-starred {
+      color: #0E9266;
+      border-color: rgba(14, 146, 102, 0.36);
+      background: rgba(14, 146, 102, 0.11);
+    }
+    .mf-scr-sym-trigger {
+      cursor: pointer;
+      text-decoration: none;
+      border-bottom: 1px dashed transparent;
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+    .mf-scr-sym-trigger:hover {
+      color: #4BB892;
+      border-bottom-color: rgba(75, 184, 146, 0.5);
+    }
+    html[data-theme="light"] .mf-scr-sym-trigger:hover {
+      color: #0E9266;
+      border-bottom-color: rgba(14, 146, 102, 0.45);
+    }
+    /* New v90 Modal Sheets */
+    .mf-v90-sheet {
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .mf-v90-sheet-body {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 0 2px 10px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .mf-v90-search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    html[data-theme="light"] .mf-v90-search-box {
+      border-color: rgba(15, 23, 42, 0.12);
+      background: rgba(15, 23, 42, 0.04);
+    }
+    .mf-v90-search-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 0;
+    }
+    .mf-v90-search-input::placeholder {
+      color: rgba(148, 163, 184, 0.8);
+      font-weight: 500;
+    }
+    .mf-v90-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .mf-v90-chip-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0.65;
+      margin-left: 2px;
+      white-space: nowrap;
+    }
+    .mf-v90-chip {
+      padding: 4px 9px;
+      border-radius: 9999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: inherit;
+      opacity: 0.82;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    html[data-theme="light"] .mf-v90-chip {
+      border-color: rgba(15, 23, 42, 0.11);
+      background: rgba(15, 23, 42, 0.04);
+    }
+    .mf-v90-chip.is-active {
+      opacity: 1;
+      border-color: rgba(75, 184, 146, 0.5);
+      background: rgba(75, 184, 146, 0.18);
+      color: #4BB892;
+    }
+    html[data-theme="light"] .mf-v90-chip.is-active {
+      border-color: rgba(14, 146, 102, 0.42);
+      background: rgba(14, 146, 102, 0.14);
+      color: #0E9266;
+    }
+    .mf-v90-chart-src-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(226, 232, 240, 0.8);
+    }
+    html[data-theme="light"] .mf-v90-chart-src-pill {
+      border-color: rgba(15, 23, 42, 0.12);
+      background: rgba(15, 23, 42, 0.05);
+      color: rgba(15, 23, 42, 0.72);
+    }
+    .mf-v90-pos { color: #4BB892 !important; }
+    .mf-v90-neg { color: #E2788A !important; }
+    html[data-theme="light"] .mf-v90-pos { color: #0E9266 !important; }
+    html[data-theme="light"] .mf-v90-neg { color: #D13853 !important; }
+    .mf-v90-spin {
+      border-color: rgba(75, 184, 146, 0.25);
+      border-top-color: #4BB892;
+    }
+    html[data-theme="light"] .mf-v90-spin {
+      border-color: rgba(14, 146, 102, 0.22);
+      border-top-color: #0E9266;
+    }
+    .mf-v90-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 11px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.045);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    html[data-theme="light"] .mf-v90-row {
+      border-color: rgba(15, 23, 42, 0.08);
+      background: rgba(255, 255, 255, 0.78);
+    }
+    .mf-v90-row:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    html[data-theme="light"] .mf-v90-row:hover {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: rgba(15, 23, 42, 0.14);
+    }
+    html.is-android #scrSearchSheet,
+    html.is-android #scrWatchlistSheet,
+    html.is-android #scrChartSheet {
+      background: #141923 !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    html.is-android[data-theme="light"] #scrSearchSheet,
+    html.is-android[data-theme="light"] #scrWatchlistSheet,
+    html.is-android[data-theme="light"] #scrChartSheet {
+      background: #f8fafc !important;
+    }
+
+  </style>
 
   <style>
     :root {
@@ -10575,6 +10824,537 @@
     @media (max-width: 700px) {
       .v86-lm-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+
+    /* ===================== myFeed v89 LIQUID GLASS UPGRADES ===================== */
+    /* 1) Redesigned Grouped-Card Liquid Glass Hamburger Menu (Springy Open/Close) */
+    #desktopDrawerBackdrop {
+      background: rgba(6, 8, 15, 0.46);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: opacity 240ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 240ms;
+    }
+    #desktopDrawerBackdrop.open {
+      transition: opacity 340ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0s;
+    }
+    html[data-theme="light"] #desktopDrawerBackdrop {
+      background: rgba(15, 23, 42, 0.22);
+    }
+
+    #desktopMenuDrawer {
+      background: rgba(18, 20, 27, 0.86);
+      backdrop-filter: blur(36px) saturate(165%);
+      -webkit-backdrop-filter: blur(36px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: -14px 20px 54px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      width: min(334px, calc(100vw - 22px));
+      padding: 14px 12px 12px;
+      border-radius: 28px;
+      transform: translate3d(calc(100% + 26px), 0, 0) scale(0.96);
+      opacity: 0;
+      transition: transform 240ms cubic-bezier(0.32, 0.72, 0, 1), opacity 220ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 240ms;
+    }
+    #desktopMenuDrawer.open {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+      transition: transform 340ms cubic-bezier(0.32, 0.72, 0, 1), opacity 260ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0s;
+    }
+    html[data-theme="light"] #desktopMenuDrawer {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(36px) saturate(175%);
+      -webkit-backdrop-filter: blur(36px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: -12px 20px 50px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.05), inset 0 1px 0 #FFFFFF;
+      color: #0F172A;
+    }
+    #desktopMenuDrawer .mf-drawer-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      padding: 12px 1px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scrollbar-width: none;
+    }
+    #desktopMenuDrawer .mf-drawer-scroll::-webkit-scrollbar { display: none; }
+
+    .mf-drawer-brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: linear-gradient(145deg, #FB923C, #EA580C);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      box-shadow: 0 5px 14px rgba(249, 115, 22, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      color: #FFFFFF;
+    }
+    .mf-drawer-group-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+    }
+    #desktopMenuDrawer.open .mf-drawer-group-wrap {
+      animation: mfDrawerGroupIn 320ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+    }
+    #desktopMenuDrawer.open .mf-drawer-group-wrap:nth-child(1) { animation-delay: 45ms; }
+    #desktopMenuDrawer.open .mf-drawer-group-wrap:nth-child(2) { animation-delay: 95ms; }
+    #desktopMenuDrawer.open .mf-drawer-group-wrap:nth-child(3) { animation-delay: 145ms; }
+    #desktopMenuDrawer.open .mf-drawer-group-wrap:nth-child(4) { animation-delay: 195ms; }
+    @keyframes mfDrawerGroupIn {
+      from { opacity: 0; transform: translate3d(0, 10px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #desktopMenuDrawer.open .mf-drawer-group-wrap { animation: none; opacity: 1; transform: none; }
+    }
+
+    .mf-drawer-group-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #94A3B8;
+      padding: 0 8px;
+      letter-spacing: 0.01em;
+    }
+    html[data-theme="light"] .mf-drawer-group-title { color: #64748B; }
+
+    .mf-drawer-group-card {
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    html[data-theme="light"] .mf-drawer-group-card {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(15, 23, 42, 0.065);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.035), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .mf-drawer-group-card .desktop-drawer-item {
+      border-radius: 0;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 10px 11px;
+      gap: 9px;
+      transform: none;
+    }
+    .mf-drawer-group-card .desktop-drawer-item:last-child {
+      border-bottom: none;
+    }
+    html[data-theme="light"] .mf-drawer-group-card .desktop-drawer-item {
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    .mf-drawer-group-card .desktop-drawer-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      transform: none;
+    }
+    html[data-theme="light"] .mf-drawer-group-card .desktop-drawer-item:hover {
+      background: rgba(15, 23, 42, 0.035);
+      transform: none;
+    }
+    .mf-drawer-group-card .desktop-drawer-item:active {
+      background: rgba(75, 184, 146, 0.12);
+      transform: scale(0.985);
+    }
+    .mf-drawer-ico-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(75, 184, 146, 0.14);
+      border: 1px solid rgba(75, 184, 146, 0.25);
+      color: #4BB892;
+    }
+    .mf-drawer-ico-circle.is-danger {
+      background: rgba(226, 120, 138, 0.14);
+      border-color: rgba(226, 120, 138, 0.28);
+      color: #E2788A;
+    }
+    .mf-drawer-ico-circle.is-amber {
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.28);
+      color: #FBBF24;
+    }
+    .mf-drawer-ico-circle.is-neutral {
+      background: rgba(148, 163, 184, 0.14);
+      border-color: rgba(148, 163, 184, 0.26);
+      color: #CBD5E1;
+    }
+    html[data-theme="light"] .mf-drawer-ico-circle {
+      background: rgba(14, 146, 102, 0.10);
+      border-color: rgba(14, 146, 102, 0.20);
+      color: #0E9266;
+    }
+    html[data-theme="light"] .mf-drawer-ico-circle.is-danger {
+      background: rgba(209, 56, 83, 0.09);
+      border-color: rgba(209, 56, 83, 0.20);
+      color: #D13853;
+    }
+    html[data-theme="light"] .mf-drawer-ico-circle.is-amber {
+      background: rgba(217, 119, 6, 0.09);
+      border-color: rgba(217, 119, 6, 0.20);
+      color: #D97706;
+    }
+    html[data-theme="light"] .mf-drawer-ico-circle.is-neutral {
+      background: rgba(15, 23, 42, 0.055);
+      border-color: rgba(15, 23, 42, 0.10);
+      color: #475569;
+    }
+    .mf-drawer-row-title {
+      font-size: 12.2px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: inherit;
+    }
+    .mf-drawer-row-sub {
+      font-size: 10px;
+      font-weight: 500;
+      color: #94A3B8;
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+    html[data-theme="light"] .mf-drawer-row-sub { color: #64748B; }
+    .mf-drawer-chev {
+      width: 14px;
+      height: 14px;
+      opacity: 0.45;
+      flex-shrink: 0;
+    }
+    .mf-drawer-count-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #F1F5F9;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    html[data-theme="light"] .mf-drawer-count-pill {
+      background: rgba(15, 23, 42, 0.06);
+      border-color: rgba(15, 23, 42, 0.09);
+      color: #0F172A;
+    }
+    .mf-drawer-count-pill.is-live {
+      background: rgba(75, 184, 146, 0.16);
+      border-color: rgba(75, 184, 146, 0.34);
+      color: #4BB892;
+    }
+    html[data-theme="light"] .mf-drawer-count-pill.is-live {
+      background: rgba(14, 146, 102, 0.10);
+      border-color: rgba(14, 146, 102, 0.25);
+      color: #0E9266;
+    }
+
+    /* 2) Preview-Quality Illustrated Visual Glossary Cards & 2x2 Matrix */
+    .v86-modal-body,
+    .v86-lm-settings-drawer,
+    .v86-lm-side-panel,
+    #glossarySheetBody,
+    #scrDetailSheet {
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+    }
+    .v86-gl-card {
+      border-radius: 20px;
+      padding: 14px;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    html[data-theme="dark"] .v86-gl-card {
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+    }
+    .v89-gl-cat-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      background: var(--v86-accent-soft);
+      border: 1px solid var(--v86-accent-border);
+      color: var(--v86-accent);
+      white-space: nowrap;
+    }
+    .v89-gl-lvl-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: var(--v86-muted);
+      white-space: nowrap;
+    }
+    .v89-gl-lvl-pill.is-beg { background: rgba(14, 146, 102, 0.10); border-color: rgba(14, 146, 102, 0.24); color: var(--v86-pos); }
+    .v89-gl-lvl-pill.is-mid { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.28); color: #D97706; }
+    .v89-gl-lvl-pill.is-adv { background: rgba(209, 56, 83, 0.10); border-color: rgba(209, 56, 83, 0.24); color: var(--v86-neg); }
+    html[data-theme="dark"] .v89-gl-lvl-pill.is-mid { color: #FBBF24; }
+
+    .v89-gl-callout {
+      border-radius: 14px;
+      border: 1px solid var(--v86-accent-border);
+      border-right: 3.5px solid var(--v86-accent);
+      background: var(--v86-accent-soft);
+      padding: 9px 11px;
+      font-size: 11px;
+      line-height: 1.6;
+      color: var(--v86-text);
+    }
+    .v89-gl-callout strong {
+      color: var(--v86-accent);
+      font-weight: 800;
+    }
+
+    /* Funding + OI 2x2 Matrix Infographic */
+    .v89-foi-matrix {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 6px 4px;
+      direction: ltr;
+      font-family: "Plus Jakarta Sans", "Vazirmatn", sans-serif;
+    }
+    .v89-foi-axes-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--v86-muted);
+      padding: 0 26px 0 4px;
+    }
+    .v89-foi-row-wrap {
+      display: grid;
+      grid-template-columns: 1fr 16px;
+      gap: 6px;
+      align-items: stretch;
+    }
+    .v89-foi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .v89-foi-cell {
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      direction: rtl;
+      min-height: 62px;
+    }
+    .v89-foi-cell.is-pos {
+      background: rgba(14, 146, 102, 0.11);
+      border: 1px solid rgba(14, 146, 102, 0.34);
+      box-shadow: inset 0 0 18px rgba(14, 146, 102, 0.06);
+    }
+    .v89-foi-cell.is-pos-strong {
+      background: rgba(14, 146, 102, 0.18);
+      border: 1px solid rgba(14, 146, 102, 0.52);
+      box-shadow: 0 0 16px rgba(14, 146, 102, 0.12), inset 0 0 16px rgba(14, 146, 102, 0.08);
+    }
+    .v89-foi-cell.is-neg {
+      background: rgba(209, 56, 83, 0.11);
+      border: 1px solid rgba(209, 56, 83, 0.34);
+      box-shadow: inset 0 0 18px rgba(209, 56, 83, 0.06);
+    }
+    .v89-foi-cell.is-neg-strong {
+      background: rgba(209, 56, 83, 0.18);
+      border: 1px solid rgba(209, 56, 83, 0.50);
+      box-shadow: 0 0 16px rgba(209, 56, 83, 0.12), inset 0 0 16px rgba(209, 56, 83, 0.08);
+    }
+    .v89-foi-cell-title {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--v86-text);
+    }
+    .v89-foi-cell-sub {
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--v86-muted);
+      direction: ltr;
+    }
+    .v89-foi-yaxis {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--v86-muted);
+    }
+
+    /* 3) Full-Screen Dedicated Liquidation Heatmap (LiqMap) Experience */
+    #v86LiqMapModal {
+      inset: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      top: 0 !important;
+      bottom: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      max-width: 100vw !important;
+      max-height: 100dvh !important;
+      border-radius: 0 !important;
+      border: none !important;
+      transform: translate3d(0, 18px, 0) scale(0.985) !important;
+      transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1), opacity 240ms ease, visibility 0s linear 260ms !important;
+      background: #0F1219;
+    }
+    html[data-theme="light"] #v86LiqMapModal {
+      background: #F6F7F9;
+    }
+    #v86LiqMapModal.open {
+      transform: translate3d(0, 0, 0) scale(1) !important;
+      transition: transform 340ms cubic-bezier(0.32, 0.72, 0, 1), opacity 240ms ease, visibility 0s linear 0s !important;
+    }
+    #v86LiqMapModal .v86-modal-header {
+      padding: max(12px, env(safe-area-inset-top)) 14px 12px;
+      position: relative;
+      z-index: 30;
+    }
+    #v86LmSymbolSel {
+      position: relative;
+      z-index: 31;
+      color: var(--v86-text) !important;
+      background-color: var(--v86-card) !important;
+      border: 1px solid var(--v86-border) !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+    #v86LiqMapModal .v86-modal-body {
+      padding: 12px 14px calc(86px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+    }
+    #v86LiqMapModal .v86-lm-shell {
+      flex: 1;
+      min-height: 0;
+    }
+    #v86LiqMapModal .v86-lm-canvas-wrap {
+      height: clamp(360px, 60dvh, 660px);
+    }
+    #v86LiqMapModal .v86-lm-side-panel {
+      max-height: clamp(360px, 60dvh, 660px);
+    }
+
+    /* Floating Liquid Glass Switcher Dock (LiqMap + Home) */
+    .v89-lm-glass-dock {
+      position: fixed;
+      left: 50%;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 126;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 9999px;
+      background: rgba(18, 20, 27, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(26px) saturate(165%);
+      -webkit-backdrop-filter: blur(26px) saturate(165%);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    html[data-theme="light"] .v89-lm-glass-dock {
+      background: rgba(255, 255, 255, 0.80);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.06), inset 0 1px 0 #FFFFFF;
+    }
+    .v89-lm-dock-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--v86-muted);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .v89-lm-dock-btn:active { transform: scale(0.92); }
+    .v89-lm-dock-btn.is-active {
+      background: var(--v86-accent-soft);
+      border-color: var(--v86-accent-border);
+      color: var(--v86-accent);
+      box-shadow: 0 4px 14px rgba(14, 146, 102, 0.16);
+    }
+
+    /* LiqMap Settings Backdrop + Full-Screen Mobile Settings */
+    .v89-lm-settings-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 128;
+      background: rgba(6, 8, 15, 0.45);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 220ms ease, visibility 0s linear 220ms;
+    }
+    html[data-theme="light"] .v89-lm-settings-backdrop {
+      background: rgba(15, 23, 42, 0.22);
+    }
+    .v89-lm-settings-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 240ms ease, visibility 0s linear 0s;
+    }
+    .v86-lm-settings-drawer {
+      position: fixed !important;
+      top: 14px !important;
+      left: 14px !important;
+      bottom: 14px !important;
+      width: min(332px, calc(100vw - 28px)) !important;
+      z-index: 130 !important;
+      border-radius: 24px !important;
+      transform: translate3d(-24px, 0, 0) scale(0.98) !important;
+      visibility: hidden;
+      transition: transform 280ms cubic-bezier(0.32, 0.72, 0, 1), opacity 220ms ease, visibility 0s linear 260ms !important;
+    }
+    .v86-lm-settings-drawer.open {
+      visibility: visible;
+      transform: translate3d(0, 0, 0) scale(1) !important;
+      transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1), opacity 220ms ease, visibility 0s linear 0s !important;
+    }
+    @media (max-width: 767px) {
+      .v86-lm-settings-drawer {
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        border-radius: 0 !important;
+        border: none !important;
+        padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)) !important;
+        transform: translate3d(0, 26px, 0) !important;
+      }
+      .v86-lm-settings-drawer.open {
+        transform: translate3d(0, 0, 0) !important;
+      }
+    }
   </style>
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
@@ -11334,11 +12114,131 @@
           <p id="scrDetailSub" class="text-[11px] opacity-65 mt-0.5 truncate">—</p>
         </div>
       </div>
-      <button type="button" id="scrDetailCloseBtn" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-base leading-none shrink-0" aria-label="بستن">×</button>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" id="scrDetailStarBtn" class="mf-scr-star-btn ios-press" aria-label="افزودن به واچ‌لیست اسکرینر" title="واچ‌لیست اسکرینر">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </button>
+        <button type="button" id="scrDetailCloseBtn" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-base leading-none shrink-0" aria-label="بستن">×</button>
+      </div>
       </div>
     </div>
     <div id="scrDetailBody" class="space-y-3"></div>
   </div>
+  <!-- v90: Screener Anti-Fake Search Sheet -->
+  <div id="scrSearchBackdrop" class="wl-chart-backdrop" aria-hidden="true"></div>
+  <div id="scrSearchSheet" class="wl-chart-sheet mf-v90-sheet" role="dialog" aria-modal="true" aria-labelledby="scrSearchTitle">
+    <div class="pt-1 shrink-0">
+      <div class="w-10 h-1 rounded-full bg-slate-400/45 mx-auto mb-3"></div>
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="min-w-0">
+          <h3 id="scrSearchTitle" class="text-[14.5px] font-black truncate">جستجوی توکن اسکرینر</h3>
+          <p class="text-[10px] opacity-65 mt-0.5 truncate">فیلتر ضدتوکن جعلی با نقدینگی و حجم واقعی</p>
+        </div>
+        <button type="button" id="scrSearchCloseBtn" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-base leading-none shrink-0" aria-label="بستن">×</button>
+      </div>
+      <form id="scrSearchForm" class="mf-v90-search-box mb-2.5" autocomplete="off">
+        <svg class="w-4 h-4 opacity-60 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="scrSearchInput" type="search" class="mf-v90-search-input" dir="ltr" lang="en" placeholder="Ticker, name or contract (e.g. 2027)..." aria-label="جستجوی توکن" />
+        <button type="submit" id="scrSearchSubmitBtn" class="mf-v90-chip is-active ios-press shrink-0" style="padding:4px 11px;">جستجو</button>
+      </form>
+      <div class="space-y-2 mb-3">
+        <div id="scrSearchChainRow" class="mf-v90-chip-row" dir="ltr">
+          <span class="mf-v90-chip-lbl" dir="rtl">شبکه:</span>
+          <button type="button" data-s-chain="all" class="mf-v90-chip is-active ios-press">All</button>
+          <button type="button" data-s-chain="sol" class="mf-v90-chip ios-press">SOL</button>
+          <button type="button" data-s-chain="bsc" class="mf-v90-chip ios-press">BSC</button>
+          <button type="button" data-s-chain="base" class="mf-v90-chip ios-press">BASE</button>
+          <button type="button" data-s-chain="eth" class="mf-v90-chip ios-press">ETH</button>
+        </div>
+        <div id="scrSearchLiqRow" class="mf-v90-chip-row">
+          <span class="mf-v90-chip-lbl">حداقل نقدینگی:</span>
+          <button type="button" data-s-liq="0" class="mf-v90-chip ios-press">همه</button>
+          <button type="button" data-s-liq="10000" dir="ltr" class="mf-v90-chip is-active ios-press">$10K+</button>
+          <button type="button" data-s-liq="25000" dir="ltr" class="mf-v90-chip ios-press">$25K+</button>
+          <button type="button" data-s-liq="100000" dir="ltr" class="mf-v90-chip ios-press">$100K+</button>
+        </div>
+        <div id="scrSearchVolRow" class="mf-v90-chip-row">
+          <span class="mf-v90-chip-lbl">حداقل حجم ۲۴h:</span>
+          <button type="button" data-s-vol="0" class="mf-v90-chip ios-press">همه</button>
+          <button type="button" data-s-vol="5000" dir="ltr" class="mf-v90-chip is-active ios-press">$5K+</button>
+          <button type="button" data-s-vol="25000" dir="ltr" class="mf-v90-chip ios-press">$25K+</button>
+        </div>
+      </div>
+    </div>
+    <div id="scrSearchResults" class="mf-v90-sheet-body space-y-2">
+      <div class="text-center py-8 text-[11.5px] opacity-65">نام، نماد (مثلاً <span dir="ltr" class="font-bold">2027</span>) یا آدرس قرارداد را وارد کنید.</div>
+    </div>
+  </div>
+
+  <!-- v90: Dedicated Screener Watchlist Sheet -->
+  <div id="scrWatchlistBackdrop" class="wl-chart-backdrop" aria-hidden="true"></div>
+  <div id="scrWatchlistSheet" class="wl-chart-sheet mf-v90-sheet" role="dialog" aria-modal="true" aria-labelledby="scrWatchlistTitle">
+    <div class="pt-1 shrink-0">
+      <div class="w-10 h-1 rounded-full bg-slate-400/45 mx-auto mb-3"></div>
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="min-w-0">
+          <h3 id="scrWatchlistTitle" class="text-[14.5px] font-black truncate">واچ‌لیست اسکرینر</h3>
+          <p id="scrWatchlistSub" class="text-[10px] opacity-65 mt-0.5 truncate">مستقل از واچ‌لیست اصلی · ذخیره دائم تا حذف دستی</p>
+        </div>
+        <button type="button" id="scrWatchlistCloseBtn" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-base leading-none shrink-0" aria-label="بستن">×</button>
+      </div>
+    </div>
+    <div id="scrWatchlistBody" class="mf-v90-sheet-body space-y-2"></div>
+  </div>
+
+  <!-- v90: Screener Token Price Chart Sheet (Matching Main .wl-chart-sheet) -->
+  <div id="scrChartBackdrop" class="wl-chart-backdrop" aria-hidden="true"></div>
+  <div id="scrChartSheet" class="wl-chart-sheet" role="dialog" aria-modal="true" aria-labelledby="scrChartName">
+    <div class="pt-2.5 pb-1 flex justify-center shrink-0">
+      <div class="w-10 h-1 rounded-full bg-slate-400/40"></div>
+    </div>
+    <div class="px-5 pt-1.5 pb-2 grid grid-cols-[40px_1fr_76px] items-center gap-2 shrink-0" dir="ltr">
+      <div id="scrChartLogo" class="mf-gem-logo" style="width:38px;height:38px;font-size:11.5px;">—</div>
+      <div class="min-w-0 text-center leading-tight">
+        <div id="scrChartName" class="text-[15.5px] font-extrabold truncate">—</div>
+        <div id="scrChartPair" class="text-[10.5px] font-semibold opacity-65 tracking-wide mt-0.5">—</div>
+      </div>
+      <div class="flex items-center justify-end gap-1.5">
+        <button id="scrChartStarBtn" type="button" class="mf-scr-star-btn ios-press" aria-label="افزودن به واچ‌لیست اسکرینر" title="واچ‌لیست اسکرینر">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </button>
+        <button id="scrChartCloseBtn" type="button" aria-label="بستن" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-base leading-none shrink-0">×</button>
+      </div>
+    </div>
+    <div class="px-5 pb-1.5 shrink-0 h-[104px]" dir="ltr">
+      <div id="scrChartDelta" class="h-5 leading-5 text-[13px] font-bold tabular-nums mf-v90-pos">&nbsp;</div>
+      <div class="flex items-baseline gap-1.5 mt-0.5 h-9">
+        <span id="scrChartPrice" class="inline-block h-9 leading-9 text-[30px] font-extrabold tracking-tight tabular-nums">--</span>
+        <span class="text-xs font-bold opacity-60">USD</span>
+      </div>
+      <div id="scrChartHL" class="mt-0.5 h-5 leading-5 text-[11px] font-semibold opacity-65 tabular-nums">&nbsp;</div>
+      <div id="scrChartScrubInfo" class="text-[10px] font-semibold opacity-80 h-4 leading-4 tabular-nums truncate">&nbsp;</div>
+    </div>
+    <div class="relative px-2 flex-1 min-h-[250px] max-h-[340px]" dir="ltr">
+      <canvas id="scrChartCanvas" class="w-full h-[250px] block touch-none"></canvas>
+      <div id="scrChartLoading" class="hidden absolute inset-0 flex items-center justify-center bg-transparent pointer-events-none">
+        <span class="w-6 h-6 border-2 rounded-full animate-spin mf-v90-spin"></span>
+      </div>
+      <div id="scrChartNotice" dir="rtl" class="hidden absolute inset-0 flex items-center justify-center px-6 text-center text-[11.5px] font-semibold opacity-75 pointer-events-none"></div>
+    </div>
+    <div class="px-4 py-1.5 flex items-center justify-between gap-2 shrink-0" dir="ltr">
+      <span id="scrChartSourceHint" class="mf-v90-chart-src-pill">—</span>
+      <button id="scrChartModeBtn" type="button" title="تغییر نوع نمودار" class="wl-mode-btn ios-press" aria-label="Switch chart mode">
+        <svg id="scrChartModeIcon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8" />
+        </svg>
+      </button>
+    </div>
+    <div class="px-4 pt-1 pb-2 shrink-0" dir="ltr">
+      <div id="scrChartTfRow" class="wl-tf-capsule flex items-center justify-between gap-1">
+        <button type="button" data-scr-chart-tf="1h" class="wl-tf-btn">1H</button>
+        <button type="button" data-scr-chart-tf="4h" class="wl-tf-btn">4H</button>
+        <button type="button" data-scr-chart-tf="1d" class="wl-tf-btn active">1D</button>
+        <button type="button" data-scr-chart-tf="1w" class="wl-tf-btn">W</button>
+      </div>
+    </div>
+  </div>
+
   <div id="wlChartBackdrop" class="wl-chart-backdrop" aria-hidden="true"></div>
   <div id="wlChartSheet" class="wl-chart-sheet" role="dialog" aria-modal="true" aria-labelledby="wlChartName">
     <div id="wlChartDragZone" class="wl-drag-zone shrink-0">
@@ -14248,6 +15148,20 @@ function normalizePersianGlossaryTerms(rawText) {
         if (titleEl) titleEl.textContent = sym;
         if (chainEl) chainEl.textContent = chainShort;
         if (subEl) subEl.textContent = name !== sym ? name : `شبکه ${chainShort}`;
+        if (window.__mfScrV90 && typeof window.__mfScrV90.bindDetailStar === 'function') {
+          window.__mfScrV90.bindDetailStar({
+            chain: String(row.chain || chainShort).toLowerCase(),
+            address: String(row.address || ''),
+            symbol: sym,
+            name: name,
+            logo: String(row.imageUrl || row.logo || ''),
+            priceUsd: Number(row.priceUsd) || null,
+            priceChange24h: Number(row.changeH24) || null,
+            liquidityUsd: liq || null,
+            mcapUsd: mcVal || null,
+            volume24hUsd: vol24 || null
+          });
+        }
 
         // Symmetrical 2x2 grid (4 even cards — zero blank hole!)
         const gridHtml = `<div class="mf-scr-detail-grid">
@@ -14331,11 +15245,11 @@ function normalizePersianGlossaryTerms(rawText) {
           <div class="mf-scr-detail-cell space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[11px] font-extrabold">هانترهای برتر</span>
-              <div class="mf-scr-hunter-tabs" role="tablist" aria-label="بازه زمانی هانترهای برتر">
-                <button type="button" class="mf-scr-hunter-tab" data-hunter-tf="1h" role="tab" aria-selected="false">۱س</button>
-                <button type="button" class="mf-scr-hunter-tab" data-hunter-tf="4h" role="tab" aria-selected="false">۴س</button>
-                <button type="button" class="mf-scr-hunter-tab" data-hunter-tf="24h" role="tab" aria-selected="false">۲۴س</button>
-                <button type="button" class="mf-scr-hunter-tab is-active" data-hunter-tf="7d" role="tab" aria-selected="true">۷ر</button>
+              <div class="mf-scr-hunter-tabs" role="tablist" aria-label="بازه زمانی هانترهای برتر" dir="ltr">
+                <button type="button" dir="ltr" class="mf-scr-hunter-tab" data-hunter-tf="1h" role="tab" aria-selected="false">1H</button>
+                <button type="button" dir="ltr" class="mf-scr-hunter-tab" data-hunter-tf="4h" role="tab" aria-selected="false">4H</button>
+                <button type="button" dir="ltr" class="mf-scr-hunter-tab" data-hunter-tf="24h" role="tab" aria-selected="false">1D</button>
+                <button type="button" dir="ltr" class="mf-scr-hunter-tab is-active" data-hunter-tf="7d" role="tab" aria-selected="true">W</button>
               </div>
             </div>
             <div id="scrHuntersBody" class="text-[10px] leading-relaxed space-y-1.5">
@@ -14365,7 +15279,7 @@ function normalizePersianGlossaryTerms(rawText) {
           }
           const cacheKey = `${normCh}:${addr.toLowerCase()}`;
           window.__mfScrHuntersCache = window.__mfScrHuntersCache || {};
-          const tfLabels = { '1h': '۱س', '4h': '۴س', '24h': '۲۴س', '7d': '۷ر' };
+          const tfLabels = { '1h': '1H', '4h': '4H', '24h': '1D', '7d': 'W' };
           const tfLbl = tfLabels[tf] || '۷ر';
           const renderHuntersList = (payload) => {
             const list = Array.isArray(payload && payload.topHunters)
@@ -14410,7 +15324,7 @@ function normalizePersianGlossaryTerms(rawText) {
                 </div>
                 <div class="text-left shrink-0">
                   <div class="text-[11px] font-black tabular-nums ${pnlCls}" dir="ltr">${escapeHtml(fmtPnl(pnlNum))}</div>
-                  <div class="text-[8.5px] opacity-55">${tf === '7d' ? 'سود ۷ر' : 'سود محقق‌شده'}</div>
+                  <div class="text-[8.5px] opacity-55">${tf === '7d' ? 'سود W' : 'سود محقق‌شده'}</div>
                 </div>
               </div>`;
             }).join('');
@@ -15467,12 +16381,12 @@ function normalizePersianGlossaryTerms(rawText) {
           if (scrPreset === 'history7d') {
             scrFooterNote = 'آرشیو رصد ۷ روزه از ارزهای کشف‌شده در ۷ روز اخیر';
             const tfChips = [
-              { k: 'all', lbl: 'همه' },
-              { k: '1h', lbl: '۱س' },
-              { k: '4h', lbl: '۴س' },
-              { k: '24h', lbl: '۲۴س' },
-              { k: '7d', lbl: '۷ر' }
-            ].map(t => `<button type="button" data-scr-hist-tf="${t.k}" aria-pressed="${scrHistTf === t.k}" class="mf-scr-tf-chip ios-press ${scrHistTf === t.k ? 'is-active' : ''}">${t.lbl}</button>`).join('');
+              { k: 'all', lbl: 'All' },
+              { k: '1h', lbl: '1H' },
+              { k: '4h', lbl: '4H' },
+              { k: '24h', lbl: '1D' },
+              { k: '7d', lbl: 'W' }
+            ].map(t => `<button type="button" dir="ltr" data-scr-hist-tf="${t.k}" aria-pressed="${scrHistTf === t.k}" class="mf-scr-tf-chip ios-press ${scrHistTf === t.k ? 'is-active' : ''}">${t.lbl}</button>`).join('');
 
             const sortChips = [
               { k: 'newest', lbl: 'جدیدترین' },
@@ -15520,24 +16434,25 @@ function normalizePersianGlossaryTerms(rawText) {
                     ${scrBuildLogoHtml(logoItem, 34)}
                     <div class="min-w-0 flex-1">
                       <div class="flex items-center gap-1.5 min-w-0">
-                        <span class="text-[12.5px] font-black truncate" dir="ltr">${escapeHtml(it.symbol || '')}</span>
+                        <span class="text-[12.5px] font-black truncate mf-scr-sym-trigger" dir="ltr" data-scr-open-chart="1" data-ch-chain="${escapeHtml(scrShortChain(it.chain).toLowerCase())}" data-ch-addr="${escapeHtml(it.address || '')}" data-ch-sym="${escapeHtml(it.symbol || '')}" data-ch-name="${escapeHtml(it.name || it.symbol || '')}" data-ch-logo="${escapeHtml(it.logo || it.imageUrl || '')}" data-ch-price="${escapeHtml(String(it.currentPrice ?? ''))}" data-ch-pct="${escapeHtml(String(it.gainPct ?? ''))}" data-ch-liq="${escapeHtml(String(it.liquidityUsd ?? ''))}" data-ch-mc="${escapeHtml(String(it.marketCapUsd ?? ''))}" data-ch-vol="${escapeHtml(String(it.volumeH24 ?? ''))}">${escapeHtml(it.symbol || '')}</span>
                         ${hasDiamond ? '<span class="mf-gem-diamond-ico" title="جم داغ / امتیاز بالا" aria-label="جم داغ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/><path d="M12 21 8.5 9 12 3l3.5 6L12 21z"/></svg></span>' : ''}
                         <span class="mf-gem-chain-pill" dir="ltr">${escapeHtml(scrShortChain(it.chain))}</span>
                         <span class="text-[9.5px] opacity-60 truncate">${escapeHtml(scrHistRelTimeFa(it.discoveredAtMs || it.discoveredAt))}</span>
                       </div>
                       <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
                         <span class="text-[9.5px] opacity-65">قیمت ثبت</span>
-                        <span class="mf-scr-hist-prices" dir="ltr">${escapeHtml(dpText)} → ${escapeHtml(cpText)}</span>
+                        <bdi class="mf-scr-hist-prices" dir="ltr" style="unicode-bidi:isolate;white-space:nowrap;">${escapeHtml(dpText)} → ${escapeHtml(cpText)}</bdi>
                       </div>
                     </div>
                   </div>
                   <div class="flex flex-col items-end justify-center gap-1 shrink-0">
                     <div class="flex items-center gap-1" dir="ltr">
                       <span class="mf-scr-pct-pill ${gain !== null ? (gainPos ? 'is-pos' : 'is-neg') : ''}" style="padding:1px 6px;font-size:9.5px;">${escapeHtml(scrHistFmtPct(gain))}</span>
+                      <button type="button" class="mf-scr-star-btn ios-press" data-scr-star-btn="1" data-st-chain="${escapeHtml(scrShortChain(it.chain).toLowerCase())}" data-st-addr="${escapeHtml(it.address || '')}" data-st-sym="${escapeHtml(it.symbol || '')}" data-st-name="${escapeHtml(it.name || it.symbol || '')}" data-st-logo="${escapeHtml(it.logo || it.imageUrl || '')}" data-st-price="${escapeHtml(String(it.currentPrice ?? ''))}" data-st-pct="${escapeHtml(String(it.gainPct ?? ''))}" data-st-liq="${escapeHtml(String(it.liquidityUsd ?? ''))}" data-st-mc="${escapeHtml(String(it.marketCapUsd ?? ''))}" data-st-vol="${escapeHtml(String(it.volumeH24 ?? ''))}" aria-label="ستاره واچ‌لیست اسکرینر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
                     </div>
-                    <div class="flex items-center gap-1">
-                      <span class="text-[9px] opacity-60">رشد از کشف</span>
-                      ${peakMult !== null ? `<span class="mf-scr-hist-peak-pill" dir="ltr">اوج ${escapeHtml(scrHistFmtMultiple(peakMult))}</span>` : ''}
+                    <div class="flex items-center gap-1.5 flex-nowrap whitespace-nowrap">
+                      <span class="text-[9px] opacity-60 whitespace-nowrap">رشد از کشف</span>
+                      ${peakMult !== null ? `<span class="mf-scr-hist-peak-pill" dir="rtl" style="display:inline-flex;align-items:center;gap:3px;white-space:nowrap;"><span>اوج</span><bdi dir="ltr" class="mf-ltr-num">${escapeHtml(scrHistFmtMultiple(peakMult))}</bdi></span>` : ''}
                     </div>
                   </div>
                 </div>`;
@@ -15576,7 +16491,7 @@ function normalizePersianGlossaryTerms(rawText) {
                     ${scrBuildLogoHtml(r, 34)}
                     <div class="min-w-0 flex-1">
                       <div class="flex items-center gap-1.5 min-w-0">
-                        <span class="text-[12.5px] font-black truncate" dir="ltr">${escapeHtml(r.symbol)}</span>
+                        <span class="text-[12.5px] font-black truncate mf-scr-sym-trigger" dir="ltr" data-scr-open-chart="1" data-ch-chain="${escapeHtml(scrShortChain(r.chain).toLowerCase())}" data-ch-addr="${escapeHtml(r.address || '')}" data-ch-sym="${escapeHtml(r.symbol || '')}" data-ch-name="${escapeHtml(r.name || r.symbol || '')}" data-ch-logo="${escapeHtml(r.imageUrl || '')}" data-ch-price="${escapeHtml(String(r.priceUsd ?? ''))}" data-ch-pct="${escapeHtml(String(r.changeH24 ?? ''))}" data-ch-liq="${escapeHtml(String(liq))}" data-ch-mc="${escapeHtml(String(mc))}" data-ch-vol="${escapeHtml(String(r.volumeH24 ?? ''))}">${escapeHtml(r.symbol)}</span>
                         ${((Number(r.inflowScore) || 0) >= 70 || (Number(r.smartMoneyCount) || 0) >= 2 || (Number(r.sniperCount) || 0) >= 3) ? '<span class="mf-gem-diamond-ico" title="جم داغ / امتیاز بالا" aria-label="جم داغ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/><path d="M12 21 8.5 9 12 3l3.5 6L12 21z"/></svg></span>' : ''}
                         <span class="mf-gem-chain-pill" dir="ltr">${escapeHtml(scrShortChain(r.chain))}</span>
                         ${topSig ? `<span class="mf-scr-sig-badge ${topSig.cls}">${escapeHtml(topSig.label)}</span>` : ''}
@@ -15586,8 +16501,9 @@ function normalizePersianGlossaryTerms(rawText) {
                   </div>
                   <div class="flex flex-col items-end justify-center gap-1 shrink-0" dir="ltr">
                     <span class="text-[12px] font-black tabular-nums">${escapeHtml(rxFmtPrice(r.priceUsd))}</span>
-                    <div class="flex items-center gap-1.5">
+                    <div class="flex items-center gap-1">
                       <span class="mf-scr-pct-pill ${pos ? 'is-pos' : 'is-neg'}" style="padding:1px 6px;font-size:9.5px;">${pos ? '+' : ''}${ch.toFixed(1)}%</span>
+                      <button type="button" class="mf-scr-star-btn ios-press" data-scr-star-btn="1" data-st-chain="${escapeHtml(scrShortChain(r.chain).toLowerCase())}" data-st-addr="${escapeHtml(r.address || '')}" data-st-sym="${escapeHtml(r.symbol || '')}" data-st-name="${escapeHtml(r.name || r.symbol || '')}" data-st-logo="${escapeHtml(r.imageUrl || '')}" data-st-price="${escapeHtml(String(r.priceUsd ?? ''))}" data-st-pct="${escapeHtml(String(r.changeH24 ?? ''))}" data-st-liq="${escapeHtml(String(liq))}" data-st-mc="${escapeHtml(String(mc))}" data-st-vol="${escapeHtml(String(r.volumeH24 ?? ''))}" aria-label="ستاره واچ‌لیست اسکرینر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
                     </div>
                     ${bPct !== null ? `<span class="mf-gem-microbar" title="خرید ${bPct}%"><span style="width:${Math.max(0, Math.min(100, bPct))}%"></span></span>` : ''}
                   </div>
@@ -15615,6 +16531,13 @@ function normalizePersianGlossaryTerms(rawText) {
             </svg>
           </button>` : ''}
           ${isRadar ? `<button type="button" id="radarOpenHeatmapBtn" class="wl-add-btn glass-refresh-btn ios-press mf-v86-pill-accent" aria-label="هیت‌مپ بازار" title="هیت‌مپ کل بازار"><span>هیت‌مپ بازار</span></button>` : ''}
+          ${isScreener ? `<button type="button" id="scrOpenSearchBtn" class="ios-press glass-refresh-btn mf-scr-hdr-btn" aria-label="جستجوی توکن" title="جستجوی توکن">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <button type="button" id="scrOpenWatchlistBtn" class="ios-press glass-refresh-btn mf-scr-hdr-btn" aria-label="واچ‌لیست اسکرینر" title="واچ‌لیست اسکرینر">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span id="scrWlCountBadge" class="mf-scr-wl-badge hidden">0</span>
+          </button>` : ''}
           ${isMine ? `<button type="button" id="addWatchlistCoinBtn" class="wl-add-btn glass-refresh-btn ios-press text-sky-300" aria-label="افزودن ارز" title="افزودن ارز به واچ‌لیست"><span>+</span><span>افزودن ارز</span></button>` : ''}
           <button type="button" id="refreshWatchlistBtn" ${isSpinning ? 'disabled' : ''} aria-label="بروزرسانی" title="بروزرسانی" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-sky-300 shrink-0 active:scale-95">
             <svg class="w-3.5 h-3.5 ${isSpinning ? 'animate-spin' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -16088,6 +17011,9 @@ function normalizePersianGlossaryTerms(rawText) {
         });
         const scrRetry = document.getElementById('scrRetryBtn');
         if (scrRetry) scrRetry.addEventListener('click', () => fetchRxScreener(true));
+        if (window.__mfScrV90 && typeof window.__mfScrV90.syncUI === 'function') {
+          window.__mfScrV90.syncUI();
+        }
         const scrHistRetry = document.getElementById('scrHistRetryBtn');
         if (scrHistRetry) scrHistRetry.addEventListener('click', () => fetchScrHistory(true));
         host.querySelectorAll('[data-scr-hist-idx]').forEach(card => {
@@ -20823,43 +21749,53 @@ function normalizePersianGlossaryTerms(rawText) {
       let _savedBodyScrollY = 0;
       let _isBodyScrollLocked = false;
       function syncBodyScrollLock() {
+        const hasOpen = (id, cls) => {
+          const el = document.getElementById(id);
+          return Boolean(el && el.classList.contains(cls || 'open'));
+        };
         const anyOpen = Boolean(
           (manageModal && manageModal.classList.contains('open')) ||
           (wlChartSheet && wlChartSheet.classList.contains('open')) ||
-          Boolean(document.getElementById('scrDetailSheet') && document.getElementById('scrDetailSheet').classList.contains('open')) ||
+          hasOpen('scrDetailSheet', 'open') ||
+          hasOpen('scrSearchSheet', 'open') ||
+          hasOpen('scrWatchlistSheet', 'open') ||
+          hasOpen('scrChartSheet', 'open') ||
           (glossarySheet && glossarySheet.classList.contains('open')) ||
-          Boolean(document.getElementById('desktopMenuDrawer') && document.getElementById('desktopMenuDrawer').classList.contains('open')) ||
-          Boolean(document.getElementById('notifCenterSheet') && document.getElementById('notifCenterSheet').classList.contains('is-open')) ||
-          Boolean(document.getElementById('mpModalSheet') && document.getElementById('mpModalSheet').classList.contains('is-open'))
+          hasOpen('desktopMenuDrawer', 'open') ||
+          hasOpen('notifCenterSheet', 'is-open') ||
+          hasOpen('mpModalSheet', 'is-open') ||
+          hasOpen('v86GlossaryModal', 'open') ||
+          hasOpen('v86SvgZoomModal', 'open') ||
+          hasOpen('v86TreemapModal', 'open') ||
+          hasOpen('v86LiqMapModal', 'open') ||
+          hasOpen('v86LmSettingsDrawer', 'open') ||
+          hasOpen('v86TradeToolModal', 'open') ||
+          hasOpen('v86AboutModal', 'open')
         );
-        const isDesktopLock = (window.innerWidth || 0) >= 1024;
         if (anyOpen && !_isBodyScrollLocked) {
-          _savedBodyScrollY = window.scrollY || window.pageYOffset || 0;
+          _savedBodyScrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
           _isBodyScrollLocked = true;
           document.body.classList.add('sheet-open');
-          if (isDesktopLock && window.__mfScrollLock) {
-            window.__mfScrollLock.lock('legacy-sheet');
-          } else {
-            document.body.style.position = 'fixed';
-            document.body.style.top = `-${_savedBodyScrollY}px`;
-            document.body.style.left = '0';
-            document.body.style.right = '0';
-            document.body.style.width = '100%';
-            document.body.style.overflow = 'hidden';
-          }
+          document.body.style.position = 'fixed';
+          document.body.style.top = `-${_savedBodyScrollY}px`;
+          document.body.style.left = '0';
+          document.body.style.right = '0';
+          document.body.style.width = '100%';
+          document.body.style.overflow = 'hidden';
+          document.documentElement.style.overscrollBehavior = 'none';
         } else if (!anyOpen && _isBodyScrollLocked) {
           _isBodyScrollLocked = false;
           document.body.classList.remove('sheet-open');
           if (window.__mfScrollLock) window.__mfScrollLock.unlock('legacy-sheet');
-          if (document.body.style.position === 'fixed') {
-            document.body.style.position = '';
-            document.body.style.top = '';
-            document.body.style.left = '';
-            document.body.style.right = '';
-            document.body.style.width = '';
-            document.body.style.overflow = '';
-            window.scrollTo(0, _savedBodyScrollY);
-          }
+          const restoreY = _savedBodyScrollY;
+          document.body.style.position = '';
+          document.body.style.top = '';
+          document.body.style.left = '';
+          document.body.style.right = '';
+          document.body.style.width = '';
+          document.body.style.overflow = '';
+          document.documentElement.style.overscrollBehavior = '';
+          window.scrollTo(0, restoreY);
         }
       }
 
@@ -27808,9 +28744,21 @@ ${JSON.stringify(compactPayload)}`;
         drawer.querySelectorAll('[data-dmenu-tab]').forEach(btn => {
           btn.classList.toggle('is-active', !state.onlyBookmarks && btn.dataset.dmenuTab === state.activeTab);
         });
-        if (themeLabel) {
-          const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-          themeLabel.textContent = isLight ? 'تغییر به تم تیره' : 'تغییر به تم روشن';
+        const savedPill = document.getElementById('v89DrawerSavedCount');
+        if (savedPill) {
+          const nSaved = (state && state.bookmarks && typeof state.bookmarks.size === 'number') ? state.bookmarks.size : 0;
+          savedPill.textContent = (typeof toPersianDigits === 'function') ? toPersianDigits(nSaved) : String(nSaved);
+        }
+        const alertPill = document.getElementById('v89DrawerAlertCount');
+        if (alertPill) {
+          const badgeEl = document.getElementById('notifUnreadBadge');
+          const rawTxt = badgeEl && !badgeEl.classList.contains('hidden') ? badgeEl.textContent.trim() : '';
+          if (rawTxt) {
+            alertPill.textContent = rawTxt;
+          } else {
+            const listCount = document.querySelectorAll('#notifCenterList > *').length;
+            alertPill.textContent = (typeof toPersianDigits === 'function') ? toPersianDigits(listCount) : String(listCount);
+          }
         }
       }
 
@@ -27843,6 +28791,7 @@ ${JSON.stringify(compactPayload)}`;
         if (typeof syncBodyScrollLock === 'function') syncBodyScrollLock();
       }
 
+      window.__myFeedScrollSync = () => { if (typeof syncBodyScrollLock === "function") syncBodyScrollLock(); };
       window.__mfV86Bridge = {
         getMarketData: () => {
           const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(STORAGE_KEY_WATCHLIST, null) : null;
@@ -28162,111 +29111,185 @@ ${JSON.stringify(compactPayload)}`;
   <div id="desktopDrawerBackdrop" aria-hidden="true"></div>
   <aside id="desktopMenuDrawer" role="dialog" aria-modal="true" aria-label="منوی اصلی myFeed" aria-hidden="true">
     <div class="flex items-center justify-between gap-2 pb-3 border-b mf-drawer-divider">
-      <div class="min-w-0">
-        <div class="text-base font-black mf-drawer-brand tracking-tight" dir="ltr" lang="en">myFeed</div>
-        <div class="text-[10.5px] font-semibold mf-drawer-sub">منوی جامع ابزارها و مرجع</div>
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="mf-drawer-brand-badge" aria-hidden="true">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-[15px] font-black mf-drawer-brand tracking-tight leading-none" dir="ltr" lang="en">myFeed</div>
+          <div class="text-[10px] font-semibold mf-drawer-sub mt-1">مرجع ابزارها و تنظیمات سریع</div>
+        </div>
       </div>
       <button id="closeDesktopMenuBtn" type="button" aria-label="بستن منو" class="ios-press wl-close-glass w-8 h-8 rounded-full flex items-center justify-center text-sm shrink-0">✕</button>
     </div>
 
-    <div class="flex-1 overflow-y-auto py-3 space-y-4">
+    <div class="mf-drawer-scroll">
       <!-- Group 1: Reference & Learning -->
-      <div class="space-y-1">
-        <div class="mf-drawer-group-title">مرجع و آموزش</div>
-        <button type="button" data-v86-action="visual-glossary" class="desktop-drawer-item">
-          <span class="flex items-center gap-2.5 min-w-0">
-            <svg class="w-4 h-4 shrink-0 mf-v86-ico-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-            <span class="truncate">واژه‌نامه جامع مصور</span>
-          </span>
-          <span class="mf-v86-drawer-tag">۱۰۰ اصطلاح</span>
-        </button>
-        <button type="button" data-v86-action="treemap" class="desktop-drawer-item">
-          <span class="flex items-center gap-2.5 min-w-0">
-            <svg class="w-4 h-4 shrink-0 mf-v86-ico-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h6a1 1 0 011 1v7a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 16a1 1 0 011-1h6a1 1 0 011 1v3a1 1 0 01-1 1H5a1 1 0 01-1-1v-3zm10-4a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1v-7z" /></svg>
-            <span class="truncate">هیت‌مپ کل بازار</span>
-          </span>
-          <span class="mf-v86-drawer-tag" dir="ltr">Treemap</span>
-        </button>
-        <button type="button" data-v86-action="liqmap" class="desktop-drawer-item">
-          <span class="flex items-center gap-2.5 min-w-0">
-            <svg class="w-4 h-4 shrink-0 mf-v86-ico-danger" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 16v-4m4 4V8m4 8v-6m4 6V5" /></svg>
-            <span class="truncate">هیت‌مپ لیکوییدیشن</span>
-          </span>
-          <span class="mf-v86-drawer-tag" dir="ltr">LiqMap</span>
-        </button>
+      <div class="mf-drawer-group-wrap">
+        <div class="mf-drawer-group-title">۱. مرجع و آموزش</div>
+        <div class="mf-drawer-group-card">
+          <button type="button" data-v86-action="visual-glossary" class="desktop-drawer-item">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="mf-drawer-ico-circle"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></span>
+              <span class="min-w-0">
+                <span class="block mf-drawer-row-title truncate">واژه‌نامه جامع مصور</span>
+                <span class="block mf-drawer-row-sub truncate">کریپتو، اقتصاد کلان و هوش مصنوعی</span>
+              </span>
+            </span>
+            <span class="flex items-center gap-1.5 shrink-0">
+              <span class="mf-v86-drawer-tag">۱۰۰ مدخل</span>
+              <svg class="mf-drawer-chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </span>
+          </button>
+          <button type="button" data-v86-action="treemap" class="desktop-drawer-item">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="mf-drawer-ico-circle"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h6a1 1 0 011 1v7a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 16a1 1 0 011-1h6a1 1 0 011 1v3a1 1 0 01-1 1H5a1 1 0 01-1-1v-3zm10-4a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1v-7z"/></svg></span>
+              <span class="min-w-0">
+                <span class="block mf-drawer-row-title truncate">هیت‌مپ کل بازار</span>
+                <span class="block mf-drawer-row-sub truncate">نمای درختی تغییرات ۲۴ ساعته</span>
+              </span>
+            </span>
+            <span class="flex items-center gap-1.5 shrink-0">
+              <span class="mf-drawer-count-pill is-live">زنده</span>
+              <svg class="mf-drawer-chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </span>
+          </button>
+          <button type="button" data-v86-action="liqmap" class="desktop-drawer-item">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="mf-drawer-ico-circle is-danger"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 16v-4m4 4V8m4 8v-6m4 6V5"/></svg></span>
+              <span class="min-w-0">
+                <span class="block mf-drawer-row-title truncate">هیت‌مپ لیکوییدیشن</span>
+                <span class="block mf-drawer-row-sub truncate">مناطق نقدینگی لانگ و شورت</span>
+              </span>
+            </span>
+            <span class="flex items-center gap-1.5 shrink-0">
+              <span class="mf-v86-drawer-tag" dir="ltr">BTC/ETH</span>
+              <svg class="mf-drawer-chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </span>
+          </button>
+        </div>
       </div>
 
       <!-- Group 2: Trading Tools -->
-      <div class="space-y-1 pt-2 border-t mf-drawer-divider">
-        <div class="mf-drawer-group-title">ابزارهای ترید</div>
-        <button type="button" data-v86-action="tool-rr" class="desktop-drawer-item">
-          <span class="flex items-center gap-2.5 min-w-0">
-            <svg class="w-4 h-4 shrink-0 mf-v86-ico-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m-6 4h6m-6 4h3M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z" /></svg>
-            <span class="truncate">ماشین‌حساب ریسک و حجم</span>
-          </span>
-          <span class="mf-v86-drawer-tag" dir="ltr">R:R</span>
-        </button>
-        <button type="button" data-v86-action="tool-mcap" class="desktop-drawer-item">
-          <span class="flex items-center gap-2.5 min-w-0">
-            <svg class="w-4 h-4 shrink-0 mf-v86-ico-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
-            <span class="truncate">محاسبه‌گر مارکت‌کپ هدف</span>
-          </span>
-          <span class="mf-v86-drawer-tag" dir="ltr">Target</span>
-        </button>
-        <button type="button" data-v86-action="tool-dca" class="desktop-drawer-item">
-          <span class="flex items-center gap-2.5 min-w-0">
-            <svg class="w-4 h-4 shrink-0 mf-v86-ico-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" /></svg>
-            <span class="truncate">محاسبه‌گر DCA و سربه‌سر</span>
-          </span>
-          <span class="mf-v86-drawer-tag" dir="ltr">DCA</span>
-        </button>
+      <div class="mf-drawer-group-wrap">
+        <div class="mf-drawer-group-title">۲. ابزارهای ترید</div>
+        <div class="mf-drawer-group-card">
+          <button type="button" data-v86-action="tool-rr" class="desktop-drawer-item">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="mf-drawer-ico-circle"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m-6 4h6m-6 4h3M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z"/></svg></span>
+              <span class="min-w-0">
+                <span class="block mf-drawer-row-title truncate">ماشین‌حساب ریسک و حجم</span>
+                <span class="block mf-drawer-row-sub truncate">محاسبه حجم پوزیشن و نسبت R:R</span>
+              </span>
+            </span>
+            <span class="flex items-center gap-1.5 shrink-0">
+              <span class="mf-drawer-count-pill" dir="ltr">R:R</span>
+              <svg class="mf-drawer-chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </span>
+          </button>
+          <button type="button" data-v86-action="tool-mcap" class="desktop-drawer-item">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="mf-drawer-ico-circle"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></span>
+              <span class="min-w-0">
+                <span class="block mf-drawer-row-title truncate">محاسبه‌گر مارکت‌کپ هدف</span>
+                <span class="block mf-drawer-row-sub truncate">برآورد قیمت در ارزش بازار دلخواه</span>
+              </span>
+            </span>
+            <span class="flex items-center gap-1.5 shrink-0">
+              <span class="mf-drawer-count-pill" dir="ltr">Target</span>
+              <svg class="mf-drawer-chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </span>
+          </button>
+          <button type="button" data-v86-action="tool-dca" class="desktop-drawer-item">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="mf-drawer-ico-circle"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+              <span class="min-w-0">
+                <span class="block mf-drawer-row-title truncate">محاسبه‌گر DCA و سربه‌سر</span>
+                <span class="block mf-drawer-row-sub truncate">میانگین خرید پله‌ای با کارمزد</span>
+              </span>
+            </span>
+            <span class="flex items-center gap-1.5 shrink-0">
+              <span class="mf-drawer-count-pill" dir="ltr">DCA</span>
+              <svg class="mf-drawer-chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </span>
+          </button>
+        </div>
       </div>
 
       <!-- Group 3: Content & Alerts -->
-      <div class="space-y-1 pt-2 border-t mf-drawer-divider">
-        <div class="mf-drawer-group-title">محتوا و هشدارها</div>
-        <button type="button" data-v86-action="saved" class="desktop-drawer-item">
-          <span class="flex items-center gap-2.5 min-w-0">
-            <svg class="w-4 h-4 shrink-0 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>
-            <span class="truncate">ذخیره‌ها</span>
-          </span>
-        </button>
-        <button type="button" data-v86-action="alerts" class="desktop-drawer-item">
-          <span class="flex items-center gap-2.5 min-w-0">
-            <svg class="w-4 h-4 shrink-0 mf-v86-ico-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-            <span class="truncate">مرکز هشدارها</span>
-          </span>
-        </button>
-        <button type="button" data-v86-action="sources" class="desktop-drawer-item">
-          <span class="flex items-center gap-2.5 min-w-0">
-            <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
-            <span class="truncate">مدیریت منابع خبری</span>
-          </span>
-        </button>
+      <div class="mf-drawer-group-wrap">
+        <div class="mf-drawer-group-title">۳. محتوا و هشدارها</div>
+        <div class="mf-drawer-group-card">
+          <button type="button" data-v86-action="saved" class="desktop-drawer-item">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="mf-drawer-ico-circle is-amber"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg></span>
+              <span class="min-w-0">
+                <span class="block mf-drawer-row-title truncate">ذخیره‌ها</span>
+                <span class="block mf-drawer-row-sub truncate">اخبار و تحلیل‌های نشان‌شده</span>
+              </span>
+            </span>
+            <span class="flex items-center gap-1.5 shrink-0">
+              <span id="v89DrawerSavedCount" class="mf-drawer-count-pill">۰</span>
+              <svg class="mf-drawer-chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </span>
+          </button>
+          <button type="button" data-v86-action="alerts" class="desktop-drawer-item">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="mf-drawer-ico-circle"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg></span>
+              <span class="min-w-0">
+                <span class="block mf-drawer-row-title truncate">مرکز هشدارها</span>
+                <span class="block mf-drawer-row-sub truncate">اعلان‌های مهم، نهنگ‌ها و اسکرینر</span>
+              </span>
+            </span>
+            <span class="flex items-center gap-1.5 shrink-0">
+              <span id="v89DrawerAlertCount" class="mf-drawer-count-pill is-live">۰</span>
+              <svg class="mf-drawer-chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </span>
+          </button>
+          <button type="button" data-v86-action="sources" class="desktop-drawer-item">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="mf-drawer-ico-circle is-neutral"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg></span>
+              <span class="min-w-0">
+                <span class="block mf-drawer-row-title truncate">مدیریت منابع خبری</span>
+                <span class="block mf-drawer-row-sub truncate">فیدهای RSS، تلگرام و تحلیلگران</span>
+              </span>
+            </span>
+            <span class="flex items-center gap-1.5 shrink-0">
+              <span class="mf-drawer-count-pill">باز</span>
+              <svg class="mf-drawer-chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </span>
+          </button>
+        </div>
       </div>
 
-      <!-- Group 4: Settings & System -->
-      <div class="space-y-1 pt-2 border-t mf-drawer-divider">
-        <div class="mf-drawer-group-title">تنظیمات و سیستم</div>
-        <button type="button" data-dmenu-action="theme" class="desktop-drawer-item">
-          <span class="flex items-center gap-2.5 min-w-0">
-            <svg class="w-4 h-4 shrink-0 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364l-1.414-1.414M7.05 7.05L5.636 5.636m12.728 0l-1.414 1.414M7.05 16.95l-1.414 1.414M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
-            <span id="desktopDrawerThemeLabel" class="truncate">تغییر تم (روشن / تیره)</span>
-          </span>
-        </button>
-        <button type="button" data-v86-action="clear-cache" class="desktop-drawer-item">
-          <span class="flex items-center gap-2.5 min-w-0">
-            <svg class="w-4 h-4 shrink-0 mf-v86-ico-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-            <span class="truncate">پاک‌سازی کش محلی و رفرش</span>
-          </span>
-        </button>
-        <button type="button" data-v86-action="about" class="desktop-drawer-item">
-          <span class="flex items-center gap-2.5 min-w-0">
-            <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            <span class="truncate">درباره myFeed</span>
-          </span>
-          <span class="mf-v86-drawer-tag" dir="ltr">v88</span>
-        </button>
+      <!-- Group 4: Settings & System (NO theme toggle — already in header!) -->
+      <div class="mf-drawer-group-wrap">
+        <div class="mf-drawer-group-title">۴. تنظیمات و سیستم</div>
+        <div class="mf-drawer-group-card">
+          <button type="button" data-v86-action="clear-cache" class="desktop-drawer-item">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="mf-drawer-ico-circle"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg></span>
+              <span class="min-w-0">
+                <span class="block mf-drawer-row-title truncate">پاک‌سازی کش محلی و رفرش</span>
+                <span class="block mf-drawer-row-sub truncate">دریافت مجدد داده‌های تازه بازار</span>
+              </span>
+            </span>
+            <span class="flex items-center gap-1.5 shrink-0"><svg class="mf-drawer-chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg></span>
+          </button>
+          <button type="button" data-v86-action="about" class="desktop-drawer-item">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="mf-drawer-ico-circle is-neutral"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
+              <span class="min-w-0">
+                <span class="block mf-drawer-row-title truncate">درباره myFeed</span>
+                <span class="block mf-drawer-row-sub truncate">اطلاعات نسخه و منابع</span>
+              </span>
+            </span>
+            <span class="flex items-center gap-1.5 shrink-0">
+              <span class="mf-v86-drawer-tag" dir="ltr">v89</span>
+              <svg class="mf-drawer-chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </span>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -33757,6 +34780,7 @@ ${JSON.stringify(compactPayload)}`;
             </aside>
           </div>
 
+          <div id="v89LmSettingsBackdrop" class="v89-lm-settings-backdrop" aria-hidden="true"></div>
           <!-- Full Settings Drawer inside LiqMap -->
           <aside id="v86LmSettingsDrawer" class="v86-lm-settings-drawer" aria-label="تنظیمات LiqMap">
             <div class="flex items-center justify-between pb-2 border-b border-[var(--v86-border)]">
@@ -33815,6 +34839,14 @@ ${JSON.stringify(compactPayload)}`;
         </div>
       </div>
     </div>
+    <nav id="v89LmGlassDock" class="v89-lm-glass-dock" aria-label="ناوبری سریع نقشه نقدینگی">
+      <button type="button" id="v89LmDockLiqBtn" class="v89-lm-dock-btn is-active" aria-label="نقشه لیکوییدیشن" title="نقشه لیکوییدیشن">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 16v-4m4 4V8m4 8v-6m4 6V5"/></svg>
+      </button>
+      <button type="button" id="v89LmDockHomeBtn" class="v89-lm-dock-btn" aria-label="بازگشت به خانه myFeed" title="بازگشت به خانه">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
+      </button>
+    </nav>
   </section>
 
   <!-- 4) Trading Calculators Modal (R:R, Target MCap, DCA) -->
@@ -33844,13 +34876,13 @@ ${JSON.stringify(compactPayload)}`;
     </div>
     <div class="v86-modal-body space-y-3 text-[12.5px] leading-relaxed">
       <div class="v86-kpi-card space-y-1.5">
-        <div class="text-base font-black" dir="ltr">myFeed <span class="mf-v86-drawer-tag">v86</span></div>
+        <div class="text-base font-black" dir="ltr">myFeed <span class="mf-v86-drawer-tag">v89</span></div>
         <p class="opacity-80">داشبورد یکپارچه فارسی برای رصد زنده کریپتو، اقتصاد کلان، هوش مصنوعی، واچ‌لیست، هشدار نهنگ‌ها، ترمینال توکن، اسکرینر کم‌کپ، هیت‌مپ بازار، نقشه لیکوییدیشن و واژه‌نامه جامع مصور.</p>
       </div>
       <div class="v86-kpi-grid">
         <div class="v86-kpi-card">
           <div class="v86-kpi-lbl">نسخه فرانت‌اند</div>
-          <div class="v86-kpi-val" dir="ltr">v86.0</div>
+          <div class="v86-kpi-val" dir="ltr">v89.0</div>
         </div>
         <div class="v86-kpi-card">
           <div class="v86-kpi-lbl">ایده و طراحی</div>
@@ -33906,7 +34938,7 @@ ${JSON.stringify(compactPayload)}`;
     function openV86Modal(id) {
       const el = document.getElementById(id);
       if (!el) return;
-      if (v86Backdrop) {
+      if (v86Backdrop && id !== 'v86LiqMapModal') {
         v86Backdrop.classList.add('open');
         v86Backdrop.setAttribute('aria-hidden', 'false');
       }
@@ -33915,24 +34947,43 @@ ${JSON.stringify(compactPayload)}`;
       const idx = modalStack.indexOf(id);
       if (idx >= 0) modalStack.splice(idx, 1);
       modalStack.push(id);
-      document.body.style.overflow = 'hidden';
+      if (window.__myFeedScrollSync) window.__myFeedScrollSync();
+      else if (typeof syncBodyScrollLock === 'function') syncBodyScrollLock();
     }
     function closeV86Modal(id) {
       const el = document.getElementById(id);
       if (!el) return;
+      if (id === 'v86LiqMapModal') {
+        const sd = document.getElementById('v86LmSettingsDrawer');
+        const sb = document.getElementById('v89LmSettingsBackdrop');
+        const sbtn = document.getElementById('v86LmSettingsBtn');
+        if (sd) sd.classList.remove('open');
+        if (sb) { sb.classList.remove('open'); sb.setAttribute('aria-hidden', 'true'); }
+        if (sbtn) sbtn.classList.remove('is-active');
+      }
       el.classList.remove('open');
       el.setAttribute('aria-hidden', 'true');
       const idx = modalStack.indexOf(id);
       if (idx >= 0) modalStack.splice(idx, 1);
-      if (modalStack.length === 0) {
-        if (v86Backdrop) {
-          v86Backdrop.classList.remove('open');
-          v86Backdrop.setAttribute('aria-hidden', 'true');
-        }
-        document.body.style.overflow = '';
+      const stillNeedsBackdrop = modalStack.some(m => m !== 'v86LiqMapModal');
+      if (!stillNeedsBackdrop && v86Backdrop) {
+        v86Backdrop.classList.remove('open');
+        v86Backdrop.setAttribute('aria-hidden', 'true');
       }
+      if (window.__myFeedScrollSync) window.__myFeedScrollSync();
+      else if (typeof syncBodyScrollLock === 'function') syncBodyScrollLock();
     }
     function closeTopV86Modal() {
+      const sd = document.getElementById('v86LmSettingsDrawer');
+      if (sd && sd.classList.contains('open')) {
+        sd.classList.remove('open');
+        const sb = document.getElementById('v89LmSettingsBackdrop');
+        const sbtn = document.getElementById('v86LmSettingsBtn');
+        if (sb) { sb.classList.remove('open'); sb.setAttribute('aria-hidden', 'true'); }
+        if (sbtn) sbtn.classList.remove('is-active');
+        if (window.__myFeedScrollSync) window.__myFeedScrollSync();
+        return;
+      }
       if (modalStack.length > 0) closeV86Modal(modalStack[modalStack.length - 1]);
     }
     if (v86Backdrop) v86Backdrop.addEventListener('click', closeTopV86Modal);
@@ -33940,7 +34991,14 @@ ${JSON.stringify(compactPayload)}`;
       btn.addEventListener('click', () => closeV86Modal(btn.getAttribute('data-v86-close')));
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modalStack.length > 0) closeTopV86Modal();
+      if (e.key === 'Escape') {
+        const sd = document.getElementById('v86LmSettingsDrawer');
+        if (sd && sd.classList.contains('open')) {
+          closeTopV86Modal();
+          return;
+        }
+        if (modalStack.length > 0) closeTopV86Modal();
+      }
     });
 
     // Re-render active theme-dependent canvas/treemap when theme changes
@@ -34172,6 +35230,30 @@ ${JSON.stringify(compactPayload)}`;
       if (/ai|git|github|هوش|گیت|llm|rag/.test(s)) return 'ai';
       return 'crypto';
     }
+    function normLevelFa(raw) {
+      const s = String(raw || '').trim().toLowerCase();
+      if (/beg|intro|basic|easy|مبتدی/.test(s)) return 'مبتدی';
+      if (/adv|pro|hard|expert|پیشرفته/.test(s)) return 'پیشرفته';
+      return 'میانی';
+    }
+    function catLabelFa(cat, lvl) {
+      if (cat === 'macro') return 'اقتصاد کلان';
+      if (cat === 'ai') return 'AI و گیت‌هاب';
+      return lvl === 'پیشرفته' ? 'کریپتو پیشرفته' : 'کریپتو';
+    }
+    function normSource(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return 'Binance Academy';
+      if (/binance/i.test(s)) return 'Binance Academy';
+      if (/coingecko/i.test(s)) return 'CoinGecko';
+      if (/investopedia/i.test(s)) return 'Investopedia';
+      if (/fred|federal reserve/i.test(s)) return 'FRED';
+      if (/wiki/i.test(s)) return 'Wikipedia';
+      if (/github/i.test(s)) return 'GitHub Docs';
+      if (/hugging/i.test(s)) return 'Hugging Face';
+      if (/^src$/i.test(s) || /myfeed reference/i.test(s)) return 'Binance Academy';
+      return s;
+    }
 
     // ALL 15 Theme-Adaptive Crisp Inline SVG Infographic Diagrams
     function getGlossarySvg(key) {
@@ -34180,7 +35262,34 @@ ${JSON.stringify(compactPayload)}`;
       const t = 'var(--v86-text)';
       const m = 'var(--v86-muted)';
       const b = 'var(--v86-border)';
-      const wrap = (body) => `<svg viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg" dir="ltr" style="font-family:Plus Jakarta Sans,Vazirmatn,sans-serif;">${body}</svg>`;
+      const wrap = (body) => `<svg viewBox="-6 -4 336 132" xmlns="http://www.w3.org/2000/svg" dir="ltr" style="font-family:Plus Jakarta Sans,Vazirmatn,sans-serif;overflow:visible;">${body}</svg>`;
+      const keyNorm = String(key || '').trim();
+      if (keyNorm === 'funding_oi') {
+        return `<div class="v89-foi-matrix" role="img" aria-label="ماتریس ترکیب Funding Rate و Open Interest">
+          <div class="v89-foi-axes-top"><span>FUNDING +</span><span>FUNDING −</span></div>
+          <div class="v89-foi-row-wrap">
+            <div class="v89-foi-grid">
+              <div class="v89-foi-cell is-pos-strong">
+                <div class="v89-foi-cell-title">رالی واقعی</div>
+                <div class="v89-foi-cell-sub">OI ▲ · Price ▲</div>
+              </div>
+              <div class="v89-foi-cell is-pos">
+                <div class="v89-foi-cell-title">شورت اسکوئیز</div>
+                <div class="v89-foi-cell-sub">OI ▼ · Short Flush</div>
+              </div>
+              <div class="v89-foi-cell is-neg">
+                <div class="v89-foi-cell-title">پامپ فیک</div>
+                <div class="v89-foi-cell-sub">OI ▲ · Overheated</div>
+              </div>
+              <div class="v89-foi-cell is-neg-strong">
+                <div class="v89-foi-cell-title">لیکوئید لانگ</div>
+                <div class="v89-foi-cell-sub">OI ▼ · Long Flush</div>
+              </div>
+            </div>
+            <div class="v89-foi-yaxis">OPEN INTEREST (OI) ▲▼</div>
+          </div>
+        </div>`;
+      }
       switch (String(key || '').trim()) {
         case 'correlation_matrix':
           return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">CORRELATION MATRIX</text>
@@ -34343,8 +35452,8 @@ ${JSON.stringify(compactPayload)}`;
           titleFa: it.titleFa || it.fa || it.title || it.termFa || 'اصطلاح',
           titleEn: it.titleEn || it.en || it.termEn || it.term || '',
           category: normCat(it.category || it.cat || it.group),
-          level: it.level || 'میانی',
-          source: it.source || it.attribution || 'myFeed Reference',
+          level: normLevelFa(it.level),
+          source: normSource(it.source || it.attribution),
           summary: it.summary || it.short || it.definition || '',
           deep: it.deep || it.explanation || it.detail || '',
           example: it.example || '',
@@ -34432,26 +35541,36 @@ ${JSON.stringify(compactPayload)}`;
         return;
       }
 
-      bodyEl.innerHTML = `<div class="v86-gl-grid">${filtered.map(it => {
+      const lvlCls = (lvl) => lvl === 'مبتدی' ? 'is-beg' : (lvl === 'پیشرفته' ? 'is-adv' : 'is-mid');
+      let prevSvg = '';
+      bodyEl.innerHTML = `<div class="v86-gl-grid">${filtered.map((it, idx) => {
         const open = glState.expanded.has(it.id);
+        const lvlFa = normLevelFa(it.level);
+        const catFa = catLabelFa(it.category, lvlFa);
         const svgHtml = it.svgKey ? getGlossarySvg(it.svgKey) : '';
+        const isRepeat = Boolean(it.svgKey && it.svgKey === prevSvg);
+        prevSvg = it.svgKey || '';
+        const boxAccent = isRepeat ? ` style="border-color:${idx % 2 === 0 ? 'var(--v86-accent-border)' : 'var(--v86-border)'};"` : '';
+        const calloutLbl = it.category === 'ai' ? 'کاربرد در پروژه:' : (it.example ? 'مثال واقعی:' : 'کاربرد در بازار:');
+        const calloutTxt = it.example || it.deep || '';
         return `<article class="v86-gl-card">
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <div class="text-[13px] font-black leading-snug">${esc(it.titleFa)}</div>
-              ${it.titleEn ? `<div class="text-[10.5px] font-bold opacity-65 mt-0.5" dir="ltr">${esc(it.titleEn)}</div>` : ''}
-            </div>
-            <span class="mf-v86-drawer-tag shrink-0">${esc(it.level)}</span>
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="v89-gl-cat-pill">${esc(catFa)}</span>
+            <span class="v89-gl-lvl-pill ${lvlCls(lvlFa)}">${esc(lvlFa)}</span>
+          </div>
+          ${svgHtml ? `<div class="v86-gl-svg-box"${boxAccent} data-gl-zoom="${esc(it.svgKey)}" data-gl-zoom-title="${esc(it.titleFa)}">${svgHtml}</div>` : ''}
+          <div class="min-w-0">
+            <div class="text-[13.5px] font-black leading-snug">${esc(it.titleFa)}</div>
+            ${it.titleEn ? `<div class="text-[10.5px] font-bold opacity-60 mt-0.5" dir="ltr">${esc(it.titleEn)}</div>` : ''}
           </div>
           <p class="text-[11.5px] leading-relaxed opacity-85">${esc(it.summary)}</p>
-          ${svgHtml ? `<div class="v86-gl-svg-box" data-gl-zoom="${esc(it.svgKey)}" data-gl-zoom-title="${esc(it.titleFa)}">${svgHtml}</div>` : ''}
-          <div class="flex items-center justify-between gap-2 pt-1">
-            <span class="text-[9.5px] font-semibold opacity-55 truncate">منبع: ${esc(it.source)}</span>
+          ${calloutTxt ? `<div class="v89-gl-callout"><strong>${calloutLbl}</strong> ${esc(calloutTxt)}</div>` : ''}
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <span class="text-[9.5px] font-semibold opacity-55 truncate">منبع: ${esc(normSource(it.source))}</span>
             <button type="button" class="v86-chip" style="height:26px;font-size:10px;" data-gl-toggle="${esc(it.id)}">${open ? 'بستن جزئیات' : 'توضیح کامل'}</button>
           </div>
           ${open ? `<div class="v86-gl-detail">
             ${it.deep ? `<div><strong>توضیح عمیق:</strong> ${esc(it.deep)}</div>` : ''}
-            ${it.example ? `<div class="v86-gl-box"><strong>مثال کاربردی:</strong> ${esc(it.example)}</div>` : ''}
             ${it.formula ? `<div class="v86-gl-box" dir="ltr" style="font-family:monospace;font-size:11px;">${esc(it.formula)}</div>` : ''}
             ${it.pitfall ? `<div class="v86-gl-box" style="border-color:var(--v86-neg);"><strong>خطای رایج:</strong> ${esc(it.pitfall)}</div>` : ''}
           </div>` : ''}
@@ -34725,9 +35844,44 @@ ${JSON.stringify(compactPayload)}`;
       error: '',
       data: null,
       cache: {},
+      klineCache: {},
       hoverX: null,
       hoverY: null
     };
+
+    async function fetchBinanceKlines(sym) {
+      const pair = String(sym || 'BTCUSDT').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const cached = lmState.klineCache[pair];
+      if (cached && (Date.now() - cached.ts) < 60000 && cached.series.length >= 2) {
+        return cached.series;
+      }
+      const urls = [
+        `https://api.binance.com/api/v3/klines?symbol=${encodeURIComponent(pair)}&interval=15m&limit=96`,
+        `https://fapi.binance.com/fapi/v1/klines?symbol=${encodeURIComponent(pair)}&interval=15m&limit=96`
+      ];
+      for (const u of urls) {
+        try {
+          const res = await fetch(u, { cache: 'no-cache' });
+          if (!res.ok) continue;
+          const rows = await res.json();
+          if (Array.isArray(rows) && rows.length >= 2) {
+            const series = rows.map(r => ({
+              t: Number(r[0]),
+              open: Number(r[1]),
+              high: Number(r[2]),
+              low: Number(r[3]),
+              close: Number(r[4]),
+              price: Number(r[4])
+            })).filter(p => Number.isFinite(p.close) && p.close > 0);
+            if (series.length >= 2) {
+              lmState.klineCache[pair] = { ts: Date.now(), series };
+              return series;
+            }
+          }
+        } catch (_) {}
+      }
+      return [];
+    }
 
     function lerpColor(stops, t) {
       const clamped = Math.max(0, Math.min(1, t));
@@ -34799,6 +35953,13 @@ ${JSON.stringify(compactPayload)}`;
         const json = await res.json();
         if (!json || json.ok === false || (!Array.isArray(json.levels) && !json.heatmap)) {
           throw new Error('داده نامعتبر از سرور');
+        }
+        if (!Array.isArray(json.priceSeries) || json.priceSeries.length < 2) {
+          const klines = await fetchBinanceKlines(sym);
+          if (klines.length >= 2) {
+            json.priceSeries = klines;
+            if (!Number(json.currentPrice)) json.currentPrice = klines[klines.length - 1].close;
+          }
         }
         lmState.data = json;
         lmState.cache[sym] = { ts: Date.now(), data: json };
@@ -34920,7 +36081,7 @@ ${JSON.stringify(compactPayload)}`;
       const d = lmState.data;
       if (!d) return;
 
-      const padL = 10, padR = 66, padT = 16, padB = 26;
+      const padL = 34, padR = 66, padT = 16, padB = 28;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
 
@@ -34963,7 +36124,7 @@ ${JSON.stringify(compactPayload)}`;
           const ch = Math.max(4, plotH / Math.max(8, bands.length || 24));
           d.heatmap.cells.forEach(cell => {
             const inten = Number(cell.intensity ?? cell.v ?? 0);
-            if (inten < thr) return;
+            if (!Number.isFinite(inten) || inten <= Math.max(thr, 0.08)) return;
             const xi = Number(cell.x ?? cell.col ?? 0);
             const bp = Number(cell.price ?? bands[cell.y ?? cell.row ?? 0] ?? 0);
             if (!bp) return;
@@ -34976,7 +36137,7 @@ ${JSON.stringify(compactPayload)}`;
             const price = Number(l.price);
             const usd = Number(l.totalUsd) || 0;
             const inten = Number.isFinite(Number(l.intensity)) ? Number(l.intensity) : (usd / maxLvlUsd);
-            if (inten < thr) return;
+            if (!Number.isFinite(inten) || inten <= Math.max(thr, 0.08)) return;
             const side = l.side || (price >= curPrice ? 'short' : 'long');
             const y = yOf(price);
             const barH = Math.max(2.5, Math.min(18, (plotH / Math.max(12, levels.length)) * 0.86));
@@ -35082,15 +36243,24 @@ ${JSON.stringify(compactPayload)}`;
         ctx.fillText(fmtAxisPrice(val), padL + plotW + 6, y);
       }
 
-      // Bottom X-axis labels
-      const xl = (d.heatmap && Array.isArray(d.heatmap.xLabels) && d.heatmap.xLabels.length) ? d.heatmap.xLabels : [];
+      // Bottom X-axis labels (clamped so left/right timestamps never clip)
+      let xl = (d.heatmap && Array.isArray(d.heatmap.xLabels) && d.heatmap.xLabels.length) ? d.heatmap.xLabels : [];
+      if (xl.length < 2 && series.length >= 2) {
+        xl = series.map(pt => {
+          const ts = Number(pt.t || pt.time || 0);
+          if (!ts) return '';
+          const dt = new Date(ts);
+          return String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0');
+        }).filter(Boolean);
+      }
       if (xl.length >= 2) {
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
         const step = Math.max(1, Math.floor(xl.length / 5));
         for (let i = 0; i < xl.length; i += step) {
-          const x = padL + (i / (xl.length - 1)) * plotW;
-          ctx.fillText(String(xl[i]), x, padT + plotH + 7);
+          const rawX = padL + (i / (xl.length - 1)) * plotW;
+          const x = Math.max(padL + 16, Math.min(padL + plotW - 16, rawX));
+          ctx.fillText(String(xl[i]), x, padT + plotH + 8);
         }
       }
 
@@ -35162,13 +36332,26 @@ ${JSON.stringify(compactPayload)}`;
     const lmSetBtn = document.getElementById('v86LmSettingsBtn');
     const lmSetDrawer = document.getElementById('v86LmSettingsDrawer');
     const lmSetClose = document.getElementById('v86LmSettingsCloseBtn');
+    const lmSetBackdrop = document.getElementById('v89LmSettingsBackdrop');
+    const closeLmSettings = () => {
+      if (lmSetDrawer) lmSetDrawer.classList.remove('open');
+      if (lmSetBackdrop) { lmSetBackdrop.classList.remove('open'); lmSetBackdrop.setAttribute('aria-hidden', 'true'); }
+      if (lmSetBtn) lmSetBtn.classList.remove('is-active');
+    };
     if (lmSetBtn && lmSetDrawer) lmSetBtn.addEventListener('click', () => {
       const open = lmSetDrawer.classList.toggle('open');
       lmSetBtn.classList.toggle('is-active', open);
+      if (lmSetBackdrop) {
+        lmSetBackdrop.classList.toggle('open', open);
+        lmSetBackdrop.setAttribute('aria-hidden', String(!open));
+      }
     });
-    if (lmSetClose && lmSetDrawer) lmSetClose.addEventListener('click', () => {
-      lmSetDrawer.classList.remove('open');
-      if (lmSetBtn) lmSetBtn.classList.remove('is-active');
+    if (lmSetClose) lmSetClose.addEventListener('click', closeLmSettings);
+    if (lmSetBackdrop) lmSetBackdrop.addEventListener('click', closeLmSettings);
+    const lmDockHome = document.getElementById('v89LmDockHomeBtn');
+    if (lmDockHome) lmDockHome.addEventListener('click', () => {
+      closeLmSettings();
+      closeV86Modal('v86LiqMapModal');
     });
     const lmThr = document.getElementById('v86LmThreshold');
     const lmThrVal = document.getElementById('v86LmThresholdVal');
@@ -35274,6 +36457,792 @@ ${JSON.stringify(compactPayload)}`;
       if (modalStack.includes('v86LiqMapModal')) drawLiqMap();
     });
   })();
+  </script>
+
+
+  <script>
+    (function () {
+      'use strict';
+      const API_BASE = 'https://api.myfeed.agency';
+      const WL_KEY = 'myfeed_scr_watchlist_v1';
+
+      const state = {
+        searchChain: 'all',
+        searchMinLiq: 10000,
+        searchMinVol: 5000,
+        searchItems: [],
+        searchTimer: null,
+        chartToken: null,
+        chartTf: '1d',
+        chartMode: 'candle',
+        chartCandles: [],
+        chartSource: '',
+        chartHoverIdx: -1,
+        chartReqSeq: 0
+      };
+
+      function normalizeChain(c) {
+        const k = String(c || '').trim().toLowerCase();
+        if (k === 'solana' || k === 'sol') return 'sol';
+        if (k === 'ethereum' || k === 'eth') return 'eth';
+        if (k === 'bsc' || k === 'bnb') return 'bsc';
+        if (k === 'base') return 'base';
+        if (k === 'near') return 'near';
+        return k || 'sol';
+      }
+
+      function chainLabel(c) {
+        return normalizeChain(c).toUpperCase();
+      }
+
+      function tokenKey(chain, address) {
+        return `${normalizeChain(chain)}:${String(address || '').trim().toLowerCase()}`;
+      }
+
+      function esc(s) {
+        return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function fmtPrice(val) {
+        const n = Number(val);
+        if (!Number.isFinite(n) || n <= 0) return '—';
+        if (n >= 1000) return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+        if (n >= 1) return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+        if (n >= 0.01) return '$' + n.toFixed(4);
+        if (n >= 0.0001) return '$' + n.toFixed(6);
+        return '$' + n.toFixed(8).replace(/0+$/, '');
+      }
+
+      function fmtCompact(val) {
+        const n = Number(val);
+        if (!Number.isFinite(n) || n <= 0) return '—';
+        if (n >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B';
+        if (n >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M';
+        if (n >= 1e3) return '$' + (n / 1e3).toFixed(1) + 'K';
+        return '$' + Math.round(n);
+      }
+
+      function fmtVolShort(val) {
+        const n = Number(val);
+        if (!Number.isFinite(n) || n <= 0) return '$0';
+        return fmtCompact(n);
+      }
+
+      function isLightTheme() {
+        return document.documentElement.getAttribute('data-theme') === 'light';
+      }
+
+      function colors() {
+        return isLightTheme()
+          ? { up: '#0E9266', down: '#D13853', grid: 'rgba(15,23,42,0.08)', text: 'rgba(15,23,42,0.62)', cross: 'rgba(15,23,42,0.28)', bgFillUp: 'rgba(14,146,102,0.16)', bgFillDown: 'rgba(209,56,83,0.16)' }
+          : { up: '#4BB892', down: '#E2788A', grid: 'rgba(255,255,255,0.08)', text: 'rgba(226,232,240,0.62)', cross: 'rgba(226,232,240,0.32)', bgFillUp: 'rgba(75,184,146,0.18)', bgFillDown: 'rgba(226,120,138,0.18)' };
+      }
+
+      function logoHtml(logoUrl, sym, size) {
+        const sz = size || 34;
+        const cleanSym = String(sym || '?').toUpperCase();
+        const mono = esc(cleanSym.slice(0, 2));
+        const safeUrl = (typeof logoUrl === 'string' && /^https:\/\//i.test(logoUrl)) ? logoUrl : '';
+        if (safeUrl) {
+          return `<div class="mf-gem-logo" style="width:${sz}px;height:${sz}px;font-size:${Math.max(10, Math.round(sz * 0.32))}px;" dir="ltr"><img src="${esc(safeUrl)}" alt="${esc(cleanSym)}" referrerpolicy="no-referrer" onerror="this.remove();this.parentNode.textContent='${mono}';" /></div>`;
+        }
+        return `<div class="mf-gem-logo" style="width:${sz}px;height:${sz}px;font-size:${Math.max(10, Math.round(sz * 0.32))}px;" dir="ltr">${mono}</div>`;
+      }
+
+      function readWatchlist() {
+        try {
+          const raw = localStorage.getItem(WL_KEY);
+          if (!raw) return [];
+          const arr = JSON.parse(raw);
+          return Array.isArray(arr) ? arr.filter(x => x && x.address && x.chain) : [];
+        } catch (_e) {
+          return [];
+        }
+      }
+
+      function writeWatchlist(items) {
+        try {
+          localStorage.setItem(WL_KEY, JSON.stringify(items));
+        } catch (_e) {}
+      }
+
+      function isStarred(chain, address) {
+        if (!address) return false;
+        const k = tokenKey(chain, address);
+        return readWatchlist().some(x => tokenKey(x.chain, x.address) === k);
+      }
+
+      function toggleStar(tok) {
+        if (!tok || !tok.address) return false;
+        const k = tokenKey(tok.chain, tok.address);
+        const list = readWatchlist();
+        const idx = list.findIndex(x => tokenKey(x.chain, x.address) === k);
+        let added = false;
+        if (idx >= 0) {
+          list.splice(idx, 1);
+        } else {
+          list.unshift({
+            chain: normalizeChain(tok.chain),
+            address: String(tok.address).trim(),
+            symbol: String(tok.symbol || '').trim().toUpperCase(),
+            name: String(tok.name || tok.symbol || '').trim(),
+            logo: String(tok.logo || ''),
+            priceUsd: Number(tok.priceUsd) || null,
+            priceChange24h: Number.isFinite(Number(tok.priceChange24h)) ? Number(tok.priceChange24h) : null,
+            liquidityUsd: Number(tok.liquidityUsd) || null,
+            mcapUsd: Number(tok.mcapUsd) || null,
+            volume24hUsd: Number(tok.volume24hUsd) || null,
+            addedAt: Date.now()
+          });
+          added = true;
+        }
+        writeWatchlist(list);
+        syncUI();
+        renderWatchlistSheet();
+        return added;
+      }
+
+      function starSvg(filled) {
+        return filled
+          ? '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+      }
+
+      function syncBodyLock() {
+        if (typeof window.__myFeedScrollSync === 'function') window.__myFeedScrollSync();
+      }
+
+      function openSheet(sheetId, bdId) {
+        const sh = document.getElementById(sheetId);
+        const bd = document.getElementById(bdId);
+        if (sh) sh.classList.add('open');
+        if (bd) bd.classList.add('open');
+        syncBodyLock();
+      }
+
+      function closeSheet(sheetId, bdId) {
+        const sh = document.getElementById(sheetId);
+        const bd = document.getElementById(bdId);
+        if (sh) sh.classList.remove('open');
+        if (bd) bd.classList.remove('open');
+        syncBodyLock();
+      }
+
+      function syncUI() {
+        const list = readWatchlist();
+        const badge = document.getElementById('scrWlCountBadge');
+        const wlHdrBtn = document.getElementById('scrOpenWatchlistBtn');
+        if (badge) {
+          if (list.length > 0) {
+            badge.textContent = String(list.length);
+            badge.classList.remove('hidden');
+          } else {
+            badge.textContent = '0';
+            badge.classList.add('hidden');
+          }
+        }
+        if (wlHdrBtn) {
+          wlHdrBtn.classList.toggle('has-items', list.length > 0);
+        }
+        const keySet = new Set(list.map(x => tokenKey(x.chain, x.address)));
+        document.querySelectorAll('[data-scr-star-btn="1"]').forEach(btn => {
+          const ch = btn.getAttribute('data-st-chain') || '';
+          const addr = btn.getAttribute('data-st-addr') || '';
+          const active = addr && keySet.has(tokenKey(ch, addr));
+          btn.classList.toggle('is-starred', Boolean(active));
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.innerHTML = starSvg(Boolean(active));
+        });
+        const chartStarBtn = document.getElementById('scrChartStarBtn');
+        if (chartStarBtn && state.chartToken) {
+          const active = keySet.has(tokenKey(state.chartToken.chain, state.chartToken.address));
+          chartStarBtn.classList.toggle('is-starred', active);
+          chartStarBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          chartStarBtn.innerHTML = starSvg(active);
+        }
+        const detailStarBtn = document.getElementById('scrDetailStarBtn');
+        if (detailStarBtn && detailStarBtn.dataset.tokAddr) {
+          const active = keySet.has(tokenKey(detailStarBtn.dataset.tokChain || '', detailStarBtn.dataset.tokAddr));
+          detailStarBtn.classList.toggle('is-starred', active);
+          detailStarBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          detailStarBtn.innerHTML = starSvg(active);
+        }
+      }
+
+      function bindDetailStar(tok) {
+        const btn = document.getElementById('scrDetailStarBtn');
+        if (!btn || !tok) return;
+        btn.dataset.tokChain = normalizeChain(tok.chain);
+        btn.dataset.tokAddr = String(tok.address || '');
+        btn.dataset.tokJson = JSON.stringify(tok);
+        syncUI();
+      }
+
+      function renderTokenCard(item, opts) {
+        const ch = normalizeChain(item.chain);
+        const sym = String(item.symbol || '').toUpperCase();
+        const name = String(item.name || sym);
+        const addr = String(item.address || '');
+        const pct = Number.isFinite(Number(item.priceChange24h)) ? Number(item.priceChange24h) : null;
+        const pos = pct !== null && pct >= 0;
+        const active = isStarred(ch, addr);
+        const stats = [];
+        if (Number(item.liquidityUsd) > 0) stats.push('Liq ' + fmtCompact(item.liquidityUsd));
+        if (Number(item.mcapUsd) > 0) stats.push('MCap ' + fmtCompact(item.mcapUsd));
+        if (Number(item.volume24hUsd) > 0) stats.push('Vol ' + fmtCompact(item.volume24hUsd));
+        return `<div class="mf-v90-row ios-press" data-v90-card="1" data-ch-chain="${esc(ch)}" data-ch-addr="${esc(addr)}" data-ch-sym="${esc(sym)}" data-ch-name="${esc(name)}" data-ch-logo="${esc(item.logo || '')}" data-ch-price="${esc(String(item.priceUsd ?? ''))}" data-ch-pct="${esc(String(pct ?? ''))}" data-ch-liq="${esc(String(item.liquidityUsd ?? ''))}" data-ch-mc="${esc(String(item.mcapUsd ?? ''))}" data-ch-vol="${esc(String(item.volume24hUsd ?? ''))}">
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            ${logoHtml(item.logo || '', sym, 34)}
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 min-w-0" dir="ltr">
+                <span class="text-[12.5px] font-black truncate mf-scr-sym-trigger" data-scr-open-chart="1" data-ch-chain="${esc(ch)}" data-ch-addr="${esc(addr)}" data-ch-sym="${esc(sym)}" data-ch-name="${esc(name)}" data-ch-logo="${esc(item.logo || '')}" data-ch-price="${esc(String(item.priceUsd ?? ''))}" data-ch-pct="${esc(String(pct ?? ''))}" data-ch-liq="${esc(String(item.liquidityUsd ?? ''))}" data-ch-mc="${esc(String(item.mcapUsd ?? ''))}" data-ch-vol="${esc(String(item.volume24hUsd ?? ''))}">${esc(sym || name)}</span>
+                <span class="mf-gem-chain-pill">${esc(chainLabel(ch))}</span>
+              </div>
+              <div class="text-[9.5px] opacity-65 truncate mt-0.5" dir="ltr">${esc(stats.length ? stats.join(' · ') : name)}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0" dir="ltr">
+            <div class="flex flex-col items-end">
+              <span class="text-[12px] font-black tabular-nums">${esc(fmtPrice(item.priceUsd))}</span>
+              <span class="text-[10px] font-bold tabular-nums ${pct !== null ? (pos ? 'mf-v90-pos' : 'mf-v90-neg') : 'opacity-50'}">${pct !== null ? ((pos ? '+' : '') + pct.toFixed(1) + '%') : '—'}</span>
+            </div>
+            <button type="button" class="mf-scr-star-btn ios-press ${active ? 'is-starred' : ''}" data-scr-star-btn="1" data-st-chain="${esc(ch)}" data-st-addr="${esc(addr)}" data-st-sym="${esc(sym)}" data-st-name="${esc(name)}" data-st-logo="${esc(item.logo || '')}" data-st-price="${esc(String(item.priceUsd ?? ''))}" data-st-pct="${esc(String(pct ?? ''))}" data-st-liq="${esc(String(item.liquidityUsd ?? ''))}" data-st-mc="${escapeAttr(item.mcapUsd)}" data-st-vol="${escapeAttr(item.volume24hUsd)}" aria-label="${opts && opts.wl ? 'حذف از واچ‌لیست اسکرینر' : 'افزودن به واچ‌لیست اسکرینر'}">${starSvg(active)}</button>
+          </div>
+        </div>`;
+      }
+
+      function escapeAttr(v) {
+        return esc(v === null || v === undefined ? '' : String(v));
+      }
+
+      function renderWatchlistSheet() {
+        const body = document.getElementById('scrWatchlistBody');
+        const sub = document.getElementById('scrWatchlistSub');
+        if (!body) return;
+        const list = readWatchlist();
+        if (sub) {
+          sub.textContent = list.length
+            ? `${list.length} توکن پین‌شده · مستقل از واچ‌لیست اصلی`
+            : 'مستقل از واچ‌لیست اصلی · ذخیره دائم تا حذف دستی';
+        }
+        if (!list.length) {
+          body.innerHTML = '<div class="text-center py-9 px-4 space-y-1.5"><p class="text-[12.5px] font-extrabold">واچ‌لیست اسکرینر خالی است</p><p class="text-[10.5px] opacity-65 leading-relaxed">روی آیکون ستاره کنار هر توکن در اسکرینر، Hot Token یا جستجو بزنید تا اینجا پین شود.</p></div>';
+          return;
+        }
+        body.innerHTML = list.map(it => renderTokenCard(it, { wl: true })).join('');
+      }
+
+      async function runSearch() {
+        const input = document.getElementById('scrSearchInput');
+        const box = document.getElementById('scrSearchResults');
+        if (!input || !box) return;
+        const q = String(input.value || '').trim();
+        if (!q) {
+          box.innerHTML = '<div class="text-center py-8 text-[11.5px] opacity-65">نام، نماد (مثلاً <span dir="ltr" class="font-bold">2027</span>) یا آدرس قرارداد را وارد کنید.</div>';
+          return;
+        }
+        box.innerHTML = '<div class="py-10 flex flex-col items-center gap-2"><span class="w-6 h-6 border-2 rounded-full animate-spin mf-v90-spin"></span><span class="text-[11px] font-bold opacity-70">در حال جستجو با فیلتر ضدتوکن جعلی...</span></div>';
+        try {
+          const url = `${API_BASE}/api/screener/search?q=${encodeURIComponent(q)}&chain=${encodeURIComponent(state.searchChain)}&minLiq=${encodeURIComponent(state.searchMinLiq)}&minVol=${encodeURIComponent(state.searchMinVol)}`;
+          const res = await fetch(url);
+          const data = await res.json();
+          if (!res.ok || !data || !data.ok) {
+            box.innerHTML = `<div class="text-center py-7 text-[11.5px] font-bold mf-v90-neg">${esc((data && data.error) || 'خطا در جستجو')}</div>`;
+            return;
+          }
+          const items = Array.isArray(data.items) ? data.items : [];
+          state.searchItems = items;
+          if (!items.length) {
+            box.innerHTML = '<div class="text-center py-8 px-4 text-[11.5px] opacity-70 leading-relaxed">توکن معتبری با این فیلتر یافت نشد. می‌توانید حداقل نقدینگی یا حجم را کاهش دهید.</div>';
+            return;
+          }
+          box.innerHTML = items.map(it => renderTokenCard(it, { wl: false })).join('');
+          syncUI();
+        } catch (_err) {
+          box.innerHTML = '<div class="text-center py-7 text-[11.5px] font-bold mf-v90-neg">ارتباط با سرور جستجو برقرار نشد.</div>';
+        }
+      }
+
+      function renderChartMeta() {
+        const tok = state.chartToken;
+        if (!tok) return;
+        const logoEl = document.getElementById('scrChartLogo');
+        const nameEl = document.getElementById('scrChartName');
+        const pairEl = document.getElementById('scrChartPair');
+        const priceEl = document.getElementById('scrChartPrice');
+        const deltaEl = document.getElementById('scrChartDelta');
+        const hlEl = document.getElementById('scrChartHL');
+        const srcEl = document.getElementById('scrChartSourceHint');
+
+        if (logoEl) {
+          logoEl.outerHTML = logoHtml(tok.logo || '', tok.symbol || '', 38).replace('<div class="mf-gem-logo"', '<div id="scrChartLogo" class="mf-gem-logo"');
+        }
+        if (nameEl) nameEl.textContent = tok.symbol || tok.name || '—';
+        if (pairEl) pairEl.textContent = `${chainLabel(tok.chain)} · ${tok.name || tok.symbol || ''}`;
+
+        const cs = state.chartCandles;
+        const c = colors();
+        if (cs.length > 0) {
+          const firstOpen = cs[0].open;
+          const lastClose = cs[cs.length - 1].close;
+          const hi = cs.reduce((m, x) => Math.max(m, x.high), cs[0].high);
+          const lo = cs.reduce((m, x) => Math.min(m, x.low), cs[0].low);
+          const pct = firstOpen > 0 ? ((lastClose - firstOpen) / firstOpen) * 100 : 0;
+          const isUp = pct >= 0;
+          if (priceEl) priceEl.textContent = fmtPrice(lastClose);
+          if (deltaEl) {
+            deltaEl.textContent = `${isUp ? '+' : ''}${pct.toFixed(2)}%`;
+            deltaEl.style.color = isUp ? c.up : c.down;
+          }
+          if (hlEl) hlEl.textContent = `H ${fmtPrice(hi)}  ·  L ${fmtPrice(lo)}`;
+        } else {
+          if (priceEl) priceEl.textContent = fmtPrice(tok.priceUsd);
+          if (deltaEl) {
+            deltaEl.innerHTML = '&nbsp;';
+            deltaEl.style.color = '';
+          }
+          if (hlEl) hlEl.innerHTML = '&nbsp;';
+        }
+
+        if (srcEl) {
+          if (state.chartSource === 'gmgn') srcEl.textContent = 'GMGN';
+          else if (state.chartSource === 'geckoterminal') srcEl.textContent = 'GeckoTerminal';
+          else srcEl.textContent = '—';
+        }
+        syncUI();
+      }
+
+      function drawChart() {
+        const canvas = document.getElementById('scrChartCanvas');
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(260, Math.floor(rect.width || 340));
+        const h = Math.max(200, Math.floor(rect.height || 250));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, h);
+
+        const cs = state.chartCandles;
+        if (!cs.length) return;
+        const c = colors();
+        const padTop = 14;
+        const padBottom = 22;
+        const padLeft = 8;
+        const padRight = 64;
+        const plotW = w - padLeft - padRight;
+        const plotH = h - padTop - padBottom;
+
+        let minP = cs[0].low;
+        let maxP = cs[0].high;
+        for (let i = 1; i < cs.length; i++) {
+          if (cs[i].low < minP) minP = cs[i].low;
+          if (cs[i].high > maxP) maxP = cs[i].high;
+        }
+        if (maxP <= minP) {
+          maxP = minP * 1.02;
+          minP = minP * 0.98;
+        }
+        const padR = (maxP - minP) * 0.08;
+        minP = Math.max(0, minP - padR);
+        maxP = maxP + padR;
+        const yOf = p => padTop + (1 - (p - minP) / (maxP - minP)) * plotH;
+        const stepX = cs.length > 1 ? plotW / (cs.length - 1) : plotW;
+
+        // Horizontal grid + right Y-axis labels
+        ctx.font = '600 9.5px ui-sans-serif, system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        const rows = 4;
+        for (let r = 0; r <= rows; r++) {
+          const val = minP + ((maxP - minP) * (rows - r)) / rows;
+          const y = yOf(val);
+          ctx.strokeStyle = c.grid;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(padLeft, y);
+          ctx.lineTo(w - padRight, y);
+          ctx.stroke();
+          ctx.fillStyle = c.text;
+          ctx.fillText(fmtPrice(val), w - padRight + 6, y);
+        }
+
+        if (state.chartMode === 'line') {
+          const isUp = cs[cs.length - 1].close >= cs[0].open;
+          const stroke = isUp ? c.up : c.down;
+          ctx.beginPath();
+          for (let i = 0; i < cs.length; i++) {
+            const x = padLeft + i * stepX;
+            const y = yOf(cs[i].close);
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.lineTo(padLeft + (cs.length - 1) * stepX, padTop + plotH);
+          ctx.lineTo(padLeft, padTop + plotH);
+          ctx.closePath();
+          ctx.fillStyle = isUp ? c.bgFillUp : c.bgFillDown;
+          ctx.fill();
+        } else {
+          const candleW = Math.max(2, Math.min(9, (plotW / cs.length) * 0.68));
+          for (let i = 0; i < cs.length; i++) {
+            const bar = cs[i];
+            const x = padLeft + i * stepX;
+            const yO = yOf(bar.open);
+            const yC = yOf(bar.close);
+            const yH = yOf(bar.high);
+            const yL = yOf(bar.low);
+            const up = bar.close >= bar.open;
+            const col = up ? c.up : c.down;
+            ctx.strokeStyle = col;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(x, yH);
+            ctx.lineTo(x, yL);
+            ctx.stroke();
+            ctx.fillStyle = col;
+            const top = Math.min(yO, yC);
+            const bh = Math.max(1.5, Math.abs(yC - yO));
+            ctx.fillRect(x - candleW / 2, top, candleW, bh);
+          }
+        }
+
+        // Current price badge on right Y-axis
+        const last = cs[cs.length - 1];
+        const lastY = yOf(last.close);
+        const badgeCol = last.close >= cs[0].open ? c.up : c.down;
+        ctx.fillStyle = badgeCol;
+        ctx.beginPath();
+        const bx = w - padRight + 2;
+        const bw = padRight - 4;
+        const bh = 16;
+        if (typeof ctx.roundRect === 'function') {
+          ctx.roundRect(bx, lastY - bh / 2, bw, bh, 4);
+        } else {
+          ctx.rect(bx, lastY - bh / 2, bw, bh);
+        }
+        ctx.fill();
+        ctx.fillStyle = '#091310';
+        ctx.font = '700 9px ui-sans-serif, system-ui, sans-serif';
+        ctx.fillText(fmtPrice(last.close), bx + 4, lastY);
+
+        // Crosshair
+        const hi = state.chartHoverIdx;
+        if (hi >= 0 && hi < cs.length) {
+          const bar = cs[hi];
+          const hx = padLeft + hi * stepX;
+          const hy = yOf(bar.close);
+          ctx.strokeStyle = c.cross;
+          ctx.setLineDash([3, 3]);
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(hx, padTop);
+          ctx.lineTo(hx, padTop + plotH);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(padLeft, hy);
+          ctx.lineTo(w - padRight, hy);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = badgeCol;
+          ctx.beginPath();
+          ctx.arc(hx, hy, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function updateScrubText(idx) {
+        const el = document.getElementById('scrChartScrubInfo');
+        if (!el) return;
+        const cs = state.chartCandles;
+        if (idx < 0 || idx >= cs.length) {
+          el.innerHTML = '&nbsp;';
+          return;
+        }
+        const bar = cs[idx];
+        const d = new Date(bar.time * 1000);
+        const ts = `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+        el.textContent = `${ts} · O ${fmtPrice(bar.open)} H ${fmtPrice(bar.high)} L ${fmtPrice(bar.low)} C ${fmtPrice(bar.close)} · V ${fmtVolShort(bar.volume)}`;
+      }
+
+      async function loadChartData(tf) {
+        const tok = state.chartToken;
+        if (!tok || !tok.address) return;
+        state.chartTf = tf || state.chartTf || '1d';
+        const seq = ++state.chartReqSeq;
+        const loadingEl = document.getElementById('scrChartLoading');
+        const noticeEl = document.getElementById('scrChartNotice');
+        if (loadingEl) loadingEl.classList.remove('hidden');
+        if (noticeEl) { noticeEl.classList.add('hidden'); noticeEl.textContent = ''; }
+        document.querySelectorAll('#scrChartTfRow [data-scr-chart-tf]').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-scr-chart-tf') === state.chartTf);
+        });
+        try {
+          const url = `${API_BASE}/api/screener/chart?chain=${encodeURIComponent(normalizeChain(tok.chain))}&address=${encodeURIComponent(tok.address)}&tf=${encodeURIComponent(state.chartTf)}`;
+          const res = await fetch(url);
+          const data = await res.json();
+          if (seq !== state.chartReqSeq) return;
+          if (!res.ok || !data || !data.ok || !Array.isArray(data.candles) || !data.candles.length) {
+            state.chartCandles = [];
+            state.chartSource = '';
+            renderChartMeta();
+            drawChart();
+            if (noticeEl) {
+              noticeEl.textContent = (data && data.error) || 'داده نمودار برای این توکن یافت نشد.';
+              noticeEl.classList.remove('hidden');
+            }
+            return;
+          }
+          state.chartCandles = data.candles;
+          state.chartSource = String(data.source || '');
+          state.chartHoverIdx = -1;
+          updateScrubText(-1);
+          renderChartMeta();
+          drawChart();
+        } catch (_err) {
+          if (seq !== state.chartReqSeq) return;
+          state.chartCandles = [];
+          state.chartSource = '';
+          renderChartMeta();
+          drawChart();
+          if (noticeEl) {
+            noticeEl.textContent = 'خطا در دریافت داده نمودار.';
+            noticeEl.classList.remove('hidden');
+          }
+        } finally {
+          if (seq === state.chartReqSeq && loadingEl) loadingEl.classList.add('hidden');
+        }
+      }
+
+      function openChart(tok) {
+        if (!tok || !tok.address) return;
+        state.chartToken = {
+          chain: normalizeChain(tok.chain),
+          address: String(tok.address).trim(),
+          symbol: String(tok.symbol || '').trim().toUpperCase(),
+          name: String(tok.name || tok.symbol || '').trim(),
+          logo: String(tok.logo || ''),
+          priceUsd: Number(tok.priceUsd) || null,
+          priceChange24h: Number.isFinite(Number(tok.priceChange24h)) ? Number(tok.priceChange24h) : null,
+          liquidityUsd: Number(tok.liquidityUsd) || null,
+          mcapUsd: Number(tok.mcapUsd) || null,
+          volume24hUsd: Number(tok.volume24hUsd) || null
+        };
+        state.chartCandles = [];
+        state.chartSource = '';
+        state.chartHoverIdx = -1;
+        updateScrubText(-1);
+        renderChartMeta();
+        openSheet('scrChartSheet', 'scrChartBackdrop');
+        loadChartData(state.chartTf);
+      }
+
+      function tokenFromEl(el, prefix) {
+        return {
+          chain: el.getAttribute(`data-${prefix}-chain`) || '',
+          address: el.getAttribute(`data-${prefix}-addr`) || '',
+          symbol: el.getAttribute(`data-${prefix}-sym`) || '',
+          name: el.getAttribute(`data-${prefix}-name`) || '',
+          logo: el.getAttribute(`data-${prefix}-logo`) || '',
+          priceUsd: el.getAttribute(`data-${prefix}-price`),
+          priceChange24h: el.getAttribute(`data-${prefix}-pct`),
+          liquidityUsd: el.getAttribute(`data-${prefix}-liq`),
+          mcapUsd: el.getAttribute(`data-${prefix}-mc`),
+          volume24hUsd: el.getAttribute(`data-${prefix}-vol`)
+        };
+      }
+
+      // Global delegated click bindings (capture phase for star & chart triggers)
+      document.addEventListener('click', (ev) => {
+        const target = ev.target;
+        if (!target || typeof target.closest !== 'function') return;
+
+        // Open Search sheet from header button
+        if (target.closest('#scrOpenSearchBtn')) {
+          ev.preventDefault();
+          openSheet('scrSearchSheet', 'scrSearchBackdrop');
+          setTimeout(() => {
+            const inp = document.getElementById('scrSearchInput');
+            if (inp) inp.focus();
+          }, 120);
+          return;
+        }
+        // Open Screener Watchlist sheet from header button
+        if (target.closest('#scrOpenWatchlistBtn')) {
+          ev.preventDefault();
+          renderWatchlistSheet();
+          openSheet('scrWatchlistSheet', 'scrWatchlistBackdrop');
+          return;
+        }
+        // Star button in Screener / Hot Token / Search / Watchlist card
+        const starBtn = target.closest('[data-scr-star-btn="1"]');
+        if (starBtn) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          toggleStar(tokenFromEl(starBtn, 'st'));
+          return;
+        }
+        // Star button inside #scrDetailSheet header
+        const dStar = target.closest('#scrDetailStarBtn');
+        if (dStar && dStar.dataset.tokJson) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          try { toggleStar(JSON.parse(dStar.dataset.tokJson)); } catch (_e) {}
+          return;
+        }
+        // Star button inside #scrChartSheet header
+        if (target.closest('#scrChartStarBtn')) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          if (state.chartToken) toggleStar(state.chartToken);
+          return;
+        }
+        // Token name/ticker trigger -> open Token Price Chart
+        const chartTrig = target.closest('[data-scr-open-chart="1"]');
+        if (chartTrig) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          openChart(tokenFromEl(chartTrig, 'ch'));
+          return;
+        }
+        // Card body inside Search / Screener Watchlist -> open Chart
+        const v90Card = target.closest('[data-v90-card="1"]');
+        if (v90Card) {
+          openChart(tokenFromEl(v90Card, 'ch'));
+          return;
+        }
+        // Close buttons & backdrops
+        if (target.closest('#scrSearchCloseBtn') || target.id === 'scrSearchBackdrop') {
+          closeSheet('scrSearchSheet', 'scrSearchBackdrop');
+          return;
+        }
+        if (target.closest('#scrWatchlistCloseBtn') || target.id === 'scrWatchlistBackdrop') {
+          closeSheet('scrWatchlistSheet', 'scrWatchlistBackdrop');
+          return;
+        }
+        if (target.closest('#scrChartCloseBtn') || target.id === 'scrChartBackdrop') {
+          closeSheet('scrChartSheet', 'scrChartBackdrop');
+          return;
+        }
+        // Search filter chips
+        const sChain = target.closest('#scrSearchChainRow [data-s-chain]');
+        if (sChain) {
+          state.searchChain = sChain.getAttribute('data-s-chain') || 'all';
+          document.querySelectorAll('#scrSearchChainRow [data-s-chain]').forEach(b => b.classList.toggle('is-active', b === sChain));
+          if ((document.getElementById('scrSearchInput')?.value || '').trim()) runSearch();
+          return;
+        }
+        const sLiq = target.closest('#scrSearchLiqRow [data-s-liq]');
+        if (sLiq) {
+          state.searchMinLiq = Number(sLiq.getAttribute('data-s-liq')) || 0;
+          document.querySelectorAll('#scrSearchLiqRow [data-s-liq]').forEach(b => b.classList.toggle('is-active', b === sLiq));
+          if ((document.getElementById('scrSearchInput')?.value || '').trim()) runSearch();
+          return;
+        }
+        const sVol = target.closest('#scrSearchVolRow [data-s-vol]');
+        if (sVol) {
+          state.searchMinVol = Number(sVol.getAttribute('data-s-vol')) || 0;
+          document.querySelectorAll('#scrSearchVolRow [data-s-vol]').forEach(b => b.classList.toggle('is-active', b === sVol));
+          if ((document.getElementById('scrSearchInput')?.value || '').trim()) runSearch();
+          return;
+        }
+        // Chart timeframe chips
+        const tfBtn = target.closest('#scrChartTfRow [data-scr-chart-tf]');
+        if (tfBtn) {
+          const tf = tfBtn.getAttribute('data-scr-chart-tf') || '1d';
+          if (tf !== state.chartTf) loadChartData(tf);
+          return;
+        }
+        // Chart mode toggle (Candles <-> Line)
+        if (target.closest('#scrChartModeBtn')) {
+          state.chartMode = state.chartMode === 'candle' ? 'line' : 'candle';
+          const ico = document.getElementById('scrChartModeIcon');
+          if (ico) {
+            ico.innerHTML = state.chartMode === 'candle'
+              ? '<path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8" />'
+              : '<path stroke-linecap="round" stroke-linejoin="round" d="M8 4v16M6 8h4v6H6zM16 5v14M14 9h4v6h-4z" />';
+          }
+          drawChart();
+        }
+      }, true);
+
+      // Search form submit & debounce
+      const sForm = document.getElementById('scrSearchForm');
+      if (sForm) {
+        sForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (state.searchTimer) clearTimeout(state.searchTimer);
+          runSearch();
+        });
+      }
+      const sInp = document.getElementById('scrSearchInput');
+      if (sInp) {
+        sInp.addEventListener('input', () => {
+          if (state.searchTimer) clearTimeout(state.searchTimer);
+          state.searchTimer = setTimeout(() => {
+            if (String(sInp.value || '').trim().length >= 2) runSearch();
+          }, 420);
+        });
+      }
+
+      // Crosshair hover/touch on chart canvas
+      const canvas = document.getElementById('scrChartCanvas');
+      if (canvas) {
+        const handlePointer = (clientX) => {
+          const cs = state.chartCandles;
+          if (!cs.length) return;
+          const rect = canvas.getBoundingClientRect();
+          const padLeft = 8;
+          const padRight = 64;
+          const plotW = Math.max(1, rect.width - padLeft - padRight);
+          const relX = Math.max(0, Math.min(plotW, clientX - rect.left - padLeft));
+          const idx = Math.max(0, Math.min(cs.length - 1, Math.round((relX / plotW) * (cs.length - 1))));
+          if (idx !== state.chartHoverIdx) {
+            state.chartHoverIdx = idx;
+            updateScrubText(idx);
+            drawChart();
+          }
+        };
+        canvas.addEventListener('pointermove', (e) => handlePointer(e.clientX));
+        canvas.addEventListener('pointerdown', (e) => handlePointer(e.clientX));
+        canvas.addEventListener('pointerleave', () => {
+          state.chartHoverIdx = -1;
+          updateScrubText(-1);
+          drawChart();
+        });
+      }
+
+      // ESC closes top-most v90 sheet
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (document.getElementById('scrChartSheet')?.classList.contains('open')) {
+          closeSheet('scrChartSheet', 'scrChartBackdrop');
+        } else if (document.getElementById('scrSearchSheet')?.classList.contains('open')) {
+          closeSheet('scrSearchSheet', 'scrSearchBackdrop');
+        } else if (document.getElementById('scrWatchlistSheet')?.classList.contains('open')) {
+          closeSheet('scrWatchlistSheet', 'scrWatchlistBackdrop');
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (document.getElementById('scrChartSheet')?.classList.contains('open')) drawChart();
+      });
+
+      window.__mfScrV90 = {
+        syncUI,
+        bindDetailStar,
+        openChart,
+        renderWatchlistSheet
+      };
+
+      syncUI();
+    })();
   </script>
 
 </body>
