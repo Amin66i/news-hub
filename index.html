@@ -959,8 +959,15 @@
       width: 100%;
       min-height: 55vh;
     }
+    /* v95 strict mutual exclusion: ONLY the single active inline panel is visible */
+    #inlineToolSection > [data-inline-kind] {
+      display: none !important;
+    }
+    #inlineToolSection > [data-inline-kind].is-active {
+      display: flex !important;
+    }
     .v94-inline-shell {
-      display: flex;
+      display: none;
       flex-direction: column;
       border-radius: 20px;
       border: 1px solid var(--v86-border);
@@ -3468,7 +3475,7 @@
       visibility: hidden;
       pointer-events: none;
       will-change: opacity, backdrop-filter;
-      transition: opacity 340ms cubic-bezier(0.32, 0.72, 0, 1), backdrop-filter 340ms cubic-bezier(0.32, 0.72, 0, 1), -webkit-backdrop-filter 340ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 340ms;
+      transition: opacity 500ms cubic-bezier(0.4, 0, 0.2, 1), backdrop-filter 500ms cubic-bezier(0.4, 0, 0.2, 1), -webkit-backdrop-filter 500ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 500ms;
     }
     #desktopDrawerBackdrop.open {
       opacity: 1;
@@ -3476,7 +3483,7 @@
       pointer-events: auto;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), backdrop-filter 420ms cubic-bezier(0.22, 1, 0.36, 1), -webkit-backdrop-filter 420ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+      transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), backdrop-filter 600ms cubic-bezier(0.22, 1, 0.36, 1), -webkit-backdrop-filter 600ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
     }
     html[data-theme="light"] #desktopDrawerBackdrop {
       background: rgba(15, 23, 42, 0.24);
@@ -3505,14 +3512,29 @@
       pointer-events: none;
       will-change: transform, opacity;
       touch-action: pan-y;
-      transition: transform 340ms cubic-bezier(0.32, 0.72, 0, 1), opacity 340ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 340ms;
+      transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1), opacity 500ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 500ms;
     }
     #desktopMenuDrawer.open {
       transform: translate3d(0, 0, 0) scale(1);
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+      transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+    }
+    #desktopMenuDrawer.is-closing {
+      transform: translate3d(calc(100% + 28px), 0, 0) scale(0.985);
+      opacity: 0;
+      visibility: visible;
+      pointer-events: none;
+      transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1), opacity 500ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 500ms;
+    }
+    #desktopDrawerBackdrop.is-closing {
+      opacity: 0;
+      visibility: visible;
+      pointer-events: none;
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      transition: opacity 500ms cubic-bezier(0.4, 0, 0.2, 1), backdrop-filter 500ms cubic-bezier(0.4, 0, 0.2, 1), -webkit-backdrop-filter 500ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 500ms;
     }
     #desktopMenuDrawer.is-swiping {
       transition: none !important;
@@ -4695,7 +4717,7 @@
       background: #141720 !important;
       border-color: rgba(255, 255, 255, 0.10) !important;
       box-shadow: none !important;
-      transition: transform 340ms cubic-bezier(0.32, 0.72, 0, 1), opacity 340ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 340ms;
+      transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1), opacity 500ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 500ms;
     }
     html.is-android[data-theme="light"] .wl-chart-sheet,
     html.is-android[data-theme="light"] #wlChartSheet,
@@ -4704,7 +4726,7 @@
       background: #FFFFFF !important;
       border-color: rgba(15, 23, 42, 0.10) !important;
       box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.08) !important;
-      transition: transform 340ms cubic-bezier(0.32, 0.72, 0, 1), opacity 340ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 340ms;
+      transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1), opacity 500ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 500ms;
     }
     /* Android Settings sheet: opaque container + flat fast inner controls + native smooth scroll */
     html.is-android #manageDrawer {
@@ -11453,7 +11475,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 340ms cubic-bezier(0.32, 0.72, 0, 1), backdrop-filter 340ms cubic-bezier(0.32, 0.72, 0, 1), -webkit-backdrop-filter 340ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 340ms;
+      transition: opacity 500ms cubic-bezier(0.4, 0, 0.2, 1), backdrop-filter 500ms cubic-bezier(0.4, 0, 0.2, 1), -webkit-backdrop-filter 500ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 500ms;
     }
     #desktopDrawerBackdrop.open {
       opacity: 1;
@@ -11461,7 +11483,7 @@
       pointer-events: auto;
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), backdrop-filter 420ms cubic-bezier(0.22, 1, 0.36, 1), -webkit-backdrop-filter 420ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+      transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), backdrop-filter 600ms cubic-bezier(0.22, 1, 0.36, 1), -webkit-backdrop-filter 600ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
     }
     html[data-theme="light"] #desktopDrawerBackdrop {
       background: rgba(15, 23, 42, 0.22);
@@ -11480,14 +11502,14 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: transform 340ms cubic-bezier(0.32, 0.72, 0, 1), opacity 340ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 340ms;
+      transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1), opacity 500ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 500ms;
     }
     #desktopMenuDrawer.open {
       transform: translate3d(0, 0, 0) scale(1);
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+      transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
     }
     html[data-theme="light"] #desktopMenuDrawer {
       background: rgba(255, 255, 255, 0.84);
@@ -11764,12 +11786,13 @@
       font-weight: 800;
       letter-spacing: 0.04em;
       color: var(--v86-muted);
-      padding: 0 26px 0 4px;
+      padding: 0 46px 0 4px;
     }
     .v89-foi-row-wrap {
       display: grid;
-      grid-template-columns: 1fr 16px;
-      gap: 6px;
+      grid-template-columns: minmax(0, 1fr) 28px;
+      gap: 14px;
+      padding-right: 4px;
       align-items: stretch;
     }
     .v89-foi-grid {
@@ -11826,6 +11849,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      width: 28px;
+      min-width: 28px;
+      white-space: nowrap;
+      line-height: 1;
+      text-align: center;
       font-size: 8.5px;
       font-weight: 800;
       letter-spacing: 0.05em;
@@ -22580,9 +22608,11 @@ function normalizePersianGlossaryTerms(rawText) {
             window.scrollTo({ top: 0, behavior: 'smooth' });
             return;
           }
+          window.__mfCurrentActiveTab = nextTab;
           state.onlyBookmarks = false;
           state.activeTab = nextTab;
-            state.activeFilter = 'All';
+          state.activeFilter = 'All';
+          if (typeof window.__mfSyncCollapsedDockIcon === 'function') window.__mfSyncCollapsedDockIcon();
           state.activeSource = 'all';
           state.activeOnchainMetric = 'all';
 
@@ -22613,10 +22643,12 @@ function normalizePersianGlossaryTerms(rawText) {
       window.switchToTab = function(nextTab) {
         if (!nextTab) return;
         window.__mfActiveInlineSection = null;
+        window.__mfCurrentActiveTab = nextTab;
         const _inlineEl = document.getElementById('inlineToolSection');
         if (_inlineEl) _inlineEl.classList.add('hidden');
         state.onlyBookmarks = false;
         state.activeTab = nextTab;
+        if (typeof window.__mfSyncCollapsedDockIcon === 'function') window.__mfSyncCollapsedDockIcon();
         state.activeFilter = 'All';
         state.activeSource = 'all';
         state.activeOnchainMetric = 'all';
@@ -29478,11 +29510,14 @@ ${JSON.stringify(compactPayload)}`;
         }
       }
 
+      let _mfDrawerCloseTimer = null;
       function openDesktopMenu() {
         const { btn, drawer, backdrop } = getDesktopDrawerEls();
         if (!drawer || !backdrop) return;
+        if (_mfDrawerCloseTimer) { clearTimeout(_mfDrawerCloseTimer); _mfDrawerCloseTimer = null; }
         syncDesktopDrawerActive();
-        drawer.classList.remove('is-swiping');
+        drawer.classList.remove('is-swiping', 'is-closing');
+        backdrop.classList.remove('is-closing');
         drawer.style.transform = '';
         backdrop.style.opacity = '';
         backdrop.classList.add('open');
@@ -29499,11 +29534,19 @@ ${JSON.stringify(compactPayload)}`;
         drawer.classList.remove('is-swiping');
         drawer.style.transform = '';
         backdrop.style.opacity = '';
+        drawer.classList.add('is-closing');
+        backdrop.classList.add('is-closing');
         backdrop.classList.remove('open');
         drawer.classList.remove('open');
         backdrop.setAttribute('aria-hidden', 'true');
         drawer.setAttribute('aria-hidden', 'true');
         if (btn) btn.setAttribute('aria-expanded', 'false');
+        if (_mfDrawerCloseTimer) clearTimeout(_mfDrawerCloseTimer);
+        _mfDrawerCloseTimer = setTimeout(() => {
+          _mfDrawerCloseTimer = null;
+          drawer.classList.remove('is-closing');
+          backdrop.classList.remove('is-closing');
+        }, 520);
         if (typeof syncBodyScrollLock === 'function') syncBodyScrollLock();
       }
 
@@ -30014,7 +30057,7 @@ ${JSON.stringify(compactPayload)}`;
               </span>
             </span>
             <span class="flex items-center gap-1.5 shrink-0">
-              <span class="mf-v86-drawer-tag" dir="ltr">v94</span>
+              <span class="mf-v86-drawer-tag" dir="ltr">v95</span>
               <svg class="mf-drawer-chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
             </span>
           </button>
@@ -34880,8 +34923,47 @@ ${JSON.stringify(compactPayload)}`;
       }
     }
 
+    const INLINE_COLLAPSED_ICONS = {
+      ai: {
+        label: 'تکنولوژی و هوش مصنوعی',
+        svg: '<svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" data-dock-icon="ai"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>'
+      },
+      glossary: {
+        label: 'واژه‌نامه جامع مصور',
+        svg: '<svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" data-dock-icon="glossary"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>'
+      },
+      treemap: {
+        label: 'هیت‌مپ کل بازار',
+        svg: '<svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" data-dock-icon="treemap"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h6a1 1 0 011 1v7a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 16a1 1 0 011-1h6a1 1 0 011 1v3a1 1 0 01-1 1H5a1 1 0 01-1-1v-3zm10-4a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1v-7z"/></svg>'
+      },
+      tools: {
+        label: 'ماشین‌حساب‌ها',
+        svg: '<svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" data-dock-icon="tools"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m-6 4h6m-6 4h3M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z"/></svg>'
+      },
+      about: {
+        label: 'درباره myFeed',
+        svg: '<svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" data-dock-icon="about"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
+      }
+    };
+
     function syncActiveTabIcon() {
-      const activeBtn = tabBar.querySelector('.tab-btn.is-tab-active') || tabBar.querySelector('.tab-btn[data-tab="crypto"]');
+      const inlineKey = window.__mfActiveInlineSection;
+      const appTab = (typeof window.__mfCurrentActiveTab === 'string' && window.__mfCurrentActiveTab)
+        ? window.__mfCurrentActiveTab
+        : (typeof state !== 'undefined' && state && state.activeTab ? state.activeTab : '');
+      const specialKey = inlineKey && INLINE_COLLAPSED_ICONS[inlineKey]
+        ? inlineKey
+        : (appTab === 'ai' ? 'ai' : '');
+
+      if (specialKey && INLINE_COLLAPSED_ICONS[specialKey]) {
+        const meta = INLINE_COLLAPSED_ICONS[specialKey];
+        activePillBtn.setAttribute('aria-label', 'نمایش منوی تب‌ها (بخش فعلی: ' + meta.label + ')');
+        activePillBtn.setAttribute('title', meta.label);
+        activeIconEl.innerHTML = meta.svg;
+        return;
+      }
+
+      const activeBtn = tabBar.querySelector('.tab-btn.is-tab-active') || (appTab ? tabBar.querySelector('.tab-btn[data-tab="' + appTab + '"]') : null) || tabBar.querySelector('.tab-btn[data-tab="crypto"]');
       if (!activeBtn) return;
       const tabKey = activeBtn.dataset.tab || 'crypto';
       const label = TAB_LABELS[tabKey] || 'تب فعلی';
@@ -34908,6 +34990,7 @@ ${JSON.stringify(compactPayload)}`;
       activeIconEl.textContent = '';
       activeIconEl.appendChild(cloned);
     }
+    window.__mfSyncCollapsedDockIcon = syncActiveTabIcon;
 
     function setCollapsed(next) {
       if (!mqMobile.matches) next = false;
@@ -35719,13 +35802,13 @@ ${JSON.stringify(compactPayload)}`;
     </div>
     <div class="v86-modal-body space-y-3 text-[12.5px] leading-relaxed">
       <div class="v86-kpi-card space-y-1.5">
-        <div class="text-base font-black" dir="ltr">myFeed <span class="mf-v86-drawer-tag">v94</span></div>
+        <div class="text-base font-black" dir="ltr">myFeed <span class="mf-v86-drawer-tag">v95</span></div>
         <p class="opacity-80">داشبورد یکپارچه فارسی برای رصد زنده کریپتو، اقتصاد کلان، هوش مصنوعی، واچ‌لیست، هشدار نهنگ‌ها، ترمینال توکن، اسکرینر کم‌کپ، هیت‌مپ بازار، نقشه لیکوییدیشن و واژه‌نامه جامع مصور.</p>
       </div>
       <div class="v86-kpi-grid">
         <div class="v86-kpi-card">
           <div class="v86-kpi-lbl">نسخه فرانت‌اند</div>
-          <div class="v86-kpi-val" dir="ltr">v94.0</div>
+          <div class="v86-kpi-val" dir="ltr">v95.0</div>
         </div>
         <div class="v86-kpi-card">
           <div class="v86-kpi-lbl">ایده و طراحی</div>
@@ -35977,6 +36060,7 @@ ${JSON.stringify(compactPayload)}`;
       });
 
       window.__mfActiveInlineSection = kind;
+      if (typeof window.__mfSyncCollapsedDockIcon === 'function') window.__mfSyncCollapsedDockIcon();
 
       // Hide other middle-frame views
       ['floatingFilterBar', 'feedContainer', 'feedSentinel', 'cryptoWatchlistSection', 'macroBriefingSection', 'liqMapTabSection', 'onchainMetricsSection'].forEach(id => {
@@ -35984,14 +36068,28 @@ ${JSON.stringify(compactPayload)}`;
         if (el) el.classList.add('hidden');
       });
 
+      host.hidden = false;
       host.classList.remove('hidden');
+      // Hide ALL sibling panels strictly (both class and hidden attribute)
+      Array.from(host.children).forEach(ch => {
+        ch.classList.remove('is-active');
+        ch.classList.remove('mf-inline-view-enter');
+        ch.classList.add('hidden');
+        ch.hidden = true;
+      });
       Object.keys(__mfInlineMounted).forEach(k => {
-        __mfInlineMounted[k].classList.add('hidden');
+        const p = __mfInlineMounted[k];
+        if (!p) return;
+        p.classList.remove('is-active');
+        p.classList.remove('mf-inline-view-enter');
+        p.classList.add('hidden');
+        p.hidden = true;
       });
       const slot = ensureInlineSlot(kind);
       if (slot) {
+        slot.hidden = false;
         slot.classList.remove('hidden');
-        slot.classList.remove('mf-inline-view-enter');
+        slot.classList.add('is-active');
         void slot.offsetWidth;
         slot.classList.add('mf-inline-view-enter');
       }
@@ -36017,7 +36115,15 @@ ${JSON.stringify(compactPayload)}`;
     function exitInlineSection(targetTab) {
       window.__mfActiveInlineSection = null;
       const host = document.getElementById('inlineToolSection');
-      if (host) host.classList.add('hidden');
+      if (host) {
+        Array.from(host.children).forEach(ch => {
+          ch.classList.remove('is-active');
+          ch.classList.add('hidden');
+          ch.hidden = true;
+        });
+        host.hidden = true;
+        host.classList.add('hidden');
+      }
       const next = targetTab || __mfPrevTabBeforeInline || 'crypto';
       if (typeof window.switchToTab === 'function') {
         window.switchToTab(next);
@@ -36712,15 +36818,22 @@ ${JSON.stringify(compactPayload)}`;
 
       stage.innerHTML = tiles.map(t => {
         const c = t.item;
-        const small = t.w < 58 || t.h < 42;
-        const tiny = t.w < 38 || t.h < 28;
+        const isTallNarrow = t.w >= 16 && t.w < 44 && t.h >= 46;
+        const canShowSym = (t.w >= 26 && t.h >= 18) || isTallNarrow;
+        const small = t.w < 54 || t.h < 38;
         const ch = (c.change24h >= 0 ? '+' : '') + c.change24h.toFixed(1) + '%';
-        const fs = Math.max(10, Math.min(20, Math.min(t.w, t.h) / 5.2));
+        const minDim = Math.min(t.w, t.h);
+        const fs = isTallNarrow
+          ? Math.max(8.5, Math.min(12.5, t.w * 0.44))
+          : Math.max(8.5, Math.min(20, minDim / 4.2));
+        const symStyle = isTallNarrow
+          ? `font-size:${fs.toFixed(1)}px;font-weight:900;line-height:1;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:0.02em;white-space:nowrap;`
+          : `font-size:${fs.toFixed(1)}px;font-weight:900;line-height:1.08;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:96%;`;
         return `<div class="v86-tm-tile" data-tm-id="${esc(c.id)}" data-tm-sym="${esc(c.symbol)}" data-tm-price="${c.price}" data-tm-mc="${c.marketCap}" data-tm-ch="${c.change24h}"
-          style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;background:${tmColor(c.change24h)};">
-          ${tiny ? '' : `<div style="font-size:${fs.toFixed(1)}px;font-weight:900;line-height:1.1;" dir="ltr">${esc(c.symbol)}</div>`}
-          ${small ? '' : `<div style="font-size:${Math.max(9.5, fs * 0.72).toFixed(1)}px;font-weight:800;opacity:0.95;margin-top:2px;" dir="ltr">${esc(ch)}</div>`}
-          ${(t.w > 95 && t.h > 70) ? `<div style="font-size:10px;opacity:0.85;margin-top:2px;" dir="ltr">${esc(fmtPrice(c.price))}</div>` : ''}
+          style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;background:${tmColor(c.change24h)};overflow:hidden;">
+          ${canShowSym ? `<div style="${symStyle}" dir="ltr">${esc(c.symbol)}</div>` : ''}
+          ${(!small && !isTallNarrow) ? `<div style="font-size:${Math.max(8.5, fs * 0.72).toFixed(1)}px;font-weight:800;opacity:0.95;margin-top:2px;white-space:nowrap;" dir="ltr">${esc(ch)}</div>` : ''}
+          ${(t.w > 92 && t.h > 68) ? `<div style="font-size:10px;opacity:0.85;margin-top:2px;white-space:nowrap;" dir="ltr">${esc(fmtPrice(c.price))}</div>` : ''}
         </div>`;
       }).join('');
 
@@ -36851,7 +36964,10 @@ ${JSON.stringify(compactPayload)}`;
       measureStartY: null,
       measureEndX: null,
       measureEndY: null,
-      selectedLevelPrice: null
+      selectedLevelPrice: null,
+      lockedMinP: null,
+      lockedMaxP: null,
+      _drawRaf: 0
     };
 
     async function fetchBinanceKlines(sym) {
@@ -37262,23 +37378,44 @@ ${JSON.stringify(compactPayload)}`;
         else return;
       }
       const padSpan = Math.max((maxP - minP) * 0.14, curPrice > 0 ? curPrice * 0.012 : 0);
-      minP = Math.max(0, minP - padSpan);
-      maxP = maxP + padSpan;
-      const baseRangeP = Math.max(1e-9, maxP - minP);
-      // Apply vertical pan offset in Pan mode
-      const priceShift = (lmState.panY / Math.max(1, plotH)) * baseRangeP;
-      minP = Math.max(0, minP + priceShift);
-      maxP = Math.max(minP + baseRangeP * 0.1, maxP + priceShift);
+      let baseMinP = Math.max(0, minP - padSpan);
+      let baseMaxP = maxP + padSpan;
+      // Lock Y-axis envelope during horizontal Pan so prices never jump wildly while dragging left/right
+      if (lmState.isDragging && lmState.lockedMinP != null && lmState.lockedMaxP != null) {
+        baseMinP = lmState.lockedMinP;
+        baseMaxP = lmState.lockedMaxP;
+      } else {
+        lmState.lockedMinP = baseMinP;
+        lmState.lockedMaxP = baseMaxP;
+      }
+      const baseRangeP = Math.max(1e-9, baseMaxP - baseMinP);
+      // Apply vertical pan ONLY when user explicitly drags vertically (panY !== 0)
+      const priceShift = (Math.abs(lmState.panY) > 1 ? (lmState.panY / Math.max(1, plotH)) * baseRangeP : 0);
+      minP = Math.max(0, baseMinP + priceShift);
+      maxP = Math.max(minP + baseRangeP * 0.1, baseMaxP + priceShift);
       const rangeP = maxP - minP;
       const yOf = (price) => padT + (1 - (price - minP) / rangeP) * plotH;
       const xPan = lmState.panX;
       const thr = lmState.threshold / 100;
 
-      // Subtle gridlines
-      ctx.strokeStyle = isLight() ? 'rgba(15,23,42,0.06)' : 'rgba(255,255,255,0.06)';
-      ctx.lineWidth = 1;
+      // Clip plotting area cleanly so panned cells/candles never bleed over axes
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(padL, padT, plotW, plotH);
+      ctx.clip();
+
+      // Continuous palette base fill inside plot area (eliminates white picket-fence background slits!)
+      const baseStop = (pal.stops && pal.stops[0]) ? pal.stops[0] : [13, 16, 27];
+      ctx.fillStyle = isLight()
+        ? `rgba(${baseStop[0]},${baseStop[1]},${baseStop[2]},0.16)`
+        : `rgb(${baseStop[0]},${baseStop[1]},${baseStop[2]})`;
+      ctx.fillRect(padL, padT, plotW, plotH);
+
+      // Subtle hairline gridlines (CoinGlass polish)
+      ctx.strokeStyle = isLight() ? 'rgba(15,23,42,0.055)' : 'rgba(255,255,255,0.05)';
+      ctx.lineWidth = 0.75;
       for (let i = 0; i <= 5; i++) {
-        const y = padT + (plotH * i) / 5;
+        const y = Math.round(padT + (plotH * i) / 5) + 0.5;
         ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
       }
 
@@ -37335,8 +37472,22 @@ ${JSON.stringify(compactPayload)}`;
           const ch = Math.max(4, Math.min(34, stepPx));
           const minCut = thr > 0 ? thr : 0.02;
 
+          // Compute active column span to eliminate leading empty gaps when cells start after col 0
+          let minCellX = Infinity, maxCellX = -Infinity;
+          for (let i = 0; i < parsedCells.length; i++) {
+            const cx = parsedCells[i].xi;
+            if (cx < minCellX) minCellX = cx;
+            if (cx > maxCellX) maxCellX = cx;
+          }
+          const hasTrimSpan = Number.isFinite(minCellX) && Number.isFinite(maxCellX) && maxCellX > minCellX;
+          const activeCols = hasTrimSpan ? (maxCellX - minCellX + 1) : cols;
+          const cellColStart = hasTrimSpan ? minCellX : 0;
+          const cwTrim = plotW / Math.max(1, activeCols);
+
           if (lmState.lens === 'Heat' || lmState.lens === 'Blocks') {
-            const gap = lmState.lens === 'Blocks' ? 1 : 0;
+            const isHeat = lmState.lens === 'Heat';
+            const overlap = isHeat ? 0.85 : 0.0;
+            const gap = isHeat ? 0 : 0.75;
             parsedCells.forEach(cell => {
               const inten = Math.max(0, Math.min(1, cell.absV / normDiv));
               if (inten < minCut || cell.bp + bandStep * 0.5 < minP || cell.bp - bandStep * 0.5 > maxP) return;
@@ -37345,11 +37496,18 @@ ${JSON.stringify(compactPayload)}`;
               const drawH = Math.min(padT + plotH, yTop + ch) - drawY;
               if (drawH <= 0.5) return;
               const _ap = (typeof _lmAnimProgress === 'number') ? _lmAnimProgress : 1;
-              if (cell.xi / Math.max(1, cols - 1) > Math.min(1, _ap * 1.15)) return;
-              ctx.fillStyle = getLmColor(inten, cell.side, Math.min(0.96, (0.34 + inten * 0.62) * Math.min(1, _ap * 1.25)));
-              const drawX = padL + cell.xi * cw + gap * 0.5 + xPan;
-              if (drawX + cw >= padL && drawX <= padL + plotW) {
-                ctx.fillRect(drawX, drawY, Math.max(1.5, cw - gap + 0.6), Math.max(1.5, drawH - gap * 0.5));
+              if ((cell.xi - cellColStart) / Math.max(1, activeCols - 1) > Math.min(1, _ap * 1.15)) return;
+              // Continuous glowing alpha floor in Heat mode so no stark white gaps appear
+              const alpha = isHeat
+                ? Math.min(0.98, (0.58 + inten * 0.40) * Math.min(1, _ap * 1.25))
+                : Math.min(0.96, (0.42 + inten * 0.54) * Math.min(1, _ap * 1.25));
+              ctx.fillStyle = getLmColor(inten, cell.side, alpha);
+              const snappedX = Math.floor(padL + (cell.xi - cellColStart) * cwTrim + xPan);
+              const snappedY = Math.floor(drawY);
+              const drawW = Math.ceil(cwTrim - gap + overlap);
+              const drawHFill = Math.ceil(drawH - gap * 0.5 + overlap);
+              if (snappedX + drawW >= padL && snappedX <= padL + plotW) {
+                ctx.fillRect(snappedX, snappedY, Math.max(2, drawW), Math.max(2, drawHFill));
               }
             });
           } else {
@@ -37448,12 +37606,16 @@ ${JSON.stringify(compactPayload)}`;
         });
       }
 
-      // Price Series (Line / Candles / Hidden)
-      if (lmState.priceMode !== 'Hidden' && series.length >= 2) {
-        const xStep = plotW / Math.max(1, series.length - 1);
+      // Price Series (Line / Candles / Hidden) — trimmed strictly to valid loaded candles
+      const validSeries = series.filter(pt => {
+        const p = Number(pt && (pt.close ?? pt.c ?? pt.price ?? pt.open ?? pt.o ?? (Array.isArray(pt) ? pt[1] : NaN)));
+        return Number.isFinite(p) && p > 0;
+      });
+      if (lmState.priceMode !== 'Hidden' && validSeries.length >= 2) {
+        const xStep = plotW / Math.max(1, validSeries.length - 1);
         if (lmState.priceMode === 'Candles') {
           const cw = Math.max(2.5, Math.min(9, xStep * 0.66));
-          series.forEach((pt, idx) => {
+          validSeries.forEach((pt, idx) => {
             const x = padL + idx * xStep + xPan;
             if (x < padL - cw || x > padL + plotW + cw) return;
             const o = Number(pt.open ?? pt.o ?? pt.price ?? pt[1]);
@@ -37478,8 +37640,8 @@ ${JSON.stringify(compactPayload)}`;
           ctx.lineCap = 'round';
           ctx.beginPath();
           const _apLine = (typeof _lmAnimProgress === 'number') ? _lmAnimProgress : 1;
-          const _visLen = Math.max(2, Math.round(series.length * _apLine));
-          series.slice(0, _visLen).forEach((pt, idx) => {
+          const _visLen = Math.max(2, Math.round(validSeries.length * _apLine));
+          validSeries.slice(0, _visLen).forEach((pt, idx) => {
             const p = Number(pt && (pt.price ?? pt.close ?? pt.c ?? (Array.isArray(pt) ? pt[1] : NaN)));
             if (!Number.isFinite(p)) return;
             const x = padL + idx * xStep + xPan;
@@ -37490,6 +37652,8 @@ ${JSON.stringify(compactPayload)}`;
           ctx.restore();
         }
       }
+
+      ctx.restore(); // end plot clip
 
       // Right Y-Axis price ticks
       ctx.font = '600 10px "Plus Jakarta Sans", sans-serif';
@@ -37544,14 +37708,14 @@ ${JSON.stringify(compactPayload)}`;
         ctx.fillText(fmtAxisPrice(curPrice), bx + bw / 2, cy);
       }
 
-      // Hover/Touch Crosshair + exact USD volume & side readout
-      if (lmState.hoverX !== null && lmState.hoverY !== null && lmState.hoverX >= padL && lmState.hoverX <= padL + plotW && lmState.hoverY >= padT && lmState.hoverY <= padT + plotH) {
-        const hy = lmState.hoverY;
-        const hx = lmState.hoverX;
+      // Hover/Touch Crosshair + exact USD volume & side readout (suppressed while dragging/measuring so tooltip NEVER freezes!)
+      if (!lmState.isDragging && !lmState.isMeasuring && lmState.hoverX !== null && lmState.hoverY !== null && lmState.hoverX >= padL && lmState.hoverX <= padL + plotW && lmState.hoverY >= padT && lmState.hoverY <= padT + plotH) {
+        const hy = Math.round(lmState.hoverY) + 0.5;
+        const hx = Math.round(lmState.hoverX) + 0.5;
         ctx.save();
-        ctx.setLineDash([3, 3]);
-        ctx.strokeStyle = isLight() ? 'rgba(15,23,42,0.45)' : 'rgba(255,255,255,0.45)';
-        ctx.lineWidth = 1;
+        ctx.setLineDash([2, 3]);
+        ctx.strokeStyle = isLight() ? 'rgba(15,23,42,0.34)' : 'rgba(255,255,255,0.34)';
+        ctx.lineWidth = 0.75;
         ctx.beginPath(); ctx.moveTo(padL, hy); ctx.lineTo(padL + plotW, hy); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(hx, padT); ctx.lineTo(hx, padT + plotH); ctx.stroke();
         ctx.restore();
@@ -37585,8 +37749,8 @@ ${JSON.stringify(compactPayload)}`;
         if (sy >= padT && sy <= padT + plotH) {
           ctx.save();
           ctx.strokeStyle = isLight() ? '#0E9266' : '#4BB892';
-          ctx.lineWidth = 1.8;
-          ctx.setLineDash([6, 3]);
+          ctx.lineWidth = 1.0;
+          ctx.setLineDash([4, 4]);
           ctx.beginPath(); ctx.moveTo(padL, sy); ctx.lineTo(padL + plotW, sy); ctx.stroke();
           ctx.restore();
         }
@@ -37765,6 +37929,7 @@ ${JSON.stringify(compactPayload)}`;
       resetViewBtn.textContent = 'Reset';
       resetViewBtn.addEventListener('click', () => {
         lmState.panX = 0; lmState.panY = 0;
+        lmState.lockedMinP = null; lmState.lockedMaxP = null;
         lmState.measureStartX = lmState.measureStartY = lmState.measureEndX = lmState.measureEndY = null;
         lmState.selectedLevelPrice = null;
         syncLmPointerUi();
@@ -37928,11 +38093,19 @@ ${JSON.stringify(compactPayload)}`;
         if (cx == null || cy == null) return null;
         return { x: cx - r.left, y: cy - r.top };
       };
+      const scheduleLmDraw = () => {
+        if (lmState._drawRaf) return;
+        lmState._drawRaf = requestAnimationFrame(() => {
+          lmState._drawRaf = 0;
+          drawLiqMap();
+        });
+      };
       lmCanvas.addEventListener('pointerdown', (ev) => {
         const pt = getXY(ev);
         if (!pt) return;
-        lmState.hoverX = pt.x;
-        lmState.hoverY = pt.y;
+        // Immediately hide/clear any active hover tooltip so it never freezes during pan or measure drag
+        lmState.hoverX = null;
+        lmState.hoverY = null;
         if (lmState.pointerMode === 'Measure') {
           lmState.isMeasuring = true;
           lmState.measureStartX = pt.x;
@@ -37949,22 +38122,31 @@ ${JSON.stringify(compactPayload)}`;
         }
         try { lmCanvas.setPointerCapture && lmCanvas.setPointerCapture(ev.pointerId); } catch (_) {}
         syncLmPointerUi();
-        drawLiqMap();
+        scheduleLmDraw();
       });
       lmCanvas.addEventListener('pointermove', (ev) => {
         const pt = getXY(ev);
         if (!pt) return;
-        lmState.hoverX = pt.x;
-        lmState.hoverY = pt.y;
         if (lmState.isMeasuring && lmState.pointerMode === 'Measure') {
+          lmState.hoverX = null;
+          lmState.hoverY = null;
           lmState.measureEndX = pt.x;
           lmState.measureEndY = pt.y;
         } else if (lmState.isDragging && lmState.pointerMode === 'Pan') {
+          lmState.hoverX = null;
+          lmState.hoverY = null;
           lmState.panX = Math.max(-240, Math.min(240, lmState.dragStartPanX + (pt.x - lmState.dragStartX)));
-          lmState.panY = Math.max(-220, Math.min(220, lmState.dragStartPanY + (pt.y - lmState.dragStartY)));
+          // Keep Y-axis locked during horizontal pan; only shift Y on deliberate vertical drag (>18px)
+          const dy = pt.y - lmState.dragStartY;
+          if (Math.abs(dy) > 18) {
+            lmState.panY = Math.max(-220, Math.min(220, lmState.dragStartPanY + dy));
+          }
           syncLmPointerUi();
+        } else {
+          lmState.hoverX = pt.x;
+          lmState.hoverY = pt.y;
         }
-        drawLiqMap();
+        scheduleLmDraw();
       });
       const endPointer = () => {
         lmState.isDragging = false;
@@ -37982,6 +38164,7 @@ ${JSON.stringify(compactPayload)}`;
       });
       lmCanvas.addEventListener('dblclick', () => {
         lmState.panX = 0; lmState.panY = 0;
+        lmState.lockedMinP = null; lmState.lockedMaxP = null;
         lmState.measureStartX = lmState.measureStartY = lmState.measureEndX = lmState.measureEndY = null;
         syncLmPointerUi();
         drawLiqMap();
