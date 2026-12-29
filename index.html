@@ -12391,6 +12391,661 @@
       border-color: rgba(255,255,255,0.14);
       color: #f1f5f9;
     }
+
+    /* === myFeed v98: CoinGlass 3x3 Crosshair Tooltip Card + Sleek Persian Venue Note === */
+    .v98-lm-tooltip {
+      position: absolute;
+      z-index: 45;
+      width: 244px;
+      padding: 9px 10px 8px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.06);
+      color: #0F172A;
+      font-family: "Plus Jakarta Sans", "Vazirmatn", sans-serif;
+      font-size: 10px;
+      line-height: 1.25;
+      pointer-events: none;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      direction: ltr;
+    }
+    html.dark .v98-lm-tooltip {
+      background: rgba(21, 27, 38, 0.97);
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+      color: #F1F5F9;
+    }
+    .v98-tt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 6px;
+      margin-bottom: 5px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      font-size: 10.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    html.dark .v98-tt-head { border-bottom-color: rgba(255, 255, 255, 0.10); }
+    .v98-tt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) 54px;
+      gap: 3px;
+      align-items: center;
+    }
+    .v98-tt-th {
+      text-align: center;
+      font-size: 9px;
+      font-weight: 600;
+      color: #64748B;
+      padding-bottom: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .v98-tt-th.is-center {
+      color: #0F172A;
+      font-weight: 800;
+    }
+    html.dark .v98-tt-th.is-center { color: #FFFFFF; }
+    .v98-tt-cell {
+      height: 19px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.2px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      padding: 0 2px;
+      box-sizing: border-box;
+    }
+    .v98-tt-cell.is-center {
+      border: 1.5px solid #1E293B;
+    }
+    html.dark .v98-tt-cell.is-center {
+      border-color: #FFFFFF;
+    }
+    .v98-tt-price {
+      text-align: right;
+      font-size: 9.2px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .v98-tt-price.is-active {
+      background: #1E293B;
+      color: #FFFFFF !important;
+      font-weight: 800;
+      text-align: center;
+    }
+    html.dark .v98-tt-price.is-active {
+      background: #F1F5F9;
+      color: #0F172A !important;
+    }
+    .v98-tt-foot {
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 9.5px;
+    }
+    html.dark .v98-tt-foot { border-top-color: rgba(255, 255, 255, 0.10); }
+    .v98-tt-frow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .v98-venue-line {
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--v86-muted, #64748B);
+      padding: 8px 12px 4px;
+      letter-spacing: -0.01em;
+      opacity: 0.85;
+    }
+    html.dark .v98-venue-line { color: #94A3B8; }
+
+    /* === myFeed v99: Liquid Glass Drawer + Scroll Bleed Lock + Compact Whale Padding + Static 24H Pill + Latin Flow Chips === */
+    #desktopMenuDrawer {
+      background: rgba(18, 24, 36, 0.68) !important;
+      backdrop-filter: blur(28px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(28px) saturate(160%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      box-shadow: -14px 20px 54px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+    }
+    html[data-theme="light"] #desktopMenuDrawer {
+      background: rgba(255, 255, 255, 0.68) !important;
+      backdrop-filter: blur(28px) saturate(185%) !important;
+      -webkit-backdrop-filter: blur(28px) saturate(185%) !important;
+      border: 1px solid rgba(15, 23, 42, 0.08) !important;
+      box-shadow: -12px 20px 50px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+      color: #0F172A !important;
+    }
+    #desktopDrawerBackdrop,
+    #v86LmSettingsBackdrop,
+    .v86-lm-settings-backdrop {
+      touch-action: none !important;
+      overscroll-behavior: none !important;
+    }
+    #desktopMenuDrawer .mf-drawer-scroll,
+    #v86LmSettingsDrawer,
+    #manageModal .manage-sheet-scroll,
+    #manageModal [data-scroll] {
+      overscroll-behavior: contain !important;
+      -webkit-overflow-scrolling: touch;
+    }
+    /* Sleek static 24H pill badge (replaces overlapping dropdown) */
+    .v99-tf-static-pill {
+      height: 32px;
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: var(--v86-surface-2, rgba(15, 23, 42, 0.05));
+      border: 1px solid var(--v86-border, rgba(15, 23, 42, 0.10));
+      color: var(--v86-text, #0F172A);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      white-space: nowrap;
+      user-select: none;
+      direction: ltr;
+    }
+
+    /* === myFeed v100: Phase 1 Related Tools 2x3 Grid + 3 Working Liquidation Tools === */
+    :root {
+      --v100-long: #0E9266;
+      --v100-long-soft: rgba(14, 146, 102, 0.14);
+      --v100-long-line: rgba(14, 146, 102, 0.92);
+      --v100-short: #D13853;
+      --v100-short-soft: rgba(209, 56, 83, 0.14);
+      --v100-short-line: rgba(209, 56, 83, 0.92);
+      --v100-card-bg: #FFFFFF;
+      --v100-card-bg-2: rgba(15, 23, 42, 0.035);
+      --v100-card-border: rgba(15, 23, 42, 0.09);
+      --v100-text: #0F172A;
+      --v100-muted: #64748B;
+      --v100-pill-bg: #1E293B;
+      --v100-pill-text: #FFFFFF;
+      --v100-grid-line: rgba(15, 23, 42, 0.07);
+    }
+    html.dark {
+      --v100-long: #4BB892;
+      --v100-long-soft: rgba(75, 184, 146, 0.18);
+      --v100-long-line: rgba(75, 184, 146, 0.95);
+      --v100-short: #E2788A;
+      --v100-short-soft: rgba(226, 120, 138, 0.18);
+      --v100-short-line: rgba(226, 120, 138, 0.95);
+      --v100-card-bg: rgba(18, 24, 36, 0.86);
+      --v100-card-bg-2: rgba(255, 255, 255, 0.045);
+      --v100-card-border: rgba(255, 255, 255, 0.10);
+      --v100-text: #F1F5F9;
+      --v100-muted: #94A3B8;
+      --v100-pill-bg: #0F172A;
+      --v100-pill-text: #F8FAFC;
+      --v100-grid-line: rgba(255, 255, 255, 0.08);
+    }
+    .v100-rt-wrap {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--v100-card-bg);
+      border: 1px solid var(--v100-card-border);
+    }
+    .v100-rt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .v100-rt-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--v100-text);
+      letter-spacing: -0.01em;
+    }
+    .v100-rt-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--v100-muted);
+    }
+    .v100-rt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (min-width: 720px) {
+      .v100-rt-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    .v100-rt-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 11px;
+      border-radius: 13px;
+      border: 1px solid var(--v100-card-border);
+      background: var(--v100-card-bg-2);
+      color: var(--v100-text);
+      text-align: right;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 54px;
+    }
+    .v100-rt-card:active {
+      transform: scale(0.985);
+    }
+    .v100-rt-card:hover:not(.is-muted) {
+      border-color: var(--v100-long);
+    }
+    .v100-rt-card.is-active {
+      border-color: var(--v100-long);
+      background: var(--v100-long-soft);
+    }
+    .v100-rt-card.is-muted {
+      opacity: 0.56;
+    }
+    .v100-rt-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--v100-card-bg);
+      border: 1px solid var(--v100-card-border);
+      color: var(--v100-text);
+    }
+    .v100-rt-card.is-active .v100-rt-ico {
+      color: var(--v100-long);
+      border-color: var(--v100-long);
+    }
+    .v100-rt-name {
+      font-family: "Plus Jakarta Sans", "Vazirmatn", sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--v100-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .v100-rt-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--v100-muted);
+      line-height: 1.3;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Inline Tool Panel */
+    .v100-tool-panel {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--v100-card-bg);
+      border: 1px solid var(--v100-card-border);
+      animation: v100FadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .v100-tool-panel.hidden {
+      display: none !important;
+    }
+    @keyframes v100FadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .v100-tool-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .v100-tool-title-wrap {
+      min-width: 0;
+    }
+    .v100-tool-title {
+      font-family: "Plus Jakarta Sans", "Vazirmatn", sans-serif;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: var(--v100-text);
+      line-height: 1.2;
+    }
+    .v100-tool-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--v100-muted);
+      margin-top: 2px;
+    }
+    .v100-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--v100-card-border);
+      background: var(--v100-card-bg-2);
+      color: var(--v100-text);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .v100-back-btn:hover {
+      border-color: var(--v100-long);
+    }
+    .v100-stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .v100-stat-box {
+      padding: 8px 9px;
+      border-radius: 12px;
+      background: var(--v100-card-bg-2);
+      border: 1px solid var(--v100-card-border);
+      min-width: 0;
+    }
+    .v100-stat-lbl {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--v100-muted);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .v100-stat-val {
+      font-family: "Plus Jakarta Sans", "Vazirmatn", sans-serif;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--v100-text);
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .v100-stat-val.is-long { color: var(--v100-long); }
+    .v100-stat-val.is-short { color: var(--v100-short); }
+    .v100-stat-sub {
+      font-family: "Plus Jakarta Sans", "Vazirmatn", sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--v100-muted);
+      margin-top: 1px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .v100-canvas-box {
+      position: relative;
+      width: 100%;
+      height: 270px;
+      border-radius: 13px;
+      border: 1px solid var(--v100-card-border);
+      background: var(--v100-card-bg-2);
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+    @media (min-width: 720px) {
+      .v100-canvas-box { height: 320px; }
+    }
+    .v100-canvas-box canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+    .v100-tooltip {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      pointer-events: none;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.90);
+      color: #F8FAFC;
+      font-family: "Plus Jakarta Sans", "Vazirmatn", sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.4;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 4;
+      min-width: 136px;
+      direction: ltr;
+    }
+    .v100-tooltip.hidden { display: none; }
+    .v100-tt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .v100-tt-k { color: rgba(241, 245, 249, 0.68); }
+    .v100-tt-v.is-long { color: #4BB892; }
+    .v100-tt-v.is-short { color: #E2788A; }
+
+    /* Levels Controls & Table */
+    .v100-lv-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+    .v100-pill-group {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: 999px;
+      background: var(--v100-card-bg-2);
+      border: 1px solid var(--v100-card-border);
+      gap: 2px;
+    }
+    .v100-pill-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--v100-muted);
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .v100-pill-btn.is-active {
+      background: var(--v100-card-bg);
+      color: var(--v100-text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+    .v100-search-in {
+      flex: 1 1 130px;
+      min-width: 110px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--v100-card-border);
+      background: var(--v100-card-bg-2);
+      color: var(--v100-text);
+      font-family: "Plus Jakarta Sans", "Vazirmatn", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      outline: none;
+    }
+    .v100-search-in:focus {
+      border-color: var(--v100-long);
+    }
+    .v100-lv-scroll {
+      max-height: 370px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 12px;
+      border: 1px solid var(--v100-card-border);
+    }
+    .v100-lv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    .v100-lv-table th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--v100-card-bg);
+      color: var(--v100-muted);
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 7px 6px;
+      text-align: center;
+      border-bottom: 1px solid var(--v100-card-border);
+      white-space: nowrap;
+    }
+    .v100-lv-table td {
+      padding: 6px 6px;
+      text-align: center;
+      border-bottom: 1px solid var(--v100-grid-line);
+      color: var(--v100-text);
+      white-space: nowrap;
+    }
+    .v100-lv-table tr:last-child td { border-bottom: none; }
+    .v100-lv-table td.is-price {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      direction: ltr;
+    }
+    .v100-side-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 800;
+    }
+    .v100-side-pill.is-long {
+      background: var(--v100-long-soft);
+      color: var(--v100-long);
+    }
+    .v100-side-pill.is-short {
+      background: var(--v100-short-soft);
+      color: var(--v100-short);
+    }
+    .v100-side-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: currentColor;
+    }
+    .v100-bar-cell {
+      position: relative;
+      min-width: 82px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 800;
+      direction: ltr;
+    }
+    .v100-bar-track {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      width: 100%;
+    }
+    .v100-bar-bg {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--v100-grid-line);
+      overflow: hidden;
+      min-width: 30px;
+    }
+    .v100-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+    .v100-bar-fill.is-long { background: var(--v100-long); }
+    .v100-bar-fill.is-short { background: var(--v100-short); }
+    .v100-dist.is-long { color: var(--v100-long); font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; direction: ltr; }
+    .v100-dist.is-short { color: var(--v100-short); font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; direction: ltr; }
+    .v100-cum-cell {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      color: var(--v100-muted);
+      direction: ltr;
+    }
+    .v100-formula-note {
+      margin-top: 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--v100-muted);
+      line-height: 1.5;
+      padding: 6px 9px;
+      border-radius: 10px;
+      background: var(--v100-card-bg-2);
+      border: 1px solid var(--v100-card-border);
+    }
+    .v100-empty {
+      padding: 18px 12px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--v100-muted);
+    }
+
+    html.dark .v99-tf-static-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #F1F5F9;
+    }
+    /* Whale Alert compact vertical padding */
+    .mf-wh-sum-card {
+      min-height: 48px !important;
+      padding: 6px 8px !important;
+      gap: 2px !important;
+      border-radius: 12px !important;
+    }
+    .mf-wh-row {
+      padding: 7px 10px !important;
+      gap: 2px !important;
+      border-radius: 13px !important;
+    }
+    /* Force Latin numerals on Token Terminal 1D / 7D / 30D Flow chips */
+    .mf-tt-flow-chip, .mf-tt-flow-chip * {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif !important;
+      font-variant-numeric: tabular-nums !important;
+      direction: ltr !important;
+    }
 </style>
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
@@ -17029,10 +17684,10 @@ function normalizePersianGlossaryTerms(rawText) {
             const sigText = (data && data.signalBadge) ? String(data.signalBadge) : 'Neutral';
             const sigCls = /accum|outflow/i.test(sigText) ? 'is-acc' : (/dist|inflow/i.test(sigText) ? 'is-dist' : 'is-neu');
             const fmtDeltaTop = (v) => (typeof v === 'number' && Number.isFinite(v)) ? `<span dir="ltr" class="${v >= 0 ? 'text-emerald-500' : 'text-rose-500'} font-black">${v >= 0 ? '+' : ''}${v.toFixed(1)}%</span>` : '<span class="opacity-55 text-[9px]">در حال ثبت</span>';
-            const flowChipsHtml = `<div class="mf-tt-flow-chips">
-              <div class="mf-tt-flow-chip"><div class="text-[9px] opacity-60 font-bold">1D Flow</div><div class="text-[10.5px] mt-0.5">${fmtDeltaTop(data && data.delta1d)}</div></div>
-              <div class="mf-tt-flow-chip"><div class="text-[9px] opacity-60 font-bold">7D Flow</div><div class="text-[10.5px] mt-0.5">${fmtDeltaTop(data && data.delta7d)}</div></div>
-              <div class="mf-tt-flow-chip"><div class="text-[9px] opacity-60 font-bold">30D Flow</div><div class="text-[10.5px] mt-0.5">${fmtDeltaTop(data && data.delta30d)}</div></div>
+            const flowChipsHtml = `<div class="mf-tt-flow-chips" dir="ltr" lang="en">
+              <div class="mf-tt-flow-chip" dir="ltr" lang="en"><div class="text-[9px] opacity-60 font-bold" dir="ltr" lang="en">1D Flow</div><div class="text-[10.5px] mt-0.5">${fmtDeltaTop(data && data.delta1d)}</div></div>
+              <div class="mf-tt-flow-chip" dir="ltr" lang="en"><div class="text-[9px] opacity-60 font-bold" dir="ltr" lang="en">7D Flow</div><div class="text-[10.5px] mt-0.5">${fmtDeltaTop(data && data.delta7d)}</div></div>
+              <div class="mf-tt-flow-chip" dir="ltr" lang="en"><div class="text-[9px] opacity-60 font-bold" dir="ltr" lang="en">30D Flow</div><div class="text-[10.5px] mt-0.5">${fmtDeltaTop(data && data.delta30d)}</div></div>
             </div>`;
             let openMap = {};
             try { openMap = JSON.parse(localStorage.getItem('myfeed_tt_open_v1') || '{}') || {}; } catch (_e) {}
@@ -22863,6 +23518,8 @@ function normalizePersianGlossaryTerms(rawText) {
           hasOpen('notifCenterSheet', 'is-open') ||
           hasOpen('mpModalSheet', 'is-open') ||
           hasOpen('v86GlossaryModal', 'open') ||
+          hasOpen('v86LmSettingsDrawer', 'is-open') ||
+          hasOpen('v86LmSettingsDrawer', 'open') ||
           hasOpen('v86SvgZoomModal', 'open') ||
           hasOpen('v86TreemapModal', 'open') ||
           hasOpen('v86LiqMapModal', 'open') ||
@@ -30278,7 +30935,7 @@ ${JSON.stringify(compactPayload)}`;
     <div class="mf-drawer-scroll">
       <!-- Group 1: Reference & Learning -->
       <div class="mf-drawer-group-wrap">
-        <div class="mf-drawer-group-title">۱. مرجع و آموزش</div>
+        <div class="mf-drawer-group-title">۱. سایر اخبار و دانشنامه</div>
         <div class="mf-drawer-group-card">
           <button type="button" data-v86-action="tab-ai" class="desktop-drawer-item">
             <span class="flex items-center gap-2.5 min-w-0">
@@ -30399,19 +31056,7 @@ ${JSON.stringify(compactPayload)}`;
               <svg class="mf-drawer-chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
             </span>
           </button>
-          <button type="button" data-v86-action="sources" class="desktop-drawer-item">
-            <span class="flex items-center gap-2.5 min-w-0">
-              <span class="mf-drawer-ico-circle is-neutral"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg></span>
-              <span class="min-w-0">
-                <span class="block mf-drawer-row-title truncate">مدیریت منابع خبری</span>
-                <span class="block mf-drawer-row-sub truncate">فیدهای RSS، تلگرام و تحلیلگران</span>
-              </span>
-            </span>
-            <span class="flex items-center gap-1.5 shrink-0">
-              <span class="mf-drawer-count-pill">باز</span>
-              <svg class="mf-drawer-chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-            </span>
-          </button>
+          
         </div>
       </div>
 
@@ -30438,7 +31083,7 @@ ${JSON.stringify(compactPayload)}`;
               </span>
             </span>
             <span class="flex items-center gap-1.5 shrink-0">
-              <span class="mf-v86-drawer-tag" dir="ltr">v96</span>
+              <span class="mf-v86-drawer-tag" dir="rtl">ورژن ۳</span>
               <svg class="mf-drawer-chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
             </span>
           </button>
@@ -36048,6 +36693,7 @@ ${JSON.stringify(compactPayload)}`;
           <div id="v86LmMainGrid" class="v86-lm-main-grid">
             <div id="v86LmCanvasWrap" class="v86-lm-canvas-wrap">
               <canvas id="v86LmCanvas"></canvas>
+              <div id="v98LmTooltipCard" class="v98-lm-tooltip hidden" aria-hidden="true"></div>
               <div id="v86LmOverlayMsg" class="hidden absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center" style="background:rgba(15,23,42,0.06);backdrop-filter:blur(4px);"></div>
             </div>
             <aside id="v86LmSidePanel" class="v86-lm-side-panel" aria-label="پنل کناری نقشه نقدینگی">
@@ -36142,11 +36788,75 @@ ${JSON.stringify(compactPayload)}`;
         <!-- Card #3: CoinGlass Market overview -->
         <div id="v96LmMarketOverview" class="v96-mo-card" dir="ltr" aria-label="Market overview"></div>
 
-        <!-- Honest Live Exchange Scope Disclosure -->
-        <div id="v94LmVenueNote" class="v94-lm-venue-note" dir="ltr">
-          <span class="v94-lm-venue-pill">6-venue aggregate</span>
-          <span>Live <code>/api/liqmap/public</code> merges <strong>Binance · Bybit · OKX · Gate · HTX · Hyperliquid</strong> (no per-exchange filter). Aster is prints-only and excluded from the LiqMap model.</span>
-        </div>
+        <!-- Phase 1 Related Tools (2x3 Grid + 3 Working Liquidation Tools) -->
+        <section id="v100RelatedTools" class="v100-rt-wrap" aria-label="ابزارهای مرتبط">
+          <div class="v100-rt-head">
+            <span class="v100-rt-title">ابزارهای مرتبط</span>
+            <span class="v100-rt-sub" dir="ltr">Related tools</span>
+          </div>
+          <div class="v100-rt-grid">
+            <button type="button" class="v100-rt-card" data-v100-tool="liqmap">
+              <span class="v100-rt-ico" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V12"/><path d="M9 20V7"/><path d="M15 20V10"/><path d="M20 20V5"/><path d="M2 20h20"/></svg>
+              </span>
+              <span class="min-w-0">
+                <span class="block v100-rt-name" dir="ltr">Liquidation Map</span>
+                <span class="block v100-rt-tag">لیکوییدیشن</span>
+              </span>
+            </button>
+            <button type="button" class="v100-rt-card" data-v100-tool="levels">
+              <span class="v100-rt-ico" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h12"/><path d="M4 18h8"/><circle cx="19" cy="18" r="1.5"/></svg>
+              </span>
+              <span class="min-w-0">
+                <span class="block v100-rt-name" dir="ltr">Liquidation Levels</span>
+                <span class="block v100-rt-tag">لیکوییدیشن</span>
+              </span>
+            </button>
+            <button type="button" class="v100-rt-card" data-v100-tool="maxpain">
+              <span class="v100-rt-ico" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18c3-1 5-9 9-9s6 8 9 9"/><path d="M12 4v16" stroke-dasharray="2.5 2.5"/></svg>
+              </span>
+              <span class="min-w-0">
+                <span class="block v100-rt-name" dir="ltr">Liquidation Max Pain</span>
+                <span class="block v100-rt-tag">لیکوییدیشن</span>
+              </span>
+            </button>
+            <button type="button" class="v100-rt-card is-muted" data-v100-phase2="1">
+              <span class="v100-rt-ico" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M3 15h18"/><path d="M9 4v16"/></svg>
+              </span>
+              <span class="min-w-0">
+                <span class="block v100-rt-name" dir="ltr">Order Book Heatmap</span>
+                <span class="block v100-rt-tag">جریان سفارش · فاز ۲</span>
+              </span>
+            </button>
+            <button type="button" class="v100-rt-card is-muted" data-v100-phase2="1">
+              <span class="v100-rt-ico" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="14" r="3"/><circle cx="15" cy="9" r="4"/><path d="M3 20h18"/></svg>
+              </span>
+              <span class="min-w-0">
+                <span class="block v100-rt-name" dir="ltr">Large Orders</span>
+                <span class="block v100-rt-tag">جریان سفارش · فاز ۲</span>
+              </span>
+            </button>
+            <button type="button" class="v100-rt-card is-muted" data-v100-phase2="1">
+              <span class="v100-rt-ico" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16l5-6 4 4 5-7 4 3"/><path d="M3 20h18"/></svg>
+              </span>
+              <span class="min-w-0">
+                <span class="block v100-rt-name" dir="ltr">CVD</span>
+                <span class="block v100-rt-tag">جریان سفارش · فاز ۲</span>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <section id="v100LmToolPanel" class="v100-tool-panel hidden" aria-live="polite"></section>
+
+
+        <!-- Sleek 1-Line Persian Exchange Scope Note -->
+        <div id="v98LmVenueNote" class="v98-venue-line" dir="rtl">داده تجمیعی ۶ صرافی: <span dir="ltr">Binance · Bybit · OKX · Gate · HTX · Hyperliquid</span></div>
       </div>
     </div>
     <div class="v91-orb-row" aria-label="ناوبری شناور">
@@ -36194,13 +36904,13 @@ ${JSON.stringify(compactPayload)}`;
     </div>
     <div class="v86-modal-body space-y-3 text-[12.5px] leading-relaxed">
       <div class="v86-kpi-card space-y-1.5">
-        <div class="text-base font-black" dir="ltr">myFeed <span class="mf-v86-drawer-tag">v96</span></div>
+        <div class="text-base font-black" dir="ltr">myFeed <span class="mf-v86-drawer-tag" dir="rtl">ورژن ۳</span></div>
         <p class="opacity-80">داشبورد یکپارچه فارسی برای رصد زنده کریپتو، اقتصاد کلان، هوش مصنوعی، واچ‌لیست، هشدار نهنگ‌ها، ترمینال توکن، اسکرینر کم‌کپ، هیت‌مپ بازار، نقشه لیکوییدیشن و واژه‌نامه جامع مصور.</p>
       </div>
       <div class="v86-kpi-grid">
         <div class="v86-kpi-card">
           <div class="v86-kpi-lbl">نسخه فرانت‌اند</div>
-          <div class="v86-kpi-val" dir="ltr">v96.0</div>
+          <div class="v86-kpi-val" dir="rtl">ورژن ۳</div>
         </div>
         <div class="v86-kpi-card">
           <div class="v86-kpi-lbl">ایده و طراحی</div>
@@ -36701,7 +37411,7 @@ ${JSON.stringify(compactPayload)}`;
     function catLabelFa(cat, lvl) {
       if (cat === 'macro') return 'اقتصاد کلان';
       if (cat === 'ai') return 'AI و گیت‌هاب';
-      return lvl === 'پیشرفته' ? 'کریپتو پیشرفته' : 'کریپتو';
+      return 'کریپتو';
     }
     function normSource(raw) {
       const s = String(raw || '').trim();
@@ -37334,7 +38044,7 @@ ${JSON.stringify(compactPayload)}`;
       lens: 'Heat',
       palette: 'Magma',
       priceMode: 'Line',
-      keyLevels: true,
+      keyLevels: false,
       liqMap: true,
       longShortColors: false,
       sidePanel: true,
@@ -37477,6 +38187,7 @@ ${JSON.stringify(compactPayload)}`;
 
     async function fetchLiqMap(force) {
       const sym = lmState.symbol;
+      const reqSeq = (lmState._reqSeq = (lmState._reqSeq || 0) + 1);
       if (!force && lmState.cache[sym] && (Date.now() - lmState.cache[sym].ts) < 60000) {
         lmState.data = lmState.cache[sym].data;
         lmState.error = '';
@@ -37512,6 +38223,7 @@ ${JSON.stringify(compactPayload)}`;
             if (!Number(json.currentPrice)) json.currentPrice = klines[klines.length - 1].close;
           }
         }
+        if (reqSeq !== lmState._reqSeq || lmState.symbol !== sym) return;
         lmState.data = json;
         lmState.cache[sym] = { ts: Date.now(), data: json };
         if (Array.isArray(json.symbols) && json.symbols.length >= 3) {
@@ -37520,9 +38232,11 @@ ${JSON.stringify(compactPayload)}`;
         }
         setLmOverlay('', false);
       } catch (err) {
+        if (reqSeq !== lmState._reqSeq || lmState.symbol !== sym) return;
         lmState.error = 'امکان دریافت نقشه نقدینگی زنده وجود ندارد.';
         setLmOverlay(lmState.error, true);
       } finally {
+        if (reqSeq !== lmState._reqSeq || lmState.symbol !== sym) return;
         lmState.loading = false;
         if (ico) ico.classList.remove('animate-spin');
         renderLmSummary();
@@ -37839,7 +38553,750 @@ ${JSON.stringify(compactPayload)}`;
       renderLmHistogramSlider();
       renderLmKeyLevelsStrip();
       renderLmMarketOverview();
+      if (typeof v100RenderActiveTool === 'function' && v100State && v100State.activeTool) v100RenderActiveTool();
     }
+
+    // === myFeed v100: Phase 1 Related Tools Engine (Zero Worker Changes) ===
+    var v100State = {
+      activeTool: null, // 'liqmap' | 'levels' | 'maxpain' | null
+      lvFilter: 'all',  // 'all' | 'long' | 'short'
+      lvSort: 'usd',    // 'usd' | 'dist'
+      lvQuery: '',
+      mapHoverIdx: -1,
+      painHoverIdx: -1
+    };
+
+    function v100Notify(msg) {
+      if (window.__mfV86Bridge && typeof window.__mfV86Bridge.toast === 'function') {
+        window.__mfV86Bridge.toast(msg, 'info');
+      } else if (typeof showToast === 'function') {
+        showToast(msg, 'info');
+      }
+    }
+
+    function v100IsDark() {
+      return document.documentElement.classList.contains('dark') || document.documentElement.getAttribute('data-theme') === 'dark';
+    }
+
+    function v100Palette() {
+      const dark = v100IsDark();
+      return {
+        dark,
+        long: dark ? '#4BB892' : '#0E9266',
+        longSoft: dark ? 'rgba(75,184,146,0.22)' : 'rgba(14,146,102,0.16)',
+        short: dark ? '#E2788A' : '#D13853',
+        shortSoft: dark ? 'rgba(226,120,138,0.22)' : 'rgba(209,56,83,0.16)',
+        text: dark ? '#F1F5F9' : '#0F172A',
+        muted: dark ? '#94A3B8' : '#64748B',
+        grid: dark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)',
+        pillBg: dark ? '#0F172A' : '#1E293B',
+        pillText: '#F8FAFC'
+      };
+    }
+
+    function v100FmtUsd(n) {
+      const v = Number(n);
+      if (!Number.isFinite(v) || v <= 0) return '$0';
+      if (v >= 1e9) return '$' + (v / 1e9).toFixed(2) + 'B';
+      if (v >= 1e6) return '$' + (v / 1e6).toFixed(2) + 'M';
+      if (v >= 1e3) return '$' + (v / 1e3).toFixed(1) + 'K';
+      return '$' + Math.round(v).toLocaleString('en-US');
+    }
+
+    function v100FmtPrice(p) {
+      const v = Number(p);
+      if (!Number.isFinite(v) || v <= 0) return '--';
+      if (v >= 1000) return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (v >= 10) return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (v >= 1) return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 4 });
+      return '$' + v.toFixed(5);
+    }
+
+    function v100FmtPct(pct) {
+      const v = Number(pct);
+      if (!Number.isFinite(v)) return '0.00%';
+      const sign = v > 0 ? '+' : '';
+      return sign + v.toFixed(2) + '%';
+    }
+
+    function v100SortedLevels(d) {
+      if (!d || !Array.isArray(d.levels)) return [];
+      const spot = Number(d.currentPrice) || 0;
+      return d.levels
+        .map(lv => {
+          const price = Number(lv.price);
+          const totalUsd = Number(lv.totalUsd) || 0;
+          const longUsd = Number(lv.longUsd) || 0;
+          const shortUsd = Number(lv.shortUsd) || 0;
+          const barUsd = totalUsd > 0 ? totalUsd : (longUsd + shortUsd);
+          const side = (lv.side === 'long' || lv.side === 'short') ? lv.side : (price < spot ? 'long' : 'short');
+          const rawDist = Number(lv.distancePct);
+          const distPct = Number.isFinite(rawDist) ? rawDist : (spot > 0 ? ((price - spot) / spot) * 100 : 0);
+          const cumulativeUsd = Number.isFinite(Number(lv.cumulativeUsd)) ? Number(lv.cumulativeUsd) : 0;
+          return { price, side, barUsd, longUsd, shortUsd, cumulativeUsd, distPct };
+        })
+        .filter(x => Number.isFinite(x.price) && x.price > 0)
+        .sort((a, b) => a.price - b.price);
+    }
+
+    function v100ComputeMaxPain(d) {
+      const spot = Number(d && d.currentPrice) || 0;
+      const levels = v100SortedLevels(d);
+      const longs = levels.filter(x => x.price < spot);
+      const shorts = levels.filter(x => x.price >= spot);
+      const totalLong = longs.reduce((s, x) => s + x.barUsd, 0);
+      const totalShort = shorts.reduce((s, x) => s + x.barUsd, 0);
+
+      function scoreSide(arr, totalSide) {
+        if (!arr.length) return { best: null, series: [] };
+        const maxDist = arr.reduce((m, x) => Math.max(m, Math.abs(x.price - spot)), 0) || 1;
+        const denom = totalSide > 0 ? totalSide : 1;
+        let best = arr[0];
+        let bestScore = -1;
+        const series = arr.map((lv, i) => {
+          const dist = Math.abs(lv.price - spot) / maxDist;
+          let wSum = 0;
+          for (let j = Math.max(0, i - 2); j <= Math.min(arr.length - 1, i + 2); j++) {
+            const diff = Math.abs(j - i);
+            const wt = diff === 0 ? 1.0 : (diff === 1 ? 0.65 : 0.35);
+            wSum += arr[j].barUsd * wt;
+          }
+          const score = (wSum / denom) * 0.65 + (lv.cumulativeUsd / denom) * 0.35 * (1 - 0.55 * dist);
+          if (score > bestScore && lv.barUsd > 0) {
+            bestScore = score;
+            best = lv;
+          }
+          return { ...lv, painScore: Number.isFinite(score) ? score : 0 };
+        });
+        if (bestScore < 0) {
+          best = arr.reduce((a, b) => (b.barUsd > a.barUsd ? b : a), arr[0]);
+        }
+        return { best, series };
+      }
+
+      const lRes = scoreSide(longs, totalLong);
+      const sRes = scoreSide(shorts, totalShort);
+      const balance = totalLong > totalShort ? 'لانگ بیشتر' : (totalShort > totalLong ? 'شورت بیشتر' : 'متعادل');
+      return {
+        spot,
+        levels,
+        longs: lRes.series,
+        shorts: sRes.series,
+        longMaxPain: lRes.best,
+        shortMaxPain: sRes.best,
+        totalLong,
+        totalShort,
+        balance
+      };
+    }
+
+    function v100SyncGridActive() {
+      document.querySelectorAll('#v100RelatedTools [data-v100-tool]').forEach(btn => {
+        btn.classList.toggle('is-active', btn.getAttribute('data-v100-tool') === v100State.activeTool);
+      });
+    }
+
+    function v100CloseTool(scrollBack) {
+      v100State.activeTool = null;
+      v100SyncGridActive();
+      const panel = document.getElementById('v100LmToolPanel');
+      if (panel) {
+        panel.classList.add('hidden');
+        panel.innerHTML = '';
+      }
+      if (scrollBack) {
+        const wrap = document.getElementById('v86LmCanvasWrap');
+        if (wrap && typeof wrap.scrollIntoView === 'function') {
+          wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    }
+
+    function v100OpenTool(tool) {
+      if (v100State.activeTool === tool) {
+        v100CloseTool(false);
+        return;
+      }
+      v100State.activeTool = tool;
+      v100State.mapHoverIdx = -1;
+      v100State.painHoverIdx = -1;
+      v100SyncGridActive();
+      v100RenderActiveTool();
+      const panel = document.getElementById('v100LmToolPanel');
+      if (panel && typeof panel.scrollIntoView === 'function') {
+        setTimeout(() => { panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
+      }
+    }
+
+    function v100DrawLiqMapTool(canvas, ttEl, d) {
+      if (!canvas || !d) return;
+      const levels = v100SortedLevels(d);
+      const spot = Number(d.currentPrice) || 0;
+      if (!levels.length || spot <= 0) return;
+
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const w = Math.max(260, Math.round(rect.width));
+      const h = Math.max(220, Math.round(rect.height));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      const pal = v100Palette();
+      const padL = 12, padR = 12, padT = 28, padB = 34;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const baseY = padT + plotH;
+
+      const maxBar = Math.max(1, ...levels.map(x => x.barUsd));
+      const maxCum = Math.max(1, ...levels.map(x => x.cumulativeUsd));
+      const n = levels.length;
+      const stepX = plotW / n;
+      const barW = Math.max(1.5, stepX * 0.72);
+
+      // Subtle horizontal grid
+      ctx.strokeStyle = pal.grid;
+      ctx.lineWidth = 1;
+      for (let i = 1; i <= 3; i++) {
+        const gy = padT + (plotH * i) / 4;
+        ctx.beginPath();
+        ctx.moveTo(padL, gy);
+        ctx.lineTo(w - padR, gy);
+        ctx.stroke();
+      }
+
+      // Vertical bars
+      levels.forEach((lv, i) => {
+        const cx = padL + (i + 0.5) * stepX;
+        const bh = Math.max(0, (lv.barUsd / maxBar) * (plotH * 0.88));
+        if (bh > 0.3) {
+          ctx.fillStyle = lv.price < spot ? pal.long : pal.short;
+          ctx.globalAlpha = v100State.mapHoverIdx === i ? 1 : 0.72;
+          ctx.fillRect(cx - barW / 2, baseY - bh, barW, bh);
+        }
+      });
+      ctx.globalAlpha = 1;
+
+      // Overlaid cumulative curves (left green downward toward spot, right red upward from spot)
+      const longPts = [];
+      const shortPts = [];
+      levels.forEach((lv, i) => {
+        const cx = padL + (i + 0.5) * stepX;
+        const cy = baseY - (lv.cumulativeUsd / maxCum) * (plotH * 0.94);
+        if (lv.price < spot) longPts.push({ x: cx, y: cy });
+        else shortPts.push({ x: cx, y: cy });
+      });
+
+      const strokeCurve = (pts, color, soft) => {
+        if (pts.length < 2) return;
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, baseY);
+        pts.forEach(p => ctx.lineTo(p.x, p.y));
+        ctx.lineTo(pts[pts.length - 1].x, baseY);
+        ctx.closePath();
+        ctx.fillStyle = soft;
+        ctx.fill();
+
+        ctx.beginPath();
+        pts.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      };
+      strokeCurve(longPts, pal.long, pal.longSoft);
+      strokeCurve(shortPts, pal.short, pal.shortSoft);
+
+      // Spot vertical dashed line + dark charcoal pill
+      let spotIdx = levels.findIndex(x => x.price >= spot);
+      if (spotIdx < 0) spotIdx = n - 1;
+      const spotX = padL + spotIdx * stepX;
+      ctx.save();
+      ctx.strokeStyle = pal.text;
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.moveTo(spotX, padT);
+      ctx.lineTo(spotX, baseY);
+      ctx.stroke();
+      ctx.restore();
+
+      const pillTxt = v100FmtPrice(spot);
+      ctx.font = '800 10px "Plus Jakarta Sans", sans-serif';
+      const tw = ctx.measureText(pillTxt).width + 14;
+      const px = Math.min(Math.max(spotX - tw / 2, padL), w - padR - tw);
+      const py = 6;
+      ctx.fillStyle = pal.pillBg;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(px, py, tw, 18, 9);
+      else ctx.rect(px, py, tw, 18);
+      ctx.fill();
+      ctx.fillStyle = pal.pillText;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(pillTxt, px + tw / 2, py + 9.5);
+
+      // X-axis min/mid/max labels
+      ctx.fillStyle = pal.muted;
+      ctx.font = '700 9.5px "Plus Jakarta Sans", sans-serif';
+      ctx.textBaseline = 'top';
+      ctx.textAlign = 'left';
+      ctx.fillText(v100FmtPrice(levels[0].price), padL, baseY + 8);
+      ctx.textAlign = 'center';
+      ctx.fillText(v100FmtPct(levels[0].distPct) + '  ↔  ' + v100FmtPct(levels[n - 1].distPct), w / 2, baseY + 8);
+      ctx.textAlign = 'right';
+      ctx.fillText(v100FmtPrice(levels[n - 1].price), w - padR, baseY + 8);
+
+      // Hover crosshair + tooltip
+      const hi = v100State.mapHoverIdx;
+      if (hi >= 0 && hi < n) {
+        const lv = levels[hi];
+        const hx = padL + (hi + 0.5) * stepX;
+        ctx.save();
+        ctx.strokeStyle = lv.price < spot ? pal.long : pal.short;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(hx, padT);
+        ctx.lineTo(hx, baseY);
+        ctx.stroke();
+        ctx.restore();
+
+        if (ttEl) {
+          const isL = lv.price < spot;
+          ttEl.classList.remove('hidden');
+          ttEl.innerHTML =
+            `<div class="v100-tt-row"><span class="v100-tt-k">Price</span><span class="v100-tt-v">${v100FmtPrice(lv.price)}</span></div>` +
+            `<div class="v100-tt-row"><span class="v100-tt-k">Side</span><span class="v100-tt-v ${isL ? 'is-long' : 'is-short'}">${isL ? 'Long' : 'Short'}</span></div>` +
+            `<div class="v100-tt-row"><span class="v100-tt-k">Level</span><span class="v100-tt-v">${v100FmtUsd(lv.barUsd)}</span></div>` +
+            `<div class="v100-tt-row"><span class="v100-tt-k">Cum.</span><span class="v100-tt-v">${v100FmtUsd(lv.cumulativeUsd)}</span></div>` +
+            `<div class="v100-tt-row"><span class="v100-tt-k">From Spot</span><span class="v100-tt-v ${isL ? 'is-long' : 'is-short'}">${v100FmtPct(lv.distPct)}</span></div>`;
+        }
+      } else if (ttEl) {
+        ttEl.classList.add('hidden');
+      }
+    }
+
+    function v100DrawMaxPainTool(canvas, ttEl, mp) {
+      if (!canvas || !mp || !mp.levels.length) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const w = Math.max(260, Math.round(rect.width));
+      const h = Math.max(220, Math.round(rect.height));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      const pal = v100Palette();
+      const padL = 12, padR = 12, padT = 30, padB = 34;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const baseY = padT + plotH;
+
+      const allPts = [...mp.longs, ...mp.shorts];
+      const n = allPts.length;
+      if (!n) return;
+      const maxPainVal = Math.max(0.0001, ...allPts.map(x => x.painScore));
+      const stepX = plotW / n;
+
+      // Grid lines
+      ctx.strokeStyle = pal.grid;
+      ctx.lineWidth = 1;
+      for (let i = 1; i <= 3; i++) {
+        const gy = padT + (plotH * i) / 4;
+        ctx.beginPath();
+        ctx.moveTo(padL, gy);
+        ctx.lineTo(w - padR, gy);
+        ctx.stroke();
+      }
+
+      const drawSideCurve = (arr, offset, color, soft) => {
+        if (arr.length < 2) return;
+        ctx.beginPath();
+        arr.forEach((lv, i) => {
+          const x = padL + (offset + i + 0.5) * stepX;
+          const y = baseY - (lv.painScore / maxPainVal) * (plotH * 0.90);
+          if (i === 0) ctx.moveTo(x, baseY);
+          ctx.lineTo(x, y);
+        });
+        ctx.lineTo(padL + (offset + arr.length - 0.5) * stepX, baseY);
+        ctx.closePath();
+        ctx.fillStyle = soft;
+        ctx.fill();
+
+        ctx.beginPath();
+        arr.forEach((lv, i) => {
+          const x = padL + (offset + i + 0.5) * stepX;
+          const y = baseY - (lv.painScore / maxPainVal) * (plotH * 0.90);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+      };
+
+      drawSideCurve(mp.longs, 0, pal.long, pal.longSoft);
+      drawSideCurve(mp.shorts, mp.longs.length, pal.short, pal.shortSoft);
+
+      // Spot vertical dashed line
+      const spotX = padL + mp.longs.length * stepX;
+      ctx.save();
+      ctx.strokeStyle = pal.text;
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.moveTo(spotX, padT);
+      ctx.lineTo(spotX, baseY);
+      ctx.stroke();
+      ctx.restore();
+
+      // Spot pill
+      const spotTxt = v100FmtPrice(mp.spot);
+      ctx.font = '800 10px "Plus Jakarta Sans", sans-serif';
+      const stw = ctx.measureText(spotTxt).width + 14;
+      const spx = Math.min(Math.max(spotX - stw / 2, padL), w - padR - stw);
+      ctx.fillStyle = pal.pillBg;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(spx, 6, stw, 18, 9);
+      else ctx.rect(spx, 6, stw, 18);
+      ctx.fill();
+      ctx.fillStyle = pal.pillText;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(spotTxt, spx + stw / 2, 15.5);
+
+      // Mark Long Max Pain & Short Max Pain dots
+      const markPeak = (target, color, label) => {
+        if (!target) return;
+        const idx = allPts.findIndex(x => x.price === target.price);
+        if (idx < 0) return;
+        const x = padL + (idx + 0.5) * stepX;
+        const y = baseY - (allPts[idx].painScore / maxPainVal) * (plotH * 0.90);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.font = '800 9.5px "Plus Jakarta Sans", sans-serif';
+        ctx.fillStyle = color;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(label, Math.min(Math.max(x, padL + 36), w - padR - 36), Math.max(y - 7, padT + 10));
+      };
+      markPeak(mp.longMaxPain, pal.long, 'Long MP');
+      markPeak(mp.shortMaxPain, pal.short, 'Short MP');
+
+      // Axis labels
+      ctx.fillStyle = pal.muted;
+      ctx.font = '700 9.5px "Plus Jakarta Sans", sans-serif';
+      ctx.textBaseline = 'top';
+      ctx.textAlign = 'left';
+      ctx.fillText(v100FmtPrice(allPts[0].price), padL, baseY + 8);
+      ctx.textAlign = 'right';
+      ctx.fillText(v100FmtPrice(allPts[n - 1].price), w - padR, baseY + 8);
+
+      // Hover readout
+      const hi = v100State.painHoverIdx;
+      if (hi >= 0 && hi < n) {
+        const lv = allPts[hi];
+        const hx = padL + (hi + 0.5) * stepX;
+        const isL = lv.price < mp.spot;
+        ctx.save();
+        ctx.strokeStyle = isL ? pal.long : pal.short;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(hx, padT);
+        ctx.lineTo(hx, baseY);
+        ctx.stroke();
+        ctx.restore();
+        if (ttEl) {
+          ttEl.classList.remove('hidden');
+          ttEl.innerHTML =
+            `<div class="v100-tt-row"><span class="v100-tt-k">Price</span><span class="v100-tt-v">${v100FmtPrice(lv.price)}</span></div>` +
+            `<div class="v100-tt-row"><span class="v100-tt-k">Side</span><span class="v100-tt-v ${isL ? 'is-long' : 'is-short'}">${isL ? 'Long Pain' : 'Short Pain'}</span></div>` +
+            `<div class="v100-tt-row"><span class="v100-tt-k">Level</span><span class="v100-tt-v">${v100FmtUsd(lv.barUsd)}</span></div>` +
+            `<div class="v100-tt-row"><span class="v100-tt-k">Cum.</span><span class="v100-tt-v">${v100FmtUsd(lv.cumulativeUsd)}</span></div>` +
+            `<div class="v100-tt-row"><span class="v100-tt-k">From Spot</span><span class="v100-tt-v ${isL ? 'is-long' : 'is-short'}">${v100FmtPct(lv.distPct)}</span></div>`;
+        }
+      } else if (ttEl) {
+        ttEl.classList.add('hidden');
+      }
+    }
+
+    function v100BindCanvasHover(canvas, totalCount, isPain) {
+      if (!canvas || totalCount <= 0) return;
+      const updateIdx = (ev) => {
+        const rect = canvas.getBoundingClientRect();
+        const cx = ev.clientX ?? (ev.touches && ev.touches[0] && ev.touches[0].clientX);
+        if (cx == null || rect.width <= 24) return;
+        const rel = (cx - rect.left - 12) / (rect.width - 24);
+        const idx = Math.max(0, Math.min(totalCount - 1, Math.floor(rel * totalCount)));
+        if (isPain) {
+          if (v100State.painHoverIdx !== idx) {
+            v100State.painHoverIdx = idx;
+            const tt = document.getElementById('v100PainTooltip');
+            v100DrawMaxPainTool(canvas, tt, v100ComputeMaxPain(lmState.data));
+          }
+        } else {
+          if (v100State.mapHoverIdx !== idx) {
+            v100State.mapHoverIdx = idx;
+            const tt = document.getElementById('v100MapTooltip');
+            v100DrawLiqMapTool(canvas, tt, lmState.data);
+          }
+        }
+      };
+      const clearIdx = () => {
+        if (isPain) {
+          v100State.painHoverIdx = -1;
+          v100DrawMaxPainTool(canvas, document.getElementById('v100PainTooltip'), v100ComputeMaxPain(lmState.data));
+        } else {
+          v100State.mapHoverIdx = -1;
+          v100DrawLiqMapTool(canvas, document.getElementById('v100MapTooltip'), lmState.data);
+        }
+      };
+      canvas.addEventListener('pointerdown', updateIdx);
+      canvas.addEventListener('pointermove', updateIdx);
+      canvas.addEventListener('pointerleave', clearIdx);
+    }
+
+    function v100RenderLevelsRows(d) {
+      const tbody = document.getElementById('v100LvTbody');
+      const countEl = document.getElementById('v100LvCount');
+      if (!tbody || !d) return;
+      const all = v100SortedLevels(d);
+      const maxBar = Math.max(1, ...all.map(x => x.barUsd));
+      const q = (v100State.lvQuery || '').trim().replace(/[$,]/g, '').toLowerCase();
+      let filtered = all.filter(lv => {
+        if (v100State.lvFilter !== 'all' && lv.side !== v100State.lvFilter) return false;
+        if (q) {
+          const pStr = lv.price.toFixed(2);
+          if (!pStr.includes(q) && !v100FmtPrice(lv.price).toLowerCase().includes(q)) return false;
+        }
+        return true;
+      });
+      if (v100State.lvSort === 'usd') {
+        filtered.sort((a, b) => b.barUsd - a.barUsd || Math.abs(a.distPct) - Math.abs(b.distPct));
+      } else {
+        filtered.sort((a, b) => Math.abs(a.distPct) - Math.abs(b.distPct));
+      }
+      if (countEl) countEl.textContent = filtered.length + ' / ' + all.length + ' سطح';
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="v100-empty">سطحی با این فیلتر پیدا نشد.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = filtered.map(lv => {
+        const isL = lv.side === 'long';
+        const pctW = lv.barUsd > 0 ? Math.max(3, Math.round((lv.barUsd / maxBar) * 100)) : 0;
+        return `<tr>
+          <td class="is-price">${v100FmtPrice(lv.price)}</td>
+          <td><span class="v100-side-pill ${isL ? 'is-long' : 'is-short'}"><span class="v100-side-dot"></span>${isL ? 'لانگ' : 'شورت'}</span></td>
+          <td class="v100-bar-cell"><span class="v100-bar-track"><span class="v100-bar-bg"><span class="v100-bar-fill ${isL ? 'is-long' : 'is-short'}" style="display:block;width:${pctW}%;"></span></span><span>${v100FmtUsd(lv.barUsd)}</span></span></td>
+          <td class="v100-cum-cell">${v100FmtUsd(lv.cumulativeUsd)}</td>
+          <td class="v100-dist ${isL ? 'is-long' : 'is-short'}">${v100FmtPct(lv.distPct)}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function v100RenderActiveTool() {
+      const panel = document.getElementById('v100LmToolPanel');
+      if (!panel || !v100State.activeTool) return;
+      const d = lmState.data;
+      const tool = v100State.activeTool;
+      const sym = (d && (d.baseSymbol || d.symbol)) || lmState.symbol || 'BTC';
+      const backBtnHtml = `<button type="button" id="v100BackHeatmapBtn" class="v100-back-btn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        <span>بازگشت به هیت‌مپ</span>
+      </button>`;
+
+      panel.classList.remove('hidden');
+
+      if (!d || !Array.isArray(d.levels) || !d.levels.length) {
+        panel.innerHTML = `<div class="v100-tool-topbar"><div class="v100-tool-title">${esc(sym)}</div>${backBtnHtml}</div><div class="v100-empty">در حال انتظار برای داده زنده لیکوییدیشن...</div>`;
+        const bb = document.getElementById('v100BackHeatmapBtn');
+        if (bb) bb.addEventListener('click', () => v100CloseTool(true));
+        return;
+      }
+
+      const levels = v100SortedLevels(d);
+      const spot = Number(d.currentPrice) || 0;
+      const longsTotal = levels.filter(x => x.price < spot).reduce((s, x) => s + x.barUsd, 0);
+      const shortsTotal = levels.filter(x => x.price >= spot).reduce((s, x) => s + x.barUsd, 0);
+      const lsRatio = shortsTotal > 0 ? (longsTotal / shortsTotal).toFixed(2) : '--';
+
+      if (tool === 'liqmap') {
+        panel.innerHTML = `
+          <div class="v100-tool-topbar">
+            <div class="v100-tool-title-wrap">
+              <div class="v100-tool-title" dir="ltr">Liquidation Map · ${esc(sym)}</div>
+              <div class="v100-tool-sub">توزیع عمودی سطوح لیکوییدیشن + منحنی تجمعی (۲۴h)</div>
+            </div>
+            ${backBtnHtml}
+          </div>
+          <div class="v100-stat-strip">
+            <div class="v100-stat-box">
+              <div class="v100-stat-lbl">لانگ‌های زیر قیمت</div>
+              <div class="v100-stat-val is-long" dir="ltr">${v100FmtUsd(longsTotal)}</div>
+            </div>
+            <div class="v100-stat-box">
+              <div class="v100-stat-lbl">شورت‌های بالای قیمت</div>
+              <div class="v100-stat-val is-short" dir="ltr">${v100FmtUsd(shortsTotal)}</div>
+            </div>
+            <div class="v100-stat-box">
+              <div class="v100-stat-lbl">نسبت لانگ/شورت</div>
+              <div class="v100-stat-val" dir="ltr">${lsRatio}</div>
+            </div>
+          </div>
+          <div class="v100-canvas-box">
+            <canvas id="v100LiqMapCanvas"></canvas>
+            <div id="v100MapTooltip" class="v100-tooltip hidden"></div>
+          </div>`;
+        const canvas = document.getElementById('v100LiqMapCanvas');
+        const tt = document.getElementById('v100MapTooltip');
+        requestAnimationFrame(() => {
+          v100DrawLiqMapTool(canvas, tt, d);
+          v100BindCanvasHover(canvas, levels.length, false);
+        });
+      } else if (tool === 'levels') {
+        panel.innerHTML = `
+          <div class="v100-tool-topbar">
+            <div class="v100-tool-title-wrap">
+              <div class="v100-tool-title" dir="ltr">Liquidation Levels · ${esc(sym)}</div>
+              <div class="v100-tool-sub" id="v100LvCount">${levels.length} / ${levels.length} سطح</div>
+            </div>
+            ${backBtnHtml}
+          </div>
+          <div class="v100-lv-controls">
+            <div class="v100-pill-group" role="group" aria-label="فیلتر جهت">
+              <button type="button" class="v100-pill-btn ${v100State.lvFilter === 'all' ? 'is-active' : ''}" data-v100-lvfilter="all">همه</button>
+              <button type="button" class="v100-pill-btn ${v100State.lvFilter === 'long' ? 'is-active' : ''}" data-v100-lvfilter="long">لانگ</button>
+              <button type="button" class="v100-pill-btn ${v100State.lvFilter === 'short' ? 'is-active' : ''}" data-v100-lvfilter="short">شورت</button>
+            </div>
+            <div class="v100-pill-group" role="group" aria-label="مرتب‌سازی">
+              <button type="button" class="v100-pill-btn ${v100State.lvSort === 'usd' ? 'is-active' : ''}" data-v100-lvsort="usd">حجم</button>
+              <button type="button" class="v100-pill-btn ${v100State.lvSort === 'dist' ? 'is-active' : ''}" data-v100-lvsort="dist">فاصله</button>
+            </div>
+            <input type="text" id="v100LvSearch" class="v100-search-in" dir="ltr" placeholder="Search price..." value="${esc(v100State.lvQuery)}" />
+          </div>
+          <div class="v100-lv-scroll">
+            <table class="v100-lv-table">
+              <thead>
+                <tr>
+                  <th>قیمت</th>
+                  <th>جهت</th>
+                  <th>حجم دلاری</th>
+                  <th>تجمعی</th>
+                  <th>فاصله %</th>
+                </tr>
+              </thead>
+              <tbody id="v100LvTbody"></tbody>
+            </table>
+          </div>`;
+        v100RenderLevelsRows(d);
+        panel.querySelectorAll('[data-v100-lvfilter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            v100State.lvFilter = btn.getAttribute('data-v100-lvfilter');
+            panel.querySelectorAll('[data-v100-lvfilter]').forEach(b => b.classList.toggle('is-active', b === btn));
+            v100RenderLevelsRows(lmState.data);
+          });
+        });
+        panel.querySelectorAll('[data-v100-lvsort]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            v100State.lvSort = btn.getAttribute('data-v100-lvsort');
+            panel.querySelectorAll('[data-v100-lvsort]').forEach(b => b.classList.toggle('is-active', b === btn));
+            v100RenderLevelsRows(lmState.data);
+          });
+        });
+        const si = document.getElementById('v100LvSearch');
+        if (si) {
+          si.addEventListener('input', () => {
+            v100State.lvQuery = si.value;
+            v100RenderLevelsRows(lmState.data);
+          });
+        }
+      } else if (tool === 'maxpain') {
+        const mp = v100ComputeMaxPain(d);
+        const lmp = mp.longMaxPain;
+        const smp = mp.shortMaxPain;
+        panel.innerHTML = `
+          <div class="v100-tool-topbar">
+            <div class="v100-tool-title-wrap">
+              <div class="v100-tool-title" dir="ltr">Liquidation Max Pain · ${esc(sym)}</div>
+              <div class="v100-tool-sub">محاسبه‌شده مستقیم از سطوح زنده لیکوییدیشن و قیمت لحظه‌ای</div>
+            </div>
+            ${backBtnHtml}
+          </div>
+          <div class="v100-stat-strip">
+            <div class="v100-stat-box">
+              <div class="v100-stat-lbl" dir="ltr">Long Max Pain</div>
+              <div class="v100-stat-val is-long" dir="ltr">${lmp ? v100FmtPrice(lmp.price) : '--'}</div>
+              <div class="v100-stat-sub" dir="ltr">${lmp ? v100FmtPct(lmp.distPct) : ''}</div>
+            </div>
+            <div class="v100-stat-box">
+              <div class="v100-stat-lbl" dir="ltr">Short Max Pain</div>
+              <div class="v100-stat-val is-short" dir="ltr">${smp ? v100FmtPrice(smp.price) : '--'}</div>
+              <div class="v100-stat-sub" dir="ltr">${smp ? v100FmtPct(smp.distPct) : ''}</div>
+            </div>
+            <div class="v100-stat-box">
+              <div class="v100-stat-lbl">تعادل فعلی</div>
+              <div class="v100-stat-val ${mp.totalLong > mp.totalShort ? 'is-long' : (mp.totalShort > mp.totalLong ? 'is-short' : '')}">${mp.balance}</div>
+              <div class="v100-stat-sub" dir="ltr">${v100FmtUsd(mp.totalLong)} / ${v100FmtUsd(mp.totalShort)}</div>
+            </div>
+          </div>
+          <div class="v100-canvas-box">
+            <canvas id="v100PainCanvas"></canvas>
+            <div id="v100PainTooltip" class="v100-tooltip hidden"></div>
+          </div>
+          <div class="v100-formula-note">فرمول: امتیاز فشار هر سطح از ترکیب ۶۵٪ تراکم خوشه‌ای محلی (پنجره ۵ سطحه) و ۳۵٪ حجم تجمعی وزنی نسبت به فاصله از قیمت لحظه‌ای محاسبه می‌شود.</div>`;
+        const canvas = document.getElementById('v100PainCanvas');
+        const tt = document.getElementById('v100PainTooltip');
+        requestAnimationFrame(() => {
+          v100DrawMaxPainTool(canvas, tt, mp);
+          v100BindCanvasHover(canvas, mp.longs.length + mp.shorts.length, true);
+        });
+      }
+
+      const bb = document.getElementById('v100BackHeatmapBtn');
+      if (bb) bb.addEventListener('click', () => v100CloseTool(true));
+    }
+
+    (function bindV100RelatedTools() {
+      const grid = document.getElementById('v100RelatedTools');
+      if (!grid) return;
+      grid.querySelectorAll('[data-v100-tool]').forEach(btn => {
+        btn.addEventListener('click', () => v100OpenTool(btn.getAttribute('data-v100-tool')));
+      });
+      grid.querySelectorAll('[data-v100-phase2]').forEach(btn => {
+        btn.addEventListener('click', () => v100Notify('نیازمند آپدیت ورکر در فاز ۲'));
+      });
+      let v100ResizeT = 0;
+      window.addEventListener('resize', () => {
+        if (!v100State.activeTool || !lmState.data) return;
+        clearTimeout(v100ResizeT);
+        v100ResizeT = setTimeout(() => {
+          if (v100State.activeTool === 'liqmap') {
+            v100DrawLiqMapTool(document.getElementById('v100LiqMapCanvas'), document.getElementById('v100MapTooltip'), lmState.data);
+          } else if (v100State.activeTool === 'maxpain') {
+            v100DrawMaxPainTool(document.getElementById('v100PainCanvas'), document.getElementById('v100PainTooltip'), v100ComputeMaxPain(lmState.data));
+          }
+        }, 120);
+      });
+      const mo = new MutationObserver(() => {
+        if (!v100State.activeTool || !lmState.data) return;
+        if (v100State.activeTool === 'liqmap') {
+          v100DrawLiqMapTool(document.getElementById('v100LiqMapCanvas'), document.getElementById('v100MapTooltip'), lmState.data);
+        } else if (v100State.activeTool === 'maxpain') {
+          v100DrawMaxPainTool(document.getElementById('v100PainCanvas'), document.getElementById('v100PainTooltip'), v100ComputeMaxPain(lmState.data));
+        }
+      });
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+    })();
+
 
     function drawLiqMap() {
       const canvas = document.getElementById('v86LmCanvas');
@@ -37953,7 +39410,7 @@ ${JSON.stringify(compactPayload)}`;
       // Draw TRUE CoinGlass Horizontal Liquidation Ribbons (NEVER coarse vertical barcode columns!)
       // Uses high-resolution d.levels (120 real price levels) pinned strictly to Y=price, width >> height!
       if (lmState.liqMap) {
-        const minCut = thr > 0 ? thr : 0.03;
+        const minCut = thr > 0 ? thr : 0.015;
         const maxCut = (Number(lmState.thresholdMax ?? 100)) / 100;
         const maxLvlUsd = Math.max(1, ...levels.map(l => Number(l.totalUsd) || 0));
 
@@ -38003,7 +39460,7 @@ ${JSON.stringify(compactPayload)}`;
         }
 
         // Crisp CoinGlass horizontal ribbon thickness: strictly 2.5px..5.5px tall (width >> height!)
-        const ribbonH = Math.max(2.5, Math.min(5.5, plotH / Math.max(52, visLevels.length || 60)));
+        const ribbonH = Math.max(2.5, Math.min(4.5, plotH / Math.max(58, visLevels.length || 64)));
         const _ap = (typeof _lmAnimProgress === 'number') ? _lmAnimProgress : 1;
 
         visLevels.forEach(lv => {
@@ -38212,48 +39669,194 @@ ${JSON.stringify(compactPayload)}`;
         ctx.fillText(fmtAxisPrice(curPrice), bx + bw / 2, cy);
       }
 
-      // Hover/Touch Crosshair + exact USD volume & side readout (suppressed while dragging/measuring so tooltip NEVER freezes!)
-      if (!lmState.isDragging && !lmState.isMeasuring && lmState.hoverX !== null && lmState.hoverY !== null && lmState.hoverX >= padL && lmState.hoverX <= padL + plotW && lmState.hoverY >= padT && lmState.hoverY <= padT + plotH) {
+      // CoinGlass-style Interactive Crosshair + Axis Pills + 3x3 Mini Heatmap Popover Card
+      const ttCard = document.getElementById('v98LmTooltipCard');
+      const showHover = !lmState.isDragging && !lmState.isMeasuring && lmState.hoverX !== null && lmState.hoverY !== null && lmState.hoverX >= padL && lmState.hoverX <= padL + plotW && lmState.hoverY >= padT && lmState.hoverY <= padT + plotH;
+      if (showHover && levels.length > 0) {
         const hy = Math.round(lmState.hoverY) + 0.5;
         const hx = Math.round(lmState.hoverX) + 0.5;
+        // 1) Crisp dashed gray crosshair lines (#94A3B8, 1px, [3, 3])
         ctx.save();
-        ctx.setLineDash([2, 3]);
-        ctx.strokeStyle = isLight() ? 'rgba(15,23,42,0.34)' : 'rgba(255,255,255,0.34)';
-        ctx.lineWidth = 0.75;
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = isLight() ? '#94A3B8' : 'rgba(203,213,225,0.55)';
+        ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(padL, hy); ctx.lineTo(padL + plotW, hy); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(hx, padT); ctx.lineTo(hx, padT + plotH); ctx.stroke();
         ctx.restore();
 
-        const hp = maxP - ((hy - padT) / plotH) * rangeP;
-        let nearest = null, bestD = Infinity;
-        levels.forEach(l => {
-          const dist = Math.abs(Number(l.price) - hp);
-          if (dist < bestD) { bestD = dist; nearest = l; }
-        });
-        const sideLbl = nearest ? ((nearest.side || (hp >= curPrice ? 'short' : 'long')) === 'short' ? 'Short' : 'Long') : (hp >= curPrice ? 'Short' : 'Long');
-        const volTxt = nearest ? fmtUsdCompact(nearest.totalUsd || 0) : '$0';
-        const label = `${fmtAxisPrice(hp)} · ${volTxt} · ${sideLbl}`;
-        ctx.font = '700 10.5px "Plus Jakarta Sans", sans-serif';
-        const tw = ctx.measureText(label).width + 16;
-        const tx = Math.min(padL + plotW - tw - 4, Math.max(padL + 4, hx + 10));
-        const ty = Math.max(padT + 4, hy - 28);
-        ctx.fillStyle = isLight() ? 'rgba(15,23,42,0.88)' : 'rgba(255,255,255,0.94)';
+        // 2) Resolve nearest real price level & time column index from live API payload
+        const hp = maxP - ((hy - padT) / Math.max(1, plotH)) * rangeP;
+        const sortedLevels = levels.slice().sort((a, b) => Number(b.price) - Number(a.price)); // desc price
+        let rIdx = 0, bestD = Infinity;
+        for (let i = 0; i < sortedLevels.length; i++) {
+          const dist = Math.abs(Number(sortedLevels[i].price) - hp);
+          if (dist < bestD) { bestD = dist; rIdx = i; }
+        }
+        const fracX = Math.max(0, Math.min(1, (hx - padL - xPan) / Math.max(1, scaledW)));
+        const tCount = Math.max(1, xl.length || validSeries.length || 1);
+        const tIdx = Math.max(0, Math.min(tCount - 1, Math.round(fracX * (tCount - 1))));
+        const tLabel = (idx) => {
+          const ci = Math.max(0, Math.min(tCount - 1, idx));
+          if (xl.length > ci && xl[ci]) return String(xl[ci]);
+          if (validSeries.length > 0) {
+            const si = Math.max(0, Math.min(validSeries.length - 1, Math.round((ci / Math.max(1, tCount - 1)) * (validSeries.length - 1))));
+            const ts = Number(validSeries[si].t || validSeries[si].time || 0);
+            if (ts) {
+              const dt = new Date(ts < 1e12 ? ts * 1000 : ts);
+              return String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0');
+            }
+          }
+          return '—';
+        };
+        const activeTimeTxt = tLabel(tIdx);
+
+        // 3) Hovered right Y-axis white/light pill + bottom X-axis time pill
+        ctx.save();
+        const hpPillW = 60, hpPillH = 18, hpPillX = padL + plotW + 3, hpPillY = Math.max(padT, Math.min(padT + plotH - hpPillH, hy - hpPillH / 2));
+        ctx.fillStyle = isLight() ? '#F1F5F9' : '#334155';
+        ctx.strokeStyle = isLight() ? 'rgba(15,23,42,0.16)' : 'rgba(255,255,255,0.22)';
+        ctx.lineWidth = 0.8;
         ctx.beginPath();
-        ctx.roundRect ? ctx.roundRect(tx, ty, tw, 22, 6) : ctx.rect(tx, ty, tw, 22);
+        ctx.roundRect ? ctx.roundRect(hpPillX, hpPillY, hpPillW, hpPillH, 4) : ctx.rect(hpPillX, hpPillY, hpPillW, hpPillH);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = isLight() ? '#0F172A' : '#F8FAFC';
+        ctx.font = '800 9.8px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(fmtAxisPrice(hp), hpPillX + hpPillW / 2, hpPillY + hpPillH / 2);
+
+        const tpW = 62, tpH = 17, tpX = Math.max(padL, Math.min(padL + plotW - tpW, hx - tpW / 2)), tpY = padT + plotH + 4;
+        ctx.fillStyle = isLight() ? '#E2E8F0' : '#334155';
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(tpX, tpY, tpW, tpH, 4) : ctx.rect(tpX, tpY, tpW, tpH);
         ctx.fill();
-        ctx.fillStyle = isLight() ? '#FFFFFF' : '#0F172A';
-        ctx.textAlign = 'left';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(label, tx + 8, ty + 11);
+        ctx.fillStyle = isLight() ? '#0F172A' : '#F8FAFC';
+        ctx.font = '700 9.5px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(activeTimeTxt, tpX + tpW / 2, tpY + tpH / 2);
+        ctx.restore();
+
+        // 4) Build live 3x3 tooltip matrix strictly from real API data (d.levels + d.heatmap + d.priceSeries)
+        if (ttCard) {
+          const maxLvlUsdTt = Math.max(1, ...levels.map(l => Number(l.totalUsd) || 0));
+          const hBandsTt = (d.heatmap && Array.isArray(d.heatmap.bandPrices)) ? d.heatmap.bandPrices.map(Number).filter(Number.isFinite) : [];
+          const hColsTt = Math.max(1, (d.heatmap && Array.isArray(d.heatmap.xLabels) && d.heatmap.xLabels.length) || 48);
+          const hCellsTt = (d.heatmap && Array.isArray(d.heatmap.cells)) ? d.heatmap.cells : [];
+          const cellValMap = new Map();
+          for (let i = 0; i < hCellsTt.length; i++) {
+            const c = hCellsTt[i];
+            if (Array.isArray(c)) cellValMap.set(`${Math.floor(c[0])}:${Math.floor(c[1])}`, Math.abs(Number(c[2]) || 0));
+          }
+          const getColMult = (price, colIdx) => {
+            if (!hBandsTt.length || !cellValMap.size) return 1;
+            let bIdx = 0, bBest = Infinity;
+            for (let b = 0; b < hBandsTt.length; b++) {
+              const df = Math.abs(hBandsTt[b] - price);
+              if (df < bBest) { bBest = df; bIdx = b; }
+            }
+            const cMapped = Math.max(0, Math.min(hColsTt - 1, Math.round((colIdx / Math.max(1, tCount - 1)) * (hColsTt - 1))));
+            const vCenter = cellValMap.get(`${Math.max(0, Math.min(hColsTt - 1, Math.round((tIdx / Math.max(1, tCount - 1)) * (hColsTt - 1))))}:${bIdx}`) || 0;
+            const vCol = cellValMap.get(`${cMapped}:${bIdx}`) || 0;
+            if (vCenter <= 0 || vCol <= 0) return 1;
+            return Math.max(0.45, Math.min(1.45, vCol / vCenter));
+          };
+          const fmtCompactNoSym = (usd) => {
+            const n = Math.abs(Number(usd) || 0);
+            if (n >= 1e9) return (n / 1e9).toFixed(n >= 1e10 ? 0 : 1) + 'B';
+            if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + 'M';
+            if (n >= 1e3) return (n / 1e3).toFixed(0) + 'K';
+            return n > 0 ? String(Math.round(n)) : '—';
+          };
+
+          // Close price & % change at hovered time index
+          let closeP = curPrice, pctStr = '0.00%', pctPos = true;
+          if (validSeries.length >= 2) {
+            const si = Math.max(0, Math.min(validSeries.length - 1, Math.round(fracX * (validSeries.length - 1))));
+            const prevSi = Math.max(0, si - 1);
+            const getP = (pt) => Number(pt && (pt.close ?? pt.c ?? pt.price ?? (Array.isArray(pt) ? pt[1] : NaN)));
+            const cp = getP(validSeries[si]), pp = getP(validSeries[prevSi]);
+            if (Number.isFinite(cp) && cp > 0) closeP = cp;
+            if (Number.isFinite(cp) && Number.isFinite(pp) && pp > 0) {
+              const pct = ((cp - pp) / pp) * 100;
+              pctPos = pct >= 0;
+              pctStr = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%`;
+            }
+          }
+
+          const rowIdxs = [rIdx - 1, rIdx, rIdx + 1].map(ri => Math.max(0, Math.min(sortedLevels.length - 1, ri)));
+          const colIdxs = [tIdx - 1, tIdx, tIdx + 1];
+          let shortSum = 0, longSum = 0;
+          const uniqueRowSet = new Set(rowIdxs);
+          uniqueRowSet.forEach(ri => {
+            const lv = sortedLevels[ri];
+            if (!lv) return;
+            const usd = Number(lv.totalUsd) || 0;
+            const side = lv.side || (Number(lv.price) >= curPrice ? 'short' : 'long');
+            if (side === 'short') shortSum += usd; else longSum += usd;
+          });
+          const centerLv = sortedLevels[rIdx] || {};
+          const sweptUsd = Number(centerLv.cumulativeUsd) || (shortSum + longSum);
+          const negCol = isLight() ? '#D13853' : '#E2788A';
+          const posCol = isLight() ? '#0E9266' : '#4BB892';
+
+          let gridHtml = '';
+          colIdxs.forEach((ci, k) => {
+            gridHtml += `<div class="v98-tt-th ${k === 1 ? 'is-center' : ''}">${tLabel(ci)}</div>`;
+          });
+          gridHtml += '<div></div>';
+
+          rowIdxs.forEach((ri, rPos) => {
+            const lv = sortedLevels[ri] || { price: hp, totalUsd: 0, intensity: 0, side: 'short' };
+            const lvP = Number(lv.price) || hp;
+            const lvUsd = Number(lv.totalUsd) || 0;
+            const lvSide = lv.side || (lvP >= curPrice ? 'short' : 'long');
+            const lvInten = Number.isFinite(Number(lv.intensity)) ? Number(lv.intensity) : (lvUsd / maxLvlUsdTt);
+            colIdxs.forEach((ci, cPos) => {
+              const val = lvUsd * getColMult(lvP, ci);
+              const ciInten = Math.max(0.06, Math.min(1, lvInten * getColMult(lvP, ci)));
+              const bg = getLmColor(ciInten, lvSide, 0.88);
+              const txtCol = ciInten > 0.56 ? '#FFFFFF' : '#0F172A';
+              const isCenter = (rPos === 1 && cPos === 1);
+              gridHtml += `<div class="v98-tt-cell ${isCenter ? 'is-center' : ''}" style="background:${bg};color:${txtCol};">${fmtCompactNoSym(val)}</div>`;
+            });
+            const pCol = lvSide === 'short' ? negCol : posCol;
+            gridHtml += `<div class="v98-tt-price ${rPos === 1 ? 'is-active' : ''}" style="color:${rPos === 1 ? '' : pCol};">${fmtAxisPrice(lvP)}</div>`;
+          });
+
+          ttCard.innerHTML = `
+            <div class="v98-tt-head">
+              <span>${activeTimeTxt}</span>
+              <span>Close ${fmtAxisPrice(closeP)} <span style="color:${pctPos ? posCol : negCol};">${pctStr}</span></span>
+            </div>
+            <div class="v98-tt-grid">${gridHtml}</div>
+            <div class="v98-tt-foot">
+              <div class="v98-tt-frow">
+                <span style="opacity:.72;">±1 rows: shorts · longs</span>
+                <span><strong style="color:${negCol};">${shortSum > 0 ? fmtCompactNoSym(shortSum) : '—'}</strong> · <strong style="color:${posCol};">${longSum > 0 ? fmtCompactNoSym(longSum) : '—'}</strong></span>
+              </div>
+              <div class="v98-tt-frow">
+                <span style="opacity:.72;">Swept to here</span>
+                <strong>${fmtCompactNoSym(sweptUsd)}</strong>
+              </div>
+            </div>
+          `;
+          ttCard.classList.remove('hidden');
+          // Smart edge-flip positioning so card never clips off-screen
+          const cardW = 244, cardH = 148;
+          const leftPos = (hx + cardW + 14 <= W - 4) ? (hx + 10) : Math.max(4, hx - cardW - 10);
+          const topPos = (hy + cardH + 14 <= H - 20) ? (hy + 10) : Math.max(6, hy - cardH - 10);
+          ttCard.style.left = leftPos + 'px';
+          ttCard.style.top = topPos + 'px';
+        }
+      } else if (ttCard) {
+        ttCard.classList.add('hidden');
       }
 
-      // Subtle CoinGlass-style corner watermark
+      // Subtle CoinGlass-style watermark in clean open top-left space (never overlaps bottom bars)
       ctx.save();
       ctx.font = '700 10px "Plus Jakarta Sans", sans-serif';
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'bottom';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
       ctx.fillStyle = isLight() ? 'rgba(15,23,42,0.22)' : 'rgba(255,255,255,0.22)';
-      ctx.fillText('myFeed', padL + plotW - 6, padT + plotH - 5);
+      ctx.fillText('myFeed', padL + 8, padT + 8);
       ctx.restore();
 
       // Highlight selected Key-Levels row on canvas
@@ -38449,45 +40052,12 @@ ${JSON.stringify(compactPayload)}`;
         renderLmKeyLevelsStrip();
         drawLiqMap();
       });
-      // Build honest interactive Timeframe Dropdown (24h live, others clearly marked premium-only)
-      const tfWrap = document.createElement('div');
-      tfWrap.className = 'v97-tf-wrap';
+      // Sleek static 24H pill badge (no overlapping dropdown)
+      const tfWrap = document.createElement('span');
+      tfWrap.id = 'v99LmTfPill';
+      tfWrap.className = 'v99-tf-static-pill';
       tfWrap.setAttribute('dir', 'ltr');
-      const tfBtn = document.createElement('button');
-      tfBtn.type = 'button';
-      tfBtn.id = 'v97LmTfBtn';
-      tfBtn.className = 'v97-tf-btn';
-      tfBtn.setAttribute('aria-expanded', 'false');
-      tfBtn.setAttribute('aria-label', 'انتخاب تایم‌فریم نقشه نقدینگی');
-      tfBtn.innerHTML = '<span>24 hour</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>';
-      const tfPop = document.createElement('div');
-      tfPop.id = 'v97LmTfPopover';
-      tfPop.className = 'v97-tf-popover';
-      tfPop.innerHTML = `
-        <button type="button" class="v97-tf-opt is-active" data-tf="24h"><span>24 hour</span><span class="v97-tf-badge">زنده · رایگان</span></button>
-        <button type="button" class="v97-tf-opt" disabled><span>12 hour</span><span class="v97-tf-badge">فید پرمیوم</span></button>
-        <button type="button" class="v97-tf-opt" disabled><span>48 hour</span><span class="v97-tf-badge">فید پرمیوم</span></button>
-        <button type="button" class="v97-tf-opt" disabled><span>7 day</span><span class="v97-tf-badge">فید پرمیوم</span></button>
-      `;
-      tfBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const open = tfPop.classList.toggle('is-open');
-        tfBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      document.addEventListener('click', (e) => {
-        if (!tfWrap.contains(e.target)) {
-          tfPop.classList.remove('is-open');
-          tfBtn.setAttribute('aria-expanded', 'false');
-        }
-      });
-      tfPop.querySelectorAll('[data-tf]').forEach(opt => opt.addEventListener('click', () => {
-        lmState.timeframe = opt.getAttribute('data-tf') || '24h';
-        tfPop.classList.remove('is-open');
-        tfBtn.setAttribute('aria-expanded', 'false');
-        fetchLiqMap(true);
-      }));
-      tfWrap.appendChild(tfBtn);
-      tfWrap.appendChild(tfPop);
+      tfWrap.textContent = '24H';
 
       // Remove stray old green tag pill from `left`
       left.querySelectorAll('.mf-v86-drawer-tag').forEach(el => el.remove());
@@ -38717,22 +40287,31 @@ ${JSON.stringify(compactPayload)}`;
       lmCanvas.addEventListener('pointerdown', (ev) => {
         const pt = getXY(ev);
         if (!pt) return;
-        // Immediately hide/clear any active hover tooltip so it never freezes during pan or measure drag
-        lmState.hoverX = null;
-        lmState.hoverY = null;
+        const isZoomed = (Number(lmState.zoomX) || 1) > 1.01 || (Number(lmState.zoomY) || 1) > 1.01;
         if (lmState.pointerMode === 'Measure') {
+          lmState.hoverX = null;
+          lmState.hoverY = null;
           lmState.isMeasuring = true;
           lmState.measureStartX = pt.x;
           lmState.measureStartY = pt.y;
           lmState.measureEndX = pt.x;
           lmState.measureEndY = pt.y;
-        } else {
+        } else if (lmState.pointerMode === 'Pan' && isZoomed) {
+          lmState.hoverX = null;
+          lmState.hoverY = null;
           lmState.isDragging = true;
           lmState.dragStartX = pt.x;
           lmState.dragStartY = pt.y;
           lmState.dragStartPanX = lmState.panX;
           lmState.dragStartPanY = lmState.panY;
           lmCanvas.classList.add('is-panning');
+        } else {
+          // Exact CoinGlass 1.0x behavior: chart stays rock-solid FIXED, finger immediately scrubs crosshair + 3x3 card!
+          lmState.isDragging = false;
+          lmState.panX = 0;
+          lmState.panY = 0;
+          lmState.hoverX = pt.x;
+          lmState.hoverY = pt.y;
         }
         try { lmCanvas.setPointerCapture && lmCanvas.setPointerCapture(ev.pointerId); } catch (_) {}
         syncLmPointerUi();
@@ -38760,14 +40339,13 @@ ${JSON.stringify(compactPayload)}`;
             const maxPanX = plotWNow * (zX - 1);
             lmState.panX = Math.max(-maxPanX, Math.min(0, lmState.dragStartPanX + dx));
           } else {
-            // Live damped rubber-band drag at 1.0x so chart ALWAYS feels alive and responsive
-            lmState.panX = Math.max(-42, Math.min(42, lmState.dragStartPanX + dx * 0.45));
+            lmState.panX = 0;
           }
           if (zY > 1.01) {
             const maxPanY = plotHNow * (zY - 1) * 0.5;
             lmState.panY = Math.max(-maxPanY, Math.min(maxPanY, lmState.dragStartPanY + dy));
           } else {
-            lmState.panY = Math.max(-48, Math.min(48, lmState.dragStartPanY + dy * 0.55));
+            lmState.panY = 0;
           }
           syncLmPointerUi();
         } else {
@@ -38779,8 +40357,13 @@ ${JSON.stringify(compactPayload)}`;
       const endPointer = () => {
         lmState.isDragging = false;
         lmState.isMeasuring = false;
+        lmState.hoverX = null;
+        lmState.hoverY = null;
+        const tt = document.getElementById('v98LmTooltipCard');
+        if (tt) tt.classList.add('hidden');
         lmCanvas.classList.remove('is-panning');
         syncLmPointerUi();
+        scheduleLmDraw();
       };
       lmCanvas.addEventListener('pointerup', endPointer);
       lmCanvas.addEventListener('pointercancel', endPointer);
