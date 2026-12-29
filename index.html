@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- index_v83_final.html — myFeed Frontend v83 (Screener Detail Sheet Swipe-to-Dismiss + Elastic GPU Spring + Exact Market Pulse Green/Red Bar | Whale Alert Capsules RTL Real Coin Logos + Frosted-Glass Neutral Styling w/ Zero Loud Amber | #whDetailSheet Enriched Worker/Watchlist Prices & Volume Share + Theme-Matched Watchlist/Chart Button | Whiter Cleaner Light Theme & Zero Stray Bright Blue CTAs | Subtle NearBlocks Attribution in Token Terminal NEAR View | All v82/v81 Invariants Intact)
+<!-- index_v84_final.html — myFeed Frontend v84 (myFeed Screener Header Cleanup + Real Logos w/ Chain Mini-Badge + LTR Monogram Fix + Minimal Diamond Gem Icon + Theme-Matched Pills + 6 Legacy #0284c7 Cleanup + #whDetailSheet 100% In-App & Volume Share + 4-Trigger Notification Center)
+     Prev: index_v83_final.html — myFeed Frontend v83 (Screener Detail Sheet Swipe-to-Dismiss + Elastic GPU Spring + Exact Market Pulse Green/Red Bar | Whale Alert Capsules RTL Real Coin Logos + Frosted-Glass Neutral Styling w/ Zero Loud Amber | #whDetailSheet Enriched Worker/Watchlist Prices & Volume Share + Theme-Matched Watchlist/Chart Button | Whiter Cleaner Light Theme & Zero Stray Bright Blue CTAs | Subtle NearBlocks Attribution in Token Terminal NEAR View | All v82/v81 Invariants Intact)
      Prev: index_v82_final.html — myFeed Frontend v82 (BigInt-Safe Holder Decimals Fallback + Auto-Refresh Poisoned Cache + Guaranteed 2×2 KPI Grid & Buy/Sell Bar + RTL Accordion Header Alignment + Always-Visible 1D/7D/30D Flow Chips + Clean Non-Truncated DEX/Burn Holder Pills + Fixed #whDetailSheet Cross-IIFE whaleItems Access & Filtered Index + All v81 Invariants Intact)
      Prev: index_v81_final.html — myFeed Frontend v81 (Token Terminal Real Logo + Chain Badge + 2×2 Glass KPI Grid + Top-5 Ex-Burn + Clean Holders w/o External NearBlocks Button + Whale Alert 48h Sentiment Glass Banner + Smart Badges + Upgraded Watchlist-Level #whDetailSheet w/ Live Price/Sparkline & 1-Tap Watchlist Add + All v80 Invariants Intact)
      Prev: index_v78_final.html — myFeed Frontend v78 (Token Terminal Auto-Lookup & Auto-Fill + Crisp 220ms GPU 5-Tab Enter Transition + GPU-Only Lag-Free Mobile Bottom-Nav Morph w/ Intentional 36px Scroll-Up Expand + All v77 Invariants Intact)
@@ -1301,7 +1302,7 @@
     }
 
     html[data-theme="light"] .mf-tweet-body a {
-      color: #0284c7;
+      color: #0E9266;
     }
 
     /* Refined Apple iOS Liquid Glass Light Theme */
@@ -4450,7 +4451,7 @@
     }
     .mf-expand-btn:hover { opacity: 0.8; }
     .mf-expand-btn:disabled { opacity: 0.55; cursor: default; }
-    html[data-theme="light"] .mf-expand-btn { color: #0284C7; }
+    html[data-theme="light"] .mf-expand-btn { color: #1e293b; }
     html.is-android .mf-expand-btn { transition: none !important; }
     .mf-src-seg {
       display: inline-flex;
@@ -5655,14 +5656,14 @@
       line-height: 1.3;
     }
     .mf-scr-sig-whale {
-      background: rgba(56, 189, 248, 0.16);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.30);
+      background: rgba(255, 255, 255, 0.09);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
     html[data-theme="light"] .mf-scr-sig-whale {
-      background: rgba(2, 132, 199, 0.10);
-      color: #0369a1;
-      border-color: rgba(2, 132, 199, 0.24);
+      background: rgba(15, 23, 42, 0.06);
+      color: #1e293b;
+      border-color: rgba(15, 23, 42, 0.14);
     }
     .mf-scr-sig-buy {
       background: rgba(14, 146, 102, 0.16);
@@ -5759,6 +5760,13 @@
       color: #0369a1;
       border-color: rgba(15, 23, 42, 0.08);
     }
+    .mf-gem-logo-wrap { position: relative; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+    .mf-gem-mono-fb { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 11px; font-weight: 900; letter-spacing: 0.02em; direction: ltr; unicode-bidi: isolate; }
+    .mf-gem-chain-mini { position: absolute; right: -2px; bottom: -2px; width: 13px; height: 13px; border-radius: 999px; object-fit: cover; border: 1.5px solid #f4f5f7; background: #fff; }
+    html[data-theme="dark"] .mf-gem-chain-mini { border-color: #16181f; background: #1e222d; }
+    .mf-gem-diamond-ico { display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; color: #0E9266; flex-shrink: 0; }
+    html[data-theme="dark"] .mf-gem-diamond-ico { color: #4BB892; }
+    .mf-gem-diamond-ico svg { width: 13px; height: 13px; }
     .mf-gem-logo img {
       width: 100%;
       height: 100%;
@@ -6457,12 +6465,14 @@
       font-weight: 800;
       letter-spacing: 0.02em;
       text-transform: uppercase;
-      background: rgba(14, 165, 233, 0.12);
-      color: #0369a1;
+      background: rgba(15, 23, 42, 0.06);
+      color: #334155;
+      border: 1px solid rgba(15, 23, 42, 0.10);
     }
     html[data-theme="dark"] .mf-tt-net-badge {
-      background: rgba(56, 189, 248, 0.18);
-      color: #7dd3fc;
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
     .mf-tt-subrow {
       display: flex;
@@ -7565,7 +7575,7 @@
     .ar-tr-toggle {
       font-size: 11px;
       font-weight: 700;
-      color: #0284c7;
+      color: #1e293b;
       background: transparent;
       border: 0;
       padding: 2px 4px;
@@ -7665,7 +7675,7 @@
     .ar-body blockquote {
       margin: 16px 0;
       padding: 12px 16px;
-      border-inline-start: 3px solid #0284c7;
+      border-inline-start: 3px solid #0E9266;
       background: rgba(15, 23, 42, 0.04);
       border-radius: 10px;
       font-style: italic;
@@ -7693,7 +7703,7 @@
       margin-top: 6px;
     }
     .ar-body a {
-      color: #0284c7;
+      color: #0E9266;
       text-decoration: underline;
       text-underline-offset: 3px;
     }
@@ -13024,12 +13034,27 @@ function normalizePersianGlossaryTerms(rawText) {
       }
       function scrBuildLogoHtml(row, sizePx = 34) {
         const sym = String((row && row.symbol) || '?').toUpperCase();
-        const mono = escapeHtml(sym.slice(0, 2));
+        const monoRaw = sym.slice(0, 2).replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+        const mono = escapeHtml(monoRaw);
         const imgUrl = (row && typeof row.imageUrl === 'string' && /^https:\/\//i.test(row.imageUrl)) ? row.imageUrl : '';
-        if (!imgUrl) {
-          return `<div class="mf-gem-logo" style="width:${sizePx}px;height:${sizePx}px;">${mono}</div>`;
-        }
-        return `<div class="mf-gem-logo" style="width:${sizePx}px;height:${sizePx}px;"><img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(sym)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();this.parentNode.textContent='${mono}';" /></div>`;
+        const ch = String((row && row.chain) || '').toLowerCase();
+        const chainIcons = {
+          solana: 'https://assets.coincap.io/assets/icons/sol@2x.png',
+          sol: 'https://assets.coincap.io/assets/icons/sol@2x.png',
+          ethereum: 'https://assets.coincap.io/assets/icons/eth@2x.png',
+          eth: 'https://assets.coincap.io/assets/icons/eth@2x.png',
+          base: 'https://assets.coincap.io/assets/icons/eth@2x.png',
+          bsc: 'https://assets.coincap.io/assets/icons/bnb@2x.png',
+          arbitrum: 'https://assets.coincap.io/assets/icons/arb@2x.png',
+          polygon: 'https://assets.coincap.io/assets/icons/matic@2x.png',
+          near: 'https://assets.coincap.io/assets/icons/near@2x.png'
+        };
+        const miniUrl = chainIcons[ch] || '';
+        const miniHtml = miniUrl ? `<img src="${escapeHtml(miniUrl)}" alt="${escapeHtml(ch)}" class="mf-gem-chain-mini" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';" />` : '';
+        const core = imgUrl
+          ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(sym)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';" /><span class="mf-gem-mono-fb" dir="ltr" lang="en" style="display:none;">${mono}</span>`
+          : `<span class="mf-gem-mono-fb" dir="ltr" lang="en">${mono}</span>`;
+        return `<div class="mf-gem-logo-wrap" style="width:${sizePx}px;height:${sizePx}px;" dir="ltr" lang="en"><div class="mf-gem-logo" style="width:${sizePx}px;height:${sizePx}px;" dir="ltr" lang="en">${core}</div>${miniHtml}</div>`;
       }
       function scrApplyPreset(rows, presetKey) {
         const list = Array.isArray(rows) ? rows.filter(Boolean).slice() : [];
@@ -13975,13 +14000,13 @@ function normalizePersianGlossaryTerms(rawText) {
 
         const titleText = isWhales
           ? 'هشدار نهنگ‌ها'
-          : (isRadar ? 'ترمینال توکن' : (isScreener ? 'اسکرینر زنده DEX' : 'واچ‌لیست زنده بازار'));
+          : (isRadar ? 'ترمینال توکن' : (isScreener ? 'myFeed Screener' : 'واچ‌لیست زنده بازار'));
         const subText = isWhales
           ? (whaleUpdatedAt ? `آخرین بررسی: ${formatFullPersianDateTime(new Date(whaleUpdatedAt).toISOString())}${whaleStale ? ' (داده قبلی)' : ''}` : 'رصد زنده ورود و خروج نهنگ‌ها به صرافی‌ها (حداقل ۲۵M دلار)')
           : (isRadar
               ? 'پایش کانترکت‌ها و کیف‌پول‌ها (NEAR بدون کلید + فعال‌سازی خودکار کلیدهای رایگان)'
               : (isScreener
-                  ? `توکن‌های کم‌کپ با ورود پول واقعی (DEX)${scrStale ? ' · داده قبلی' : ''}`
+                  ? (scrStale ? 'داده قبلی' : '')
                   : (fetchedAt ? `آخرین بروزرسانی: ${formatFullPersianDateTime(new Date(fetchedAt).toISOString())}` : 'در انتظار دریافت قیمت زنده از CoinGecko...')));
 
         let bodyHtml = '';
@@ -14071,6 +14096,7 @@ function normalizePersianGlossaryTerms(rawText) {
                   <div class="min-w-0 flex-1">
                     <div class="flex items-center gap-1.5 min-w-0">
                       <span class="text-[12.5px] font-black truncate" dir="ltr">${escapeHtml(r.symbol)}</span>
+                      ${((Number(r.inflowScore) || 0) >= 70 || (Number(r.smartMoneyCount) || 0) >= 2 || (Number(r.sniperCount) || 0) >= 3) ? '<span class="mf-gem-diamond-ico" title="جم داغ / امتیاز بالا" aria-label="جم داغ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/><path d="M12 21 8.5 9 12 3l3.5 6L12 21z"/></svg></span>' : ''}
                       <span class="mf-gem-chain-pill" dir="ltr">${escapeHtml(scrShortChain(r.chain))}</span>
                       ${topSig ? `<span class="mf-scr-sig-badge ${topSig.cls}">${escapeHtml(topSig.label)}</span>` : ''}
                     </div>
@@ -24296,7 +24322,7 @@ ${JSON.stringify(compactPayload)}`;
       function renderManagedSourceLogo(name, dom) {
         const cleanName = String(name || 'S').trim();
         const initials = (cleanName.replace(/[^A-Za-z0-9\u0600-\u06FF\s]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('') || cleanName.slice(0, 2) || 'RS').toUpperCase();
-        const colors = ['#0284c7', '#4f46e5', '#059669', '#d97706', '#dc2626', '#7c3aed', '#0d9488'];
+        const colors = ['#0E9266', '#334155', '#059669', '#475569', '#D13853', '#1e293b', '#0d9488'];
         let h = 0;
         for (let i = 0; i < cleanName.length; i++) h = (h * 31 + cleanName.charCodeAt(i)) >>> 0;
         const bg = colors[h % colors.length];
@@ -27374,11 +27400,53 @@ ${JSON.stringify(compactPayload)}`;
         return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
+      let _smartNotifCache = [];
+      let _smartNotifLastFetch = 0;
+      const _smartNotifTypeMeta = {
+        whale_alert: { label: 'هشدار نهنگ', cls: 'is-whale' },
+        screener_gem: { label: 'جم و اسنایپر', cls: 'is-gem' },
+        watchlist_move: { label: 'تغییر واچ‌لیست', cls: 'is-wl' },
+        tt_anomaly: { label: 'ترمینال توکن', cls: 'is-tt' }
+      };
+      async function fetchSmartNotificationsLive() {
+        const now = Date.now();
+        if (now - _smartNotifLastFetch < 45000) return _smartNotifCache;
+        _smartNotifLastFetch = now;
+        try {
+          const base = (typeof getActiveApiBase === 'function' ? getActiveApiBase() : 'https://api.myfeed.agency');
+          const resp = await fetch(`${base}/api/notifications`, { cache: 'no-store' });
+          if (!resp.ok) return _smartNotifCache;
+          const j = await resp.json();
+          if (j && j.ok && Array.isArray(j.items)) {
+            _smartNotifCache = j.items.map(it => ({
+              id: String(it.id || ''),
+              category: it.category || 'watchlist',
+              subView: it.subView || '',
+              alertType: String(it.type || ''),
+              source: (_smartNotifTypeMeta[it.type] && _smartNotifTypeMeta[it.type].label) || it.labelFa || 'هشدار هوشمند',
+              title: String(it.title || ''),
+              detail: String(it.detail || ''),
+              sentiment: String(it.sentiment || 'neutral'),
+              timeLabel: it.createdAt ? (typeof formatRelativeTimeFa === 'function' ? formatRelativeTimeFa(it.createdAt) : '') : '',
+              read: false
+            }));
+          }
+        } catch (_e) {}
+        return _smartNotifCache;
+      }
       function renderNotifCenter() {
         const listEl = document.getElementById('notifCenterList');
         const subEl = document.getElementById('notifCenterSubtitle');
         if (!listEl) return;
-        const items = syncBreakingIntoNotifCenter();
+        const localItems = syncBreakingIntoNotifCenter();
+        const readIds = new Set(localItems.filter(x => x && x.read).map(x => String(x.id)));
+        const smartItems = _smartNotifCache.map(s => Object.assign({}, s, { read: readIds.has(String(s.id)) }));
+        const seen = new Set();
+        const items = smartItems.concat(localItems).filter(x => {
+          if (!x || !x.id || seen.has(String(x.id))) return false;
+          seen.add(String(x.id));
+          return true;
+        });
         updateNotifBadge(items);
         const unread = items.filter(x => !x.read).length;
         if (subEl) {
@@ -27387,27 +27455,35 @@ ${JSON.stringify(compactPayload)}`;
             : `${toFaNum(unread)} خوانده‌نشده از ${toFaNum(items.length)} اعلان اخیر`;
         }
         if (!items.length) {
-          listEl.innerHTML = '<div class="py-10 text-center text-xs mf-sub">هنوز اعلان فوری جدیدی ندارید.</div>';
+          listEl.innerHTML = '<div class="py-10 text-center text-xs mf-sub">هنوز اعلان جدیدی ندارید.</div>';
           return;
         }
-        listEl.innerHTML = items.map(n => `
+        listEl.innerHTML = items.map(n => {
+          const tMeta = n.alertType && _smartNotifTypeMeta[n.alertType] ? _smartNotifTypeMeta[n.alertType] : null;
+          const badgeCls = n.sentiment === 'bullish' ? 'mf-scr-pos-text' : (n.sentiment === 'bearish' ? 'mf-scr-neg-text' : 'mf-sub');
+          return `
           <button type="button" class="mf-notif-item ios-press ${n.read ? '' : 'is-unread'}" data-notif-open-id="${escapeSimple(n.id)}" data-notif-cat="${escapeSimple(n.category)}">
             <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="text-[10.5px] font-bold mf-sub truncate">${escapeSimple(n.source)}</span>
+              <span class="flex items-center gap-1.5 min-w-0">
+                ${tMeta ? `<span class="text-[9.5px] font-extrabold px-1.5 py-0.5 rounded-full bg-black/[0.06] dark:bg-white/[0.09] ${badgeCls}">${escapeSimple(tMeta.label)}</span>` : ''}
+                <span class="text-[10.5px] font-bold mf-sub truncate">${escapeSimple(n.source)}</span>
+              </span>
               <span class="flex items-center gap-1.5 shrink-0">
                 ${n.read ? '' : '<span class="mf-notif-unread-dot" aria-hidden="true"></span>'}
                 <span class="text-[9.5px] mf-sub">${escapeSimple(n.timeLabel || '')}</span>
               </span>
             </div>
             <div class="text-[12.5px] font-bold leading-snug line-clamp-2" dir="auto">${escapeSimple(n.title)}</div>
-          </button>
-        `).join('');
+            ${n.detail ? `<div class="text-[10.5px] mf-sub mt-0.5 truncate" dir="auto">${escapeSimple(n.detail)}</div>` : ''}
+          </button>`;
+        }).join('');
       }
 
       function openNotifSheet() {
         const sheet = document.getElementById('notifCenterSheet');
         if (!sheet) return;
         renderNotifCenter();
+        fetchSmartNotificationsLive().then(() => { if (sheet.classList.contains('is-open')) renderNotifCenter(); });
         sheet.classList.add('is-open');
         const bridge = window.__myFeedSocialBridge;
         if (bridge && bridge.syncBodyScrollLock) bridge.syncBodyScrollLock();
@@ -31674,7 +31750,7 @@ ${JSON.stringify(compactPayload)}`;
         '</div>' +
         '<div class="mf-tt-kpi-grid">' +
           '<div class="mf-tt-kpi-cell"><div class="text-[9px] opacity-60 font-bold">مقدار توکن</div><div class="text-[11px] font-black tabular-nums mt-0.5" dir="ltr">' + esc(tokStr) + '</div></div>' +
-          '<div class="mf-tt-kpi-cell"><div class="text-[9px] opacity-60 font-bold">سهم از حجم 24h</div><div id="whVolPct" class="text-[11px] font-black tabular-nums mt-0.5" dir="ltr">' + (Number.isFinite(seedVolPct) ? (seedVolPct.toFixed(2) + '%') : (isStable ? '—' : '...')) + '</div></div>' +
+          '<div class="mf-tt-kpi-cell"><div class="text-[9px] opacity-60 font-bold">سهم از حجم ۲۴س</div><div id="whVolPct" class="text-[11px] font-black tabular-nums mt-0.5" dir="rtl">' + (Number.isFinite(seedVolPct) ? (seedVolPct.toFixed(2) + '% از حجم ۲۴س') : (isStable ? '—' : 'در حال دریافت...')) + '</div></div>' +
           '<div class="mf-tt-kpi-cell col-span-2"><div class="text-[9px] opacity-60 font-bold">مسیر انتقال</div><div class="flex items-center justify-between gap-2 text-[10.5px] font-bold mt-0.5"><span class="truncate">' + esc(fromTxt) + '</span><span class="opacity-50 shrink-0">←</span><span class="truncate">' + esc(toTxt) + '</span></div></div>' +
         '</div>' +
         '<div class="mf-scr-detail-cell space-y-1">' +
@@ -31684,8 +31760,7 @@ ${JSON.stringify(compactPayload)}`;
         '<div class="flex items-center gap-2">' +
           actionBtnHtml +
           '<button type="button" id="whCopyBtn" class="mf-rx-chip h-9 px-3 text-[11px] font-bold">کپی</button>' +
-        '</div>' +
-        (safeUrl ? '<div class="text-center pt-0.5"><a href="' + esc(safeUrl) + '" target="_blank" rel="noopener noreferrer" class="text-[10px] opacity-55 hover:opacity-90 underline">مشاهده منبع انتقال ↗</a></div>' : '');
+        '</div>';
 
       var copyBtn = document.getElementById('whCopyBtn');
       if (copyBtn) {
