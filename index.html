@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <!-- index_v87_final.html — myFeed Frontend v87 (7-Day Screener Journal «رصد ۷ روزه» w/ Timeframe/Sort Filters & Discovery Detail Box | All v86/v85 Invariants Intact)
+  myFeed Frontend v88 — Fix Hamburger Drawer (DOM Order + Smooth Animation + Theme Match) & #scrDetailSheet Track-in-Terminal + Live Top Hunters (1h/4h/24h/7d)
      Prev: index_v86_final.html — myFeed Frontend v86 (Unified Desktop+Mobile 4-Group Hamburger Drawer w/ 3 Live Trade Calculators | Illustrated Visual Glossary w/ Lazy ./glossary.json & 15 Theme-Adaptive SVGs | Zero-API Squarified Crypto Market Heatmap (Treemap) | CoinGlass Magma-Style Liquidation Heatmap (LiqMap) w/ 5 Lenses, 9 Palettes & Settings Drawer | All v85/v84/v83/v82 Invariants Intact)
      Prev: index_v85_final.html — myFeed Frontend v85 (Desktop Vertically Centered #whDetailSheet/#scrDetailSheet/.wl-chart-sheet Modals | #whDetailSheet Clean Volume Share Copy | Upgraded Balanced 48h Whale Sentiment Glass Banner w/ Ratio Bar & 4-Card Net Flow | Roomier Premium Whale Alert Capsules w/ Larger Crisp Logos/Type/Hover Glass | Whiter Cooler Frosted Glass Token Terminal Capsules | All v84/v83/v82 Invariants Intact)
      Prev: index_v84_final.html — myFeed Frontend v84 (myFeed Screener Header Cleanup + Real Logos w/ Chain Mini-Badge + LTR Monogram Fix + Minimal Diamond Gem Icon + Theme-Matched Pills + 6 Legacy #0284c7 Cleanup + #whDetailSheet 100% In-App & Volume Share + 4-Trigger Notification Center)
@@ -2595,22 +2596,22 @@
       position: fixed;
       inset: 0;
       z-index: 92;
-      background: rgba(8, 10, 18, 0.46);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
+      background: rgba(8, 10, 18, 0.48);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.24s ease, visibility 0s linear 0.24s;
+      transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 220ms;
     }
     #desktopDrawerBackdrop.open {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      transition: opacity 0.28s ease, visibility 0s linear 0s;
+      transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
     }
     html[data-theme="light"] #desktopDrawerBackdrop {
-      background: rgba(15, 23, 42, 0.22);
+      background: rgba(15, 23, 42, 0.24);
     }
 
     #desktopMenuDrawer {
@@ -2625,28 +2626,56 @@
       border-radius: 26px;
       padding: 16px 14px;
       background: rgba(20, 21, 29, 0.88);
-      backdrop-filter: blur(32px) saturate(150%);
-      -webkit-backdrop-filter: blur(32px) saturate(150%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: -12px 18px 48px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(32px) saturate(155%);
+      -webkit-backdrop-filter: blur(32px) saturate(155%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: -12px 18px 48px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+      color: #F1F5F9;
       transform: translate3d(calc(100% + 28px), 0, 0);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
       will-change: transform, opacity;
-      transition: transform 0.26s cubic-bezier(0.4, 0, 1, 1), opacity 0.22s ease, visibility 0s linear 0.26s;
+      touch-action: pan-y;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 220ms;
     }
     #desktopMenuDrawer.open {
       transform: translate3d(0, 0, 0);
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, visibility 0s linear 0s;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+    }
+    #desktopMenuDrawer.is-swiping {
+      transition: none !important;
     }
     html[data-theme="light"] #desktopMenuDrawer {
-      background: rgba(252, 253, 255, 0.88);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(32px) saturate(165%);
+      -webkit-backdrop-filter: blur(32px) saturate(165%);
       border: 1px solid rgba(15, 23, 42, 0.08);
       box-shadow: -10px 18px 46px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      color: #0F172A;
+    }
+    #desktopMenuDrawer .mf-drawer-brand { color: #FFFFFF; }
+    html[data-theme="light"] #desktopMenuDrawer .mf-drawer-brand { color: #0F172A; }
+    #desktopMenuDrawer .mf-drawer-sub { color: #94A3B8; }
+    html[data-theme="light"] #desktopMenuDrawer .mf-drawer-sub { color: #64748B; }
+    #desktopMenuDrawer .mf-drawer-divider { border-color: rgba(255, 255, 255, 0.10); }
+    html[data-theme="light"] #desktopMenuDrawer .mf-drawer-divider { border-color: rgba(15, 23, 42, 0.08); }
+    #desktopMenuDrawer .mf-v86-ico-accent { color: #4BB892; }
+    #desktopMenuDrawer .mf-v86-ico-danger { color: #E2788A; }
+    html[data-theme="light"] #desktopMenuDrawer .mf-v86-ico-accent { color: #0E9266; }
+    html[data-theme="light"] #desktopMenuDrawer .mf-v86-ico-danger { color: #D13853; }
+    #desktopMenuDrawer .mf-v86-drawer-tag {
+      background: rgba(75, 184, 146, 0.14);
+      border: 1px solid rgba(75, 184, 146, 0.32);
+      color: #4BB892;
+    }
+    html[data-theme="light"] #desktopMenuDrawer .mf-v86-drawer-tag {
+      background: rgba(14, 146, 102, 0.09);
+      border: 1px solid rgba(14, 146, 102, 0.24);
+      color: #0E9266;
     }
 
     .desktop-drawer-item {
@@ -9679,13 +9708,55 @@
     .mf-scr-hunter-tab {
       border: 0;
       background: transparent;
-      padding: 2px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 800;
       cursor: pointer;
-      opacity: 0.65;
+      opacity: 0.66;
       color: inherit;
+      transition: background-color 180ms ease, color 180ms ease, opacity 180ms ease, transform 120ms ease;
+    }
+    .mf-scr-hunter-tab:active { transform: scale(0.95); }
+    .mf-scr-hunter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.035);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    html[data-theme="dark"] .mf-scr-hunter-row {
+      background: rgba(255, 255, 255, 0.045);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+    .mf-scr-hunter-copy {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .mf-scr-hunter-copy:hover { text-decoration: underline; }
+    .mf-scr-hunter-tag {
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(14, 146, 102, 0.10);
+      color: #0E9266;
+      border: 1px solid rgba(14, 146, 102, 0.20);
+    }
+    html[data-theme="dark"] .mf-scr-hunter-tag {
+      background: rgba(75, 184, 146, 0.14);
+      color: #4BB892;
+      border-color: rgba(75, 184, 146, 0.26);
     }
     .mf-scr-hunter-tab.is-active {
       background: rgba(255, 255, 255, 0.92);
@@ -14260,13 +14331,18 @@ function normalizePersianGlossaryTerms(rawText) {
           <div class="mf-scr-detail-cell space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[11px] font-extrabold">هانترهای برتر</span>
-              <div class="mf-scr-hunter-tabs" role="tablist">
-                <button type="button" class="mf-scr-hunter-tab is-active" data-hunter-tf="7d">7D</button>
-                <button type="button" class="mf-scr-hunter-tab" data-hunter-tf="30d">30D</button>
+              <div class="mf-scr-hunter-tabs" role="tablist" aria-label="بازه زمانی هانترهای برتر">
+                <button type="button" class="mf-scr-hunter-tab" data-hunter-tf="1h" role="tab" aria-selected="false">۱س</button>
+                <button type="button" class="mf-scr-hunter-tab" data-hunter-tf="4h" role="tab" aria-selected="false">۴س</button>
+                <button type="button" class="mf-scr-hunter-tab" data-hunter-tf="24h" role="tab" aria-selected="false">۲۴س</button>
+                <button type="button" class="mf-scr-hunter-tab is-active" data-hunter-tf="7d" role="tab" aria-selected="true">۷ر</button>
               </div>
             </div>
-            <div id="scrHuntersBody" class="text-[10px] opacity-70 leading-relaxed">
-              آماده اتصال به داده‌های Win Rate و PnL پس از فعال‌سازی GMGN_API_KEY. می‌توانید همین حالا این توکن را در ترمینال پایش کنید.
+            <div id="scrHuntersBody" class="text-[10px] leading-relaxed space-y-1.5">
+              <div class="py-2 flex items-center justify-center gap-2 opacity-70">
+                <span class="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin opacity-60"></span>
+                <span>در حال دریافت هانترهای برتر...</span>
+              </div>
             </div>
             <button type="button" id="scrDetailTrackTtBtn" class="mf-rx-chip ios-press w-full h-8 text-[10.5px] font-extrabold">پایش در ترمینال</button>
           </div>
@@ -14274,6 +14350,153 @@ function normalizePersianGlossaryTerms(rawText) {
             ${alreadyInWl ? '✓ در واچ‌لیست موجود است' : '+ افزودن به واچ‌لیست'}
           </button>
         `;
+
+        window.__mfActiveScrDetailRow = row;
+        window.__mfLoadScrHunters = function loadScrHunters(targetRow, tf) {
+          const hb = document.getElementById('scrHuntersBody');
+          if (!hb || !targetRow) return;
+          const reqId = (window.__mfScrHunterReqId = (window.__mfScrHunterReqId || 0) + 1);
+          const rawCh = String(targetRow.chain || targetRow.gtNetwork || 'solana').toLowerCase();
+          const normCh = rawCh === 'sol' ? 'solana' : (rawCh === 'matic' ? 'polygon' : (rawCh === 'bnb' ? 'bsc' : rawCh));
+          const addr = String(targetRow.address || '').trim();
+          if (!addr) {
+            hb.innerHTML = '<div class="py-2 text-center opacity-70">آدرس کانترکت این توکن موجود نیست.</div>';
+            return;
+          }
+          const cacheKey = `${normCh}:${addr.toLowerCase()}`;
+          window.__mfScrHuntersCache = window.__mfScrHuntersCache || {};
+          const tfLabels = { '1h': '۱س', '4h': '۴س', '24h': '۲۴س', '7d': '۷ر' };
+          const tfLbl = tfLabels[tf] || '۷ر';
+          const renderHuntersList = (payload) => {
+            const list = Array.isArray(payload && payload.topHunters)
+              ? payload.topHunters
+              : (Array.isArray(payload && payload.hunters) ? payload.hunters : []);
+            if (!list.length) {
+              hb.innerHTML = `<div class="py-2 text-center opacity-70">هنوز هانتر فعالی برای این توکن در بازه ${escapeHtml(tfLbl)} ثبت نشده است.</div>`;
+              return;
+            }
+            const fmtPnl = (v) => {
+              const n = Number(v);
+              if (!Number.isFinite(n)) return '—';
+              const sign = n > 0 ? '+' : (n < 0 ? '-' : '');
+              const abs = Math.abs(n);
+              const core = abs >= 1e6 ? (abs / 1e6).toFixed(2) + 'M' : (abs >= 1e3 ? (abs / 1e3).toFixed(1) + 'K' : abs.toFixed(0));
+              return `${sign}$${core}`;
+            };
+            const rowsHtml = list.slice(0, 5).map((h, i) => {
+              const w = String(h.address || '').trim();
+              const shortW = w.length > 10 ? `${w.slice(0, 5)}…${w.slice(-4)}` : (w || '—');
+              const tfVal = (tf === '1h' && h.pnl1hUsd != null) ? h.pnl1hUsd
+                : (tf === '4h' && h.pnl4hUsd != null) ? h.pnl4hUsd
+                : (tf === '24h' && h.pnl24hUsd != null) ? h.pnl24hUsd
+                : (tf === '7d' && h.pnl7dUsd != null) ? h.pnl7dUsd
+                : (h.realizedProfitUsd != null ? h.realizedProfitUsd : h.pnl7dUsd);
+              const pnlNum = Number(tfVal);
+              const pnlCls = Number.isFinite(pnlNum) ? (pnlNum >= 0 ? 'mf-scr-pos-text' : 'mf-scr-neg-text') : 'opacity-70';
+              const tags = Array.isArray(h.tags) ? h.tags.slice(0, 1) : [];
+              const wr = (h.winRatePct !== null && h.winRatePct !== undefined && Number.isFinite(Number(h.winRatePct)))
+                ? ` · WR ${Math.round(Number(h.winRatePct))}%`
+                : '';
+              const buys = Number(h.buys) || 0;
+              const sells = Number(h.sells) || 0;
+              return `<div class="mf-scr-hunter-row">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[9.5px] font-black opacity-55">#${toPersianDigits(h.rank || (i + 1))}</span>
+                    <button type="button" class="mf-scr-hunter-copy text-[10.5px] font-bold tabular-nums" dir="ltr" data-copy-hunter="${escapeHtml(w)}" title="کپی آدرس">${escapeHtml(shortW)}</button>
+                    ${tags.map(tg => `<span class="mf-scr-hunter-tag" dir="ltr">${escapeHtml(tg)}</span>`).join('')}
+                  </div>
+                  <div class="text-[9px] opacity-65 mt-0.5">${toPersianDigits(buys)} خرید · ${toPersianDigits(sells)} فروش${escapeHtml(wr)}</div>
+                </div>
+                <div class="text-left shrink-0">
+                  <div class="text-[11px] font-black tabular-nums ${pnlCls}" dir="ltr">${escapeHtml(fmtPnl(pnlNum))}</div>
+                  <div class="text-[8.5px] opacity-55">${tf === '7d' ? 'سود ۷ر' : 'سود محقق‌شده'}</div>
+                </div>
+              </div>`;
+            }).join('');
+            hb.innerHTML = `<div class="space-y-1.5">${rowsHtml}</div>`;
+            hb.querySelectorAll('[data-copy-hunter]').forEach(cb => {
+              cb.addEventListener('click', (ev) => {
+                ev.stopPropagation();
+                const addrVal = cb.getAttribute('data-copy-hunter') || '';
+                if (!addrVal) return;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                  navigator.clipboard.writeText(addrVal).catch(() => {});
+                }
+                if (typeof showToast === 'function') showToast('آدرس هانتر کپی شد', 'success');
+              });
+            });
+          };
+          const cached = window.__mfScrHuntersCache[cacheKey];
+          if (cached && (Date.now() - cached.ts < 60000)) {
+            renderHuntersList(cached.data);
+            return;
+          }
+          hb.innerHTML = `<div class="py-2 flex items-center justify-center gap-2 opacity-70">
+            <span class="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin opacity-60"></span>
+            <span>در حال دریافت هانترهای برتر (${escapeHtml(tfLbl)})...</span>
+          </div>`;
+          const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://api.myfeed.agency' };
+          const params = new URLSearchParams({ chain: normCh, contract: addr });
+          fetch(`${wCfg.url}/api/token-terminal?${params.toString()}`, { cache: 'no-store' })
+            .then(r => r.json())
+            .then(j => {
+              if (reqId !== window.__mfScrHunterReqId) return;
+              if (j && j.ok !== false) {
+                window.__mfScrHuntersCache[cacheKey] = { ts: Date.now(), data: j };
+                renderHuntersList(j);
+              } else {
+                hb.innerHTML = '<div class="py-2 text-center opacity-70">در حال حاضر داده هانترها در دسترس نیست.</div>';
+              }
+            })
+            .catch(() => {
+              if (reqId !== window.__mfScrHunterReqId) return;
+              hb.innerHTML = '<div class="py-2 text-center opacity-70">خطا در دریافت داده هانترها از سرور.</div>';
+            });
+        };
+        window.__mfLoadScrHunters(row, '7d');
+
+        const trackTtBtn = document.getElementById('scrDetailTrackTtBtn');
+        if (trackTtBtn) {
+          trackTtBtn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const rawCh = String(row.chain || row.gtNetwork || '').toLowerCase();
+            const normCh = rawCh === 'sol' ? 'solana'
+              : (rawCh === 'matic' ? 'polygon'
+              : (rawCh === 'bnb' ? 'bsc'
+              : (['near', 'solana', 'polygon', 'bsc'].includes(rawCh) ? rawCh : ((typeof ttDetectChainClient === 'function' && ttDetectChainClient(row.address)) || 'solana'))));
+            const contractAddr = String(row.address || '').trim();
+            closeScreenerDetailSheet();
+            // Switch to Radar -> Token Terminal tab and populate + trigger live lookup
+            ttFormOpen = true;
+            ttFormChain = normCh;
+            ttFormContract = contractAddr;
+            ttFormSymbol = sym;
+            ttFormWallets = '';
+            ttSymbolManual = Boolean(sym);
+            ttLookupHtml = '';
+            watchlistSubView = 'radar';
+            const wlHost = document.getElementById('cryptoWatchlistSection');
+            if (wlHost) wlHost.dataset.wlSig = '';
+            const wlTabBtn = document.querySelector('.tab-btn[data-tab="watchlist"]');
+            if (wlTabBtn && state.activeTab !== 'watchlist') wlTabBtn.click();
+            else if (typeof renderCryptoWatchlist === 'function') renderCryptoWatchlist();
+            setTimeout(() => {
+              const conInp = document.getElementById('ttContractInput');
+              const chSel = document.getElementById('ttChainSelect');
+              const symInp = document.getElementById('ttSymbolInput');
+              if (chSel) chSel.value = normCh;
+              if (symInp && sym) symInp.value = sym;
+              if (conInp && contractAddr) {
+                conInp.value = contractAddr;
+                conInp.dispatchEvent(new Event('blur'));
+                if (typeof conInp.scrollIntoView === 'function') {
+                  conInp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+              }
+            }, 80);
+          });
+        }
 
         const addBtn = document.getElementById('scrDetailAddWlBtn');
         if (addBtn && !alreadyInWl) {
@@ -20605,7 +20828,7 @@ function normalizePersianGlossaryTerms(rawText) {
           (wlChartSheet && wlChartSheet.classList.contains('open')) ||
           Boolean(document.getElementById('scrDetailSheet') && document.getElementById('scrDetailSheet').classList.contains('open')) ||
           (glossarySheet && glossarySheet.classList.contains('open')) ||
-          (typeof desktopMenuDrawer !== 'undefined' && desktopMenuDrawer && desktopMenuDrawer.classList.contains('open')) ||
+          Boolean(document.getElementById('desktopMenuDrawer') && document.getElementById('desktopMenuDrawer').classList.contains('open')) ||
           Boolean(document.getElementById('notifCenterSheet') && document.getElementById('notifCenterSheet').classList.contains('is-open')) ||
           Boolean(document.getElementById('mpModalSheet') && document.getElementById('mpModalSheet').classList.contains('is-open'))
         );
@@ -27567,43 +27790,57 @@ ${JSON.stringify(compactPayload)}`;
           renderFeed();
         }
       })();
-      // --- Desktop-Only Glass Hamburger Drawer & Staggered Card Entrance ---
-      const desktopMenuBtn = document.getElementById('desktopMenuBtn');
-      const desktopMenuDrawer = document.getElementById('desktopMenuDrawer');
-      const desktopDrawerBackdrop = document.getElementById('desktopDrawerBackdrop');
-      const closeDesktopMenuBtn = document.getElementById('closeDesktopMenuBtn');
-      const desktopDrawerThemeLabel = document.getElementById('desktopDrawerThemeLabel');
+      // --- Unified Frosted Glass Hamburger Drawer (Desktop & Mobile) ---
+      // Lazy DOM resolution prevents null refs when this <script> executes before <aside id="desktopMenuDrawer">.
+      function getDesktopDrawerEls() {
+        return {
+          btn: document.getElementById('desktopMenuBtn'),
+          drawer: document.getElementById('desktopMenuDrawer'),
+          backdrop: document.getElementById('desktopDrawerBackdrop'),
+          closeBtn: document.getElementById('closeDesktopMenuBtn'),
+          themeLabel: document.getElementById('desktopDrawerThemeLabel')
+        };
+      }
 
       function syncDesktopDrawerActive() {
-        if (!desktopMenuDrawer) return;
-        desktopMenuDrawer.querySelectorAll('[data-dmenu-tab]').forEach(btn => {
+        const { drawer, themeLabel } = getDesktopDrawerEls();
+        if (!drawer) return;
+        drawer.querySelectorAll('[data-dmenu-tab]').forEach(btn => {
           btn.classList.toggle('is-active', !state.onlyBookmarks && btn.dataset.dmenuTab === state.activeTab);
         });
-        if (desktopDrawerThemeLabel) {
+        if (themeLabel) {
           const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-          desktopDrawerThemeLabel.textContent = isLight ? 'تغییر به تم تیره' : 'تغییر به تم روشن';
+          themeLabel.textContent = isLight ? 'تغییر به تم تیره' : 'تغییر به تم روشن';
         }
       }
 
       function openDesktopMenu() {
-        if (!desktopMenuDrawer || !desktopDrawerBackdrop) return;
+        const { btn, drawer, backdrop } = getDesktopDrawerEls();
+        if (!drawer || !backdrop) return;
         syncDesktopDrawerActive();
-        desktopDrawerBackdrop.classList.add('open');
-        desktopMenuDrawer.classList.add('open');
-        desktopDrawerBackdrop.setAttribute('aria-hidden', 'false');
-        desktopMenuDrawer.setAttribute('aria-hidden', 'false');
-        if (desktopMenuBtn) desktopMenuBtn.setAttribute('aria-expanded', 'true');
-        syncBodyScrollLock();
+        drawer.classList.remove('is-swiping');
+        drawer.style.transform = '';
+        backdrop.style.opacity = '';
+        backdrop.classList.add('open');
+        drawer.classList.add('open');
+        backdrop.setAttribute('aria-hidden', 'false');
+        drawer.setAttribute('aria-hidden', 'false');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+        if (typeof syncBodyScrollLock === 'function') syncBodyScrollLock();
       }
 
       function closeDesktopMenu() {
-        if (!desktopMenuDrawer || !desktopDrawerBackdrop) return;
-        desktopDrawerBackdrop.classList.remove('open');
-        desktopMenuDrawer.classList.remove('open');
-        desktopDrawerBackdrop.setAttribute('aria-hidden', 'true');
-        desktopMenuDrawer.setAttribute('aria-hidden', 'true');
-        if (desktopMenuBtn) desktopMenuBtn.setAttribute('aria-expanded', 'false');
-        syncBodyScrollLock();
+        const { btn, drawer, backdrop } = getDesktopDrawerEls();
+        if (!drawer || !backdrop) return;
+        drawer.classList.remove('is-swiping');
+        drawer.style.transform = '';
+        backdrop.style.opacity = '';
+        backdrop.classList.remove('open');
+        drawer.classList.remove('open');
+        backdrop.setAttribute('aria-hidden', 'true');
+        drawer.setAttribute('aria-hidden', 'true');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+        if (typeof syncBodyScrollLock === 'function') syncBodyScrollLock();
       }
 
       window.__mfV86Bridge = {
@@ -27700,72 +27937,151 @@ ${JSON.stringify(compactPayload)}`;
         });
       }
 
-      if (desktopMenuBtn) desktopMenuBtn.addEventListener('click', () => {
-        if (desktopMenuDrawer && desktopMenuDrawer.classList.contains('open')) closeDesktopMenu();
-        else openDesktopMenu();
-      });
-      if (closeDesktopMenuBtn) closeDesktopMenuBtn.addEventListener('click', closeDesktopMenu);
-      if (desktopDrawerBackdrop) desktopDrawerBackdrop.addEventListener('click', closeDesktopMenu);
-      document.addEventListener('keydown', (ev) => {
-        if (ev.key === 'Escape' && desktopMenuDrawer && desktopMenuDrawer.classList.contains('open')) {
-          closeDesktopMenu();
+      function bindDesktopDrawerControls() {
+        const { btn, drawer, backdrop, closeBtn } = getDesktopDrawerEls();
+        if (btn && !btn.dataset.mfDrawerBound) {
+          btn.dataset.mfDrawerBound = '1';
+          btn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const cur = document.getElementById('desktopMenuDrawer');
+            if (cur && cur.classList.contains('open')) closeDesktopMenu();
+            else openDesktopMenu();
+          });
         }
-      });
-
-      if (desktopMenuDrawer) {
-        desktopMenuDrawer.querySelectorAll('[data-dmenu-tab]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const tab = btn.dataset.dmenuTab;
+        if (closeBtn && !closeBtn.dataset.mfDrawerBound) {
+          closeBtn.dataset.mfDrawerBound = '1';
+          closeBtn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
             closeDesktopMenu();
-            const targetBtn = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
-            if (targetBtn) {
-              if (tab === 'watchlist') {
-                watchlistSubView = 'mine';
+          });
+        }
+        if (backdrop && !backdrop.dataset.mfDrawerBound) {
+          backdrop.dataset.mfDrawerBound = '1';
+          backdrop.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            closeDesktopMenu();
+          });
+        }
+        if (drawer && !drawer.dataset.mfDrawerBound) {
+          drawer.dataset.mfDrawerBound = '1';
+          // Horizontal swipe-to-dismiss (rightward swipe on right-anchored drawer)
+          let swActive = false, swStartX = 0, swStartY = 0, swDx = 0, swStartTs = 0, swAxis = '';
+          drawer.addEventListener('touchstart', (e) => {
+            if (!drawer.classList.contains('open') || !e.touches || !e.touches[0]) return;
+            swActive = true;
+            swAxis = '';
+            swDx = 0;
+            swStartX = e.touches[0].clientX;
+            swStartY = e.touches[0].clientY;
+            swStartTs = Date.now();
+          }, { passive: true });
+          drawer.addEventListener('touchmove', (e) => {
+            if (!swActive || !e.touches || !e.touches[0]) return;
+            const dx = e.touches[0].clientX - swStartX;
+            const dy = e.touches[0].clientY - swStartY;
+            if (!swAxis) {
+              if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+              swAxis = Math.abs(dx) > Math.abs(dy) * 1.15 ? 'x' : 'y';
+            }
+            if (swAxis !== 'x') return;
+            swDx = dx > 0 ? dx : dx * 0.14;
+            drawer.classList.add('is-swiping');
+            drawer.style.transform = `translate3d(${swDx}px, 0, 0)`;
+            if (backdrop && dx > 0) {
+              const frac = Math.max(0, 1 - dx / Math.max(240, drawer.offsetWidth || 320));
+              backdrop.style.opacity = String(frac);
+            }
+          }, { passive: true });
+          const finishSwipe = () => {
+            if (!swActive) return;
+            swActive = false;
+            if (swAxis !== 'x') return;
+            const dt = Math.max(1, Date.now() - swStartTs);
+            const vel = swDx / dt;
+            drawer.classList.remove('is-swiping');
+            if (swDx > 68 || (swDx > 32 && vel > 0.35)) {
+              closeDesktopMenu();
+            } else {
+              drawer.style.transform = '';
+              if (backdrop) backdrop.style.opacity = '';
+            }
+          };
+          drawer.addEventListener('touchend', finishSwipe, { passive: true });
+          drawer.addEventListener('touchcancel', finishSwipe, { passive: true });
+
+          drawer.querySelectorAll('[data-dmenu-tab]').forEach(tabBtn => {
+            tabBtn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              const tab = tabBtn.dataset.dmenuTab;
+              closeDesktopMenu();
+              const targetBtn = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
+              if (targetBtn) {
+                if (tab === 'watchlist') {
+                  watchlistSubView = 'mine';
+                  const wlHost = document.getElementById('cryptoWatchlistSection');
+                  if (wlHost) wlHost.dataset.wlSig = '';
+                }
+                targetBtn.click();
+                setTimeout(triggerDesktopStaggerEntrance, 20);
+              }
+            });
+          });
+
+          drawer.querySelectorAll('[data-dmenu-action]').forEach(actBtn => {
+            actBtn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              const act = actBtn.dataset.dmenuAction;
+              closeDesktopMenu();
+              if (act === 'radar') {
+                watchlistSubView = 'radar';
                 const wlHost = document.getElementById('cryptoWatchlistSection');
                 if (wlHost) wlHost.dataset.wlSig = '';
+                const wlTabBtn = document.querySelector('.tab-btn[data-tab="watchlist"]');
+                if (wlTabBtn && state.activeTab !== 'watchlist') wlTabBtn.click();
+                else renderCryptoWatchlist();
+                fetchMarketRadar(false);
+                setTimeout(triggerDesktopStaggerEntrance, 40);
+              } else if (act === 'glossary') {
+                openEncyclopedia('onchain');
+              } else if (act === 'settings') {
+                openManageModal('rss');
+              } else if (act === 'refresh') {
+                if (manualRefreshBtn) manualRefreshBtn.click();
+              } else if (act === 'translate') {
+                if (translateTabBtn) translateTabBtn.click();
+              } else if (act === 'theme') {
+                if (themeToggleBtn) themeToggleBtn.click();
+                syncDesktopDrawerActive();
               }
-              targetBtn.click();
-              setTimeout(triggerDesktopStaggerEntrance, 20);
-            }
+            });
           });
-        });
 
-        desktopMenuDrawer.querySelectorAll('[data-dmenu-action]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const act = btn.dataset.dmenuAction;
-            closeDesktopMenu();
-            if (act === 'radar') {
-              watchlistSubView = 'radar';
-              const wlHost = document.getElementById('cryptoWatchlistSection');
-              if (wlHost) wlHost.dataset.wlSig = '';
-              const wlTabBtn = document.querySelector('.tab-btn[data-tab="watchlist"]');
-              if (wlTabBtn && state.activeTab !== 'watchlist') wlTabBtn.click();
-              else renderCryptoWatchlist();
-              fetchMarketRadar(false);
-              setTimeout(triggerDesktopStaggerEntrance, 40);
-            } else if (act === 'glossary') {
-              openEncyclopedia('onchain');
-            } else if (act === 'settings') {
-              openManageModal('rss');
-            } else if (act === 'refresh') {
-              if (manualRefreshBtn) manualRefreshBtn.click();
-            } else if (act === 'translate') {
-              if (translateTabBtn) translateTabBtn.click();
-            } else if (act === 'theme') {
-              if (themeToggleBtn) themeToggleBtn.click();
-              syncDesktopDrawerActive();
-            }
+          drawer.querySelectorAll('[data-dmenu-enc]').forEach(encBtn => {
+            encBtn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              const tabKey = encBtn.dataset.dmenuEnc || 'onchain';
+              closeDesktopMenu();
+              openEncyclopedia(tabKey);
+            });
           });
-        });
+        }
+      }
 
-        desktopMenuDrawer.querySelectorAll('[data-dmenu-enc]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const tabKey = btn.dataset.dmenuEnc || 'onchain';
+      if (!document.documentElement.dataset.mfDrawerEscBound) {
+        document.documentElement.dataset.mfDrawerEscBound = '1';
+        document.addEventListener('keydown', (ev) => {
+          const cur = document.getElementById('desktopMenuDrawer');
+          if (ev.key === 'Escape' && cur && cur.classList.contains('open')) {
             closeDesktopMenu();
-            openEncyclopedia(tabKey);
-          });
+          }
         });
       }
+      bindDesktopDrawerControls();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bindDesktopDrawerControls, { once: true });
+      }
+      window.__mfOpenDesktopMenu = openDesktopMenu;
+      window.__mfCloseDesktopMenu = closeDesktopMenu;
 
       // Hook desktop-only subtle staggered entrance on bottom tab clicks
       tabButtons.forEach(btn => {
@@ -27845,10 +28161,10 @@ ${JSON.stringify(compactPayload)}`;
   <!-- Desktop-Only Right-Side Glass Hamburger Drawer (>= 768px) -->
   <div id="desktopDrawerBackdrop" aria-hidden="true"></div>
   <aside id="desktopMenuDrawer" role="dialog" aria-modal="true" aria-label="منوی اصلی myFeed" aria-hidden="true">
-    <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+    <div class="flex items-center justify-between gap-2 pb-3 border-b mf-drawer-divider">
       <div class="min-w-0">
-        <div class="text-base font-black text-white tracking-tight" dir="ltr" lang="en">myFeed</div>
-        <div class="text-[10.5px] font-semibold text-slate-400">منوی جامع ابزارها و مرجع</div>
+        <div class="text-base font-black mf-drawer-brand tracking-tight" dir="ltr" lang="en">myFeed</div>
+        <div class="text-[10.5px] font-semibold mf-drawer-sub">منوی جامع ابزارها و مرجع</div>
       </div>
       <button id="closeDesktopMenuBtn" type="button" aria-label="بستن منو" class="ios-press wl-close-glass w-8 h-8 rounded-full flex items-center justify-center text-sm shrink-0">✕</button>
     </div>
@@ -27881,7 +28197,7 @@ ${JSON.stringify(compactPayload)}`;
       </div>
 
       <!-- Group 2: Trading Tools -->
-      <div class="space-y-1 pt-2 border-t border-white/10">
+      <div class="space-y-1 pt-2 border-t mf-drawer-divider">
         <div class="mf-drawer-group-title">ابزارهای ترید</div>
         <button type="button" data-v86-action="tool-rr" class="desktop-drawer-item">
           <span class="flex items-center gap-2.5 min-w-0">
@@ -27907,7 +28223,7 @@ ${JSON.stringify(compactPayload)}`;
       </div>
 
       <!-- Group 3: Content & Alerts -->
-      <div class="space-y-1 pt-2 border-t border-white/10">
+      <div class="space-y-1 pt-2 border-t mf-drawer-divider">
         <div class="mf-drawer-group-title">محتوا و هشدارها</div>
         <button type="button" data-v86-action="saved" class="desktop-drawer-item">
           <span class="flex items-center gap-2.5 min-w-0">
@@ -27930,7 +28246,7 @@ ${JSON.stringify(compactPayload)}`;
       </div>
 
       <!-- Group 4: Settings & System -->
-      <div class="space-y-1 pt-2 border-t border-white/10">
+      <div class="space-y-1 pt-2 border-t mf-drawer-divider">
         <div class="mf-drawer-group-title">تنظیمات و سیستم</div>
         <button type="button" data-dmenu-action="theme" class="desktop-drawer-item">
           <span class="flex items-center gap-2.5 min-w-0">
@@ -27949,12 +28265,12 @@ ${JSON.stringify(compactPayload)}`;
             <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
             <span class="truncate">درباره myFeed</span>
           </span>
-          <span class="mf-v86-drawer-tag" dir="ltr">v86</span>
+          <span class="mf-v86-drawer-tag" dir="ltr">v88</span>
         </button>
       </div>
     </div>
 
-    <div class="pt-2.5 border-t border-white/10 text-center text-[10px] font-medium text-slate-400/75" dir="ltr" lang="en">
+    <div class="pt-2.5 border-t mf-drawer-divider text-center text-[10px] font-medium mf-drawer-sub opacity-80" dir="ltr" lang="en">
       myFeed • Idea by Amin Mehri
     </div>
   </aside>
@@ -33260,16 +33576,20 @@ ${JSON.stringify(compactPayload)}`;
         }
         return;
       }
-      // 3) Screener hunter 7D/30D tab switch
+      // 3) Screener hunter 1h/4h/24h/7d timeframe switch (live GMGN data)
       var hTab = t.closest('[data-hunter-tf]');
       if (hTab) {
+        e.stopPropagation();
         var wrap = hTab.parentElement;
-        if (wrap) wrap.querySelectorAll('.mf-scr-hunter-tab').forEach(function (b) { b.classList.remove('is-active'); });
+        if (wrap) wrap.querySelectorAll('.mf-scr-hunter-tab').forEach(function (b) {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-selected', 'false');
+        });
         hTab.classList.add('is-active');
-        var hb = document.getElementById('scrHuntersBody');
-        if (hb) {
-          var tf = hTab.getAttribute('data-hunter-tf') === '30d' ? '30D' : '7D';
-          hb.textContent = 'بازه ' + tf + ': آماده اتصال به داده‌های Win Rate و PnL پس از فعال‌سازی GMGN_API_KEY.';
+        hTab.setAttribute('aria-selected', 'true');
+        var tf = hTab.getAttribute('data-hunter-tf') || '7d';
+        if (typeof window.__mfLoadScrHunters === 'function' && window.__mfActiveScrDetailRow) {
+          window.__mfLoadScrHunters(window.__mfActiveScrDetailRow, tf);
         }
       }
     });
@@ -33634,20 +33954,22 @@ ${JSON.stringify(compactPayload)}`;
     const drawerEl = document.getElementById('desktopMenuDrawer');
     if (drawerEl) {
       drawerEl.querySelectorAll('[data-v86-action]').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
           const act = btn.getAttribute('data-v86-action');
           if (window.__mfV86Bridge && window.__mfV86Bridge.closeDrawer) window.__mfV86Bridge.closeDrawer();
-          if (act === 'visual-glossary') openVisualGlossaryModal();
-          else if (act === 'treemap') openTreemapModal();
-          else if (act === 'liqmap') openLiqMapModal();
-          else if (act === 'tool-rr') openTradeToolModal('rr');
-          else if (act === 'tool-mcap') openTradeToolModal('mcap');
-          else if (act === 'tool-dca') openTradeToolModal('dca');
-          else if (act === 'saved') window.__mfV86Bridge && window.__mfV86Bridge.openSaved();
-          else if (act === 'alerts') window.__mfV86Bridge && window.__mfV86Bridge.openAlerts();
-          else if (act === 'sources') window.__mfV86Bridge && window.__mfV86Bridge.openSources();
-          else if (act === 'about') openV86Modal('v86AboutModal');
-          else if (act === 'clear-cache') {
+          const runAction = () => {
+            if (act === 'visual-glossary') openVisualGlossaryModal();
+            else if (act === 'treemap') openTreemapModal();
+            else if (act === 'liqmap') openLiqMapModal();
+            else if (act === 'tool-rr') openTradeToolModal('rr');
+            else if (act === 'tool-mcap') openTradeToolModal('mcap');
+            else if (act === 'tool-dca') openTradeToolModal('dca');
+            else if (act === 'saved') window.__mfV86Bridge && window.__mfV86Bridge.openSaved();
+            else if (act === 'alerts') window.__mfV86Bridge && window.__mfV86Bridge.openAlerts();
+            else if (act === 'sources') window.__mfV86Bridge && window.__mfV86Bridge.openSources();
+            else if (act === 'about') openV86Modal('v86AboutModal');
+            else if (act === 'clear-cache') {
             try {
               const keep = new Set([
                 'persian_news_hub_theme_v1',
@@ -33672,7 +33994,10 @@ ${JSON.stringify(compactPayload)}`;
                 window.__mfV86Bridge.refreshAll();
               }
             } catch (_) {}
-          }
+            }
+          };
+          if (act === 'clear-cache') runAction();
+          else setTimeout(runAction, 90);
         });
       });
     }
