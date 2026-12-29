@@ -626,6 +626,300 @@
       background: #f8fafc !important;
     }
 
+    /* === myFeed v91: True Edge-to-Edge Hidden Tabs, Frosted Header, Dual Floating Orbs === */
+    #v86GlossaryModal,
+    #v86TreemapModal,
+    #v86LiqMapModal {
+      background: #0F1117 !important;
+    }
+    html[data-theme="light"] #v86GlossaryModal,
+    html[data-theme="light"] #v86TreemapModal,
+    html[data-theme="light"] #v86LiqMapModal {
+      background: #F6F7F9 !important;
+    }
+    @media (max-width: 767px) {
+      #v86GlossaryModal,
+      #v86TreemapModal,
+      #v86LiqMapModal {
+        position: fixed !important;
+        inset: 0 !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100vw !important;
+        max-width: 100vw !important;
+        height: 100dvh !important;
+        min-height: 100vh !important;
+        max-height: none !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding-bottom: env(safe-area-inset-bottom) !important;
+        transform: translate3d(0, 22px, 0) scale(0.99) !important;
+        transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease, visibility 0s linear 340ms !important;
+      }
+      #v86GlossaryModal.open,
+      #v86TreemapModal.open,
+      #v86LiqMapModal.open {
+        transform: translate3d(0, 0, 0) scale(1) !important;
+        transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease, visibility 0s linear 0s !important;
+      }
+      #v86GlossaryModal .v86-modal-body,
+      #v86TreemapModal .v86-modal-body,
+      #v86LiqMapModal .v86-modal-body {
+        padding-bottom: calc(92px + env(safe-area-inset-bottom)) !important;
+        background: inherit;
+      }
+    }
+
+    /* Compact frosted myFeed top header inside hidden tabs */
+    .v91-ht-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: max(10px, env(safe-area-inset-top)) 14px 10px;
+      background: rgba(18, 20, 27, 0.78);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 40;
+    }
+    html[data-theme="light"] .v91-ht-topbar {
+      background: rgba(255, 255, 255, 0.84);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+    }
+    .v91-ht-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--v86-text);
+      text-decoration: none;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+    .v91-ht-logo {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #F97316, #EA580C);
+      box-shadow: 0 3px 10px rgba(234, 88, 12, 0.32);
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .v91-ht-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .v91-ht-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--v86-text);
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.18s ease;
+    }
+    .v91-ht-icon-btn:active { transform: scale(0.92); }
+    html[data-theme="light"] .v91-ht-icon-btn {
+      background: rgba(15, 23, 42, 0.05);
+      border-color: rgba(15, 23, 42, 0.09);
+    }
+
+    /* Two SEPARATE circular Liquid Glass floating orbs (far-left & far-right) */
+    .v91-orb-row {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      z-index: 126;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .v91-glass-orb {
+      pointer-events: auto;
+      width: 54px;
+      height: 54px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(22, 24, 33, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      color: #E2E8F0;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, color 0.2s ease;
+    }
+    .v91-glass-orb:active { transform: scale(0.91); }
+    html[data-theme="light"] .v91-glass-orb {
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.06), inset 0 1px 0 #FFFFFF;
+      color: #0F172A;
+    }
+    .v91-glass-orb.is-active {
+      color: #0E9266;
+      border-color: rgba(14, 146, 102, 0.40);
+      background: rgba(14, 146, 102, 0.14);
+    }
+    html[data-theme="dark"] .v91-glass-orb.is-active {
+      color: #4BB892;
+      border-color: rgba(75, 184, 146, 0.42);
+      background: rgba(75, 184, 146, 0.16);
+    }
+    /* Hide old glued pill dock */
+    #v89LmGlassDock { display: none !important; }
+    /* Desktop: hide mobile orbs cleanly (use close button) */
+    @media (min-width: 768px) {
+      .v91-orb-row { display: none !important; }
+      .v91-ht-topbar { display: none !important; }
+    }
+
+    /* Colored Magma gradient range slider bar */
+    .v86-lm-range {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 7px !important;
+      border-radius: 9999px !important;
+      background: linear-gradient(90deg, #FEF0C7 0%, #F3B282 28%, #E36B5B 52%, #9B3261 76%, #2C0E3E 100%) !important;
+      outline: none;
+      border: 1px solid rgba(15, 23, 42, 0.10);
+    }
+    .v86-lm-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 2.5px solid #9B3261;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+    .v86-lm-range::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 2.5px solid #9B3261;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    /* Searchable 202-Perpetual Coin Picker inside LiqMap */
+    .v91-sym-picker-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .v91-sym-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 9999px;
+      background: var(--v86-card);
+      border: 1px solid var(--v86-border);
+      color: var(--v86-text);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .v91-sym-popover {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      width: min(260px, 78vw);
+      max-height: 320px;
+      display: none;
+      flex-direction: column;
+      border-radius: 16px;
+      background: rgba(20, 22, 30, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+      z-index: 160;
+      overflow: hidden;
+    }
+    html[data-theme="light"] .v91-sym-popover {
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+    }
+    .v91-sym-popover.open {
+      display: flex;
+    }
+    .v91-sym-search {
+      width: 100%;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--v86-border);
+      color: var(--v86-text);
+      outline: none;
+      direction: ltr;
+      text-align: left;
+    }
+    .v91-sym-list {
+      overflow-y: auto;
+      max-height: 260px;
+      padding: 4px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3px;
+    }
+    .v91-sym-item {
+      padding: 7px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--v86-text);
+      background: transparent;
+      border: none;
+      text-align: left;
+      direction: ltr;
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+    .v91-sym-item:hover {
+      background: rgba(14, 146, 102, 0.12);
+    }
+    .v91-sym-item.is-active {
+      background: rgba(14, 146, 102, 0.18);
+      color: #0E9266;
+    }
+    html[data-theme="dark"] .v91-sym-item.is-active {
+      color: #4BB892;
+    }
+
   </style>
 
   <style>
@@ -2845,19 +3139,22 @@
       position: fixed;
       inset: 0;
       z-index: 92;
-      background: rgba(8, 10, 18, 0.48);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(8, 10, 18, 0.44);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 220ms;
+      will-change: opacity, backdrop-filter;
+      transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), backdrop-filter 320ms cubic-bezier(0.22, 1, 0.36, 1), -webkit-backdrop-filter 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 320ms;
     }
     #desktopDrawerBackdrop.open {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), backdrop-filter 420ms cubic-bezier(0.22, 1, 0.36, 1), -webkit-backdrop-filter 420ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
     }
     html[data-theme="light"] #desktopDrawerBackdrop {
       background: rgba(15, 23, 42, 0.24);
@@ -2880,20 +3177,20 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: -12px 18px 48px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.20);
       color: #F1F5F9;
-      transform: translate3d(calc(100% + 28px), 0, 0);
+      transform: translate3d(calc(100% + 28px), 0, 0) scale(0.985);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
       will-change: transform, opacity;
       touch-action: pan-y;
-      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 220ms;
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 320ms;
     }
     #desktopMenuDrawer.open {
-      transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0) scale(1);
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
     }
     #desktopMenuDrawer.is-swiping {
       transition: none !important;
@@ -29285,7 +29582,7 @@ ${JSON.stringify(compactPayload)}`;
               </span>
             </span>
             <span class="flex items-center gap-1.5 shrink-0">
-              <span class="mf-v86-drawer-tag" dir="ltr">v89</span>
+              <span class="mf-v86-drawer-tag" dir="ltr">v91</span>
               <svg class="mf-drawer-chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
             </span>
           </button>
@@ -34692,6 +34989,22 @@ ${JSON.stringify(compactPayload)}`;
 
   <!-- 1) Illustrated Visual Glossary Modal -->
   <section id="v86GlossaryModal" class="v86-modal v86-modal-lg" role="dialog" aria-modal="true" aria-label="واژه‌نامه جامع مصور myFeed" aria-hidden="true">
+    <div class="v91-ht-topbar">
+      <button type="button" class="v91-ht-brand" data-v91-home="1" aria-label="بازگشت به خانه myFeed">
+        <span class="v91-ht-logo" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+        </span>
+        <span dir="ltr">myFeed</span>
+      </button>
+      <div class="v91-ht-actions">
+        <button type="button" class="v91-ht-icon-btn" data-v91-theme-toggle="1" aria-label="تغییر تم">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+        </button>
+        <button type="button" class="v91-ht-icon-btn" data-v91-menu-open="1" aria-label="منو">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
     <div class="v86-modal-header">
       <div class="min-w-0">
         <div class="v86-modal-title">واژه‌نامه جامع مصور</div>
@@ -34708,6 +35021,14 @@ ${JSON.stringify(compactPayload)}`;
       <div id="v86GlLevels" class="v86-scroll-strip" role="group" aria-label="سطح اصطلاحات"></div>
     </div>
     <div id="v86GlBody" class="v86-modal-body"></div>
+    <div class="v91-orb-row" aria-label="ناوبری شناور">
+      <button type="button" class="v91-glass-orb is-active" aria-label="واژه‌نامه مصور" title="واژه‌نامه مصور">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 016.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+      </button>
+      <button type="button" class="v91-glass-orb" data-v91-home="1" aria-label="خانه myFeed" title="بازگشت به خانه">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
+      </button>
+    </div>
   </section>
 
   <!-- SVG Zoom Lightbox for Glossary Diagrams -->
@@ -34721,6 +35042,22 @@ ${JSON.stringify(compactPayload)}`;
 
   <!-- 2) Crypto Market Heatmap (Treemap) Modal -->
   <section id="v86TreemapModal" class="v86-modal v86-modal-lg" role="dialog" aria-modal="true" aria-label="هیت‌مپ کل بازار" aria-hidden="true">
+    <div class="v91-ht-topbar">
+      <button type="button" class="v91-ht-brand" data-v91-home="1" aria-label="بازگشت به خانه myFeed">
+        <span class="v91-ht-logo" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+        </span>
+        <span dir="ltr">myFeed</span>
+      </button>
+      <div class="v91-ht-actions">
+        <button type="button" class="v91-ht-icon-btn" data-v91-theme-toggle="1" aria-label="تغییر تم">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+        </button>
+        <button type="button" class="v91-ht-icon-btn" data-v91-menu-open="1" aria-label="منو">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
     <div class="v86-modal-header">
       <div class="min-w-0">
         <div class="v86-modal-title">هیت‌مپ کل بازار</div>
@@ -34736,17 +35073,51 @@ ${JSON.stringify(compactPayload)}`;
       <div id="v86TmStage" class="v86-tm-stage"></div>
       <div class="flex items-center justify-between text-[10px] font-semibold opacity-70 px-1 flex-wrap gap-2">
         <span>رنگ سبز: رشد ۲۴ ساعته · رنگ قرمز: افت ۲۴ ساعته</span>
-        <span>منبع: کش زنده بازار myFeed (بدون درخواست جدید)</span>
+        <span>منبع: ۱۰۰ ارز برتر ارزش بازار (myFeed API)</span>
       </div>
+    </div>
+    <div class="v91-orb-row" aria-label="ناوبری شناور">
+      <button type="button" class="v91-glass-orb is-active" aria-label="هیت‌مپ کل بازار" title="هیت‌مپ کل بازار">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg>
+      </button>
+      <button type="button" class="v91-glass-orb" data-v91-home="1" aria-label="خانه myFeed" title="بازگشت به خانه">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
+      </button>
     </div>
   </section>
   <div id="v86TmTooltip" class="v86-tm-tooltip" aria-hidden="true"></div>
 
   <!-- 3) Liquidation Heatmap (LiqMap) — CoinGlass Magma Style -->
   <section id="v86LiqMapModal" class="v86-modal v86-modal-lg" role="dialog" aria-modal="true" aria-label="نقشه لیکوییدیشن" aria-hidden="true">
+    <div class="v91-ht-topbar">
+      <button type="button" class="v91-ht-brand" data-v91-home="1" aria-label="بازگشت به خانه myFeed">
+        <span class="v91-ht-logo" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+        </span>
+        <span dir="ltr">myFeed</span>
+      </button>
+      <div class="v91-ht-actions">
+        <button type="button" class="v91-ht-icon-btn" data-v91-theme-toggle="1" aria-label="تغییر تم">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+        </button>
+        <button type="button" class="v91-ht-icon-btn" data-v91-menu-open="1" aria-label="منو">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
     <div class="v86-modal-header">
       <div class="flex items-center gap-2 min-w-0 flex-wrap">
-        <select id="v86LmSymbolSel" class="v86-select" style="width:auto;min-width:118px;height:34px;font-size:12px;border-radius:9999px;" dir="ltr" aria-label="انتخاب جفت‌ارز"></select>
+        <div class="v91-sym-picker-wrap">
+          <button type="button" id="v91LmSymBtn" class="v91-sym-trigger" dir="ltr" aria-label="انتخاب جفت‌ارز" aria-expanded="false">
+            <span id="v91LmSymLabel">BTCUSDT</span>
+            <svg class="w-3.5 h-3.5 opacity-65" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="v91LmSymPopover" class="v91-sym-popover" role="listbox" aria-label="جستجوی ۲۰۷ جفت‌ارز پرپچوال">
+            <input id="v91LmSymSearch" type="search" class="v91-sym-search" placeholder="Search symbol (e.g. BTC, SOL, PEPE)..." autocomplete="off" />
+            <div id="v91LmSymList" class="v91-sym-list"></div>
+          </div>
+          <select id="v86LmSymbolSel" class="hidden" aria-hidden="true" tabindex="-1"></select>
+        </div>
         <span class="mf-v86-drawer-tag" dir="ltr">24 hour</span>
         <span id="v86LmStatusBadge" class="text-[10px] font-bold opacity-65"></span>
       </div>
@@ -34839,6 +35210,14 @@ ${JSON.stringify(compactPayload)}`;
         </div>
       </div>
     </div>
+    <div class="v91-orb-row" aria-label="ناوبری شناور">
+      <button type="button" class="v91-glass-orb is-active" aria-label="نقشه لیکوییدیشن" title="نقشه لیکوییدیشن">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 16v-4m4 4V8m4 8v-6m4 6V5"/></svg>
+      </button>
+      <button type="button" class="v91-glass-orb" data-v91-home="1" aria-label="خانه myFeed" title="بازگشت به خانه">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
+      </button>
+    </div>
     <nav id="v89LmGlassDock" class="v89-lm-glass-dock" aria-label="ناوبری سریع نقشه نقدینگی">
       <button type="button" id="v89LmDockLiqBtn" class="v89-lm-dock-btn is-active" aria-label="نقشه لیکوییدیشن" title="نقشه لیکوییدیشن">
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 16v-4m4 4V8m4 8v-6m4 6V5"/></svg>
@@ -34876,7 +35255,7 @@ ${JSON.stringify(compactPayload)}`;
     </div>
     <div class="v86-modal-body space-y-3 text-[12.5px] leading-relaxed">
       <div class="v86-kpi-card space-y-1.5">
-        <div class="text-base font-black" dir="ltr">myFeed <span class="mf-v86-drawer-tag">v89</span></div>
+        <div class="text-base font-black" dir="ltr">myFeed <span class="mf-v86-drawer-tag">v91</span></div>
         <p class="opacity-80">داشبورد یکپارچه فارسی برای رصد زنده کریپتو، اقتصاد کلان، هوش مصنوعی، واچ‌لیست، هشدار نهنگ‌ها، ترمینال توکن، اسکرینر کم‌کپ، هیت‌مپ بازار، نقشه لیکوییدیشن و واژه‌نامه جامع مصور.</p>
       </div>
       <div class="v86-kpi-grid">
@@ -35626,6 +36005,11 @@ ${JSON.stringify(compactPayload)}`;
     function openTreemapModal() {
       openV86Modal('v86TreemapModal');
       requestAnimationFrame(renderTreemap);
+      fetchTop100Heatmap().then(items => {
+        if (items.length >= 20 && document.getElementById('v86TreemapModal')?.classList.contains('open')) {
+          renderTreemap();
+        }
+      });
     }
     window.openTreemapModal = openTreemapModal;
 
@@ -35666,14 +36050,43 @@ ${JSON.stringify(compactPayload)}`;
       return out;
     }
 
+    let tmApiCache = { ts: 0, items: [] };
+
+    async function fetchTop100Heatmap() {
+      if (tmApiCache.items.length >= 20 && (Date.now() - tmApiCache.ts) < 5 * 60 * 1000) {
+        return tmApiCache.items;
+      }
+      try {
+        const res = await fetch('https://api.myfeed.agency/api/heatmap', { cache: 'no-cache' });
+        if (res.ok) {
+          const json = await res.json();
+          if (json && json.ok && Array.isArray(json.items) && json.items.length >= 20) {
+            tmApiCache = {
+              ts: Date.now(),
+              items: json.items.map(it => ({
+                id: it.id || String(it.symbol || '').toLowerCase(),
+                symbol: String(it.symbol || '').toUpperCase(),
+                name: it.name || it.symbol || '',
+                price: Number(it.priceUsd) || 0,
+                change24h: Number.isFinite(Number(it.change24hPct)) ? Number(it.change24hPct) : 0,
+                marketCap: Number(it.mcapUsd) || 0
+              }))
+            };
+            return tmApiCache.items;
+          }
+        }
+      } catch (_) {}
+      return [];
+    }
+
     function tmColor(pct) {
-      const mag = Math.min(1, Math.abs(pct) / 8);
+      const mag = Math.min(1, Math.abs(pct) / 7);
       if (isLight()) {
-        if (pct >= 0) return `rgba(14, 146, 102, ${(0.52 + mag * 0.46).toFixed(2)})`;
-        return `rgba(209, 56, 83, ${(0.52 + mag * 0.46).toFixed(2)})`;
+        if (pct >= 0) return `rgba(14, 146, 102, ${(0.84 + mag * 0.16).toFixed(2)})`;
+        return `rgba(209, 56, 83, ${(0.84 + mag * 0.16).toFixed(2)})`;
       } else {
-        if (pct >= 0) return `rgba(75, 184, 146, ${(0.34 + mag * 0.52).toFixed(2)})`;
-        return `rgba(226, 120, 138, ${(0.34 + mag * 0.52).toFixed(2)})`;
+        if (pct >= 0) return `rgba(75, 184, 146, ${(0.72 + mag * 0.24).toFixed(2)})`;
+        return `rgba(226, 120, 138, ${(0.72 + mag * 0.24).toFixed(2)})`;
       }
     }
 
@@ -35692,7 +36105,9 @@ ${JSON.stringify(compactPayload)}`;
         }));
       }
 
-      const raw = (window.__mfV86Bridge && window.__mfV86Bridge.getMarketData) ? window.__mfV86Bridge.getMarketData() : [];
+      const raw = (tmApiCache.items.length >= 20)
+        ? tmApiCache.items
+        : ((window.__mfV86Bridge && window.__mfV86Bridge.getMarketData) ? window.__mfV86Bridge.getMarketData() : []);
       const prepared = raw.map(c => {
         const mc = c.marketCap > 0 ? c.marketCap : ((FALLBACK_MCAP_B[c.symbol] || 0.4) * 1e9);
         return {
@@ -35702,7 +36117,7 @@ ${JSON.stringify(compactPayload)}`;
           price: c.price,
           change24h: Number.isFinite(c.change24h) ? c.change24h : 0,
           marketCap: mc,
-          weight: Math.pow(mc, 0.58), // visually balanced treemap sizing
+          weight: Math.pow(mc, 0.45), // root scaling so BTC/ETH lead while all 100 coins stay readable
           group: classifyTmGroup(c.symbol)
         };
       }).filter(c => tmActiveGroup === 'all' || c.group === tmActiveGroup);
@@ -35782,9 +36197,9 @@ ${JSON.stringify(compactPayload)}`;
     const LM_PRICE_MODES = ['Line', 'Candles', 'Hidden'];
     const LM_PALETTES = {
       'Magma': {
-        swatch: 'linear-gradient(90deg,#1e1430,#7a1d5e,#d4474e,#f69c3c,#fef39c)',
-        stops: [[30,20,48],[122,29,94],[212,71,78],[246,156,60],[254,243,156]],
-        bgLight: '#FFFBF7', bgDark: '#120E19'
+        swatch: 'linear-gradient(90deg,#FEF0C7,#F3B282,#E36B5B,#9B3261,#2C0E3E)',
+        stops: [[254,240,199],[243,178,130],[227,107,91],[155,50,97],[44,14,62]],
+        bgLight: '#FFFFFF', bgDark: '#110D18'
       },
       'Rose / Mint': {
         swatch: 'linear-gradient(90deg,#f1f5f9,#e2788a,#d13853,#4bb892,#0e9266)',
@@ -35910,10 +36325,36 @@ ${JSON.stringify(compactPayload)}`;
       return `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha.toFixed(3)})`;
     }
 
-    function populateLmSymbols() {
+    function populateLmSymbols(filterText) {
       const sel = document.getElementById('v86LmSymbolSel');
-      if (!sel) return;
-      sel.innerHTML = lmState.symbols.map(s => `<option value="${esc(s)}" ${s===lmState.symbol?'selected':''}>${esc(s)}</option>`).join('');
+      const lbl = document.getElementById('v91LmSymLabel');
+      const list = document.getElementById('v91LmSymList');
+      if (lbl) lbl.textContent = lmState.symbol;
+      if (sel) {
+        sel.innerHTML = lmState.symbols.map(s => `<option value="${esc(s)}" ${s===lmState.symbol?'selected':''}>${esc(s)}</option>`).join('');
+      }
+      if (list) {
+        const q = String(filterText || '').trim().toUpperCase();
+        const filtered = q ? lmState.symbols.filter(s => s.toUpperCase().includes(q)) : lmState.symbols;
+        if (!filtered.length) {
+          list.innerHTML = '<div class="col-span-2 text-center text-[11px] opacity-60 py-3">Not found</div>';
+        } else {
+          list.innerHTML = filtered.map(s => `<button type="button" class="v91-sym-item ${s===lmState.symbol?'is-active':''}" data-v91-sym="${esc(s)}">${esc(s)}</button>`).join('');
+          list.querySelectorAll('[data-v91-sym]').forEach(btn => btn.addEventListener('click', () => {
+            const picked = btn.getAttribute('data-v91-sym');
+            if (!picked) return;
+            lmState.symbol = picked;
+            if (sel) sel.value = picked;
+            if (lbl) lbl.textContent = picked;
+            const pop = document.getElementById('v91LmSymPopover');
+            const trg = document.getElementById('v91LmSymBtn');
+            if (pop) pop.classList.remove('open');
+            if (trg) trg.setAttribute('aria-expanded', 'false');
+            populateLmSymbols('');
+            fetchLiqMap(false);
+          }));
+        }
+      }
     }
 
     async function fetchLmSymbolsOnce() {
@@ -36089,19 +36530,44 @@ ${JSON.stringify(compactPayload)}`;
       const series = Array.isArray(d.priceSeries) ? d.priceSeries : [];
       const curPrice = Number(d.currentPrice) || (series.length ? Number(series[series.length - 1].close || series[series.length - 1].price || series[series.length - 1][1] || 0) : 0);
 
-      let minP = Infinity, maxP = -Infinity;
-      levels.forEach(l => {
-        const p = Number(l.price);
-        if (Number.isFinite(p)) { if (p < minP) minP = p; if (p > maxP) maxP = p; }
-      });
+      // Tight smart Y-axis: frame around 24h price range + nearest major liquidity clusters
+      let sMin = Infinity, sMax = -Infinity;
       series.forEach(pt => {
-        const p = Number(pt && (pt.price ?? pt.close ?? pt.c ?? (Array.isArray(pt) ? pt[1] : NaN)));
-        if (Number.isFinite(p)) { if (p < minP) minP = p; if (p > maxP) maxP = p; }
+        const hi = Number(pt && (pt.high ?? pt.h ?? pt.price ?? pt.close ?? pt.c ?? (Array.isArray(pt) ? pt[1] : NaN)));
+        const lo = Number(pt && (pt.low ?? pt.l ?? pt.price ?? pt.close ?? pt.c ?? (Array.isArray(pt) ? pt[1] : NaN)));
+        if (Number.isFinite(lo) && lo > 0 && lo < sMin) sMin = lo;
+        if (Number.isFinite(hi) && hi > 0 && hi > sMax) sMax = hi;
       });
+      let minP = sMin, maxP = sMax;
+      if (curPrice > 0) {
+        if (!Number.isFinite(minP) || minP > curPrice) minP = curPrice * 0.975;
+        if (!Number.isFinite(maxP) || maxP < curPrice) maxP = curPrice * 1.025;
+      }
+      const anchorLow = Number(d.summary && d.summary.nearestLongPrice);
+      const anchorHigh = Number(d.summary && d.summary.nearestShortPrice);
+      const maxSpanRef = curPrice > 0 ? curPrice * 0.08 : Infinity;
+      if (Number.isFinite(anchorLow) && anchorLow > 0 && (!curPrice || Math.abs(curPrice - anchorLow) <= maxSpanRef)) {
+        minP = Math.min(minP, anchorLow);
+      }
+      if (Number.isFinite(anchorHigh) && anchorHigh > 0 && (!curPrice || Math.abs(anchorHigh - curPrice) <= maxSpanRef)) {
+        maxP = Math.max(maxP, anchorHigh);
+      }
       if (!Number.isFinite(minP) || !Number.isFinite(maxP) || minP >= maxP) {
-        if (curPrice > 0) { minP = curPrice * 0.94; maxP = curPrice * 1.06; }
+        levels.forEach(l => {
+          const p = Number(l.price);
+          if (Number.isFinite(p) && p > 0) {
+            if (p < minP) minP = p;
+            if (p > maxP) maxP = p;
+          }
+        });
+      }
+      if (!Number.isFinite(minP) || !Number.isFinite(maxP) || minP >= maxP) {
+        if (curPrice > 0) { minP = curPrice * 0.95; maxP = curPrice * 1.05; }
         else return;
       }
+      const padSpan = Math.max((maxP - minP) * 0.14, curPrice > 0 ? curPrice * 0.012 : 0);
+      minP -= padSpan;
+      maxP += padSpan;
       const rangeP = maxP - minP;
       const yOf = (price) => padT + (1 - (price - minP) / rangeP) * plotH;
       const thr = lmState.threshold / 100;
@@ -36114,23 +36580,37 @@ ${JSON.stringify(compactPayload)}`;
         ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
       }
 
-      // Draw Liquidation Map according to selected Lens
+      // Draw Liquidation Map according to selected Lens (solid jagged time-stepped 2D cells when available)
       if (lmState.liqMap) {
         const maxLvlUsd = Math.max(1, ...levels.map(l => Number(l.totalUsd) || 0));
-        if (lmState.lens === 'Blocks' && d.heatmap && Array.isArray(d.heatmap.cells) && d.heatmap.cells.length) {
+        const rawCells = (d.heatmap && Array.isArray(d.heatmap.cells)) ? d.heatmap.cells : [];
+        const has2dCells = rawCells.length > 0 && (lmState.lens === 'Heat' || lmState.lens === 'Blocks' || lmState.lens === 'Bands');
+        if (has2dCells) {
           const bands = Array.isArray(d.heatmap.bandPrices) ? d.heatmap.bandPrices : [];
           const cols = Math.max(1, (d.heatmap.xLabels && d.heatmap.xLabels.length) || 24);
+          let maxCellVal = 0;
+          const parsedCells = [];
+          for (let i = 0; i < rawCells.length; i++) {
+            const c = rawCells[i];
+            if (!c) continue;
+            const xi = Array.isArray(c) ? Number(c[0]) : Number(c.x ?? c.col ?? c.t ?? 0);
+            const rawY = Array.isArray(c) ? Number(c[1]) : Number(c.price ?? c.p ?? bands[c.y ?? c.row ?? 0] ?? 0);
+            const v = Array.isArray(c) ? Number(c[2]) : Number(c.intensity ?? c.v ?? c.value ?? c.usd ?? 0);
+            if (!Number.isFinite(xi) || !Number.isFinite(rawY) || !Number.isFinite(v) || v <= 0) continue;
+            if (v > maxCellVal) maxCellVal = v;
+            parsedCells.push({ xi, bp: rawY, v });
+          }
+          const normDiv = maxCellVal > 1.2 ? maxCellVal : 1;
           const cw = plotW / cols;
-          const ch = Math.max(4, plotH / Math.max(8, bands.length || 24));
-          d.heatmap.cells.forEach(cell => {
-            const inten = Number(cell.intensity ?? cell.v ?? 0);
-            if (!Number.isFinite(inten) || inten <= Math.max(thr, 0.08)) return;
-            const xi = Number(cell.x ?? cell.col ?? 0);
-            const bp = Number(cell.price ?? bands[cell.y ?? cell.row ?? 0] ?? 0);
-            if (!bp) return;
-            const side = bp >= curPrice ? 'short' : 'long';
-            ctx.fillStyle = getLmColor(inten, side, 0.25 + inten * 0.65);
-            ctx.fillRect(padL + xi * cw + 1, yOf(bp) - ch / 2, Math.max(2, cw - 2), Math.max(2, ch - 1));
+          const ch = Math.max(3, Math.min(18, plotH / Math.max(12, bands.length || 32)));
+          const minCut = Math.max(thr, 0.10);
+          parsedCells.forEach(cell => {
+            const inten = Math.max(0, Math.min(1, cell.v / normDiv));
+            if (inten <= minCut || cell.bp < minP || cell.bp > maxP) return;
+            const side = cell.bp >= curPrice ? 'short' : 'long';
+            const gap = lmState.lens === 'Blocks' ? 1 : 0;
+            ctx.fillStyle = getLmColor(inten, side, Math.min(0.96, 0.42 + inten * 0.56));
+            ctx.fillRect(padL + cell.xi * cw + gap * 0.5, yOf(cell.bp) - ch / 2, Math.max(2, cw - gap + 0.5), Math.max(2, ch - gap * 0.5));
           });
         } else {
           levels.forEach(l => {
@@ -36249,7 +36729,7 @@ ${JSON.stringify(compactPayload)}`;
         xl = series.map(pt => {
           const ts = Number(pt.t || pt.time || 0);
           if (!ts) return '';
-          const dt = new Date(ts);
+          const dt = new Date(ts < 1e12 ? ts * 1000 : ts);
           return String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0');
         }).filter(Boolean);
       }
@@ -36264,9 +36744,15 @@ ${JSON.stringify(compactPayload)}`;
         }
       }
 
-      // High-contrast current price pill badge on Y-axis
+      // Dashed current-price horizontal guide line + high-contrast right-axis pill badge
       if (curPrice > 0) {
         const cy = Math.max(padT + 8, Math.min(padT + plotH - 8, yOf(curPrice)));
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = isLight() ? 'rgba(15,23,42,0.52)' : 'rgba(255,255,255,0.52)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(padL, cy); ctx.lineTo(padL + plotW, cy); ctx.stroke();
+        ctx.restore();
         ctx.fillStyle = isLight() ? '#0E9266' : '#4BB892';
         const bw = 60, bh = 19, bx = padL + plotW + 3, by = cy - bh / 2;
         ctx.beginPath();
@@ -36313,6 +36799,52 @@ ${JSON.stringify(compactPayload)}`;
         ctx.textBaseline = 'middle';
         ctx.fillText(label, tx + 8, ty + 11);
       }
+    }
+
+
+    // === myFeed v91 bindings: Dual floating orbs, frosted top header, searchable coin picker ===
+    document.querySelectorAll('[data-v91-home]').forEach(btn => btn.addEventListener('click', () => {
+      ['v86GlossaryModal', 'v86TreemapModal', 'v86LiqMapModal'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.classList.contains('open')) closeV86Modal(id);
+      });
+    }));
+    document.querySelectorAll('[data-v91-theme-toggle]').forEach(btn => btn.addEventListener('click', () => {
+      const tb = document.getElementById('themeToggle');
+      if (tb) tb.click();
+      setTimeout(() => {
+        if (document.getElementById('v86LiqMapModal')?.classList.contains('open')) drawLiqMap();
+        if (document.getElementById('v86TreemapModal')?.classList.contains('open')) renderTreemap();
+      }, 60);
+    }));
+    document.querySelectorAll('[data-v91-menu-open]').forEach(btn => btn.addEventListener('click', () => {
+      const mb = document.getElementById('desktopMenuBtn');
+      if (mb) mb.click();
+    }));
+
+    const v91SymBtn = document.getElementById('v91LmSymBtn');
+    const v91SymPop = document.getElementById('v91LmSymPopover');
+    const v91SymSearch = document.getElementById('v91LmSymSearch');
+    if (v91SymBtn && v91SymPop) {
+      v91SymBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = v91SymPop.classList.toggle('open');
+        v91SymBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+          populateLmSymbols('');
+          if (v91SymSearch) { v91SymSearch.value = ''; setTimeout(() => v91SymSearch.focus(), 40); }
+        }
+      });
+      if (v91SymSearch) {
+        v91SymSearch.addEventListener('input', () => populateLmSymbols(v91SymSearch.value));
+        v91SymSearch.addEventListener('click', (e) => e.stopPropagation());
+      }
+      document.addEventListener('click', (e) => {
+        if (v91SymPop.classList.contains('open') && !v91SymPop.contains(e.target) && !v91SymBtn.contains(e.target)) {
+          v91SymPop.classList.remove('open');
+          v91SymBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
     }
 
     function openLiqMapModal() {
