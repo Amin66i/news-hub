@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- index_v82_final.html — myFeed Frontend v82 (BigInt-Safe Holder Decimals Fallback + Auto-Refresh Poisoned Cache + Guaranteed 2×2 KPI Grid & Buy/Sell Bar + RTL Accordion Header Alignment + Always-Visible 1D/7D/30D Flow Chips + Clean Non-Truncated DEX/Burn Holder Pills + Fixed #whDetailSheet Cross-IIFE whaleItems Access & Filtered Index + All v81 Invariants Intact)
+<!-- index_v83_final.html — myFeed Frontend v83 (Screener Detail Sheet Swipe-to-Dismiss + Elastic GPU Spring + Exact Market Pulse Green/Red Bar | Whale Alert Capsules RTL Real Coin Logos + Frosted-Glass Neutral Styling w/ Zero Loud Amber | #whDetailSheet Enriched Worker/Watchlist Prices & Volume Share + Theme-Matched Watchlist/Chart Button | Whiter Cleaner Light Theme & Zero Stray Bright Blue CTAs | Subtle NearBlocks Attribution in Token Terminal NEAR View | All v82/v81 Invariants Intact)
+     Prev: index_v82_final.html — myFeed Frontend v82 (BigInt-Safe Holder Decimals Fallback + Auto-Refresh Poisoned Cache + Guaranteed 2×2 KPI Grid & Buy/Sell Bar + RTL Accordion Header Alignment + Always-Visible 1D/7D/30D Flow Chips + Clean Non-Truncated DEX/Burn Holder Pills + Fixed #whDetailSheet Cross-IIFE whaleItems Access & Filtered Index + All v81 Invariants Intact)
      Prev: index_v81_final.html — myFeed Frontend v81 (Token Terminal Real Logo + Chain Badge + 2×2 Glass KPI Grid + Top-5 Ex-Burn + Clean Holders w/o External NearBlocks Button + Whale Alert 48h Sentiment Glass Banner + Smart Badges + Upgraded Watchlist-Level #whDetailSheet w/ Live Price/Sparkline & 1-Tap Watchlist Add + All v80 Invariants Intact)
      Prev: index_v78_final.html — myFeed Frontend v78 (Token Terminal Auto-Lookup & Auto-Fill + Crisp 220ms GPU 5-Tab Enter Transition + GPU-Only Lag-Free Mobile Bottom-Nav Morph w/ Intentional 36px Scroll-Up Expand + All v77 Invariants Intact)
      Prev: index_v77_final.html — myFeed Frontend v77 (Explosive Low-Cap Gems Radar: Compact 2-Line Frosted Rows w/ 34px Logos + 3 Presets [برترین‌ها / ورود پول / کم‌کپ داغ] + Symmetrical 2×2 Padded #scrDetailSheet + GMGN Ready Hook + Zero Chain Dropdown Clutter + All v76 Invariants Intact)
@@ -777,11 +778,11 @@
     }
     html[data-theme="light"] body.is-watchlist-tab .ambient-bg {
       background:
-        radial-gradient(circle at 86% 12%, rgba(255, 200, 124, 0.34), transparent 44%),
-        radial-gradient(circle at 14% 24%, rgba(255, 178, 120, 0.24), transparent 42%),
-        radial-gradient(circle at 10% 8%, rgba(125, 211, 252, 0.22), transparent 42%),
-        radial-gradient(circle at 80% 78%, rgba(216, 180, 254, 0.18), transparent 46%),
-        linear-gradient(165deg, #f6f4f1 0%, #edf0f6 52%, #f4eff3 100%) !important;
+        radial-gradient(circle at 86% 12%, rgba(255, 214, 158, 0.13), transparent 44%),
+        radial-gradient(circle at 14% 24%, rgba(226, 232, 240, 0.20), transparent 42%),
+        radial-gradient(circle at 10% 8%, rgba(186, 230, 253, 0.14), transparent 42%),
+        radial-gradient(circle at 80% 78%, rgba(233, 213, 255, 0.10), transparent 46%),
+        linear-gradient(165deg, #fcfdfe 0%, #f5f7fa 52%, #f9fafc 100%) !important;
     }
     html[data-theme="light"] body.is-watchlist-tab .ambient-bg::before {
       opacity: 0.18 !important;
@@ -1423,7 +1424,7 @@
       background: rgba(15, 23, 42, 0.12);
     }
     html[data-theme="light"] .glossary-sheet {
-      background: rgba(252, 249, 245, 0.64);
+      background: rgba(252, 253, 255, 0.84);
       backdrop-filter: blur(28px) saturate(140%);
       -webkit-backdrop-filter: blur(28px) saturate(140%);
       border-color: rgba(255, 255, 255, 0.72);
@@ -5012,11 +5013,22 @@
       color: #0f172a;
     }
     .mf-rx-btn-primary {
-      background: #0284c7;
-      color: #ffffff;
+      background: rgba(241, 245, 249, 0.94);
+      color: #0f172a;
       border-radius: 12px;
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.65);
       font-weight: 800;
+      transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), opacity 150ms ease, background-color 150ms ease;
+    }
+    html[data-theme="light"] .mf-rx-btn-primary {
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.92);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+    }
+    .mf-rx-btn-primary:active {
+      transform: scale(0.97);
     }
     .mf-rx-chip {
       background: rgba(255, 255, 255, 0.06);
@@ -5030,14 +5042,16 @@
       color: #334155;
     }
     .mf-rx-chip.is-active {
-      background: rgba(14, 165, 233, 0.18);
-      border-color: rgba(56, 189, 248, 0.45);
-      color: #0284c7;
+      background: rgba(15, 23, 42, 0.10);
+      border-color: rgba(15, 23, 42, 0.22);
+      color: #0f172a;
       font-weight: 800;
     }
     html[data-theme="dark"] .mf-rx-chip.is-active,
     :root:not([data-theme="light"]) .mf-rx-chip.is-active {
-      color: #38bdf8;
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #f8fafc;
     }
     .mf-rx-bar-track {
       height: 7px;
@@ -5351,8 +5365,8 @@
       color: #38bdf8;
     }
     html[data-theme="light"] .mf-scr-filter-toggle.is-active {
-      background: rgba(14, 165, 233, 0.12);
-      color: #0284c7;
+      background: rgba(15, 23, 42, 0.09);
+      color: #0f172a;
     }
     .mf-scr-filter-count-dot {
       display: inline-flex;
@@ -5364,7 +5378,7 @@
       border-radius: 9999px;
       font-size: 9px;
       font-weight: 900;
-      background: #0284c7;
+      background: #0f172a;
       color: #ffffff;
     }
     .mf-scr-filter-panel {
@@ -5490,7 +5504,7 @@
       }
     }
     html.is-android .mf-scr-card { background: #1c202a !important; }
-    html.is-android[data-theme="light"] .mf-scr-card { background: #fffdf9 !important; }
+    html.is-android[data-theme="light"] .mf-scr-card { background: #ffffff !important; }
     .mf-scr-card-main {
       min-width: 0;
       flex: 1 1 auto;
@@ -5724,7 +5738,7 @@
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04), inset 0 1px 0 #ffffff;
     }
     html.is-android .mf-gem-row { background: #1c202a !important; }
-    html.is-android[data-theme="light"] .mf-gem-row { background: #fffdf9 !important; }
+    html.is-android[data-theme="light"] .mf-gem-row { background: #ffffff !important; }
     .mf-gem-logo {
       width: 34px;
       height: 34px;
@@ -5778,21 +5792,47 @@
       height: 4px;
       border-radius: 9999px;
       overflow: hidden;
-      background: rgba(209, 56, 83, 0.72);
+      background: #E2788A;
       display: inline-flex;
       flex-shrink: 0;
     }
+    html[data-theme="light"] .mf-gem-microbar { background: #D13853; }
     .mf-gem-microbar > span {
       height: 100%;
       background: #4BB892;
       display: block;
+      transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     html[data-theme="light"] .mf-gem-microbar > span { background: #0E9266; }
+    #scrDetailBackdrop {
+      transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 280ms;
+    }
+    #scrDetailBackdrop.open {
+      transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+    }
     #scrDetailSheet {
-      padding: 12px 18px calc(24px + env(safe-area-inset-bottom)) !important;
-      border-top-left-radius: 24px !important;
-      border-top-right-radius: 24px !important;
+      padding: 10px 18px calc(24px + env(safe-area-inset-bottom)) !important;
+      border-top-left-radius: 26px !important;
+      border-top-right-radius: 26px !important;
       box-sizing: border-box !important;
+      transform: translate3d(-50%, 106%, 0);
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: transform 260ms cubic-bezier(0.4, 0, 1, 1), opacity 210ms ease, visibility 0s linear 260ms;
+    }
+    #scrDetailSheet.open {
+      transform: translate3d(-50%, 0, 0);
+      opacity: 1;
+      transition: transform 420ms cubic-bezier(0.22, 1.12, 0.36, 1), opacity 260ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+    }
+    #scrDetailSheet.is-dragging {
+      transition: none !important;
+    }
+    #scrDetailDragZone {
+      touch-action: none;
+      cursor: grab;
+      -webkit-user-select: none;
+      user-select: none;
     }
     .mf-scr-detail-grid {
       display: grid;
@@ -5806,7 +5846,7 @@
       border: 1px solid rgba(255, 255, 255, 0.10);
     }
     html[data-theme="light"] .mf-scr-detail-cell {
-      background: rgba(255, 253, 249, 0.90);
+      background: rgba(255, 255, 255, 0.88);
       border-color: rgba(15, 23, 42, 0.075);
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
     }
@@ -5837,9 +5877,9 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      background: rgba(14, 165, 233, 0.16);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.34);
+      background: rgba(241, 245, 249, 0.92);
+      color: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.26);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
       transition: transform 140ms ease, opacity 140ms ease, background-color 140ms ease;
     }
@@ -9216,25 +9256,61 @@
       text-align: right;
       border-radius: 16px !important;
       padding: 11px 13px !important;
-      background: rgba(255, 255, 255, 0.72) !important;
-      backdrop-filter: blur(18px) saturate(1.5);
-      -webkit-backdrop-filter: blur(18px) saturate(1.5);
-      border: 1px solid rgba(255, 255, 255, 0.88) !important;
-      border-right: 3px solid rgba(16, 185, 129, 0.85) !important;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      background: rgba(255, 255, 255, 0.82) !important;
+      backdrop-filter: blur(18px) saturate(1.45);
+      -webkit-backdrop-filter: blur(18px) saturate(1.45);
+      border: 1px solid rgba(15, 23, 42, 0.06) !important;
+      border-right: 3px solid #0E9266 !important;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.045);
       cursor: pointer;
     }
     .mf-wh-row.is-dump-card {
-      border-right-color: rgba(244, 63, 94, 0.85) !important;
+      border-right-color: #D13853 !important;
+    }
+    .mf-wh-row.is-neutral-card,
+    .mf-wh-row.is-slate-card {
+      border-color: rgba(15, 23, 42, 0.07) !important;
+      border-right: 3px solid rgba(148, 163, 184, 0.48) !important;
     }
     html[data-theme="dark"] .mf-wh-row {
-      background: rgba(22, 22, 28, 0.76) !important;
-      border-color: rgba(255, 255, 255, 0.10) !important;
-      border-right: 3px solid rgba(52, 211, 153, 0.85) !important;
+      background: rgba(22, 24, 30, 0.78) !important;
+      border-color: rgba(255, 255, 255, 0.09) !important;
+      border-right: 3px solid #4BB892 !important;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
     html[data-theme="dark"] .mf-wh-row.is-dump-card {
-      border-right-color: rgba(251, 113, 133, 0.85) !important;
+      border-right-color: #E2788A !important;
+    }
+    html[data-theme="dark"] .mf-wh-row.is-neutral-card,
+    html[data-theme="dark"] .mf-wh-row.is-slate-card {
+      border-color: rgba(255, 255, 255, 0.10) !important;
+      border-right: 3px solid rgba(148, 163, 184, 0.42) !important;
+    }
+    .mf-wh-logo-wrap {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      font-size: 8.5px;
+      font-weight: 900;
+      color: #334155;
+    }
+    html[data-theme="dark"] .mf-wh-logo-wrap {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+    }
+    .mf-wh-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     /* Whale Detail Sheet */
     #whDetailBackdrop {
@@ -9260,7 +9336,7 @@
       z-index: 9981;
       border-radius: 26px 26px 18px 18px;
       padding: 18px 18px calc(22px + env(safe-area-inset-bottom, 0px));
-      background: rgba(250, 248, 244, 0.94);
+      background: rgba(252, 253, 255, 0.94);
       backdrop-filter: blur(30px) saturate(1.7);
       -webkit-backdrop-filter: blur(30px) saturate(1.7);
       border: 1px solid rgba(255, 255, 255, 0.92);
@@ -9307,7 +9383,7 @@
     /* v81: Token Terminal Logo+Chain Badge, 2×2 KPI Grid, Holder Pill Spacing */
     .mf-tt-logo-wrap { position: relative; width: 32px; height: 32px; flex-shrink: 0; }
     .mf-tt-logo-img { width: 32px; height: 32px; border-radius: 999px; object-fit: cover; background: rgba(148,163,184,0.16); border: 1px solid rgba(148,163,184,0.22); }
-    .mf-tt-logo-fb { width: 32px; height: 32px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; background: rgba(14,165,233,0.14); color: #0284c7; border: 1px solid rgba(14,165,233,0.24); }
+    .mf-tt-logo-fb { width: 32px; height: 32px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; background: rgba(100,116,139,0.14); color: #334155; border: 1px solid rgba(100,116,139,0.24); } html[data-theme="dark"] .mf-tt-logo-fb { background: rgba(148,163,184,0.18); color: #e2e8f0; border-color: rgba(148,163,184,0.26); }
     .mf-tt-chain-mini { position: absolute; right: -3px; bottom: -3px; width: 14px; height: 14px; border-radius: 999px; object-fit: cover; background: #0f172a; border: 1.5px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.22); }
     html[data-theme="dark"] .mf-tt-chain-mini { border-color: #16181f; }
     .mf-tt-kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -9322,22 +9398,32 @@
     .mf-wh-summary-banner { padding: 10px 12px; border-radius: 16px; background: rgba(255,255,255,0.62); border: 1px solid rgba(15,23,42,0.08); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); display: flex; flex-direction: column; gap: 6px; }
     html[data-theme="dark"] .mf-wh-summary-banner { background: rgba(22,24,31,0.72); border-color: rgba(255,255,255,0.09); }
     .mf-wh-smart-badge { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 999px; font-size: 9px; font-weight: 800; white-space: nowrap; }
-    .mf-wh-smart-badge.is-emerald { background: rgba(16,185,129,0.14); color: #059669; }
-    .mf-wh-smart-badge.is-rose { background: rgba(244,63,94,0.14); color: #e11d48; }
-    .mf-wh-smart-badge.is-amber { background: rgba(245,158,11,0.16); color: #b45309; }
-    .mf-wh-smart-badge.is-slate { background: rgba(100,116,139,0.14); color: #475569; }
-    html[data-theme="dark"] .mf-wh-smart-badge.is-emerald { background: rgba(52,211,153,0.16); color: #34d399; }
-    html[data-theme="dark"] .mf-wh-smart-badge.is-rose { background: rgba(251,113,133,0.16); color: #fb7185; }
-    html[data-theme="dark"] .mf-wh-smart-badge.is-amber { background: rgba(251,191,36,0.18); color: #fbbf24; }
-    html[data-theme="dark"] .mf-wh-smart-badge.is-slate { background: rgba(148,163,184,0.18); color: #cbd5e1; }
-    .mf-wh-dot.is-neutral { background: #f59e0b; }
-    .mf-wh-dot.is-slate { background: #94a3b8; }
-    .mf-wh-amt.is-neutral { color: #d97706; }
-    .mf-wh-amt.is-slate { color: #64748b; }
-    html[data-theme="dark"] .mf-wh-amt.is-neutral { color: #fbbf24; }
+    .mf-wh-smart-badge.is-emerald { background: rgba(14,146,102,0.12); color: #0E9266; }
+    .mf-wh-smart-badge.is-rose { background: rgba(209,56,83,0.12); color: #D13853; }
+    .mf-wh-smart-badge.is-amber,
+    .mf-wh-smart-badge.is-slate {
+      background: rgba(255,255,255,0.72);
+      color: #475569;
+      border: 1px solid rgba(15,23,42,0.10);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    html[data-theme="dark"] .mf-wh-smart-badge.is-emerald { background: rgba(75,184,146,0.16); color: #4BB892; }
+    html[data-theme="dark"] .mf-wh-smart-badge.is-rose { background: rgba(226,120,138,0.16); color: #E2788A; }
+    html[data-theme="dark"] .mf-wh-smart-badge.is-amber,
+    html[data-theme="dark"] .mf-wh-smart-badge.is-slate {
+      background: rgba(255,255,255,0.08);
+      color: #cbd5e1;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .mf-wh-dot.is-neutral,
+    .mf-wh-dot.is-slate { background: #94a3b8; opacity: 0.72; }
+    .mf-wh-amt.is-neutral,
+    .mf-wh-amt.is-slate { color: #334155; }
+    html[data-theme="dark"] .mf-wh-amt.is-neutral,
     html[data-theme="dark"] .mf-wh-amt.is-slate { color: #cbd5e1; }
-    .mf-wh-row.is-neutral-card { border-color: rgba(245,158,11,0.22); }
-    .mf-wh-row.is-slate-card { border-color: rgba(148,163,184,0.22); }
+    .mf-wh-row.is-neutral-card,
+    .mf-wh-row.is-slate-card { border-color: rgba(15,23,42,0.08); }
 
     /* v67: #mfStatusPill suppressed per user preference */
     #mfStatusPill,
@@ -10136,8 +10222,9 @@
   <!-- Watchlist Coin Chart Bottom Sheet (TradingView x Liquid Glass) -->
   <div id="scrDetailBackdrop" class="wl-chart-backdrop" aria-hidden="true"></div>
   <div id="scrDetailSheet" class="wl-chart-sheet" role="dialog" aria-modal="true" aria-labelledby="scrDetailTitle">
-    <div class="w-10 h-1 rounded-full bg-slate-400/40 mx-auto mb-3.5"></div>
-    <div class="flex items-center justify-between gap-3 mb-3.5">
+    <div id="scrDetailDragZone" class="pt-1">
+      <div class="w-10 h-1 rounded-full bg-slate-400/45 mx-auto mb-3.5"></div>
+      <div class="flex items-center justify-between gap-3 mb-3.5">
       <div class="flex items-center gap-2.5 min-w-0" dir="ltr">
         <div id="scrDetailLogo" class="mf-gem-logo" style="width:36px;height:36px;font-size:12px;">—</div>
         <div class="min-w-0">
@@ -10149,6 +10236,7 @@
         </div>
       </div>
       <button type="button" id="scrDetailCloseBtn" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-base leading-none shrink-0" aria-label="بستن">×</button>
+      </div>
     </div>
     <div id="scrDetailBody" class="space-y-3"></div>
   </div>
@@ -11129,7 +11217,7 @@ function normalizePersianGlossaryTerms(rawText) {
           const cardText = isDark ? '#f1f5f9' : '#0f172a';
           const cardBorder = isDark ? 'rgba(148,163,184,0.22)' : 'rgba(15,23,42,0.12)';
           const btnSubBg = isDark ? 'rgba(51,65,85,0.75)' : 'rgba(241,245,249,0.95)';
-          const btnPrimaryBg = opts.danger ? '#dc2626' : '#0284c7';
+          const btnPrimaryBg = opts.danger ? '#D13853' : '#0f172a';
           overlay.innerHTML = `
             <div dir="rtl" style="width:100%;max-width:340px;background:${cardBg};color:${cardText};border:1px solid ${cardBorder};border-radius:18px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,0.28);font-family:inherit;">
               <div style="font-size:14px;font-weight:800;margin-bottom:6px;">${escapeHtml(opts.title || 'انتخاب محدوده')}</div>
@@ -13071,10 +13159,10 @@ function normalizePersianGlossaryTerms(rawText) {
                  <span class="${bPct >= 55 ? 'mf-scr-pos-text' : (bPct <= 45 ? 'mf-scr-neg-text' : 'opacity-80')}">${toPersianDigits(bPct)}٪ خرید</span>
                </div>
                <div class="mf-gem-microbar" style="width:100%;height:6px;"><span style="width:${Math.max(0, Math.min(100, bPct))}%"></span></div>
-               <div class="flex items-center justify-between text-[9.5px] opacity-60">
-                 <span>${toPersianDigits(Number(row.buysH24) || 0)} خرید</span>
-                 <span>${toPersianDigits(Number(row.sellsH24) || 0)} فروش</span>
-               </div>
+                <div class="flex items-center justify-between text-[10px] font-bold">
+                  <span class="mf-scr-pos-text">${toPersianDigits(Number(row.buysH24) || 0)} خرید</span>
+                  <span class="mf-scr-neg-text">${toPersianDigits(Number(row.sellsH24) || 0)} فروش</span>
+                </div>
              </div>`
           : '';
 
@@ -13631,7 +13719,7 @@ function normalizePersianGlossaryTerms(rawText) {
                   <div class="flex items-center justify-between gap-2 flex-wrap">
                     <div class="flex items-center gap-1.5" dir="ltr">
                       <span class="text-[10px] font-mono opacity-65">${escapeHtml(ttShortAddr(tok.contract))}</span>
-                      <button type="button" data-tt-copy="${escapeHtml(tok.contract)}" class="text-[9.5px] font-bold text-sky-500 hover:underline">Copy</button>
+                      <button type="button" data-tt-copy="${escapeHtml(tok.contract)}" class="text-[9.5px] font-bold opacity-70 hover:opacity-100 underline decoration-dotted">Copy</button>
                     </div>
                     <div class="flex items-center gap-1 shrink-0">
                       <button type="button" data-tt-refresh="${escapeHtml(tok.id)}" class="mf-rx-chip w-7 h-7 inline-flex items-center justify-center text-[11px]" title="بروزرسانی" aria-label="بروزرسانی">↻</button>
@@ -13640,6 +13728,7 @@ function normalizePersianGlossaryTerms(rawText) {
                   </div>
                   ${liveBody}
                   ${pendingWalletsHtml}
+                  ${String(tok.chain || '').toLowerCase() === 'near' ? '<div class="text-center pt-1"><a href="https://nearblocks.io" target="_blank" rel="noopener noreferrer" class="text-[9.5px] opacity-45 hover:opacity-75 transition-opacity" dir="ltr">Powered by Nearblocks.io</a></div>' : ''}
                 </div>
               </div>`;
           }).join('')}</div>`;
@@ -13651,6 +13740,9 @@ function normalizePersianGlossaryTerms(rawText) {
       // === v69: Live Whale Alert State & Helpers (connected to /api/whales, zero mock data) ===
       let whaleItems = [];
       window.__myfeedWhaleItems = whaleItems;
+      window.__myfeedOpenWlChart = openWatchlistChartSheet;
+      window.__myfeedGetWlCoins = getMergedWatchlistCoins;
+      window.__myfeedGetWlDisplayData = getWatchlistDisplayData;
       let whaleLoading = false;
       let whaleError = '';
       let whaleUpdatedAt = 0;
@@ -13749,10 +13841,21 @@ function normalizePersianGlossaryTerms(rawText) {
             const line2Parts = tags.map(t => `<span class="mf-wh-tag">${escapeHtml(String(t))}</span>`).join('');
             const routeFallback = `<span class="mf-wh-tag">${escapeHtml(it.fromLabel || 'کیف‌پول ناشناس')} ← ${escapeHtml(it.toLabel || 'کیف‌پول ناشناس')}</span>`;
             const rowIdx = whaleItems.indexOf(it);
+            const wlMatch = (typeof getMergedWatchlistCoins === 'function')
+              ? getMergedWatchlistCoins().find(c => String(c.symbol || '').toUpperCase() === symRaw)
+              : null;
+            const logoSrcRaw = (it && typeof it.coinLogoUrl === 'string' && /^https:\/\//i.test(it.coinLogoUrl))
+              ? it.coinLogoUrl
+              : ((wlMatch && typeof wlMatch.image === 'string' && /^https:\/\//i.test(wlMatch.image))
+                ? wlMatch.image
+                : `https://assets.coincap.io/assets/icons/${encodeURIComponent(symRaw.toLowerCase())}@2x.png`);
+            const whMono = escapeHtml(symRaw.slice(0, 2) || '•');
+            const whLogoHtml = `<span class="mf-wh-logo-wrap" aria-hidden="true"><img src="${escapeHtml(logoSrcRaw)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();this.parentNode.textContent='${whMono}';" /></span>`;
             return `<button type="button" data-wh-detail-idx="${rowIdx}" class="mf-wh-row ${cardCls} ios-press">
               <div class="flex items-center justify-between gap-2 min-w-0">
                 <div class="flex items-center gap-1.5 min-w-0">
                   <span class="mf-wh-dot ${dotCls}" aria-hidden="true"></span>
+                  ${whLogoHtml}
                   <span class="text-[11.5px] font-extrabold shrink-0" dir="ltr">${sym}</span>
                   <span class="mf-wh-amt ${dotCls} shrink-0" dir="ltr">${escapeHtml(usdText)}</span>
                   <span class="mf-wh-smart-badge is-${escapeHtml(tone)}">${escapeHtml(badgeText)}</span>
@@ -31520,10 +31623,39 @@ ${JSON.stringify(compactPayload)}`;
       var fromTxt = String(item.fromLabel || 'کیف‌پول ناشناس');
       var toTxt = String(item.toLabel || 'کیف‌پول ناشناس');
       var shamsiStr = (typeof formatFullPersianDateTime === 'function' && item.timestamp) ? formatFullPersianDateTime(item.timestamp) : '';
-      var logoUrl = item.coinLogoUrl || ('https://assets.coincap.io/assets/icons/' + sym.toLowerCase() + '@2x.png');
+      var wlCoins = (typeof window.__myfeedGetWlCoins === 'function') ? window.__myfeedGetWlCoins() : [];
+      var wlDisplay = (typeof window.__myfeedGetWlDisplayData === 'function') ? window.__myfeedGetWlDisplayData() : { coins: [] };
+      var wlDisplayMatch = (wlDisplay && Array.isArray(wlDisplay.coins)) ? wlDisplay.coins.find(function (c) { return String(c.symbol || '').toUpperCase() === sym; }) : null;
+      var wlMatch = Array.isArray(wlCoins) ? wlCoins.find(function (c) { return String(c.symbol || '').toUpperCase() === sym; }) : null;
+      var inWatchlist = Boolean(wlMatch || wlDisplayMatch);
+      var wlCoinId = (wlDisplayMatch && wlDisplayMatch.id) || (wlMatch && wlMatch.id) || '';
+
+      var seedPrice = (Number(item.priceUsd) > 0) ? Number(item.priceUsd) : ((wlDisplayMatch && Number(wlDisplayMatch.price) > 0) ? Number(wlDisplayMatch.price) : (isStable ? 1.0 : 0));
+      var seedChg = (item.change24h !== null && item.change24h !== undefined && Number.isFinite(Number(item.change24h)))
+        ? Number(item.change24h)
+        : ((wlDisplayMatch && Number.isFinite(Number(wlDisplayMatch.change24h))) ? Number(wlDisplayMatch.change24h) : NaN);
+      var seedVol24 = (Number(item.volume24hUsd) > 0) ? Number(item.volume24hUsd) : ((wlDisplayMatch && Number(wlDisplayMatch.volume24h) > 0) ? Number(wlDisplayMatch.volume24h) : 0);
+      var seedVolPct = (item.volumeShare24hPct !== null && item.volumeShare24hPct !== undefined && Number.isFinite(Number(item.volumeShare24hPct)))
+        ? Number(item.volumeShare24hPct)
+        : ((seedVol24 > 0 && amtUsd > 0) ? Number(((amtUsd / seedVol24) * 100).toFixed(2)) : NaN);
+
+      var fmtWhPriceHtml = function (px, ch) {
+        if (!(px > 0)) return '';
+        var fp = px >= 1 ? ('$' + px.toLocaleString(undefined, { maximumFractionDigits: 2 })) : ('$' + px.toFixed(4));
+        var chHtml = Number.isFinite(ch)
+          ? ' <span class="text-[10.5px] font-extrabold ' + (ch >= 0 ? 'mf-scr-pos-text' : 'mf-scr-neg-text') + '">' + (ch >= 0 ? '+' : '') + ch.toFixed(1) + '%</span>'
+          : '';
+        return fp + chHtml;
+      };
+
+      var logoUrl = item.coinLogoUrl || (wlMatch && wlMatch.image) || ('https://assets.coincap.io/assets/icons/' + sym.toLowerCase() + '@2x.png');
       var safeUrl = (typeof item.url === 'string' && /^https:\/\//i.test(item.url)) ? item.url : '';
       if (sub) sub.textContent = shamsiStr;
       var esc = (typeof escapeHtml === 'function') ? escapeHtml : function (x) { return String(x || ''); };
+      var actionBtnHtml = inWatchlist
+        ? '<button type="button" id="whOpenWlChartBtn" class="mf-rx-btn-primary flex-1 h-9 text-[11px] font-bold">مشاهده جزئیات و چارت ارز</button>'
+        : '<button type="button" id="whAddWlBtn" class="mf-rx-btn-primary flex-1 h-9 text-[11px] font-bold">+ افزودن به واچ‌لیست</button>';
+
       body.innerHTML =
         '<div class="mf-scr-detail-cell flex items-center justify-between gap-3">' +
           '<div class="flex items-center gap-2.5 min-w-0">' +
@@ -31538,11 +31670,11 @@ ${JSON.stringify(compactPayload)}`;
         '<div id="whSheetLiveBox" class="mf-scr-detail-cell flex items-center justify-between gap-2 min-h-[54px]">' +
           (isStable
             ? '<div><div class="text-[10px] opacity-65 font-bold">قیمت استیبل‌کوین</div><div class="text-sm font-black mt-0.5" dir="ltr">$1.00 <span class="text-[10px] opacity-60 font-semibold">(Peg ثابت)</span></div></div><span class="mf-wh-smart-badge is-slate">نقدینگی دلاری</span>'
-            : '<div><div class="text-[10px] opacity-65 font-bold">قیمت لحظه‌ای ' + esc(sym) + '</div><div id="whLivePrice" class="text-sm font-black tabular-nums mt-0.5" dir="ltr">در حال دریافت...</div></div><div id="whLiveSpark" class="shrink-0"></div>') +
+            : '<div><div class="text-[10px] opacity-65 font-bold">قیمت لحظه‌ای ' + esc(sym) + '</div><div id="whLivePrice" class="text-sm font-black tabular-nums mt-0.5" dir="ltr">' + (seedPrice > 0 ? fmtWhPriceHtml(seedPrice, seedChg) : 'در حال دریافت...') + '</div></div><div id="whLiveSpark" class="shrink-0"></div>') +
         '</div>' +
         '<div class="mf-tt-kpi-grid">' +
           '<div class="mf-tt-kpi-cell"><div class="text-[9px] opacity-60 font-bold">مقدار توکن</div><div class="text-[11px] font-black tabular-nums mt-0.5" dir="ltr">' + esc(tokStr) + '</div></div>' +
-          '<div class="mf-tt-kpi-cell"><div class="text-[9px] opacity-60 font-bold">سهم از حجم 24h</div><div id="whVolPct" class="text-[11px] font-black tabular-nums mt-0.5" dir="ltr">' + (isStable ? '—' : '...') + '</div></div>' +
+          '<div class="mf-tt-kpi-cell"><div class="text-[9px] opacity-60 font-bold">سهم از حجم 24h</div><div id="whVolPct" class="text-[11px] font-black tabular-nums mt-0.5" dir="ltr">' + (Number.isFinite(seedVolPct) ? (seedVolPct.toFixed(2) + '%') : (isStable ? '—' : '...')) + '</div></div>' +
           '<div class="mf-tt-kpi-cell col-span-2"><div class="text-[9px] opacity-60 font-bold">مسیر انتقال</div><div class="flex items-center justify-between gap-2 text-[10.5px] font-bold mt-0.5"><span class="truncate">' + esc(fromTxt) + '</span><span class="opacity-50 shrink-0">←</span><span class="truncate">' + esc(toTxt) + '</span></div></div>' +
         '</div>' +
         '<div class="mf-scr-detail-cell space-y-1">' +
@@ -31550,7 +31682,7 @@ ${JSON.stringify(compactPayload)}`;
           '<p class="text-[10.5px] opacity-80 leading-relaxed">' + esc(verdictTxt) + '</p>' +
         '</div>' +
         '<div class="flex items-center gap-2">' +
-          '<button type="button" id="whAddWlBtn" class="mf-rx-btn-primary flex-1 h-9 text-[11px] font-bold">+ افزودن به واچ‌لیست</button>' +
+          actionBtnHtml +
           '<button type="button" id="whCopyBtn" class="mf-rx-chip h-9 px-3 text-[11px] font-bold">کپی</button>' +
         '</div>' +
         (safeUrl ? '<div class="text-center pt-0.5"><a href="' + esc(safeUrl) + '" target="_blank" rel="noopener noreferrer" class="text-[10px] opacity-55 hover:opacity-90 underline">مشاهده منبع انتقال ↗</a></div>' : '');
@@ -31561,6 +31693,17 @@ ${JSON.stringify(compactPayload)}`;
           var txt = usdStr + ' ' + sym + ' (' + badgeTxt + ') | ' + fromTxt + ' -> ' + toTxt;
           if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(function () {});
           if (typeof showToast === 'function') showToast('کپی شد');
+        });
+      }
+      var openWlBtn = document.getElementById('whOpenWlChartBtn');
+      if (openWlBtn) {
+        openWlBtn.addEventListener('click', function () {
+          closeWhSheet();
+          if (typeof window.__myfeedOpenWlChart === 'function') {
+            setTimeout(function () {
+              window.__myfeedOpenWlChart(wlCoinId, wlDisplayMatch || null);
+            }, 140);
+          }
         });
       }
       var addBtn = document.getElementById('whAddWlBtn');
@@ -31581,29 +31724,32 @@ ${JSON.stringify(compactPayload)}`;
       if (!isStable) {
         var wCfg = (typeof getMyFeedWorkerConfig === 'function') ? getMyFeedWorkerConfig() : { url: 'https://api.myfeed.agency' };
         var apiBase = String((wCfg && wCfg.url) || 'https://api.myfeed.agency').trim().replace(/\/+$/, '');
-        fetch(apiBase + '/api/crypto-prices?symbols=' + encodeURIComponent(sym))
-          .then(function (r) { return r.json(); })
-          .then(function (j) {
-            var pEl = document.getElementById('whLivePrice');
-            var vEl = document.getElementById('whVolPct');
-            var entry = j && j.prices && (j.prices[sym] || j.prices[sym.toLowerCase()]);
-            if (entry && Number(entry.price) > 0 && pEl) {
-              var ch = Number(entry.change24h);
-              var chHtml = Number.isFinite(ch) ? ' <span class="text-[10.5px] font-extrabold ' + (ch >= 0 ? 'text-emerald-500' : 'text-rose-500') + '">' + (ch >= 0 ? '+' : '') + ch.toFixed(1) + '%</span>' : '';
-              var fmtP = Number(entry.price) >= 1 ? ('$' + Number(entry.price).toLocaleString(undefined, { maximumFractionDigits: 2 })) : ('$' + Number(entry.price).toFixed(4));
-              pEl.innerHTML = fmtP + chHtml;
-            } else if (pEl) {
-              pEl.textContent = 'ناموجود';
-            }
-            if (vEl && entry && Number(entry.volume24h) > 0) {
-              vEl.textContent = ((amtUsd / Number(entry.volume24h)) * 100).toFixed(2) + '%';
-            } else if (vEl) {
-              vEl.textContent = '—';
-            }
-          }).catch(function () {
-            var pEl = document.getElementById('whLivePrice');
-            if (pEl) pEl.textContent = '—';
-          });
+        if (!(seedPrice > 0) || !Number.isFinite(seedVolPct)) {
+          fetch(apiBase + '/api/crypto-prices?symbols=' + encodeURIComponent(sym))
+            .then(function (r) { return r.json(); })
+            .then(function (j) {
+              var pEl = document.getElementById('whLivePrice');
+              var vEl = document.getElementById('whVolPct');
+              var entry = (j && j.prices && (j.prices[sym] || j.prices[sym.toLowerCase()])) || null;
+              if (!entry && j && Array.isArray(j.coins)) {
+                entry = j.coins.find(function (c) { return String(c.symbol || '').toUpperCase() === sym; }) || null;
+              }
+              if (entry && Number(entry.price) > 0 && pEl && !(seedPrice > 0)) {
+                pEl.innerHTML = fmtWhPriceHtml(Number(entry.price), Number(entry.change24h));
+              } else if (pEl && !(seedPrice > 0)) {
+                pEl.textContent = 'ناموجود';
+              }
+              var volVal = entry ? (Number(entry.volume24h) || Number(entry.volume24hUsd) || Number(entry.quoteVolume) || 0) : 0;
+              if (vEl && !Number.isFinite(seedVolPct)) {
+                vEl.textContent = volVal > 0 ? (((amtUsd / volVal) * 100).toFixed(2) + '%') : '—';
+              }
+            }).catch(function () {
+              var pEl = document.getElementById('whLivePrice');
+              if (pEl && !(seedPrice > 0)) pEl.textContent = '—';
+              var vEl = document.getElementById('whVolPct');
+              if (vEl && !Number.isFinite(seedVolPct)) vEl.textContent = '—';
+            });
+        }
         fetch(apiBase + '/api/crypto-chart?symbol=' + encodeURIComponent(sym) + '&range=24h')
           .then(function (r) { return r.json(); })
           .then(function (cj) {
@@ -31664,6 +31810,74 @@ ${JSON.stringify(compactPayload)}`;
         }
       }
     });
+
+    // v83: Smooth elastic swipe-to-dismiss on #scrDetailSheet (handle + top when scrolled to top)
+    (function initScrDetailSwipe() {
+      var sheet = document.getElementById('scrDetailSheet');
+      var bd = document.getElementById('scrDetailBackdrop');
+      var dragZone = document.getElementById('scrDetailDragZone');
+      if (!sheet || !bd) return;
+      var dragging = false;
+      var startY = 0;
+      var startTime = 0;
+      var curDy = 0;
+      var onStart = function (e) {
+        if (!sheet.classList.contains('open')) return;
+        var t = e.target;
+        var inHandle = dragZone && t && dragZone.contains(t);
+        if (!inHandle && sheet.scrollTop > 2) return;
+        var pt = e.touches ? e.touches[0] : e;
+        if (!pt) return;
+        dragging = true;
+        startY = pt.clientY;
+        startTime = Date.now();
+        curDy = 0;
+        sheet.classList.add('is-dragging');
+        bd.style.transition = 'none';
+      };
+      var onMove = function (e) {
+        if (!dragging) return;
+        var pt = e.touches ? e.touches[0] : e;
+        if (!pt) return;
+        var dy = pt.clientY - startY;
+        if (dy < 0) {
+          curDy = dy * 0.16; // gentle rubber-band resistance upward
+        } else {
+          curDy = dy;
+        }
+        sheet.style.transform = 'translate3d(-50%, ' + curDy.toFixed(1) + 'px, 0)';
+        var progress = Math.max(0, Math.min(1, curDy / 260));
+        bd.style.opacity = String((1 - progress * 0.85).toFixed(3));
+        if (dy > 6 && e.cancelable) e.preventDefault();
+      };
+      var onEnd = function () {
+        if (!dragging) return;
+        dragging = false;
+        sheet.classList.remove('is-dragging');
+        bd.style.transition = '';
+        var elapsed = Math.max(1, Date.now() - startTime);
+        var velocity = curDy / elapsed; // px/ms
+        var shouldClose = curDy > 96 || (curDy > 42 && velocity > 0.45);
+        sheet.style.transform = '';
+        bd.style.opacity = '';
+        if (shouldClose) {
+          sheet.classList.remove('open');
+          bd.classList.remove('open');
+          if (typeof syncBodyScrollLock === 'function') syncBodyScrollLock();
+        }
+        curDy = 0;
+      };
+      if (dragZone) {
+        dragZone.addEventListener('touchstart', onStart, { passive: true });
+        dragZone.addEventListener('pointerdown', onStart, { passive: true });
+      }
+      sheet.addEventListener('touchstart', onStart, { passive: true });
+      window.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('pointermove', onMove, { passive: false });
+      window.addEventListener('touchend', onEnd, { passive: true });
+      window.addEventListener('pointerup', onEnd, { passive: true });
+      window.addEventListener('pointercancel', onEnd, { passive: true });
+    })();
   })();
 </script>
 </body>
