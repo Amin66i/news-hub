@@ -930,10 +930,10 @@
 
     /* myFeed v92: Native LiqMap 4th Tab styling (zero cream leak, seamless dock) */
     #liqMapTabSection .v86-lm-canvas-wrap {
-      height: clamp(360px, 56dvh, 620px);
+      height: clamp(300px, 44dvh, 380px);
     }
     #liqMapTabSection .v86-lm-side-panel {
-      max-height: clamp(360px, 56dvh, 620px);
+      max-height: none;
     }
     #liqMapTabSection .v86-lm-shell {
       display: flex;
@@ -1249,6 +1249,280 @@
       padding: 2px 7px;
       white-space: nowrap;
     }
+
+    /* === myFeed v96: CoinGlass Light Mode Parity (Histogram Slider, Key Levels, Market Overview) === */
+    .v96-hist-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 12px 9px;
+      border-radius: 16px;
+      border: 1px solid var(--v86-border);
+      background: var(--v86-card);
+      direction: ltr;
+    }
+    .v96-hist-track {
+      position: relative;
+      height: 36px;
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      padding: 0 2px;
+      user-select: none;
+      touch-action: none;
+    }
+    .v96-hist-bar {
+      flex: 1 1 0;
+      min-width: 2px;
+      border-radius: 2px 2px 0 0;
+      transition: opacity 0.12s ease;
+    }
+    .v96-hist-bar.is-dimmed {
+      opacity: 0.20 !important;
+    }
+    .v96-hist-range-layer {
+      position: relative;
+      height: 16px;
+      margin-top: -4px;
+    }
+    .v96-hist-rail {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 3px;
+      transform: translateY(-50%);
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.25);
+    }
+    .v96-hist-active-rail {
+      position: absolute;
+      top: 50%;
+      height: 3px;
+      transform: translateY(-50%);
+      border-radius: 999px;
+      background: #111827;
+    }
+    html[data-theme="dark"] .v96-hist-active-rail {
+      background: #E2E8F0;
+    }
+    .v96-hist-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      -webkit-appearance: none;
+      appearance: none;
+      pointer-events: none;
+    }
+    .v96-hist-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      pointer-events: auto;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 2px solid #111827;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
+      cursor: grab;
+    }
+    html[data-theme="dark"] .v96-hist-input::-webkit-slider-thumb {
+      background: #0F172A;
+      border-color: #F8FAFC;
+    }
+    .v96-hist-input::-moz-range-thumb {
+      pointer-events: auto;
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 2px solid #111827;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
+      cursor: grab;
+    }
+    .v96-hist-labels {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--v86-text);
+    }
+
+    /* Fix Key liquidation levels card: solid display:block bars + unclipped M suffix */
+    .v94-kl-row {
+      display: grid !important;
+      grid-template-columns: 62px minmax(0, 1fr) auto !important;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+    }
+    .v94-kl-track {
+      display: block !important;
+      height: 9px !important;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+      position: relative;
+    }
+    .v94-kl-bar {
+      display: block !important;
+      height: 100% !important;
+      min-width: 4px !important;
+      border-radius: 999px !important;
+      transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .v94-kl-bar.is-short {
+      background-color: #D13853 !important;
+      background-image: linear-gradient(90deg, #E11D48, #D13853) !important;
+    }
+    html[data-theme="dark"] .v94-kl-bar.is-short {
+      background-color: #E2788A !important;
+      background-image: linear-gradient(90deg, #E11D48, #E2788A) !important;
+    }
+    .v94-kl-bar.is-long {
+      background-color: #0E9266 !important;
+      background-image: linear-gradient(90deg, #10B981, #0E9266) !important;
+    }
+    html[data-theme="dark"] .v94-kl-bar.is-long {
+      background-color: #4BB892 !important;
+      background-image: linear-gradient(90deg, #10B981, #4BB892) !important;
+    }
+    .v94-kl-meta {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .v96-kl-group-hdr {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--v86-muted);
+      padding: 4px 2px 2px;
+      margin-top: 2px;
+    }
+    .v96-kl-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .v96-kl-dot.is-short { background-color: #D13853; }
+    .v96-kl-dot.is-long { background-color: #0E9266; }
+    html[data-theme="dark"] .v96-kl-dot.is-short { background-color: #E2788A; }
+    html[data-theme="dark"] .v96-kl-dot.is-long { background-color: #4BB892; }
+
+    /* CoinGlass Market overview card */
+    .v96-mo-card {
+      border-radius: 16px;
+      border: 1px solid var(--v86-border);
+      background: var(--v86-card);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      direction: ltr;
+    }
+    .v96-mo-title {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--v86-text);
+    }
+    .v96-mo-sub {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--v86-muted);
+    }
+    .v96-mo-big {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--v86-text);
+      line-height: 1.1;
+    }
+    .v96-mo-split-bar {
+      display: flex;
+      align-items: stretch;
+      height: 10px;
+      width: 100%;
+      border-radius: 999px;
+      overflow: hidden;
+      gap: 2px;
+      background: transparent;
+    }
+    .v96-mo-seg-long {
+      display: block;
+      height: 100%;
+      background-color: #0E9266;
+      border-radius: 999px 0 0 999px;
+      transition: width 0.25s ease;
+    }
+    html[data-theme="dark"] .v96-mo-seg-long { background-color: #4BB892; }
+    .v96-mo-seg-short {
+      display: block;
+      height: 100%;
+      background-color: #D13853;
+      border-radius: 0 999px 999px 0;
+      transition: width 0.25s ease;
+    }
+    html[data-theme="dark"] .v96-mo-seg-short { background-color: #E2788A; }
+    .v96-mo-legend {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--v86-border);
+    }
+    .v96-mo-leg-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .v96-mo-leg-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--v86-muted);
+    }
+    .v96-mo-leg-val {
+      font-size: 11.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--v86-text);
+    }
+    .v96-mo-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .v96-mo-kv {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .v96-mo-kv-k { color: var(--v86-muted); font-weight: 600; }
+    .v96-mo-kv-v { color: var(--v86-text); font-weight: 800; white-space: nowrap; }
   </style>
 
   <style>
@@ -12008,7 +12282,8 @@
         transform: translate3d(0, 0, 0) !important;
       }
     }
-  </style>
+      .v86-glossary-svg svg, .v86-glossary-svg svg text { direction: ltr !important; unicode-bidi: isolate !important; }
+</style>
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
   <div id="mfStatusPill" role="status" aria-live="polite" aria-hidden="true" hidden style="display:none !important;"><span class="mf-status-dot"></span><span id="mfStatusPillText"></span></div>
@@ -30057,7 +30332,7 @@ ${JSON.stringify(compactPayload)}`;
               </span>
             </span>
             <span class="flex items-center gap-1.5 shrink-0">
-              <span class="mf-v86-drawer-tag" dir="ltr">v95</span>
+              <span class="mf-v86-drawer-tag" dir="ltr">v96</span>
               <svg class="mf-drawer-chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
             </span>
           </button>
@@ -35649,10 +35924,18 @@ ${JSON.stringify(compactPayload)}`;
     </div>
     <div class="v86-modal-body">
       <div class="v86-lm-shell">
-        <div class="v86-lm-threshold-bar" dir="ltr">
-          <span id="v86LmThresholdVal" class="text-[11px] font-black tabular-nums w-12 text-left" dir="ltr">≥ 0%</span>
-          <input id="v86LmThreshold" type="range" dir="ltr" min="0" max="100" step="1" value="0" class="v86-lm-range" aria-label="فیلتر آستانه شدت" />
-          <span class="text-[11px] font-bold shrink-0" dir="rtl">آستانه شدت</span>
+        <div id="v96LmHistWrap" class="v96-hist-wrap" dir="ltr" aria-label="Liquidation intensity range filter">
+          <div id="v96LmHistBars" class="v96-hist-track"></div>
+          <div class="v96-hist-range-layer">
+            <div class="v96-hist-rail"></div>
+            <div id="v96LmHistActiveRail" class="v96-hist-active-rail" style="left:0%;right:0%;"></div>
+            <input id="v86LmThreshold" type="range" dir="ltr" min="0" max="100" step="1" value="0" class="v96-hist-input" aria-label="Minimum intensity percent" />
+            <input id="v96LmThresholdMax" type="range" dir="ltr" min="0" max="100" step="1" value="100" class="v96-hist-input" aria-label="Maximum intensity percent" />
+          </div>
+          <div class="v96-hist-labels">
+            <span id="v86LmThresholdVal">≥ 0% · 0</span>
+            <span id="v96LmThresholdMaxVal">≤ 100% · 0</span>
+          </div>
         </div>
 
         <div class="relative">
@@ -35741,14 +36024,17 @@ ${JSON.stringify(compactPayload)}`;
           <span class="opacity-75">Below · long liquidations</span>
         </div>
 
-        <!-- CoinGlass-style Bottom Key-Levels Horizontal Progress Bar List -->
+        <!-- Card #2: CoinGlass Key liquidation levels (Above short red + Below long green) -->
         <div id="v94LmKeyLevelsStrip" class="v94-lm-keylevels-strip" dir="ltr" aria-label="Key liquidation levels">
           <div class="v94-lm-kl-head">
-            <span>Key levels</span>
-            <span class="opacity-75">Price · Notional · % from spot</span>
+            <span>Key liquidation levels</span>
+            <span class="opacity-75">From price</span>
           </div>
           <div id="v94LmKeyLevelsList" class="v94-kl-list"></div>
         </div>
+
+        <!-- Card #3: CoinGlass Market overview -->
+        <div id="v96LmMarketOverview" class="v96-mo-card" dir="ltr" aria-label="Market overview"></div>
 
         <!-- Honest Live Exchange Scope Disclosure -->
         <div id="v94LmVenueNote" class="v94-lm-venue-note" dir="ltr">
@@ -35802,13 +36088,13 @@ ${JSON.stringify(compactPayload)}`;
     </div>
     <div class="v86-modal-body space-y-3 text-[12.5px] leading-relaxed">
       <div class="v86-kpi-card space-y-1.5">
-        <div class="text-base font-black" dir="ltr">myFeed <span class="mf-v86-drawer-tag">v95</span></div>
+        <div class="text-base font-black" dir="ltr">myFeed <span class="mf-v86-drawer-tag">v96</span></div>
         <p class="opacity-80">داشبورد یکپارچه فارسی برای رصد زنده کریپتو، اقتصاد کلان، هوش مصنوعی، واچ‌لیست، هشدار نهنگ‌ها، ترمینال توکن، اسکرینر کم‌کپ، هیت‌مپ بازار، نقشه لیکوییدیشن و واژه‌نامه جامع مصور.</p>
       </div>
       <div class="v86-kpi-grid">
         <div class="v86-kpi-card">
           <div class="v86-kpi-lbl">نسخه فرانت‌اند</div>
-          <div class="v86-kpi-val" dir="ltr">v95.0</div>
+          <div class="v86-kpi-val" dir="ltr">v96.0</div>
         </div>
         <div class="v86-kpi-card">
           <div class="v86-kpi-lbl">ایده و طراحی</div>
@@ -36332,7 +36618,7 @@ ${JSON.stringify(compactPayload)}`;
       const t = 'var(--v86-text)';
       const m = 'var(--v86-muted)';
       const b = 'var(--v86-border)';
-      const wrap = (body) => `<svg viewBox="-6 -4 336 132" xmlns="http://www.w3.org/2000/svg" dir="ltr" style="font-family:Plus Jakarta Sans,Vazirmatn,sans-serif;overflow:visible;">${body}</svg>`;
+      const wrap = (body) => `<svg viewBox="0 0 330 126" xmlns="http://www.w3.org/2000/svg" dir="ltr" direction="ltr" unicode-bidi="isolate" style="direction:ltr;unicode-bidi:isolate;font-family:Plus Jakarta Sans,Vazirmatn,sans-serif;overflow:visible;width:100%;height:auto;display:block;">${body}</svg>`;
       const keyNorm = String(key || '').trim();
       if (keyNorm === 'funding_oi') {
         return `<div class="v89-foi-matrix" role="img" aria-label="ماتریس ترکیب Funding Rate و Open Interest">
@@ -36362,148 +36648,148 @@ ${JSON.stringify(compactPayload)}`;
       }
       switch (String(key || '').trim()) {
         case 'correlation_matrix':
-          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">CORRELATION MATRIX</text>
+          return wrap(`<text x="12" y="16" font-size="9" font-weight="700" fill="${m}" text-anchor="start" direction="ltr" unicode-bidi="isolate">CORRELATION MATRIX</text>
             <g transform="translate(60,26)">
-              <text x="20" y="10" font-size="8" fill="${m}" text-anchor="middle">BTC</text><text x="68" y="10" font-size="8" fill="${m}" text-anchor="middle">ETH</text><text x="116" y="10" font-size="8" fill="${m}" text-anchor="middle">NDX</text><text x="164" y="10" font-size="8" fill="${m}" text-anchor="middle">DXY</text>
-              <text x="-8" y="29" font-size="8" fill="${m}" text-anchor="end">BTC</text><rect x="0" y="16" width="40" height="19" rx="4" fill="${p}" opacity="0.9"/><text x="20" y="29" font-size="8" fill="#fff" text-anchor="middle">+1.0</text>
-              <rect x="48" y="16" width="40" height="19" rx="4" fill="${p}" opacity="0.72"/><text x="68" y="29" font-size="8" fill="#fff" text-anchor="middle">+0.86</text>
-              <rect x="96" y="16" width="40" height="19" rx="4" fill="${p}" opacity="0.45"/><text x="116" y="29" font-size="8" fill="${t}" text-anchor="middle">+0.52</text>
-              <rect x="144" y="16" width="40" height="19" rx="4" fill="${n}" opacity="0.65"/><text x="164" y="29" font-size="8" fill="#fff" text-anchor="middle">-0.68</text>
-              <text x="-8" y="53" font-size="8" fill="${m}" text-anchor="end">ETH</text><rect x="0" y="40" width="40" height="19" rx="4" fill="${p}" opacity="0.72"/><text x="20" y="53" font-size="8" fill="#fff" text-anchor="middle">+0.86</text>
-              <rect x="48" y="40" width="40" height="19" rx="4" fill="${p}" opacity="0.9"/><text x="68" y="53" font-size="8" fill="#fff" text-anchor="middle">+1.0</text>
-              <rect x="96" y="40" width="40" height="19" rx="4" fill="${p}" opacity="0.40"/><text x="116" y="53" font-size="8" fill="${t}" text-anchor="middle">+0.48</text>
-              <rect x="144" y="40" width="40" height="19" rx="4" fill="${n}" opacity="0.58"/><text x="164" y="53" font-size="8" fill="#fff" text-anchor="middle">-0.61</text>
-              <text x="-8" y="77" font-size="8" fill="${m}" text-anchor="end">DXY</text><rect x="0" y="64" width="40" height="19" rx="4" fill="${n}" opacity="0.65"/><text x="20" y="77" font-size="8" fill="#fff" text-anchor="middle">-0.68</text>
-              <rect x="48" y="64" width="40" height="19" rx="4" fill="${n}" opacity="0.58"/><text x="68" y="77" font-size="8" fill="#fff" text-anchor="middle">-0.61</text>
-              <rect x="96" y="64" width="40" height="19" rx="4" fill="${n}" opacity="0.42"/><text x="116" y="77" font-size="8" fill="${t}" text-anchor="middle">-0.44</text>
-              <rect x="144" y="64" width="40" height="19" rx="4" fill="${p}" opacity="0.9"/><text x="164" y="77" font-size="8" fill="#fff" text-anchor="middle">+1.0</text>
+              <text x="20" y="10" font-size="8" fill="${m}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">BTC</text><text x="68" y="10" font-size="8" fill="${m}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">ETH</text><text x="116" y="10" font-size="8" fill="${m}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">NDX</text><text x="164" y="10" font-size="8" fill="${m}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">DXY</text>
+              <text x="-8" y="29" font-size="8" fill="${m}" text-anchor="end" direction="ltr" unicode-bidi="isolate">BTC</text><rect x="0" y="16" width="40" height="19" rx="4" fill="${p}" opacity="0.9"/><text x="20" y="29" font-size="8" fill="#fff" text-anchor="middle" direction="ltr" unicode-bidi="isolate">+1.0</text>
+              <rect x="48" y="16" width="40" height="19" rx="4" fill="${p}" opacity="0.72"/><text x="68" y="29" font-size="8" fill="#fff" text-anchor="middle" direction="ltr" unicode-bidi="isolate">+0.86</text>
+              <rect x="96" y="16" width="40" height="19" rx="4" fill="${p}" opacity="0.45"/><text x="116" y="29" font-size="8" fill="${t}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">+0.52</text>
+              <rect x="144" y="16" width="40" height="19" rx="4" fill="${n}" opacity="0.65"/><text x="164" y="29" font-size="8" fill="#fff" text-anchor="middle" direction="ltr" unicode-bidi="isolate">-0.68</text>
+              <text x="-8" y="53" font-size="8" fill="${m}" text-anchor="end" direction="ltr" unicode-bidi="isolate">ETH</text><rect x="0" y="40" width="40" height="19" rx="4" fill="${p}" opacity="0.72"/><text x="20" y="53" font-size="8" fill="#fff" text-anchor="middle" direction="ltr" unicode-bidi="isolate">+0.86</text>
+              <rect x="48" y="40" width="40" height="19" rx="4" fill="${p}" opacity="0.9"/><text x="68" y="53" font-size="8" fill="#fff" text-anchor="middle" direction="ltr" unicode-bidi="isolate">+1.0</text>
+              <rect x="96" y="40" width="40" height="19" rx="4" fill="${p}" opacity="0.40"/><text x="116" y="53" font-size="8" fill="${t}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">+0.48</text>
+              <rect x="144" y="40" width="40" height="19" rx="4" fill="${n}" opacity="0.58"/><text x="164" y="53" font-size="8" fill="#fff" text-anchor="middle" direction="ltr" unicode-bidi="isolate">-0.61</text>
+              <text x="-8" y="77" font-size="8" fill="${m}" text-anchor="end" direction="ltr" unicode-bidi="isolate">DXY</text><rect x="0" y="64" width="40" height="19" rx="4" fill="${n}" opacity="0.65"/><text x="20" y="77" font-size="8" fill="#fff" text-anchor="middle" direction="ltr" unicode-bidi="isolate">-0.68</text>
+              <rect x="48" y="64" width="40" height="19" rx="4" fill="${n}" opacity="0.58"/><text x="68" y="77" font-size="8" fill="#fff" text-anchor="middle" direction="ltr" unicode-bidi="isolate">-0.61</text>
+              <rect x="96" y="64" width="40" height="19" rx="4" fill="${n}" opacity="0.42"/><text x="116" y="77" font-size="8" fill="${t}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">-0.44</text>
+              <rect x="144" y="64" width="40" height="19" rx="4" fill="${p}" opacity="0.9"/><text x="164" y="77" font-size="8" fill="#fff" text-anchor="middle" direction="ltr" unicode-bidi="isolate">+1.0</text>
             </g>`);
         case 'cpi_rates':
-          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">CPI vs POLICY RATE</text>
+          return wrap(`<text x="12" y="16" font-size="9" font-weight="700" fill="${m}" text-anchor="start" direction="ltr" unicode-bidi="isolate">CPI vs POLICY RATE</text>
             <line x1="28" y1="98" x2="302" y2="98" stroke="${b}" stroke-width="1"/>
             <path d="M30,84 L74,64 L118,30 L162,48 L206,68 L250,74 L296,78" fill="none" stroke="${n}" stroke-width="2.4" stroke-linecap="round"/>
             <path d="M30,90 L74,88 L118,62 L162,38 L206,38 L250,46 L296,54" fill="none" stroke="${p}" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round"/>
-            <text x="118" y="24" font-size="8" font-weight="700" fill="${n}" text-anchor="middle">CPI Peak</text>
-            <text x="184" y="31" font-size="8" font-weight="700" fill="${p}" text-anchor="middle">Fed Funds</text>
-            <text x="296" y="112" font-size="8" fill="${m}" text-anchor="end">Tightening Cycle</text>`);
+            <text x="118" y="24" font-size="8" font-weight="700" fill="${n}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">CPI Peak</text>
+            <text x="184" y="31" font-size="8" font-weight="700" fill="${p}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">Fed Funds</text>
+            <text x="296" y="112" font-size="8" fill="${m}" text-anchor="end" direction="ltr" unicode-bidi="isolate">Tightening Cycle</text>`);
         case 'delta_neutral':
-          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">DELTA-NEUTRAL PAYOFF</text>
+          return wrap(`<text x="12" y="16" font-size="9" font-weight="700" fill="${m}" text-anchor="start" direction="ltr" unicode-bidi="isolate">DELTA-NEUTRAL PAYOFF</text>
             <line x1="28" y1="62" x2="296" y2="62" stroke="${b}" stroke-width="1" stroke-dasharray="3 3"/>
             <line x1="162" y1="24" x2="162" y2="104" stroke="${b}" stroke-width="1"/>
             <path d="M40,96 L284,28" fill="none" stroke="${p}" stroke-width="1.8" opacity="0.65"/>
             <path d="M40,28 L284,96" fill="none" stroke="${n}" stroke-width="1.8" opacity="0.65"/>
             <line x1="40" y1="62" x2="284" y2="62" stroke="${t}" stroke-width="2.6"/>
-            <text x="282" y="24" font-size="8" fill="${p}" text-anchor="end">+Spot (+1Δ)</text>
-            <text x="282" y="108" font-size="8" fill="${n}" text-anchor="end">-Perp (-1Δ)</text>
-            <text x="162" y="54" font-size="8.5" font-weight="800" fill="${t}" text-anchor="middle">Net Δ = 0 (Yield)</text>`);
+            <text x="282" y="24" font-size="8" fill="${p}" text-anchor="end" direction="ltr" unicode-bidi="isolate">+Spot (+1Δ)</text>
+            <text x="282" y="108" font-size="8" fill="${n}" text-anchor="end" direction="ltr" unicode-bidi="isolate">-Perp (-1Δ)</text>
+            <text x="162" y="54" font-size="8.5" font-weight="800" fill="${t}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">Net Δ = 0 (Yield)</text>`);
         case 'fdv_unlock':
-          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">CIRCULATING vs FDV UNLOCKS</text>
+          return wrap(`<text x="12" y="16" font-size="9" font-weight="700" fill="${m}" text-anchor="start" direction="ltr" unicode-bidi="isolate">CIRCULATING vs FDV UNLOCKS</text>
             <line x1="28" y1="98" x2="300" y2="98" stroke="${b}" stroke-width="1"/>
             <rect x="44" y="76" width="28" height="22" rx="4" fill="${p}"/><rect x="86" y="72" width="28" height="26" rx="4" fill="${p}"/>
             <rect x="128" y="52" width="28" height="46" rx="4" fill="${n}" opacity="0.85"/><rect x="170" y="48" width="28" height="50" rx="4" fill="${p}"/>
             <rect x="212" y="34" width="28" height="64" rx="4" fill="${n}" opacity="0.85"/><rect x="254" y="28" width="28" height="70" rx="4" fill="${p}"/>
-            <text x="142" y="46" font-size="7.5" fill="${n}" text-anchor="middle">Cliff</text>
-            <text x="226" y="28" font-size="7.5" fill="${n}" text-anchor="middle">Unlock</text>
-            <text x="58" y="111" font-size="7.5" fill="${m}" text-anchor="middle">T0</text><text x="142" y="111" font-size="7.5" fill="${m}" text-anchor="middle">6M</text><text x="226" y="111" font-size="7.5" fill="${m}" text-anchor="middle">12M</text><text x="268" y="111" font-size="7.5" fill="${m}" text-anchor="middle">FDV</text>`);
+            <text x="142" y="46" font-size="7.5" fill="${n}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">Cliff</text>
+            <text x="226" y="28" font-size="7.5" fill="${n}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">Unlock</text>
+            <text x="58" y="111" font-size="7.5" fill="${m}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">T0</text><text x="142" y="111" font-size="7.5" fill="${m}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">6M</text><text x="226" y="111" font-size="7.5" fill="${m}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">12M</text><text x="268" y="111" font-size="7.5" fill="${m}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">FDV</text>`);
         case 'funding_oi':
-          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">OPEN INTEREST &amp; FUNDING</text>
+          return wrap(`<text x="12" y="16" font-size="9" font-weight="700" fill="${m}" text-anchor="start" direction="ltr" unicode-bidi="isolate">OPEN INTEREST &amp; FUNDING</text>
             <rect x="40" y="64" width="16" height="32" rx="2" fill="${p}" opacity="0.35"/><rect x="64" y="56" width="16" height="40" rx="2" fill="${p}" opacity="0.5"/>
             <rect x="88" y="44" width="16" height="52" rx="2" fill="${p}" opacity="0.65"/><rect x="112" y="34" width="16" height="62" rx="2" fill="${p}" opacity="0.8"/>
             <rect x="136" y="28" width="16" height="68" rx="2" fill="${n}" opacity="0.8"/><rect x="160" y="58" width="16" height="38" rx="2" fill="${n}" opacity="0.45"/>
             <rect x="184" y="70" width="16" height="26" rx="2" fill="${p}" opacity="0.4"/><rect x="208" y="62" width="16" height="34" rx="2" fill="${p}" opacity="0.6"/>
             <rect x="232" y="48" width="16" height="48" rx="2" fill="${p}" opacity="0.75"/><rect x="256" y="42" width="16" height="54" rx="2" fill="${p}" opacity="0.85"/>
             <path d="M48,78 Q120,26 144,30 T264,56" fill="none" stroke="${t}" stroke-width="2"/>
-            <text x="144" y="22" font-size="7.5" font-weight="700" fill="${n}" text-anchor="middle">Flush</text>
-            <text x="160" y="112" font-size="8" fill="${m}" text-anchor="middle">High +Funding + Peak OI = Squeeze Risk</text>`);
+            <text x="144" y="22" font-size="7.5" font-weight="700" fill="${n}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">Flush</text>
+            <text x="160" y="112" font-size="8" fill="${m}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">High +Funding + Peak OI = Squeeze Risk</text>`);
         case 'git_branch':
-          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">GIT BRANCH &amp; MERGE</text>
+          return wrap(`<text x="12" y="16" font-size="9" font-weight="700" fill="${m}" text-anchor="start" direction="ltr" unicode-bidi="isolate">GIT BRANCH &amp; MERGE</text>
             <line x1="36" y1="74" x2="288" y2="74" stroke="${p}" stroke-width="2.6"/>
             <path d="M90,74 C108,74 114,40 132,40 L204,40 C222,40 228,74 246,74" fill="none" stroke="${n}" stroke-width="2.4"/>
             <circle cx="52" cy="74" r="6" fill="${p}"/><circle cx="90" cy="74" r="6" fill="${p}"/><circle cx="246" cy="74" r="6.5" fill="${p}"/><circle cx="282" cy="74" r="6" fill="${p}"/>
             <circle cx="144" cy="40" r="5.5" fill="${n}"/><circle cx="192" cy="40" r="5.5" fill="${n}"/>
-            <text x="168" y="29" font-size="8" font-weight="700" fill="${n}" text-anchor="middle">feature/branch</text>
-            <text x="52" y="94" font-size="8" fill="${m}" text-anchor="middle">c1</text><text x="90" y="94" font-size="8" fill="${m}" text-anchor="middle">c2</text><text x="246" y="94" font-size="8" font-weight="700" fill="${p}" text-anchor="middle">merge</text><text x="282" y="94" font-size="8" fill="${m}" text-anchor="middle">main</text>`);
+            <text x="168" y="29" font-size="8" font-weight="700" fill="${n}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">feature/branch</text>
+            <text x="52" y="94" font-size="8" fill="${m}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">c1</text><text x="90" y="94" font-size="8" fill="${m}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">c2</text><text x="246" y="94" font-size="8" font-weight="700" fill="${p}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">merge</text><text x="282" y="94" font-size="8" fill="${m}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">main</text>`);
         case 'il_curve':
-          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">IMPERMANENT LOSS CURVE</text>
+          return wrap(`<text x="12" y="16" font-size="9" font-weight="700" fill="${m}" text-anchor="start" direction="ltr" unicode-bidi="isolate">IMPERMANENT LOSS CURVE</text>
             <line x1="34" y1="30" x2="294" y2="30" stroke="${b}" stroke-width="1" stroke-dasharray="3 3"/>
             <path d="M36,96 Q116,32 162,30 T292,84" fill="none" stroke="${n}" stroke-width="2.6"/>
             <circle cx="162" cy="30" r="4" fill="${p}"/>
-            <text x="162" y="23" font-size="7.5" font-weight="700" fill="${p}" text-anchor="middle">1x (0% IL)</text>
-            <text x="94" y="64" font-size="7.5" fill="${n}">0.5x (-5.7%)</text>
-            <text x="236" y="64" font-size="7.5" fill="${n}">2x (-5.7%)</text>
-            <text x="162" y="112" font-size="8" fill="${m}" text-anchor="middle">Price Ratio Change</text>`);
+            <text x="162" y="23" font-size="7.5" font-weight="700" fill="${p}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">1x (0% IL)</text>
+            <text x="64" y="54" font-size="7.5" fill="${n}" direction="ltr" unicode-bidi="isolate" text-anchor="start">0.5x (-5.7%)</text>
+            <text x="242" y="54" font-size="7.5" fill="${n}" direction="ltr" unicode-bidi="isolate" text-anchor="start">2x (-5.7%)</text>
+            <text x="162" y="112" font-size="8" fill="${m}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">Price Ratio Change</text>`);
         case 'liq_heatmap':
-          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">LIQUIDATION HEATMAP</text>
+          return wrap(`<text x="12" y="16" font-size="9" font-weight="700" fill="${m}" text-anchor="start" direction="ltr" unicode-bidi="isolate">LIQUIDATION HEATMAP</text>
             <rect x="28" y="24" width="246" height="74" rx="8" fill="#18121f"/>
             <rect x="28" y="34" width="246" height="9" fill="#f59e0b" opacity="0.82"/>
             <rect x="28" y="48" width="246" height="6" fill="#be185d" opacity="0.55"/>
             <rect x="28" y="72" width="246" height="10" fill="#fbbf24" opacity="0.88"/>
             <rect x="28" y="85" width="246" height="7" fill="#7c3aed" opacity="0.55"/>
             <path d="M30,66 L76,58 L122,63 L168,54 L214,61 L262,48" fill="none" stroke="#fff" stroke-width="2"/>
-            <rect x="276" y="41" width="36" height="14" rx="4" fill="${p}"/><text x="294" y="51" font-size="7.5" font-weight="800" fill="#fff" text-anchor="middle">95.3k</text>
-            <text x="34" y="111" font-size="7.5" fill="${m}">Shorts Above</text><text x="268" y="111" font-size="7.5" fill="${m}" text-anchor="end">Longs Below</text>`);
+            <rect x="276" y="41" width="36" height="14" rx="4" fill="${p}"/><text x="294" y="51" font-size="7.5" font-weight="800" fill="#fff" text-anchor="middle" direction="ltr" unicode-bidi="isolate">95.3k</text>
+            <text x="34" y="111" font-size="7.5" fill="${m}" direction="ltr" unicode-bidi="isolate" text-anchor="start">Shorts Above</text><text x="268" y="111" font-size="7.5" fill="${m}" text-anchor="end" direction="ltr" unicode-bidi="isolate">Longs Below</text>`);
         case 'net_liquidity':
-          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">FED NET LIQUIDITY</text>
+          return wrap(`<text x="12" y="16" font-size="9" font-weight="700" fill="${m}" text-anchor="start" direction="ltr" unicode-bidi="isolate">FED NET LIQUIDITY</text>
             <rect x="28" y="34" width="66" height="44" rx="10" fill="${p}" opacity="0.16" stroke="${p}"/>
-            <text x="61" y="54" font-size="8.5" font-weight="800" fill="${p}" text-anchor="middle">Fed BS</text><text x="61" y="66" font-size="7.5" fill="${m}" text-anchor="middle">Assets</text>
-            <text x="106" y="60" font-size="13" font-weight="800" fill="${m}" text-anchor="middle">−</text>
+            <text x="61" y="54" font-size="8.5" font-weight="800" fill="${p}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">Fed BS</text><text x="61" y="66" font-size="7.5" fill="${m}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">Assets</text>
+            <text x="106" y="60" font-size="13" font-weight="800" fill="${m}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">−</text>
             <rect x="118" y="34" width="58" height="44" rx="10" fill="${n}" opacity="0.14" stroke="${n}"/>
-            <text x="147" y="59" font-size="8.5" font-weight="800" fill="${n}" text-anchor="middle">TGA</text>
-            <text x="188" y="60" font-size="13" font-weight="800" fill="${m}" text-anchor="middle">−</text>
+            <text x="147" y="59" font-size="8.5" font-weight="800" fill="${n}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">TGA</text>
+            <text x="188" y="60" font-size="13" font-weight="800" fill="${m}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">−</text>
             <rect x="200" y="34" width="58" height="44" rx="10" fill="${n}" opacity="0.14" stroke="${n}"/>
-            <text x="229" y="59" font-size="8.5" font-weight="800" fill="${n}" text-anchor="middle">RRP</text>
-            <text x="272" y="60" font-size="13" font-weight="800" fill="${t}" text-anchor="middle">=</text>
-            <text x="296" y="59" font-size="8.5" font-weight="900" fill="${p}" text-anchor="middle">LIQ</text>
-            <text x="160" y="102" font-size="8" fill="${m}" text-anchor="middle">Net Liquidity drives Risk Assets &amp; BTC</text>`);
+            <text x="229" y="59" font-size="8.5" font-weight="800" fill="${n}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">RRP</text>
+            <text x="272" y="60" font-size="13" font-weight="800" fill="${t}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">=</text>
+            <text x="296" y="59" font-size="8.5" font-weight="900" fill="${p}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">LIQ</text>
+            <text x="160" y="102" font-size="8" fill="${m}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">Net Liquidity drives Risk Assets &amp; BTC</text>`);
         case 'orderbook_depth':
-          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">ORDERBOOK DEPTH</text>
+          return wrap(`<text x="12" y="16" font-size="9" font-weight="700" fill="${m}" text-anchor="start" direction="ltr" unicode-bidi="isolate">ORDERBOOK DEPTH</text>
             <line x1="160" y1="24" x2="160" y2="96" stroke="${b}" stroke-width="1" stroke-dasharray="3 3"/>
             <path d="M26,96 L26,40 L60,40 L60,54 L94,54 L94,68 L128,68 L128,84 L154,84 L154,96 Z" fill="${p}" opacity="0.30" stroke="${p}" stroke-width="2"/>
             <path d="M166,96 L166,82 L196,82 L196,64 L228,64 L228,46 L264,46 L264,34 L294,34 L294,96 Z" fill="${n}" opacity="0.28" stroke="${n}" stroke-width="2"/>
-            <text x="84" y="110" font-size="8" font-weight="700" fill="${p}" text-anchor="middle">Bids (Buy Wall)</text>
-            <text x="236" y="110" font-size="8" font-weight="700" fill="${n}" text-anchor="middle">Asks (Sell Wall)</text>`);
+            <text x="84" y="110" font-size="8" font-weight="700" fill="${p}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">Bids (Buy Wall)</text>
+            <text x="236" y="110" font-size="8" font-weight="700" fill="${n}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">Asks (Sell Wall)</text>`);
         case 'rag_pipeline':
-          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">RAG PIPELINE</text>
-            <rect x="20" y="38" width="58" height="40" rx="9" fill="${p}" opacity="0.15" stroke="${p}"/><text x="49" y="61" font-size="8" font-weight="800" fill="${t}" text-anchor="middle">Query</text>
+          return wrap(`<text x="12" y="16" font-size="9" font-weight="700" fill="${m}" text-anchor="start" direction="ltr" unicode-bidi="isolate">RAG PIPELINE</text>
+            <rect x="20" y="38" width="58" height="40" rx="9" fill="${p}" opacity="0.15" stroke="${p}"/><text x="49" y="61" font-size="8" font-weight="800" fill="${t}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">Query</text>
             <path d="M80,58 L98,58" stroke="${m}" stroke-width="2"/><polygon points="98,54 106,58 98,62" fill="${m}"/>
-            <rect x="108" y="38" width="66" height="40" rx="9" fill="${p}" opacity="0.22" stroke="${p}"/><text x="141" y="55" font-size="8" font-weight="800" fill="${t}" text-anchor="middle">Vector</text><text x="141" y="66" font-size="7.5" fill="${m}" text-anchor="middle">Retrieve</text>
+            <rect x="108" y="38" width="66" height="40" rx="9" fill="${p}" opacity="0.22" stroke="${p}"/><text x="141" y="55" font-size="8" font-weight="800" fill="${t}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">Vector</text><text x="141" y="66" font-size="7.5" fill="${m}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">Retrieve</text>
             <path d="M176,58 L194,58" stroke="${m}" stroke-width="2"/><polygon points="194,54 202,58 194,62" fill="${m}"/>
-            <rect x="204" y="38" width="44" height="40" rx="9" fill="${n}" opacity="0.15" stroke="${n}"/><text x="226" y="61" font-size="8" font-weight="800" fill="${t}" text-anchor="middle">LLM</text>
+            <rect x="204" y="38" width="44" height="40" rx="9" fill="${n}" opacity="0.15" stroke="${n}"/><text x="226" y="61" font-size="8" font-weight="800" fill="${t}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">LLM</text>
             <path d="M250,58 L266,58" stroke="${m}" stroke-width="2"/><polygon points="266,54 274,58 266,62" fill="${m}"/>
-            <rect x="276" y="38" width="30" height="40" rx="9" fill="${p}" opacity="0.3" stroke="${p}"/><text x="291" y="61" font-size="8" font-weight="800" fill="${t}" text-anchor="middle">Out</text>
-            <text x="160" y="102" font-size="7.5" fill="${m}" text-anchor="middle">Grounded Answers from Verified Sources</text>`);
+            <rect x="276" y="38" width="30" height="40" rx="9" fill="${p}" opacity="0.3" stroke="${p}"/><text x="291" y="61" font-size="8" font-weight="800" fill="${t}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">Out</text>
+            <text x="160" y="102" font-size="7.5" fill="${m}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">Grounded Answers from Verified Sources</text>`);
         case 'rate_limit_cb':
-          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">RATE LIMIT &amp; CIRCUIT BREAKER</text>
-            <rect x="28" y="36" width="76" height="40" rx="10" fill="${p}" opacity="0.16" stroke="${p}"/><text x="66" y="59" font-size="8" font-weight="800" fill="${p}" text-anchor="middle">CLOSED</text>
+          return wrap(`<text x="12" y="16" font-size="9" font-weight="700" fill="${m}" text-anchor="start" direction="ltr" unicode-bidi="isolate">RATE LIMIT &amp; CIRCUIT BREAKER</text>
+            <rect x="28" y="36" width="76" height="40" rx="10" fill="${p}" opacity="0.16" stroke="${p}"/><text x="66" y="59" font-size="8" font-weight="800" fill="${p}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">CLOSED</text>
             <path d="M106,56 L124,56" stroke="${n}" stroke-width="2"/><polygon points="124,52 132,56 124,60" fill="${n}"/>
-            <rect x="134" y="36" width="66" height="40" rx="10" fill="${n}" opacity="0.18" stroke="${n}"/><text x="167" y="59" font-size="8" font-weight="800" fill="${n}" text-anchor="middle">OPEN</text>
+            <rect x="134" y="36" width="66" height="40" rx="10" fill="${n}" opacity="0.18" stroke="${n}"/><text x="167" y="59" font-size="8" font-weight="800" fill="${n}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">OPEN</text>
             <path d="M202,56 L220,56" stroke="${m}" stroke-width="2"/><polygon points="220,52 228,56 220,60" fill="${m}"/>
-            <rect x="230" y="36" width="68" height="40" rx="10" fill="${b}" stroke="${m}"/><text x="264" y="55" font-size="7.5" font-weight="800" fill="${t}" text-anchor="middle">HALF</text><text x="264" y="66" font-size="7.5" fill="${m}" text-anchor="middle">Probe</text>
-            <text x="160" y="100" font-size="8" fill="${m}" text-anchor="middle">429 Backoff → Cooldown → Recovery</text>`);
+            <rect x="230" y="36" width="68" height="40" rx="10" fill="${b}" stroke="${m}"/><text x="264" y="55" font-size="7.5" font-weight="800" fill="${t}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">HALF</text><text x="264" y="66" font-size="7.5" fill="${m}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">Probe</text>
+            <text x="160" y="100" font-size="8" fill="${m}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">429 Backoff → Cooldown → Recovery</text>`);
         case 'token_prob':
-          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">NEXT-TOKEN PROBABILITIES</text>
-            <text x="24" y="42" font-size="8.5" font-weight="700" fill="${t}">market</text><rect x="82" y="32" width="176" height="13" rx="4" fill="${p}"/><text x="266" y="42" font-size="8" font-weight="800" fill="${p}">62%</text>
-            <text x="24" y="62" font-size="8.5" font-weight="700" fill="${t}">price</text><rect x="82" y="52" width="84" height="13" rx="4" fill="${p}" opacity="0.58"/><text x="174" y="62" font-size="8" fill="${m}">24%</text>
-            <text x="24" y="82" font-size="8.5" font-weight="700" fill="${t}">trend</text><rect x="82" y="72" width="38" height="13" rx="4" fill="${p}" opacity="0.34"/><text x="128" y="82" font-size="8" fill="${m}">10%</text>
-            <text x="24" y="102" font-size="8.5" font-weight="700" fill="${t}">other</text><rect x="82" y="92" width="18" height="13" rx="4" fill="${n}" opacity="0.5"/><text x="108" y="102" font-size="8" fill="${m}">4%</text>`);
+          return wrap(`<text x="12" y="16" font-size="9" font-weight="700" fill="${m}" text-anchor="start" direction="ltr" unicode-bidi="isolate">NEXT-TOKEN PROBABILITIES</text>
+            <text x="24" y="42" font-size="8.5" font-weight="700" fill="${t}" direction="ltr" unicode-bidi="isolate" text-anchor="start">market</text><rect x="82" y="32" width="176" height="13" rx="4" fill="${p}"/><text x="266" y="42" font-size="8" font-weight="800" fill="${p}" direction="ltr" unicode-bidi="isolate" text-anchor="start">62%</text>
+            <text x="24" y="62" font-size="8.5" font-weight="700" fill="${t}" direction="ltr" unicode-bidi="isolate" text-anchor="start">price</text><rect x="82" y="52" width="84" height="13" rx="4" fill="${p}" opacity="0.58"/><text x="174" y="62" font-size="8" fill="${m}" direction="ltr" unicode-bidi="isolate" text-anchor="start">24%</text>
+            <text x="24" y="82" font-size="8.5" font-weight="700" fill="${t}" direction="ltr" unicode-bidi="isolate" text-anchor="start">trend</text><rect x="82" y="72" width="38" height="13" rx="4" fill="${p}" opacity="0.34"/><text x="128" y="82" font-size="8" fill="${m}" direction="ltr" unicode-bidi="isolate" text-anchor="start">10%</text>
+            <text x="24" y="102" font-size="8.5" font-weight="700" fill="${t}" direction="ltr" unicode-bidi="isolate" text-anchor="start">other</text><rect x="82" y="92" width="18" height="13" rx="4" fill="${n}" opacity="0.5"/><text x="108" y="102" font-size="8" fill="${m}" direction="ltr" unicode-bidi="isolate" text-anchor="start">4%</text>`);
         case 'volatility_skew':
-          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">OPTIONS VOLATILITY SKEW</text>
-            <line x1="28" y1="96" x2="296" y2="96" stroke="${b}" stroke-width="1"/>
-            <line x1="162" y1="26" x2="162" y2="96" stroke="${b}" stroke-width="1" stroke-dasharray="3 3"/>
-            <path d="M36,34 Q102,88 162,84 T288,52" fill="none" stroke="${n}" stroke-width="2.5"/>
-            <circle cx="162" cy="84" r="4" fill="${p}"/>
-            <text x="64" y="34" font-size="8" font-weight="700" fill="${n}">Puts (Fear)</text>
-            <text x="162" y="110" font-size="8" font-weight="700" fill="${p}" text-anchor="middle">ATM Strike</text>
-            <text x="284" y="44" font-size="8" fill="${m}" text-anchor="end">Calls</text>`);
+          return wrap(`<text x="12" y="16" font-size="9" font-weight="700" fill="${m}" text-anchor="start" direction="ltr" unicode-bidi="isolate">OPTIONS VOLATILITY SKEW</text>
+            <line x1="24" y1="96" x2="306" y2="96" stroke="${b}" stroke-width="1"/>
+            <line x1="165" y1="30" x2="165" y2="96" stroke="${b}" stroke-width="1" stroke-dasharray="3 3"/>
+            <path d="M38,44 Q104,90 165,84 T292,54" fill="none" stroke="${n}" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="165" cy="84" r="4" fill="${p}"/>
+            <text x="38" y="34" font-size="8" font-weight="700" fill="${n}" text-anchor="start" direction="ltr" unicode-bidi="isolate">Puts (Fear)</text>
+            <text x="165" y="111" font-size="8" font-weight="700" fill="${p}" text-anchor="middle" direction="ltr" unicode-bidi="isolate">ATM Strike</text>
+            <text x="292" y="45" font-size="8" fill="${m}" text-anchor="end" direction="ltr" unicode-bidi="isolate">Calls</text>`);
         case 'yield_curve':
         default:
-          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">YIELD CURVE (NORMAL vs INVERTED)</text>
+          return wrap(`<text x="12" y="16" font-size="9" font-weight="700" fill="${m}" text-anchor="start" direction="ltr" unicode-bidi="isolate">YIELD CURVE (NORMAL vs INVERTED)</text>
             <line x1="30" y1="96" x2="296" y2="96" stroke="${b}" stroke-width="1"/>
             <path d="M34,82 Q128,48 290,34" fill="none" stroke="${p}" stroke-width="2.5"/>
             <path d="M34,38 Q128,62 290,72" fill="none" stroke="${n}" stroke-width="2.4" stroke-dasharray="5 3"/>
-            <text x="290" y="28" font-size="8" font-weight="700" fill="${p}" text-anchor="end">Normal</text>
-            <text x="290" y="84" font-size="8" font-weight="700" fill="${n}" text-anchor="end">Inverted (2Y &gt; 10Y)</text>
-            <text x="42" y="110" font-size="7.5" fill="${m}">3M</text><text x="112" y="110" font-size="7.5" fill="${m}">2Y</text><text x="196" y="110" font-size="7.5" fill="${m}">10Y</text><text x="280" y="110" font-size="7.5" fill="${m}">30Y</text>`);
+            <text x="290" y="28" font-size="8" font-weight="700" fill="${p}" text-anchor="end" direction="ltr" unicode-bidi="isolate">Normal</text>
+            <text x="290" y="84" font-size="8" font-weight="700" fill="${n}" text-anchor="end" direction="ltr" unicode-bidi="isolate">Inverted (2Y &gt; 10Y)</text>
+            <text x="42" y="110" font-size="7.5" fill="${m}" direction="ltr" unicode-bidi="isolate" text-anchor="start">3M</text><text x="112" y="110" font-size="7.5" fill="${m}" direction="ltr" unicode-bidi="isolate" text-anchor="start">2Y</text><text x="196" y="110" font-size="7.5" fill="${m}" direction="ltr" unicode-bidi="isolate" text-anchor="start">10Y</text><text x="280" y="110" font-size="7.5" fill="${m}" direction="ltr" unicode-bidi="isolate" text-anchor="start">30Y</text>`);
       }
     }
 
@@ -36883,22 +37169,22 @@ ${JSON.stringify(compactPayload)}`;
     ];
     const LM_POINTER_MODES = ['Pan', 'Measure'];
     const LM_LENSES = ['Heat', 'Bands', 'Blocks', 'Walls', 'Levels'];
-    const LM_PRICE_MODES = ['Candles', 'Line', 'Hidden'];
+    const LM_PRICE_MODES = ['Line', 'Candles', 'Hidden'];
     const LM_PALETTES = {
+      'Magma': {
+        swatch: 'linear-gradient(90deg,#FEF3C7,#FDBA74,#E5736E,#7E2E68,#1E1038)',
+        stops: [[254,243,199],[253,186,116],[229,115,110],[126,46,104],[30,16,56]],
+        bgLight: '#FFFFFF', bgDark: '#0F1219', isDefault: true
+      },
       'Viridis': {
         swatch: 'linear-gradient(90deg,#440154,#3b528b,#21918c,#5ec962,#fde725)',
         stops: [[68,1,84],[59,82,139],[33,145,140],[94,201,98],[253,231,37]],
-        bgLight: '#F8FAFC', bgDark: '#0D101B', isDefault: true
+        bgLight: '#FFFFFF', bgDark: '#0D101B'
       },
       'Deep Blue': {
         swatch: 'linear-gradient(90deg,#0f172a,#1e3a8a,#2563eb,#38bdf8,#e0f2fe)',
         stops: [[15,23,42],[30,58,138],[37,99,235],[56,189,248],[224,242,254]],
-        bgLight: '#F8FAFC', bgDark: '#090D16'
-      },
-      'Magma': {
-        swatch: 'linear-gradient(90deg,#FEF0C7,#F3B282,#E36B5B,#9B3261,#2C0E3E)',
-        stops: [[254,240,199],[243,178,130],[227,107,91],[155,50,97],[44,14,62]],
-        bgLight: '#FFFFFF', bgDark: '#110D18'
+        bgLight: '#FFFFFF', bgDark: '#090D16'
       },
       'Ocean': {
         swatch: 'linear-gradient(90deg,#0c2233,#0e7490,#14b8a6,#5eead4,#ecfeff)',
@@ -36937,10 +37223,11 @@ ${JSON.stringify(compactPayload)}`;
       symbols: LM_FALLBACK_SYMS.slice(),
       symbolsLoaded: false,
       threshold: 0,
+      thresholdMax: 100,
       pointerMode: 'Pan',
       lens: 'Heat',
-      palette: 'Viridis',
-      priceMode: 'Candles',
+      palette: 'Magma',
+      priceMode: 'Line',
       keyLevels: true,
       liqMap: true,
       longShortColors: false,
@@ -37181,6 +37468,7 @@ ${JSON.stringify(compactPayload)}`;
         cg.querySelectorAll('[data-lm-pal]').forEach(b => b.addEventListener('click', () => {
           lmState.palette = b.getAttribute('data-lm-pal');
           buildLmSettingsUi();
+          renderLmHistogramSlider();
           drawLiqMap();
         }));
       }
@@ -37212,15 +37500,45 @@ ${JSON.stringify(compactPayload)}`;
       return n.toFixed(0);
     }
 
-    function renderLmKeyLevelsStrip() {
-      const strip = document.getElementById('v94LmKeyLevelsStrip');
-      const listEl = document.getElementById('v94LmKeyLevelsList');
-      if (!strip || !listEl) return;
+    function renderLmHistogramSlider() {
+      const barsEl = document.getElementById('v96LmHistBars');
+      const railEl = document.getElementById('v96LmHistActiveRail');
+      const minLbl = document.getElementById('v86LmThresholdVal');
+      const maxLbl = document.getElementById('v96LmThresholdMaxVal');
       const d = lmState.data;
-      if (!d) {
-        listEl.innerHTML = '<div class="text-[10.5px] opacity-60 py-1">Waiting for live liquidation levels...</div>';
-        return;
+      const levels = (d && Array.isArray(d.levels)) ? d.levels : [];
+      let maxUsd = 0;
+      for (let i = 0; i < levels.length; i++) {
+        const u = Number(levels[i].totalUsd) || 0;
+        if (u > maxUsd) maxUsd = u;
       }
+      const minPct = Math.max(0, Math.min(100, Number(lmState.threshold) || 0));
+      const maxPct = Math.max(minPct, Math.min(100, Number(lmState.thresholdMax ?? 100)));
+      const minUsd = (maxUsd * minPct) / 100;
+      const maxSelUsd = (maxUsd * maxPct) / 100;
+      if (minLbl) minLbl.textContent = `≥ ${minPct}% · ${fmtUsdShortNoSign(minUsd)}`;
+      if (maxLbl) maxLbl.textContent = `≤ ${maxPct}% · ${fmtUsdShortNoSign(maxSelUsd)}`;
+      if (railEl) {
+        railEl.style.left = minPct + '%';
+        railEl.style.right = (100 - maxPct) + '%';
+      }
+      if (barsEl) {
+        const pal = LM_PALETTES[lmState.palette] || LM_PALETTES['Magma'];
+        const barCount = 24;
+        const out = [];
+        for (let i = 0; i < barCount; i++) {
+          const pct = (i / (barCount - 1)) * 100;
+          const hPct = Math.round(16 + Math.pow(i / (barCount - 1), 1.35) * 84);
+          const rgb = lerpColor(pal.stops, i / (barCount - 1));
+          const dimmed = pct < minPct || pct > maxPct;
+          out.push(`<span class="v96-hist-bar ${dimmed ? 'is-dimmed' : ''}" style="height:${hPct}%;background:rgb(${rgb[0]},${rgb[1]},${rgb[2]});"></span>`);
+        }
+        barsEl.innerHTML = out.join('');
+      }
+    }
+
+    function getNormalizedLmLevels(d) {
+      if (!d) return [];
       const curPrice = Number(d.currentPrice) || 0;
       let rows = [];
       if (Array.isArray(d.levels) && d.levels.length > 0) {
@@ -37248,25 +37566,54 @@ ${JSON.stringify(compactPayload)}`;
         });
         rows = Array.from(agg.values());
       }
-      rows.sort((a, b) => b.usd - a.usd);
-      const top = rows.slice(0, 8);
-      if (top.length === 0) {
+      return rows;
+    }
+
+    function renderLmKeyLevelsStrip() {
+      const strip = document.getElementById('v94LmKeyLevelsStrip');
+      const listEl = document.getElementById('v94LmKeyLevelsList');
+      if (!strip || !listEl) return;
+      const d = lmState.data;
+      if (!d) {
+        listEl.innerHTML = '<div class="text-[10.5px] opacity-60 py-1">Waiting for live liquidation levels...</div>';
+        return;
+      }
+      const curPrice = Number(d.currentPrice) || 0;
+      const rows = getNormalizedLmLevels(d);
+      if (!rows.length) {
         listEl.innerHTML = '<div class="text-[10.5px] opacity-60 py-1">No active key levels in current feed.</div>';
         return;
       }
-      const maxUsd = Math.max(1, top[0].usd);
-      listEl.innerHTML = top.map(r => {
-        const widthPct = Math.max(6, Math.round((r.usd / maxUsd) * 100));
+      const aboveShorts = rows
+        .filter(r => r.side === 'short' || (curPrice > 0 && r.price > curPrice))
+        .sort((a, b) => b.usd - a.usd)
+        .slice(0, 4);
+      const belowLongs = rows
+        .filter(r => r.side === 'long' && (!curPrice || r.price <= curPrice))
+        .sort((a, b) => b.usd - a.usd)
+        .slice(0, 4);
+      const maxUsd = Math.max(1, ...aboveShorts.map(r => r.usd), ...belowLongs.map(r => r.usd));
+
+      const fmtRow = (r, sideCls) => {
+        const widthPct = Math.max(4, Math.min(100, (r.usd / maxUsd) * 100));
         const deltaPct = curPrice > 0 ? ((r.price - curPrice) / curPrice) * 100 : 0;
         const pctStr = (deltaPct >= 0 ? '+' : '') + deltaPct.toFixed(2) + '%';
         const isSel = lmState.selectedLevelPrice !== null && Math.abs(lmState.selectedLevelPrice - r.price) < Math.max(0.01, curPrice * 0.0005);
         const priceTxt = r.price >= 100 ? Math.round(r.price).toLocaleString('en-US') : r.price.toFixed(r.price >= 1 ? 2 : 4);
+        const usdTxt = r.usd >= 1e6 ? (r.usd / 1e6).toFixed(1) + 'M' : fmtUsdShortNoSign(r.usd);
         return `<button type="button" class="v94-kl-row ${isSel ? 'is-selected' : ''}" data-kl-price="${r.price}">
           <span class="v94-kl-price">${priceTxt}</span>
-          <span class="v94-kl-track"><span class="v94-kl-bar ${r.side === 'short' ? 'is-short' : 'is-long'}" style="width:${widthPct}%"></span></span>
-          <span class="v94-kl-meta"><span class="v94-kl-usd">${fmtUsdShortNoSign(r.usd)}</span><span class="v94-kl-pct ${deltaPct >= 0 ? 'is-pos' : 'is-neg'}">${pctStr}</span></span>
+          <span class="v94-kl-track"><span class="v94-kl-bar ${sideCls}" style="display:block;height:100%;width:${widthPct.toFixed(1)}%;"></span></span>
+          <span class="v94-kl-meta"><span class="v94-kl-usd">${usdTxt}</span><span class="v94-kl-pct ${deltaPct >= 0 ? 'is-pos' : 'is-neg'}">${pctStr}</span></span>
         </button>`;
-      }).join('');
+      };
+
+      const parts = [];
+      parts.push('<div class="v96-kl-group-hdr"><span class="v96-kl-dot is-short"></span><span>Above · short liquidations</span></div>');
+      aboveShorts.forEach(r => parts.push(fmtRow(r, 'is-short')));
+      parts.push('<div class="v96-kl-group-hdr" style="margin-top:6px;"><span class="v96-kl-dot is-long"></span><span>Below · long liquidations</span></div>');
+      belowLongs.forEach(r => parts.push(fmtRow(r, 'is-long')));
+      listEl.innerHTML = parts.join('');
       listEl.querySelectorAll('[data-kl-price]').forEach(btn => {
         btn.addEventListener('click', () => {
           const p = Number(btn.getAttribute('data-kl-price'));
@@ -37275,6 +37622,68 @@ ${JSON.stringify(compactPayload)}`;
           drawLiqMap();
         });
       });
+    }
+
+    function renderLmMarketOverview() {
+      const box = document.getElementById('v96LmMarketOverview');
+      if (!box) return;
+      const d = lmState.data;
+      if (!d) {
+        box.innerHTML = '';
+        return;
+      }
+      const s = d.summary || {};
+      const real = s.realLiquidations24h || (d.realLiquidations && d.realLiquidations.last24hTotals) || {};
+      const rows = getNormalizedLmLevels(d);
+      const curPrice = Number(d.currentPrice) || 0;
+      let longOpen = 0, shortOpen = 0, largest = 0;
+      rows.forEach(r => {
+        if (r.usd > largest) largest = r.usd;
+        if (r.side === 'short' || (curPrice > 0 && r.price > curPrice)) shortOpen += r.usd;
+        else longOpen += r.usd;
+      });
+      const totalOpen = longOpen + shortOpen;
+      const longPct = totalOpen > 0 ? Math.round((longOpen / totalOpen) * 100) : 50;
+      const shortPct = totalOpen > 0 ? (100 - longPct) : 50;
+      const liq24Long = Number(real.longUsd || s.totalLongUsd || 0);
+      const liq24Short = Number(real.shortUsd || s.totalShortUsd || 0);
+      const liq24Total = liq24Long + liq24Short;
+
+      let priceStepTxt = '--';
+      const bands = (d.heatmap && Array.isArray(d.heatmap.bandPrices)) ? d.heatmap.bandPrices.map(Number).filter(Number.isFinite).sort((a, b) => a - b) : [];
+      if (bands.length >= 2) {
+        const diff = bands[1] - bands[0];
+        if (diff > 0) priceStepTxt = '$' + (diff >= 10 ? Math.round(diff).toLocaleString('en-US') : diff.toFixed(2));
+      }
+      const cols = (d.heatmap && Array.isArray(d.heatmap.xLabels)) ? d.heatmap.xLabels.length : 0;
+      const stepPeriodTxt = cols > 0 ? `${priceStepTxt} / ${cols} bins (24h)` : `${priceStepTxt} / 24h`;
+
+      box.innerHTML = `
+        <div>
+          <div class="v96-mo-title">Market overview</div>
+          <div class="v96-mo-sub" style="margin-top:2px;">Open liquidation levels (total)</div>
+          <div class="v96-mo-big" style="margin-top:4px;">${fmtUsdShortNoSign(totalOpen)}</div>
+        </div>
+        <div class="v96-mo-split-bar" role="img" aria-label="Long vs Short liquidation ratio">
+          <span class="v96-mo-seg-long" style="width:${longPct}%;"></span>
+          <span class="v96-mo-seg-short" style="width:${shortPct}%;"></span>
+        </div>
+        <div class="v96-mo-legend">
+          <div class="v96-mo-leg-item">
+            <span class="v96-mo-leg-label"><span class="v96-kl-dot is-long"></span>Longs (below price)</span>
+            <span class="v96-mo-leg-val">${fmtUsdShortNoSign(longOpen)} · ${longPct}%</span>
+          </div>
+          <div class="v96-mo-leg-item" style="text-align:right;align-items:flex-end;">
+            <span class="v96-mo-leg-label"><span class="v96-kl-dot is-short"></span>Shorts (above price)</span>
+            <span class="v96-mo-leg-val">${fmtUsdShortNoSign(shortOpen)} · ${shortPct}%</span>
+          </div>
+        </div>
+        <div class="v96-mo-rows">
+          <div class="v96-mo-kv"><span class="v96-mo-kv-k">Liquidated in 24h</span><span class="v96-mo-kv-v">${fmtUsdCompact(liq24Total)}</span></div>
+          <div class="v96-mo-kv"><span class="v96-mo-kv-k">of which longs / shorts</span><span class="v96-mo-kv-v">${fmtUsdShortNoSign(liq24Long)} / ${fmtUsdShortNoSign(liq24Short)}</span></div>
+          <div class="v96-mo-kv"><span class="v96-mo-kv-k">Largest single level</span><span class="v96-mo-kv-v">${fmtUsdShortNoSign(largest)}</span></div>
+          <div class="v96-mo-kv"><span class="v96-mo-kv-k">Price step / column period</span><span class="v96-mo-kv-v">${stepPeriodTxt}</span></div>
+        </div>`;
     }
 
     function renderLmSummary() {
@@ -37310,7 +37719,9 @@ ${JSON.stringify(compactPayload)}`;
           <div class="v86-kpi-lbl">لیکویید شورت ۲۴h</div>
           <div class="v86-kpi-val is-pos" dir="ltr">${fmtUsdCompact(real.shortUsd || s.totalShortUsd || 0)}</div>
         </div>`;
+      renderLmHistogramSlider();
       renderLmKeyLevelsStrip();
+      renderLmMarketOverview();
     }
 
     function drawLiqMap() {
@@ -37404,11 +37815,8 @@ ${JSON.stringify(compactPayload)}`;
       ctx.rect(padL, padT, plotW, plotH);
       ctx.clip();
 
-      // Continuous palette base fill inside plot area (eliminates white picket-fence background slits!)
-      const baseStop = (pal.stops && pal.stops[0]) ? pal.stops[0] : [13, 16, 27];
-      ctx.fillStyle = isLight()
-        ? `rgba(${baseStop[0]},${baseStop[1]},${baseStop[2]},0.16)`
-        : `rgb(${baseStop[0]},${baseStop[1]},${baseStop[2]})`;
+      // Pure crisp WHITE plot background in Light Mode (CoinGlass parity — NO dark purple wall!)
+      ctx.fillStyle = isLight() ? '#FFFFFF' : (pal.bgDark || '#0F1219');
       ctx.fillRect(padL, padT, plotW, plotH);
 
       // Subtle hairline gridlines (CoinGlass polish)
@@ -37470,7 +37878,8 @@ ${JSON.stringify(compactPayload)}`;
           const cw = plotW / cols;
           const stepPx = bandStep > 0 ? Math.abs(yOf(curPrice) - yOf(curPrice + bandStep)) : (plotH / Math.max(12, bands.length || 18));
           const ch = Math.max(4, Math.min(34, stepPx));
-          const minCut = thr > 0 ? thr : 0.02;
+          const minCut = thr > 0 ? thr : 0.03;
+          const maxCut = (Number(lmState.thresholdMax ?? 100)) / 100;
 
           // Compute active column span to eliminate leading empty gaps when cells start after col 0
           let minCellX = Infinity, maxCellX = -Infinity;
@@ -37490,22 +37899,22 @@ ${JSON.stringify(compactPayload)}`;
             const gap = isHeat ? 0 : 0.75;
             parsedCells.forEach(cell => {
               const inten = Math.max(0, Math.min(1, cell.absV / normDiv));
-              if (inten < minCut || cell.bp + bandStep * 0.5 < minP || cell.bp - bandStep * 0.5 > maxP) return;
+              if (inten < minCut || inten > maxCut || cell.bp + bandStep * 0.5 < minP || cell.bp - bandStep * 0.5 > maxP) return;
               const yTop = yOf(cell.bp) - ch / 2;
               const drawY = Math.max(padT, yTop);
               const drawH = Math.min(padT + plotH, yTop + ch) - drawY;
               if (drawH <= 0.5) return;
               const _ap = (typeof _lmAnimProgress === 'number') ? _lmAnimProgress : 1;
               if ((cell.xi - cellColStart) / Math.max(1, activeCols - 1) > Math.min(1, _ap * 1.15)) return;
-              // Continuous glowing alpha floor in Heat mode so no stark white gaps appear
-              const alpha = isHeat
-                ? Math.min(0.98, (0.58 + inten * 0.40) * Math.min(1, _ap * 1.25))
-                : Math.min(0.96, (0.42 + inten * 0.54) * Math.min(1, _ap * 1.25));
+              // Clean horizontal ribbon opacity: light bins stay airy on white, high bins glow deep
+              const alpha = isLight()
+                ? Math.min(0.96, (0.28 + Math.pow(inten, 0.8) * 0.68) * Math.min(1, _ap * 1.25))
+                : Math.min(0.96, (0.36 + Math.pow(inten, 0.8) * 0.60) * Math.min(1, _ap * 1.25));
               ctx.fillStyle = getLmColor(inten, cell.side, alpha);
               const snappedX = Math.floor(padL + (cell.xi - cellColStart) * cwTrim + xPan);
               const snappedY = Math.floor(drawY);
               const drawW = Math.ceil(cwTrim - gap + overlap);
-              const drawHFill = Math.ceil(drawH - gap * 0.5 + overlap);
+              const drawHFill = Math.ceil(drawH - gap * 0.5 + (isHeat ? 0.5 : 0));
               if (snappedX + drawW >= padL && snappedX <= padL + plotW) {
                 ctx.fillRect(snappedX, snappedY, Math.max(2, drawW), Math.max(2, drawHFill));
               }
@@ -37634,8 +38043,8 @@ ${JSON.stringify(compactPayload)}`;
           });
         } else {
           ctx.save();
-          ctx.strokeStyle = isLight() ? '#0F172A' : '#FFFFFF';
-          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = isLight() ? '#111827' : '#F3F4F6';
+          ctx.lineWidth = 1.25;
           ctx.lineJoin = 'round';
           ctx.lineCap = 'round';
           ctx.beginPath();
@@ -37655,14 +38064,16 @@ ${JSON.stringify(compactPayload)}`;
 
       ctx.restore(); // end plot clip
 
-      // Right Y-Axis price ticks
+      // Right Y-Axis price ticks (suppress any tick within 14px of current-price pill to avoid overlap)
+      const curPillY = curPrice > 0 ? Math.max(padT + 8, Math.min(padT + plotH - 8, yOf(curPrice))) : -999;
       ctx.font = '600 10px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillStyle = isLight() ? '#475569' : '#94A3B8';
+      ctx.fillStyle = isLight() ? '#64748B' : '#94A3B8';
       for (let i = 0; i <= 5; i++) {
         const val = maxP - (rangeP * i) / 5;
         const y = padT + (plotH * i) / 5;
+        if (Math.abs(y - curPillY) < 14) continue;
         ctx.fillText(fmtAxisPrice(val), padL + plotW + 6, y);
       }
 
@@ -37691,12 +38102,12 @@ ${JSON.stringify(compactPayload)}`;
       if (curPrice > 0) {
         const cy = Math.max(padT + 8, Math.min(padT + plotH - 8, yOf(curPrice)));
         ctx.save();
-        ctx.setLineDash([5, 4]);
-        ctx.strokeStyle = isLight() ? 'rgba(15,23,42,0.52)' : 'rgba(255,255,255,0.52)';
-        ctx.lineWidth = 1.2;
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = isLight() ? '#94A3B8' : 'rgba(255,255,255,0.42)';
+        ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(padL, cy); ctx.lineTo(padL + plotW, cy); ctx.stroke();
         ctx.restore();
-        ctx.fillStyle = isLight() ? '#0E9266' : '#4BB892';
+        ctx.fillStyle = isLight() ? '#111827' : '#1E293B';
         const bw = 60, bh = 19, bx = padL + plotW + 3, by = cy - bh / 2;
         ctx.beginPath();
         ctx.roundRect ? ctx.roundRect(bx, by, bw, bh, 5) : ctx.rect(bx, by, bw, bh);
@@ -37742,6 +38153,15 @@ ${JSON.stringify(compactPayload)}`;
         ctx.textBaseline = 'middle';
         ctx.fillText(label, tx + 8, ty + 11);
       }
+
+      // Subtle CoinGlass-style corner watermark
+      ctx.save();
+      ctx.font = '700 10px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'bottom';
+      ctx.fillStyle = isLight() ? 'rgba(15,23,42,0.22)' : 'rgba(255,255,255,0.22)';
+      ctx.fillText('myFeed', padL + plotW - 6, padT + plotH - 5);
+      ctx.restore();
 
       // Highlight selected Key-Levels row on canvas
       if (lmState.selectedLevelPrice !== null && Number.isFinite(lmState.selectedLevelPrice)) {
@@ -37995,10 +38415,19 @@ ${JSON.stringify(compactPayload)}`;
       closeV86Modal('v86LiqMapModal');
     });
     const lmThr = document.getElementById('v86LmThreshold');
-    const lmThrVal = document.getElementById('v86LmThresholdVal');
+    const lmThrMax = document.getElementById('v96LmThresholdMax');
     if (lmThr) lmThr.addEventListener('input', () => {
-      lmState.threshold = Number(lmThr.value) || 0;
-      if (lmThrVal) lmThrVal.textContent = `≥ ${lmState.threshold}%`;
+      const v = Number(lmThr.value) || 0;
+      lmState.threshold = Math.min(v, Number(lmState.thresholdMax ?? 100));
+      lmThr.value = String(lmState.threshold);
+      renderLmHistogramSlider();
+      drawLiqMap();
+    });
+    if (lmThrMax) lmThrMax.addEventListener('input', () => {
+      const v = Number(lmThrMax.value);
+      lmState.thresholdMax = Math.max(Number.isFinite(v) ? v : 100, Number(lmState.threshold) || 0);
+      lmThrMax.value = String(lmState.thresholdMax);
+      renderLmHistogramSlider();
       drawLiqMap();
     });
     document.querySelectorAll('[data-lm-check-row]').forEach(row => {
@@ -38135,11 +38564,13 @@ ${JSON.stringify(compactPayload)}`;
         } else if (lmState.isDragging && lmState.pointerMode === 'Pan') {
           lmState.hoverX = null;
           lmState.hoverY = null;
-          lmState.panX = Math.max(-240, Math.min(240, lmState.dragStartPanX + (pt.x - lmState.dragStartX)));
-          // Keep Y-axis locked during horizontal pan; only shift Y on deliberate vertical drag (>18px)
+          const maxPanX = 0; // Data spans 100% of plot width — clamp strictly to 0 so no empty left/right wall ever opens!
+          lmState.panX = Math.max(-maxPanX, Math.min(maxPanX, lmState.dragStartPanX + (pt.x - lmState.dragStartX)));
+          // Keep Y-axis strictly locked inside safe envelope (max ±10% of plot height)
           const dy = pt.y - lmState.dragStartY;
           if (Math.abs(dy) > 18) {
-            lmState.panY = Math.max(-220, Math.min(220, lmState.dragStartPanY + dy));
+            const maxPanY = 24;
+            lmState.panY = Math.max(-maxPanY, Math.min(maxPanY, lmState.dragStartPanY + dy * 0.25));
           }
           syncLmPointerUi();
         } else {
