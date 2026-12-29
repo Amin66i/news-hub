@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- index_v81_final.html — myFeed Frontend v81 (Token Terminal Real Logo + Chain Badge + 2×2 Glass KPI Grid + Top-5 Ex-Burn + Clean Holders w/o External NearBlocks Button + Whale Alert 48h Sentiment Glass Banner + Smart Badges + Upgraded Watchlist-Level #whDetailSheet w/ Live Price/Sparkline & 1-Tap Watchlist Add + All v80 Invariants Intact)
+<!-- index_v82_final.html — myFeed Frontend v82 (BigInt-Safe Holder Decimals Fallback + Auto-Refresh Poisoned Cache + Guaranteed 2×2 KPI Grid & Buy/Sell Bar + RTL Accordion Header Alignment + Always-Visible 1D/7D/30D Flow Chips + Clean Non-Truncated DEX/Burn Holder Pills + Fixed #whDetailSheet Cross-IIFE whaleItems Access & Filtered Index + All v81 Invariants Intact)
+     Prev: index_v81_final.html — myFeed Frontend v81 (Token Terminal Real Logo + Chain Badge + 2×2 Glass KPI Grid + Top-5 Ex-Burn + Clean Holders w/o External NearBlocks Button + Whale Alert 48h Sentiment Glass Banner + Smart Badges + Upgraded Watchlist-Level #whDetailSheet w/ Live Price/Sparkline & 1-Tap Watchlist Add + All v80 Invariants Intact)
      Prev: index_v78_final.html — myFeed Frontend v78 (Token Terminal Auto-Lookup & Auto-Fill + Crisp 220ms GPU 5-Tab Enter Transition + GPU-Only Lag-Free Mobile Bottom-Nav Morph w/ Intentional 36px Scroll-Up Expand + All v77 Invariants Intact)
      Prev: index_v77_final.html — myFeed Frontend v77 (Explosive Low-Cap Gems Radar: Compact 2-Line Frosted Rows w/ 34px Logos + 3 Presets [برترین‌ها / ورود پول / کم‌کپ داغ] + Symmetrical 2×2 Padded #scrDetailSheet + GMGN Ready Hook + Zero Chain Dropdown Clutter + All v76 Invariants Intact)
      Prev: index_v76_final.html — myFeed Frontend v76 (Fixed /api/whales Worker Base URL + Persistent GPU Sliding Pill Across All 4 Tabs + Ultra-Minimal 3-Preset In-App Screener w/ Real Signal Badges & Bottom Sheet + Watchlist Add + Dead Code Cleanup + All v75 Invariants Intact)
@@ -9120,7 +9121,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      text-align: left;
+      direction: rtl;
+      text-align: right;
       background: transparent;
       border: 0;
       padding: 0;
@@ -9163,11 +9165,15 @@
     html[data-theme="dark"] .mf-tt-sig-badge.is-neu { color: #cbd5e1; }
     .mf-tt-tag-pill {
       display: inline-flex;
-      padding: 1px 5px;
+      align-items: center;
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 1px 6px;
       border-radius: 999px;
       font-size: 8.5px;
       font-weight: 800;
-      margin-left: 4px;
+      line-height: 1.35;
+      margin-left: 0;
     }
     .mf-tt-tag-pill.is-burn { background: rgba(245,158,11,0.15); color: #b45309; }
     .mf-tt-tag-pill.is-dex { background: rgba(59,130,246,0.14); color: #1d4ed8; }
@@ -9299,7 +9305,7 @@
     }
 
     /* v81: Token Terminal Logo+Chain Badge, 2×2 KPI Grid, Holder Pill Spacing */
-    .mf-tt-logo-wrap { position: relative; width: 32px; height: 32px; shrink: 0; flex-shrink: 0; }
+    .mf-tt-logo-wrap { position: relative; width: 32px; height: 32px; flex-shrink: 0; }
     .mf-tt-logo-img { width: 32px; height: 32px; border-radius: 999px; object-fit: cover; background: rgba(148,163,184,0.16); border: 1px solid rgba(148,163,184,0.22); }
     .mf-tt-logo-fb { width: 32px; height: 32px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; background: rgba(14,165,233,0.14); color: #0284c7; border: 1px solid rgba(14,165,233,0.24); }
     .mf-tt-chain-mini { position: absolute; right: -3px; bottom: -3px; width: 14px; height: 14px; border-radius: 999px; object-fit: cover; background: #0f172a; border: 1.5px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.22); }
@@ -9309,7 +9315,7 @@
     html[data-theme="dark"] .mf-tt-kpi-cell { background: rgba(255,255,255,0.045); border-color: rgba(255,255,255,0.08); }
     .mf-tt-pct-pill { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px; font-size: 9px; font-weight: 800; background: rgba(100,116,139,0.14); color: #475569; margin-right: 6px; }
     html[data-theme="dark"] .mf-tt-pct-pill { background: rgba(148,163,184,0.18); color: #cbd5e1; }
-    .mf-tt-acc-head { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 8px; cursor: pointer; }
+    .mf-tt-acc-head { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 8px; direction: rtl; text-align: right; cursor: pointer; }
     .mf-tt-chevron { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; flex-shrink: 0; }
 
     /* v81: Whale Alert 48h Sentiment Glass Banner & Smart Badges */
@@ -13221,14 +13227,64 @@ function normalizePersianGlossaryTerms(rawText) {
           .slice(0, 20);
       }
 
+      function ttFmtCompactSafe(num) {
+        const n = Number(num);
+        if (!Number.isFinite(n) || n === 0) return n === 0 ? '0' : '—';
+        const sign = n < 0 ? '-' : '';
+        const abs = Math.abs(n);
+        if (abs >= 1e15) return `${sign}${(abs / 1e15).toFixed(2).replace(/\.?0+$/, '')}Q`;
+        if (abs >= 1e12) return `${sign}${(abs / 1e12).toFixed(2).replace(/\.?0+$/, '')}T`;
+        if (abs >= 1e9) return `${sign}${(abs / 1e9).toFixed(2).replace(/\.?0+$/, '')}B`;
+        if (abs >= 1e6) return `${sign}${(abs / 1e6).toFixed(2).replace(/\.?0+$/, '')}M`;
+        if (abs >= 1e3) return `${sign}${(abs / 1e3).toFixed(2).replace(/\.?0+$/, '')}K`;
+        if (abs >= 1) return `${sign}${abs.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+        return `${sign}${abs.toLocaleString('en-US', { maximumFractionDigits: 6 })}`;
+      }
+
       function ttFmtAmt(val) {
         const n = Number(val);
         if (!Number.isFinite(n)) return '—';
-        if (Math.abs(n) >= 1e9) return `${(n / 1e9).toFixed(2)}B`;
-        if (Math.abs(n) >= 1e6) return `${(n / 1e6).toFixed(2)}M`;
-        if (Math.abs(n) >= 1e3) return `${(n / 1e3).toFixed(2)}K`;
-        if (Math.abs(n) >= 1) return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
-        return n.toLocaleString('en-US', { maximumFractionDigits: 6 });
+        return ttFmtCompactSafe(n);
+      }
+
+      function ttBigIntUnits(rawAmount, decimals) {
+        const rawStr = String(rawAmount == null ? '' : rawAmount).trim().split('.')[0];
+        const neg = rawStr.startsWith('-');
+        const digits = rawStr.replace(/[^0-9]/g, '');
+        if (!digits || /^0+$/.test(digits)) return 0;
+        const dec = Math.max(0, Math.min(36, Math.round(Number(decimals) || 0)));
+        if (dec === 0) return Number((neg ? '-' : '') + digits);
+        try {
+          const val = BigInt(digits);
+          const scale = 10n ** BigInt(dec);
+          const intPart = val / scale;
+          const remPart = (val % scale).toString().padStart(dec, '0').slice(0, 6);
+          const out = Number(`${neg ? '-' : ''}${intPart.toString()}.${remPart}`);
+          return Number.isFinite(out) ? out : 0;
+        } catch (_e) {
+          return Number((neg ? '-' : '') + digits) / Math.pow(10, dec);
+        }
+      }
+
+      function ttFmtHolderBal(h, meta, chain) {
+        if (!h || typeof h !== 'object') return '—';
+        const pre = h.balanceFormatted || h.balFmt || '';
+        const preStr = pre ? String(pre).trim() : '';
+        if (preStr && !/e[+-]\d+/i.test(preStr)) return preStr;
+        let dec = Number(meta && meta.decimals) || 0;
+        const rawDigits = String(h.balanceRaw || '').replace(/[^0-9]/g, '');
+        if (!dec && rawDigits.length >= 25) {
+          dec = String(chain || '').toLowerCase() === 'near' ? 24 : 18;
+        }
+        if (rawDigits) {
+          const scaled = ttBigIntUnits(rawDigits, dec);
+          if (Number.isFinite(scaled) && Math.abs(scaled) < 1e21) {
+            return ttFmtCompactSafe(scaled);
+          }
+        }
+        const bNum = Number(h.balance);
+        if (Number.isFinite(bNum) && Math.abs(bNum) < 1e21) return ttFmtCompactSafe(bNum);
+        return '—';
       }
 
       function ttLoadLocalTokens() {
@@ -13360,9 +13416,19 @@ function normalizePersianGlossaryTerms(rawText) {
           }
           if (force) params.set('refresh', '1');
           const res = await fetch(`${url}/api/token-terminal?${params.toString()}`, { cache: 'no-store' });
-          const j = await res.json();
+          let j = await res.json();
           if (!res.ok || !j || j.ok === false) {
             throw new Error((j && j.warning) || 'دریافت داده ناموفق بود.');
+          }
+          const isPoisonedCache = !force && j.cached && j.status === 'live' && (!(j.meta && Number(j.meta.decimals) > 0) || !(Number(j.priceUsd != null ? j.priceUsd : (j.flow && j.flow.priceUsd)) > 0));
+          if (isPoisonedCache) {
+            try {
+              const p2 = new URLSearchParams(params);
+              p2.set('refresh', '1');
+              const r2 = await fetch(`${url}/api/token-terminal?${p2.toString()}`, { cache: 'no-store' });
+              const j2 = await r2.json();
+              if (r2.ok && j2 && j2.ok !== false) j = j2;
+            } catch (_e2) {}
           }
           ttDataMap[tok.id] = { loading: false, error: '', data: j };
         } catch (err) {
@@ -13482,23 +13548,21 @@ function normalizePersianGlossaryTerms(rawText) {
               if (data.warning) {
                 blocks.push(`<div class="text-[10px] opacity-70 leading-relaxed">${escapeHtml(data.warning)}</div>`);
               }
-              if ((Number.isFinite(priceVal) && priceVal > 0) || mcapVal > 0 || liqVal > 0 || volVal > 0) {
-                const chgBadge = (chg24Val !== null && Number.isFinite(chg24Val))
-                  ? `<span dir="ltr" class="text-[9.5px] font-extrabold ${chg24Val >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${chg24Val >= 0 ? '+' : ''}${chg24Val.toFixed(1)}%</span>`
-                  : '';
-                blocks.push(`<div class="mf-tt-kpi-grid">
-                  <div class="mf-tt-kpi-cell"><div class="text-[9px] opacity-60 font-bold">قیمت لحظه‌ای</div><div class="flex items-center justify-between gap-1 mt-0.5"><span class="text-[11.5px] font-black tabular-nums" dir="ltr">${(Number.isFinite(priceVal) && priceVal > 0) ? escapeHtml(rxFmtPrice(priceVal)) : '—'}</span>${chgBadge}</div></div>
-                  <div class="mf-tt-kpi-cell"><div class="text-[9px] opacity-60 font-bold">مارکت‌کپ</div><div class="text-[11.5px] font-black tabular-nums mt-0.5" dir="ltr">${mcapVal > 0 ? escapeHtml(rxFmtUsdCompact(mcapVal)) : '—'}</div></div>
-                  <div class="mf-tt-kpi-cell"><div class="text-[9px] opacity-60 font-bold">نقدینگی</div><div class="text-[11.5px] font-black tabular-nums mt-0.5" dir="ltr">${liqVal > 0 ? escapeHtml(rxFmtUsdCompact(liqVal)) : '—'}</div></div>
-                  <div class="mf-tt-kpi-cell"><div class="text-[9px] opacity-60 font-bold">حجم 24h</div><div class="text-[11.5px] font-black tabular-nums mt-0.5" dir="ltr">${volVal > 0 ? escapeHtml(rxFmtUsdCompact(volVal)) : '—'}</div></div>
-                </div>`);
-              }
-              const bpRaw = data.buyPct24h != null ? data.buyPct24h : fl.buyPct24h;
+              const chgBadge = (chg24Val !== null && Number.isFinite(chg24Val))
+                ? `<span dir="ltr" class="text-[9.5px] font-extrabold ${chg24Val >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${chg24Val >= 0 ? '+' : ''}${chg24Val.toFixed(1)}%</span>`
+                : '';
+              blocks.push(`<div class="mf-tt-kpi-grid">
+                <div class="mf-tt-kpi-cell"><div class="text-[9px] opacity-60 font-bold">قیمت لحظه‌ای</div><div class="flex items-center justify-between gap-1 mt-0.5"><span class="text-[11.5px] font-black tabular-nums" dir="ltr">${(Number.isFinite(priceVal) && priceVal > 0) ? escapeHtml(rxFmtPrice(priceVal)) : '—'}</span>${chgBadge}</div></div>
+                <div class="mf-tt-kpi-cell"><div class="text-[9px] opacity-60 font-bold">مارکت‌کپ</div><div class="text-[11.5px] font-black tabular-nums mt-0.5" dir="ltr">${mcapVal > 0 ? escapeHtml(rxFmtUsdCompact(mcapVal)) : '—'}</div></div>
+                <div class="mf-tt-kpi-cell"><div class="text-[9px] opacity-60 font-bold">نقدینگی</div><div class="text-[11.5px] font-black tabular-nums mt-0.5" dir="ltr">${liqVal > 0 ? escapeHtml(rxFmtUsdCompact(liqVal)) : '—'}</div></div>
+                <div class="mf-tt-kpi-cell"><div class="text-[9px] opacity-60 font-bold">حجم 24h</div><div class="text-[11.5px] font-black tabular-nums mt-0.5" dir="ltr">${volVal > 0 ? escapeHtml(rxFmtUsdCompact(volVal)) : '—'}</div></div>
+              </div>`);
+              const buysN = Number(data.buys24h != null ? data.buys24h : fl.buys24h) || 0;
+              const sellsN = Number(data.sells24h != null ? data.sells24h : fl.sells24h) || 0;
+              const bpRaw = data.buyPct24h != null ? data.buyPct24h : (fl.buyPct24h != null ? fl.buyPct24h : ((buysN + sellsN) > 0 ? Math.round((buysN / (buysN + sellsN)) * 100) : null));
               if (bpRaw !== null && bpRaw !== undefined) {
                 const bp = Math.max(0, Math.min(100, Number(bpRaw) || 0));
-                const sp = 100 - bp;
-                const buysN = Number(data.buys24h != null ? data.buys24h : fl.buys24h) || 0;
-                const sellsN = Number(data.sells24h != null ? data.sells24h : fl.sells24h) || 0;
+                const sp = (fl.sellPct24h != null && Number.isFinite(Number(fl.sellPct24h))) ? Math.max(0, Math.min(100, Number(fl.sellPct24h))) : (100 - bp);
                 blocks.push(`<div class="space-y-1">
                   <div class="flex items-center justify-between text-[9.5px] font-bold">
                     <span class="text-emerald-500">خرید ${toPersianDigits(bp)}٪ (${toPersianDigits(buysN)})</span>
@@ -13510,20 +13574,19 @@ function normalizePersianGlossaryTerms(rawText) {
               } else if (top5ExBurn !== null) {
                 blocks.push(`<div class="text-[10px] font-bold opacity-75">تمرکز نهنگ‌ها (Top-5 بدون Burn): <span dir="ltr" class="font-black">${top5ExBurn.toFixed(1)}%</span></div>`);
               }
-              const fmtDelta = (v) => (typeof v === 'number' && Number.isFinite(v)) ? `<span dir="ltr" class="${v >= 0 ? 'text-emerald-500' : 'text-rose-500'} font-black">${v >= 0 ? '+' : ''}${v.toFixed(1)}%</span>` : '<span class="opacity-55 text-[9px]">در حال ثبت</span>';
-              blocks.push(`<div class="mf-tt-flow-chips">
-                <div class="mf-tt-flow-chip"><div class="text-[9px] opacity-60 font-bold">1D Flow</div><div class="text-[10.5px] mt-0.5">${fmtDelta(data.delta1d)}</div></div>
-                <div class="mf-tt-flow-chip"><div class="text-[9px] opacity-60 font-bold">7D Flow</div><div class="text-[10.5px] mt-0.5">${fmtDelta(data.delta7d)}</div></div>
-                <div class="mf-tt-flow-chip"><div class="text-[9px] opacity-60 font-bold">30D Flow</div><div class="text-[10.5px] mt-0.5">${fmtDelta(data.delta30d)}</div></div>
-              </div>`);
               if (holders.length > 0) {
                 blocks.push(`<div class="space-y-1"><div class="text-[10px] font-extrabold opacity-75">هولدرهای برتر</div>${holders.map(h => {
-                  const tagCls = h.tag === 'burn' ? 'is-burn' : (h.tag === 'dex' ? 'is-dex' : (h.tag === 'cex' ? 'is-cex' : ''));
-                  const tagHtml = h.tagLabel ? `<span class="mf-tt-tag-pill ${tagCls}">${escapeHtml(h.tagLabel)}</span>` : '';
+                  const tagLower = String(h.tag || '').toLowerCase();
+                  const lblRaw = String(h.tagLabel || '').trim();
+                  const isDex = tagLower === 'dex' || tagLower === 'contract' || tagLower === 'pool' || /dex|contract|pool/i.test(lblRaw);
+                  const isBurn = tagLower === 'burn' || /burn/i.test(lblRaw);
+                  const isCex = tagLower === 'cex' || /cex|exchange/i.test(lblRaw);
+                  const tagCls = isBurn ? 'is-burn' : (isDex ? 'is-dex' : (isCex ? 'is-cex' : ''));
+                  const tagShort = isBurn ? 'Burn' : (isDex ? 'DEX' : (isCex ? 'CEX' : lblRaw));
+                  const tagHtml = tagShort ? `<span class="mf-tt-tag-pill ${tagCls}">${escapeHtml(tagShort)}</span>` : '';
                   const pctHtml = (typeof h.pctSupply === 'number' && Number.isFinite(h.pctSupply)) ? `<span class="mf-tt-pct-pill tabular-nums">${h.pctSupply.toFixed(1)}%</span>` : '';
-                  const balRawStr = h.balanceFormatted ? String(h.balanceFormatted) : ttFmtAmt(h.balance);
-                  const balStr = /e[+-]\d+/i.test(balRawStr) ? ttFmtAmt(h.balance) : balRawStr;
-                  return `<div class="mf-tt-subrow" dir="ltr"><span class="font-mono opacity-85 truncate">#${h.rank} ${escapeHtml(ttShortAddr(h.address))}${tagHtml}</span><span class="shrink-0 inline-flex items-center gap-1.5">${pctHtml}<span class="font-bold tabular-nums">${escapeHtml(balStr)}</span></span></div>`;
+                  const balStr = ttFmtHolderBal(h, data.meta, tok.chain);
+                  return `<div class="mf-tt-subrow" dir="ltr"><div class="flex items-center gap-1.5 min-w-0"><span class="font-mono opacity-85 whitespace-nowrap">#${h.rank} ${escapeHtml(ttShortAddr(h.address))}</span>${tagHtml}</div><span class="shrink-0 inline-flex items-center gap-1.5">${pctHtml}<span class="font-bold tabular-nums">${escapeHtml(balStr)}</span></span></div>`;
                 }).join('')}</div>`);
               }
               if (transfers.length > 0) {
@@ -13541,20 +13604,29 @@ function normalizePersianGlossaryTerms(rawText) {
 
             const sigText = (data && data.signalBadge) ? String(data.signalBadge) : 'Neutral';
             const sigCls = /accum|outflow/i.test(sigText) ? 'is-acc' : (/dist|inflow/i.test(sigText) ? 'is-dist' : 'is-neu');
+            const fmtDeltaTop = (v) => (typeof v === 'number' && Number.isFinite(v)) ? `<span dir="ltr" class="${v >= 0 ? 'text-emerald-500' : 'text-rose-500'} font-black">${v >= 0 ? '+' : ''}${v.toFixed(1)}%</span>` : '<span class="opacity-55 text-[9px]">در حال ثبت</span>';
+            const flowChipsHtml = `<div class="mf-tt-flow-chips">
+              <div class="mf-tt-flow-chip"><div class="text-[9px] opacity-60 font-bold">1D Flow</div><div class="text-[10.5px] mt-0.5">${fmtDeltaTop(data && data.delta1d)}</div></div>
+              <div class="mf-tt-flow-chip"><div class="text-[9px] opacity-60 font-bold">7D Flow</div><div class="text-[10.5px] mt-0.5">${fmtDeltaTop(data && data.delta7d)}</div></div>
+              <div class="mf-tt-flow-chip"><div class="text-[9px] opacity-60 font-bold">30D Flow</div><div class="text-[10.5px] mt-0.5">${fmtDeltaTop(data && data.delta30d)}</div></div>
+            </div>`;
             let openMap = {};
             try { openMap = JSON.parse(localStorage.getItem('myfeed_tt_open_v1') || '{}') || {}; } catch (_e) {}
             const isOpen = openMap[tok.id] !== undefined ? Boolean(openMap[tok.id]) : (ttTokens.length <= 1);
             return `
               <div class="mf-tt-card space-y-2 ${isOpen ? 'is-open' : ''}" data-tt-card="${escapeHtml(tok.id)}">
-                <button type="button" class="mf-tt-acc-head" data-tt-acc-toggle="${escapeHtml(tok.id)}" aria-expanded="${isOpen ? 'true' : 'false'}">
-                  <div class="flex items-center gap-2 min-w-0" dir="ltr">
+                <button type="button" class="mf-tt-acc-head" dir="rtl" data-tt-acc-toggle="${escapeHtml(tok.id)}" aria-expanded="${isOpen ? 'true' : 'false'}">
+                  <div class="flex items-center gap-2 min-w-0">
                     ${ttLogoHtml}
-                    <span class="text-xs font-black truncate">${escapeHtml(displaySym)}</span>
+                    <span class="text-xs font-black truncate" dir="ltr">${escapeHtml(displaySym)}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0" dir="ltr">
                     <span class="mf-tt-net-badge">${escapeHtml(cm.label)}</span>
                     <span class="mf-tt-sig-badge ${sigCls}">${escapeHtml(sigText)}</span>
+                    <span class="mf-tt-chevron" aria-hidden="true">▾</span>
                   </div>
-                  <span class="mf-tt-chevron" aria-hidden="true">▾</span>
                 </button>
+                ${flowChipsHtml}
                 <div class="mf-tt-acc-body space-y-2.5">
                   <div class="flex items-center justify-between gap-2 flex-wrap">
                     <div class="flex items-center gap-1.5" dir="ltr">
@@ -13578,6 +13650,7 @@ function normalizePersianGlossaryTerms(rawText) {
 
       // === v69: Live Whale Alert State & Helpers (connected to /api/whales, zero mock data) ===
       let whaleItems = [];
+      window.__myfeedWhaleItems = whaleItems;
       let whaleLoading = false;
       let whaleError = '';
       let whaleUpdatedAt = 0;
@@ -13675,7 +13748,7 @@ function normalizePersianGlossaryTerms(rawText) {
             const tags = Array.isArray(it.confirmTags) ? it.confirmTags.filter(Boolean).slice(0, 3) : [];
             const line2Parts = tags.map(t => `<span class="mf-wh-tag">${escapeHtml(String(t))}</span>`).join('');
             const routeFallback = `<span class="mf-wh-tag">${escapeHtml(it.fromLabel || 'کیف‌پول ناشناس')} ← ${escapeHtml(it.toLabel || 'کیف‌پول ناشناس')}</span>`;
-            const rowIdx = list.indexOf(it);
+            const rowIdx = whaleItems.indexOf(it);
             return `<button type="button" data-wh-detail-idx="${rowIdx}" class="mf-wh-row ${cardCls} ios-press">
               <div class="flex items-center justify-between gap-2 min-w-0">
                 <div class="flex items-center gap-1.5 min-w-0">
@@ -13725,6 +13798,7 @@ function normalizePersianGlossaryTerms(rawText) {
             throw new Error('فرمت پاسخ نامعتبر است');
           }
           whaleItems = data.items;
+          window.__myfeedWhaleItems = whaleItems;
           whaleSummary48h = (data.summary48h && typeof data.summary48h === 'object') ? data.summary48h : null;
           whaleFilteredCount = Number(data.filteredCount) || 0;
           whaleUpdatedAt = Number(data.updatedAt) || Date.now();
@@ -31571,8 +31645,9 @@ ${JSON.stringify(compactPayload)}`;
       if (whBtn) {
         e.preventDefault();
         var idx = Number(whBtn.getAttribute('data-wh-detail-idx'));
-        if (typeof whaleItems !== 'undefined' && Array.isArray(whaleItems) && whaleItems[idx]) {
-          openWhSheet(whaleItems[idx]);
+        var __whList = (typeof whaleItems !== 'undefined' && Array.isArray(whaleItems)) ? whaleItems : (Array.isArray(window.__myfeedWhaleItems) ? window.__myfeedWhaleItems : []);
+        if (__whList[idx]) {
+          openWhSheet(__whList[idx]);
         }
         return;
       }
