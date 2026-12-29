@@ -626,7 +626,7 @@
       background: #f8fafc !important;
     }
 
-    /* === myFeed v91: True Edge-to-Edge Hidden Tabs, Frosted Header, Dual Floating Orbs === */
+    /* === myFeed v92: True Edge-to-Edge Hidden Tabs, Frosted Header, Dual Floating Orbs === */
     #v86GlossaryModal,
     #v86TreemapModal,
     #v86LiqMapModal {
@@ -642,34 +642,35 @@
       #v86TreemapModal,
       #v86LiqMapModal {
         position: fixed !important;
-        inset: 0 !important;
         top: 0 !important;
-        left: 0 !important;
         right: 0 !important;
         bottom: 0 !important;
+        left: 0 !important;
         width: 100vw !important;
         max-width: 100vw !important;
-        height: 100dvh !important;
-        min-height: 100vh !important;
+        height: auto !important;
+        min-height: 0 !important;
         max-height: none !important;
         margin: 0 !important;
+        padding: 0 !important;
         border-radius: 0 !important;
         border: none !important;
         box-shadow: none !important;
-        padding-bottom: env(safe-area-inset-bottom) !important;
+        overflow: visible !important;
         transform: translate3d(0, 22px, 0) scale(0.99) !important;
         transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease, visibility 0s linear 340ms !important;
       }
       #v86GlossaryModal.open,
       #v86TreemapModal.open,
       #v86LiqMapModal.open {
-        transform: translate3d(0, 0, 0) scale(1) !important;
+        transform: none !important;
         transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease, visibility 0s linear 0s !important;
       }
       #v86GlossaryModal .v86-modal-body,
       #v86TreemapModal .v86-modal-body,
       #v86LiqMapModal .v86-modal-body {
-        padding-bottom: calc(92px + env(safe-area-inset-bottom)) !important;
+        overflow-y: auto !important;
+        padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
         background: inherit;
       }
     }
@@ -744,17 +745,18 @@
       border-color: rgba(15, 23, 42, 0.09);
     }
 
-    /* Two SEPARATE circular Liquid Glass floating orbs (far-left & far-right) */
+    /* Two SEPARATE circular Liquid Glass floating orbs (exact myFeed main-site tokens) */
     .v91-orb-row {
-      position: fixed;
-      left: 16px;
-      right: 16px;
-      bottom: max(18px, env(safe-area-inset-bottom));
-      z-index: 126;
+      position: fixed !important;
+      left: 16px !important;
+      right: 16px !important;
+      bottom: calc(22px + env(safe-area-inset-bottom, 0px)) !important;
+      z-index: 126 !important;
       display: flex;
       align-items: center;
       justify-content: space-between;
       pointer-events: none;
+      overflow: visible !important;
     }
     .v91-glass-orb {
       pointer-events: auto;
@@ -764,31 +766,36 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: rgba(22, 24, 33, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(24px) saturate(165%);
-      -webkit-backdrop-filter: blur(24px) saturate(165%);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      color: #E2E8F0;
+      background: rgba(20, 19, 24, 0.84);
+      backdrop-filter: blur(28px) saturate(1.55);
+      -webkit-backdrop-filter: blur(28px) saturate(1.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      color: #F1F5F9;
       cursor: pointer;
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, color 0.2s ease;
     }
+    .v91-glass-orb svg { stroke-width: 1.85; }
     .v91-glass-orb:active { transform: scale(0.91); }
     html[data-theme="light"] .v91-glass-orb {
-      background: rgba(255, 255, 255, 0.84);
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.06), inset 0 1px 0 #FFFFFF;
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(28px) saturate(1.75);
+      -webkit-backdrop-filter: blur(28px) saturate(1.75);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.96);
       color: #0F172A;
     }
     .v91-glass-orb.is-active {
       color: #0E9266;
-      border-color: rgba(14, 146, 102, 0.40);
-      background: rgba(14, 146, 102, 0.14);
+      border: 1px solid rgba(14, 146, 102, 0.30);
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.96);
     }
     html[data-theme="dark"] .v91-glass-orb.is-active {
       color: #4BB892;
-      border-color: rgba(75, 184, 146, 0.42);
-      background: rgba(75, 184, 146, 0.16);
+      border: 1px solid rgba(75, 184, 146, 0.34);
+      background: rgba(20, 19, 24, 0.88);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.10);
     }
     /* Hide old glued pill dock */
     #v89LmGlassDock { display: none !important; }
@@ -920,6 +927,321 @@
       color: #4BB892;
     }
 
+
+    /* myFeed v92: Native LiqMap 4th Tab styling (zero cream leak, seamless dock) */
+    #liqMapTabSection .v86-lm-canvas-wrap {
+      height: clamp(360px, 56dvh, 620px);
+    }
+    #liqMapTabSection .v86-lm-side-panel {
+      max-height: clamp(360px, 56dvh, 620px);
+    }
+    #liqMapTabSection .v86-lm-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    /* === myFeed v94: Unified In-Frame Section Swapping & CoinGlass LiqMap Parity === */
+    @keyframes mfInlineViewEnter {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+    .mf-inline-view-enter {
+      animation: mfInlineViewEnter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
+    }
+    #inlineToolSection {
+      width: 100%;
+      min-height: 55vh;
+    }
+    .v94-inline-shell {
+      display: flex;
+      flex-direction: column;
+      border-radius: 20px;
+      border: 1px solid var(--v86-border);
+      background: var(--v86-surface);
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="dark"] .v94-inline-shell {
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.34);
+    }
+    .v94-inline-shell .v86-modal-header {
+      border-radius: 0;
+      padding: 12px 14px;
+    }
+    .v94-inline-shell .v86-modal-body {
+      overflow: visible;
+      max-height: none;
+      padding: 12px 14px 16px;
+    }
+    .v94-inline-shell .v86-tm-stage {
+      height: clamp(340px, 56dvh, 600px);
+    }
+    .v94-inline-filter-bar {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--v86-border);
+      background: var(--v86-card);
+    }
+
+    /* LiqMap Pointer mode toggle (Pan | Measure) */
+    .v94-lm-pointer-seg {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border-radius: 10px;
+      border: 1px solid var(--v86-border);
+      background: var(--v86-card);
+    }
+    .v94-lm-pointer-btn {
+      border: none;
+      background: transparent;
+      color: var(--v86-muted);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+    }
+    .v94-lm-pointer-btn.is-active {
+      background: var(--v86-accent);
+      color: #FFFFFF;
+    }
+    .v94-lm-reset-btn {
+      border: 1px solid var(--v86-border);
+      background: var(--v86-card);
+      color: var(--v86-text);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .v94-lm-reset-btn.hidden {
+      display: none;
+    }
+    #v86LmCanvas[data-pointer-mode="Pan"] {
+      cursor: grab;
+    }
+    #v86LmCanvas[data-pointer-mode="Pan"].is-panning {
+      cursor: grabbing;
+    }
+    #v86LmCanvas[data-pointer-mode="Measure"] {
+      cursor: crosshair;
+    }
+
+    /* CoinGlass Default badge on Viridis */
+    .v94-lm-default-badge {
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 9999px;
+      background: var(--v86-accent-soft);
+      color: var(--v86-accent);
+      border: 1px solid var(--v86-accent-border);
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+    }
+    .v86-lm-opt-btn .v94-lm-pal-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      flex-wrap: wrap;
+      line-height: 1.15;
+    }
+
+    /* CoinGlass-style Square Checkboxes */
+    .v94-lm-check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 7px 2px;
+      border-bottom: 1px solid var(--v86-border);
+      cursor: pointer;
+      user-select: none;
+    }
+    .v94-lm-check-row:last-child {
+      border-bottom: none;
+    }
+    .v94-lm-check-box {
+      width: 17px;
+      height: 17px;
+      min-width: 17px;
+      margin-top: 1px;
+      border-radius: 4px;
+      border: 1.5px solid var(--v86-muted);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: pointer;
+      color: #FFFFFF;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .v94-lm-check-box.is-checked {
+      background: var(--v86-accent);
+      border-color: var(--v86-accent);
+    }
+    .v94-lm-check-box svg {
+      width: 11px;
+      height: 11px;
+      opacity: 0;
+      transform: scale(0.75);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+    .v94-lm-check-box.is-checked svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .v94-lm-check-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--v86-text);
+    }
+    .v94-lm-check-help {
+      font-size: 9.5px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--v86-muted);
+      margin-top: 2px;
+    }
+
+    /* CoinGlass Bottom Key-Levels Horizontal Progress Bar Strip */
+    .v94-lm-keylevels-strip {
+      border-radius: 16px;
+      border: 1px solid var(--v86-border);
+      background: var(--v86-card);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .v94-lm-kl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--v86-muted);
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--v86-border);
+    }
+    .v94-kl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .v94-kl-row {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr) 98px;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 6px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .v94-kl-row:hover,
+    .v94-kl-row.is-selected {
+      background: var(--v86-accent-soft);
+      border-color: var(--v86-accent-border);
+    }
+    .v94-kl-price {
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--v86-text);
+      white-space: nowrap;
+    }
+    .v94-kl-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+      position: relative;
+    }
+    .v94-kl-bar {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .v94-kl-bar.is-long {
+      background: linear-gradient(90deg, rgba(14, 146, 102, 0.55), #0E9266);
+    }
+    html[data-theme="dark"] .v94-kl-bar.is-long {
+      background: linear-gradient(90deg, rgba(75, 184, 146, 0.50), #4BB892);
+    }
+    .v94-kl-bar.is-short {
+      background: linear-gradient(90deg, rgba(209, 56, 83, 0.55), #D13853);
+    }
+    html[data-theme="dark"] .v94-kl-bar.is-short {
+      background: linear-gradient(90deg, rgba(226, 120, 138, 0.50), #E2788A);
+    }
+    .v94-kl-meta {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .v94-kl-usd {
+      color: var(--v86-text);
+    }
+    .v94-kl-pct.is-pos {
+      color: var(--v86-pos);
+    }
+    .v94-kl-pct.is-neg {
+      color: var(--v86-neg);
+    }
+
+    /* Honest 6-venue aggregate disclosure */
+    .v94-lm-venue-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--v86-border);
+      background: var(--v86-card);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--v86-muted);
+    }
+    .v94-lm-venue-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--v86-accent);
+      background: var(--v86-accent-soft);
+      border: 1px solid var(--v86-accent-border);
+      border-radius: 9999px;
+      padding: 2px 7px;
+      white-space: nowrap;
+    }
   </style>
 
   <style>
@@ -3146,7 +3468,7 @@
       visibility: hidden;
       pointer-events: none;
       will-change: opacity, backdrop-filter;
-      transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), backdrop-filter 320ms cubic-bezier(0.22, 1, 0.36, 1), -webkit-backdrop-filter 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 320ms;
+      transition: opacity 340ms cubic-bezier(0.32, 0.72, 0, 1), backdrop-filter 340ms cubic-bezier(0.32, 0.72, 0, 1), -webkit-backdrop-filter 340ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 340ms;
     }
     #desktopDrawerBackdrop.open {
       opacity: 1;
@@ -3183,7 +3505,7 @@
       pointer-events: none;
       will-change: transform, opacity;
       touch-action: pan-y;
-      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 320ms;
+      transition: transform 340ms cubic-bezier(0.32, 0.72, 0, 1), opacity 340ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 340ms;
     }
     #desktopMenuDrawer.open {
       transform: translate3d(0, 0, 0) scale(1);
@@ -4373,7 +4695,7 @@
       background: #141720 !important;
       border-color: rgba(255, 255, 255, 0.10) !important;
       box-shadow: none !important;
-      transition: transform 0.2s ease-out !important;
+      transition: transform 340ms cubic-bezier(0.32, 0.72, 0, 1), opacity 340ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 340ms;
     }
     html.is-android[data-theme="light"] .wl-chart-sheet,
     html.is-android[data-theme="light"] #wlChartSheet,
@@ -4382,7 +4704,7 @@
       background: #FFFFFF !important;
       border-color: rgba(15, 23, 42, 0.10) !important;
       box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.08) !important;
-      transition: transform 0.2s ease-out !important;
+      transition: transform 340ms cubic-bezier(0.32, 0.72, 0, 1), opacity 340ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 340ms;
     }
     /* Android Settings sheet: opaque container + flat fast inner controls + native smooth scroll */
     html.is-android #manageDrawer {
@@ -11126,12 +11448,20 @@
     /* 1) Redesigned Grouped-Card Liquid Glass Hamburger Menu (Springy Open/Close) */
     #desktopDrawerBackdrop {
       background: rgba(6, 8, 15, 0.46);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: opacity 240ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 240ms;
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 340ms cubic-bezier(0.32, 0.72, 0, 1), backdrop-filter 340ms cubic-bezier(0.32, 0.72, 0, 1), -webkit-backdrop-filter 340ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 340ms;
     }
     #desktopDrawerBackdrop.open {
-      transition: opacity 340ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0s;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), backdrop-filter 420ms cubic-bezier(0.22, 1, 0.36, 1), -webkit-backdrop-filter 420ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
     }
     html[data-theme="light"] #desktopDrawerBackdrop {
       background: rgba(15, 23, 42, 0.22);
@@ -11146,14 +11476,18 @@
       width: min(334px, calc(100vw - 22px));
       padding: 14px 12px 12px;
       border-radius: 28px;
-      transform: translate3d(calc(100% + 26px), 0, 0) scale(0.96);
+      transform: translate3d(calc(100% + 26px), 0, 0) scale(0.97);
       opacity: 0;
-      transition: transform 240ms cubic-bezier(0.32, 0.72, 0, 1), opacity 220ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 240ms;
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 340ms cubic-bezier(0.32, 0.72, 0, 1), opacity 340ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 340ms;
     }
     #desktopMenuDrawer.open {
       transform: translate3d(0, 0, 0) scale(1);
       opacity: 1;
-      transition: transform 340ms cubic-bezier(0.32, 0.72, 0, 1), opacity 260ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0s;
+      visibility: visible;
+      pointer-events: auto;
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
     }
     html[data-theme="light"] #desktopMenuDrawer {
       background: rgba(255, 255, 255, 0.84);
@@ -11500,26 +11834,28 @@
 
     /* 3) Full-Screen Dedicated Liquidation Heatmap (LiqMap) Experience */
     #v86LiqMapModal {
-      inset: 0 !important;
+      position: fixed !important;
       left: 0 !important;
       right: 0 !important;
       top: 0 !important;
       bottom: 0 !important;
       width: 100vw !important;
-      height: 100dvh !important;
+      height: auto !important;
+      min-height: 0 !important;
       max-width: 100vw !important;
-      max-height: 100dvh !important;
+      max-height: none !important;
       border-radius: 0 !important;
       border: none !important;
+      overflow: visible !important;
       transform: translate3d(0, 18px, 0) scale(0.985) !important;
       transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1), opacity 240ms ease, visibility 0s linear 260ms !important;
-      background: #0F1219;
+      background: #0F1117;
     }
     html[data-theme="light"] #v86LiqMapModal {
       background: #F6F7F9;
     }
     #v86LiqMapModal.open {
-      transform: translate3d(0, 0, 0) scale(1) !important;
+      transform: none !important;
       transition: transform 340ms cubic-bezier(0.32, 0.72, 0, 1), opacity 240ms ease, visibility 0s linear 0s !important;
     }
     #v86LiqMapModal .v86-modal-header {
@@ -11527,19 +11863,11 @@
       position: relative;
       z-index: 30;
     }
-    #v86LmSymbolSel {
-      position: relative;
-      z-index: 31;
-      color: var(--v86-text) !important;
-      background-color: var(--v86-card) !important;
-      border: 1px solid var(--v86-border) !important;
-      opacity: 1 !important;
-      visibility: visible !important;
-    }
     #v86LiqMapModal .v86-modal-body {
-      padding: 12px 14px calc(86px + env(safe-area-inset-bottom));
+      padding: 12px 14px calc(104px + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
+      overflow-y: auto;
     }
     #v86LiqMapModal .v86-lm-shell {
       flex: 1;
@@ -11804,6 +12132,8 @@
     <!-- News Feed List (starts immediately below filter chips) -->
     <section id="cryptoWatchlistSection" aria-label="واچ‌لیست قیمت زنده کریپتو" class="hidden px-4 pt-3.5 pb-4 flex-1"></section>
     <section id="macroBriefingSection" aria-label="بریفینگ جامع اقتصاد کلان" class="hidden px-4 pt-3.5"></section>
+    <section id="liqMapTabSection" aria-label="هیت‌مپ لیکوییدیشن زنده" class="hidden px-3 pt-3 pb-4 flex-1"></section>
+    <section id="inlineToolSection" aria-label="ابزار و مرجع myFeed" class="hidden px-3 pt-3 pb-4 flex-1"></section>
     <main id="feedContainer" class="px-4 pt-3.5 pb-3 space-y-3.5 flex-1"></main>
     </div>
     <aside class="desktop-v4-sidebar-col">
@@ -11856,12 +12186,12 @@
           <span class="text-[8.5px] opacity-75 leading-tight mt-0.5 whitespace-nowrap">اقتصاد کلان</span>
         </button>
 
-        <button type="button" data-tab="ai" class="tab-btn ios-press min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-[18px] transition-all">
+        <button type="button" data-tab="liqmap" class="tab-btn ios-press min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-[18px] transition-all">
           <svg class="w-[18px] h-[18px] mb-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 16v-4m4 4V8m4 8v-6m4 6V5" />
           </svg>
-          <span class="text-[10px] font-bold leading-tight whitespace-nowrap">تکنولوژی</span>
-          <span class="text-[8.5px] opacity-75 leading-tight mt-0.5 whitespace-nowrap ltr-inline" lang="en">Tech &amp; AI</span>
+          <span class="text-[10px] font-bold leading-tight whitespace-nowrap">نقدینگی</span>
+          <span class="text-[8.5px] opacity-75 leading-tight mt-0.5 whitespace-nowrap ltr-inline" lang="en">LiqMap</span>
         </button>
 
         <button type="button" data-tab="watchlist" class="tab-btn ios-press min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-[18px] transition-all">
@@ -12677,6 +13007,14 @@
           dotClass: 'bg-violet-400 shadow-[0_0_10px_rgba(168,85,247,0.85)]',
           activeTabClass: 'bg-violet-500/20 text-violet-300 border border-violet-400/30',
           quickFilters: ['All', 'Models', 'Agents', 'Chips & HW', 'Policy', 'Startups']
+        },
+        liqmap: {
+          title: 'نقدینگی زنده (LiqMap)',
+          desc: 'هیت‌مپ لیکوییدیشن زنده ۲۴ ساعته Magma و کندل‌های قیمتی',
+          accentGlow: 'rgba(155, 50, 97, 0.24)',
+          dotClass: 'bg-rose-400 shadow-[0_0_10px_rgba(227,107,91,0.85)]',
+          activeTabClass: 'bg-rose-500/20 text-rose-300 border border-rose-400/30',
+          quickFilters: []
         },
         watchlist: {
           title: 'واچ‌لیست زنده بازار',
@@ -16563,8 +16901,9 @@ function normalizePersianGlossaryTerms(rawText) {
         const isWatchlistTab = !state.onlyBookmarks && state.activeTab === 'watchlist';
         host.classList.toggle('hidden', !isWatchlistTab);
         feedContainer.classList.toggle('hidden', isWatchlistTab);
+        const isLiqMapNow = !state.onlyBookmarks && state.activeTab === 'liqmap';
         const qfWrap = quickFilterRow && quickFilterRow.parentElement;
-        if (qfWrap) qfWrap.classList.toggle('hidden', isWatchlistTab);
+        if (qfWrap) qfWrap.classList.toggle('hidden', isWatchlistTab || isLiqMapNow);
         const sentinelEl = document.getElementById('feedSentinel');
         const srcBarEl = document.getElementById('sourceActionBar');
         if (isWatchlistTab) {
@@ -18975,6 +19314,10 @@ function normalizePersianGlossaryTerms(rawText) {
           grad: 'from-violet-400/95 to-fuchsia-600/95 shadow-violet-500/20',
           path: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z'
         },
+        liqmap: {
+          grad: 'from-rose-500/95 to-amber-500/95 shadow-rose-500/25',
+          path: 'M3 5h18M3 10h12M3 15h16M3 20h10'
+        },
         watchlist: {
           grad: 'from-emerald-400/95 to-cyan-500/95 shadow-emerald-500/25',
           path: 'M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z'
@@ -18982,7 +19325,7 @@ function normalizePersianGlossaryTerms(rawText) {
       };
 
       function renderTabs() {
-        const meta = CATEGORY_META[state.activeTab];
+        const meta = CATEGORY_META[state.activeTab] || CATEGORY_META.crypto;
         document.documentElement.style.setProperty('--accent-glow', state.onlyBookmarks ? 'rgba(245, 158, 11, 0.20)' : meta.accentGlow);
 
         const brandBadgeEl = document.getElementById('brandBadge');
@@ -19030,6 +19373,7 @@ function normalizePersianGlossaryTerms(rawText) {
         analysts: { bg: 'rgba(56, 189, 248, 0.20)', border: 'rgba(56, 189, 248, 0.36)' },
         fundamental: { bg: 'rgba(16, 185, 129, 0.20)', border: 'rgba(52, 211, 153, 0.34)' },
         ai: { bg: 'rgba(168, 85, 247, 0.20)', border: 'rgba(192, 132, 252, 0.34)' },
+        liqmap: { bg: 'rgba(155, 50, 97, 0.20)', border: 'rgba(227, 107, 91, 0.38)' },
         watchlist: { bg: 'rgba(45, 212, 191, 0.20)', border: 'rgba(45, 212, 191, 0.34)' }
       };
 
@@ -19130,7 +19474,7 @@ function normalizePersianGlossaryTerms(rawText) {
 
         const filters = state.onlyBookmarks
           ? ['All', 'Breaking', 'On-Chain', 'L1/L2', '$BTC', '$ETH']
-          : CATEGORY_META[state.activeTab].quickFilters;
+          : ((CATEGORY_META[state.activeTab] && CATEGORY_META[state.activeTab].quickFilters) || []);
 
         if (!filters.includes(state.activeFilter)) {
           state.activeFilter = 'All';
@@ -19530,7 +19874,7 @@ function normalizePersianGlossaryTerms(rawText) {
 
       function renderSourceFilters() {
         if (!sourceFilterRowWrap || !sourceFilterRow) return;
-        if (state.onlyBookmarks || state.activeTab === 'watchlist') {
+        if (state.onlyBookmarks || state.activeTab === 'watchlist' || state.activeTab === 'liqmap') {
           sourceFilterRowWrap.classList.add('hidden');
           return;
         }
@@ -20947,6 +21291,48 @@ function normalizePersianGlossaryTerms(rawText) {
       }
 
       function renderFeed() {
+        const inlineToolEl = document.getElementById('inlineToolSection');
+        const hasInline = Boolean(window.__mfActiveInlineSection);
+        if (inlineToolEl) inlineToolEl.classList.toggle('hidden', !hasInline);
+        if (hasInline) {
+          const liqTabEl0 = document.getElementById('liqMapTabSection');
+          if (liqTabEl0) liqTabEl0.classList.add('hidden');
+          const ffbEl0 = document.getElementById('floatingFilterBar');
+          if (ffbEl0) ffbEl0.classList.add('hidden');
+          const wlEl0 = document.getElementById('cryptoWatchlistSection');
+          if (wlEl0) wlEl0.classList.add('hidden');
+          const mbEl0 = document.getElementById('macroBriefingSection');
+          if (mbEl0) mbEl0.classList.add('hidden');
+          const ocEl0 = document.getElementById('onchainMetricsSection');
+          if (ocEl0) ocEl0.classList.add('hidden');
+          detachFeedObserver();
+          if (feedContainer) feedContainer.classList.add('hidden');
+          const sentinelEl0 = document.getElementById('feedSentinel');
+          if (sentinelEl0) sentinelEl0.classList.add('hidden');
+          return;
+        }
+        const liqTabEl = document.getElementById('liqMapTabSection');
+        const isLiqTab = !state.onlyBookmarks && state.activeTab === 'liqmap';
+        if (liqTabEl) liqTabEl.classList.toggle('hidden', !isLiqTab);
+        const ffbEl = document.getElementById('floatingFilterBar');
+        if (ffbEl) ffbEl.classList.toggle('hidden', isLiqTab);
+        if (isLiqTab) {
+          if (window.__mfHeroCarouselTimer) {
+            clearInterval(window.__mfHeroCarouselTimer);
+            window.__mfHeroCarouselTimer = null;
+          }
+          detachFeedObserver();
+          feedContainer.innerHTML = '';
+          feedContainer.classList.add('hidden');
+          const sentinelEl = document.getElementById('feedSentinel');
+          if (sentinelEl) sentinelEl.classList.add('hidden');
+          const wlEl = document.getElementById('cryptoWatchlistSection');
+          if (wlEl) wlEl.classList.add('hidden');
+          const mbEl = document.getElementById('macroBriefingSection');
+          if (mbEl) mbEl.classList.add('hidden');
+          if (typeof window.mountLiqMapInline === 'function') window.mountLiqMapInline();
+          return;
+        }
         if (!state.onlyBookmarks && state.activeTab === 'watchlist') {
           if (window.__mfHeroCarouselTimer) {
             clearInterval(window.__mfHeroCarouselTimer);
@@ -21835,11 +22221,11 @@ function normalizePersianGlossaryTerms(rawText) {
         const isDesktopV4 = (typeof window !== 'undefined') && window.innerWidth >= 1024;
         syncOnchainMetricsPlacement(isDesktopV4);
         const show = isDesktopV4
-          ? (state.activeTab !== 'watchlist')
+          ? (state.activeTab !== 'watchlist' && state.activeTab !== 'liqmap')
           : (!state.onlyBookmarks && state.activeTab === 'analysts');
         onchainMetricsSection.classList.toggle('hidden', !show);
         const _dg = document.getElementById('desktopMainGrid');
-        if (_dg) _dg.classList.toggle('is-full-width', isDesktopV4 && state.activeTab === 'watchlist');
+        if (_dg) _dg.classList.toggle('is-full-width', isDesktopV4 && (state.activeTab === 'watchlist' || state.activeTab === 'liqmap'));
         if (!show) return;
 
         const cached = safeGetStorage(STORAGE_KEY_ONCHAIN, null);
@@ -22037,6 +22423,10 @@ function normalizePersianGlossaryTerms(rawText) {
           if (sentinelEl) sentinelEl.classList.add('hidden');
           const qfWrap = quickFilterRow && quickFilterRow.parentElement;
           if (qfWrap) qfWrap.classList.add('hidden');
+          const liqTabEl = document.getElementById('liqMapTabSection');
+          if (liqTabEl) liqTabEl.classList.add('hidden');
+          const ffbEl = document.getElementById('floatingFilterBar');
+          if (ffbEl) ffbEl.classList.remove('hidden');
         }
       }
 
@@ -22180,7 +22570,13 @@ function normalizePersianGlossaryTerms(rawText) {
         btn.addEventListener('click', () => {
           const nextTab = btn.dataset.tab;
           if (!nextTab) return;
-          if (!state.onlyBookmarks && state.activeTab === nextTab) {
+          const hadInline = Boolean(window.__mfActiveInlineSection);
+          if (hadInline) {
+            window.__mfActiveInlineSection = null;
+            const inlineEl = document.getElementById('inlineToolSection');
+            if (inlineEl) inlineEl.classList.add('hidden');
+          }
+          if (!hadInline && !state.onlyBookmarks && state.activeTab === nextTab) {
             window.scrollTo({ top: 0, behavior: 'smooth' });
             return;
           }
@@ -22196,6 +22592,8 @@ function normalizePersianGlossaryTerms(rawText) {
           renderAll();
           if (state.activeTab === 'watchlist') {
             triggerMfPanelEnter(document.getElementById('cryptoWatchlistSection'));
+          } else if (state.activeTab === 'liqmap') {
+            triggerMfPanelEnter(document.getElementById('liqMapTabSection'));
           } else {
             triggerMfPanelEnter(document.getElementById('feedContainer'));
           }
@@ -22211,6 +22609,27 @@ function normalizePersianGlossaryTerms(rawText) {
           }
         });
       });
+
+      window.switchToTab = function(nextTab) {
+        if (!nextTab) return;
+        window.__mfActiveInlineSection = null;
+        const _inlineEl = document.getElementById('inlineToolSection');
+        if (_inlineEl) _inlineEl.classList.add('hidden');
+        state.onlyBookmarks = false;
+        state.activeTab = nextTab;
+        state.activeFilter = 'All';
+        state.activeSource = 'all';
+        state.activeOnchainMetric = 'all';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        renderAll();
+        if (nextTab === 'watchlist') {
+          fetchCryptoWatchlist(false);
+        } else if (nextTab === 'fundamental') {
+          generateDailyMacroBriefing({ force: false, silent: true });
+        } else if (nextTab === 'liqmap') {
+          triggerMfPanelEnter(document.getElementById('liqMapTabSection'));
+        }
+      };
 
       bookmarkFilterBtn.addEventListener('click', () => {
         state.onlyBookmarks = !state.onlyBookmarks;
@@ -29425,6 +29844,19 @@ ${JSON.stringify(compactPayload)}`;
       <div class="mf-drawer-group-wrap">
         <div class="mf-drawer-group-title">۱. مرجع و آموزش</div>
         <div class="mf-drawer-group-card">
+          <button type="button" data-v86-action="tab-ai" class="desktop-drawer-item">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="mf-drawer-ico-circle"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></span>
+              <span class="min-w-0">
+                <span class="block mf-drawer-row-title truncate">تکنولوژی و هوش مصنوعی</span>
+                <span class="block mf-drawer-row-sub truncate">اخبار تخصصی Tech &amp; AI</span>
+              </span>
+            </span>
+            <span class="flex items-center gap-1.5 shrink-0">
+              <span class="mf-v86-drawer-tag" dir="ltr">Tech &amp; AI</span>
+              <svg class="mf-drawer-chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </span>
+          </button>
           <button type="button" data-v86-action="visual-glossary" class="desktop-drawer-item">
             <span class="flex items-center gap-2.5 min-w-0">
               <span class="mf-drawer-ico-circle"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></span>
@@ -29582,7 +30014,7 @@ ${JSON.stringify(compactPayload)}`;
               </span>
             </span>
             <span class="flex items-center gap-1.5 shrink-0">
-              <span class="mf-v86-drawer-tag" dir="ltr">v91</span>
+              <span class="mf-v86-drawer-tag" dir="ltr">v94</span>
               <svg class="mf-drawer-chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
             </span>
           </button>
@@ -33866,6 +34298,7 @@ ${JSON.stringify(compactPayload)}`;
       analysts: 'تحلیل',
       fundamental: 'فاندامنتال',
       ai: 'تکنولوژی',
+      liqmap: 'نقدینگی',
       watchlist: 'رادار'
     };
     const toastEl = document.getElementById('desktopNewNewsToast');
@@ -34406,6 +34839,7 @@ ${JSON.stringify(compactPayload)}`;
       analysts: 'تحلیل',
       fundamental: 'فاندامنتال',
       ai: 'تکنولوژی',
+      liqmap: 'نقدینگی',
       watchlist: 'رادار'
     };
     const MODAL_SELECTORS = [
@@ -35109,14 +35543,13 @@ ${JSON.stringify(compactPayload)}`;
       <div class="flex items-center gap-2 min-w-0 flex-wrap">
         <div class="v91-sym-picker-wrap">
           <button type="button" id="v91LmSymBtn" class="v91-sym-trigger" dir="ltr" aria-label="انتخاب جفت‌ارز" aria-expanded="false">
-            <span id="v91LmSymLabel">BTCUSDT</span>
+            <span id="v91LmSymLabel">BTC</span>
             <svg class="w-3.5 h-3.5 opacity-65" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div id="v91LmSymPopover" class="v91-sym-popover" role="listbox" aria-label="جستجوی ۲۰۷ جفت‌ارز پرپچوال">
             <input id="v91LmSymSearch" type="search" class="v91-sym-search" placeholder="Search symbol (e.g. BTC, SOL, PEPE)..." autocomplete="off" />
             <div id="v91LmSymList" class="v91-sym-list"></div>
           </div>
-          <select id="v86LmSymbolSel" class="hidden" aria-hidden="true" tabindex="-1"></select>
         </div>
         <span class="mf-v86-drawer-tag" dir="ltr">24 hour</span>
         <span id="v86LmStatusBadge" class="text-[10px] font-bold opacity-65"></span>
@@ -35133,10 +35566,10 @@ ${JSON.stringify(compactPayload)}`;
     </div>
     <div class="v86-modal-body">
       <div class="v86-lm-shell">
-        <div class="v86-lm-threshold-bar">
-          <span class="text-[11px] font-bold shrink-0">آستانه شدت</span>
-          <input id="v86LmThreshold" type="range" min="0" max="100" step="1" value="0" class="v86-lm-range" aria-label="فیلتر آستانه شدت" />
+        <div class="v86-lm-threshold-bar" dir="ltr">
           <span id="v86LmThresholdVal" class="text-[11px] font-black tabular-nums w-12 text-left" dir="ltr">≥ 0%</span>
+          <input id="v86LmThreshold" type="range" dir="ltr" min="0" max="100" step="1" value="0" class="v86-lm-range" aria-label="فیلتر آستانه شدت" />
+          <span class="text-[11px] font-bold shrink-0" dir="rtl">آستانه شدت</span>
         </div>
 
         <div class="relative">
@@ -35152,52 +35585,68 @@ ${JSON.stringify(compactPayload)}`;
           </div>
 
           <div id="v89LmSettingsBackdrop" class="v89-lm-settings-backdrop" aria-hidden="true"></div>
-          <!-- Full Settings Drawer inside LiqMap -->
-          <aside id="v86LmSettingsDrawer" class="v86-lm-settings-drawer" aria-label="تنظیمات LiqMap">
+          <!-- Full Settings Drawer inside LiqMap (CoinGlass Parity) -->
+          <aside id="v86LmSettingsDrawer" class="v86-lm-settings-drawer" aria-label="تنظیمات LiqMap" dir="ltr">
             <div class="flex items-center justify-between pb-2 border-b border-[var(--v86-border)]">
-              <span class="text-[12.5px] font-black">تنظیمات نمایش</span>
+              <span class="text-[12.5px] font-black">Display settings</span>
               <button type="button" id="v86LmSettingsCloseBtn" class="v86-close-btn" style="width:28px;height:28px;font-size:11px;" aria-label="بستن تنظیمات">✕</button>
             </div>
             <div class="space-y-2">
-              <div class="text-[10.5px] font-extrabold opacity-75">Lens (حالت نمایش)</div>
+              <div class="text-[10.5px] font-extrabold opacity-75">Pointer mode</div>
+              <div id="v94LmPointerGrid" class="v86-lm-opt-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"></div>
+            </div>
+            <div class="space-y-2">
+              <div class="text-[10.5px] font-extrabold opacity-75">Lens</div>
               <div id="v86LmLensGrid" class="v86-lm-opt-grid"></div>
             </div>
             <div class="space-y-2">
-              <div class="text-[10.5px] font-extrabold opacity-75">Colours (پالت رنگ)</div>
+              <div class="text-[10.5px] font-extrabold opacity-75">Colours</div>
               <div id="v86LmColorGrid" class="v86-lm-opt-grid"></div>
             </div>
             <div class="space-y-2">
-              <div class="text-[10.5px] font-extrabold opacity-75">Price (نمودار قیمت)</div>
+              <div class="text-[10.5px] font-extrabold opacity-75">Price</div>
               <div id="v86LmPriceGrid" class="v86-lm-opt-grid"></div>
             </div>
             <div class="space-y-1 pt-1 border-t border-[var(--v86-border)]">
-              <div class="v86-lm-toggle-row">
-                <span>Key levels</span>
-                <button type="button" class="v86-switch is-on" data-lm-toggle="keyLevels" aria-label="نمایش سطوح کلیدی"></button>
-              </div>
-              <div class="v86-lm-toggle-row">
-                <span>Liquidation map</span>
-                <button type="button" class="v86-switch is-on" data-lm-toggle="liqMap" aria-label="نمایش نقشه لیکوییدیشن"></button>
-              </div>
-              <div class="v86-lm-toggle-row">
-                <div>
-                  <div>Long / short colours</div>
-                  <div class="text-[9.5px] font-medium opacity-60">رنگ‌بندی بر اساس لانگ و شورت</div>
+              <div class="v94-lm-check-row" data-lm-check-row="keyLevels">
+                <button type="button" role="checkbox" aria-checked="true" class="v94-lm-check-box is-checked" data-lm-check="keyLevels" aria-label="Key levels">
+                  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5L4.8 9.2L10 3"/></svg>
+                </button>
+                <div class="min-w-0">
+                  <div class="v94-lm-check-title">Key levels</div>
                 </div>
-                <button type="button" class="v86-switch" data-lm-toggle="longShortColors" aria-label="تفکیک رنگ لانگ و شورت"></button>
               </div>
-              <div class="v86-lm-toggle-row">
-                <div>
-                  <div>پنل کناری</div>
-                  <div class="text-[9.5px] font-medium opacity-60">سطوح کلیدی و خلاصه بازار کنار چارت</div>
+              <div class="v94-lm-check-row" data-lm-check-row="liqMap">
+                <button type="button" role="checkbox" aria-checked="true" class="v94-lm-check-box is-checked" data-lm-check="liqMap" aria-label="Liquidation map">
+                  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5L4.8 9.2L10 3"/></svg>
+                </button>
+                <div class="min-w-0">
+                  <div class="v94-lm-check-title">Liquidation map</div>
                 </div>
-                <button type="button" class="v86-switch is-on" data-lm-toggle="sidePanel" aria-label="نمایش پنل کناری"></button>
+              </div>
+              <div class="v94-lm-check-row" data-lm-check-row="longShortColors">
+                <button type="button" role="checkbox" aria-checked="false" class="v94-lm-check-box" data-lm-check="longShortColors" aria-label="Long / short colours">
+                  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5L4.8 9.2L10 3"/></svg>
+                </button>
+                <div class="min-w-0">
+                  <div class="v94-lm-check-title">Long / short colours</div>
+                  <div class="v94-lm-check-help">colour by long and short instead of the palette; the display form stays</div>
+                </div>
+              </div>
+              <div class="v94-lm-check-row" data-lm-check-row="sidePanel">
+                <button type="button" role="checkbox" aria-checked="true" class="v94-lm-check-box is-checked" data-lm-check="sidePanel" aria-label="Side panel">
+                  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5L4.8 9.2L10 3"/></svg>
+                </button>
+                <div class="min-w-0">
+                  <div class="v94-lm-check-title">Side panel</div>
+                  <div class="v94-lm-check-help">key levels, market overview and the other cards on the right; off, the chart takes the whole row</div>
+                </div>
               </div>
             </div>
             <div class="pt-2 border-t border-[var(--v86-border)]">
               <button type="button" id="v86LmScreenshotBtn" class="v86-lm-shot-btn">
                 <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                <span>ذخیره اسکرین‌شات</span>
+                <span>Screenshot</span>
               </button>
             </div>
           </aside>
@@ -35207,6 +35656,21 @@ ${JSON.stringify(compactPayload)}`;
           <span class="opacity-75">Above · short liquidations</span>
           <span id="v86LmUpdatedLabel" class="opacity-60"></span>
           <span class="opacity-75">Below · long liquidations</span>
+        </div>
+
+        <!-- CoinGlass-style Bottom Key-Levels Horizontal Progress Bar List -->
+        <div id="v94LmKeyLevelsStrip" class="v94-lm-keylevels-strip" dir="ltr" aria-label="Key liquidation levels">
+          <div class="v94-lm-kl-head">
+            <span>Key levels</span>
+            <span class="opacity-75">Price · Notional · % from spot</span>
+          </div>
+          <div id="v94LmKeyLevelsList" class="v94-kl-list"></div>
+        </div>
+
+        <!-- Honest Live Exchange Scope Disclosure -->
+        <div id="v94LmVenueNote" class="v94-lm-venue-note" dir="ltr">
+          <span class="v94-lm-venue-pill">6-venue aggregate</span>
+          <span>Live <code>/api/liqmap/public</code> merges <strong>Binance · Bybit · OKX · Gate · HTX · Hyperliquid</strong> (no per-exchange filter). Aster is prints-only and excluded from the LiqMap model.</span>
         </div>
       </div>
     </div>
@@ -35255,13 +35719,13 @@ ${JSON.stringify(compactPayload)}`;
     </div>
     <div class="v86-modal-body space-y-3 text-[12.5px] leading-relaxed">
       <div class="v86-kpi-card space-y-1.5">
-        <div class="text-base font-black" dir="ltr">myFeed <span class="mf-v86-drawer-tag">v91</span></div>
+        <div class="text-base font-black" dir="ltr">myFeed <span class="mf-v86-drawer-tag">v94</span></div>
         <p class="opacity-80">داشبورد یکپارچه فارسی برای رصد زنده کریپتو، اقتصاد کلان، هوش مصنوعی، واچ‌لیست، هشدار نهنگ‌ها، ترمینال توکن، اسکرینر کم‌کپ، هیت‌مپ بازار، نقشه لیکوییدیشن و واژه‌نامه جامع مصور.</p>
       </div>
       <div class="v86-kpi-grid">
         <div class="v86-kpi-card">
           <div class="v86-kpi-lbl">نسخه فرانت‌اند</div>
-          <div class="v86-kpi-val" dir="ltr">v89.0</div>
+          <div class="v86-kpi-val" dir="ltr">v94.0</div>
         </div>
         <div class="v86-kpi-card">
           <div class="v86-kpi-lbl">ایده و طراحی</div>
@@ -35366,8 +35830,18 @@ ${JSON.stringify(compactPayload)}`;
       if (modalStack.length > 0) closeV86Modal(modalStack[modalStack.length - 1]);
     }
     if (v86Backdrop) v86Backdrop.addEventListener('click', closeTopV86Modal);
+    // Close buttons (inline sections exit back to active bottom tab)
     document.querySelectorAll('[data-v86-close]').forEach(btn => {
-      btn.addEventListener('click', () => closeV86Modal(btn.getAttribute('data-v86-close')));
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-v86-close');
+        if (targetId === 'v86GlossaryModal' || targetId === 'v86TreemapModal' || targetId === 'v86TradeToolModal' || targetId === 'v86AboutModal') {
+          if (window.__mfActiveInlineSection) {
+            exitInlineSection();
+            return;
+          }
+        }
+        closeV86Modal(targetId);
+      });
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
@@ -35380,10 +35854,11 @@ ${JSON.stringify(compactPayload)}`;
       }
     });
 
-    // Re-render active theme-dependent canvas/treemap when theme changes
+    // Re-render charts on theme toggle (inline + modal)
     const themeObserver = new MutationObserver(() => {
-      if (modalStack.includes('v86TreemapModal')) renderTreemap();
-      if (modalStack.includes('v86LiqMapModal')) drawLiqMap();
+      if (window.__mfActiveInlineSection === 'treemap' || modalStack.includes('v86TreemapModal')) renderTreemap();
+      if (document.getElementById('liqMapTabSection') && !document.getElementById('liqMapTabSection').classList.contains('hidden')) drawLiqMap();
+      else if (modalStack.includes('v86LiqMapModal')) drawLiqMap();
     });
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
@@ -35396,16 +35871,17 @@ ${JSON.stringify(compactPayload)}`;
           const act = btn.getAttribute('data-v86-action');
           if (window.__mfV86Bridge && window.__mfV86Bridge.closeDrawer) window.__mfV86Bridge.closeDrawer();
           const runAction = () => {
-            if (act === 'visual-glossary') openVisualGlossaryModal();
-            else if (act === 'treemap') openTreemapModal();
-            else if (act === 'liqmap') openLiqMapModal();
-            else if (act === 'tool-rr') openTradeToolModal('rr');
-            else if (act === 'tool-mcap') openTradeToolModal('mcap');
-            else if (act === 'tool-dca') openTradeToolModal('dca');
-            else if (act === 'saved') window.__mfV86Bridge && window.__mfV86Bridge.openSaved();
+            if (act === 'tab-ai') { if (typeof window.switchToTab === 'function') window.switchToTab('ai'); }
+            else if (act === 'visual-glossary') openInlineSection('glossary');
+            else if (act === 'treemap') openInlineSection('treemap');
+            else if (act === 'liqmap') { if (typeof window.switchToTab === 'function') window.switchToTab('liqmap'); else openLiqMapModal(); }
+            else if (act === 'tool-rr') openInlineSection('tools', 'rr');
+            else if (act === 'tool-mcap') openInlineSection('tools', 'mcap');
+            else if (act === 'tool-dca') openInlineSection('tools', 'dca');
+            else if (act === 'saved') { if (typeof exitInlineSection === 'function' && window.__mfActiveInlineSection) window.__mfActiveInlineSection = null; window.__mfV86Bridge && window.__mfV86Bridge.openSaved(); }
             else if (act === 'alerts') window.__mfV86Bridge && window.__mfV86Bridge.openAlerts();
             else if (act === 'sources') window.__mfV86Bridge && window.__mfV86Bridge.openSources();
-            else if (act === 'about') openV86Modal('v86AboutModal');
+            else if (act === 'about') openInlineSection('about');
             else if (act === 'clear-cache') {
             try {
               const keep = new Set([
@@ -35439,14 +35915,123 @@ ${JSON.stringify(compactPayload)}`;
       });
     }
 
+
+    // =========================================================================
+    // v94 UNIFIED IN-FRAME SECTION SWAPPING (Glossary, Treemap, Calculators, About)
+    // =========================================================================
+    window.__mfActiveInlineSection = null;
+    const __mfInlineMounted = {};
+    let __mfPrevTabBeforeInline = 'crypto';
+
+    function ensureInlineSlot(kind) {
+      const host = document.getElementById('inlineToolSection');
+      if (!host) return null;
+      if (__mfInlineMounted[kind]) return __mfInlineMounted[kind];
+
+      const modalMap = {
+        glossary: 'v86GlossaryModal',
+        treemap: 'v86TreemapModal',
+        tools: 'v86TradeToolModal',
+        about: 'v86AboutModal'
+      };
+      const srcModal = document.getElementById(modalMap[kind]);
+      if (!srcModal) return null;
+
+      const wrap = document.createElement('div');
+      wrap.className = 'v94-inline-shell hidden';
+      wrap.setAttribute('data-inline-kind', kind);
+
+      const hdr = srcModal.querySelector('.v86-modal-header');
+      if (hdr) wrap.appendChild(hdr);
+
+      // Move any inline filter/sub-tab strip that sits between header and body
+      const extraStrips = Array.from(srcModal.children).filter(ch =>
+        ch !== hdr &&
+        !ch.classList.contains('v86-modal-body') &&
+        !ch.classList.contains('v91-ht-topbar') &&
+        !ch.classList.contains('v91-orb-row') &&
+        !ch.classList.contains('v89-lm-glass-dock')
+      );
+      extraStrips.forEach(st => {
+        st.classList.add('v94-inline-filter-bar');
+        wrap.appendChild(st);
+      });
+
+      const body = srcModal.querySelector('.v86-modal-body');
+      if (body) wrap.appendChild(body);
+
+      host.appendChild(wrap);
+      __mfInlineMounted[kind] = wrap;
+      return wrap;
+    }
+
+    function openInlineSection(kind, subKind) {
+      const host = document.getElementById('inlineToolSection');
+      if (!host) return;
+      if (!window.__mfActiveInlineSection && typeof state !== 'undefined' && state && state.activeTab) {
+        __mfPrevTabBeforeInline = state.activeTab;
+      }
+      // Close any legacy modal overlay so header & bottom dock remain unobstructed
+      modalStack.slice().forEach(id => {
+        if (id !== 'v86SvgZoomModal') closeV86Modal(id);
+      });
+
+      window.__mfActiveInlineSection = kind;
+
+      // Hide other middle-frame views
+      ['floatingFilterBar', 'feedContainer', 'feedSentinel', 'cryptoWatchlistSection', 'macroBriefingSection', 'liqMapTabSection', 'onchainMetricsSection'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+
+      host.classList.remove('hidden');
+      Object.keys(__mfInlineMounted).forEach(k => {
+        __mfInlineMounted[k].classList.add('hidden');
+      });
+      const slot = ensureInlineSlot(kind);
+      if (slot) {
+        slot.classList.remove('hidden');
+        slot.classList.remove('mf-inline-view-enter');
+        void slot.offsetWidth;
+        slot.classList.add('mf-inline-view-enter');
+      }
+
+      if (window.__myFeedScrollSync) window.__myFeedScrollSync();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+
+      if (kind === 'glossary') {
+        if (!glState.loaded && !glState.loading) loadGlossaryJson();
+        renderVisualGlossary();
+      } else if (kind === 'treemap') {
+        renderTreemap();
+        fetchTop100Heatmap().then(items => {
+          if (items.length >= 20 && window.__mfActiveInlineSection === 'treemap') renderTreemap();
+        });
+      } else if (kind === 'tools') {
+        activeTool = (subKind === 'mcap' || subKind === 'dca') ? subKind : 'rr';
+        renderTradeTool();
+      }
+    }
+    window.openInlineSection = openInlineSection;
+
+    function exitInlineSection(targetTab) {
+      window.__mfActiveInlineSection = null;
+      const host = document.getElementById('inlineToolSection');
+      if (host) host.classList.add('hidden');
+      const next = targetTab || __mfPrevTabBeforeInline || 'crypto';
+      if (typeof window.switchToTab === 'function') {
+        window.switchToTab(next);
+      }
+      if (window.__myFeedScrollSync) window.__myFeedScrollSync();
+    }
+    window.exitInlineSection = exitInlineSection;
+
     // =========================================================================
     // FEATURE 1: Trading Calculators (R:R, Target MCap, DCA)
     // =========================================================================
     let activeTool = 'rr';
     function openTradeToolModal(kind) {
-      activeTool = (kind === 'mcap' || kind === 'dca') ? kind : 'rr';
-      renderTradeTool();
-      openV86Modal('v86TradeToolModal');
+      openInlineSection('tools', kind);
     }
     window.openTradeToolModal = openTradeToolModal;
 
@@ -35850,12 +36435,7 @@ ${JSON.stringify(compactPayload)}`;
     }
 
     function openVisualGlossaryModal() {
-      openV86Modal('v86GlossaryModal');
-      if (!glState.loaded && !glState.loading) {
-        loadGlossaryJson();
-      } else {
-        renderVisualGlossary();
-      }
+      openInlineSection('glossary');
     }
     window.openVisualGlossaryModal = openVisualGlossaryModal;
 
@@ -36003,13 +36583,7 @@ ${JSON.stringify(compactPayload)}`;
     }
 
     function openTreemapModal() {
-      openV86Modal('v86TreemapModal');
-      requestAnimationFrame(renderTreemap);
-      fetchTop100Heatmap().then(items => {
-        if (items.length >= 20 && document.getElementById('v86TreemapModal')?.classList.contains('open')) {
-          renderTreemap();
-        }
-      });
+      openInlineSection('treemap');
     }
     window.openTreemapModal = openTreemapModal;
 
@@ -36176,7 +36750,8 @@ ${JSON.stringify(compactPayload)}`;
           const id = el.getAttribute('data-tm-id');
           if (id && !String(id).startsWith('scr_') && window.__mfV86Bridge && window.__mfV86Bridge.openWatchlistChart) {
             hideTip();
-            closeV86Modal('v86TreemapModal');
+            if (window.__mfActiveInlineSection === 'treemap') exitInlineSection('watchlist');
+            else closeV86Modal('v86TreemapModal');
             window.__mfV86Bridge.openWatchlistChart(id);
           }
         });
@@ -36193,28 +36768,24 @@ ${JSON.stringify(compactPayload)}`;
       'OPUSDT','PEPEUSDT','WIFUSDT','SHIBUSDT','BCHUSDT','ETCUSDT','FILUSDT','ATOMUSDT',
       'UNIUSDT','AAVEUSDT','RENDERUSDT','FETUSDT','INJUSDT','TONUSDT'
     ];
+    const LM_POINTER_MODES = ['Pan', 'Measure'];
     const LM_LENSES = ['Heat', 'Bands', 'Blocks', 'Walls', 'Levels'];
-    const LM_PRICE_MODES = ['Line', 'Candles', 'Hidden'];
+    const LM_PRICE_MODES = ['Candles', 'Line', 'Hidden'];
     const LM_PALETTES = {
-      'Magma': {
-        swatch: 'linear-gradient(90deg,#FEF0C7,#F3B282,#E36B5B,#9B3261,#2C0E3E)',
-        stops: [[254,240,199],[243,178,130],[227,107,91],[155,50,97],[44,14,62]],
-        bgLight: '#FFFFFF', bgDark: '#110D18'
-      },
-      'Rose / Mint': {
-        swatch: 'linear-gradient(90deg,#f1f5f9,#e2788a,#d13853,#4bb892,#0e9266)',
-        stops: [[15,23,42],[14,146,102],[75,184,146],[226,120,138],[209,56,83]],
-        bgLight: '#FFFFFF', bgDark: '#0F131A'
-      },
       'Viridis': {
         swatch: 'linear-gradient(90deg,#440154,#3b528b,#21918c,#5ec962,#fde725)',
         stops: [[68,1,84],[59,82,139],[33,145,140],[94,201,98],[253,231,37]],
-        bgLight: '#F8FAFC', bgDark: '#0D101B'
+        bgLight: '#F8FAFC', bgDark: '#0D101B', isDefault: true
       },
       'Deep Blue': {
         swatch: 'linear-gradient(90deg,#0f172a,#1e3a8a,#2563eb,#38bdf8,#e0f2fe)',
         stops: [[15,23,42],[30,58,138],[37,99,235],[56,189,248],[224,242,254]],
         bgLight: '#F8FAFC', bgDark: '#090D16'
+      },
+      'Magma': {
+        swatch: 'linear-gradient(90deg,#FEF0C7,#F3B282,#E36B5B,#9B3261,#2C0E3E)',
+        stops: [[254,240,199],[243,178,130],[227,107,91],[155,50,97],[44,14,62]],
+        bgLight: '#FFFFFF', bgDark: '#110D18'
       },
       'Ocean': {
         swatch: 'linear-gradient(90deg,#0c2233,#0e7490,#14b8a6,#5eead4,#ecfeff)',
@@ -36230,6 +36801,11 @@ ${JSON.stringify(compactPayload)}`;
         swatch: 'linear-gradient(90deg,#e2e8f0,#94a3b8,#475569,#1e293b,#020617)',
         stops: [[148,163,184],[100,116,139],[71,85,105],[30,41,59],[15,23,42]],
         bgLight: '#FFFFFF', bgDark: '#0E1117'
+      },
+      'Rose / Mint': {
+        swatch: 'linear-gradient(90deg,#f1f5f9,#e2788a,#d13853,#4bb892,#0e9266)',
+        stops: [[15,23,42],[14,146,102],[75,184,146],[226,120,138],[209,56,83]],
+        bgLight: '#FFFFFF', bgDark: '#0F131A'
       },
       'Amber / Azure': {
         swatch: 'linear-gradient(90deg,#1e3a8a,#3b82f6,#f8fafc,#f59e0b,#b45309)',
@@ -36248,20 +36824,34 @@ ${JSON.stringify(compactPayload)}`;
       symbols: LM_FALLBACK_SYMS.slice(),
       symbolsLoaded: false,
       threshold: 0,
+      pointerMode: 'Pan',
       lens: 'Heat',
-      palette: 'Magma',
-      priceMode: 'Line',
+      palette: 'Viridis',
+      priceMode: 'Candles',
       keyLevels: true,
       liqMap: true,
       longShortColors: false,
-      sidePanel: window.innerWidth >= 900,
+      sidePanel: true,
       loading: false,
       error: '',
       data: null,
       cache: {},
       klineCache: {},
       hoverX: null,
-      hoverY: null
+      hoverY: null,
+      panX: 0,
+      panY: 0,
+      isDragging: false,
+      dragStartX: 0,
+      dragStartY: 0,
+      dragStartPanX: 0,
+      dragStartPanY: 0,
+      isMeasuring: false,
+      measureStartX: null,
+      measureStartY: null,
+      measureEndX: null,
+      measureEndY: null,
+      selectedLevelPrice: null
     };
 
     async function fetchBinanceKlines(sym) {
@@ -36313,7 +36903,7 @@ ${JSON.stringify(compactPayload)}`;
     }
 
     function getLmColor(intensity, side, alpha) {
-      const pal = LM_PALETTES[lmState.palette] || LM_PALETTES['Magma'];
+      const pal = LM_PALETTES[lmState.palette] || LM_PALETTES['Viridis'];
       if (lmState.longShortColors) {
         const isShort = side === 'short';
         const rgb = isShort
@@ -36325,33 +36915,33 @@ ${JSON.stringify(compactPayload)}`;
       return `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha.toFixed(3)})`;
     }
 
+    function fmtLmSymShort(s) {
+      return String(s || 'BTCUSDT').toUpperCase().replace(/USDT$/i, '') || String(s || 'BTC');
+    }
+
     function populateLmSymbols(filterText) {
-      const sel = document.getElementById('v86LmSymbolSel');
       const lbl = document.getElementById('v91LmSymLabel');
       const list = document.getElementById('v91LmSymList');
-      if (lbl) lbl.textContent = lmState.symbol;
-      if (sel) {
-        sel.innerHTML = lmState.symbols.map(s => `<option value="${esc(s)}" ${s===lmState.symbol?'selected':''}>${esc(s)}</option>`).join('');
-      }
+      if (lbl) lbl.textContent = fmtLmSymShort(lmState.symbol);
       if (list) {
         const q = String(filterText || '').trim().toUpperCase();
         const filtered = q ? lmState.symbols.filter(s => s.toUpperCase().includes(q)) : lmState.symbols;
         if (!filtered.length) {
           list.innerHTML = '<div class="col-span-2 text-center text-[11px] opacity-60 py-3">Not found</div>';
         } else {
-          list.innerHTML = filtered.map(s => `<button type="button" class="v91-sym-item ${s===lmState.symbol?'is-active':''}" data-v91-sym="${esc(s)}">${esc(s)}</button>`).join('');
+          list.innerHTML = filtered.map(s => `<button type="button" class="v91-sym-item ${s===lmState.symbol?'is-active':''}" data-v91-sym="${esc(s)}">${esc(fmtLmSymShort(s))}</button>`).join('');
           list.querySelectorAll('[data-v91-sym]').forEach(btn => btn.addEventListener('click', () => {
             const picked = btn.getAttribute('data-v91-sym');
             if (!picked) return;
             lmState.symbol = picked;
-            if (sel) sel.value = picked;
-            if (lbl) lbl.textContent = picked;
+            if (lbl) lbl.textContent = fmtLmSymShort(picked);
             const pop = document.getElementById('v91LmSymPopover');
             const trg = document.getElementById('v91LmSymBtn');
             if (pop) pop.classList.remove('open');
             if (trg) trg.setAttribute('aria-expanded', 'false');
             populateLmSymbols('');
             fetchLiqMap(false);
+            triggerLiqMapReveal();
           }));
         }
       }
@@ -36430,10 +37020,35 @@ ${JSON.stringify(compactPayload)}`;
       if (rb) rb.addEventListener('click', () => fetchLiqMap(true));
     }
 
+    function syncLmPointerUi() {
+      document.querySelectorAll('[data-lm-pointer]').forEach(b => {
+        const m = b.getAttribute('data-lm-pointer');
+        b.classList.toggle('is-active', lmState.pointerMode === m);
+      });
+      const canvas = document.getElementById('v86LmCanvas');
+      if (canvas) canvas.setAttribute('data-pointer-mode', lmState.pointerMode);
+      const resetBtn = document.getElementById('v94LmResetViewBtn');
+      if (resetBtn) {
+        const dirty = Math.abs(lmState.panX) > 2 || Math.abs(lmState.panY) > 2 || lmState.measureStartX !== null;
+        resetBtn.classList.toggle('hidden', !dirty);
+      }
+    }
+
     function buildLmSettingsUi() {
+      const ptrg = document.getElementById('v94LmPointerGrid');
       const lg = document.getElementById('v86LmLensGrid');
       const cg = document.getElementById('v86LmColorGrid');
       const pg = document.getElementById('v86LmPriceGrid');
+      if (ptrg) {
+        ptrg.innerHTML = LM_POINTER_MODES.map(m => `<button type="button" class="v86-lm-opt-btn ${lmState.pointerMode===m?'is-active':''}" data-lm-pointer="${m}">${m}</button>`).join('');
+        ptrg.querySelectorAll('[data-lm-pointer]').forEach(b => b.addEventListener('click', () => {
+          lmState.pointerMode = b.getAttribute('data-lm-pointer') || 'Pan';
+          lmState.isDragging = false;
+          lmState.isMeasuring = false;
+          syncLmPointerUi();
+          drawLiqMap();
+        }));
+      }
       if (lg) {
         lg.innerHTML = LM_LENSES.map(l => `<button type="button" class="v86-lm-opt-btn ${lmState.lens===l?'is-active':''}" data-lm-lens="${l}">${l}</button>`).join('');
         lg.querySelectorAll('[data-lm-lens]').forEach(b => b.addEventListener('click', () => {
@@ -36443,7 +37058,10 @@ ${JSON.stringify(compactPayload)}`;
         }));
       }
       if (cg) {
-        cg.innerHTML = Object.keys(LM_PALETTES).map(k => `<button type="button" class="v86-lm-opt-btn ${lmState.palette===k?'is-active':''}" data-lm-pal="${esc(k)}"><span class="v86-lm-swatch" style="background:${LM_PALETTES[k].swatch}"></span><span>${esc(k)}</span></button>`).join('');
+        cg.innerHTML = Object.keys(LM_PALETTES).map(k => {
+          const badge = LM_PALETTES[k].isDefault ? '<span class="v94-lm-default-badge">Default</span>' : '';
+          return `<button type="button" class="v86-lm-opt-btn ${lmState.palette===k?'is-active':''}" data-lm-pal="${esc(k)}"><span class="v86-lm-swatch" style="background:${LM_PALETTES[k].swatch}"></span><span class="v94-lm-pal-label"><span>${esc(k)}</span>${badge}</span></button>`;
+        }).join('');
         cg.querySelectorAll('[data-lm-pal]').forEach(b => b.addEventListener('click', () => {
           lmState.palette = b.getAttribute('data-lm-pal');
           buildLmSettingsUi();
@@ -36458,12 +37076,89 @@ ${JSON.stringify(compactPayload)}`;
           drawLiqMap();
         }));
       }
-      document.querySelectorAll('[data-lm-toggle]').forEach(sw => {
-        const k = sw.getAttribute('data-lm-toggle');
-        sw.classList.toggle('is-on', Boolean(lmState[k]));
+      document.querySelectorAll('[data-lm-check]').forEach(cb => {
+        const k = cb.getAttribute('data-lm-check');
+        const on = Boolean(lmState[k]);
+        cb.classList.toggle('is-checked', on);
+        cb.setAttribute('aria-checked', String(on));
       });
       const mainGridEl = document.getElementById('v86LmMainGrid');
       if (mainGridEl) mainGridEl.classList.toggle('is-full-chart', !lmState.sidePanel);
+      syncLmPointerUi();
+    }
+
+    function fmtUsdShortNoSign(v) {
+      const n = Number(v);
+      if (!Number.isFinite(n) || n <= 0) return '0';
+      if (n >= 1e9) return (n / 1e9).toFixed(2) + 'B';
+      if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M';
+      if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
+      return n.toFixed(0);
+    }
+
+    function renderLmKeyLevelsStrip() {
+      const strip = document.getElementById('v94LmKeyLevelsStrip');
+      const listEl = document.getElementById('v94LmKeyLevelsList');
+      if (!strip || !listEl) return;
+      const d = lmState.data;
+      if (!d) {
+        listEl.innerHTML = '<div class="text-[10.5px] opacity-60 py-1">Waiting for live liquidation levels...</div>';
+        return;
+      }
+      const curPrice = Number(d.currentPrice) || 0;
+      let rows = [];
+      if (Array.isArray(d.levels) && d.levels.length > 0) {
+        rows = d.levels
+          .map(l => ({
+            price: Number(l.price),
+            usd: Number(l.totalUsd) || 0,
+            side: l.side || (Number(l.price) >= curPrice ? 'short' : 'long')
+          }))
+          .filter(r => Number.isFinite(r.price) && r.price > 0 && r.usd > 0);
+      }
+      if (rows.length < 4 && d.heatmap && Array.isArray(d.heatmap.cells) && Array.isArray(d.heatmap.bandPrices)) {
+        const bands = d.heatmap.bandPrices;
+        const agg = new Map();
+        d.heatmap.cells.forEach(c => {
+          const yIdx = Array.isArray(c) ? Number(c[1]) : Number(c.y ?? c.row);
+          const bp = (Number.isInteger(yIdx) && yIdx >= 0 && yIdx < bands.length) ? Number(bands[yIdx]) : yIdx;
+          const rawV = Array.isArray(c) ? Number(c[2]) : Number(c.intensity ?? c.v ?? c.value ?? c.usd ?? 0);
+          const absV = Math.abs(rawV);
+          if (!Number.isFinite(bp) || bp <= 0 || absV <= 0) return;
+          const key = bp.toFixed(4);
+          const prev = agg.get(key) || { price: bp, usd: 0, side: rawV < 0 ? 'long' : (rawV > 0 ? 'short' : (bp >= curPrice ? 'short' : 'long')) };
+          prev.usd += absV;
+          agg.set(key, prev);
+        });
+        rows = Array.from(agg.values());
+      }
+      rows.sort((a, b) => b.usd - a.usd);
+      const top = rows.slice(0, 8);
+      if (top.length === 0) {
+        listEl.innerHTML = '<div class="text-[10.5px] opacity-60 py-1">No active key levels in current feed.</div>';
+        return;
+      }
+      const maxUsd = Math.max(1, top[0].usd);
+      listEl.innerHTML = top.map(r => {
+        const widthPct = Math.max(6, Math.round((r.usd / maxUsd) * 100));
+        const deltaPct = curPrice > 0 ? ((r.price - curPrice) / curPrice) * 100 : 0;
+        const pctStr = (deltaPct >= 0 ? '+' : '') + deltaPct.toFixed(2) + '%';
+        const isSel = lmState.selectedLevelPrice !== null && Math.abs(lmState.selectedLevelPrice - r.price) < Math.max(0.01, curPrice * 0.0005);
+        const priceTxt = r.price >= 100 ? Math.round(r.price).toLocaleString('en-US') : r.price.toFixed(r.price >= 1 ? 2 : 4);
+        return `<button type="button" class="v94-kl-row ${isSel ? 'is-selected' : ''}" data-kl-price="${r.price}">
+          <span class="v94-kl-price">${priceTxt}</span>
+          <span class="v94-kl-track"><span class="v94-kl-bar ${r.side === 'short' ? 'is-short' : 'is-long'}" style="width:${widthPct}%"></span></span>
+          <span class="v94-kl-meta"><span class="v94-kl-usd">${fmtUsdShortNoSign(r.usd)}</span><span class="v94-kl-pct ${deltaPct >= 0 ? 'is-pos' : 'is-neg'}">${pctStr}</span></span>
+        </button>`;
+      }).join('');
+      listEl.querySelectorAll('[data-kl-price]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = Number(btn.getAttribute('data-kl-price'));
+          lmState.selectedLevelPrice = (lmState.selectedLevelPrice === p) ? null : p;
+          renderLmKeyLevelsStrip();
+          drawLiqMap();
+        });
+      });
     }
 
     function renderLmSummary() {
@@ -36499,6 +37194,7 @@ ${JSON.stringify(compactPayload)}`;
           <div class="v86-kpi-lbl">لیکویید شورت ۲۴h</div>
           <div class="v86-kpi-val is-pos" dir="ltr">${fmtUsdCompact(real.shortUsd || s.totalShortUsd || 0)}</div>
         </div>`;
+      renderLmKeyLevelsStrip();
     }
 
     function drawLiqMap() {
@@ -36514,7 +37210,7 @@ ${JSON.stringify(compactPayload)}`;
       const ctx = canvas.getContext('2d');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const pal = LM_PALETTES[lmState.palette] || LM_PALETTES['Magma'];
+      const pal = LM_PALETTES[lmState.palette] || LM_PALETTES['Viridis'];
       wrap.style.background = isLight() ? pal.bgLight : pal.bgDark;
       ctx.fillStyle = isLight() ? pal.bgLight : pal.bgDark;
       ctx.fillRect(0, 0, W, H);
@@ -36566,10 +37262,16 @@ ${JSON.stringify(compactPayload)}`;
         else return;
       }
       const padSpan = Math.max((maxP - minP) * 0.14, curPrice > 0 ? curPrice * 0.012 : 0);
-      minP -= padSpan;
-      maxP += padSpan;
+      minP = Math.max(0, minP - padSpan);
+      maxP = maxP + padSpan;
+      const baseRangeP = Math.max(1e-9, maxP - minP);
+      // Apply vertical pan offset in Pan mode
+      const priceShift = (lmState.panY / Math.max(1, plotH)) * baseRangeP;
+      minP = Math.max(0, minP + priceShift);
+      maxP = Math.max(minP + baseRangeP * 0.1, maxP + priceShift);
       const rangeP = maxP - minP;
       const yOf = (price) => padT + (1 - (price - minP) / rangeP) * plotH;
+      const xPan = lmState.panX;
       const thr = lmState.threshold / 100;
 
       // Subtle gridlines
@@ -36584,34 +37286,108 @@ ${JSON.stringify(compactPayload)}`;
       if (lmState.liqMap) {
         const maxLvlUsd = Math.max(1, ...levels.map(l => Number(l.totalUsd) || 0));
         const rawCells = (d.heatmap && Array.isArray(d.heatmap.cells)) ? d.heatmap.cells : [];
-        const has2dCells = rawCells.length > 0 && (lmState.lens === 'Heat' || lmState.lens === 'Blocks' || lmState.lens === 'Bands');
-        if (has2dCells) {
+        if (rawCells.length > 0) {
           const bands = Array.isArray(d.heatmap.bandPrices) ? d.heatmap.bandPrices : [];
-          const cols = Math.max(1, (d.heatmap.xLabels && d.heatmap.xLabels.length) || 24);
-          let maxCellVal = 0;
+          const cols = Math.max(1, (d.heatmap.xLabels && d.heatmap.xLabels.length) || 48);
+          let maxAbsVal = 0;
+          let bandStep = 0;
+          if (bands.length >= 2) {
+            const sortedB = bands.map(Number).filter(Number.isFinite).sort((a, b) => a - b);
+            if (sortedB.length >= 2) {
+              const diffs = [];
+              for (let k = 1; k < sortedB.length; k++) {
+                const df = sortedB[k] - sortedB[k - 1];
+                if (df > 0) diffs.push(df);
+              }
+              if (diffs.length) {
+                diffs.sort((a, b) => a - b);
+                bandStep = diffs[Math.floor(diffs.length / 2)];
+              }
+            }
+          }
           const parsedCells = [];
           for (let i = 0; i < rawCells.length; i++) {
             const c = rawCells[i];
             if (!c) continue;
             const xi = Array.isArray(c) ? Number(c[0]) : Number(c.x ?? c.col ?? c.t ?? 0);
-            const rawY = Array.isArray(c) ? Number(c[1]) : Number(c.price ?? c.p ?? bands[c.y ?? c.row ?? 0] ?? 0);
-            const v = Array.isArray(c) ? Number(c[2]) : Number(c.intensity ?? c.v ?? c.value ?? c.usd ?? 0);
-            if (!Number.isFinite(xi) || !Number.isFinite(rawY) || !Number.isFinite(v) || v <= 0) continue;
-            if (v > maxCellVal) maxCellVal = v;
-            parsedCells.push({ xi, bp: rawY, v });
+            let bp = NaN;
+            if (Array.isArray(c)) {
+              const yRaw = Number(c[1]);
+              if (Number.isInteger(yRaw) && yRaw >= 0 && yRaw < bands.length && Number.isFinite(Number(bands[yRaw]))) {
+                bp = Number(bands[yRaw]);
+              } else {
+                bp = yRaw;
+              }
+            } else {
+              const yIdx = c.y ?? c.row;
+              bp = Number(c.price ?? c.p ?? (yIdx !== undefined ? bands[yIdx] : NaN));
+            }
+            const rawV = Array.isArray(c) ? Number(c[2]) : Number(c.intensity ?? c.v ?? c.value ?? c.usd ?? 0);
+            const absV = Math.abs(rawV);
+            if (!Number.isFinite(xi) || !Number.isFinite(bp) || !Number.isFinite(absV) || absV <= 0) continue;
+            if (absV > maxAbsVal) maxAbsVal = absV;
+            const side = rawV < 0 ? 'long' : (rawV > 0 ? 'short' : (bp >= curPrice ? 'short' : 'long'));
+            parsedCells.push({ xi, bp, absV, side });
           }
-          const normDiv = maxCellVal > 1.2 ? maxCellVal : 1;
+          const normDiv = Math.max(maxAbsVal, 1e-9);
           const cw = plotW / cols;
-          const ch = Math.max(3, Math.min(18, plotH / Math.max(12, bands.length || 32)));
-          const minCut = Math.max(thr, 0.10);
-          parsedCells.forEach(cell => {
-            const inten = Math.max(0, Math.min(1, cell.v / normDiv));
-            if (inten <= minCut || cell.bp < minP || cell.bp > maxP) return;
-            const side = cell.bp >= curPrice ? 'short' : 'long';
+          const stepPx = bandStep > 0 ? Math.abs(yOf(curPrice) - yOf(curPrice + bandStep)) : (plotH / Math.max(12, bands.length || 18));
+          const ch = Math.max(4, Math.min(34, stepPx));
+          const minCut = thr > 0 ? thr : 0.02;
+
+          if (lmState.lens === 'Heat' || lmState.lens === 'Blocks') {
             const gap = lmState.lens === 'Blocks' ? 1 : 0;
-            ctx.fillStyle = getLmColor(inten, side, Math.min(0.96, 0.42 + inten * 0.56));
-            ctx.fillRect(padL + cell.xi * cw + gap * 0.5, yOf(cell.bp) - ch / 2, Math.max(2, cw - gap + 0.5), Math.max(2, ch - gap * 0.5));
-          });
+            parsedCells.forEach(cell => {
+              const inten = Math.max(0, Math.min(1, cell.absV / normDiv));
+              if (inten < minCut || cell.bp + bandStep * 0.5 < minP || cell.bp - bandStep * 0.5 > maxP) return;
+              const yTop = yOf(cell.bp) - ch / 2;
+              const drawY = Math.max(padT, yTop);
+              const drawH = Math.min(padT + plotH, yTop + ch) - drawY;
+              if (drawH <= 0.5) return;
+              const _ap = (typeof _lmAnimProgress === 'number') ? _lmAnimProgress : 1;
+              if (cell.xi / Math.max(1, cols - 1) > Math.min(1, _ap * 1.15)) return;
+              ctx.fillStyle = getLmColor(inten, cell.side, Math.min(0.96, (0.34 + inten * 0.62) * Math.min(1, _ap * 1.25)));
+              const drawX = padL + cell.xi * cw + gap * 0.5 + xPan;
+              if (drawX + cw >= padL && drawX <= padL + plotW) {
+                ctx.fillRect(drawX, drawY, Math.max(1.5, cw - gap + 0.6), Math.max(1.5, drawH - gap * 0.5));
+              }
+            });
+          } else {
+            // Aggregate per price band for Bands / Walls / Levels lenses
+            const bandAgg = new Map();
+            parsedCells.forEach(cell => {
+              if (cell.bp + bandStep * 0.5 < minP || cell.bp - bandStep * 0.5 > maxP) return;
+              const key = cell.bp.toFixed(6);
+              const prev = bandAgg.get(key) || { bp: cell.bp, maxAbs: 0, sumAbs: 0, count: 0, side: cell.side };
+              if (cell.absV > prev.maxAbs) { prev.maxAbs = cell.absV; prev.side = cell.side; }
+              prev.sumAbs += cell.absV;
+              prev.count += 1;
+              bandAgg.set(key, prev);
+            });
+            bandAgg.forEach(b => {
+              const inten = Math.max(0, Math.min(1, (lmState.lens === 'Bands' ? (b.sumAbs / Math.max(1, b.count)) : b.maxAbs) / normDiv));
+              if (inten < minCut) return;
+              const y = yOf(b.bp);
+              if (lmState.lens === 'Bands') {
+                const yTop = Math.max(padT, y - ch * 0.48);
+                const drawH = Math.min(padT + plotH, y + ch * 0.48) - yTop;
+                if (drawH <= 0.5) return;
+                ctx.fillStyle = getLmColor(inten, b.side, Math.min(0.92, 0.30 + inten * 0.62));
+                ctx.fillRect(padL, yTop, plotW, drawH);
+              } else if (lmState.lens === 'Walls') {
+                const wallW = Math.max(14, plotW * Math.min(1, inten * 0.94));
+                const yTop = Math.max(padT, y - ch * 0.42);
+                const drawH = Math.min(padT + plotH, y + ch * 0.42) - yTop;
+                if (drawH <= 0.5) return;
+                ctx.fillStyle = getLmColor(inten, b.side, Math.min(0.95, 0.42 + inten * 0.54));
+                ctx.fillRect(padL + plotW - wallW, yTop, wallW, drawH);
+              } else if (lmState.lens === 'Levels') {
+                ctx.strokeStyle = getLmColor(inten, b.side, Math.min(0.98, 0.48 + inten * 0.50));
+                ctx.lineWidth = Math.max(1.8, 1.5 + inten * 3.0);
+                ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
+              }
+            });
+          }
         } else {
           levels.forEach(l => {
             const price = Number(l.price);
@@ -36678,7 +37454,8 @@ ${JSON.stringify(compactPayload)}`;
         if (lmState.priceMode === 'Candles') {
           const cw = Math.max(2.5, Math.min(9, xStep * 0.66));
           series.forEach((pt, idx) => {
-            const x = padL + idx * xStep;
+            const x = padL + idx * xStep + xPan;
+            if (x < padL - cw || x > padL + plotW + cw) return;
             const o = Number(pt.open ?? pt.o ?? pt.price ?? pt[1]);
             const c = Number(pt.close ?? pt.c ?? pt.price ?? pt[1]);
             const h = Number(pt.high ?? pt.h ?? Math.max(o, c));
@@ -36700,10 +37477,12 @@ ${JSON.stringify(compactPayload)}`;
           ctx.lineJoin = 'round';
           ctx.lineCap = 'round';
           ctx.beginPath();
-          series.forEach((pt, idx) => {
+          const _apLine = (typeof _lmAnimProgress === 'number') ? _lmAnimProgress : 1;
+          const _visLen = Math.max(2, Math.round(series.length * _apLine));
+          series.slice(0, _visLen).forEach((pt, idx) => {
             const p = Number(pt && (pt.price ?? pt.close ?? pt.c ?? (Array.isArray(pt) ? pt[1] : NaN)));
             if (!Number.isFinite(p)) return;
-            const x = padL + idx * xStep;
+            const x = padL + idx * xStep + xPan;
             const y = yOf(p);
             if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
           });
@@ -36799,6 +37578,79 @@ ${JSON.stringify(compactPayload)}`;
         ctx.textBaseline = 'middle';
         ctx.fillText(label, tx + 8, ty + 11);
       }
+
+      // Highlight selected Key-Levels row on canvas
+      if (lmState.selectedLevelPrice !== null && Number.isFinite(lmState.selectedLevelPrice)) {
+        const sy = yOf(lmState.selectedLevelPrice);
+        if (sy >= padT && sy <= padT + plotH) {
+          ctx.save();
+          ctx.strokeStyle = isLight() ? '#0E9266' : '#4BB892';
+          ctx.lineWidth = 1.8;
+          ctx.setLineDash([6, 3]);
+          ctx.beginPath(); ctx.moveTo(padL, sy); ctx.lineTo(padL + plotW, sy); ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // CoinGlass Measure Mode dashed-box overlay (price delta $, %, notional USD)
+      if (lmState.measureStartX !== null && lmState.measureStartY !== null && lmState.measureEndX !== null && lmState.measureEndY !== null) {
+        const x0 = Math.max(padL, Math.min(padL + plotW, lmState.measureStartX));
+        const y0 = Math.max(padT, Math.min(padT + plotH, lmState.measureStartY));
+        const x1 = Math.max(padL, Math.min(padL + plotW, lmState.measureEndX));
+        const y1 = Math.max(padT, Math.min(padT + plotH, lmState.measureEndY));
+        const bx = Math.min(x0, x1);
+        const by = Math.min(y0, y1);
+        const bw = Math.abs(x1 - x0);
+        const bh = Math.abs(y1 - y0);
+        if (bw > 6 || bh > 6) {
+          const pStart = maxP - ((y0 - padT) / plotH) * rangeP;
+          const pEnd = maxP - ((y1 - padT) / plotH) * rangeP;
+          const pLow = Math.min(pStart, pEnd);
+          const pHigh = Math.max(pStart, pEnd);
+          const pDelta = pEnd - pStart;
+          const pctDelta = pStart > 0 ? (pDelta / pStart) * 100 : 0;
+          const isUp = pDelta >= 0;
+          const strokeCol = isUp ? (isLight() ? '#0E9266' : '#4BB892') : (isLight() ? '#D13853' : '#E2788A');
+          const fillCol = isUp ? 'rgba(14,146,102,0.12)' : 'rgba(209,56,83,0.12)';
+
+          // Compute notional inside selected price band from real levels/cells
+          let boxNotional = 0;
+          levels.forEach(l => {
+            const lp = Number(l.price);
+            if (lp >= pLow && lp <= pHigh) boxNotional += (Number(l.totalUsd) || 0);
+          });
+
+          ctx.save();
+          ctx.fillStyle = fillCol;
+          ctx.fillRect(bx, by, bw, bh);
+          ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = strokeCol;
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(bx, by, bw, bh);
+          ctx.restore();
+
+          const sign = pDelta >= 0 ? '+' : '-';
+          const dAbs = Math.abs(pDelta);
+          const dStr = dAbs >= 100 ? Math.round(dAbs).toLocaleString('en-US') : dAbs.toFixed(dAbs >= 1 ? 2 : 4);
+          const pctStr = `${pctDelta >= 0 ? '+' : ''}${pctDelta.toFixed(2)}%`;
+          const mLabel = `${sign}$${dStr} (${pctStr}) · ${fmtUsdCompact(boxNotional)}`;
+          ctx.font = '800 10.5px "Plus Jakarta Sans", sans-serif';
+          const tw = ctx.measureText(mLabel).width + 18;
+          const tx = Math.max(padL + 4, Math.min(padL + plotW - tw - 4, bx + bw / 2 - tw / 2));
+          const ty = by > padT + 28 ? by - 26 : Math.min(padT + plotH - 24, by + bh + 4);
+          ctx.fillStyle = isLight() ? 'rgba(15,23,42,0.92)' : 'rgba(15,23,42,0.92)';
+          ctx.beginPath();
+          ctx.roundRect ? ctx.roundRect(tx, ty, tw, 22, 6) : ctx.rect(tx, ty, tw, 22);
+          ctx.fill();
+          ctx.strokeStyle = strokeCol;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(mLabel, tx + tw / 2, ty + 11);
+        }
+      }
     }
 
 
@@ -36847,18 +37699,110 @@ ${JSON.stringify(compactPayload)}`;
       });
     }
 
-    function openLiqMapModal() {
+    let _lmAnimRaf = 0;
+    let _lmAnimProgress = 1;
+    function triggerLiqMapReveal() {
+      if (_lmAnimRaf) cancelAnimationFrame(_lmAnimRaf);
+      const start = performance.now();
+      const dur = 420;
+      _lmAnimProgress = 0;
+      const tick = (now) => {
+        const t = Math.min(1, (now - start) / dur);
+        _lmAnimProgress = 1 - Math.pow(1 - t, 3);
+        drawLiqMap();
+        if (t < 1) {
+          _lmAnimRaf = requestAnimationFrame(tick);
+        } else {
+          _lmAnimProgress = 1;
+          _lmAnimRaf = 0;
+        }
+      };
+      _lmAnimRaf = requestAnimationFrame(tick);
+    }
+    window.triggerLiqMapReveal = triggerLiqMapReveal;
+
+    function buildInlineLiqMapToolbar() {
+      const host = document.getElementById('liqMapTabSection');
+      if (!host || host.dataset.lmMounted === '1') return;
+      const shell = document.querySelector('#v86LiqMapModal .v86-lm-shell');
+      const symWrap = document.querySelector('#v86LiqMapModal .v91-sym-picker-wrap');
+      const refBtn = document.getElementById('v86LmRefreshBtn');
+      const setBtn = document.getElementById('v86LmSettingsBtn');
+      const statusBadge = document.getElementById('v86LmStatusBadge');
+      if (!shell) return;
+      const toolbar = document.createElement('div');
+      toolbar.id = 'v92LmInlineToolbar';
+      toolbar.className = 'flex items-center justify-between gap-2 mb-2.5 px-1';
+      const left = document.createElement('div');
+      left.className = 'flex items-center gap-2 min-w-0 flex-wrap';
+      if (symWrap) left.appendChild(symWrap);
+      const tfTag = document.createElement('span');
+      tfTag.className = 'mf-v86-drawer-tag';
+      tfTag.setAttribute('dir', 'ltr');
+      tfTag.textContent = '24 hour';
+      left.appendChild(tfTag);
+      if (statusBadge) left.appendChild(statusBadge);
+      const right = document.createElement('div');
+      right.className = 'flex items-center gap-1.5 shrink-0 flex-wrap justify-end';
+      const ptrSeg = document.createElement('div');
+      ptrSeg.className = 'v94-lm-pointer-seg';
+      ptrSeg.setAttribute('dir', 'ltr');
+      ptrSeg.setAttribute('role', 'group');
+      ptrSeg.setAttribute('aria-label', 'Pointer mode');
+      ptrSeg.innerHTML = `<button type="button" class="v94-lm-pointer-btn ${lmState.pointerMode==='Pan'?'is-active':''}" data-lm-pointer="Pan">Pan</button><button type="button" class="v94-lm-pointer-btn ${lmState.pointerMode==='Measure'?'is-active':''}" data-lm-pointer="Measure">Measure</button>`;
+      ptrSeg.querySelectorAll('[data-lm-pointer]').forEach(b => b.addEventListener('click', () => {
+        lmState.pointerMode = b.getAttribute('data-lm-pointer') || 'Pan';
+        lmState.isDragging = false;
+        lmState.isMeasuring = false;
+        buildLmSettingsUi();
+        drawLiqMap();
+      }));
+      const resetViewBtn = document.createElement('button');
+      resetViewBtn.id = 'v94LmResetViewBtn';
+      resetViewBtn.type = 'button';
+      resetViewBtn.className = 'v94-lm-reset-btn hidden';
+      resetViewBtn.setAttribute('dir', 'ltr');
+      resetViewBtn.textContent = 'Reset';
+      resetViewBtn.addEventListener('click', () => {
+        lmState.panX = 0; lmState.panY = 0;
+        lmState.measureStartX = lmState.measureStartY = lmState.measureEndX = lmState.measureEndY = null;
+        lmState.selectedLevelPrice = null;
+        syncLmPointerUi();
+        renderLmKeyLevelsStrip();
+        drawLiqMap();
+      });
+      right.appendChild(resetViewBtn);
+      right.appendChild(ptrSeg);
+      if (refBtn) right.appendChild(refBtn);
+      if (setBtn) right.appendChild(setBtn);
+      toolbar.appendChild(left);
+      toolbar.appendChild(right);
+      host.innerHTML = '';
+      host.appendChild(toolbar);
+      host.appendChild(shell);
+      host.dataset.lmMounted = '1';
+    }
+
+    function mountLiqMapInline() {
+      buildInlineLiqMapToolbar();
       populateLmSymbols();
       buildLmSettingsUi();
-      openV86Modal('v86LiqMapModal');
       fetchLmSymbolsOnce();
       fetchLiqMap(false);
+      requestAnimationFrame(() => triggerLiqMapReveal());
+    }
+    window.mountLiqMapInline = mountLiqMapInline;
+
+    function openLiqMapModal() {
+      if (typeof window.switchToTab === 'function') {
+        window.switchToTab('liqmap');
+        return;
+      }
+      mountLiqMapInline();
     }
     window.openLiqMapModal = openLiqMapModal;
 
     // Bind LiqMap controls
-    const lmSymSel = document.getElementById('v86LmSymbolSel');
-    if (lmSymSel) lmSymSel.addEventListener('change', () => { lmState.symbol = lmSymSel.value; fetchLiqMap(false); });
     const lmRefBtn = document.getElementById('v86LmRefreshBtn');
     if (lmRefBtn) lmRefBtn.addEventListener('click', () => fetchLiqMap(true));
     const lmSetBtn = document.getElementById('v86LmSettingsBtn');
@@ -36892,11 +37836,17 @@ ${JSON.stringify(compactPayload)}`;
       if (lmThrVal) lmThrVal.textContent = `≥ ${lmState.threshold}%`;
       drawLiqMap();
     });
-    document.querySelectorAll('[data-lm-toggle]').forEach(sw => {
-      sw.addEventListener('click', () => {
-        const k = sw.getAttribute('data-lm-toggle');
+    document.querySelectorAll('[data-lm-check-row]').forEach(row => {
+      row.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        const k = row.getAttribute('data-lm-check-row');
+        if (!k) return;
         lmState[k] = !lmState[k];
-        sw.classList.toggle('is-on', lmState[k]);
+        const cb = row.querySelector('[data-lm-check]');
+        if (cb) {
+          cb.classList.toggle('is-checked', lmState[k]);
+          cb.setAttribute('aria-checked', String(lmState[k]));
+        }
         if (k === 'sidePanel') {
           const mg = document.getElementById('v86LmMainGrid');
           if (mg) mg.classList.toggle('is-full-chart', !lmState.sidePanel);
@@ -36914,7 +37864,7 @@ ${JSON.stringify(compactPayload)}`;
         if (window.__mfV86Bridge) window.__mfV86Bridge.toast('چارت برای ذخیره آماده نیست', 'error');
         return;
       }
-      const pal = LM_PALETTES[lmState.palette] || LM_PALETTES['Magma'];
+      const pal = LM_PALETTES[lmState.palette] || LM_PALETTES['Viridis'];
       const bg = isLight() ? pal.bgLight : pal.bgDark;
       const fg = isLight() ? '#0F172A' : '#F8FAFC';
       const muted = isLight() ? '#64748B' : '#94A3B8';
@@ -36970,23 +37920,77 @@ ${JSON.stringify(compactPayload)}`;
 
     const lmCanvas = document.getElementById('v86LmCanvas');
     if (lmCanvas) {
-      const updateHover = (ev) => {
+      lmCanvas.setAttribute('data-pointer-mode', lmState.pointerMode);
+      const getXY = (ev) => {
         const r = lmCanvas.getBoundingClientRect();
         const cx = ev.clientX ?? (ev.touches && ev.touches[0] && ev.touches[0].clientX);
         const cy = ev.clientY ?? (ev.touches && ev.touches[0] && ev.touches[0].clientY);
-        if (cx == null || cy == null) return;
-        lmState.hoverX = cx - r.left;
-        lmState.hoverY = cy - r.top;
-        drawLiqMap();
+        if (cx == null || cy == null) return null;
+        return { x: cx - r.left, y: cy - r.top };
       };
-      lmCanvas.addEventListener('pointermove', updateHover);
-      lmCanvas.addEventListener('pointerdown', updateHover);
-      lmCanvas.addEventListener('pointerleave', () => { lmState.hoverX = null; lmState.hoverY = null; drawLiqMap(); });
+      lmCanvas.addEventListener('pointerdown', (ev) => {
+        const pt = getXY(ev);
+        if (!pt) return;
+        lmState.hoverX = pt.x;
+        lmState.hoverY = pt.y;
+        if (lmState.pointerMode === 'Measure') {
+          lmState.isMeasuring = true;
+          lmState.measureStartX = pt.x;
+          lmState.measureStartY = pt.y;
+          lmState.measureEndX = pt.x;
+          lmState.measureEndY = pt.y;
+        } else {
+          lmState.isDragging = true;
+          lmState.dragStartX = pt.x;
+          lmState.dragStartY = pt.y;
+          lmState.dragStartPanX = lmState.panX;
+          lmState.dragStartPanY = lmState.panY;
+          lmCanvas.classList.add('is-panning');
+        }
+        try { lmCanvas.setPointerCapture && lmCanvas.setPointerCapture(ev.pointerId); } catch (_) {}
+        syncLmPointerUi();
+        drawLiqMap();
+      });
+      lmCanvas.addEventListener('pointermove', (ev) => {
+        const pt = getXY(ev);
+        if (!pt) return;
+        lmState.hoverX = pt.x;
+        lmState.hoverY = pt.y;
+        if (lmState.isMeasuring && lmState.pointerMode === 'Measure') {
+          lmState.measureEndX = pt.x;
+          lmState.measureEndY = pt.y;
+        } else if (lmState.isDragging && lmState.pointerMode === 'Pan') {
+          lmState.panX = Math.max(-240, Math.min(240, lmState.dragStartPanX + (pt.x - lmState.dragStartX)));
+          lmState.panY = Math.max(-220, Math.min(220, lmState.dragStartPanY + (pt.y - lmState.dragStartY)));
+          syncLmPointerUi();
+        }
+        drawLiqMap();
+      });
+      const endPointer = () => {
+        lmState.isDragging = false;
+        lmState.isMeasuring = false;
+        lmCanvas.classList.remove('is-panning');
+        syncLmPointerUi();
+      };
+      lmCanvas.addEventListener('pointerup', endPointer);
+      lmCanvas.addEventListener('pointercancel', endPointer);
+      lmCanvas.addEventListener('pointerleave', () => {
+        lmState.hoverX = null;
+        lmState.hoverY = null;
+        endPointer();
+        drawLiqMap();
+      });
+      lmCanvas.addEventListener('dblclick', () => {
+        lmState.panX = 0; lmState.panY = 0;
+        lmState.measureStartX = lmState.measureStartY = lmState.measureEndX = lmState.measureEndY = null;
+        syncLmPointerUi();
+        drawLiqMap();
+      });
     }
 
     window.addEventListener('resize', () => {
-      if (modalStack.includes('v86TreemapModal')) renderTreemap();
-      if (modalStack.includes('v86LiqMapModal')) drawLiqMap();
+      if (window.__mfActiveInlineSection === 'treemap' || modalStack.includes('v86TreemapModal')) renderTreemap();
+      if ((document.getElementById('liqMapTabSection') && !document.getElementById('liqMapTabSection').classList.contains('hidden')) || modalStack.includes('v86LiqMapModal')) drawLiqMap();
     });
   })();
   </script>
