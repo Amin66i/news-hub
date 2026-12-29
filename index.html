@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- index_v86_final.html — myFeed Frontend v86 (Unified Desktop+Mobile 4-Group Hamburger Drawer w/ 3 Live Trade Calculators | Illustrated Visual Glossary w/ Lazy ./glossary.json & 15 Theme-Adaptive SVGs | Zero-API Squarified Crypto Market Heatmap (Treemap) | CoinGlass Magma-Style Liquidation Heatmap (LiqMap) w/ 5 Lenses, 9 Palettes & Settings Drawer | All v85/v84/v83/v82 Invariants Intact)
+<!-- index_v87_final.html — myFeed Frontend v87 (7-Day Screener Journal «رصد ۷ روزه» w/ Timeframe/Sort Filters & Discovery Detail Box | All v86/v85 Invariants Intact)
+     Prev: index_v86_final.html — myFeed Frontend v86 (Unified Desktop+Mobile 4-Group Hamburger Drawer w/ 3 Live Trade Calculators | Illustrated Visual Glossary w/ Lazy ./glossary.json & 15 Theme-Adaptive SVGs | Zero-API Squarified Crypto Market Heatmap (Treemap) | CoinGlass Magma-Style Liquidation Heatmap (LiqMap) w/ 5 Lenses, 9 Palettes & Settings Drawer | All v85/v84/v83/v82 Invariants Intact)
      Prev: index_v85_final.html — myFeed Frontend v85 (Desktop Vertically Centered #whDetailSheet/#scrDetailSheet/.wl-chart-sheet Modals | #whDetailSheet Clean Volume Share Copy | Upgraded Balanced 48h Whale Sentiment Glass Banner w/ Ratio Bar & 4-Card Net Flow | Roomier Premium Whale Alert Capsules w/ Larger Crisp Logos/Type/Hover Glass | Whiter Cooler Frosted Glass Token Terminal Capsules | All v84/v83/v82 Invariants Intact)
      Prev: index_v84_final.html — myFeed Frontend v84 (myFeed Screener Header Cleanup + Real Logos w/ Chain Mini-Badge + LTR Monogram Fix + Minimal Diamond Gem Icon + Theme-Matched Pills + 6 Legacy #0284c7 Cleanup + #whDetailSheet 100% In-App & Volume Share + 4-Trigger Notification Center)
      Prev: index_v83_final.html — myFeed Frontend v83 (Screener Detail Sheet Swipe-to-Dismiss + Elastic GPU Spring + Exact Market Pulse Green/Red Bar | Whale Alert Capsules RTL Real Coin Logos + Frosted-Glass Neutral Styling w/ Zero Loud Amber | #whDetailSheet Enriched Worker/Watchlist Prices & Volume Share + Theme-Matched Watchlist/Chart Button | Whiter Cleaner Light Theme & Zero Stray Bright Blue CTAs | Subtle NearBlocks Attribution in Token Terminal NEAR View | All v82/v81 Invariants Intact)
@@ -5661,6 +5662,117 @@
       scrollbar-width: none;
     }
     .mf-scr-preset-bar::-webkit-scrollbar { display: none; }
+    /* === v87: 7-Day Screener Archive («رصد ۷ روزه») Controls & Cards === */
+    .mf-scr-hist-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .mf-scr-tf-bar,
+    .mf-scr-sort-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .mf-scr-tf-bar::-webkit-scrollbar,
+    .mf-scr-sort-bar::-webkit-scrollbar { display: none; }
+    .mf-scr-tf-chip {
+      padding: 3.5px 9px;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+    .mf-scr-tf-chip.is-active {
+      background: rgba(75, 184, 146, 0.18);
+      color: #4BB892;
+      border-color: rgba(75, 184, 146, 0.42);
+    }
+    html[data-theme="light"] .mf-scr-tf-chip {
+      background: rgba(255, 255, 255, 0.58);
+      border-color: rgba(15, 23, 42, 0.09);
+      color: #475569;
+    }
+    html[data-theme="light"] .mf-scr-tf-chip.is-active {
+      background: rgba(14, 146, 102, 0.12);
+      color: #0E9266;
+      border-color: rgba(14, 146, 102, 0.34);
+    }
+    .mf-scr-sort-chip {
+      padding: 3px 8px;
+      border-radius: 9999px;
+      font-size: 9.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: transparent;
+      color: rgba(203, 213, 225, 0.78);
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+    .mf-scr-sort-chip.is-active {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+    html[data-theme="light"] .mf-scr-sort-chip {
+      border-color: rgba(15, 23, 42, 0.08);
+      color: #64748b;
+    }
+    html[data-theme="light"] .mf-scr-sort-chip.is-active {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: rgba(15, 23, 42, 0.14);
+    }
+    .mf-scr-hist-peak-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 9999px;
+      font-size: 9px;
+      font-weight: 800;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      background: rgba(75, 184, 146, 0.16);
+      color: #4BB892;
+      border: 1px solid rgba(75, 184, 146, 0.32);
+    }
+    html[data-theme="light"] .mf-scr-hist-peak-pill {
+      background: rgba(14, 146, 102, 0.10);
+      color: #0E9266;
+      border-color: rgba(14, 146, 102, 0.26);
+    }
+    .mf-scr-hist-prices {
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(226, 232, 240, 0.78);
+      font-variant-numeric: tabular-nums;
+    }
+    html[data-theme="light"] .mf-scr-hist-prices {
+      color: #475569;
+    }
+    .mf-scr-hot-pill-inner { display: inline-flex; align-items: center; gap: 4px; direction: ltr; unicode-bidi: isolate; }
+    .mf-scr-flame-ico { display: inline-flex; align-items: center; justify-content: center; width: 12px; height: 12px; color: #4BB892; flex-shrink: 0; }
+    html[data-theme="light"] .mf-scr-flame-ico { color: #0E9266; }
+    .mf-scr-preset-pill.is-active .mf-scr-flame-ico { color: #0E9266; }
+    .mf-scr-flame-ico svg { width: 12px; height: 12px; display: block; }
+    .mf-scr-hist-detail-box {
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: rgba(75, 184, 146, 0.08);
+      border: 1px solid rgba(75, 184, 146, 0.22);
+    }
+    html[data-theme="light"] .mf-scr-hist-detail-box {
+      background: rgba(14, 146, 102, 0.06);
+      border-color: rgba(14, 146, 102, 0.20);
+    }
     .mf-scr-preset-pill {
       padding: 5px 11px;
       border-radius: 9999px;
@@ -13832,6 +13944,13 @@ function normalizePersianGlossaryTerms(rawText) {
       let scrUpdatedAt = 0;
       let scrSource = '';
       let scrStale = false;
+      // v87: 7-day Screener Archive («رصد ۷ روزه») state
+      let scrHistTf = 'all'; // 'all' | '1h' | '4h' | '24h' | '7d'
+      let scrHistSort = 'newest'; // 'newest' | 'gain' | 'peak'
+      let scrHistItems = [];
+      let scrHistLoading = false;
+      let scrHistError = '';
+      let scrHistUpdatedAt = 0;
 
       const RX_CHAIN_LABELS = {
         all: 'همه شبکه‌ها',
@@ -14107,7 +14226,34 @@ function normalizePersianGlossaryTerms(rawText) {
           : '';
 
         const coinId = String(row.address || sym).trim().toLowerCase();
+        const histGainVal = rxFiniteOrNull(row.gainPct);
+        const histPeakMult = rxFiniteOrNull(row.peakMultiple);
+        const histDiscPrice = rxFiniteOrNull(row.discoveredPrice);
+        const histBoxHtml = (row._isHistoryItem || histDiscPrice !== null)
+          ? `<div class="mf-scr-hist-detail-box space-y-1.5">
+               <div class="flex items-center justify-between text-[10.5px] font-extrabold">
+                 <span>آرشیو رصد ۷ روزه</span>
+                 <span class="opacity-75 text-[10px]">${escapeHtml(scrHistRelTimeFa(row.discoveredAtMs || row.discoveredAt))}</span>
+               </div>
+               <div class="grid grid-cols-3 gap-2 pt-0.5 text-center">
+                 <div>
+                   <div class="text-[9.5px] opacity-70">قیمت ثبت</div>
+                   <div class="text-[11px] font-black tabular-nums mt-0.5" dir="ltr">${escapeHtml(rxFmtPrice(row.discoveredPrice))}</div>
+                 </div>
+                 <div>
+                   <div class="text-[9.5px] opacity-70">رشد از کشف</div>
+                   <div class="text-[11px] font-black tabular-nums mt-0.5 ${histGainVal !== null ? (histGainVal >= 0 ? 'mf-scr-pos-text' : 'mf-scr-neg-text') : ''}" dir="ltr">${escapeHtml(scrHistFmtPct(histGainVal))}</div>
+                 </div>
+                 <div>
+                   <div class="text-[9.5px] opacity-70">اوج رشد</div>
+                   <div class="text-[11px] font-black tabular-nums mf-scr-pos-text mt-0.5" dir="ltr">${escapeHtml(histPeakMult !== null ? scrHistFmtMultiple(histPeakMult) : '—')}</div>
+                 </div>
+               </div>
+             </div>`
+          : '';
+
         bodyEl.innerHTML = `
+          ${histBoxHtml}
           ${gridHtml}
           ${buyBarHtml}
           ${sigHtml}
@@ -14185,6 +14331,82 @@ function normalizePersianGlossaryTerms(rawText) {
           scrError = 'خطا در دریافت داده اسکرینر از سرور.';
         } finally {
           scrLoading = false;
+          if (host) { host.dataset.wlSig = ''; renderCryptoWatchlist(); }
+        }
+      }
+
+      function scrHistRelTimeFa(val) {
+        const ts = (typeof val === 'number' && Number.isFinite(val) && val > 0) ? val : Date.parse(String(val || ''));
+        if (!Number.isFinite(ts) || ts <= 0) return '—';
+        const diffSec = Math.max(0, Math.round((Date.now() - ts) / 1000));
+        if (diffSec < 60) return `${toPersianDigits(diffSec)} ثانیه پیش`;
+        const diffMin = Math.floor(diffSec / 60);
+        if (diffMin < 60) return `${toPersianDigits(diffMin)} دقیقه پیش`;
+        const diffHr = Math.floor(diffMin / 60);
+        if (diffHr < 24) return `${toPersianDigits(diffHr)} ساعت پیش`;
+        const diffDay = Math.floor(diffHr / 24);
+        return `${toPersianDigits(diffDay)} روز پیش`;
+      }
+
+      function scrHistFmtPct(val) {
+        const n = rxFiniteOrNull(val);
+        if (n === null) return '—';
+        const sign = n >= 0 ? '+' : '';
+        return `${sign}${Math.abs(n) >= 100 ? n.toFixed(0) : n.toFixed(1)}%`;
+      }
+
+      function scrHistFmtMultiple(val) {
+        const n = rxFiniteOrNull(val);
+        if (n === null || n <= 0) return '—';
+        return `${n >= 10 ? n.toFixed(1) : n.toFixed(2)}x`;
+      }
+
+      function scrHistNormalizeForSheet(item) {
+        if (!item) return null;
+        return Object.assign({}, item, {
+          priceUsd: (item.currentPrice !== null && item.currentPrice !== undefined) ? item.currentPrice : item.priceUsd,
+          marketCapUsd: (item.mcapUsd !== null && item.mcapUsd !== undefined) ? item.mcapUsd : item.marketCapUsd,
+          volumeH24: (item.volume24hUsd !== null && item.volume24hUsd !== undefined) ? item.volume24hUsd : item.volumeH24,
+          imageUrl: item.logo || item.imageUrl || '',
+          _isHistoryItem: true
+        });
+      }
+
+      async function fetchScrHistory(force = false) {
+        if (scrHistLoading) return;
+        const tf = scrHistTf || 'all';
+        const sort = scrHistSort || 'newest';
+        if (!force && scrHistUpdatedAt > 0 && Date.now() - scrHistUpdatedAt < 45000 && scrHistItems.length > 0) return;
+        scrHistLoading = true;
+        scrHistError = '';
+        const host = document.getElementById('cryptoWatchlistSection');
+        if (host) { host.dataset.wlSig = ''; renderCryptoWatchlist(); }
+        try {
+          const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://api.myfeed.agency' };
+          const baseUrl = (wCfg && wCfg.url) ? wCfg.url : 'https://api.myfeed.agency';
+          const res = await fetch(`${baseUrl}/api/screener/history?tf=${encodeURIComponent(tf)}&sort=${encodeURIComponent(sort)}`, { cache: 'no-store' });
+          if (res.status === 404) {
+            scrHistItems = [];
+            scrHistError = 'NOT_DEPLOYED';
+          } else if (!res.ok) {
+            scrHistItems = [];
+            scrHistError = 'خطا در دریافت آرشیو رصد ۷ روزه.';
+          } else {
+            const json = await res.json();
+            if (json && json.ok && Array.isArray(json.items)) {
+              scrHistItems = json.items;
+              scrHistUpdatedAt = Date.now();
+              scrHistError = '';
+            } else {
+              scrHistItems = [];
+              scrHistError = (json && json.error) || 'آرشیو رصد ۷ روزه در دسترس نیست.';
+            }
+          }
+        } catch {
+          scrHistItems = [];
+          scrHistError = 'خطا در اتصال به سرور برای دریافت آرشیو رصد ۷ روزه.';
+        } finally {
+          scrHistLoading = false;
           if (host) { host.dataset.wlSig = ''; renderCryptoWatchlist(); }
         }
       }
@@ -14935,7 +15157,7 @@ function normalizePersianGlossaryTerms(rawText) {
         const isRadar = mode === 'radar';
         const isScreener = mode === 'screener';
         const isMine = mode === 'mine';
-        const isSpinning = isWhales ? whaleLoading : (isRadar ? Object.values(ttDataMap).some(x => x && x.loading) : (isScreener ? scrLoading : watchlistLoading));
+        const isSpinning = isWhales ? whaleLoading : (isRadar ? Object.values(ttDataMap).some(x => x && x.loading) : (isScreener ? (scrPreset === 'history7d' ? scrHistLoading : scrLoading) : watchlistLoading));
         const { coins, fetchedAt } = getWatchlistDisplayData();
 
         const wlSig = isWhales
@@ -14943,7 +15165,7 @@ function normalizePersianGlossaryTerms(rawText) {
           : (isRadar
               ? `tt|${ttIsAdmin()?1:0}|${ttFormOpen?1:0}|${ttFormChain}|${ttTokens.length}|${ttAdminStatus?JSON.stringify(ttAdminStatus):''}|${ttTokens.map(t => `${t.id}:${(ttDataMap[t.id]&&ttDataMap[t.id].loading)?1:0}:${(ttDataMap[t.id]&&ttDataMap[t.id].data&&ttDataMap[t.id].data.updatedAt)||0}`).join(',')}`
               : (isScreener
-                  ? `scr|${scrPreset}|${scrLoading?1:0}|${scrError}|${scrUpdatedAt}|${scrRows.length}|${scrSource}|${scrStale?1:0}|${whaleItems.length}`
+                  ? `scr|${scrPreset}|${scrHistTf}|${scrHistSort}|${scrLoading?1:0}|${scrHistLoading?1:0}|${scrError}|${scrHistError}|${scrUpdatedAt}|${scrHistUpdatedAt}|${scrRows.length}|${scrHistItems.length}|${scrSource}|${scrStale?1:0}|${whaleItems.length}`
                   : `mine|${watchlistEditMode ? 1 : 0}|${fetchedAt || 0}|${watchlistLoading ? 1 : 0}|${coins.length}|${coins.map(c => `${c.id}:${c.symbol}:${c.price}:${c.change24h}`).join(',')}`));
         if (host.dataset.wlSig === wlSig && host.querySelector('.wl-mode-seg')) {
           return;
@@ -15007,70 +15229,156 @@ function normalizePersianGlossaryTerms(rawText) {
         } else if (isRadar) {
           bodyHtml = buildTokenTerminalPanelHtml();
         } else if (isScreener) {
-          // v77 Explosive Low-Cap Gems Radar (max 8 compact 2-line frosted rows, zero dropdown clutter)
+          // v87: 4-tab Screener bar («برترین‌ها», «ورود پول», «کم‌کپ داغ», «رصد ۷ روزه»)
           const presetPills = [
             { k: 'top', lbl: 'برترین‌ها' },
             { k: 'inflow', lbl: 'ورود پول' },
-            { k: 'lowcap', lbl: 'کم‌کپ داغ' }
+            { k: 'lowcap', lbl: 'کم‌کپ داغ' },
+            { k: 'history7d', lbl: '<span class="mf-scr-hot-pill-inner" dir="ltr" lang="en"><span>Hot Token</span><span class="mf-scr-flame-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span></span>' }
           ].map(p => `<button type="button" data-scr-preset="${p.k}" aria-pressed="${scrPreset === p.k}" class="mf-scr-preset-pill ios-press ${scrPreset === p.k ? 'is-active' : ''}">${p.lbl}</button>`).join('');
 
-          const sorted = scrApplyPreset(scrRows, scrPreset);
           let scrContent = '';
-          if (scrLoading && !scrRows.length) {
-            scrContent = `<div class="mf-rx-card py-10 flex flex-col items-center gap-2.5">
-              <span class="w-6 h-6 border-2 border-sky-400/30 border-t-sky-500 rounded-full animate-spin"></span>
-              <span class="text-xs font-bold opacity-75">در حال اسکن توکن‌های کم‌کپ DEX...</span>
+          let scrSubBar = '';
+          let scrFooterNote = 'بر پایه ردپای واقعی ورود حجم و فشار خرید در DEX';
+
+          if (scrPreset === 'history7d') {
+            scrFooterNote = 'آرشیو رصد ۷ روزه از ارزهای کشف‌شده در ۷ روز اخیر';
+            const tfChips = [
+              { k: 'all', lbl: 'همه' },
+              { k: '1h', lbl: '۱س' },
+              { k: '4h', lbl: '۴س' },
+              { k: '24h', lbl: '۲۴س' },
+              { k: '7d', lbl: '۷ر' }
+            ].map(t => `<button type="button" data-scr-hist-tf="${t.k}" aria-pressed="${scrHistTf === t.k}" class="mf-scr-tf-chip ios-press ${scrHistTf === t.k ? 'is-active' : ''}">${t.lbl}</button>`).join('');
+
+            const sortChips = [
+              { k: 'newest', lbl: 'جدیدترین' },
+              { k: 'gain', lbl: 'بیشترین رشد' },
+              { k: 'peak', lbl: 'بیشترین اوج' }
+            ].map(s => `<button type="button" data-scr-hist-sort="${s.k}" aria-pressed="${scrHistSort === s.k}" class="mf-scr-sort-chip ios-press ${scrHistSort === s.k ? 'is-active' : ''}">${s.lbl}</button>`).join('');
+
+            scrSubBar = `<div class="mf-scr-hist-controls">
+              <div class="mf-scr-tf-bar" role="group" aria-label="بازه زمانی رصد ۷ روزه">${tfChips}</div>
+              <div class="mf-scr-sort-bar" role="group" aria-label="مرتب‌سازی رصد ۷ روزه">${sortChips}</div>
             </div>`;
-          } else if (scrError) {
-            scrContent = `<div class="mf-rx-card text-center py-6 space-y-2">
-              <p class="text-xs font-bold text-red-500">${escapeHtml(scrError)}</p>
-              <button type="button" id="scrRetryBtn" class="mf-rx-chip ios-press px-3 py-1 text-[11px] font-bold">تلاش مجدد</button>
-            </div>`;
-          } else if (!sorted.length) {
-            scrContent = `<div class="mf-rx-card text-center py-6 text-xs opacity-65">فعلاً توکن کم‌کپ واجد شرایط یافت نشد.</div>`;
-          } else {
-            scrContent = `<div class="space-y-2">${sorted.map(r => {
-              const ch = Number(r.changeH24) || 0;
-              const pos = ch >= 0;
-              const liq = Number(r.liquidityUsd) || 0;
-              const mc = (Number(r.marketCapUsd) > 0) ? Number(r.marketCapUsd) : (Number(r.fdvUsd) || 0);
-              const br = (r.buyRatio !== null && r.buyRatio !== undefined) ? Number(r.buyRatio) : rxBuyRatioVal(r);
-              const bPct = br !== null ? Math.round(br * 100) : null;
-              const signals = scrDeriveSignals(r, whaleItems);
-              const topSig = signals.length ? signals[0] : null;
-              const statParts = [];
-              if (mc > 0) statParts.push(`MCap ${rxFmtUsdCompact(mc)}`);
-              statParts.push(`Vol ${rxFmtUsdCompact(r.volumeH24)}`);
-              if (liq > 0) statParts.push(`Liq ${rxFmtUsdCompact(liq)}`);
-              return `<div class="mf-gem-row ios-press" role="button" tabindex="0" data-scr-open-addr="${escapeHtml(r.address)}">
-                <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                  ${scrBuildLogoHtml(r, 34)}
-                  <div class="min-w-0 flex-1">
-                    <div class="flex items-center gap-1.5 min-w-0">
-                      <span class="text-[12.5px] font-black truncate" dir="ltr">${escapeHtml(r.symbol)}</span>
-                      ${((Number(r.inflowScore) || 0) >= 70 || (Number(r.smartMoneyCount) || 0) >= 2 || (Number(r.sniperCount) || 0) >= 3) ? '<span class="mf-gem-diamond-ico" title="جم داغ / امتیاز بالا" aria-label="جم داغ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/><path d="M12 21 8.5 9 12 3l3.5 6L12 21z"/></svg></span>' : ''}
-                      <span class="mf-gem-chain-pill" dir="ltr">${escapeHtml(scrShortChain(r.chain))}</span>
-                      ${topSig ? `<span class="mf-scr-sig-badge ${topSig.cls}">${escapeHtml(topSig.label)}</span>` : ''}
-                    </div>
-                    <div class="mf-gem-stats mt-0.5" dir="ltr">${escapeHtml(statParts.join(' · '))}</div>
-                  </div>
-                </div>
-                <div class="flex flex-col items-end justify-center gap-1 shrink-0" dir="ltr">
-                  <span class="text-[12px] font-black tabular-nums">${escapeHtml(rxFmtPrice(r.priceUsd))}</span>
-                  <div class="flex items-center gap-1.5">
-                    <span class="mf-scr-pct-pill ${pos ? 'is-pos' : 'is-neg'}" style="padding:1px 6px;font-size:9.5px;">${pos ? '+' : ''}${ch.toFixed(1)}%</span>
-                  </div>
-                  ${bPct !== null ? `<span class="mf-gem-microbar" title="خرید ${bPct}%"><span style="width:${Math.max(0, Math.min(100, bPct))}%"></span></span>` : ''}
-                </div>
+
+            if (scrHistLoading && !scrHistItems.length) {
+              scrContent = `<div class="mf-rx-card py-10 flex flex-col items-center gap-2.5">
+                <span class="w-6 h-6 border-2 border-emerald-400/30 border-t-emerald-500 rounded-full animate-spin"></span>
+                <span class="text-xs font-bold opacity-75">در حال دریافت آرشیو رصد ۷ روزه...</span>
               </div>`;
-            }).join('')}</div>`;
+            } else if (scrHistError === 'NOT_DEPLOYED') {
+              scrContent = `<div class="mf-rx-card text-center py-7 px-4 space-y-2">
+                <p class="text-xs font-extrabold">آرشیو رصد ۷ روزه آماده فعال‌سازی است</p>
+                <p class="text-[10.5px] opacity-70 leading-relaxed">با استقرار Worker v78، این بخش به‌صورت خودکار ارزهای کشف‌شده در ۷ روز اخیر را همراه با قیمت ثبت، رشد از کشف و اوج رشد ذخیره می‌کند.</p>
+                <button type="button" id="scrHistRetryBtn" class="mf-rx-chip ios-press px-3 py-1 text-[10.5px] font-bold mt-1">بررسی مجدد</button>
+              </div>`;
+            } else if (scrHistError) {
+              scrContent = `<div class="mf-rx-card text-center py-6 space-y-2">
+                <p class="text-xs font-bold mf-scr-neg-text">${escapeHtml(scrHistError)}</p>
+                <button type="button" id="scrHistRetryBtn" class="mf-rx-chip ios-press px-3 py-1 text-[11px] font-bold">تلاش مجدد</button>
+              </div>`;
+            } else if (!scrHistItems.length) {
+              scrContent = `<div class="mf-rx-card text-center py-7 px-4 space-y-1.5">
+                <p class="text-xs font-extrabold">هنوز موردی در آرشیو رصد ۷ روزه ثبت نشده است</p>
+                <p class="text-[10.5px] opacity-70 leading-relaxed">به‌محض استقرار Worker v78 و اجرای چرخه‌های اسکن، ارزهای کشف‌شده در ۷ روز اخیر بدون مصرف اضافه KV اینجا ثبت می‌شوند.</p>
+              </div>`;
+            } else {
+              scrContent = `<div class="space-y-2">${scrHistItems.map((it, idx) => {
+                const gain = rxFiniteOrNull(it.gainPct);
+                const gainPos = gain !== null && gain >= 0;
+                const peakMult = rxFiniteOrNull(it.peakMultiple);
+                const hasDiamond = (Number(it.inflowScore) || 0) >= 70 || (Number(it.smartMoneyCount) || 0) >= 2 || (Number(it.sniperCount) || 0) >= 3 || (peakMult !== null && peakMult >= 2);
+                const logoItem = Object.assign({}, it, { imageUrl: it.logo || it.imageUrl || '' });
+                const dpText = rxFmtPrice(it.discoveredPrice);
+                const cpText = rxFmtPrice(it.currentPrice);
+                return `<div class="mf-gem-row ios-press" role="button" tabindex="0" data-scr-hist-idx="${idx}">
+                  <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                    ${scrBuildLogoHtml(logoItem, 34)}
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="text-[12.5px] font-black truncate" dir="ltr">${escapeHtml(it.symbol || '')}</span>
+                        ${hasDiamond ? '<span class="mf-gem-diamond-ico" title="جم داغ / امتیاز بالا" aria-label="جم داغ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/><path d="M12 21 8.5 9 12 3l3.5 6L12 21z"/></svg></span>' : ''}
+                        <span class="mf-gem-chain-pill" dir="ltr">${escapeHtml(scrShortChain(it.chain))}</span>
+                        <span class="text-[9.5px] opacity-60 truncate">${escapeHtml(scrHistRelTimeFa(it.discoveredAtMs || it.discoveredAt))}</span>
+                      </div>
+                      <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
+                        <span class="text-[9.5px] opacity-65">قیمت ثبت</span>
+                        <span class="mf-scr-hist-prices" dir="ltr">${escapeHtml(dpText)} → ${escapeHtml(cpText)}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex flex-col items-end justify-center gap-1 shrink-0">
+                    <div class="flex items-center gap-1" dir="ltr">
+                      <span class="mf-scr-pct-pill ${gain !== null ? (gainPos ? 'is-pos' : 'is-neg') : ''}" style="padding:1px 6px;font-size:9.5px;">${escapeHtml(scrHistFmtPct(gain))}</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <span class="text-[9px] opacity-60">رشد از کشف</span>
+                      ${peakMult !== null ? `<span class="mf-scr-hist-peak-pill" dir="ltr">اوج ${escapeHtml(scrHistFmtMultiple(peakMult))}</span>` : ''}
+                    </div>
+                  </div>
+                </div>`;
+              }).join('')}</div>`;
+            }
+          } else {
+            const sorted = scrApplyPreset(scrRows, scrPreset);
+            if (scrLoading && !scrRows.length) {
+              scrContent = `<div class="mf-rx-card py-10 flex flex-col items-center gap-2.5">
+                <span class="w-6 h-6 border-2 border-emerald-400/30 border-t-emerald-500 rounded-full animate-spin"></span>
+                <span class="text-xs font-bold opacity-75">در حال اسکن توکن‌های کم‌کپ DEX...</span>
+              </div>`;
+            } else if (scrError) {
+              scrContent = `<div class="mf-rx-card text-center py-6 space-y-2">
+                <p class="text-xs font-bold text-red-500">${escapeHtml(scrError)}</p>
+                <button type="button" id="scrRetryBtn" class="mf-rx-chip ios-press px-3 py-1 text-[11px] font-bold">تلاش مجدد</button>
+              </div>`;
+            } else if (!sorted.length) {
+              scrContent = `<div class="mf-rx-card text-center py-6 text-xs opacity-65">فعلاً توکن کم‌کپ واجد شرایط یافت نشد.</div>`;
+            } else {
+              scrContent = `<div class="space-y-2">${sorted.map(r => {
+                const ch = Number(r.changeH24) || 0;
+                const pos = ch >= 0;
+                const liq = Number(r.liquidityUsd) || 0;
+                const mc = (Number(r.marketCapUsd) > 0) ? Number(r.marketCapUsd) : (Number(r.fdvUsd) || 0);
+                const br = (r.buyRatio !== null && r.buyRatio !== undefined) ? Number(r.buyRatio) : rxBuyRatioVal(r);
+                const bPct = br !== null ? Math.round(br * 100) : null;
+                const signals = scrDeriveSignals(r, whaleItems);
+                const topSig = signals.length ? signals[0] : null;
+                const statParts = [];
+                if (mc > 0) statParts.push(`MCap ${rxFmtUsdCompact(mc)}`);
+                statParts.push(`Vol ${rxFmtUsdCompact(r.volumeH24)}`);
+                if (liq > 0) statParts.push(`Liq ${rxFmtUsdCompact(liq)}`);
+                return `<div class="mf-gem-row ios-press" role="button" tabindex="0" data-scr-open-addr="${escapeHtml(r.address)}">
+                  <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                    ${scrBuildLogoHtml(r, 34)}
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="text-[12.5px] font-black truncate" dir="ltr">${escapeHtml(r.symbol)}</span>
+                        ${((Number(r.inflowScore) || 0) >= 70 || (Number(r.smartMoneyCount) || 0) >= 2 || (Number(r.sniperCount) || 0) >= 3) ? '<span class="mf-gem-diamond-ico" title="جم داغ / امتیاز بالا" aria-label="جم داغ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/><path d="M12 21 8.5 9 12 3l3.5 6L12 21z"/></svg></span>' : ''}
+                        <span class="mf-gem-chain-pill" dir="ltr">${escapeHtml(scrShortChain(r.chain))}</span>
+                        ${topSig ? `<span class="mf-scr-sig-badge ${topSig.cls}">${escapeHtml(topSig.label)}</span>` : ''}
+                      </div>
+                      <div class="mf-gem-stats mt-0.5" dir="ltr">${escapeHtml(statParts.join(' · '))}</div>
+                    </div>
+                  </div>
+                  <div class="flex flex-col items-end justify-center gap-1 shrink-0" dir="ltr">
+                    <span class="text-[12px] font-black tabular-nums">${escapeHtml(rxFmtPrice(r.priceUsd))}</span>
+                    <div class="flex items-center gap-1.5">
+                      <span class="mf-scr-pct-pill ${pos ? 'is-pos' : 'is-neg'}" style="padding:1px 6px;font-size:9.5px;">${pos ? '+' : ''}${ch.toFixed(1)}%</span>
+                    </div>
+                    ${bPct !== null ? `<span class="mf-gem-microbar" title="خرید ${bPct}%"><span style="width:${Math.max(0, Math.min(100, bPct))}%"></span></span>` : ''}
+                  </div>
+                </div>`;
+              }).join('')}</div>`;
+            }
           }
 
           bodyHtml = `
             <div class="space-y-2">
               <div class="mf-scr-preset-bar" role="group" aria-label="فیلتر سریع اسکرینر">${presetPills}</div>
+              ${scrSubBar}
               ${scrContent}
-              <p class="text-[9.5px] opacity-55 text-center pt-1">بر پایه ردپای واقعی ورود حجم و فشار خرید در DEX</p>
+              <p class="text-[9.5px] opacity-55 text-center pt-1">${scrFooterNote}</p>
             </div>`;
                 } else if (isWhales) {
           bodyHtml = buildWhaleAlertPanelHtml();
@@ -15388,7 +15696,7 @@ function normalizePersianGlossaryTerms(rawText) {
           wlBtn.addEventListener('click', () => {
             if (mode === 'whales') fetchWhaleAlerts(true);
             else if (mode === 'radar') { if (ttIsAdmin()) ttFetchAdminStatus(); ttRefreshAllTokens(true); }
-            else if (mode === 'screener') fetchRxScreener(true);
+            else if (mode === 'screener') { if (scrPreset === 'history7d') fetchScrHistory(true); else fetchRxScreener(true); }
             else fetchCryptoWatchlist(true, true);
           });
         }
@@ -15522,7 +15830,7 @@ function normalizePersianGlossaryTerms(rawText) {
           }
         }
 
-        // Screener bindings (v77: 3-preset Explosive Gems + 100% in-app bottom sheet, zero window.open!)
+        // Screener bindings (v87: 4-preset incl. «رصد ۷ روزه» + timeframe/sort chips + 100% in-app bottom sheet, zero window.open!)
         host.querySelectorAll('[data-scr-preset]').forEach(b => {
           b.addEventListener('click', () => {
             const p = b.dataset.scrPreset || 'top';
@@ -15530,10 +15838,43 @@ function normalizePersianGlossaryTerms(rawText) {
             scrPreset = p;
             host.dataset.wlSig = '';
             renderCryptoWatchlist();
+            if (p === 'history7d') fetchScrHistory(false);
+          });
+        });
+        host.querySelectorAll('[data-scr-hist-tf]').forEach(b => {
+          b.addEventListener('click', () => {
+            const tf = b.dataset.scrHistTf || 'all';
+            if (tf === scrHistTf) return;
+            scrHistTf = tf;
+            scrHistUpdatedAt = 0;
+            host.dataset.wlSig = '';
+            renderCryptoWatchlist();
+            fetchScrHistory(true);
+          });
+        });
+        host.querySelectorAll('[data-scr-hist-sort]').forEach(b => {
+          b.addEventListener('click', () => {
+            const st = b.dataset.scrHistSort || 'newest';
+            if (st === scrHistSort) return;
+            scrHistSort = st;
+            scrHistUpdatedAt = 0;
+            host.dataset.wlSig = '';
+            renderCryptoWatchlist();
+            fetchScrHistory(true);
           });
         });
         const scrRetry = document.getElementById('scrRetryBtn');
         if (scrRetry) scrRetry.addEventListener('click', () => fetchRxScreener(true));
+        const scrHistRetry = document.getElementById('scrHistRetryBtn');
+        if (scrHistRetry) scrHistRetry.addEventListener('click', () => fetchScrHistory(true));
+        host.querySelectorAll('[data-scr-hist-idx]').forEach(card => {
+          card.addEventListener('click', () => {
+            const idx = Number(card.dataset.scrHistIdx);
+            const raw = (Number.isInteger(idx) && idx >= 0 && Array.isArray(scrHistItems)) ? scrHistItems[idx] : null;
+            const norm = scrHistNormalizeForSheet(raw);
+            if (norm) openScreenerDetailSheet(norm);
+          });
+        });
         host.querySelectorAll('[data-scr-open-addr]').forEach(card => {
           card.addEventListener('click', () => {
             const addr = String(card.dataset.scrOpenAddr || '').trim();
