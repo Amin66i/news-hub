@@ -1,5 +1,9 @@
 <!DOCTYPE html>
-<!-- index_v101_final.html — myFeed Frontend v101 (All 5 LiqMap Audit Fixes + Single-Column Liquid Glass BTC Accordion + Site-Wide Math Fixes [R:R/TargetMCap/DCA/Screener/Heatmap/ETF/Hashrate] + Compact Unified Liquid Glass Glossary Header + Top 100 Heatmap 0.35 Exponent & Tech Filters | All v100 Invariants Intact)
+<!-- index_v105_final.html — myFeed Frontend v105 (Approved Compact Liquid Glass Whale Alert Capsules w/ Ambient Refraction Blooms & 22px CoinCap Logos + Shortened Symbol Search Placeholder "Search" + Verified Zero Stray Heatmap Buttons Above Radar Sub-Tabs | All v104/v103/v102/v101 Invariants Intact)
+     Prev: index_v104_final.html — myFeed Frontend v104 (Removed Radar Header Heatmap Pill + Hide News Top Filter Bar Inside Radar Tab | All v103/v102/v101 Invariants Intact)
+     Prev: index_v103_final.html — myFeed Frontend v103 (Market Heatmap Proportional % Labels on Horizontal & Vertical Tiles + Neutral 0.0% Color/Sign Alignment [USDC Fix] + Compact Mobile Heatmap Filter Chip Row [Stablecoin Zero Clip] | All v102 Invariants Intact)
+     Prev: index_v102_final.html — myFeed Frontend v102 (Compact 2×2 LiqMap Summary Capsules + Verbatim Meta/OG/Twitter/About Persian Description + Smooth Continuous Thermal LiqMap Heatmap | All v101 Invariants Intact)
+     Prev: index_v101_final.html — myFeed Frontend v101 (All 5 LiqMap Audit Fixes + Single-Column Liquid Glass BTC Accordion + Site-Wide Math Fixes [R:R/TargetMCap/DCA/Screener/Heatmap/ETF/Hashrate] + Compact Unified Liquid Glass Glossary Header + Top 100 Heatmap 0.35 Exponent & Tech Filters | All v100 Invariants Intact)
      Prev: index_v87_final.html — myFeed Frontend v87 (7-Day Screener Journal «رصد ۷ روزه» w/ Timeframe/Sort Filters & Discovery Detail Box | All v86/v85 Invariants Intact)
   myFeed Frontend v90 — Screener Anti-Fake Search + Dedicated Screener Watchlist (Glass Star) + Interactive Token Price Chart (GMGN/GeckoTerminal) | All v89/v88/v87/v86/v85 Features Intact
      Prev: index_v86_final.html — myFeed Frontend v86 (Unified Desktop+Mobile 4-Group Hamburger Drawer w/ 3 Live Trade Calculators | Illustrated Visual Glossary w/ Lazy ./glossary.json & 15 Theme-Adaptive SVGs | Zero-API Squarified Crypto Market Heatmap (Treemap) | CoinGlass Magma-Style Liquidation Heatmap (LiqMap) w/ 5 Lenses, 9 Palettes & Settings Drawer | All v85/v84/v83/v82 Invariants Intact)
@@ -36,6 +40,9 @@
   <meta http-equiv="Expires" content="0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' https: data: blob:; font-src 'self' https: data:; connect-src 'self' https:; object-src 'none'; base-uri 'self';" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="مای‌فید؛ مرجع یکپارچه رصد و تحلیل بازار رمزارز، اقتصاد کلان و هوش مصنوعی به زبان فارسی. تازه‌ترین اخبار، تحلیل‌های تخصصی و ابزارهای پیشرفته پایش بازار، برای تصمیم‌گیری دقیق‌تر و آگاهانه‌تر. مای‌فید؛ دید دقیق‌، تصمیم آگاهانه‌." />
+  <meta property="og:description" content="مای‌فید؛ مرجع یکپارچه رصد و تحلیل بازار رمزارز، اقتصاد کلان و هوش مصنوعی به زبان فارسی. تازه‌ترین اخبار، تحلیل‌های تخصصی و ابزارهای پیشرفته پایش بازار، برای تصمیم‌گیری دقیق‌تر و آگاهانه‌تر. مای‌فید؛ دید دقیق‌، تصمیم آگاهانه‌." />
+  <meta name="twitter:description" content="مای‌فید؛ مرجع یکپارچه رصد و تحلیل بازار رمزارز، اقتصاد کلان و هوش مصنوعی به زبان فارسی. تازه‌ترین اخبار، تحلیل‌های تخصصی و ابزارهای پیشرفته پایش بازار، برای تصمیم‌گیری دقیق‌تر و آگاهانه‌تر. مای‌فید؛ دید دقیق‌، تصمیم آگاهانه‌." />
   <script>
     if (/android/i.test(navigator.userAgent || '') || (navigator.userAgentData && navigator.userAgentData.platform === 'Android')) {
       document.documentElement.classList.add('is-android');
@@ -2087,6 +2094,10 @@
       pointer-events: none;
     }
 
+    /* v104: Hide News top filter bar (خبر فوری · دیده نشده · refresh) inside Radar tab */
+    body.is-watchlist-tab #floatingFilterBar {
+      display: none !important;
+    }
     html[data-theme="light"] body.is-watchlist-tab {
       background-color: #eef0f5 !important;
     }
@@ -2627,11 +2638,15 @@
 
     html[data-theme="light"] .ambient-bg {
       background:
-        radial-gradient(circle at 86% 12%, rgba(255, 200, 124, 0.34), transparent 44%),
-        radial-gradient(circle at 14% 24%, rgba(255, 178, 120, 0.24), transparent 42%),
-        radial-gradient(circle at 10% 8%, rgba(125, 211, 252, 0.24), transparent 42%),
-        radial-gradient(circle at 80% 78%, rgba(216, 180, 254, 0.20), transparent 46%),
-        linear-gradient(165deg, #f6f4f1 0%, #edf0f6 52%, #f4eff3 100%);
+        radial-gradient(circle at 86% 12%, rgba(255, 214, 158, 0.13), transparent 44%),
+        radial-gradient(circle at 14% 24%, rgba(226, 232, 240, 0.20), transparent 42%),
+        radial-gradient(circle at 10% 8%, rgba(186, 230, 253, 0.14), transparent 42%),
+        radial-gradient(circle at 80% 78%, rgba(233, 213, 255, 0.10), transparent 46%),
+        linear-gradient(165deg, #fcfdfe 0%, #f5f7fa 52%, #f9fafc 100%) !important;
+    }
+    /* v104: Match Radar's subtle .ambient-bg::before opacity globally in Light Mode */
+    html[data-theme="light"] .ambient-bg::before {
+      opacity: 0.18 !important;
     }
 
     html[data-theme="light"] .glass-surface {
@@ -9347,10 +9362,11 @@
       /* Softer, whiter left-side gold glow on desktop Light Mode */
       html[data-theme="light"] .ambient-bg {
         background:
-          radial-gradient(circle at 86% 12%, rgba(255, 204, 134, 0.22), transparent 44%),
-          radial-gradient(circle at 10% 34%, rgba(255, 248, 238, 0.72), transparent 46%),
-          radial-gradient(circle at 16% 10%, rgba(186, 230, 253, 0.14), transparent 40%),
-          linear-gradient(165deg, #fbfaf8 0%, #f5f6f9 55%, #f8f6f7 100%) !important;
+        radial-gradient(circle at 86% 12%, rgba(255, 214, 158, 0.13), transparent 44%),
+        radial-gradient(circle at 14% 24%, rgba(226, 232, 240, 0.20), transparent 42%),
+        radial-gradient(circle at 10% 8%, rgba(186, 230, 253, 0.14), transparent 42%),
+        radial-gradient(circle at 80% 78%, rgba(233, 213, 255, 0.10), transparent 46%),
+        linear-gradient(165deg, #fcfdfe 0%, #f5f7fa 52%, #f9fafc 100%) !important;
       }
       /* Hide floating bottom nav bar & spacer on desktop; #bottomTabBar is moved into the header top row */
       .bottom-nav-wrap,
@@ -12283,6 +12299,69 @@
     #v86LiqMapModal .v86-lm-canvas-wrap {
       height: clamp(360px, 60dvh, 660px);
     }
+
+    /* v102: Compact 2×2 grid for خلاصه و سطوح کلیدی capsules (~106px total vs ~360px stacked) */
+    #v86LmSummaryGrid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 6px !important;
+      margin: 0 !important;
+    }
+    #v86LmSummaryGrid > * + * {
+      margin-top: 0 !important;
+    }
+    #v86LmSummaryGrid .v86-kpi-card {
+      padding: 8px 10px !important;
+      min-height: 0 !important;
+      border-radius: 12px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      gap: 2px !important;
+      text-align: right;
+    }
+    #v86LmSummaryGrid .v86-kpi-lbl {
+      font-size: 10px !important;
+      line-height: 1.25 !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 0 !important;
+    }
+    #v86LmSummaryGrid .v86-lm-kpi-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px;
+      direction: ltr;
+    }
+    #v86LmSummaryGrid .v86-kpi-val {
+      font-size: 13.5px !important;
+      line-height: 1.18 !important;
+      margin: 0 !important;
+      white-space: nowrap;
+    }
+    #v86LmSummaryGrid .v86-lm-kpi-sub {
+      font-size: 9.5px;
+      line-height: 1.15;
+      opacity: 0.68;
+      white-space: nowrap;
+    }
+
+
+    /* v103: Compact Market Heatmap tech filter chips so all 7 fit cleanly on 390px mobile without clipping */
+    #v86TmGroups {
+      gap: 4px !important;
+      padding-bottom: 1px !important;
+    }
+    #v86TmGroups .v86-chip {
+      height: 26px !important;
+      padding: 0 9px !important;
+      font-size: 10.5px !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+
     #v86LiqMapModal .v86-lm-side-panel {
       max-height: clamp(360px, 60dvh, 660px);
     }
@@ -13191,17 +13270,352 @@
       border-color: rgba(255, 255, 255, 0.14);
       color: #F1F5F9;
     }
-    /* Whale Alert compact vertical padding */
+    /* === v105: Approved Compact Liquid Glass Whale Alert Capsules (exact Bottom Nav glass formula) === */
     .mf-wh-sum-card {
       min-height: 48px !important;
       padding: 6px 8px !important;
       gap: 2px !important;
       border-radius: 12px !important;
     }
+    .mf-wh-wrap {
+      position: relative;
+      isolation: isolate;
+    }
+    .mf-wh-list-stage {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: 2px 0;
+    }
+    .mf-wh-ambient-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .mf-wh-bloom {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(46px);
+      will-change: transform;
+    }
+    .mf-wh-bloom-1 { width: 230px; height: 170px; top: 4px; right: -35px; background: rgba(56, 189, 248, 0.24); }
+    .mf-wh-bloom-2 { width: 210px; height: 180px; top: 75px; left: -40px; background: rgba(99, 102, 241, 0.15); }
+    .mf-wh-bloom-3 { width: 220px; height: 155px; top: 155px; right: 10px; background: rgba(209, 56, 83, 0.14); }
+    .mf-wh-bloom-4 { width: 240px; height: 165px; bottom: 0; left: -30px; background: rgba(14, 146, 102, 0.15); }
+    html[data-theme="dark"] .mf-wh-bloom-1 { background: rgba(56, 189, 248, 0.16); }
+    html[data-theme="dark"] .mf-wh-bloom-2 { background: rgba(99, 102, 241, 0.15); }
+    html[data-theme="dark"] .mf-wh-bloom-3 { background: rgba(226, 120, 138, 0.13); }
+    html[data-theme="dark"] .mf-wh-bloom-4 { background: rgba(75, 184, 146, 0.14); }
+    .mf-wh-filters {
+      display: inline-grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3px !important;
+      padding: 3px !important;
+      border-radius: 999px !important;
+      background: rgba(255, 255, 255, 0.38) !important;
+      border: 1px solid rgba(255, 255, 255, 0.78) !important;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.90), inset 0 -1px 1px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.07) !important;
+      backdrop-filter: blur(22px) saturate(190%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(190%) !important;
+      transform: translate3d(0, 0, 0);
+      -webkit-transform: translate3d(0, 0, 0);
+      isolation: isolate;
+    }
+    html[data-theme="dark"] .mf-wh-filters {
+      background: rgba(255, 255, 255, 0.06) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12), inset 0 -1px 1px rgba(0, 0, 0, 0.20), 0 8px 24px rgba(0, 0, 0, 0.30) !important;
+      backdrop-filter: blur(22px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+    }
+    .mf-wh-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 27px;
+      padding: 0 12px !important;
+      border: 1px solid transparent !important;
+      border-radius: 999px !important;
+      background: transparent !important;
+      color: #64748b !important;
+      font-size: 10.5px !important;
+      font-weight: 600 !important;
+      box-shadow: none !important;
+    }
+    html[data-theme="dark"] .mf-wh-pill {
+      color: #94a3b8 !important;
+    }
+    .mf-wh-pill.is-active {
+      background: rgba(255, 255, 255, 0.80) !important;
+      border: 1px solid rgba(255, 255, 255, 0.88) !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07) !important;
+      color: #0f172a !important;
+      font-weight: 700 !important;
+    }
+    html[data-theme="dark"] .mf-wh-pill.is-active {
+      background: rgba(255, 255, 255, 0.18) !important;
+      border: 1px solid rgba(255, 255, 255, 0.24) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+      color: #F5F5F7 !important;
+    }
+    .mf-wh-pill.is-active[data-wh-filter="dump_risk"] { color: #D13853 !important; }
+    .mf-wh-pill.is-active[data-wh-filter="accumulation"] { color: #0E9266 !important; }
+    html[data-theme="dark"] .mf-wh-pill.is-active[data-wh-filter="dump_risk"] { color: #E2788A !important; }
+    html[data-theme="dark"] .mf-wh-pill.is-active[data-wh-filter="accumulation"] { color: #4BB892 !important; }
+    .mf-wh-list {
+      position: relative;
+      z-index: 1;
+      gap: 6px !important;
+    }
     .mf-wh-row {
-      padding: 7px 10px !important;
-      gap: 2px !important;
-      border-radius: 13px !important;
+      position: relative;
+      display: flex !important;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px !important;
+      width: 100%;
+      padding: 7px 11px 7px 10px !important;
+      border-radius: 15px !important;
+      background: rgba(255, 255, 255, 0.38) !important;
+      backdrop-filter: blur(22px) saturate(190%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(190%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.78) !important;
+      border-right: 1px solid rgba(255, 255, 255, 0.78) !important;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.90), inset 0 -1px 1px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.07) !important;
+      transform: translate3d(0, 0, 0);
+      -webkit-transform: translate3d(0, 0, 0);
+      isolation: isolate;
+      overflow: hidden;
+      color: #0f172a;
+      transition: background 0.16s ease, transform 0.14s ease !important;
+    }
+    button.mf-wh-row {
+      min-height: 54px !important;
+      max-height: 58px !important;
+    }
+    .mf-wh-row.is-dump-card,
+    .mf-wh-row.is-neutral-card,
+    .mf-wh-row.is-slate-card {
+      border: 1px solid rgba(255, 255, 255, 0.78) !important;
+      border-right: 1px solid rgba(255, 255, 255, 0.78) !important;
+    }
+    button.mf-wh-row::after {
+      content: "";
+      position: absolute;
+      top: 11px;
+      bottom: 11px;
+      right: 0;
+      width: 2.5px;
+      border-radius: 99px;
+      background: rgba(100, 116, 139, 0.45);
+      pointer-events: none;
+    }
+    button.mf-wh-row.is-acc-card::after { background: rgba(14, 146, 102, 0.78); }
+    button.mf-wh-row.is-dump-card::after { background: rgba(209, 56, 83, 0.78); }
+    html[data-theme="dark"] .mf-wh-row,
+    html[data-theme="dark"] .mf-wh-row.is-dump-card,
+    html[data-theme="dark"] .mf-wh-row.is-neutral-card,
+    html[data-theme="dark"] .mf-wh-row.is-slate-card {
+      background: rgba(255, 255, 255, 0.06) !important;
+      backdrop-filter: blur(22px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      border-right: 1px solid rgba(255, 255, 255, 0.16) !important;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12), inset 0 -1px 1px rgba(0, 0, 0, 0.20), 0 8px 24px rgba(0, 0, 0, 0.30) !important;
+      color: #F5F5F7;
+    }
+    html[data-theme="dark"] button.mf-wh-row::after { background: rgba(148, 163, 184, 0.50); }
+    html[data-theme="dark"] button.mf-wh-row.is-acc-card::after { background: rgba(75, 184, 146, 0.85); }
+    html[data-theme="dark"] button.mf-wh-row.is-dump-card::after { background: rgba(226, 120, 138, 0.85); }
+    @media (hover: hover) {
+      button.mf-wh-row:hover {
+        background: rgba(255, 255, 255, 0.54) !important;
+        transform: none !important;
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.90), inset 0 -1px 1px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.07) !important;
+      }
+      html[data-theme="dark"] button.mf-wh-row:hover {
+        background: rgba(255, 255, 255, 0.10) !important;
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12), inset 0 -1px 1px rgba(0, 0, 0, 0.20), 0 8px 24px rgba(0, 0, 0, 0.30) !important;
+      }
+    }
+    button.mf-wh-row:active { transform: scale(0.985) !important; }
+    .mf-wh-card-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+    .mf-wh-head-left {
+      display: flex;
+      align-items: center;
+      gap: 6px !important;
+      min-width: 0;
+      flex-wrap: nowrap !important;
+      flex-shrink: 0;
+    }
+    .mf-wh-logo-wrap {
+      width: 22px !important;
+      height: 22px !important;
+      aspect-ratio: 1 / 1 !important;
+      flex-shrink: 0 !important;
+      border-radius: 9999px !important;
+      overflow: hidden !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: rgba(15, 23, 42, 0.06) !important;
+      border: 1px solid rgba(15, 23, 42, 0.08) !important;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 8.5px !important;
+      font-weight: 700 !important;
+      color: #334155 !important;
+      line-height: 1 !important;
+    }
+    html[data-theme="dark"] .mf-wh-logo-wrap {
+      background: rgba(255, 255, 255, 0.09) !important;
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      color: #e2e8f0 !important;
+    }
+    .mf-wh-logo-wrap img {
+      width: 22px !important;
+      height: 22px !important;
+      aspect-ratio: 1 / 1 !important;
+      flex-shrink: 0 !important;
+      border-radius: 9999px !important;
+      object-fit: cover !important;
+      display: block !important;
+    }
+    .mf-wh-sym-amt {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12px;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .mf-wh-sym {
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.01em !important;
+      color: #0f172a;
+      line-height: 1.2 !important;
+    }
+    html[data-theme="dark"] .mf-wh-sym { color: #F5F5F7; }
+    .mf-wh-row .mf-wh-amt {
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      line-height: 1.2 !important;
+      margin-inline-end: 0 !important;
+    }
+    .mf-wh-row .mf-wh-smart-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6.5px !important;
+      border-radius: 999px !important;
+      font-size: 9.25px !important;
+      font-weight: 600 !important;
+      line-height: 1.3 !important;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid rgba(100, 116, 139, 0.20);
+      background: rgba(100, 116, 139, 0.10);
+      color: #475569;
+    }
+    .mf-wh-row .mf-wh-smart-badge.is-emerald {
+      color: #0E9266;
+      background: rgba(14, 146, 102, 0.11);
+      border-color: rgba(14, 146, 102, 0.24);
+    }
+    .mf-wh-row .mf-wh-smart-badge.is-rose {
+      color: #D13853;
+      background: rgba(209, 56, 83, 0.10);
+      border-color: rgba(209, 56, 83, 0.24);
+    }
+    html[data-theme="dark"] .mf-wh-row .mf-wh-smart-badge {
+      color: #cbd5e1;
+      background: rgba(148, 163, 184, 0.12);
+      border-color: rgba(148, 163, 184, 0.22);
+    }
+    html[data-theme="dark"] .mf-wh-row .mf-wh-smart-badge.is-emerald {
+      color: #4BB892;
+      background: rgba(75, 184, 146, 0.15);
+      border-color: rgba(75, 184, 146, 0.30);
+    }
+    html[data-theme="dark"] .mf-wh-row .mf-wh-smart-badge.is-rose {
+      color: #E2788A;
+      background: rgba(226, 120, 138, 0.15);
+      border-color: rgba(226, 120, 138, 0.30);
+    }
+    .mf-wh-badge-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+    .mf-wh-route {
+      font-size: 9.25px !important;
+      font-weight: 500 !important;
+      color: #64748b;
+      line-height: 1.3 !important;
+      white-space: nowrap !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      min-width: 0 !important;
+      flex: 1 1 auto;
+    }
+    html[data-theme="dark"] .mf-wh-route { color: #94a3b8; }
+    .mf-wh-row .mf-wh-tag {
+      font-size: 9.25px !important;
+      font-weight: 500 !important;
+      padding: 0 !important;
+      background: transparent !important;
+      color: inherit !important;
+      border-radius: 0 !important;
+      line-height: 1.3 !important;
+    }
+    .mf-wh-row .mf-wh-tag + .mf-wh-tag::before {
+      content: " · ";
+      opacity: 0.6;
+    }
+    .mf-wh-venue {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 9px !important;
+      font-weight: 600 !important;
+      color: #334155 !important;
+      opacity: 1 !important;
+    }
+    html[data-theme="dark"] .mf-wh-venue { color: #cbd5e1 !important; }
+    .mf-wh-time {
+      font-size: 9.25px !important;
+      font-weight: 500 !important;
+      color: #64748b !important;
+      line-height: 1.3 !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      opacity: 0.90 !important;
+    }
+    html[data-theme="dark"] .mf-wh-time { color: #94a3b8 !important; }
+    @media (min-width: 1024px) {
+      .mf-wh-list { gap: 6px !important; }
+      .mf-wh-row { padding: 7px 12px 7px 11px !important; border-radius: 15px !important; gap: 3px !important; }
+      button.mf-wh-row { min-height: 54px !important; max-height: 58px !important; }
+      .mf-wh-logo-wrap, .mf-wh-logo-wrap img { width: 22px !important; height: 22px !important; font-size: 8.5px !important; }
+      .mf-wh-sym, .mf-wh-row .mf-wh-amt { font-size: 12px !important; }
+      .mf-wh-row .mf-wh-smart-badge { padding: 2px 6.5px !important; font-size: 9.25px !important; }
+      .mf-wh-row .mf-wh-tag, .mf-wh-time { font-size: 9.25px !important; }
+      .mf-wh-venue { font-size: 9px !important; }
     }
     /* Force Latin numerals on Token Terminal 1D / 7D / 30D Flow chips */
     .mf-tt-flow-chip, .mf-tt-flow-chip * {
@@ -18049,19 +18463,22 @@ function normalizePersianGlossaryTerms(rawText) {
                 ? wlMatch.image
                 : `https://assets.coincap.io/assets/icons/${encodeURIComponent(symRaw.toLowerCase())}@2x.png`);
             const whMono = escapeHtml(symRaw.slice(0, 2) || '•');
-            const whLogoHtml = `<span class="mf-wh-logo-wrap" aria-hidden="true"><img src="${escapeHtml(logoSrcRaw)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();this.parentNode.textContent='${whMono}';" /></span>`;
+            const whLogoHtml = `<span class="mf-wh-logo-wrap" aria-hidden="true"><img src="${escapeHtml(logoSrcRaw)}" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();this.parentNode.textContent='${whMono}';" /></span>`;
             return `<button type="button" data-wh-detail-idx="${rowIdx}" class="mf-wh-row ${cardCls} ios-press">
-              <div class="flex items-center justify-between gap-3 min-w-0">
+              <div class="mf-wh-card-row">
                 <div class="mf-wh-head-left">
-                  <span class="mf-wh-dot ${dotCls}" aria-hidden="true"></span>
                   ${whLogoHtml}
-                  <span class="mf-wh-sym shrink-0" dir="ltr">${sym}</span>
-                  <span class="mf-wh-amt ${dotCls} shrink-0" dir="ltr">${escapeHtml(usdText)}</span>
-                  <span class="mf-wh-smart-badge is-${escapeHtml(tone)}">${escapeHtml(badgeText)}</span>
+                  <span class="mf-wh-sym-amt" dir="ltr">
+                    <span class="mf-wh-sym">${sym}</span>
+                    <span class="mf-wh-amt ${dotCls}">${escapeHtml(usdText)}</span>
+                  </span>
                 </div>
+                <span class="mf-wh-smart-badge is-${escapeHtml(tone)}"><span class="mf-wh-badge-dot" aria-hidden="true"></span>${escapeHtml(badgeText)}</span>
+              </div>
+              <div class="mf-wh-card-row">
+                <span class="mf-wh-route">${line2Parts || routeFallback}${venueShort ? `<span class="mf-wh-venue">${venueShort}</span>` : ''}</span>
                 <span class="mf-wh-time">${escapeHtml(relTime)}</span>
               </div>
-              <div class="flex items-center gap-2 flex-wrap pr-3">${line2Parts || routeFallback}${venueShort ? `<span class="mf-wh-venue">${venueShort}</span>` : ''}</div>
             </button>`;
           }).join('');
         }
@@ -18073,7 +18490,15 @@ function normalizePersianGlossaryTerms(rawText) {
             <div class="mf-wh-filters" role="group" aria-label="فیلتر نهنگ‌ها">${pillHtml}</div>
             ${whaleStale ? `<span class="text-[9.5px] opacity-55 whitespace-nowrap">داده قبلی</span>` : ''}
           </div>
-          <div class="mf-wh-list">${rowsHtml}</div>
+          <div class="mf-wh-list-stage">
+            <div class="mf-wh-ambient-layer" aria-hidden="true">
+              <div class="mf-wh-bloom mf-wh-bloom-1"></div>
+              <div class="mf-wh-bloom mf-wh-bloom-2"></div>
+              <div class="mf-wh-bloom mf-wh-bloom-3"></div>
+              <div class="mf-wh-bloom mf-wh-bloom-4"></div>
+            </div>
+            <div class="mf-wh-list">${rowsHtml}</div>
+          </div>
           <div class="mf-wh-footer">${footerText}</div>
         </div>`;
       }
@@ -18394,7 +18819,6 @@ function normalizePersianGlossaryTerms(rawText) {
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
           </button>` : ''}
-          ${isRadar ? `<button type="button" id="radarOpenHeatmapBtn" class="wl-add-btn glass-refresh-btn ios-press mf-v86-pill-accent" aria-label="هیت‌مپ بازار" title="هیت‌مپ کل بازار"><span>هیت‌مپ بازار</span></button>` : ''}
           ${isScreener ? `<button type="button" id="scrOpenSearchBtn" class="ios-press glass-refresh-btn mf-scr-hdr-btn" aria-label="جستجوی توکن" title="جستجوی توکن">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           </button>
@@ -18735,12 +19159,6 @@ function normalizePersianGlossaryTerms(rawText) {
         const addCoinBtn = document.getElementById('addWatchlistCoinBtn');
         if (addCoinBtn) {
           addCoinBtn.addEventListener('click', () => openWlAddCoinModal());
-        }
-        const radarHmBtn = document.getElementById('radarOpenHeatmapBtn');
-        if (radarHmBtn) {
-          radarHmBtn.addEventListener('click', () => {
-            if (typeof window.openTreemapModal === 'function') window.openTreemapModal();
-          });
         }
         // Remove custom coin buttons
         host.querySelectorAll('[data-wl-remove]').forEach(rmBtn => {
@@ -36845,7 +37263,7 @@ ${JSON.stringify(compactPayload)}`;
           </button>
           <div id="v91LmSymPopover" class="v91-sym-popover" role="listbox" aria-label="جستجوی ۲۰۷ جفت‌ارز پرپچوال">
             <div class="v91-sym-popover-inner">
-              <input id="v91LmSymSearch" type="search" class="v91-sym-search" placeholder="Search symbol (e.g. BTC, SOL, PEPE)..." autocomplete="off" />
+              <input id="v91LmSymSearch" type="search" class="v91-sym-search" placeholder="Search" autocomplete="off" />
               <div id="v91LmSymList" class="v91-sym-list"></div>
             </div>
           </div>
@@ -36888,7 +37306,7 @@ ${JSON.stringify(compactPayload)}`;
             </div>
             <aside id="v86LmSidePanel" class="v86-lm-side-panel" aria-label="پنل کناری نقشه نقدینگی">
               <div class="text-[11px] font-black pb-1 border-b border-[var(--v86-border)]">خلاصه و سطوح کلیدی</div>
-              <div id="v86LmSummaryGrid" class="space-y-2"></div>
+              <div id="v86LmSummaryGrid"></div>
             </aside>
           </div>
 
@@ -37095,7 +37513,8 @@ ${JSON.stringify(compactPayload)}`;
     <div class="v86-modal-body space-y-3 text-[12.5px] leading-relaxed">
       <div class="v86-kpi-card space-y-1.5">
         <div class="text-base font-black" dir="ltr">myFeed <span class="mf-v86-drawer-tag" dir="rtl">ورژن ۳</span></div>
-        <p class="opacity-80">داشبورد یکپارچه فارسی برای رصد زنده کریپتو، اقتصاد کلان، هوش مصنوعی، واچ‌لیست، هشدار نهنگ‌ها، ترمینال توکن، اسکرینر کم‌کپ، هیت‌مپ بازار، نقشه لیکوییدیشن و واژه‌نامه جامع مصور.</p>
+        <p class="opacity-80">مای‌فید؛ مرجع یکپارچه رصد و تحلیل بازار رمزارز، اقتصاد کلان و هوش مصنوعی به زبان فارسی. تازه‌ترین اخبار، تحلیل‌های تخصصی و ابزارهای پیشرفته پایش بازار، برای تصمیم‌گیری دقیق‌تر و آگاهانه‌تر.</p>
+        <p class="font-bold opacity-95 mt-1">مای‌فید؛ دید دقیق‌، تصمیم آگاهانه‌.</p>
       </div>
       <div class="v86-kpi-grid">
         <div class="v86-kpi-card">
@@ -37998,7 +38417,7 @@ ${JSON.stringify(compactPayload)}`;
       { k: 'rwa', label: 'RWA' },
       { k: 'l1l2', label: 'L1/L2' },
       { k: 'meme', label: 'Meme' },
-      { k: 'stable', label: 'Stablecoin' }
+      { k: 'stable', label: 'Stable' }
     ];
     let tmActiveGroup = 'all';
 
@@ -38085,7 +38504,7 @@ ${JSON.stringify(compactPayload)}`;
     }
 
     function tmColor(pct) {
-      if (!Number.isFinite(pct) || Math.abs(pct) < 0.005) {
+      if (!Number.isFinite(pct) || Math.abs(pct) < 0.05) { // align with 1-decimal 0.0% display (USDC fix)
         return isLight() ? 'rgba(100, 116, 139, 0.78)' : 'rgba(71, 85, 105, 0.80)';
       }
       const mag = Math.min(1, Math.abs(pct) / 7);
@@ -38131,8 +38550,8 @@ ${JSON.stringify(compactPayload)}`;
       }).filter(c => tmActiveGroup === 'all' || c.group === tmActiveGroup);
 
       if (statEl) {
-        const up = prepared.filter(x => x.change24h > 0).length;
-        const down = prepared.filter(x => x.change24h < 0).length;
+        const up = prepared.filter(x => x.change24h >= 0.05).length;
+        const down = prepared.filter(x => x.change24h <= -0.05).length;
         const flat = prepared.length - up - down;
         statEl.textContent = flat > 0
           ? `${prepared.length} ارز · ${up} مثبت / ${down} منفی / ${flat} خنثی`
@@ -38152,20 +38571,33 @@ ${JSON.stringify(compactPayload)}`;
         const c = t.item;
         const isTallNarrow = t.w >= 16 && t.w < 44 && t.h >= 46;
         const canShowSym = (t.w >= 26 && t.h >= 18) || isTallNarrow;
-        const small = t.w < 54 || t.h < 38;
-        const ch = (c.change24h >= 0 ? '+' : '') + c.change24h.toFixed(1) + '%';
+        const ch = Math.abs(c.change24h) < 0.05 ? '0.0%' : `${c.change24h > 0 ? '+' : ''}${c.change24h.toFixed(1)}%`;
         const minDim = Math.min(t.w, t.h);
         const fs = isTallNarrow
-          ? Math.max(8.5, Math.min(12.5, t.w * 0.44))
-          : Math.max(8.5, Math.min(20, minDim / 4.2));
+          ? Math.max(8.0, Math.min(12.5, t.w * 0.36))
+          : Math.max(8.0, Math.min(20, minDim / 4.0));
+        const pctFs = Math.max(6.5, fs * 0.62);
+        const canShowPct = isTallNarrow
+          ? (canShowSym && t.w >= (fs * 1.05 + pctFs * 1.05 + 4) && t.h >= (Math.max(c.symbol.length * fs * 0.56, ch.length * pctFs * 0.54) + 6))
+          : (canShowSym && t.w >= (ch.length * pctFs * 0.56 + 4) && t.h >= (fs * 1.08 + pctFs * 1.12 + 4));
+        const showPrice = !isTallNarrow && t.w > 92 && t.h > 68;
         const symStyle = isTallNarrow
-          ? `font-size:${fs.toFixed(1)}px;font-weight:900;line-height:1;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:0.02em;white-space:nowrap;`
+          ? `font-size:${fs.toFixed(1)}px;font-weight:900;line-height:1.05;letter-spacing:0.02em;white-space:nowrap;`
           : `font-size:${fs.toFixed(1)}px;font-weight:900;line-height:1.08;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:96%;`;
+        const pctStyle = `font-size:${pctFs.toFixed(1)}px;font-weight:800;line-height:1.05;opacity:0.94;font-variant-numeric:tabular-nums;white-space:nowrap;${isTallNarrow ? 'margin-left:1px;' : 'margin-top:1px;'}`;
+        const innerHtml = isTallNarrow
+          ? (canShowSym
+              ? `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);gap:1px;" dir="ltr">
+                   <div style="${symStyle}">${esc(c.symbol)}</div>
+                   ${canShowPct ? `<div style="${pctStyle}">${esc(ch)}</div>` : ''}
+                 </div>`
+              : '')
+          : `${canShowSym ? `<div style="${symStyle}" dir="ltr">${esc(c.symbol)}</div>` : ''}
+             ${canShowPct ? `<div style="${pctStyle}" dir="ltr">${esc(ch)}</div>` : ''}
+             ${showPrice ? `<div style="font-size:10px;opacity:0.85;margin-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums;" dir="ltr">${esc(fmtPrice(c.price))}</div>` : ''}`;
         return `<div class="v86-tm-tile" data-tm-id="${esc(c.id)}" data-tm-sym="${esc(c.symbol)}" data-tm-price="${c.price}" data-tm-mc="${c.marketCap}" data-tm-ch="${c.change24h}"
           style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;background:${tmColor(c.change24h)};overflow:hidden;">
-          ${canShowSym ? `<div style="${symStyle}" dir="ltr">${esc(c.symbol)}</div>` : ''}
-          ${(!small && !isTallNarrow) ? `<div style="font-size:${Math.max(8.5, fs * 0.72).toFixed(1)}px;font-weight:800;opacity:0.95;margin-top:2px;white-space:nowrap;" dir="ltr">${esc(ch)}</div>` : ''}
-          ${(t.w > 92 && t.h > 68) ? `<div style="font-size:10px;opacity:0.85;margin-top:2px;white-space:nowrap;" dir="ltr">${esc(fmtPrice(c.price))}</div>` : ''}
+          ${innerHtml}
         </div>`;
       }).join('');
 
@@ -38178,7 +38610,7 @@ ${JSON.stringify(compactPayload)}`;
         tip.innerHTML = `<div class="font-black text-[12px]" dir="ltr">${esc(sym)}</div>
           <div class="flex justify-between gap-3" dir="ltr"><span class="opacity-70">Price</span><b>${esc(fmtPrice(pr))}</b></div>
           <div class="flex justify-between gap-3" dir="ltr"><span class="opacity-70">MCap</span><b>${esc(fmtUsdCompact(mc))}</b></div>
-          <div class="flex justify-between gap-3" dir="ltr"><span class="opacity-70">24h</span><b style="color:${Math.abs(ch)<0.005?'#64748B':(ch>0?'var(--v86-pos)':'var(--v86-neg)')}">${ch>0?'+':''}${ch.toFixed(2)}%</b></div>`;
+          <div class="flex justify-between gap-3" dir="ltr"><span class="opacity-70">24h</span><b style="color:${Math.abs(ch)<0.05?'#64748B':(ch>0?'var(--v86-pos)':'var(--v86-neg)')}">${Math.abs(ch)<0.05?'0.00%':`${ch>0?'+':''}${ch.toFixed(2)}%`}</b></div>`;
         tip.classList.add('is-visible');
         const px = (ev.clientX || (ev.touches && ev.touches[0].clientX) || 120) + 12;
         const py = (ev.clientY || (ev.touches && ev.touches[0].clientY) || 120) + 12;
@@ -38764,21 +39196,29 @@ ${JSON.stringify(compactPayload)}`;
       box.innerHTML = `
         <div class="v86-kpi-card">
           <div class="v86-kpi-lbl">نزدیک‌ترین کلاستر شورت</div>
-          <div class="v86-kpi-val is-pos" dir="ltr">${s.nearestShortPrice ? fmtAxisPrice(s.nearestShortPrice) : '--'}</div>
-          <div class="text-[10px] opacity-65 tabular-nums" dir="ltr">${s.nearestShortUsd ? fmtUsdCompact(s.nearestShortUsd) : ''}</div>
+          <div class="v86-lm-kpi-row">
+            <div class="v86-kpi-val is-pos tabular-nums">${s.nearestShortPrice ? fmtAxisPrice(s.nearestShortPrice) : '--'}</div>
+            <div class="v86-lm-kpi-sub tabular-nums">${s.nearestShortUsd ? fmtUsdCompact(s.nearestShortUsd) : ''}</div>
+          </div>
         </div>
         <div class="v86-kpi-card">
           <div class="v86-kpi-lbl">نزدیک‌ترین کلاستر لانگ</div>
-          <div class="v86-kpi-val is-neg" dir="ltr">${s.nearestLongPrice ? fmtAxisPrice(s.nearestLongPrice) : '--'}</div>
-          <div class="text-[10px] opacity-65 tabular-nums" dir="ltr">${s.nearestLongUsd ? fmtUsdCompact(s.nearestLongUsd) : ''}</div>
+          <div class="v86-lm-kpi-row">
+            <div class="v86-kpi-val is-neg tabular-nums">${s.nearestLongPrice ? fmtAxisPrice(s.nearestLongPrice) : '--'}</div>
+            <div class="v86-lm-kpi-sub tabular-nums">${s.nearestLongUsd ? fmtUsdCompact(s.nearestLongUsd) : ''}</div>
+          </div>
         </div>
         <div class="v86-kpi-card">
           <div class="v86-kpi-lbl">لیکویید لانگ ۲۴h</div>
-          <div class="v86-kpi-val is-neg" dir="ltr">${fmtUsdCompact(real.longUsd || s.totalLongUsd || 0)}</div>
+          <div class="v86-lm-kpi-row">
+            <div class="v86-kpi-val is-neg tabular-nums">${fmtUsdCompact(real.longUsd || s.totalLongUsd || 0)}</div>
+          </div>
         </div>
         <div class="v86-kpi-card">
           <div class="v86-kpi-lbl">لیکویید شورت ۲۴h</div>
-          <div class="v86-kpi-val is-pos" dir="ltr">${fmtUsdCompact(real.shortUsd || s.totalShortUsd || 0)}</div>
+          <div class="v86-lm-kpi-row">
+            <div class="v86-kpi-val is-pos tabular-nums">${fmtUsdCompact(real.shortUsd || s.totalShortUsd || 0)}</div>
+          </div>
         </div>`;
       renderLmHistogramSlider();
       renderLmKeyLevelsStrip();
@@ -39738,41 +40178,75 @@ ${JSON.stringify(compactPayload)}`;
               ctx.fillStyle = getLmColor(Math.min(1, inten * wave), side, alpha * wave);
               ctx.fillRect(sx, drawY, sw, ribbonH);
             }
-          } else {
-            // DEFAULT 'Heat' — Authentic CoinGlass Horizontal Multi-Stop Liquidation Ribbons!
-            // Faint base ribbon stretching from startFrac → right edge, building intensity across 3 horizontal tiers
-            const prof = findBandProfile(lv.price);
-            const profMax = prof ? Math.max(1e-9, ...prof) : 1;
-            const segCount = prof ? 4 : 3;
-            const spanFrac = Math.max(0.16, 1 - baseStartFrac) * Math.min(1, _ap * 1.15);
-            const xStart = xOfFrac(baseStartFrac);
-            const xEnd = xOfFrac(baseStartFrac + spanFrac);
-            const totalW = xEnd - xStart;
-            if (totalW > 2) {
-              // Layer 1: pale continuous base ribbon
-              const lowInten = Math.max(0.08, inten * 0.45);
-              ctx.fillStyle = getLmColor(lowInten, side, Math.min(0.85, alpha * 0.65));
-              ctx.fillRect(xStart, drawY, totalW, ribbonH);
-              // Layer 2 & 3: brighter horizontal build-up segments toward the right
-              for (let s = 0; s < segCount; s++) {
-                const segStartF = baseStartFrac + (spanFrac * s) / segCount;
-                const segEndF = baseStartFrac + (spanFrac * (s + 1)) / segCount;
-                let mult = 0.55 + (s / segCount) * 0.50;
-                if (prof && prof.length) {
-                  const pIdx = Math.min(prof.length - 1, Math.floor(((segStartF + segEndF) * 0.5) * prof.length));
-                  const pNorm = prof[pIdx] / profMax;
-                  mult = 0.45 + 0.60 * Math.max(pNorm, s / segCount);
-                }
-                const sInten = Math.max(0, Math.min(1, inten * mult));
-                if (sInten < minCut) continue;
-                const sx = xOfFrac(segStartF);
-                const sw = Math.max(3, xOfFrac(segEndF) - sx);
-                ctx.fillStyle = getLmColor(sInten, side, alpha);
-                ctx.fillRect(sx, drawY, sw, ribbonH);
-              }
-            }
           }
         });
+
+        // DEFAULT 'Heat' — Smooth, continuous vertical thermal density map (ZERO barcode white gaps!)
+        if (!['Levels', 'Walls', 'Bands', 'Blocks'].includes(lmState.lens) && visLevels.length > 0) {
+          const sortedVis = visLevels.slice().sort((a, b) => a.price - b.price);
+          // Compute smooth median spacing in price for Gaussian vertical blending kernel
+          let avgStep = rangeP / Math.max(24, sortedVis.length);
+          if (sortedVis.length >= 2) {
+            const gaps = [];
+            for (let i = 1; i < sortedVis.length; i++) {
+              const g = sortedVis[i].price - sortedVis[i - 1].price;
+              if (g > 0) gaps.push(g);
+            }
+            if (gaps.length) {
+              gaps.sort((a, b) => a - b);
+              avgStep = gaps[Math.floor(gaps.length * 0.5)];
+            }
+          }
+          const sigmaP = Math.max(rangeP * 0.012, avgStep * 1.45);
+          const invTwoSig2 = 1 / (2 * sigmaP * sigmaP);
+          const stripStepY = 2; // 2px vertical resolution for silky continuous blend at 60fps
+          const alphaAnim = Math.min(1, _ap * 1.2);
+          const lightBg = isLight();
+
+          for (let py = padT; py < padT + plotH; py += stripStepY) {
+            const rowH = Math.min(stripStepY + 0.5, padT + plotH - py); // +0.5px overlap prevents any hairline seam
+            const pAtY = maxP - ((py + rowH * 0.5 - padT) / Math.max(1, plotH)) * rangeP;
+            // Gaussian-weighted continuous density from nearby real liquidation levels
+            let wSum = 0, intenSum = 0, peakInten = 0;
+            for (let i = 0; i < sortedVis.length; i++) {
+              const lv = sortedVis[i];
+              const dp = lv.price - pAtY;
+              if (Math.abs(dp) > sigmaP * 3.2) continue;
+              const w = Math.exp(-(dp * dp) * invTwoSig2);
+              wSum += w;
+              intenSum += w * lv.inten;
+              if (lv.inten * w > peakInten) peakInten = lv.inten * w;
+            }
+            if (wSum < 0.015) continue;
+            const blendedInten = Math.max(0, Math.min(1, (intenSum / wSum) * 0.65 + peakInten * 0.55));
+            const cov = Math.max(0, Math.min(1, wSum / 1.15));
+            if (blendedInten < minCut && cov < 0.15) continue;
+            const effInten = Math.max(0, Math.min(1, blendedInten * Math.min(1, 0.35 + cov * 0.65)));
+            const side = pAtY >= curPrice ? 'short' : 'long';
+
+            // Smooth left-to-right thermal buildup gradient (modulated by real coarse band profile when present)
+            const prof = findBandProfile(pAtY);
+            const profMax = prof ? Math.max(1e-9, ...prof) : 1;
+            const gX0 = xOfFrac(0);
+            const gX1 = xOfFrac(1);
+            const grad = ctx.createLinearGradient(gX0, 0, gX1, 0);
+            const stops = prof && prof.length ? 6 : 4;
+            for (let s = 0; s <= stops; s++) {
+              const f = s / stops;
+              let build = 0.22 + 0.78 * Math.pow(f, 0.85);
+              if (prof && prof.length) {
+                const pIdx = Math.min(prof.length - 1, Math.floor(f * (prof.length - 1)));
+                const pNorm = prof[pIdx] / profMax;
+                build = Math.max(build * 0.65, 0.20 + 0.80 * pNorm);
+              }
+              const sInten = Math.max(0, Math.min(1, effInten * build));
+              const sAlpha = Math.max(0, Math.min(lightBg ? 0.90 : 0.92, (lightBg ? 0.08 : 0.10) + Math.pow(sInten, 0.78) * (lightBg ? 0.78 : 0.80)) * cov * alphaAnim);
+              grad.addColorStop(f, getLmColor(sInten, side, sAlpha));
+            }
+            ctx.fillStyle = grad;
+            ctx.fillRect(padL, py, plotW, rowH);
+          }
+        }
       }
 
       // Key levels dashed highlight
