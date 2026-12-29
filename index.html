@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<!-- index_v84_final.html — myFeed Frontend v84 (myFeed Screener Header Cleanup + Real Logos w/ Chain Mini-Badge + LTR Monogram Fix + Minimal Diamond Gem Icon + Theme-Matched Pills + 6 Legacy #0284c7 Cleanup + #whDetailSheet 100% In-App & Volume Share + 4-Trigger Notification Center)
+<!-- index_v86_final.html — myFeed Frontend v86 (Unified Desktop+Mobile 4-Group Hamburger Drawer w/ 3 Live Trade Calculators | Illustrated Visual Glossary w/ Lazy ./glossary.json & 15 Theme-Adaptive SVGs | Zero-API Squarified Crypto Market Heatmap (Treemap) | CoinGlass Magma-Style Liquidation Heatmap (LiqMap) w/ 5 Lenses, 9 Palettes & Settings Drawer | All v85/v84/v83/v82 Invariants Intact)
+     Prev: index_v85_final.html — myFeed Frontend v85 (Desktop Vertically Centered #whDetailSheet/#scrDetailSheet/.wl-chart-sheet Modals | #whDetailSheet Clean Volume Share Copy | Upgraded Balanced 48h Whale Sentiment Glass Banner w/ Ratio Bar & 4-Card Net Flow | Roomier Premium Whale Alert Capsules w/ Larger Crisp Logos/Type/Hover Glass | Whiter Cooler Frosted Glass Token Terminal Capsules | All v84/v83/v82 Invariants Intact)
+     Prev: index_v84_final.html — myFeed Frontend v84 (myFeed Screener Header Cleanup + Real Logos w/ Chain Mini-Badge + LTR Monogram Fix + Minimal Diamond Gem Icon + Theme-Matched Pills + 6 Legacy #0284c7 Cleanup + #whDetailSheet 100% In-App & Volume Share + 4-Trigger Notification Center)
      Prev: index_v83_final.html — myFeed Frontend v83 (Screener Detail Sheet Swipe-to-Dismiss + Elastic GPU Spring + Exact Market Pulse Green/Red Bar | Whale Alert Capsules RTL Real Coin Logos + Frosted-Glass Neutral Styling w/ Zero Loud Amber | #whDetailSheet Enriched Worker/Watchlist Prices & Volume Share + Theme-Matched Watchlist/Chart Button | Whiter Cleaner Light Theme & Zero Stray Bright Blue CTAs | Subtle NearBlocks Attribution in Token Terminal NEAR View | All v82/v81 Invariants Intact)
      Prev: index_v82_final.html — myFeed Frontend v82 (BigInt-Safe Holder Decimals Fallback + Auto-Refresh Poisoned Cache + Guaranteed 2×2 KPI Grid & Buy/Sell Bar + RTL Accordion Header Alignment + Always-Visible 1D/7D/30D Flow Chips + Clean Non-Truncated DEX/Burn Holder Pills + Fixed #whDetailSheet Cross-IIFE whaleItems Access & Filtered Index + All v81 Invariants Intact)
      Prev: index_v81_final.html — myFeed Frontend v81 (Token Terminal Real Logo + Chain Badge + 2×2 Glass KPI Grid + Top-5 Ex-Burn + Clean Holders w/o External NearBlocks Button + Whale Alert 48h Sentiment Glass Banner + Smart Badges + Upgraded Watchlist-Level #whDetailSheet w/ Live Price/Sparkline & 1-Tap Watchlist Add + All v80 Invariants Intact)
@@ -2559,109 +2561,152 @@
        DESKTOP GLASS HAMBURGER MENU & SMOOTH DESKTOP MOTION (>= 768px)
        Completely hidden/disabled on mobile (< 768px).
        ===================================================================== */
-    #desktopMenuBtn,
-    #desktopDrawerBackdrop,
+    /* Unified Frosted Glass Hamburger Drawer (Desktop & Mobile) */
+    #desktopMenuBtn {
+      display: inline-flex;
+      border-radius: 9999px !important;
+    }
+    @media (max-width: 639px) {
+      .desktop-header-top-row .brand-badge-glass {
+        width: 34px !important;
+        height: 34px !important;
+        border-radius: 12px !important;
+      }
+      .desktop-header-top-row #themeToggleBtn,
+      .desktop-header-top-row #bookmarkFilterBtn,
+      .desktop-header-top-row #notifCenterBtn,
+      .desktop-header-top-row #openManageBtn,
+      .desktop-header-top-row #desktopMenuBtn {
+        width: 32px !important;
+        height: 32px !important;
+        border-radius: 9999px !important;
+      }
+      .desktop-header-top-row #headerSubtitle {
+        font-size: 9.5px !important;
+      }
+      .desktop-header-top-row #liveCountBadge {
+        font-size: 9.5px !important;
+        padding: 1px 6px !important;
+      }
+    }
+    #desktopDrawerBackdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 92;
+      background: rgba(8, 10, 18, 0.46);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s ease, visibility 0s linear 0.24s;
+    }
+    #desktopDrawerBackdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.28s ease, visibility 0s linear 0s;
+    }
+    html[data-theme="light"] #desktopDrawerBackdrop {
+      background: rgba(15, 23, 42, 0.22);
+    }
+
     #desktopMenuDrawer {
-      display: none;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      bottom: max(12px, env(safe-area-inset-bottom));
+      right: 12px;
+      width: min(322px, calc(100vw - 24px));
+      z-index: 93;
+      border-radius: 26px;
+      padding: 16px 14px;
+      background: rgba(20, 21, 29, 0.88);
+      backdrop-filter: blur(32px) saturate(150%);
+      -webkit-backdrop-filter: blur(32px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: -12px 18px 48px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transform: translate3d(calc(100% + 28px), 0, 0);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      will-change: transform, opacity;
+      transition: transform 0.26s cubic-bezier(0.4, 0, 1, 1), opacity 0.22s ease, visibility 0s linear 0.26s;
+    }
+    #desktopMenuDrawer.open {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, visibility 0s linear 0s;
+    }
+    html[data-theme="light"] #desktopMenuDrawer {
+      background: rgba(252, 253, 255, 0.88);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: -10px 18px 46px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
+
+    .desktop-drawer-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 14px;
+      font-size: 12.2px;
+      font-weight: 700;
+      color: #E2E8F0;
+      border: 1px solid transparent;
+      text-align: right;
+      cursor: pointer;
+      background: transparent;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .desktop-drawer-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.13);
+      transform: translateX(-2px);
+    }
+    .desktop-drawer-item:active {
+      transform: scale(0.97);
+    }
+    .desktop-drawer-item.is-active {
+      background: rgba(75, 184, 146, 0.14);
+      border-color: rgba(75, 184, 146, 0.34);
+      color: #FFFFFF;
+    }
+    html[data-theme="light"] .desktop-drawer-item {
+      color: #1E293B;
+    }
+    html[data-theme="light"] .desktop-drawer-item:hover {
+      background: rgba(15, 23, 42, 0.05);
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="light"] .desktop-drawer-item.is-active {
+      background: rgba(14, 146, 102, 0.10);
+      border-color: rgba(14, 146, 102, 0.28);
+      color: #0F172A;
+    }
+    .mf-drawer-group-title {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: #94A3B8;
+      padding: 0 10px 4px;
+    }
+    html[data-theme="light"] .mf-drawer-group-title {
+      color: #64748B;
     }
     @media (min-width: 768px) {
-      #desktopMenuBtn {
-        display: inline-flex;
-      }
       #desktopDrawerBackdrop {
         display: block;
-        position: fixed;
-        inset: 0;
-        z-index: 88;
-        background: rgba(8, 10, 18, 0.42);
-        backdrop-filter: blur(4px);
-        -webkit-backdrop-filter: blur(4px);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transition: opacity 0.24s ease, visibility 0s linear 0.24s;
       }
-      #desktopDrawerBackdrop.open {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transition: opacity 0.28s ease, visibility 0s linear 0s;
-      }
-      html[data-theme="light"] #desktopDrawerBackdrop {
-        background: rgba(15, 23, 42, 0.18);
-      }
-
       #desktopMenuDrawer {
-        display: flex;
-        flex-direction: column;
-        position: fixed;
-        top: 14px;
-        bottom: 14px;
-        right: 14px;
-        width: 310px;
-        max-width: calc(100vw - 28px);
-        z-index: 89;
-        border-radius: 26px;
-        padding: 18px 16px;
-        background: rgba(20, 21, 29, 0.80);
-        backdrop-filter: blur(32px) saturate(150%);
-        -webkit-backdrop-filter: blur(32px) saturate(150%);
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        box-shadow: -12px 18px 48px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-        transform: translate3d(calc(100% + 24px), 0, 0);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        will-change: transform, opacity;
-        transition: transform 0.26s cubic-bezier(0.4, 0, 1, 1), opacity 0.22s ease, visibility 0s linear 0.26s;
-      }
-      #desktopMenuDrawer.open {
-        transform: translate3d(0, 0, 0);
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, visibility 0s linear 0s;
-      }
-      html[data-theme="light"] #desktopMenuDrawer {
-        background: rgba(252, 249, 245, 0.78);
-        border: 1px solid rgba(255, 255, 255, 0.88);
-        box-shadow: -10px 18px 46px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.96);
-      }
-
-      .desktop-drawer-item {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding: 9px 12px;
-        border-radius: 14px;
-        font-size: 12.5px;
-        font-weight: 700;
-        color: #E2E8F0;
-        border: 1px solid transparent;
-        transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-      }
-      .desktop-drawer-item:hover {
-        background: rgba(255, 255, 255, 0.09);
-        border-color: rgba(255, 255, 255, 0.14);
-        transform: translateX(-2px);
-      }
-      .desktop-drawer-item:active {
-        transform: scale(0.97);
-      }
-      .desktop-drawer-item.is-active {
-        background: rgba(255, 255, 255, 0.16);
-        border-color: rgba(255, 255, 255, 0.24);
-        color: #FFFFFF;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
-      }
-      html[data-theme="light"] .desktop-drawer-item {
-        color: #1E293B;
-      }
-      html[data-theme="light"] .desktop-drawer-item:hover {
-        background: rgba(255, 255, 255, 0.72);
-        border-color: rgba(15, 23, 42, 0.08);
+        width: 326px;
+        right: 16px;
       }
       html[data-theme="light"] .desktop-drawer-item.is-active {
         background: rgba(255, 255, 255, 0.92);
@@ -6431,11 +6476,11 @@
     .mf-tt-card {
       border-radius: 18px;
       padding: 12px;
-      background: rgba(255, 252, 246, 0.86);
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(252, 253, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(22px) saturate(1.4);
+      -webkit-backdrop-filter: blur(22px) saturate(1.4);
     }
     html[data-theme="dark"] .mf-tt-card {
       background: rgba(15, 23, 42, 0.56);
@@ -9257,36 +9302,40 @@
       background: rgba(255,255,255,0.04);
       border-color: rgba(255,255,255,0.08);
     }
-    /* Whale Alert Liquid Glass Capsules */
+    /* Whale Alert Liquid Glass Capsules (v85: taller, roomier, crisper) */
+    .mf-wh-list {
+      gap: 9px !important;
+    }
     .mf-wh-row {
       display: flex !important;
       flex-direction: column;
-      gap: 6px;
+      gap: 9px !important;
       width: 100%;
       text-align: right;
-      border-radius: 16px !important;
-      padding: 11px 13px !important;
-      background: rgba(255, 255, 255, 0.82) !important;
-      backdrop-filter: blur(18px) saturate(1.45);
-      -webkit-backdrop-filter: blur(18px) saturate(1.45);
-      border: 1px solid rgba(15, 23, 42, 0.06) !important;
-      border-right: 3px solid #0E9266 !important;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.045);
+      border-radius: 18px !important;
+      padding: 14px 16px !important;
+      background: rgba(255, 255, 255, 0.80) !important;
+      backdrop-filter: blur(22px) saturate(1.5);
+      -webkit-backdrop-filter: blur(22px) saturate(1.5);
+      border: 1px solid rgba(255, 255, 255, 0.88) !important;
+      border-right: 3.5px solid #0E9266 !important;
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.94);
       cursor: pointer;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, background-color 180ms ease;
     }
     .mf-wh-row.is-dump-card {
       border-right-color: #D13853 !important;
     }
     .mf-wh-row.is-neutral-card,
     .mf-wh-row.is-slate-card {
-      border-color: rgba(15, 23, 42, 0.07) !important;
-      border-right: 3px solid rgba(148, 163, 184, 0.48) !important;
+      border-color: rgba(255, 255, 255, 0.88) !important;
+      border-right: 3.5px solid rgba(148, 163, 184, 0.48) !important;
     }
     html[data-theme="dark"] .mf-wh-row {
       background: rgba(22, 24, 30, 0.78) !important;
-      border-color: rgba(255, 255, 255, 0.09) !important;
-      border-right: 3px solid #4BB892 !important;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      border-color: rgba(255, 255, 255, 0.10) !important;
+      border-right: 3.5px solid #4BB892 !important;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
     html[data-theme="dark"] .mf-wh-row.is-dump-card {
       border-right-color: #E2788A !important;
@@ -9294,11 +9343,53 @@
     html[data-theme="dark"] .mf-wh-row.is-neutral-card,
     html[data-theme="dark"] .mf-wh-row.is-slate-card {
       border-color: rgba(255, 255, 255, 0.10) !important;
-      border-right: 3px solid rgba(148, 163, 184, 0.42) !important;
+      border-right: 3.5px solid rgba(148, 163, 184, 0.42) !important;
+    }
+    .mf-wh-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+    .mf-wh-sym {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+    }
+    .mf-wh-row .mf-wh-amt {
+      font-size: 14px !important;
+      font-weight: 800 !important;
+      line-height: 1.2;
+      margin-inline-end: 4px;
+    }
+    .mf-wh-row .mf-wh-smart-badge {
+      padding: 3.5px 10px;
+      font-size: 11.5px;
+      line-height: 1.25;
+    }
+    .mf-wh-row .mf-wh-tag {
+      font-size: 11.5px !important;
+      padding: 3px 10px !important;
+      line-height: 1.3;
+    }
+    .mf-wh-time {
+      font-size: 11.5px;
+      font-weight: 600;
+      opacity: 0.60;
+      flex-shrink: 0;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .mf-wh-venue {
+      font-size: 11.5px;
+      font-weight: 600;
+      opacity: 0.64;
     }
     .mf-wh-logo-wrap {
-      width: 22px;
-      height: 22px;
+      width: 26px;
+      height: 26px;
       border-radius: 9999px;
       overflow: hidden;
       flex-shrink: 0;
@@ -9307,7 +9398,7 @@
       justify-content: center;
       background: rgba(15, 23, 42, 0.06);
       border: 1px solid rgba(15, 23, 42, 0.08);
-      font-size: 8.5px;
+      font-size: 9.5px;
       font-weight: 900;
       color: #334155;
     }
@@ -9315,6 +9406,54 @@
       background: rgba(255, 255, 255, 0.09);
       border-color: rgba(255, 255, 255, 0.14);
       color: #e2e8f0;
+    }
+    @media (min-width: 1024px) {
+      .mf-wh-list {
+        gap: 10px !important;
+      }
+      .mf-wh-row {
+        gap: 10px !important;
+        padding: 17px 22px !important;
+        border-radius: 20px !important;
+      }
+      .mf-wh-head-left {
+        gap: 10px;
+      }
+      .mf-wh-logo-wrap {
+        width: 30px;
+        height: 30px;
+        font-size: 10.5px;
+      }
+      .mf-wh-sym {
+        font-size: 15.5px;
+      }
+      .mf-wh-row .mf-wh-amt {
+        font-size: 15.5px !important;
+        margin-inline-end: 6px;
+      }
+      .mf-wh-row .mf-wh-smart-badge {
+        padding: 4.5px 12px;
+        font-size: 12px;
+      }
+      .mf-wh-row .mf-wh-tag {
+        font-size: 12px !important;
+        padding: 3.5px 11px !important;
+      }
+      .mf-wh-time,
+      .mf-wh-venue {
+        font-size: 12px;
+      }
+    }
+    @media (hover: hover) and (min-width: 1024px) {
+      .mf-wh-row:hover {
+        transform: translateY(-1.5px);
+        background: rgba(255, 255, 255, 0.90) !important;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.085), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+      }
+      html[data-theme="dark"] .mf-wh-row:hover {
+        background: rgba(30, 33, 42, 0.86) !important;
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      }
     }
     .mf-wh-logo-wrap img {
       width: 100%;
@@ -9360,6 +9499,62 @@
       color: #f4f4f5;
     }
     #whDetailSheet.open { transform: translate(-50%, -10px); }
+    @media (min-width: 1024px) {
+      #whDetailSheet {
+        top: 50%;
+        bottom: auto;
+        left: 50%;
+        width: min(520px, calc(100vw - 32px));
+        max-height: min(88vh, 760px);
+        border-radius: 26px;
+        padding: 20px 22px 22px;
+        opacity: 0;
+        pointer-events: none;
+        visibility: hidden;
+        transform: translate3d(-50%, -46%, 0) scale(0.96);
+        box-shadow: 0 24px 64px rgba(15, 23, 42, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+        transition: transform 240ms cubic-bezier(0.4, 0, 1, 1), opacity 200ms ease, visibility 0s linear 240ms;
+      }
+      html[data-theme="dark"] #whDetailSheet {
+        box-shadow: 0 26px 70px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      }
+      #whDetailSheet.open {
+        opacity: 1;
+        pointer-events: auto;
+        visibility: visible;
+        transform: translate3d(-50%, -50%, 0) scale(1);
+        transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+      }
+      #scrDetailSheet {
+        top: 50% !important;
+        bottom: auto !important;
+        left: 50% !important;
+        max-height: min(88vh, 760px) !important;
+        border-radius: 26px !important;
+        border-top-left-radius: 26px !important;
+        border-top-right-radius: 26px !important;
+        padding: 14px 22px 24px !important;
+        opacity: 0;
+        transform: translate3d(-50%, -46%, 0) scale(0.96) !important;
+        transition: transform 240ms cubic-bezier(0.4, 0, 1, 1), opacity 200ms ease, visibility 0s linear 240ms !important;
+      }
+      #scrDetailSheet.open {
+        opacity: 1;
+        transform: translate3d(-50%, -50%, 0) scale(1) !important;
+        transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s !important;
+      }
+      .wl-chart-sheet:not(#scrDetailSheet) {
+        top: 50% !important;
+        bottom: auto !important;
+        left: 50% !important;
+        max-height: min(88vh, 760px) !important;
+        border-radius: 26px !important;
+        transform: translate3d(-50%, -46%, 0) scale(0.96) !important;
+      }
+      .wl-chart-sheet:not(#scrDetailSheet).open {
+        transform: translate3d(-50%, -50%, 0) scale(1) !important;
+      }
+    }
     /* Screener Hunters section */
     .mf-scr-hunter-tabs {
       display: inline-flex;
@@ -9404,9 +9599,146 @@
     .mf-tt-acc-head { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 8px; direction: rtl; text-align: right; cursor: pointer; }
     .mf-tt-chevron { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; flex-shrink: 0; }
 
-    /* v81: Whale Alert 48h Sentiment Glass Banner & Smart Badges */
-    .mf-wh-summary-banner { padding: 10px 12px; border-radius: 16px; background: rgba(255,255,255,0.62); border: 1px solid rgba(15,23,42,0.08); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); display: flex; flex-direction: column; gap: 6px; }
-    html[data-theme="dark"] .mf-wh-summary-banner { background: rgba(22,24,31,0.72); border-color: rgba(255,255,255,0.09); }
+    /* v85: Upgraded 48h Whale Sentiment Glass Banner */
+    .mf-wh-summary-banner {
+      padding: 13px 14px;
+      border-radius: 20px;
+      background: rgba(252, 253, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(22px) saturate(1.4);
+      -webkit-backdrop-filter: blur(22px) saturate(1.4);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    html[data-theme="dark"] .mf-wh-summary-banner {
+      background: rgba(22, 24, 31, 0.76);
+      border-color: rgba(255, 255, 255, 0.10);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .mf-wh-sum-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .mf-wh-sum-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .mf-wh-sum-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .mf-wh-sum-counts {
+      font-size: 10.5px;
+      font-weight: 600;
+      opacity: 0.65;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .mf-wh-ratio-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mf-wh-ratio-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 9999px;
+      overflow: hidden;
+      display: flex;
+      background: rgba(148, 163, 184, 0.18);
+      border: 1px solid rgba(15, 23, 42, 0.05);
+    }
+    html[data-theme="dark"] .mf-wh-ratio-track {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+    .mf-wh-ratio-bull {
+      height: 100%;
+      background: #0E9266;
+      transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mf-wh-ratio-bear {
+      height: 100%;
+      background: #D13853;
+      transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html[data-theme="dark"] .mf-wh-ratio-bull { background: #4BB892; }
+    html[data-theme="dark"] .mf-wh-ratio-bear { background: #E2788A; }
+    .mf-wh-ratio-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .mf-wh-sum-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      align-items: stretch;
+    }
+    @media (min-width: 1024px) {
+      .mf-wh-summary-banner {
+        padding: 15px 18px;
+        gap: 12px;
+      }
+      .mf-wh-sum-title {
+        font-size: 13.5px;
+      }
+      .mf-wh-sum-counts {
+        font-size: 11px;
+      }
+      .mf-wh-sum-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+    .mf-wh-sum-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      min-height: 60px;
+      padding: 10px 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    html[data-theme="dark"] .mf-wh-sum-card {
+      background: rgba(255, 255, 255, 0.045);
+      border-color: rgba(255, 255, 255, 0.08);
+      box-shadow: none;
+    }
+    .mf-wh-sum-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0.68;
+      line-height: 1.3;
+    }
+    .mf-wh-sum-val {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .mf-wh-col-bull { color: #0E9266; }
+    .mf-wh-col-bear { color: #D13853; }
+    .mf-wh-col-neu { color: #475569; }
+    html[data-theme="dark"] .mf-wh-col-bull { color: #4BB892; }
+    html[data-theme="dark"] .mf-wh-col-bear { color: #E2788A; }
+    html[data-theme="dark"] .mf-wh-col-neu { color: #cbd5e1; }
     .mf-wh-smart-badge { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 999px; font-size: 9px; font-weight: 800; white-space: nowrap; }
     .mf-wh-smart-badge.is-emerald { background: rgba(14,146,102,0.12); color: #0E9266; }
     .mf-wh-smart-badge.is-rose { background: rgba(209,56,83,0.12); color: #D13853; }
@@ -9487,6 +9819,580 @@
     }
 </style>
 
+
+  <style id="mf-v86-styles">
+    :root {
+      --v86-pos: #0E9266;
+      --v86-neg: #D13853;
+      --v86-accent: #0E9266;
+      --v86-accent-soft: rgba(14, 146, 102, 0.12);
+      --v86-accent-border: rgba(14, 146, 102, 0.30);
+      --v86-surface: rgba(255, 255, 255, 0.90);
+      --v86-card: rgba(255, 255, 255, 0.78);
+      --v86-border: rgba(15, 23, 42, 0.10);
+      --v86-text: #0F172A;
+      --v86-muted: #64748B;
+      --v86-shadow: 0 24px 64px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    html[data-theme="dark"] {
+      --v86-pos: #4BB892;
+      --v86-neg: #E2788A;
+      --v86-accent: #4BB892;
+      --v86-accent-soft: rgba(75, 184, 146, 0.14);
+      --v86-accent-border: rgba(75, 184, 146, 0.34);
+      --v86-surface: rgba(18, 20, 28, 0.92);
+      --v86-card: rgba(255, 255, 255, 0.05);
+      --v86-border: rgba(255, 255, 255, 0.12);
+      --v86-text: #F8FAFC;
+      --v86-muted: #94A3B8;
+      --v86-shadow: 0 28px 72px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .mf-v86-ico-accent { color: var(--v86-pos); }
+    .mf-v86-ico-danger { color: var(--v86-neg); }
+    .mf-v86-drawer-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: var(--v86-accent-soft);
+      border: 1px solid var(--v86-accent-border);
+      color: var(--v86-accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .mf-v86-pill-accent {
+      color: var(--v86-accent) !important;
+      border-color: var(--v86-accent-border) !important;
+      background: var(--v86-accent-soft) !important;
+    }
+    .mf-v86-liqmap-trigger {
+      color: var(--v86-accent) !important;
+      border-color: var(--v86-accent-border) !important;
+      background: var(--v86-accent-soft) !important;
+      font-weight: 800 !important;
+    }
+
+    /* Shared Frosted Modal / Sheet System */
+    .v86-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(8, 10, 18, 0.52);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0s linear 0.22s;
+    }
+    html[data-theme="light"] .v86-backdrop {
+      background: rgba(15, 23, 42, 0.26);
+    }
+    .v86-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.26s ease, visibility 0s linear 0s;
+    }
+    .v86-modal {
+      position: fixed;
+      z-index: 121;
+      left: 50%;
+      top: 50%;
+      width: min(980px, calc(100vw - 24px));
+      max-height: min(90vh, 860px);
+      display: flex;
+      flex-direction: column;
+      border-radius: 26px;
+      background: var(--v86-surface);
+      backdrop-filter: blur(32px) saturate(150%);
+      -webkit-backdrop-filter: blur(32px) saturate(150%);
+      border: 1px solid var(--v86-border);
+      box-shadow: var(--v86-shadow);
+      color: var(--v86-text);
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(-50%, -46%, 0) scale(0.97);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, visibility 0s linear 0.26s;
+    }
+    .v86-modal.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(-50%, -50%, 0) scale(1);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, visibility 0s linear 0s;
+    }
+    .v86-modal.v86-modal-sm { width: min(500px, calc(100vw - 24px)); }
+    .v86-modal.v86-modal-lg { width: min(1100px, calc(100vw - 20px)); max-height: min(92vh, 900px); }
+
+    @media (max-width: 639px) {
+      .v86-modal,
+      .v86-modal.v86-modal-sm,
+      .v86-modal.v86-modal-lg {
+        left: 0;
+        right: 0;
+        top: auto;
+        bottom: 0;
+        width: 100vw;
+        max-height: 92dvh;
+        border-radius: 26px 26px 0 0;
+        border-bottom: none;
+        transform: translate3d(0, 100%, 0);
+      }
+      .v86-modal.open {
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .v86-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--v86-border);
+      flex-shrink: 0;
+      background: var(--v86-card);
+    }
+    .v86-modal-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--v86-text);
+      line-height: 1.3;
+    }
+    .v86-modal-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--v86-muted);
+      margin-top: 2px;
+    }
+    .v86-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 1px solid var(--v86-border);
+      background: var(--v86-card);
+      color: var(--v86-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.14s ease, background-color 0.16s ease;
+    }
+    .v86-close-btn:active { transform: scale(0.92); }
+    .v86-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 1px solid var(--v86-border);
+      background: var(--v86-card);
+      color: var(--v86-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .v86-icon-btn.is-active {
+      border-color: var(--v86-accent-border);
+      background: var(--v86-accent-soft);
+      color: var(--v86-accent);
+    }
+    .v86-modal-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px calc(18px + env(safe-area-inset-bottom));
+      overscroll-behavior: contain;
+    }
+
+    /* Pills & Scroll Strips (Fixed mobile clipping) */
+    .v86-scroll-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      flex-wrap: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .v86-scroll-strip::-webkit-scrollbar { display: none; }
+    .v86-chip {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 9999px;
+      border: 1px solid var(--v86-border);
+      background: var(--v86-card);
+      color: var(--v86-muted);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .v86-chip.is-active {
+      background: var(--v86-accent-soft);
+      border-color: var(--v86-accent-border);
+      color: var(--v86-accent);
+    }
+
+    /* Forms & Calculators */
+    .v86-field { display: flex; flex-direction: column; gap: 5px; }
+    .v86-label { font-size: 11px; font-weight: 700; color: var(--v86-muted); }
+    .v86-input, .v86-select {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 13px;
+      border: 1px solid var(--v86-border);
+      background: var(--v86-card);
+      color: var(--v86-text);
+      font-size: 13px;
+      font-weight: 700;
+      outline: none;
+      width: 100%;
+    }
+    .v86-input:focus, .v86-select:focus {
+      border-color: var(--v86-accent);
+    }
+    .v86-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .v86-kpi-card {
+      border-radius: 16px;
+      border: 1px solid var(--v86-border);
+      background: var(--v86-card);
+      padding: 11px 12px;
+    }
+    .v86-kpi-lbl { font-size: 10px; font-weight: 700; color: var(--v86-muted); }
+    .v86-kpi-val { font-size: 15px; font-weight: 900; color: var(--v86-text); margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .v86-kpi-val.is-pos { color: var(--v86-pos); }
+    .v86-kpi-val.is-neg { color: var(--v86-neg); }
+
+    /* Visual Glossary Cards */
+    .v86-gl-search {
+      height: 40px;
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--v86-border);
+      background: var(--v86-card);
+      color: var(--v86-text);
+      padding: 0 38px 0 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      outline: none;
+    }
+    .v86-gl-search:focus { border-color: var(--v86-accent); }
+    .v86-gl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 639px) {
+      .v86-gl-grid { grid-template-columns: 1fr; }
+    }
+    .v86-gl-card {
+      border-radius: 18px;
+      border: 1px solid var(--v86-border);
+      background: var(--v86-card);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.16s ease;
+    }
+    .v86-gl-card:hover { border-color: var(--v86-accent-border); }
+    .v86-gl-svg-box {
+      border-radius: 14px;
+      border: 1px solid var(--v86-border);
+      background: rgba(15, 23, 42, 0.03);
+      padding: 8px;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    html[data-theme="dark"] .v86-gl-svg-box {
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .v86-gl-svg-box svg { width: 100%; height: auto; display: block; }
+    .v86-gl-detail {
+      border-top: 1px dashed var(--v86-border);
+      padding-top: 9px;
+      margin-top: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 11.5px;
+      line-height: 1.65;
+    }
+    .v86-gl-box {
+      border-radius: 12px;
+      border: 1px solid var(--v86-border);
+      padding: 8px 10px;
+      background: rgba(15, 23, 42, 0.025);
+    }
+    html[data-theme="dark"] .v86-gl-box {
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    /* Treemap Heatmap */
+    .v86-tm-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(320px, 52vh, 520px);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--v86-border);
+      background: var(--v86-card);
+    }
+    .v86-tm-tile {
+      position: absolute;
+      box-sizing: border-box;
+      border: 1.5px solid var(--v86-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+      color: #FFFFFF;
+      cursor: pointer;
+      overflow: hidden;
+      user-select: none;
+      transition: filter 0.14s ease, transform 0.14s ease;
+    }
+    .v86-tm-tile:hover { filter: brightness(1.08); z-index: 4; }
+    .v86-tm-tooltip {
+      position: fixed;
+      z-index: 150;
+      pointer-events: none;
+      min-width: 160px;
+      border-radius: 13px;
+      padding: 9px 11px;
+      background: var(--v86-surface);
+      border: 1px solid var(--v86-border);
+      box-shadow: var(--v86-shadow);
+      color: var(--v86-text);
+      font-size: 11px;
+      line-height: 1.55;
+      opacity: 0;
+      transform: translate3d(0, 4px, 0);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+    .v86-tm-tooltip.is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    /* LiqMap Magma Reference Layout */
+    .v86-lm-shell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .v86-lm-threshold-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--v86-border);
+      background: var(--v86-card);
+    }
+    .v86-lm-range {
+      flex: 1;
+      accent-color: var(--v86-accent);
+      height: 5px;
+      cursor: pointer;
+    }
+    .v86-lm-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(320px, 50vh, 490px);
+      border-radius: 18px;
+      border: 1px solid var(--v86-border);
+      overflow: hidden;
+      background: #FFFBF7;
+    }
+    html[data-theme="dark"] .v86-lm-canvas-wrap {
+      background: #0F1219;
+    }
+    .v86-lm-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .v86-lm-settings-drawer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(300px, 92%);
+      z-index: 20;
+      border-radius: 18px;
+      border: 1px solid var(--v86-border);
+      background: var(--v86-surface);
+      backdrop-filter: blur(28px) saturate(150%);
+      -webkit-backdrop-filter: blur(28px) saturate(150%);
+      box-shadow: var(--v86-shadow);
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(-18px, 0, 0);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .v86-lm-settings-drawer.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0);
+    }
+    .v86-lm-opt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .v86-lm-opt-btn {
+      padding: 7px 6px;
+      border-radius: 11px;
+      border: 1px solid var(--v86-border);
+      background: var(--v86-card);
+      color: var(--v86-text);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.14s ease;
+    }
+    .v86-lm-opt-btn.is-active {
+      border-color: var(--v86-accent);
+      background: var(--v86-accent-soft);
+      color: var(--v86-accent);
+    }
+    .v86-lm-swatch {
+      width: 100%;
+      height: 7px;
+      border-radius: 9999px;
+      display: block;
+    }
+    .v86-lm-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 2px;
+      border-bottom: 1px solid var(--v86-border);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .v86-lm-toggle-row:last-child { border-bottom: none; }
+    .v86-switch {
+      width: 38px;
+      height: 22px;
+      border-radius: 9999px;
+      border: 1px solid var(--v86-border);
+      background: rgba(148, 163, 184, 0.28);
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .v86-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.18s ease;
+    }
+    .v86-switch.is-on {
+      background: var(--v86-accent);
+      border-color: var(--v86-accent);
+    }
+    .v86-switch.is-on::after {
+      transform: translateX(-16px);
+    }
+    .v86-lm-main-grid {
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .v86-lm-main-grid.is-full-chart {
+      grid-template-columns: 1fr;
+    }
+    .v86-lm-side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-radius: 18px;
+      border: 1px solid var(--v86-border);
+      background: var(--v86-card);
+      padding: 10px;
+      overflow-y: auto;
+      max-height: clamp(320px, 50vh, 490px);
+    }
+    .v86-lm-main-grid.is-full-chart .v86-lm-side-panel {
+      display: none;
+    }
+    @media (max-width: 899px) {
+      .v86-lm-main-grid {
+        grid-template-columns: 1fr;
+      }
+      .v86-lm-side-panel {
+        max-height: none;
+      }
+    }
+    .v86-lm-shot-btn {
+      width: 100%;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--v86-border);
+      background: var(--v86-card);
+      color: var(--v86-text);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .v86-lm-shot-btn:hover {
+      border-color: var(--v86-accent-border);
+      background: var(--v86-accent-soft);
+      color: var(--v86-accent);
+    }
+    .v86-lm-shot-btn:active { transform: scale(0.97); }
+    .v86-lm-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 700px) {
+      .v86-lm-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
   <div id="mfStatusPill" role="status" aria-live="polite" aria-hidden="true" hidden style="display:none !important;"><span class="mf-status-dot"></span><span id="mfStatusPillText"></span></div>
@@ -9571,7 +10477,7 @@
           </button>
 
           <!-- Desktop-Only Glass Hamburger Menu Button (>= 768px) -->
-          <button id="desktopMenuBtn" type="button" aria-label="منوی دسترسی سریع دسکتاپ" title="منوی دسترسی سریع" aria-expanded="false" aria-controls="desktopMenuDrawer" class="ios-press h-9 sm:h-10 w-9 sm:w-10 rounded-2xl glass-surface text-slate-200 items-center justify-center shrink-0">
+          <button id="desktopMenuBtn" type="button" aria-label="منوی اصلی" title="منوی اصلی" aria-expanded="false" aria-controls="desktopMenuDrawer" class="ios-press h-9 sm:h-10 w-9 sm:w-10 rounded-2xl glass-surface text-slate-200 items-center justify-center shrink-0">
             <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
             </svg>
@@ -13814,18 +14720,64 @@ function normalizePersianGlossaryTerms(rawText) {
 
         const sum = whaleSummary48h || null;
         let summaryBannerHtml = '';
-        if (sum && (sum.totalCount > 0 || list.length > 0)) {
-          const ovCls = sum.overallSentiment === 'bullish' ? 'is-emerald' : (sum.overallSentiment === 'bearish' ? 'is-rose' : 'is-amber');
-          const ovLbl = escapeHtml(String(sum.overallLabelFa || 'متعادل'));
+        if ((sum && sum.totalCount > 0) || list.length > 0) {
+          const bullishUsd = Number(sum && sum.bullishUsd != null ? sum.bullishUsd : list.reduce((acc, it) => acc + ((it.sentiment === 'bullish' || it.kind === 'accumulation') ? (Number(it.amountUsd) || 0) : 0), 0));
+          const bearishUsd = Number(sum && sum.bearishUsd != null ? sum.bearishUsd : list.reduce((acc, it) => acc + ((it.sentiment === 'bearish' || it.kind === 'dump_risk') ? (Number(it.amountUsd) || 0) : 0), 0));
+          const stableInflowUsd = Number(sum && sum.stableInflowUsd != null ? sum.stableInflowUsd : list.reduce((acc, it) => {
+            const s = String(it.symbol || '').toUpperCase();
+            const isSt = Boolean(it.isStablecoin || /^(USDT|USDC|DAI|FDUSD|USDE|TUSD)$/i.test(s));
+            return acc + ((isSt && (it.sentiment === 'bullish' || it.kind === 'accumulation')) ? (Number(it.amountUsd) || 0) : 0);
+          }, 0));
+          const netFlowUsd = bullishUsd - bearishUsd;
+          const bullCount = (sum && sum.bullishCount != null) ? Number(sum.bullishCount) : list.filter(it => it.sentiment === 'bullish' || it.kind === 'accumulation').length;
+          const bearCount = (sum && sum.bearishCount != null) ? Number(sum.bearishCount) : list.filter(it => it.sentiment === 'bearish' || it.kind === 'dump_risk').length;
+          const neuCount = (sum && sum.neutralCount != null) ? Number(sum.neutralCount) : Math.max(0, list.length - bullCount - bearCount);
+          const totalCount = (sum && sum.totalCount != null) ? Number(sum.totalCount) : list.length;
+          const denom = bullishUsd + bearishUsd;
+          const bullPct = denom > 0 ? Math.round((bullishUsd / denom) * 100) : 50;
+          const bearPct = denom > 0 ? (100 - bullPct) : 50;
+          const netCls = netFlowUsd > 0 ? 'mf-wh-col-bull' : (netFlowUsd < 0 ? 'mf-wh-col-bear' : 'mf-wh-col-neu');
+          const netSign = netFlowUsd > 0 ? '+' : (netFlowUsd < 0 ? '-' : '');
+          const netText = netSign + formatWhaleUsdCompact(Math.abs(netFlowUsd));
+          const rawOv = sum && sum.overallSentiment ? sum.overallSentiment : (netFlowUsd > 0 ? 'bullish' : (netFlowUsd < 0 ? 'bearish' : 'neutral'));
+          const ovCls = rawOv === 'bullish' ? 'is-emerald' : (rawOv === 'bearish' ? 'is-rose' : 'is-slate');
+          const ovLbl = escapeHtml(String((sum && sum.overallLabelFa) || (rawOv === 'bullish' ? 'صعودی' : (rawOv === 'bearish' ? 'نزولی' : 'خنثی'))));
+          const stableCls = stableInflowUsd > 0 ? 'mf-wh-col-bull' : 'mf-wh-col-neu';
           summaryBannerHtml = `<div class="mf-wh-summary-banner" id="whSummary48hBanner">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[10.5px] font-extrabold opacity-80">سنتیمنت ۴۸ ساعته نهنگ‌ها</span>
-              <span class="mf-wh-smart-badge ${ovCls}">${ovLbl}</span>
+            <div class="mf-wh-sum-head">
+              <div class="mf-wh-sum-title-row">
+                <span class="mf-wh-sum-title">سنتیمنت ۴۸ ساعته نهنگ‌ها</span>
+                <span class="mf-wh-smart-badge ${ovCls}">${ovLbl}</span>
+              </div>
+              <span class="mf-wh-sum-counts">${toPersianDigits(totalCount)} انتقال · ${toPersianDigits(bullCount)} صعودی · ${toPersianDigits(bearCount)} نزولی · ${toPersianDigits(neuCount)} خنثی</span>
             </div>
-            <div class="flex items-center justify-between gap-2 text-[10px] font-bold flex-wrap">
-              <span class="text-emerald-500">ورود/تجمیع: <b dir="ltr">${escapeHtml(formatWhaleUsdCompact(sum.bullishUsd || 0))}</b></span>
-              <span class="text-rose-500">فشار فروش/خروج: <b dir="ltr">${escapeHtml(formatWhaleUsdCompact(sum.bearishUsd || 0))}</b></span>
-              <span class="opacity-75">ورود استیبل‌کوین: <b dir="ltr" class="text-emerald-500">${escapeHtml(formatWhaleUsdCompact(sum.stableInflowUsd || 0))}</b></span>
+            <div class="mf-wh-ratio-wrap" aria-label="نسبت خرید و فروش نهنگ‌ها">
+              <div class="mf-wh-ratio-track" dir="ltr">
+                <div class="mf-wh-ratio-bull" style="width:${bullPct}%"></div>
+                <div class="mf-wh-ratio-bear" style="width:${bearPct}%"></div>
+              </div>
+              <div class="mf-wh-ratio-meta">
+                <span class="mf-wh-col-bull">صعودی ${toPersianDigits(bullPct)}٪</span>
+                <span class="mf-wh-col-bear">نزولی ${toPersianDigits(bearPct)}٪</span>
+              </div>
+            </div>
+            <div class="mf-wh-sum-grid">
+              <div class="mf-wh-sum-card">
+                <span class="mf-wh-sum-lbl">ورود / تجمیع</span>
+                <b class="mf-wh-sum-val mf-wh-col-bull" dir="ltr">${escapeHtml(formatWhaleUsdCompact(bullishUsd))}</b>
+              </div>
+              <div class="mf-wh-sum-card">
+                <span class="mf-wh-sum-lbl">فشار فروش / خروج</span>
+                <b class="mf-wh-sum-val mf-wh-col-bear" dir="ltr">${escapeHtml(formatWhaleUsdCompact(bearishUsd))}</b>
+              </div>
+              <div class="mf-wh-sum-card">
+                <span class="mf-wh-sum-lbl">ورود استیبل‌کوین</span>
+                <b class="mf-wh-sum-val ${stableCls}" dir="ltr">${escapeHtml(formatWhaleUsdCompact(stableInflowUsd))}</b>
+              </div>
+              <div class="mf-wh-sum-card">
+                <span class="mf-wh-sum-lbl">خالص جریان</span>
+                <b class="mf-wh-sum-val ${netCls}" dir="ltr">${escapeHtml(netText)}</b>
+              </div>
             </div>
           </div>`;
         }
@@ -13877,17 +14829,17 @@ function normalizePersianGlossaryTerms(rawText) {
             const whMono = escapeHtml(symRaw.slice(0, 2) || '•');
             const whLogoHtml = `<span class="mf-wh-logo-wrap" aria-hidden="true"><img src="${escapeHtml(logoSrcRaw)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();this.parentNode.textContent='${whMono}';" /></span>`;
             return `<button type="button" data-wh-detail-idx="${rowIdx}" class="mf-wh-row ${cardCls} ios-press">
-              <div class="flex items-center justify-between gap-2 min-w-0">
-                <div class="flex items-center gap-1.5 min-w-0">
+              <div class="flex items-center justify-between gap-3 min-w-0">
+                <div class="mf-wh-head-left">
                   <span class="mf-wh-dot ${dotCls}" aria-hidden="true"></span>
                   ${whLogoHtml}
-                  <span class="text-[11.5px] font-extrabold shrink-0" dir="ltr">${sym}</span>
+                  <span class="mf-wh-sym shrink-0" dir="ltr">${sym}</span>
                   <span class="mf-wh-amt ${dotCls} shrink-0" dir="ltr">${escapeHtml(usdText)}</span>
                   <span class="mf-wh-smart-badge is-${escapeHtml(tone)}">${escapeHtml(badgeText)}</span>
                 </div>
-                <span class="text-[9.5px] opacity-55 shrink-0 whitespace-nowrap">${escapeHtml(relTime)}</span>
+                <span class="mf-wh-time">${escapeHtml(relTime)}</span>
               </div>
-              <div class="flex items-center gap-1.5 flex-wrap pr-3 mt-1">${line2Parts || routeFallback}${venueShort ? `<span class="text-[9.5px] opacity-60">${venueShort}</span>` : ''}</div>
+              <div class="flex items-center gap-2 flex-wrap pr-3">${line2Parts || routeFallback}${venueShort ? `<span class="mf-wh-venue">${venueShort}</span>` : ''}</div>
             </button>`;
           }).join('');
         }
@@ -14131,6 +15083,7 @@ function normalizePersianGlossaryTerms(rawText) {
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
           </button>` : ''}
+          ${isRadar ? `<button type="button" id="radarOpenHeatmapBtn" class="wl-add-btn glass-refresh-btn ios-press mf-v86-pill-accent" aria-label="هیت‌مپ بازار" title="هیت‌مپ کل بازار"><span>هیت‌مپ بازار</span></button>` : ''}
           ${isMine ? `<button type="button" id="addWatchlistCoinBtn" class="wl-add-btn glass-refresh-btn ios-press text-sky-300" aria-label="افزودن ارز" title="افزودن ارز به واچ‌لیست"><span>+</span><span>افزودن ارز</span></button>` : ''}
           <button type="button" id="refreshWatchlistBtn" ${isSpinning ? 'disabled' : ''} aria-label="بروزرسانی" title="بروزرسانی" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-sky-300 shrink-0 active:scale-95">
             <svg class="w-3.5 h-3.5 ${isSpinning ? 'animate-spin' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -14464,6 +15417,12 @@ function normalizePersianGlossaryTerms(rawText) {
         const addCoinBtn = document.getElementById('addWatchlistCoinBtn');
         if (addCoinBtn) {
           addCoinBtn.addEventListener('click', () => openWlAddCoinModal());
+        }
+        const radarHmBtn = document.getElementById('radarOpenHeatmapBtn');
+        if (radarHmBtn) {
+          radarHmBtn.addEventListener('click', () => {
+            if (typeof window.openTreemapModal === 'function') window.openTreemapModal();
+          });
         }
         // Remove custom coin buttons
         host.querySelectorAll('[data-wl-remove]').forEach(rmBtn => {
@@ -26306,6 +27265,86 @@ ${JSON.stringify(compactPayload)}`;
         syncBodyScrollLock();
       }
 
+      window.__mfV86Bridge = {
+        getMarketData: () => {
+          const cached = (typeof safeGetStorage === 'function') ? safeGetStorage(STORAGE_KEY_WATCHLIST, null) : null;
+          const byId = new Map();
+          if (cached && Array.isArray(cached.coins)) {
+            cached.coins.forEach(c => { if (c && c.id) byId.set(c.id, c); });
+          }
+          const base = (typeof getWatchlistDisplayData === 'function') ? getWatchlistDisplayData().coins : [];
+          const enriched = base.map(c => {
+            const raw = byId.get(c.id) || {};
+            return {
+              id: c.id,
+              symbol: String(c.symbol || '').toUpperCase(),
+              name: c.name || c.symbol,
+              price: Number(c.price) || 0,
+              change24h: Number(c.change24h) || 0,
+              marketCap: Number(raw.market_cap) || 0,
+              volume24h: Number(raw.total_volume) || 0,
+              source: 'watchlist'
+            };
+          });
+          // Also include cached coins outside user watchlist (if any)
+          if (cached && Array.isArray(cached.coins)) {
+            const seen = new Set(enriched.map(x => x.symbol));
+            cached.coins.forEach(raw => {
+              const sym = String(raw && raw.symbol || '').toUpperCase();
+              if (!sym || seen.has(sym)) return;
+              seen.add(sym);
+              enriched.push({
+                id: raw.id || sym.toLowerCase(),
+                symbol: sym,
+                name: raw.name || sym,
+                price: Number(raw.current_price) || 0,
+                change24h: Number(raw.price_change_percentage_24h) || 0,
+                marketCap: Number(raw.market_cap) || 0,
+                volume24h: Number(raw.total_volume) || 0,
+                source: 'cache'
+              });
+            });
+          }
+          // Include DEX screener rows if loaded
+          if (Array.isArray(scrRows)) {
+            const seen = new Set(enriched.map(x => x.symbol));
+            scrRows.slice(0, 12).forEach(r => {
+              const sym = String(r && r.symbol || '').toUpperCase();
+              if (!sym || seen.has(sym)) return;
+              seen.add(sym);
+              const mc = Number(r.marketCapUsd) > 0 ? Number(r.marketCapUsd) : (Number(r.fdvUsd) || 0);
+              enriched.push({
+                id: 'scr_' + sym,
+                symbol: sym,
+                name: r.name || sym,
+                price: Number(r.priceUsd) || 0,
+                change24h: Number(r.changeH24) || 0,
+                marketCap: mc,
+                volume24h: Number(r.volumeH24) || 0,
+                source: 'screener'
+              });
+            });
+          }
+          return enriched;
+        },
+        openWatchlistChart: (id) => {
+          if (id && !String(id).startsWith('scr_') && typeof openWatchlistChartSheet === 'function') {
+            openWatchlistChartSheet(id);
+            return true;
+          }
+          return false;
+        },
+        closeDrawer: () => closeDesktopMenu(),
+        openSources: () => { if (typeof openManageModal === 'function') openManageModal('rss'); },
+        openAlerts: () => { const b = document.getElementById('notifCenterBtn'); if (b) b.click(); },
+        openSaved: () => { const b = document.getElementById('bookmarkFilterBtn'); if (b) b.click(); },
+        toast: (msg, type) => { if (typeof showToast === 'function') showToast(msg, type || 'info'); },
+        refreshAll: () => {
+          if (typeof manualRefreshBtn !== 'undefined' && manualRefreshBtn) manualRefreshBtn.click();
+          if (typeof fetchCryptoWatchlist === 'function') fetchCryptoWatchlist(true, false);
+        }
+      };
+
       function triggerDesktopStaggerEntrance() {
         if (!window.matchMedia || !window.matchMedia('(min-width: 768px)').matches) return;
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -26464,107 +27503,112 @@ ${JSON.stringify(compactPayload)}`;
 
   <!-- Desktop-Only Right-Side Glass Hamburger Drawer (>= 768px) -->
   <div id="desktopDrawerBackdrop" aria-hidden="true"></div>
-  <aside id="desktopMenuDrawer" role="dialog" aria-modal="true" aria-label="منوی دسترسی سریع myFeed" aria-hidden="true">
+  <aside id="desktopMenuDrawer" role="dialog" aria-modal="true" aria-label="منوی اصلی myFeed" aria-hidden="true">
     <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
       <div class="min-w-0">
         <div class="text-base font-black text-white tracking-tight" dir="ltr" lang="en">myFeed</div>
-        <div class="text-[10.5px] font-semibold text-slate-400">دسترسی سریع دسکتاپ</div>
+        <div class="text-[10.5px] font-semibold text-slate-400">منوی جامع ابزارها و مرجع</div>
       </div>
       <button id="closeDesktopMenuBtn" type="button" aria-label="بستن منو" class="ios-press wl-close-glass w-8 h-8 rounded-full flex items-center justify-center text-sm shrink-0">✕</button>
     </div>
 
     <div class="flex-1 overflow-y-auto py-3 space-y-4">
-      <!-- Main Tabs -->
+      <!-- Group 1: Reference & Learning -->
       <div class="space-y-1">
-        <div class="text-[10px] font-bold text-slate-400 px-2 pb-0.5">تب‌های اصلی</div>
-        <button type="button" data-dmenu-tab="crypto" class="desktop-drawer-item">
-          <span class="flex items-center gap-2.5">
-            <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-            <span>کریپتو</span>
+        <div class="mf-drawer-group-title">مرجع و آموزش</div>
+        <button type="button" data-v86-action="visual-glossary" class="desktop-drawer-item">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0 mf-v86-ico-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+            <span class="truncate">واژه‌نامه جامع مصور</span>
           </span>
-          <span class="text-[10px] opacity-60" dir="ltr" lang="en">News</span>
+          <span class="mf-v86-drawer-tag">۱۰۰ اصطلاح</span>
         </button>
-        <button type="button" data-dmenu-tab="analysts" class="desktop-drawer-item">
-          <span class="flex items-center gap-2.5">
-            <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l5-5 4 4 9-9M15 7h6v6" /></svg>
-            <span>تحلیل</span>
+        <button type="button" data-v86-action="treemap" class="desktop-drawer-item">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0 mf-v86-ico-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h6a1 1 0 011 1v7a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 16a1 1 0 011-1h6a1 1 0 011 1v3a1 1 0 01-1 1H5a1 1 0 01-1-1v-3zm10-4a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1v-7z" /></svg>
+            <span class="truncate">هیت‌مپ کل بازار</span>
           </span>
-          <span class="text-[10px] opacity-60" dir="ltr" lang="en">Analysis</span>
+          <span class="mf-v86-drawer-tag" dir="ltr">Treemap</span>
         </button>
-        <button type="button" data-dmenu-tab="fundamental" class="desktop-drawer-item">
-          <span class="flex items-center gap-2.5">
-            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            <span>فاندامنتال</span>
+        <button type="button" data-v86-action="liqmap" class="desktop-drawer-item">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0 mf-v86-ico-danger" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 16v-4m4 4V8m4 8v-6m4 6V5" /></svg>
+            <span class="truncate">هیت‌مپ لیکوییدیشن</span>
           </span>
-          <span class="text-[10px] opacity-60">اقتصاد کلان</span>
-        </button>
-        <button type="button" data-dmenu-tab="ai" class="desktop-drawer-item">
-          <span class="flex items-center gap-2.5">
-            <svg class="w-4 h-4 text-violet-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
-            <span>تکنولوژی</span>
-          </span>
-          <span class="text-[10px] opacity-60" dir="ltr" lang="en">Tech &amp; AI</span>
-        </button>
-        <button type="button" data-dmenu-tab="watchlist" class="desktop-drawer-item">
-          <span class="flex items-center gap-2.5">
-            <svg class="w-4 h-4 text-teal-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" /></svg>
-            <span>واچ‌لیست</span>
-          </span>
-          <span class="text-[10px] opacity-60" dir="ltr" lang="en">Watchlist</span>
+          <span class="mf-v86-drawer-tag" dir="ltr">LiqMap</span>
         </button>
       </div>
 
-      <!-- Shortcuts -->
+      <!-- Group 2: Trading Tools -->
       <div class="space-y-1 pt-2 border-t border-white/10">
-        <div class="text-[10px] font-bold text-slate-400 px-2 pb-0.5">میانبرهای سریع</div>
-        <button type="button" data-dmenu-action="radar" class="desktop-drawer-item">
-          <span class="flex items-center gap-2.5">
-            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0-5v2m0 14v2m9-9h-2M5 12H3" /></svg>
-            <span>رادار بازار</span>
+        <div class="mf-drawer-group-title">ابزارهای ترید</div>
+        <button type="button" data-v86-action="tool-rr" class="desktop-drawer-item">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0 mf-v86-ico-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m-6 4h6m-6 4h3M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z" /></svg>
+            <span class="truncate">ماشین‌حساب ریسک و حجم</span>
           </span>
-          <span class="text-[10px] opacity-60">اسکرینر</span>
+          <span class="mf-v86-drawer-tag" dir="ltr">R:R</span>
         </button>
-        <button type="button" data-dmenu-action="glossary" class="desktop-drawer-item">
-          <span class="flex items-center gap-2.5">
-            <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-            <span class="text-right leading-snug">دانشنامه جامع (کریپتو، اقتصاد، آن‌چین و AI)</span>
+        <button type="button" data-v86-action="tool-mcap" class="desktop-drawer-item">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0 mf-v86-ico-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+            <span class="truncate">محاسبه‌گر مارکت‌کپ هدف</span>
           </span>
+          <span class="mf-v86-drawer-tag" dir="ltr">Target</span>
         </button>
-        <div class="dmenu-enc-chips">
-          <button type="button" data-dmenu-enc="onchain" class="dmenu-enc-chip">آن‌چین</button>
-          <button type="button" data-dmenu-enc="crypto" class="dmenu-enc-chip">کریپتو</button>
-          <button type="button" data-dmenu-enc="macro" class="dmenu-enc-chip">اقتصاد کلان</button>
-          <button type="button" data-dmenu-enc="ai" class="dmenu-enc-chip">AI</button>
-        </div>
-        <button type="button" data-dmenu-action="settings" class="desktop-drawer-item">
-          <span class="flex items-center gap-2.5">
-            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4" /></svg>
-            <span>تنظیمات</span>
+        <button type="button" data-v86-action="tool-dca" class="desktop-drawer-item">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0 mf-v86-ico-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" /></svg>
+            <span class="truncate">محاسبه‌گر DCA و سربه‌سر</span>
           </span>
-          <span class="text-[10px] opacity-60">فید و AI</span>
+          <span class="mf-v86-drawer-tag" dir="ltr">DCA</span>
         </button>
       </div>
 
-      <!-- Quick Actions -->
+      <!-- Group 3: Content & Alerts -->
       <div class="space-y-1 pt-2 border-t border-white/10">
-        <div class="text-[10px] font-bold text-slate-400 px-2 pb-0.5">اقدامات سریع</div>
-        <button type="button" data-dmenu-action="refresh" class="desktop-drawer-item">
-          <span class="flex items-center gap-2.5">
-            <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-            <span>بروزرسانی اخبار</span>
+        <div class="mf-drawer-group-title">محتوا و هشدارها</div>
+        <button type="button" data-v86-action="saved" class="desktop-drawer-item">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg>
+            <span class="truncate">ذخیره‌ها</span>
           </span>
         </button>
-        <button type="button" data-dmenu-action="translate" class="desktop-drawer-item">
-          <span class="flex items-center gap-2.5">
-            <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" /></svg>
-            <span>ترجمه تب فعلی</span>
+        <button type="button" data-v86-action="alerts" class="desktop-drawer-item">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0 mf-v86-ico-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+            <span class="truncate">مرکز هشدارها</span>
           </span>
         </button>
+        <button type="button" data-v86-action="sources" class="desktop-drawer-item">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+            <span class="truncate">مدیریت منابع خبری</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Group 4: Settings & System -->
+      <div class="space-y-1 pt-2 border-t border-white/10">
+        <div class="mf-drawer-group-title">تنظیمات و سیستم</div>
         <button type="button" data-dmenu-action="theme" class="desktop-drawer-item">
-          <span class="flex items-center gap-2.5">
-            <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364l-1.414-1.414M7.05 7.05L5.636 5.636m12.728 0l-1.414 1.414M7.05 16.95l-1.414 1.414M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
-            <span id="desktopDrawerThemeLabel">تغییر تم (روشن / تیره)</span>
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364 6.364l-1.414-1.414M7.05 7.05L5.636 5.636m12.728 0l-1.414 1.414M7.05 16.95l-1.414 1.414M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+            <span id="desktopDrawerThemeLabel" class="truncate">تغییر تم (روشن / تیره)</span>
           </span>
+        </button>
+        <button type="button" data-v86-action="clear-cache" class="desktop-drawer-item">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0 mf-v86-ico-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+            <span class="truncate">پاک‌سازی کش محلی و رفرش</span>
+          </span>
+        </button>
+        <button type="button" data-v86-action="about" class="desktop-drawer-item">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <span class="truncate">درباره myFeed</span>
+          </span>
+          <span class="mf-v86-drawer-tag" dir="ltr">v86</span>
         </button>
       </div>
     </div>
@@ -29181,7 +30225,10 @@ ${JSON.stringify(compactPayload)}`;
     body.innerHTML = `
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <div class="mp-liq-pills">${coinPillsHtml}</div>
-        ${noteHtml}
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" id="mpOpenLiqMapBtn" class="mp-liq-pill mf-v86-liqmap-trigger" onclick="if(window.openLiqMapModal)window.openLiqMapModal()">نقشه نقدینگی</button>
+          ${noteHtml}
+        </div>
       </div>
 
       <div class="space-y-1.5">
@@ -31750,7 +32797,7 @@ ${JSON.stringify(compactPayload)}`;
         '</div>' +
         '<div class="mf-tt-kpi-grid">' +
           '<div class="mf-tt-kpi-cell"><div class="text-[9px] opacity-60 font-bold">مقدار توکن</div><div class="text-[11px] font-black tabular-nums mt-0.5" dir="ltr">' + esc(tokStr) + '</div></div>' +
-          '<div class="mf-tt-kpi-cell"><div class="text-[9px] opacity-60 font-bold">سهم از حجم ۲۴س</div><div id="whVolPct" class="text-[11px] font-black tabular-nums mt-0.5" dir="rtl">' + (Number.isFinite(seedVolPct) ? (seedVolPct.toFixed(2) + '% از حجم ۲۴س') : (isStable ? '—' : 'در حال دریافت...')) + '</div></div>' +
+          '<div class="mf-tt-kpi-cell"><div class="text-[9px] opacity-60 font-bold">سهم از حجم ۲۴ ساعت</div><div id="whVolPct" class="text-[11px] font-black tabular-nums mt-0.5" dir="ltr">' + (Number.isFinite(seedVolPct) ? (seedVolPct.toFixed(2) + '%') : (isStable ? '—' : 'در حال دریافت...')) + '</div></div>' +
           '<div class="mf-tt-kpi-cell col-span-2"><div class="text-[9px] opacity-60 font-bold">مسیر انتقال</div><div class="flex items-center justify-between gap-2 text-[10.5px] font-bold mt-0.5"><span class="truncate">' + esc(fromTxt) + '</span><span class="opacity-50 shrink-0">←</span><span class="truncate">' + esc(toTxt) + '</span></div></div>' +
         '</div>' +
         '<div class="mf-scr-detail-cell space-y-1">' +
@@ -31955,5 +33002,1613 @@ ${JSON.stringify(compactPayload)}`;
     })();
   })();
 </script>
+
+  <!-- ================= myFeed v86 Production Modals ================= -->
+  <div id="v86Backdrop" class="v86-backdrop" aria-hidden="true"></div>
+
+  <!-- 1) Illustrated Visual Glossary Modal -->
+  <section id="v86GlossaryModal" class="v86-modal v86-modal-lg" role="dialog" aria-modal="true" aria-label="واژه‌نامه جامع مصور myFeed" aria-hidden="true">
+    <div class="v86-modal-header">
+      <div class="min-w-0">
+        <div class="v86-modal-title">واژه‌نامه جامع مصور</div>
+        <div id="v86GlCountSub" class="v86-modal-sub">مرجع ۱۰۰ اصطلاح کریپتو، اقتصاد کلان و هوش مصنوعی</div>
+      </div>
+      <button type="button" class="v86-close-btn" data-v86-close="v86GlossaryModal" aria-label="بستن واژه‌نامه">✕</button>
+    </div>
+    <div class="px-4 pt-3 pb-2 space-y-2 border-b border-[var(--v86-border)] shrink-0" style="background:var(--v86-card);">
+      <div class="relative">
+        <svg class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 opacity-55 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="v86GlSearch" type="search" class="v86-gl-search" placeholder="جستجوی اصطلاح..." autocomplete="off" />
+      </div>
+      <div id="v86GlCats" class="v86-scroll-strip" role="tablist" aria-label="دسته‌بندی واژه‌نامه"></div>
+      <div id="v86GlLevels" class="v86-scroll-strip" role="group" aria-label="سطح اصطلاحات"></div>
+    </div>
+    <div id="v86GlBody" class="v86-modal-body"></div>
+  </section>
+
+  <!-- SVG Zoom Lightbox for Glossary Diagrams -->
+  <section id="v86SvgZoomModal" class="v86-modal" role="dialog" aria-modal="true" aria-label="بزرگ‌نمایی نمودار" aria-hidden="true">
+    <div class="v86-modal-header">
+      <div id="v86SvgZoomTitle" class="v86-modal-title truncate">نمودار آموزشی</div>
+      <button type="button" class="v86-close-btn" data-v86-close="v86SvgZoomModal" aria-label="بستن">✕</button>
+    </div>
+    <div id="v86SvgZoomBody" class="v86-modal-body flex items-center justify-center"></div>
+  </section>
+
+  <!-- 2) Crypto Market Heatmap (Treemap) Modal -->
+  <section id="v86TreemapModal" class="v86-modal v86-modal-lg" role="dialog" aria-modal="true" aria-label="هیت‌مپ کل بازار" aria-hidden="true">
+    <div class="v86-modal-header">
+      <div class="min-w-0">
+        <div class="v86-modal-title">هیت‌مپ کل بازار</div>
+        <div id="v86TmSub" class="v86-modal-sub">اندازه بر اساس ارزش بازار، رنگ بر اساس تغییرات ۲۴ ساعت گذشته</div>
+      </div>
+      <button type="button" class="v86-close-btn" data-v86-close="v86TreemapModal" aria-label="بستن هیت‌مپ">✕</button>
+    </div>
+    <div class="v86-modal-body space-y-3">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div id="v86TmGroups" class="v86-scroll-strip"></div>
+        <span id="v86TmStats" class="text-[10.5px] font-bold opacity-70 tabular-nums"></span>
+      </div>
+      <div id="v86TmStage" class="v86-tm-stage"></div>
+      <div class="flex items-center justify-between text-[10px] font-semibold opacity-70 px-1 flex-wrap gap-2">
+        <span>رنگ سبز: رشد ۲۴ ساعته · رنگ قرمز: افت ۲۴ ساعته</span>
+        <span>منبع: کش زنده بازار myFeed (بدون درخواست جدید)</span>
+      </div>
+    </div>
+  </section>
+  <div id="v86TmTooltip" class="v86-tm-tooltip" aria-hidden="true"></div>
+
+  <!-- 3) Liquidation Heatmap (LiqMap) — CoinGlass Magma Style -->
+  <section id="v86LiqMapModal" class="v86-modal v86-modal-lg" role="dialog" aria-modal="true" aria-label="نقشه لیکوییدیشن" aria-hidden="true">
+    <div class="v86-modal-header">
+      <div class="flex items-center gap-2 min-w-0 flex-wrap">
+        <select id="v86LmSymbolSel" class="v86-select" style="width:auto;min-width:118px;height:34px;font-size:12px;border-radius:9999px;" dir="ltr" aria-label="انتخاب جفت‌ارز"></select>
+        <span class="mf-v86-drawer-tag" dir="ltr">24 hour</span>
+        <span id="v86LmStatusBadge" class="text-[10px] font-bold opacity-65"></span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" id="v86LmRefreshBtn" class="v86-icon-btn" aria-label="بروزرسانی نقشه نقدینگی" title="بروزرسانی">
+          <svg id="v86LmRefreshIco" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </button>
+        <button type="button" id="v86LmSettingsBtn" class="v86-icon-btn" aria-label="تنظیمات نقشه نقدینگی" title="تنظیمات نمایش">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4"/></svg>
+        </button>
+        <button type="button" class="v86-close-btn" data-v86-close="v86LiqMapModal" aria-label="بستن نقشه نقدینگی">✕</button>
+      </div>
+    </div>
+    <div class="v86-modal-body">
+      <div class="v86-lm-shell">
+        <div class="v86-lm-threshold-bar">
+          <span class="text-[11px] font-bold shrink-0">آستانه شدت</span>
+          <input id="v86LmThreshold" type="range" min="0" max="100" step="1" value="0" class="v86-lm-range" aria-label="فیلتر آستانه شدت" />
+          <span id="v86LmThresholdVal" class="text-[11px] font-black tabular-nums w-12 text-left" dir="ltr">≥ 0%</span>
+        </div>
+
+        <div class="relative">
+          <div id="v86LmMainGrid" class="v86-lm-main-grid">
+            <div id="v86LmCanvasWrap" class="v86-lm-canvas-wrap">
+              <canvas id="v86LmCanvas"></canvas>
+              <div id="v86LmOverlayMsg" class="hidden absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center" style="background:rgba(15,23,42,0.06);backdrop-filter:blur(4px);"></div>
+            </div>
+            <aside id="v86LmSidePanel" class="v86-lm-side-panel" aria-label="پنل کناری نقشه نقدینگی">
+              <div class="text-[11px] font-black pb-1 border-b border-[var(--v86-border)]">خلاصه و سطوح کلیدی</div>
+              <div id="v86LmSummaryGrid" class="space-y-2"></div>
+            </aside>
+          </div>
+
+          <!-- Full Settings Drawer inside LiqMap -->
+          <aside id="v86LmSettingsDrawer" class="v86-lm-settings-drawer" aria-label="تنظیمات LiqMap">
+            <div class="flex items-center justify-between pb-2 border-b border-[var(--v86-border)]">
+              <span class="text-[12.5px] font-black">تنظیمات نمایش</span>
+              <button type="button" id="v86LmSettingsCloseBtn" class="v86-close-btn" style="width:28px;height:28px;font-size:11px;" aria-label="بستن تنظیمات">✕</button>
+            </div>
+            <div class="space-y-2">
+              <div class="text-[10.5px] font-extrabold opacity-75">Lens (حالت نمایش)</div>
+              <div id="v86LmLensGrid" class="v86-lm-opt-grid"></div>
+            </div>
+            <div class="space-y-2">
+              <div class="text-[10.5px] font-extrabold opacity-75">Colours (پالت رنگ)</div>
+              <div id="v86LmColorGrid" class="v86-lm-opt-grid"></div>
+            </div>
+            <div class="space-y-2">
+              <div class="text-[10.5px] font-extrabold opacity-75">Price (نمودار قیمت)</div>
+              <div id="v86LmPriceGrid" class="v86-lm-opt-grid"></div>
+            </div>
+            <div class="space-y-1 pt-1 border-t border-[var(--v86-border)]">
+              <div class="v86-lm-toggle-row">
+                <span>Key levels</span>
+                <button type="button" class="v86-switch is-on" data-lm-toggle="keyLevels" aria-label="نمایش سطوح کلیدی"></button>
+              </div>
+              <div class="v86-lm-toggle-row">
+                <span>Liquidation map</span>
+                <button type="button" class="v86-switch is-on" data-lm-toggle="liqMap" aria-label="نمایش نقشه لیکوییدیشن"></button>
+              </div>
+              <div class="v86-lm-toggle-row">
+                <div>
+                  <div>Long / short colours</div>
+                  <div class="text-[9.5px] font-medium opacity-60">رنگ‌بندی بر اساس لانگ و شورت</div>
+                </div>
+                <button type="button" class="v86-switch" data-lm-toggle="longShortColors" aria-label="تفکیک رنگ لانگ و شورت"></button>
+              </div>
+              <div class="v86-lm-toggle-row">
+                <div>
+                  <div>پنل کناری</div>
+                  <div class="text-[9.5px] font-medium opacity-60">سطوح کلیدی و خلاصه بازار کنار چارت</div>
+                </div>
+                <button type="button" class="v86-switch is-on" data-lm-toggle="sidePanel" aria-label="نمایش پنل کناری"></button>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-[var(--v86-border)]">
+              <button type="button" id="v86LmScreenshotBtn" class="v86-lm-shot-btn">
+                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>ذخیره اسکرین‌شات</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 text-[10.5px] font-bold flex-wrap px-1" dir="ltr">
+          <span class="opacity-75">Above · short liquidations</span>
+          <span id="v86LmUpdatedLabel" class="opacity-60"></span>
+          <span class="opacity-75">Below · long liquidations</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4) Trading Calculators Modal (R:R, Target MCap, DCA) -->
+  <section id="v86TradeToolModal" class="v86-modal v86-modal-sm" role="dialog" aria-modal="true" aria-label="ابزارهای ترید" aria-hidden="true">
+    <div class="v86-modal-header">
+      <div class="min-w-0">
+        <div id="v86ToolTitle" class="v86-modal-title">ابزار محاسبه‌گر ترید</div>
+        <div class="v86-modal-sub">محاسبه آنی با فرمول‌های استاندارد مدیریت سرمایه</div>
+      </div>
+      <button type="button" class="v86-close-btn" data-v86-close="v86TradeToolModal" aria-label="بستن ماشین‌حساب">✕</button>
+    </div>
+    <div class="px-4 pt-3 pb-2 border-b border-[var(--v86-border)] shrink-0" style="background:var(--v86-card);">
+      <div class="v86-scroll-strip">
+        <button type="button" class="v86-chip" data-v86-tool-tab="rr">ریسک و حجم (R:R)</button>
+        <button type="button" class="v86-chip" data-v86-tool-tab="mcap">مارکت‌کپ هدف</button>
+        <button type="button" class="v86-chip" data-v86-tool-tab="dca">DCA و سربه‌سر</button>
+      </div>
+    </div>
+    <div id="v86ToolBody" class="v86-modal-body space-y-3"></div>
+  </section>
+
+  <!-- 5) About myFeed Modal -->
+  <section id="v86AboutModal" class="v86-modal v86-modal-sm" role="dialog" aria-modal="true" aria-label="درباره myFeed" aria-hidden="true">
+    <div class="v86-modal-header">
+      <div class="v86-modal-title">درباره myFeed</div>
+      <button type="button" class="v86-close-btn" data-v86-close="v86AboutModal" aria-label="بستن">✕</button>
+    </div>
+    <div class="v86-modal-body space-y-3 text-[12.5px] leading-relaxed">
+      <div class="v86-kpi-card space-y-1.5">
+        <div class="text-base font-black" dir="ltr">myFeed <span class="mf-v86-drawer-tag">v86</span></div>
+        <p class="opacity-80">داشبورد یکپارچه فارسی برای رصد زنده کریپتو، اقتصاد کلان، هوش مصنوعی، واچ‌لیست، هشدار نهنگ‌ها، ترمینال توکن، اسکرینر کم‌کپ، هیت‌مپ بازار، نقشه لیکوییدیشن و واژه‌نامه جامع مصور.</p>
+      </div>
+      <div class="v86-kpi-grid">
+        <div class="v86-kpi-card">
+          <div class="v86-kpi-lbl">نسخه فرانت‌اند</div>
+          <div class="v86-kpi-val" dir="ltr">v86.0</div>
+        </div>
+        <div class="v86-kpi-card">
+          <div class="v86-kpi-lbl">ایده و طراحی</div>
+          <div class="v86-kpi-val text-[13px]" dir="ltr">Amin Mehri</div>
+        </div>
+      </div>
+      <p class="text-[11px] opacity-65 text-center">تمامی ابزارها و داده‌ها جهت اطلاع‌رسانی و آموزش ارائه شده‌اند و توصیه مالی نیستند.</p>
+    </div>
+  </section>
+
+  <script id="mf-v86-engine">
+  (function () {
+    'use strict';
+
+    // -------------------- Shared Helpers --------------------
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function isLight() {
+      return document.documentElement.getAttribute('data-theme') === 'light';
+    }
+    function fmtUsdCompact(v) {
+      const n = Number(v);
+      if (!Number.isFinite(n) || n <= 0) return '$0';
+      if (n >= 1e12) return '$' + (n / 1e12).toFixed(2) + 'T';
+      if (n >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B';
+      if (n >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M';
+      if (n >= 1e3) return '$' + (n / 1e3).toFixed(1) + 'K';
+      return '$' + n.toFixed(0);
+    }
+    function fmtPrice(v) {
+      const n = Number(v);
+      if (!Number.isFinite(n) || n <= 0) return '--';
+      if (n >= 1000) return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 0 });
+      if (n >= 10) return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      if (n >= 1) return '$' + n.toFixed(3);
+      if (n >= 0.01) return '$' + n.toFixed(4);
+      return '$' + n.toPrecision(3);
+    }
+    function fmtAxisPrice(v) {
+      const n = Number(v);
+      if (!Number.isFinite(n)) return '--';
+      if (n >= 1000) return n.toLocaleString('en-US', { maximumFractionDigits: 0 });
+      if (n >= 10) return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      return n.toFixed(4);
+    }
+
+    const v86Backdrop = document.getElementById('v86Backdrop');
+    const modalStack = [];
+
+    function openV86Modal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (v86Backdrop) {
+        v86Backdrop.classList.add('open');
+        v86Backdrop.setAttribute('aria-hidden', 'false');
+      }
+      el.classList.add('open');
+      el.setAttribute('aria-hidden', 'false');
+      const idx = modalStack.indexOf(id);
+      if (idx >= 0) modalStack.splice(idx, 1);
+      modalStack.push(id);
+      document.body.style.overflow = 'hidden';
+    }
+    function closeV86Modal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('open');
+      el.setAttribute('aria-hidden', 'true');
+      const idx = modalStack.indexOf(id);
+      if (idx >= 0) modalStack.splice(idx, 1);
+      if (modalStack.length === 0) {
+        if (v86Backdrop) {
+          v86Backdrop.classList.remove('open');
+          v86Backdrop.setAttribute('aria-hidden', 'true');
+        }
+        document.body.style.overflow = '';
+      }
+    }
+    function closeTopV86Modal() {
+      if (modalStack.length > 0) closeV86Modal(modalStack[modalStack.length - 1]);
+    }
+    if (v86Backdrop) v86Backdrop.addEventListener('click', closeTopV86Modal);
+    document.querySelectorAll('[data-v86-close]').forEach(btn => {
+      btn.addEventListener('click', () => closeV86Modal(btn.getAttribute('data-v86-close')));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalStack.length > 0) closeTopV86Modal();
+    });
+
+    // Re-render active theme-dependent canvas/treemap when theme changes
+    const themeObserver = new MutationObserver(() => {
+      if (modalStack.includes('v86TreemapModal')) renderTreemap();
+      if (modalStack.includes('v86LiqMapModal')) drawLiqMap();
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+    // -------------------- Hamburger Drawer Actions --------------------
+    const drawerEl = document.getElementById('desktopMenuDrawer');
+    if (drawerEl) {
+      drawerEl.querySelectorAll('[data-v86-action]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const act = btn.getAttribute('data-v86-action');
+          if (window.__mfV86Bridge && window.__mfV86Bridge.closeDrawer) window.__mfV86Bridge.closeDrawer();
+          if (act === 'visual-glossary') openVisualGlossaryModal();
+          else if (act === 'treemap') openTreemapModal();
+          else if (act === 'liqmap') openLiqMapModal();
+          else if (act === 'tool-rr') openTradeToolModal('rr');
+          else if (act === 'tool-mcap') openTradeToolModal('mcap');
+          else if (act === 'tool-dca') openTradeToolModal('dca');
+          else if (act === 'saved') window.__mfV86Bridge && window.__mfV86Bridge.openSaved();
+          else if (act === 'alerts') window.__mfV86Bridge && window.__mfV86Bridge.openAlerts();
+          else if (act === 'sources') window.__mfV86Bridge && window.__mfV86Bridge.openSources();
+          else if (act === 'about') openV86Modal('v86AboutModal');
+          else if (act === 'clear-cache') {
+            try {
+              const keep = new Set([
+                'persian_news_hub_theme_v1',
+                'persian_news_hub_bookmarks_v1',
+                'myfeed_wl_order_v1',
+                'myfeed_tt_tokens_v1',
+                'persian_news_hub_custom_wl_v1'
+              ]);
+              const toDel = [];
+              for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k && !keep.has(k) && /(cache|liq|chart|prices|glossary|radar|screener|news)/i.test(k)) {
+                  toDel.push(k);
+                }
+              }
+              toDel.forEach(k => localStorage.removeItem(k));
+              glState.loaded = false;
+              glState.items = [];
+              lmState.cache = {};
+              if (window.__mfV86Bridge) {
+                window.__mfV86Bridge.toast('کش محلی پاک شد؛ در حال دریافت داده تازه...', 'success');
+                window.__mfV86Bridge.refreshAll();
+              }
+            } catch (_) {}
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // FEATURE 1: Trading Calculators (R:R, Target MCap, DCA)
+    // =========================================================================
+    let activeTool = 'rr';
+    function openTradeToolModal(kind) {
+      activeTool = (kind === 'mcap' || kind === 'dca') ? kind : 'rr';
+      renderTradeTool();
+      openV86Modal('v86TradeToolModal');
+    }
+    window.openTradeToolModal = openTradeToolModal;
+
+    document.querySelectorAll('[data-v86-tool-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTool = btn.getAttribute('data-v86-tool-tab') || 'rr';
+        renderTradeTool();
+      });
+    });
+
+    function renderTradeTool() {
+      const titleEl = document.getElementById('v86ToolTitle');
+      const body = document.getElementById('v86ToolBody');
+      if (!body) return;
+      document.querySelectorAll('[data-v86-tool-tab]').forEach(b => {
+        b.classList.toggle('is-active', b.getAttribute('data-v86-tool-tab') === activeTool);
+      });
+
+      if (activeTool === 'rr') {
+        if (titleEl) titleEl.textContent = 'ماشین‌حساب ریسک و حجم پوزیشن (R:R)';
+        body.innerHTML = `
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="v86-field"><label class="v86-label">موجودی کل (USD)</label><input id="rrBalance" type="number" class="v86-input" dir="ltr" value="10000" min="0" step="any"></div>
+            <div class="v86-field"><label class="v86-label">درصد ریسک (%)</label><input id="rrRiskPct" type="number" class="v86-input" dir="ltr" value="1.5" min="0.01" max="100" step="0.1"></div>
+            <div class="v86-field"><label class="v86-label">قیمت ورود</label><input id="rrEntry" type="number" class="v86-input" dir="ltr" value="95000" min="0" step="any"></div>
+            <div class="v86-field"><label class="v86-label">حد ضرر (Stop Loss)</label><input id="rrStop" type="number" class="v86-input" dir="ltr" value="92500" min="0" step="any"></div>
+          </div>
+          <div class="v86-field"><label class="v86-label">حد سود (Take Profit)</label><input id="rrTarget" type="number" class="v86-input" dir="ltr" value="102500" min="0" step="any"></div>
+          <div id="rrOut" class="v86-kpi-grid"></div>`;
+        const calc = () => {
+          const bal = parseFloat(document.getElementById('rrBalance').value) || 0;
+          const rpct = parseFloat(document.getElementById('rrRiskPct').value) || 0;
+          const entry = parseFloat(document.getElementById('rrEntry').value) || 0;
+          const stop = parseFloat(document.getElementById('rrStop').value) || 0;
+          const target = parseFloat(document.getElementById('rrTarget').value) || 0;
+          const riskUsd = bal * (rpct / 100);
+          const stopDist = Math.abs(entry - stop);
+          const rewardDist = Math.abs(target - entry);
+          const qty = stopDist > 0 ? riskUsd / stopDist : 0;
+          const posUsd = qty * entry;
+          const rr = stopDist > 0 ? rewardDist / stopDist : 0;
+          const profitUsd = qty * rewardDist;
+          const stopPct = entry > 0 ? (stopDist / entry) * 100 : 0;
+          document.getElementById('rrOut').innerHTML = `
+            <div class="v86-kpi-card"><div class="v86-kpi-lbl">ریسک مجاز</div><div class="v86-kpi-val is-neg" dir="ltr">$${riskUsd.toFixed(2)}</div></div>
+            <div class="v86-kpi-card"><div class="v86-kpi-lbl">نسبت R:R</div><div class="v86-kpi-val is-pos" dir="ltr">1 : ${rr.toFixed(2)}</div></div>
+            <div class="v86-kpi-card"><div class="v86-kpi-lbl">حجم پوزیشن (واحد)</div><div class="v86-kpi-val" dir="ltr">${qty > 0 ? qty.toFixed(4) : '0'}</div></div>
+            <div class="v86-kpi-card"><div class="v86-kpi-lbl">ارزش پوزیشن</div><div class="v86-kpi-val" dir="ltr">$${posUsd.toLocaleString('en-US', {maximumFractionDigits: 2})}</div></div>
+            <div class="v86-kpi-card"><div class="v86-kpi-lbl">سود احتمالی در هدف</div><div class="v86-kpi-val is-pos" dir="ltr">+$${profitUsd.toFixed(2)}</div></div>
+            <div class="v86-kpi-card"><div class="v86-kpi-lbl">فاصله تا استاپ</div><div class="v86-kpi-val" dir="ltr">${stopPct.toFixed(2)}%</div></div>`;
+        };
+        body.querySelectorAll('input').forEach(inp => inp.addEventListener('input', calc));
+        calc();
+      } else if (activeTool === 'mcap') {
+        if (titleEl) titleEl.textContent = 'محاسبه‌گر مارکت‌کپ هدف (Target MCap)';
+        body.innerHTML = `
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="v86-field"><label class="v86-label">قیمت فعلی ارز ($)</label><input id="mcPrice" type="number" class="v86-input" dir="ltr" value="2.5" min="0" step="any"></div>
+            <div class="v86-field"><label class="v86-label">مارکت‌کپ فعلی ($)</label><input id="mcCur" type="number" class="v86-input" dir="ltr" value="1000000000" min="0" step="any"></div>
+            <div class="v86-field"><label class="v86-label">مارکت‌کپ هدف ($)</label><input id="mcTarget" type="number" class="v86-input" dir="ltr" value="10000000000" min="0" step="any"></div>
+            <div class="v86-field"><label class="v86-label">سرمایه شما ($)</label><input id="mcInv" type="number" class="v86-input" dir="ltr" value="1000" min="0" step="any"></div>
+          </div>
+          <div id="mcOut" class="v86-kpi-grid"></div>`;
+        const calc = () => {
+          const price = parseFloat(document.getElementById('mcPrice').value) || 0;
+          const cur = parseFloat(document.getElementById('mcCur').value) || 0;
+          const target = parseFloat(document.getElementById('mcTarget').value) || 0;
+          const inv = parseFloat(document.getElementById('mcInv').value) || 0;
+          const mult = cur > 0 ? target / cur : 0;
+          const tPrice = price * mult;
+          const tVal = inv * mult;
+          const pnlPct = (mult - 1) * 100;
+          document.getElementById('mcOut').innerHTML = `
+            <div class="v86-kpi-card"><div class="v86-kpi-lbl">قیمت در مارکت‌کپ هدف</div><div class="v86-kpi-val is-pos" dir="ltr">${fmtPrice(tPrice)}</div></div>
+            <div class="v86-kpi-card"><div class="v86-kpi-lbl">ضریب رشد</div><div class="v86-kpi-val" dir="ltr">${mult.toFixed(2)}x</div></div>
+            <div class="v86-kpi-card"><div class="v86-kpi-lbl">ارزش سرمایه در هدف</div><div class="v86-kpi-val is-pos" dir="ltr">$${tVal.toLocaleString('en-US', {maximumFractionDigits: 2})}</div></div>
+            <div class="v86-kpi-card"><div class="v86-kpi-lbl">درصد تغییر</div><div class="v86-kpi-val ${pnlPct>=0?'is-pos':'is-neg'}" dir="ltr">${pnlPct>=0?'+':''}${pnlPct.toFixed(1)}%</div></div>`;
+        };
+        body.querySelectorAll('input').forEach(inp => inp.addEventListener('input', calc));
+        calc();
+      } else {
+        if (titleEl) titleEl.textContent = 'محاسبه‌گر DCA و نقطه سربه‌سر';
+        body.innerHTML = `
+          <div id="dcaRows" class="space-y-2">
+            <div class="grid grid-cols-2 gap-2 dca-row">
+              <div class="v86-field"><label class="v86-label">پله ۱ — قیمت ($)</label><input type="number" class="v86-input dca-p" dir="ltr" value="98000" step="any"></div>
+              <div class="v86-field"><label class="v86-label">مبلغ ($)</label><input type="number" class="v86-input dca-u" dir="ltr" value="1000" step="any"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 dca-row">
+              <div class="v86-field"><label class="v86-label">پله ۲ — قیمت ($)</label><input type="number" class="v86-input dca-p" dir="ltr" value="92000" step="any"></div>
+              <div class="v86-field"><label class="v86-label">مبلغ ($)</label><input type="number" class="v86-input dca-u" dir="ltr" value="1500" step="any"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 dca-row">
+              <div class="v86-field"><label class="v86-label">پله ۳ — قیمت ($)</label><input type="number" class="v86-input dca-p" dir="ltr" value="85000" step="any"></div>
+              <div class="v86-field"><label class="v86-label">مبلغ ($)</label><input type="number" class="v86-input dca-u" dir="ltr" value="2000" step="any"></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="v86-field"><label class="v86-label">قیمت فعلی بازار ($)</label><input id="dcaNow" type="number" class="v86-input" dir="ltr" value="94000" step="any"></div>
+            <div class="v86-field"><label class="v86-label">کارمزد رفت و برگشت (%)</label><input id="dcaFee" type="number" class="v86-input" dir="ltr" value="0.2" step="0.05"></div>
+          </div>
+          <button type="button" id="dcaAddRowBtn" class="v86-chip w-full justify-center">+ افزودن پله خرید جدید</button>
+          <div id="dcaOut" class="v86-kpi-grid"></div>`;
+        const calc = () => {
+          let totUsd = 0, totQty = 0;
+          body.querySelectorAll('.dca-row').forEach(r => {
+            const p = parseFloat(r.querySelector('.dca-p').value) || 0;
+            const u = parseFloat(r.querySelector('.dca-u').value) || 0;
+            if (p > 0 && u > 0) { totUsd += u; totQty += u / p; }
+          });
+          const now = parseFloat(document.getElementById('dcaNow').value) || 0;
+          const feePct = parseFloat(document.getElementById('dcaFee').value) || 0;
+          const avg = totQty > 0 ? totUsd / totQty : 0;
+          const breakEven = avg * (1 + feePct / 100);
+          const curVal = totQty * now;
+          const pnlUsd = curVal - totUsd;
+          const pnlPct = totUsd > 0 ? (pnlUsd / totUsd) * 100 : 0;
+          document.getElementById('dcaOut').innerHTML = `
+            <div class="v86-kpi-card"><div class="v86-kpi-lbl">میانگین قیمت خرید</div><div class="v86-kpi-val" dir="ltr">${fmtPrice(avg)}</div></div>
+            <div class="v86-kpi-card"><div class="v86-kpi-lbl">نقطه سربه‌سر (با کارمزد)</div><div class="v86-kpi-val" dir="ltr">${fmtPrice(breakEven)}</div></div>
+            <div class="v86-kpi-card"><div class="v86-kpi-lbl">کل سرمایه / تعداد</div><div class="v86-kpi-val text-[13px]" dir="ltr">$${totUsd.toFixed(0)} · ${totQty.toFixed(4)}</div></div>
+            <div class="v86-kpi-card"><div class="v86-kpi-lbl">سود و زیان فعلی</div><div class="v86-kpi-val ${pnlUsd>=0?'is-pos':'is-neg'}" dir="ltr">${pnlUsd>=0?'+':''}$${pnlUsd.toFixed(2)} (${pnlPct.toFixed(1)}%)</div></div>`;
+        };
+        body.addEventListener('input', calc);
+        const addBtn = document.getElementById('dcaAddRowBtn');
+        if (addBtn) {
+          addBtn.addEventListener('click', () => {
+            const rows = document.getElementById('dcaRows');
+            const idx = rows.querySelectorAll('.dca-row').length + 1;
+            const d = document.createElement('div');
+            d.className = 'grid grid-cols-2 gap-2 dca-row';
+            d.innerHTML = `<div class="v86-field"><label class="v86-label">پله ${idx} — قیمت ($)</label><input type="number" class="v86-input dca-p" dir="ltr" value="" step="any"></div><div class="v86-field"><label class="v86-label">مبلغ ($)</label><input type="number" class="v86-input dca-u" dir="ltr" value="" step="any"></div>`;
+            rows.appendChild(d);
+          });
+        }
+        calc();
+      }
+    }
+
+    // =========================================================================
+    // FEATURE 2: Comprehensive Illustrated Visual Glossary (Lazy ./glossary.json)
+    // =========================================================================
+    const glState = { loaded: false, loading: false, error: '', items: [], cat: 'all', level: 'all', q: '', expanded: new Set() };
+    const GL_CATS = [
+      { k: 'all', label: 'همه' },
+      { k: 'crypto', label: 'کریپتو' },
+      { k: 'macro', label: 'اقتصاد کلان' },
+      { k: 'ai', label: 'AI و گیت‌هاب' }
+    ];
+    const GL_LEVELS = [
+      { k: 'all', label: 'همه' },
+      { k: 'مبتدی', label: 'مبتدی' },
+      { k: 'میانی', label: 'میانی' },
+      { k: 'پیشرفته', label: 'پیشرفته' }
+    ];
+
+    function normCat(raw) {
+      const s = String(raw || '').toLowerCase();
+      if (/macro|اقتصاد|کلان|fed|cpi|rate/.test(s)) return 'macro';
+      if (/ai|git|github|هوش|گیت|llm|rag/.test(s)) return 'ai';
+      return 'crypto';
+    }
+
+    // ALL 15 Theme-Adaptive Crisp Inline SVG Infographic Diagrams
+    function getGlossarySvg(key) {
+      const p = 'var(--v86-pos)';
+      const n = 'var(--v86-neg)';
+      const t = 'var(--v86-text)';
+      const m = 'var(--v86-muted)';
+      const b = 'var(--v86-border)';
+      const wrap = (body) => `<svg viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg" dir="ltr" style="font-family:Plus Jakarta Sans,Vazirmatn,sans-serif;">${body}</svg>`;
+      switch (String(key || '').trim()) {
+        case 'correlation_matrix':
+          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">CORRELATION MATRIX</text>
+            <g transform="translate(60,26)">
+              <text x="20" y="10" font-size="8" fill="${m}" text-anchor="middle">BTC</text><text x="68" y="10" font-size="8" fill="${m}" text-anchor="middle">ETH</text><text x="116" y="10" font-size="8" fill="${m}" text-anchor="middle">NDX</text><text x="164" y="10" font-size="8" fill="${m}" text-anchor="middle">DXY</text>
+              <text x="-8" y="29" font-size="8" fill="${m}" text-anchor="end">BTC</text><rect x="0" y="16" width="40" height="19" rx="4" fill="${p}" opacity="0.9"/><text x="20" y="29" font-size="8" fill="#fff" text-anchor="middle">+1.0</text>
+              <rect x="48" y="16" width="40" height="19" rx="4" fill="${p}" opacity="0.72"/><text x="68" y="29" font-size="8" fill="#fff" text-anchor="middle">+0.86</text>
+              <rect x="96" y="16" width="40" height="19" rx="4" fill="${p}" opacity="0.45"/><text x="116" y="29" font-size="8" fill="${t}" text-anchor="middle">+0.52</text>
+              <rect x="144" y="16" width="40" height="19" rx="4" fill="${n}" opacity="0.65"/><text x="164" y="29" font-size="8" fill="#fff" text-anchor="middle">-0.68</text>
+              <text x="-8" y="53" font-size="8" fill="${m}" text-anchor="end">ETH</text><rect x="0" y="40" width="40" height="19" rx="4" fill="${p}" opacity="0.72"/><text x="20" y="53" font-size="8" fill="#fff" text-anchor="middle">+0.86</text>
+              <rect x="48" y="40" width="40" height="19" rx="4" fill="${p}" opacity="0.9"/><text x="68" y="53" font-size="8" fill="#fff" text-anchor="middle">+1.0</text>
+              <rect x="96" y="40" width="40" height="19" rx="4" fill="${p}" opacity="0.40"/><text x="116" y="53" font-size="8" fill="${t}" text-anchor="middle">+0.48</text>
+              <rect x="144" y="40" width="40" height="19" rx="4" fill="${n}" opacity="0.58"/><text x="164" y="53" font-size="8" fill="#fff" text-anchor="middle">-0.61</text>
+              <text x="-8" y="77" font-size="8" fill="${m}" text-anchor="end">DXY</text><rect x="0" y="64" width="40" height="19" rx="4" fill="${n}" opacity="0.65"/><text x="20" y="77" font-size="8" fill="#fff" text-anchor="middle">-0.68</text>
+              <rect x="48" y="64" width="40" height="19" rx="4" fill="${n}" opacity="0.58"/><text x="68" y="77" font-size="8" fill="#fff" text-anchor="middle">-0.61</text>
+              <rect x="96" y="64" width="40" height="19" rx="4" fill="${n}" opacity="0.42"/><text x="116" y="77" font-size="8" fill="${t}" text-anchor="middle">-0.44</text>
+              <rect x="144" y="64" width="40" height="19" rx="4" fill="${p}" opacity="0.9"/><text x="164" y="77" font-size="8" fill="#fff" text-anchor="middle">+1.0</text>
+            </g>`);
+        case 'cpi_rates':
+          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">CPI vs POLICY RATE</text>
+            <line x1="28" y1="98" x2="302" y2="98" stroke="${b}" stroke-width="1"/>
+            <path d="M30,84 L74,64 L118,30 L162,48 L206,68 L250,74 L296,78" fill="none" stroke="${n}" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M30,90 L74,88 L118,62 L162,38 L206,38 L250,46 L296,54" fill="none" stroke="${p}" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round"/>
+            <text x="118" y="24" font-size="8" font-weight="700" fill="${n}" text-anchor="middle">CPI Peak</text>
+            <text x="184" y="31" font-size="8" font-weight="700" fill="${p}" text-anchor="middle">Fed Funds</text>
+            <text x="296" y="112" font-size="8" fill="${m}" text-anchor="end">Tightening Cycle</text>`);
+        case 'delta_neutral':
+          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">DELTA-NEUTRAL PAYOFF</text>
+            <line x1="28" y1="62" x2="296" y2="62" stroke="${b}" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="162" y1="24" x2="162" y2="104" stroke="${b}" stroke-width="1"/>
+            <path d="M40,96 L284,28" fill="none" stroke="${p}" stroke-width="1.8" opacity="0.65"/>
+            <path d="M40,28 L284,96" fill="none" stroke="${n}" stroke-width="1.8" opacity="0.65"/>
+            <line x1="40" y1="62" x2="284" y2="62" stroke="${t}" stroke-width="2.6"/>
+            <text x="282" y="24" font-size="8" fill="${p}" text-anchor="end">+Spot (+1Δ)</text>
+            <text x="282" y="108" font-size="8" fill="${n}" text-anchor="end">-Perp (-1Δ)</text>
+            <text x="162" y="54" font-size="8.5" font-weight="800" fill="${t}" text-anchor="middle">Net Δ = 0 (Yield)</text>`);
+        case 'fdv_unlock':
+          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">CIRCULATING vs FDV UNLOCKS</text>
+            <line x1="28" y1="98" x2="300" y2="98" stroke="${b}" stroke-width="1"/>
+            <rect x="44" y="76" width="28" height="22" rx="4" fill="${p}"/><rect x="86" y="72" width="28" height="26" rx="4" fill="${p}"/>
+            <rect x="128" y="52" width="28" height="46" rx="4" fill="${n}" opacity="0.85"/><rect x="170" y="48" width="28" height="50" rx="4" fill="${p}"/>
+            <rect x="212" y="34" width="28" height="64" rx="4" fill="${n}" opacity="0.85"/><rect x="254" y="28" width="28" height="70" rx="4" fill="${p}"/>
+            <text x="142" y="46" font-size="7.5" fill="${n}" text-anchor="middle">Cliff</text>
+            <text x="226" y="28" font-size="7.5" fill="${n}" text-anchor="middle">Unlock</text>
+            <text x="58" y="111" font-size="7.5" fill="${m}" text-anchor="middle">T0</text><text x="142" y="111" font-size="7.5" fill="${m}" text-anchor="middle">6M</text><text x="226" y="111" font-size="7.5" fill="${m}" text-anchor="middle">12M</text><text x="268" y="111" font-size="7.5" fill="${m}" text-anchor="middle">FDV</text>`);
+        case 'funding_oi':
+          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">OPEN INTEREST &amp; FUNDING</text>
+            <rect x="40" y="64" width="16" height="32" rx="2" fill="${p}" opacity="0.35"/><rect x="64" y="56" width="16" height="40" rx="2" fill="${p}" opacity="0.5"/>
+            <rect x="88" y="44" width="16" height="52" rx="2" fill="${p}" opacity="0.65"/><rect x="112" y="34" width="16" height="62" rx="2" fill="${p}" opacity="0.8"/>
+            <rect x="136" y="28" width="16" height="68" rx="2" fill="${n}" opacity="0.8"/><rect x="160" y="58" width="16" height="38" rx="2" fill="${n}" opacity="0.45"/>
+            <rect x="184" y="70" width="16" height="26" rx="2" fill="${p}" opacity="0.4"/><rect x="208" y="62" width="16" height="34" rx="2" fill="${p}" opacity="0.6"/>
+            <rect x="232" y="48" width="16" height="48" rx="2" fill="${p}" opacity="0.75"/><rect x="256" y="42" width="16" height="54" rx="2" fill="${p}" opacity="0.85"/>
+            <path d="M48,78 Q120,26 144,30 T264,56" fill="none" stroke="${t}" stroke-width="2"/>
+            <text x="144" y="22" font-size="7.5" font-weight="700" fill="${n}" text-anchor="middle">Flush</text>
+            <text x="160" y="112" font-size="8" fill="${m}" text-anchor="middle">High +Funding + Peak OI = Squeeze Risk</text>`);
+        case 'git_branch':
+          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">GIT BRANCH &amp; MERGE</text>
+            <line x1="36" y1="74" x2="288" y2="74" stroke="${p}" stroke-width="2.6"/>
+            <path d="M90,74 C108,74 114,40 132,40 L204,40 C222,40 228,74 246,74" fill="none" stroke="${n}" stroke-width="2.4"/>
+            <circle cx="52" cy="74" r="6" fill="${p}"/><circle cx="90" cy="74" r="6" fill="${p}"/><circle cx="246" cy="74" r="6.5" fill="${p}"/><circle cx="282" cy="74" r="6" fill="${p}"/>
+            <circle cx="144" cy="40" r="5.5" fill="${n}"/><circle cx="192" cy="40" r="5.5" fill="${n}"/>
+            <text x="168" y="29" font-size="8" font-weight="700" fill="${n}" text-anchor="middle">feature/branch</text>
+            <text x="52" y="94" font-size="8" fill="${m}" text-anchor="middle">c1</text><text x="90" y="94" font-size="8" fill="${m}" text-anchor="middle">c2</text><text x="246" y="94" font-size="8" font-weight="700" fill="${p}" text-anchor="middle">merge</text><text x="282" y="94" font-size="8" fill="${m}" text-anchor="middle">main</text>`);
+        case 'il_curve':
+          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">IMPERMANENT LOSS CURVE</text>
+            <line x1="34" y1="30" x2="294" y2="30" stroke="${b}" stroke-width="1" stroke-dasharray="3 3"/>
+            <path d="M36,96 Q116,32 162,30 T292,84" fill="none" stroke="${n}" stroke-width="2.6"/>
+            <circle cx="162" cy="30" r="4" fill="${p}"/>
+            <text x="162" y="23" font-size="7.5" font-weight="700" fill="${p}" text-anchor="middle">1x (0% IL)</text>
+            <text x="94" y="64" font-size="7.5" fill="${n}">0.5x (-5.7%)</text>
+            <text x="236" y="64" font-size="7.5" fill="${n}">2x (-5.7%)</text>
+            <text x="162" y="112" font-size="8" fill="${m}" text-anchor="middle">Price Ratio Change</text>`);
+        case 'liq_heatmap':
+          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">LIQUIDATION HEATMAP</text>
+            <rect x="28" y="24" width="246" height="74" rx="8" fill="#18121f"/>
+            <rect x="28" y="34" width="246" height="9" fill="#f59e0b" opacity="0.82"/>
+            <rect x="28" y="48" width="246" height="6" fill="#be185d" opacity="0.55"/>
+            <rect x="28" y="72" width="246" height="10" fill="#fbbf24" opacity="0.88"/>
+            <rect x="28" y="85" width="246" height="7" fill="#7c3aed" opacity="0.55"/>
+            <path d="M30,66 L76,58 L122,63 L168,54 L214,61 L262,48" fill="none" stroke="#fff" stroke-width="2"/>
+            <rect x="276" y="41" width="36" height="14" rx="4" fill="${p}"/><text x="294" y="51" font-size="7.5" font-weight="800" fill="#fff" text-anchor="middle">95.3k</text>
+            <text x="34" y="111" font-size="7.5" fill="${m}">Shorts Above</text><text x="268" y="111" font-size="7.5" fill="${m}" text-anchor="end">Longs Below</text>`);
+        case 'net_liquidity':
+          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">FED NET LIQUIDITY</text>
+            <rect x="28" y="34" width="66" height="44" rx="10" fill="${p}" opacity="0.16" stroke="${p}"/>
+            <text x="61" y="54" font-size="8.5" font-weight="800" fill="${p}" text-anchor="middle">Fed BS</text><text x="61" y="66" font-size="7.5" fill="${m}" text-anchor="middle">Assets</text>
+            <text x="106" y="60" font-size="13" font-weight="800" fill="${m}" text-anchor="middle">−</text>
+            <rect x="118" y="34" width="58" height="44" rx="10" fill="${n}" opacity="0.14" stroke="${n}"/>
+            <text x="147" y="59" font-size="8.5" font-weight="800" fill="${n}" text-anchor="middle">TGA</text>
+            <text x="188" y="60" font-size="13" font-weight="800" fill="${m}" text-anchor="middle">−</text>
+            <rect x="200" y="34" width="58" height="44" rx="10" fill="${n}" opacity="0.14" stroke="${n}"/>
+            <text x="229" y="59" font-size="8.5" font-weight="800" fill="${n}" text-anchor="middle">RRP</text>
+            <text x="272" y="60" font-size="13" font-weight="800" fill="${t}" text-anchor="middle">=</text>
+            <text x="296" y="59" font-size="8.5" font-weight="900" fill="${p}" text-anchor="middle">LIQ</text>
+            <text x="160" y="102" font-size="8" fill="${m}" text-anchor="middle">Net Liquidity drives Risk Assets &amp; BTC</text>`);
+        case 'orderbook_depth':
+          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">ORDERBOOK DEPTH</text>
+            <line x1="160" y1="24" x2="160" y2="96" stroke="${b}" stroke-width="1" stroke-dasharray="3 3"/>
+            <path d="M26,96 L26,40 L60,40 L60,54 L94,54 L94,68 L128,68 L128,84 L154,84 L154,96 Z" fill="${p}" opacity="0.30" stroke="${p}" stroke-width="2"/>
+            <path d="M166,96 L166,82 L196,82 L196,64 L228,64 L228,46 L264,46 L264,34 L294,34 L294,96 Z" fill="${n}" opacity="0.28" stroke="${n}" stroke-width="2"/>
+            <text x="84" y="110" font-size="8" font-weight="700" fill="${p}" text-anchor="middle">Bids (Buy Wall)</text>
+            <text x="236" y="110" font-size="8" font-weight="700" fill="${n}" text-anchor="middle">Asks (Sell Wall)</text>`);
+        case 'rag_pipeline':
+          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">RAG PIPELINE</text>
+            <rect x="20" y="38" width="58" height="40" rx="9" fill="${p}" opacity="0.15" stroke="${p}"/><text x="49" y="61" font-size="8" font-weight="800" fill="${t}" text-anchor="middle">Query</text>
+            <path d="M80,58 L98,58" stroke="${m}" stroke-width="2"/><polygon points="98,54 106,58 98,62" fill="${m}"/>
+            <rect x="108" y="38" width="66" height="40" rx="9" fill="${p}" opacity="0.22" stroke="${p}"/><text x="141" y="55" font-size="8" font-weight="800" fill="${t}" text-anchor="middle">Vector</text><text x="141" y="66" font-size="7.5" fill="${m}" text-anchor="middle">Retrieve</text>
+            <path d="M176,58 L194,58" stroke="${m}" stroke-width="2"/><polygon points="194,54 202,58 194,62" fill="${m}"/>
+            <rect x="204" y="38" width="44" height="40" rx="9" fill="${n}" opacity="0.15" stroke="${n}"/><text x="226" y="61" font-size="8" font-weight="800" fill="${t}" text-anchor="middle">LLM</text>
+            <path d="M250,58 L266,58" stroke="${m}" stroke-width="2"/><polygon points="266,54 274,58 266,62" fill="${m}"/>
+            <rect x="276" y="38" width="30" height="40" rx="9" fill="${p}" opacity="0.3" stroke="${p}"/><text x="291" y="61" font-size="8" font-weight="800" fill="${t}" text-anchor="middle">Out</text>
+            <text x="160" y="102" font-size="7.5" fill="${m}" text-anchor="middle">Grounded Answers from Verified Sources</text>`);
+        case 'rate_limit_cb':
+          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">RATE LIMIT &amp; CIRCUIT BREAKER</text>
+            <rect x="28" y="36" width="76" height="40" rx="10" fill="${p}" opacity="0.16" stroke="${p}"/><text x="66" y="59" font-size="8" font-weight="800" fill="${p}" text-anchor="middle">CLOSED</text>
+            <path d="M106,56 L124,56" stroke="${n}" stroke-width="2"/><polygon points="124,52 132,56 124,60" fill="${n}"/>
+            <rect x="134" y="36" width="66" height="40" rx="10" fill="${n}" opacity="0.18" stroke="${n}"/><text x="167" y="59" font-size="8" font-weight="800" fill="${n}" text-anchor="middle">OPEN</text>
+            <path d="M202,56 L220,56" stroke="${m}" stroke-width="2"/><polygon points="220,52 228,56 220,60" fill="${m}"/>
+            <rect x="230" y="36" width="68" height="40" rx="10" fill="${b}" stroke="${m}"/><text x="264" y="55" font-size="7.5" font-weight="800" fill="${t}" text-anchor="middle">HALF</text><text x="264" y="66" font-size="7.5" fill="${m}" text-anchor="middle">Probe</text>
+            <text x="160" y="100" font-size="8" fill="${m}" text-anchor="middle">429 Backoff → Cooldown → Recovery</text>`);
+        case 'token_prob':
+          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">NEXT-TOKEN PROBABILITIES</text>
+            <text x="24" y="42" font-size="8.5" font-weight="700" fill="${t}">market</text><rect x="82" y="32" width="176" height="13" rx="4" fill="${p}"/><text x="266" y="42" font-size="8" font-weight="800" fill="${p}">62%</text>
+            <text x="24" y="62" font-size="8.5" font-weight="700" fill="${t}">price</text><rect x="82" y="52" width="84" height="13" rx="4" fill="${p}" opacity="0.58"/><text x="174" y="62" font-size="8" fill="${m}">24%</text>
+            <text x="24" y="82" font-size="8.5" font-weight="700" fill="${t}">trend</text><rect x="82" y="72" width="38" height="13" rx="4" fill="${p}" opacity="0.34"/><text x="128" y="82" font-size="8" fill="${m}">10%</text>
+            <text x="24" y="102" font-size="8.5" font-weight="700" fill="${t}">other</text><rect x="82" y="92" width="18" height="13" rx="4" fill="${n}" opacity="0.5"/><text x="108" y="102" font-size="8" fill="${m}">4%</text>`);
+        case 'volatility_skew':
+          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">OPTIONS VOLATILITY SKEW</text>
+            <line x1="28" y1="96" x2="296" y2="96" stroke="${b}" stroke-width="1"/>
+            <line x1="162" y1="26" x2="162" y2="96" stroke="${b}" stroke-width="1" stroke-dasharray="3 3"/>
+            <path d="M36,34 Q102,88 162,84 T288,52" fill="none" stroke="${n}" stroke-width="2.5"/>
+            <circle cx="162" cy="84" r="4" fill="${p}"/>
+            <text x="64" y="34" font-size="8" font-weight="700" fill="${n}">Puts (Fear)</text>
+            <text x="162" y="110" font-size="8" font-weight="700" fill="${p}" text-anchor="middle">ATM Strike</text>
+            <text x="284" y="44" font-size="8" fill="${m}" text-anchor="end">Calls</text>`);
+        case 'yield_curve':
+        default:
+          return wrap(`<text x="10" y="16" font-size="9" font-weight="700" fill="${m}">YIELD CURVE (NORMAL vs INVERTED)</text>
+            <line x1="30" y1="96" x2="296" y2="96" stroke="${b}" stroke-width="1"/>
+            <path d="M34,82 Q128,48 290,34" fill="none" stroke="${p}" stroke-width="2.5"/>
+            <path d="M34,38 Q128,62 290,72" fill="none" stroke="${n}" stroke-width="2.4" stroke-dasharray="5 3"/>
+            <text x="290" y="28" font-size="8" font-weight="700" fill="${p}" text-anchor="end">Normal</text>
+            <text x="290" y="84" font-size="8" font-weight="700" fill="${n}" text-anchor="end">Inverted (2Y &gt; 10Y)</text>
+            <text x="42" y="110" font-size="7.5" fill="${m}">3M</text><text x="112" y="110" font-size="7.5" fill="${m}">2Y</text><text x="196" y="110" font-size="7.5" fill="${m}">10Y</text><text x="280" y="110" font-size="7.5" fill="${m}">30Y</text>`);
+      }
+    }
+
+    async function loadGlossaryJson() {
+      if (glState.loading) return;
+      glState.loading = true;
+      glState.error = '';
+      renderVisualGlossary();
+      try {
+        const res = await fetch('./glossary.json', { cache: 'no-cache' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const arr = Array.isArray(data) ? data : (Array.isArray(data.items) ? data.items : (Array.isArray(data.terms) ? data.terms : []));
+        glState.items = arr.map((it, i) => ({
+          id: it.id || ('gl_' + i),
+          titleFa: it.titleFa || it.fa || it.title || it.termFa || 'اصطلاح',
+          titleEn: it.titleEn || it.en || it.termEn || it.term || '',
+          category: normCat(it.category || it.cat || it.group),
+          level: it.level || 'میانی',
+          source: it.source || it.attribution || 'myFeed Reference',
+          summary: it.summary || it.short || it.definition || '',
+          deep: it.deep || it.explanation || it.detail || '',
+          example: it.example || '',
+          formula: it.formula || '',
+          pitfall: it.pitfall || it.mistake || '',
+          svgKey: it.svgKey || it.diagram || ''
+        }));
+        glState.loaded = true;
+      } catch (err) {
+        glState.error = 'فایل ./glossary.json هنوز آپلود نشده یا در دسترس نیست.';
+      } finally {
+        glState.loading = false;
+        renderVisualGlossary();
+      }
+    }
+
+    function openVisualGlossaryModal() {
+      openV86Modal('v86GlossaryModal');
+      if (!glState.loaded && !glState.loading) {
+        loadGlossaryJson();
+      } else {
+        renderVisualGlossary();
+      }
+    }
+    window.openVisualGlossaryModal = openVisualGlossaryModal;
+
+    const glSearchInp = document.getElementById('v86GlSearch');
+    if (glSearchInp) {
+      glSearchInp.addEventListener('input', () => {
+        glState.q = glSearchInp.value.trim().toLowerCase();
+        renderVisualGlossary();
+      });
+    }
+
+    function renderVisualGlossary() {
+      const catsEl = document.getElementById('v86GlCats');
+      const lvlsEl = document.getElementById('v86GlLevels');
+      const bodyEl = document.getElementById('v86GlBody');
+      const subEl = document.getElementById('v86GlCountSub');
+      if (!bodyEl) return;
+
+      if (catsEl) {
+        catsEl.innerHTML = GL_CATS.map(c => `<button type="button" class="v86-chip ${glState.cat===c.k?'is-active':''}" data-gl-cat="${c.k}">${c.label}</button>`).join('');
+        catsEl.querySelectorAll('[data-gl-cat]').forEach(b => b.addEventListener('click', () => {
+          glState.cat = b.getAttribute('data-gl-cat');
+          renderVisualGlossary();
+        }));
+      }
+      if (lvlsEl) {
+        lvlsEl.innerHTML = GL_LEVELS.map(l => `<button type="button" class="v86-chip ${glState.level===l.k?'is-active':''}" data-gl-lvl="${l.k}">${l.label}</button>`).join('');
+        lvlsEl.querySelectorAll('[data-gl-lvl]').forEach(b => b.addEventListener('click', () => {
+          glState.level = b.getAttribute('data-gl-lvl');
+          renderVisualGlossary();
+        }));
+      }
+
+      if (glState.loading) {
+        bodyEl.innerHTML = `<div class="v86-kpi-card text-center py-10 space-y-2"><div class="text-xs font-bold">در حال دریافت واژه‌نامه جامع...</div></div>`;
+        return;
+      }
+      if (glState.error) {
+        bodyEl.innerHTML = `<div class="v86-kpi-card text-center py-10 space-y-3">
+          <div class="text-sm font-black">${esc(glState.error)}</div>
+          <p class="text-[11.5px] opacity-70">پس از قرار دادن فایل <code dir="ltr">glossary.json</code> در کنار صفحه، با دکمه زیر مجدد بارگذاری می‌شود.</p>
+          <button type="button" id="v86GlRetryBtn" class="v86-chip is-active">تلاش مجدد</button>
+        </div>`;
+        const rb = document.getElementById('v86GlRetryBtn');
+        if (rb) rb.addEventListener('click', loadGlossaryJson);
+        return;
+      }
+
+      const filtered = glState.items.filter(it => {
+        if (glState.cat !== 'all' && it.category !== glState.cat) return false;
+        if (glState.level !== 'all' && it.level !== glState.level) return false;
+        if (glState.q) {
+          const hay = (it.titleFa + ' ' + it.titleEn + ' ' + it.summary + ' ' + it.deep).toLowerCase();
+          if (!hay.includes(glState.q)) return false;
+        }
+        return true;
+      });
+      if (subEl) subEl.textContent = `${filtered.length} از ${glState.items.length} اصطلاح نمایش داده شد`;
+
+      if (!filtered.length) {
+        bodyEl.innerHTML = `<div class="v86-kpi-card text-center py-8 text-xs font-bold opacity-70">موردی با این فیلتر پیدا نشد.</div>`;
+        return;
+      }
+
+      bodyEl.innerHTML = `<div class="v86-gl-grid">${filtered.map(it => {
+        const open = glState.expanded.has(it.id);
+        const svgHtml = it.svgKey ? getGlossarySvg(it.svgKey) : '';
+        return `<article class="v86-gl-card">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[13px] font-black leading-snug">${esc(it.titleFa)}</div>
+              ${it.titleEn ? `<div class="text-[10.5px] font-bold opacity-65 mt-0.5" dir="ltr">${esc(it.titleEn)}</div>` : ''}
+            </div>
+            <span class="mf-v86-drawer-tag shrink-0">${esc(it.level)}</span>
+          </div>
+          <p class="text-[11.5px] leading-relaxed opacity-85">${esc(it.summary)}</p>
+          ${svgHtml ? `<div class="v86-gl-svg-box" data-gl-zoom="${esc(it.svgKey)}" data-gl-zoom-title="${esc(it.titleFa)}">${svgHtml}</div>` : ''}
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <span class="text-[9.5px] font-semibold opacity-55 truncate">منبع: ${esc(it.source)}</span>
+            <button type="button" class="v86-chip" style="height:26px;font-size:10px;" data-gl-toggle="${esc(it.id)}">${open ? 'بستن جزئیات' : 'توضیح کامل'}</button>
+          </div>
+          ${open ? `<div class="v86-gl-detail">
+            ${it.deep ? `<div><strong>توضیح عمیق:</strong> ${esc(it.deep)}</div>` : ''}
+            ${it.example ? `<div class="v86-gl-box"><strong>مثال کاربردی:</strong> ${esc(it.example)}</div>` : ''}
+            ${it.formula ? `<div class="v86-gl-box" dir="ltr" style="font-family:monospace;font-size:11px;">${esc(it.formula)}</div>` : ''}
+            ${it.pitfall ? `<div class="v86-gl-box" style="border-color:var(--v86-neg);"><strong>خطای رایج:</strong> ${esc(it.pitfall)}</div>` : ''}
+          </div>` : ''}
+        </article>`;
+      }).join('')}</div>`;
+
+      bodyEl.querySelectorAll('[data-gl-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-gl-toggle');
+          if (glState.expanded.has(id)) glState.expanded.delete(id);
+          else glState.expanded.add(id);
+          renderVisualGlossary();
+        });
+      });
+      bodyEl.querySelectorAll('[data-gl-zoom]').forEach(box => {
+        box.addEventListener('click', () => {
+          const k = box.getAttribute('data-gl-zoom');
+          const t = box.getAttribute('data-gl-zoom-title') || 'نمودار آموزشی';
+          const zt = document.getElementById('v86SvgZoomTitle');
+          const zb = document.getElementById('v86SvgZoomBody');
+          if (zt) zt.textContent = t;
+          if (zb) zb.innerHTML = `<div style="width:100%;max-width:720px;">${getGlossarySvg(k)}</div>`;
+          openV86Modal('v86SvgZoomModal');
+        });
+      });
+    }
+
+    // =========================================================================
+    // FEATURE 3: Crypto Market Heatmap (Treemap) — ZERO New API
+    // =========================================================================
+    const FALLBACK_MCAP_B = {
+      BTC: 1850, ETH: 410, XRP: 145, SOL: 105, BNB: 98, DOGE: 52, ADA: 34, TRX: 22,
+      AVAX: 16, LINK: 15, TON: 14, SUI: 13, SHIB: 12, HYPE: 9, LTC: 8, DOT: 10,
+      NEAR: 7, UNI: 8, APT: 5, PEPE: 6, ARB: 4, OP: 4, HBAR: 11, ZEC: 1.2,
+      XLM: 12, BCH: 10, ICP: 5, RENDER: 4, FET: 3.5, AAVE: 4.5, WIF: 2.5, BONK: 2.2
+    };
+    const tmGroups = [
+      { k: 'all', label: 'همه' },
+      { k: 'btc', label: 'بیت‌کوین' },
+      { k: 'majors', label: 'اصلی‌ها' },
+      { k: 'memes', label: 'میم‌کوین‌ها' },
+      { k: 'others', label: 'سایر' }
+    ];
+    let tmActiveGroup = 'all';
+
+    function classifyTmGroup(sym) {
+      if (sym === 'BTC') return 'btc';
+      if (['ETH','SOL','XRP','BNB','ADA','AVAX','LINK','TON','TRX','SUI','DOT','LTC','NEAR','HYPE','HBAR'].includes(sym)) return 'majors';
+      if (['DOGE','SHIB','PEPE','WIF','BONK','FLOKI'].includes(sym)) return 'memes';
+      return 'others';
+    }
+
+    function openTreemapModal() {
+      openV86Modal('v86TreemapModal');
+      requestAnimationFrame(renderTreemap);
+    }
+    window.openTreemapModal = openTreemapModal;
+
+    function squarifyLayout(items, x, y, w, h) {
+      if (!items.length || w <= 0 || h <= 0) return [];
+      const total = items.reduce((s, it) => s + it.weight, 0);
+      if (total <= 0) return [];
+      const out = [];
+      const sorted = items.slice().sort((a, b) => b.weight - a.weight);
+
+      function layout(list, rx, ry, rw, rh) {
+        if (!list.length) return;
+        if (list.length === 1) {
+          out.push({ item: list[0], x: rx, y: ry, w: rw, h: rh });
+          return;
+        }
+        const sum = list.reduce((s, i) => s + i.weight, 0);
+        let acc = 0, split = 0;
+        for (let i = 0; i < list.length - 1; i++) {
+          acc += list[i].weight;
+          split = i + 1;
+          if (acc >= sum * 0.5) break;
+        }
+        const left = list.slice(0, split);
+        const right = list.slice(split);
+        const ratio = sum > 0 ? acc / sum : 0.5;
+        if (rw >= rh) {
+          const lw = rw * ratio;
+          layout(left, rx, ry, lw, rh);
+          layout(right, rx + lw, ry, rw - lw, rh);
+        } else {
+          const lh = rh * ratio;
+          layout(left, rx, ry, rw, lh);
+          layout(right, rx, ry + lh, rw, rh - lh);
+        }
+      }
+      layout(sorted, x, y, w, h);
+      return out;
+    }
+
+    function tmColor(pct) {
+      const mag = Math.min(1, Math.abs(pct) / 8);
+      if (isLight()) {
+        if (pct >= 0) return `rgba(14, 146, 102, ${(0.52 + mag * 0.46).toFixed(2)})`;
+        return `rgba(209, 56, 83, ${(0.52 + mag * 0.46).toFixed(2)})`;
+      } else {
+        if (pct >= 0) return `rgba(75, 184, 146, ${(0.34 + mag * 0.52).toFixed(2)})`;
+        return `rgba(226, 120, 138, ${(0.34 + mag * 0.52).toFixed(2)})`;
+      }
+    }
+
+    function renderTreemap() {
+      const stage = document.getElementById('v86TmStage');
+      const grpEl = document.getElementById('v86TmGroups');
+      const statEl = document.getElementById('v86TmStats');
+      const tip = document.getElementById('v86TmTooltip');
+      if (!stage) return;
+
+      if (grpEl) {
+        grpEl.innerHTML = tmGroups.map(g => `<button type="button" class="v86-chip ${tmActiveGroup===g.k?'is-active':''}" data-tm-grp="${g.k}">${g.label}</button>`).join('');
+        grpEl.querySelectorAll('[data-tm-grp]').forEach(b => b.addEventListener('click', () => {
+          tmActiveGroup = b.getAttribute('data-tm-grp');
+          renderTreemap();
+        }));
+      }
+
+      const raw = (window.__mfV86Bridge && window.__mfV86Bridge.getMarketData) ? window.__mfV86Bridge.getMarketData() : [];
+      const prepared = raw.map(c => {
+        const mc = c.marketCap > 0 ? c.marketCap : ((FALLBACK_MCAP_B[c.symbol] || 0.4) * 1e9);
+        return {
+          id: c.id,
+          symbol: c.symbol,
+          name: c.name,
+          price: c.price,
+          change24h: Number.isFinite(c.change24h) ? c.change24h : 0,
+          marketCap: mc,
+          weight: Math.pow(mc, 0.58), // visually balanced treemap sizing
+          group: classifyTmGroup(c.symbol)
+        };
+      }).filter(c => tmActiveGroup === 'all' || c.group === tmActiveGroup);
+
+      if (statEl) {
+        const up = prepared.filter(x => x.change24h >= 0).length;
+        statEl.textContent = `${prepared.length} ارز · ${up} مثبت / ${prepared.length - up} منفی`;
+      }
+      if (!prepared.length) {
+        stage.innerHTML = `<div class="h-full flex items-center justify-center text-xs font-bold opacity-65">در این گروه داده‌ای یافت نشد.</div>`;
+        return;
+      }
+
+      const rect = stage.getBoundingClientRect();
+      const W = Math.max(260, rect.width || 700);
+      const H = Math.max(300, rect.height || 420);
+      const tiles = squarifyLayout(prepared, 0, 0, W, H);
+
+      stage.innerHTML = tiles.map(t => {
+        const c = t.item;
+        const small = t.w < 58 || t.h < 42;
+        const tiny = t.w < 38 || t.h < 28;
+        const ch = (c.change24h >= 0 ? '+' : '') + c.change24h.toFixed(1) + '%';
+        const fs = Math.max(10, Math.min(20, Math.min(t.w, t.h) / 5.2));
+        return `<div class="v86-tm-tile" data-tm-id="${esc(c.id)}" data-tm-sym="${esc(c.symbol)}" data-tm-price="${c.price}" data-tm-mc="${c.marketCap}" data-tm-ch="${c.change24h}"
+          style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;background:${tmColor(c.change24h)};">
+          ${tiny ? '' : `<div style="font-size:${fs.toFixed(1)}px;font-weight:900;line-height:1.1;" dir="ltr">${esc(c.symbol)}</div>`}
+          ${small ? '' : `<div style="font-size:${Math.max(9.5, fs * 0.72).toFixed(1)}px;font-weight:800;opacity:0.95;margin-top:2px;" dir="ltr">${esc(ch)}</div>`}
+          ${(t.w > 95 && t.h > 70) ? `<div style="font-size:10px;opacity:0.85;margin-top:2px;" dir="ltr">${esc(fmtPrice(c.price))}</div>` : ''}
+        </div>`;
+      }).join('');
+
+      const showTip = (el, ev) => {
+        if (!tip) return;
+        const sym = el.getAttribute('data-tm-sym');
+        const pr = Number(el.getAttribute('data-tm-price'));
+        const mc = Number(el.getAttribute('data-tm-mc'));
+        const ch = Number(el.getAttribute('data-tm-ch'));
+        tip.innerHTML = `<div class="font-black text-[12px]" dir="ltr">${esc(sym)}</div>
+          <div class="flex justify-between gap-3" dir="ltr"><span class="opacity-70">Price</span><b>${esc(fmtPrice(pr))}</b></div>
+          <div class="flex justify-between gap-3" dir="ltr"><span class="opacity-70">MCap</span><b>${esc(fmtUsdCompact(mc))}</b></div>
+          <div class="flex justify-between gap-3" dir="ltr"><span class="opacity-70">24h</span><b style="color:${ch>=0?'var(--v86-pos)':'var(--v86-neg)'}">${ch>=0?'+':''}${ch.toFixed(2)}%</b></div>`;
+        tip.classList.add('is-visible');
+        const px = (ev.clientX || (ev.touches && ev.touches[0].clientX) || 120) + 12;
+        const py = (ev.clientY || (ev.touches && ev.touches[0].clientY) || 120) + 12;
+        tip.style.left = Math.min(window.innerWidth - 180, Math.max(10, px)) + 'px';
+        tip.style.top = Math.min(window.innerHeight - 110, Math.max(10, py)) + 'px';
+      };
+      const hideTip = () => { if (tip) tip.classList.remove('is-visible'); };
+
+      stage.querySelectorAll('.v86-tm-tile').forEach(el => {
+        el.addEventListener('pointermove', (ev) => showTip(el, ev));
+        el.addEventListener('pointerleave', hideTip);
+        el.addEventListener('click', (ev) => {
+          showTip(el, ev);
+          const id = el.getAttribute('data-tm-id');
+          if (id && !String(id).startsWith('scr_') && window.__mfV86Bridge && window.__mfV86Bridge.openWatchlistChart) {
+            hideTip();
+            closeV86Modal('v86TreemapModal');
+            window.__mfV86Bridge.openWatchlistChart(id);
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // FEATURE 4: Liquidation Heatmap (LiqMap) — CoinGlass Magma + Full Settings
+    // =========================================================================
+    const LM_API_BASE = 'https://api.myfeed.agency';
+    const LM_FALLBACK_SYMS = [
+      'BTCUSDT','ETHUSDT','SOLUSDT','XRPUSDT','BNBUSDT','DOGEUSDT','ADAUSDT','AVAXUSDT',
+      'LINKUSDT','SUIUSDT','TRXUSDT','DOTUSDT','NEARUSDT','LTCUSDT','APTUSDT','ARBUSDT',
+      'OPUSDT','PEPEUSDT','WIFUSDT','SHIBUSDT','BCHUSDT','ETCUSDT','FILUSDT','ATOMUSDT',
+      'UNIUSDT','AAVEUSDT','RENDERUSDT','FETUSDT','INJUSDT','TONUSDT'
+    ];
+    const LM_LENSES = ['Heat', 'Bands', 'Blocks', 'Walls', 'Levels'];
+    const LM_PRICE_MODES = ['Line', 'Candles', 'Hidden'];
+    const LM_PALETTES = {
+      'Magma': {
+        swatch: 'linear-gradient(90deg,#1e1430,#7a1d5e,#d4474e,#f69c3c,#fef39c)',
+        stops: [[30,20,48],[122,29,94],[212,71,78],[246,156,60],[254,243,156]],
+        bgLight: '#FFFBF7', bgDark: '#120E19'
+      },
+      'Rose / Mint': {
+        swatch: 'linear-gradient(90deg,#f1f5f9,#e2788a,#d13853,#4bb892,#0e9266)',
+        stops: [[15,23,42],[14,146,102],[75,184,146],[226,120,138],[209,56,83]],
+        bgLight: '#FFFFFF', bgDark: '#0F131A'
+      },
+      'Viridis': {
+        swatch: 'linear-gradient(90deg,#440154,#3b528b,#21918c,#5ec962,#fde725)',
+        stops: [[68,1,84],[59,82,139],[33,145,140],[94,201,98],[253,231,37]],
+        bgLight: '#F8FAFC', bgDark: '#0D101B'
+      },
+      'Deep Blue': {
+        swatch: 'linear-gradient(90deg,#0f172a,#1e3a8a,#2563eb,#38bdf8,#e0f2fe)',
+        stops: [[15,23,42],[30,58,138],[37,99,235],[56,189,248],[224,242,254]],
+        bgLight: '#F8FAFC', bgDark: '#090D16'
+      },
+      'Ocean': {
+        swatch: 'linear-gradient(90deg,#0c2233,#0e7490,#14b8a6,#5eead4,#ecfeff)',
+        stops: [[12,34,51],[14,116,144],[20,184,166],[94,234,212],[236,254,255]],
+        bgLight: '#F7FCFC', bgDark: '#08131A'
+      },
+      'Spectrum': {
+        swatch: 'linear-gradient(90deg,#312e81,#0891b2,#10b981,#f59e0b,#ef4444)',
+        stops: [[49,46,129],[8,145,178],[16,185,129],[245,158,11],[239,68,68]],
+        bgLight: '#FAFAFA', bgDark: '#0E1016'
+      },
+      'Ink': {
+        swatch: 'linear-gradient(90deg,#e2e8f0,#94a3b8,#475569,#1e293b,#020617)',
+        stops: [[148,163,184],[100,116,139],[71,85,105],[30,41,59],[15,23,42]],
+        bgLight: '#FFFFFF', bgDark: '#0E1117'
+      },
+      'Amber / Azure': {
+        swatch: 'linear-gradient(90deg,#1e3a8a,#3b82f6,#f8fafc,#f59e0b,#b45309)',
+        stops: [[30,58,138],[59,130,246],[245,158,11],[217,119,6],[180,83,9]],
+        bgLight: '#FFFDF8', bgDark: '#0D111A'
+      },
+      'Violet / Lime': {
+        swatch: 'linear-gradient(90deg,#3b0764,#7e22ce,#a855f7,#a3e635,#ecfccb)',
+        stops: [[59,7,100],[126,34,206],[168,85,247],[163,230,53],[236,252,203]],
+        bgLight: '#FAF9FF', bgDark: '#100C1A'
+      }
+    };
+
+    const lmState = {
+      symbol: 'BTCUSDT',
+      symbols: LM_FALLBACK_SYMS.slice(),
+      symbolsLoaded: false,
+      threshold: 0,
+      lens: 'Heat',
+      palette: 'Magma',
+      priceMode: 'Line',
+      keyLevels: true,
+      liqMap: true,
+      longShortColors: false,
+      sidePanel: window.innerWidth >= 900,
+      loading: false,
+      error: '',
+      data: null,
+      cache: {},
+      hoverX: null,
+      hoverY: null
+    };
+
+    function lerpColor(stops, t) {
+      const clamped = Math.max(0, Math.min(1, t));
+      const idx = clamped * (stops.length - 1);
+      const i0 = Math.floor(idx);
+      const i1 = Math.min(stops.length - 1, i0 + 1);
+      const f = idx - i0;
+      const a = stops[i0], b = stops[i1];
+      return [
+        Math.round(a[0] + (b[0] - a[0]) * f),
+        Math.round(a[1] + (b[1] - a[1]) * f),
+        Math.round(a[2] + (b[2] - a[2]) * f)
+      ];
+    }
+
+    function getLmColor(intensity, side, alpha) {
+      const pal = LM_PALETTES[lmState.palette] || LM_PALETTES['Magma'];
+      if (lmState.longShortColors) {
+        const isShort = side === 'short';
+        const rgb = isShort
+          ? (isLight() ? [14, 146, 102] : [75, 184, 146])
+          : (isLight() ? [209, 56, 83] : [226, 120, 138]);
+        return `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha.toFixed(3)})`;
+      }
+      const rgb = lerpColor(pal.stops, intensity);
+      return `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha.toFixed(3)})`;
+    }
+
+    function populateLmSymbols() {
+      const sel = document.getElementById('v86LmSymbolSel');
+      if (!sel) return;
+      sel.innerHTML = lmState.symbols.map(s => `<option value="${esc(s)}" ${s===lmState.symbol?'selected':''}>${esc(s)}</option>`).join('');
+    }
+
+    async function fetchLmSymbolsOnce() {
+      if (lmState.symbolsLoaded) return;
+      lmState.symbolsLoaded = true;
+      try {
+        const res = await fetch(LM_API_BASE + '/api/liqmap/symbols', { cache: 'no-cache' });
+        if (!res.ok) return;
+        const json = await res.json();
+        const arr = Array.isArray(json) ? json : (Array.isArray(json.symbols) ? json.symbols : []);
+        const cleaned = arr.map(x => typeof x === 'string' ? x : (x && (x.symbol || x.pair || ''))).filter(Boolean);
+        if (cleaned.length >= 3) {
+          lmState.symbols = cleaned;
+          populateLmSymbols();
+        }
+      } catch (_) {}
+    }
+
+    async function fetchLiqMap(force) {
+      const sym = lmState.symbol;
+      if (!force && lmState.cache[sym] && (Date.now() - lmState.cache[sym].ts) < 60000) {
+        lmState.data = lmState.cache[sym].data;
+        lmState.error = '';
+        renderLmSummary();
+        drawLiqMap();
+        return;
+      }
+      lmState.loading = true;
+      lmState.error = '';
+      const ico = document.getElementById('v86LmRefreshIco');
+      if (ico) ico.classList.add('animate-spin');
+      setLmOverlay('در حال دریافت نقشه نقدینگی ' + sym + '...', false);
+      try {
+        const url = `${LM_API_BASE}/api/liqmap?symbol=${encodeURIComponent(sym)}&timeframe=24h`;
+        const res = await fetch(url, { cache: 'no-cache' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        if (!json || json.ok === false || (!Array.isArray(json.levels) && !json.heatmap)) {
+          throw new Error('داده نامعتبر از سرور');
+        }
+        lmState.data = json;
+        lmState.cache[sym] = { ts: Date.now(), data: json };
+        if (Array.isArray(json.symbols) && json.symbols.length >= 3) {
+          lmState.symbols = json.symbols.map(x => typeof x === 'string' ? x : (x && x.symbol || '')).filter(Boolean);
+          populateLmSymbols();
+        }
+        setLmOverlay('', false);
+      } catch (err) {
+        lmState.error = 'امکان دریافت نقشه نقدینگی زنده وجود ندارد.';
+        setLmOverlay(lmState.error, true);
+      } finally {
+        lmState.loading = false;
+        if (ico) ico.classList.remove('animate-spin');
+        renderLmSummary();
+        drawLiqMap();
+      }
+    }
+
+    function setLmOverlay(msg, showRetry) {
+      const ov = document.getElementById('v86LmOverlayMsg');
+      if (!ov) return;
+      if (!msg) { ov.classList.add('hidden'); ov.innerHTML = ''; return; }
+      ov.classList.remove('hidden');
+      ov.innerHTML = `<div class="text-xs font-black">${esc(msg)}</div>${showRetry ? '<button type="button" id="v86LmRetryBtn" class="v86-chip is-active">تلاش مجدد</button>' : ''}`;
+      const rb = document.getElementById('v86LmRetryBtn');
+      if (rb) rb.addEventListener('click', () => fetchLiqMap(true));
+    }
+
+    function buildLmSettingsUi() {
+      const lg = document.getElementById('v86LmLensGrid');
+      const cg = document.getElementById('v86LmColorGrid');
+      const pg = document.getElementById('v86LmPriceGrid');
+      if (lg) {
+        lg.innerHTML = LM_LENSES.map(l => `<button type="button" class="v86-lm-opt-btn ${lmState.lens===l?'is-active':''}" data-lm-lens="${l}">${l}</button>`).join('');
+        lg.querySelectorAll('[data-lm-lens]').forEach(b => b.addEventListener('click', () => {
+          lmState.lens = b.getAttribute('data-lm-lens');
+          buildLmSettingsUi();
+          drawLiqMap();
+        }));
+      }
+      if (cg) {
+        cg.innerHTML = Object.keys(LM_PALETTES).map(k => `<button type="button" class="v86-lm-opt-btn ${lmState.palette===k?'is-active':''}" data-lm-pal="${esc(k)}"><span class="v86-lm-swatch" style="background:${LM_PALETTES[k].swatch}"></span><span>${esc(k)}</span></button>`).join('');
+        cg.querySelectorAll('[data-lm-pal]').forEach(b => b.addEventListener('click', () => {
+          lmState.palette = b.getAttribute('data-lm-pal');
+          buildLmSettingsUi();
+          drawLiqMap();
+        }));
+      }
+      if (pg) {
+        pg.innerHTML = LM_PRICE_MODES.map(m => `<button type="button" class="v86-lm-opt-btn ${lmState.priceMode===m?'is-active':''}" data-lm-pmode="${m}">${m}</button>`).join('');
+        pg.querySelectorAll('[data-lm-pmode]').forEach(b => b.addEventListener('click', () => {
+          lmState.priceMode = b.getAttribute('data-lm-pmode');
+          buildLmSettingsUi();
+          drawLiqMap();
+        }));
+      }
+      document.querySelectorAll('[data-lm-toggle]').forEach(sw => {
+        const k = sw.getAttribute('data-lm-toggle');
+        sw.classList.toggle('is-on', Boolean(lmState[k]));
+      });
+      const mainGridEl = document.getElementById('v86LmMainGrid');
+      if (mainGridEl) mainGridEl.classList.toggle('is-full-chart', !lmState.sidePanel);
+    }
+
+    function renderLmSummary() {
+      const box = document.getElementById('v86LmSummaryGrid');
+      const upd = document.getElementById('v86LmUpdatedLabel');
+      const st = document.getElementById('v86LmStatusBadge');
+      if (!box) return;
+      const d = lmState.data;
+      if (!d) {
+        box.innerHTML = '';
+        return;
+      }
+      if (st) st.textContent = d.stale ? 'داده قبلی' : (d.cached ? 'کش تازه' : 'زنده');
+      if (upd) upd.textContent = d.updatedAt ? new Date(d.updatedAt).toLocaleTimeString('fa-IR', {hour:'2-digit',minute:'2-digit'}) : '';
+      const s = d.summary || {};
+      const real = s.realLiquidations24h || (d.realLiquidations && d.realLiquidations.last24hTotals) || {};
+      box.innerHTML = `
+        <div class="v86-kpi-card">
+          <div class="v86-kpi-lbl">نزدیک‌ترین کلاستر شورت</div>
+          <div class="v86-kpi-val is-pos" dir="ltr">${s.nearestShortPrice ? fmtAxisPrice(s.nearestShortPrice) : '--'}</div>
+          <div class="text-[10px] opacity-65 tabular-nums" dir="ltr">${s.nearestShortUsd ? fmtUsdCompact(s.nearestShortUsd) : ''}</div>
+        </div>
+        <div class="v86-kpi-card">
+          <div class="v86-kpi-lbl">نزدیک‌ترین کلاستر لانگ</div>
+          <div class="v86-kpi-val is-neg" dir="ltr">${s.nearestLongPrice ? fmtAxisPrice(s.nearestLongPrice) : '--'}</div>
+          <div class="text-[10px] opacity-65 tabular-nums" dir="ltr">${s.nearestLongUsd ? fmtUsdCompact(s.nearestLongUsd) : ''}</div>
+        </div>
+        <div class="v86-kpi-card">
+          <div class="v86-kpi-lbl">لیکویید لانگ ۲۴h</div>
+          <div class="v86-kpi-val is-neg" dir="ltr">${fmtUsdCompact(real.longUsd || s.totalLongUsd || 0)}</div>
+        </div>
+        <div class="v86-kpi-card">
+          <div class="v86-kpi-lbl">لیکویید شورت ۲۴h</div>
+          <div class="v86-kpi-val is-pos" dir="ltr">${fmtUsdCompact(real.shortUsd || s.totalShortUsd || 0)}</div>
+        </div>`;
+    }
+
+    function drawLiqMap() {
+      const canvas = document.getElementById('v86LmCanvas');
+      const wrap = document.getElementById('v86LmCanvasWrap');
+      if (!canvas || !wrap) return;
+      const rect = wrap.getBoundingClientRect();
+      const W = Math.max(260, Math.floor(rect.width || 720));
+      const H = Math.max(280, Math.floor(rect.height || 380));
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const pal = LM_PALETTES[lmState.palette] || LM_PALETTES['Magma'];
+      wrap.style.background = isLight() ? pal.bgLight : pal.bgDark;
+      ctx.fillStyle = isLight() ? pal.bgLight : pal.bgDark;
+      ctx.fillRect(0, 0, W, H);
+
+      const d = lmState.data;
+      if (!d) return;
+
+      const padL = 10, padR = 66, padT = 16, padB = 26;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const levels = Array.isArray(d.levels) ? d.levels : [];
+      const series = Array.isArray(d.priceSeries) ? d.priceSeries : [];
+      const curPrice = Number(d.currentPrice) || (series.length ? Number(series[series.length - 1].close || series[series.length - 1].price || series[series.length - 1][1] || 0) : 0);
+
+      let minP = Infinity, maxP = -Infinity;
+      levels.forEach(l => {
+        const p = Number(l.price);
+        if (Number.isFinite(p)) { if (p < minP) minP = p; if (p > maxP) maxP = p; }
+      });
+      series.forEach(pt => {
+        const p = Number(pt && (pt.price ?? pt.close ?? pt.c ?? (Array.isArray(pt) ? pt[1] : NaN)));
+        if (Number.isFinite(p)) { if (p < minP) minP = p; if (p > maxP) maxP = p; }
+      });
+      if (!Number.isFinite(minP) || !Number.isFinite(maxP) || minP >= maxP) {
+        if (curPrice > 0) { minP = curPrice * 0.94; maxP = curPrice * 1.06; }
+        else return;
+      }
+      const rangeP = maxP - minP;
+      const yOf = (price) => padT + (1 - (price - minP) / rangeP) * plotH;
+      const thr = lmState.threshold / 100;
+
+      // Subtle gridlines
+      ctx.strokeStyle = isLight() ? 'rgba(15,23,42,0.06)' : 'rgba(255,255,255,0.06)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 5; i++) {
+        const y = padT + (plotH * i) / 5;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
+      }
+
+      // Draw Liquidation Map according to selected Lens
+      if (lmState.liqMap) {
+        const maxLvlUsd = Math.max(1, ...levels.map(l => Number(l.totalUsd) || 0));
+        if (lmState.lens === 'Blocks' && d.heatmap && Array.isArray(d.heatmap.cells) && d.heatmap.cells.length) {
+          const bands = Array.isArray(d.heatmap.bandPrices) ? d.heatmap.bandPrices : [];
+          const cols = Math.max(1, (d.heatmap.xLabels && d.heatmap.xLabels.length) || 24);
+          const cw = plotW / cols;
+          const ch = Math.max(4, plotH / Math.max(8, bands.length || 24));
+          d.heatmap.cells.forEach(cell => {
+            const inten = Number(cell.intensity ?? cell.v ?? 0);
+            if (inten < thr) return;
+            const xi = Number(cell.x ?? cell.col ?? 0);
+            const bp = Number(cell.price ?? bands[cell.y ?? cell.row ?? 0] ?? 0);
+            if (!bp) return;
+            const side = bp >= curPrice ? 'short' : 'long';
+            ctx.fillStyle = getLmColor(inten, side, 0.25 + inten * 0.65);
+            ctx.fillRect(padL + xi * cw + 1, yOf(bp) - ch / 2, Math.max(2, cw - 2), Math.max(2, ch - 1));
+          });
+        } else {
+          levels.forEach(l => {
+            const price = Number(l.price);
+            const usd = Number(l.totalUsd) || 0;
+            const inten = Number.isFinite(Number(l.intensity)) ? Number(l.intensity) : (usd / maxLvlUsd);
+            if (inten < thr) return;
+            const side = l.side || (price >= curPrice ? 'short' : 'long');
+            const y = yOf(price);
+            const barH = Math.max(2.5, Math.min(18, (plotH / Math.max(12, levels.length)) * 0.86));
+
+            if (lmState.lens === 'Heat') {
+              const grad = ctx.createLinearGradient(padL, 0, padL + plotW, 0);
+              const col = getLmColor(inten, side, 0.22 + inten * 0.68);
+              grad.addColorStop(0, getLmColor(inten, side, 0.05 + inten * 0.20));
+              grad.addColorStop(0.65, col);
+              grad.addColorStop(1, col);
+              ctx.fillStyle = grad;
+              ctx.fillRect(padL, y - barH / 2, plotW, barH);
+            } else if (lmState.lens === 'Bands') {
+              ctx.fillStyle = getLmColor(inten, side, 0.24 + inten * 0.56);
+              ctx.fillRect(padL, y - barH * 0.6, plotW, barH * 1.2);
+            } else if (lmState.lens === 'Blocks') {
+              const segs = 18;
+              const sw = plotW / segs;
+              for (let s = 0; s < segs; s++) {
+                const wave = 0.6 + 0.4 * Math.sin(s * 0.9 + price * 0.01);
+                ctx.fillStyle = getLmColor(inten * wave, side, 0.22 + inten * 0.62 * wave);
+                ctx.fillRect(padL + s * sw + 1, y - barH / 2, sw - 2, barH);
+              }
+            } else if (lmState.lens === 'Walls') {
+              const wallW = Math.max(12, plotW * Math.min(1, inten * 0.92));
+              ctx.fillStyle = getLmColor(inten, side, 0.35 + inten * 0.60);
+              ctx.fillRect(padL + plotW - wallW, y - barH / 2, wallW, barH);
+            } else if (lmState.lens === 'Levels') {
+              ctx.strokeStyle = getLmColor(inten, side, 0.45 + inten * 0.55);
+              ctx.lineWidth = 1.2 + inten * 2.2;
+              ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
+            }
+          });
+        }
+      }
+
+      // Key levels dashed highlight
+      if (lmState.keyLevels && d.summary) {
+        const keys = [
+          { p: Number(d.summary.nearestShortPrice), side: 'short' },
+          { p: Number(d.summary.nearestLongPrice), side: 'long' }
+        ];
+        keys.forEach(k => {
+          if (!Number.isFinite(k.p) || k.p <= 0) return;
+          const y = yOf(k.p);
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = k.side === 'short' ? (isLight() ? '#0E9266' : '#4BB892') : (isLight() ? '#D13853' : '#E2788A');
+          ctx.lineWidth = 1.3;
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
+          ctx.restore();
+        });
+      }
+
+      // Price Series (Line / Candles / Hidden)
+      if (lmState.priceMode !== 'Hidden' && series.length >= 2) {
+        const xStep = plotW / Math.max(1, series.length - 1);
+        if (lmState.priceMode === 'Candles') {
+          const cw = Math.max(2.5, Math.min(9, xStep * 0.66));
+          series.forEach((pt, idx) => {
+            const x = padL + idx * xStep;
+            const o = Number(pt.open ?? pt.o ?? pt.price ?? pt[1]);
+            const c = Number(pt.close ?? pt.c ?? pt.price ?? pt[1]);
+            const h = Number(pt.high ?? pt.h ?? Math.max(o, c));
+            const l = Number(pt.low ?? pt.l ?? Math.min(o, c));
+            const up = c >= o;
+            const col = up ? (isLight() ? '#0E9266' : '#4BB892') : (isLight() ? '#D13853' : '#E2788A');
+            ctx.strokeStyle = col;
+            ctx.fillStyle = col;
+            ctx.lineWidth = 1.1;
+            ctx.beginPath(); ctx.moveTo(x, yOf(h)); ctx.lineTo(x, yOf(l)); ctx.stroke();
+            const yt = Math.min(yOf(o), yOf(c));
+            const bh = Math.max(2, Math.abs(yOf(o) - yOf(c)));
+            ctx.fillRect(x - cw / 2, yt, cw, bh);
+          });
+        } else {
+          ctx.save();
+          ctx.strokeStyle = isLight() ? '#0F172A' : '#FFFFFF';
+          ctx.lineWidth = 2.2;
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          series.forEach((pt, idx) => {
+            const p = Number(pt && (pt.price ?? pt.close ?? pt.c ?? (Array.isArray(pt) ? pt[1] : NaN)));
+            if (!Number.isFinite(p)) return;
+            const x = padL + idx * xStep;
+            const y = yOf(p);
+            if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // Right Y-Axis price ticks
+      ctx.font = '600 10px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = isLight() ? '#475569' : '#94A3B8';
+      for (let i = 0; i <= 5; i++) {
+        const val = maxP - (rangeP * i) / 5;
+        const y = padT + (plotH * i) / 5;
+        ctx.fillText(fmtAxisPrice(val), padL + plotW + 6, y);
+      }
+
+      // Bottom X-axis labels
+      const xl = (d.heatmap && Array.isArray(d.heatmap.xLabels) && d.heatmap.xLabels.length) ? d.heatmap.xLabels : [];
+      if (xl.length >= 2) {
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        const step = Math.max(1, Math.floor(xl.length / 5));
+        for (let i = 0; i < xl.length; i += step) {
+          const x = padL + (i / (xl.length - 1)) * plotW;
+          ctx.fillText(String(xl[i]), x, padT + plotH + 7);
+        }
+      }
+
+      // High-contrast current price pill badge on Y-axis
+      if (curPrice > 0) {
+        const cy = Math.max(padT + 8, Math.min(padT + plotH - 8, yOf(curPrice)));
+        ctx.fillStyle = isLight() ? '#0E9266' : '#4BB892';
+        const bw = 60, bh = 19, bx = padL + plotW + 3, by = cy - bh / 2;
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(bx, by, bw, bh, 5) : ctx.rect(bx, by, bw, bh);
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 10px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(fmtAxisPrice(curPrice), bx + bw / 2, cy);
+      }
+
+      // Hover/Touch Crosshair + exact USD volume & side readout
+      if (lmState.hoverX !== null && lmState.hoverY !== null && lmState.hoverX >= padL && lmState.hoverX <= padL + plotW && lmState.hoverY >= padT && lmState.hoverY <= padT + plotH) {
+        const hy = lmState.hoverY;
+        const hx = lmState.hoverX;
+        ctx.save();
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = isLight() ? 'rgba(15,23,42,0.45)' : 'rgba(255,255,255,0.45)';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padL, hy); ctx.lineTo(padL + plotW, hy); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(hx, padT); ctx.lineTo(hx, padT + plotH); ctx.stroke();
+        ctx.restore();
+
+        const hp = maxP - ((hy - padT) / plotH) * rangeP;
+        let nearest = null, bestD = Infinity;
+        levels.forEach(l => {
+          const dist = Math.abs(Number(l.price) - hp);
+          if (dist < bestD) { bestD = dist; nearest = l; }
+        });
+        const sideLbl = nearest ? ((nearest.side || (hp >= curPrice ? 'short' : 'long')) === 'short' ? 'Short' : 'Long') : (hp >= curPrice ? 'Short' : 'Long');
+        const volTxt = nearest ? fmtUsdCompact(nearest.totalUsd || 0) : '$0';
+        const label = `${fmtAxisPrice(hp)} · ${volTxt} · ${sideLbl}`;
+        ctx.font = '700 10.5px "Plus Jakarta Sans", sans-serif';
+        const tw = ctx.measureText(label).width + 16;
+        const tx = Math.min(padL + plotW - tw - 4, Math.max(padL + 4, hx + 10));
+        const ty = Math.max(padT + 4, hy - 28);
+        ctx.fillStyle = isLight() ? 'rgba(15,23,42,0.88)' : 'rgba(255,255,255,0.94)';
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(tx, ty, tw, 22, 6) : ctx.rect(tx, ty, tw, 22);
+        ctx.fill();
+        ctx.fillStyle = isLight() ? '#FFFFFF' : '#0F172A';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, tx + 8, ty + 11);
+      }
+    }
+
+    function openLiqMapModal() {
+      populateLmSymbols();
+      buildLmSettingsUi();
+      openV86Modal('v86LiqMapModal');
+      fetchLmSymbolsOnce();
+      fetchLiqMap(false);
+    }
+    window.openLiqMapModal = openLiqMapModal;
+
+    // Bind LiqMap controls
+    const lmSymSel = document.getElementById('v86LmSymbolSel');
+    if (lmSymSel) lmSymSel.addEventListener('change', () => { lmState.symbol = lmSymSel.value; fetchLiqMap(false); });
+    const lmRefBtn = document.getElementById('v86LmRefreshBtn');
+    if (lmRefBtn) lmRefBtn.addEventListener('click', () => fetchLiqMap(true));
+    const lmSetBtn = document.getElementById('v86LmSettingsBtn');
+    const lmSetDrawer = document.getElementById('v86LmSettingsDrawer');
+    const lmSetClose = document.getElementById('v86LmSettingsCloseBtn');
+    if (lmSetBtn && lmSetDrawer) lmSetBtn.addEventListener('click', () => {
+      const open = lmSetDrawer.classList.toggle('open');
+      lmSetBtn.classList.toggle('is-active', open);
+    });
+    if (lmSetClose && lmSetDrawer) lmSetClose.addEventListener('click', () => {
+      lmSetDrawer.classList.remove('open');
+      if (lmSetBtn) lmSetBtn.classList.remove('is-active');
+    });
+    const lmThr = document.getElementById('v86LmThreshold');
+    const lmThrVal = document.getElementById('v86LmThresholdVal');
+    if (lmThr) lmThr.addEventListener('input', () => {
+      lmState.threshold = Number(lmThr.value) || 0;
+      if (lmThrVal) lmThrVal.textContent = `≥ ${lmState.threshold}%`;
+      drawLiqMap();
+    });
+    document.querySelectorAll('[data-lm-toggle]').forEach(sw => {
+      sw.addEventListener('click', () => {
+        const k = sw.getAttribute('data-lm-toggle');
+        lmState[k] = !lmState[k];
+        sw.classList.toggle('is-on', lmState[k]);
+        if (k === 'sidePanel') {
+          const mg = document.getElementById('v86LmMainGrid');
+          if (mg) mg.classList.toggle('is-full-chart', !lmState.sidePanel);
+          requestAnimationFrame(drawLiqMap);
+        } else {
+          drawLiqMap();
+        }
+      });
+    });
+
+    // Clean PNG Screenshot Export (Header + Chart + Price Scale + Legend)
+    function exportLiqMapScreenshot() {
+      const srcCanvas = document.getElementById('v86LmCanvas');
+      if (!srcCanvas || !srcCanvas.width || !srcCanvas.height) {
+        if (window.__mfV86Bridge) window.__mfV86Bridge.toast('چارت برای ذخیره آماده نیست', 'error');
+        return;
+      }
+      const pal = LM_PALETTES[lmState.palette] || LM_PALETTES['Magma'];
+      const bg = isLight() ? pal.bgLight : pal.bgDark;
+      const fg = isLight() ? '#0F172A' : '#F8FAFC';
+      const muted = isLight() ? '#64748B' : '#94A3B8';
+      const hdrH = 54, ftrH = 38, pad = 18;
+      const outW = Math.max(900, srcCanvas.width);
+      const scale = outW / srcCanvas.width;
+      const chartH = Math.round(srcCanvas.height * scale);
+      const outH = hdrH + chartH + ftrH + pad * 2;
+      const off = document.createElement('canvas');
+      off.width = outW + pad * 2;
+      off.height = outH;
+      const ctx = off.getContext('2d');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, off.width, off.height);
+      // Header bar
+      ctx.fillStyle = fg;
+      ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`myFeed LiqMap · ${lmState.symbol} · 24h`, pad, pad + 20);
+      ctx.fillStyle = muted;
+      ctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
+      const tsStr = lmState.data && lmState.data.updatedAt ? new Date(lmState.data.updatedAt).toISOString().replace('T', ' ').slice(0, 16) + ' UTC' : new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
+      const curP = lmState.data && lmState.data.currentPrice ? fmtAxisPrice(lmState.data.currentPrice) : '';
+      ctx.fillText(`Lens: ${lmState.lens}  |  Palette: ${lmState.palette}${curP ? '  |  Price: ' + curP : ''}`, pad, pad + 42);
+      ctx.textAlign = 'right';
+      ctx.fillText(tsStr, off.width - pad, pad + 22);
+      // Chart body
+      ctx.drawImage(srcCanvas, pad, pad + hdrH, outW, chartH);
+      // Footer legend
+      ctx.fillStyle = muted;
+      ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('Above · short liquidations', pad, off.height - 20);
+      ctx.textAlign = 'center';
+      ctx.fillText('myFeed.agency', off.width / 2, off.height - 20);
+      ctx.textAlign = 'right';
+      ctx.fillText('Below · long liquidations', off.width - pad, off.height - 20);
+      try {
+        const a = document.createElement('a');
+        a.download = `myfeed-liqmap-${lmState.symbol}-24h.png`;
+        a.href = off.toDataURL('image/png');
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        if (window.__mfV86Bridge) window.__mfV86Bridge.toast('اسکرین‌شات نقشه نقدینگی ذخیره شد', 'success');
+      } catch (e) {
+        if (window.__mfV86Bridge) window.__mfV86Bridge.toast('خطا در ذخیره اسکرین‌شات', 'error');
+      }
+    }
+    const lmShotBtn = document.getElementById('v86LmScreenshotBtn');
+    if (lmShotBtn) lmShotBtn.addEventListener('click', exportLiqMapScreenshot);
+
+    const lmCanvas = document.getElementById('v86LmCanvas');
+    if (lmCanvas) {
+      const updateHover = (ev) => {
+        const r = lmCanvas.getBoundingClientRect();
+        const cx = ev.clientX ?? (ev.touches && ev.touches[0] && ev.touches[0].clientX);
+        const cy = ev.clientY ?? (ev.touches && ev.touches[0] && ev.touches[0].clientY);
+        if (cx == null || cy == null) return;
+        lmState.hoverX = cx - r.left;
+        lmState.hoverY = cy - r.top;
+        drawLiqMap();
+      };
+      lmCanvas.addEventListener('pointermove', updateHover);
+      lmCanvas.addEventListener('pointerdown', updateHover);
+      lmCanvas.addEventListener('pointerleave', () => { lmState.hoverX = null; lmState.hoverY = null; drawLiqMap(); });
+    }
+
+    window.addEventListener('resize', () => {
+      if (modalStack.includes('v86TreemapModal')) renderTreemap();
+      if (modalStack.includes('v86LiqMapModal')) drawLiqMap();
+    });
+  })();
+  </script>
+
 </body>
 </html>
