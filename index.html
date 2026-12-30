@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- index_v107_final.html — myFeed Frontend v107 (Seamless Zero-Gap CoinGlass Horizontal Ribbon Mode A + Solid Opaque #v91LmSymPopover w/ Sticky Search & Higher z-index + Full 207-Symbol Resilient Fetch/Filter)
+<!-- index_v108_final.html — myFeed Frontend v108 (Mode A Fixed Uniform Price-Row Bucketing Zero Checkerboard + Terminal Spot Line Connection to Dashed Spot Pill + Natural Persian Duration Formatting)
+     Prev: index_v107_final.html — myFeed Frontend v107 (Seamless Zero-Gap CoinGlass Horizontal Ribbon Mode A + Solid Opaque #v91LmSymPopover w/ Sticky Search & Higher z-index + Full 207-Symbol Resilient Fetch/Filter)
      Prev: index_v106_final.html — myFeed Frontend v106 (CoinGlass-Grade Real 2D Historical LiqMap Matrix Renderer + Honest Right-Edge Depth Profile Fallback + Complete Cool Neutral Light-Mode Background Fix on All News Tabs)
      Prev: index_v105_final.html — myFeed Frontend v105 (Approved Compact Liquid Glass Whale Alert Capsules w/ Ambient Refraction Blooms & 22px CoinCap Logos + Shortened Symbol Search Placeholder "Search" + Verified Zero Stray Heatmap Buttons Above Radar Sub-Tabs | All v104/v103/v102/v101 Invariants Intact)
      Prev: index_v104_final.html — myFeed Frontend v104 (Removed Radar Header Heatmap Pill + Hide News Top Filter Bar Inside Radar Tab | All v103/v102/v101 Invariants Intact)
@@ -40078,6 +40079,16 @@ ${JSON.stringify(compactPayload)}`;
       return String(val).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
     }
 
+    function _v108FmtFaDuration(count, intervalSec) {
+      const stepMin = Math.max(1, Math.round((Number(intervalSec) || 900) / 60));
+      const totalMin = Math.max(0, Math.round((Number(count) || 0) * stepMin));
+      const hrs = Math.floor(totalMin / 60);
+      const mins = totalMin % 60;
+      if (hrs <= 0) return `${_v106ToFaDigits(mins)} دقیقه`;
+      if (mins === 0) return `${_v106ToFaDigits(hrs)} ساعت`;
+      return `${_v106ToFaDigits(hrs)} ساعت و ${_v106ToFaDigits(mins)} دقیقه`;
+    }
+
     function _v106NormTs(raw) {
       const n = Number(raw);
       if (!Number.isFinite(n) || n <= 0) return 0;
@@ -40174,9 +40185,8 @@ ${JSON.stringify(compactPayload)}`;
       if (histPill) {
         if (hasRealHistory) {
           if (reportedCount < targetCols) {
-            const hrs = reportedCount * 0.25;
-            const hrsStr = (reportedCount % 4 === 0) ? String(Math.round(hrs)) : hrs.toFixed(1).replace(/\.0$/, '');
-            histPill.textContent = `تاریخچه واقعی در حال تکمیل: ${_v106ToFaDigits(reportedCount)} / ${_v106ToFaDigits(targetCols)} ستون (${_v106ToFaDigits(hrsStr)} ساعت)`;
+            const durLabel = _v108FmtFaDuration(reportedCount, histObj && histObj.intervalSec);
+            histPill.textContent = `تاریخچه واقعی در حال تکمیل: ${_v106ToFaDigits(reportedCount)} / ${_v106ToFaDigits(targetCols)} ستون (${durLabel})`;
             histPill.classList.remove('hidden', 'is-cold');
           } else {
             histPill.classList.add('hidden');
@@ -40302,6 +40312,7 @@ ${JSON.stringify(compactPayload)}`;
       // =========================================================================
       let globalHistMaxUsd = 1;
       if (hasRealHistory) {
+        // Compute global unbucketed max USD first (used by tooltip exact raw values too)
         for (let ci = 0; ci < histCols.length; ci++) {
           const lvls = histCols[ci].levels;
           for (let li = 0; li < lvls.length; li++) {
@@ -40311,21 +40322,36 @@ ${JSON.stringify(compactPayload)}`;
         }
         if (lmState.liqMap) {
           const alphaAnim = Math.min(1, _ap * 1.25);
-          // Determine crisp device-pixel-aligned cell height from median price spacing
-          let sampleGaps = [];
-          for (let ci = Math.max(0, histCols.length - 4); ci < histCols.length; ci++) {
-            const ps = histCols[ci].levels.map(l => l.price).sort((a, b) => a - b);
-            for (let i = 1; i < ps.length; i++) {
-              const g = ps[i] - ps[i - 1];
-              if (g > 0) sampleGaps.push(g);
+          // Fixed uniform horizontal price-row grid across [minP, maxP] — eliminates staggered checkerboard squares!
+          const rowCount = Math.max(48, Math.min(96, Math.round(plotH / 4.2)));
+          const rowH = plotH / rowCount;
+          const rowStepP = rangeP / rowCount;
+          const barH = Math.max(2.5, Math.round(rowH * 0.86));
+
+          // Bin each real snapshot column into fixed integer row indices using max USD per (col, row) (non-inflating!)
+          const colBucketsList = new Array(histCols.length);
+          let globalBucketMaxUsd = 1;
+          for (let ci = 0; ci < histCols.length; ci++) {
+            const lvls = histCols[ci].levels;
+            const bMap = new Map();
+            for (let li = 0; li < lvls.length; li++) {
+              const lv = lvls[li];
+              if (lv.price < minP || lv.price > maxP) continue;
+              const r = Math.max(0, Math.min(rowCount - 1, Math.floor((lv.price - minP) / rowStepP)));
+              const cur = bMap.get(r);
+              if (!cur) {
+                bMap.set(r, { totalUsd: lv.totalUsd, intensity: lv.intensity, side: lv.side });
+              } else if (lv.totalUsd >= cur.totalUsd) {
+                cur.totalUsd = lv.totalUsd;
+                cur.intensity = lv.intensity;
+                cur.side = lv.side;
+              }
             }
+            bMap.forEach(b => {
+              if (b.totalUsd > globalBucketMaxUsd) globalBucketMaxUsd = b.totalUsd;
+            });
+            colBucketsList[ci] = bMap;
           }
-          sampleGaps.sort((a, b) => a - b);
-          const medGapP = sampleGaps.length ? sampleGaps[Math.floor(sampleGaps.length * 0.5)] : (rangeP / 80);
-          const rawCellH = (medGapP / rangeP) * plotH;
-          // Snug CoinGlass-exact ribbon thickness (~3.0–4.2px CSS, zero vertical smudge)
-          const cellH = Math.max(2.6, Math.min(4.2, Math.max(3.0, rawCellH * 0.96)));
-          const alignedCellH = Math.max(1 / dpr, Math.round(cellH * dpr) / dpr);
 
           for (let ci = 0; ci < histCols.length; ci++) {
             const col = histCols[ci];
@@ -40340,43 +40366,41 @@ ${JSON.stringify(compactPayload)}`;
             const x1 = Math.ceil(rawX1 * dpr) / dpr + (isConsecutiveNext ? 0.75 : 0);
             const cellW = Math.max(1 / dpr, x1 - x0);
 
-            const lvls = col.levels;
-            for (let li = 0; li < lvls.length; li++) {
-              const lv = lvls[li];
-              if (lv.price < minP || lv.price > maxP) continue;
-              const inten = Number.isFinite(lv.intensity) && lv.totalUsd <= 0
-                ? Math.max(0, Math.min(1, lv.intensity))
-                : Math.max(0, Math.min(1, lv.totalUsd / globalHistMaxUsd));
-              if (inten < minCut || inten > maxCut) continue;
+            const bMap = colBucketsList[ci];
+            bMap.forEach((b, r) => {
+              const inten = Number.isFinite(b.intensity) && b.totalUsd <= 0
+                ? Math.max(0, Math.min(1, b.intensity))
+                : Math.max(0, Math.min(1, b.totalUsd / globalBucketMaxUsd));
+              if (inten < minCut || inten > maxCut) return;
 
-              const yc = yOf(lv.price);
-              const y0 = snapPx(yc - alignedCellH * 0.5);
-              if (y0 + alignedCellH < padT || y0 > padT + plotH) continue;
+              // Exact fixed integer pixel row — consecutive columns fuse into dead-straight horizontal CoinGlass ribbons!
+              const yRow = Math.round(padT + (rowCount - 1 - r) * rowH);
+              if (yRow + barH < padT || yRow > padT + plotH) return;
 
-              const alpha = Math.min(0.98, (0.52 + Math.pow(inten, 0.72) * 0.46) * alphaAnim);
+              const alpha = Math.min(0.98, (0.54 + Math.pow(inten, 0.72) * 0.44) * alphaAnim);
 
               if (lmState.lens === 'Levels') {
-                ctx.fillStyle = getLmColor(inten, lv.side, Math.min(0.95, alpha));
-                const thinH = Math.max(1 / dpr, Math.round(Math.max(1.2, 1.0 + inten * 1.6) * dpr) / dpr);
-                ctx.fillRect(x0, snapPx(yc - thinH * 0.5), cellW, thinH);
+                ctx.fillStyle = getLmColor(inten, b.side, Math.min(0.95, alpha));
+                const thinH = Math.max(1.2, Math.round(Math.max(1.2, 1.0 + inten * 1.5)));
+                ctx.fillRect(x0, Math.round(yRow + (barH - thinH) * 0.5), cellW, thinH);
               } else if (lmState.lens === 'Walls') {
-                if (inten < Math.max(0.35, minCut)) continue;
-                ctx.fillStyle = getLmColor(inten, lv.side, Math.min(0.98, alpha + 0.08));
-                ctx.fillRect(x0, y0, cellW, alignedCellH);
+                if (inten < Math.max(0.35, minCut)) return;
+                ctx.fillStyle = getLmColor(inten, b.side, Math.min(0.98, alpha + 0.08));
+                ctx.fillRect(x0, yRow, cellW, barH);
               } else if (lmState.lens === 'Bands') {
-                const bandH = Math.max(alignedCellH, Math.round(Math.max(3.5, alignedCellH * 1.25) * dpr) / dpr);
-                ctx.fillStyle = getLmColor(inten, lv.side, Math.min(0.92, alpha * 0.88));
-                ctx.fillRect(x0, snapPx(yc - bandH * 0.5), cellW, bandH);
+                const bandH = Math.max(barH, Math.round(rowH));
+                ctx.fillStyle = getLmColor(inten, b.side, Math.min(0.92, alpha * 0.88));
+                ctx.fillRect(x0, yRow, cellW, bandH);
               } else if (lmState.lens === 'Blocks') {
                 const padG = cellW > 4 ? 0.6 : 0;
-                ctx.fillStyle = getLmColor(inten, lv.side, alpha);
-                ctx.fillRect(x0 + padG, y0, Math.max(1 / dpr, cellW - padG * 2), alignedCellH);
+                ctx.fillStyle = getLmColor(inten, b.side, alpha);
+                ctx.fillRect(x0 + padG, yRow, Math.max(1 / dpr, cellW - padG * 2), barH);
               } else {
-                // Default 'Heat' — razor-sharp rectangular horizontal cell (ZERO Gaussian blur!)
-                ctx.fillStyle = getLmColor(inten, lv.side, alpha);
-                ctx.fillRect(x0, y0, cellW, alignedCellH);
+                // Default 'Heat' — razor-sharp fixed-row horizontal ribbon (ZERO blur, ZERO checkerboard!)
+                ctx.fillStyle = getLmColor(inten, b.side, alpha);
+                ctx.fillRect(x0, yRow, cellW, barH);
               }
-            }
+            });
           }
         }
       }
@@ -40492,6 +40516,12 @@ ${JSON.stringify(compactPayload)}`;
             const x = getSeriesX(pt, idx);
             const y = yOf(p);
             if (!started) { ctx.moveTo(x, y); started = true; } else { ctx.lineTo(x, y); }
+          }
+          if (started && curPrice > 0 && _visLen >= validSeries.length) {
+            const endX = hasRealHistory
+              ? xOfTs(Math.max(lastSeriesTs, windowEndTs - COL_STEP_MS * 0.15))
+              : (padL + priceMaxW + xPan);
+            ctx.lineTo(endX, yOf(curPrice));
           }
           ctx.stroke();
           ctx.restore();
