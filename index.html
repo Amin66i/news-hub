@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<!-- index_v117_final.html — myFeed Frontend v117 (Whale Alert Clean White Frosted Glass Capsules Zero Color Wash + Taller Airy Vertical Height + Seamless #scrWatchlistSheet Bottom Safe-Area Skirt Zero Cutoff/Band | All v116/v115/v114 Invariants Intact)
+<!-- index_v118_final.html — myFeed Frontend v118 (Glossary Drawer Badge: ۲۶۵ مطلب + Dynamic Persian Count Sync After glossary.json Load + Removed Redundant Market Heatmap Row & Numbering from Hamburger Drawer Headings | All v117/v116/v115/v114 Invariants Intact)
+     index_v119_final.html — myFeed Frontend v119 (Screener Watchlist True Floating Rounded iOS Modal + Reflow/RAF Open-Close Animation | Watchlist & Market Heat Map Finite 24h % Parser Zero Null-as-Zero Overwrite | Market Heat Map Unreadable Sliver Tile Removal + Live Tile Count | Market Heat Map ETF Filter Pill Before AI | All v118/v117/v116/v115 Invariants Intact)
+     Prev: index_v117_final.html — myFeed Frontend v117 (Whale Alert Clean White Frosted Glass Capsules Zero Color Wash + Taller Airy Vertical Height + Seamless #scrWatchlistSheet Bottom Safe-Area Skirt Zero Cutoff/Band | All v116/v115/v114 Invariants Intact)
      Prev: index_v116_final.html — myFeed Frontend v116 (Fix #v115HeatmapSeg Full-Width 50/50 Flex Split + English Labels: Market Heat Map / Liquidity Heat Map | All v115/v114 Invariants Intact)
      Prev: index_v115_final.html — myFeed Frontend v115 (Merged Heatmap Tab: Exact Existing Market Heatmap [هیت‌مپ بازار] & Exact Existing Liquidity Heatmap [هیت‌مپ نقدینگی] Under One Native 2-Segment Switcher Inside #liqMapTabSection | Zero Redesign | All v114 Invariants Intact)
      Prev: index_v114_final.html — myFeed Frontend v114 (Screener Watchlist #scrWatchlistSheet Full-Height Edge-to-Edge Zero Bottom Cutoff + Opaque #FFFFFF/#141923 Surface + Smooth iOS-Style 260ms/200ms Open/Close Animations w/ 220ms Close Timer & Reduced-Motion Support + Comfortable Subtitle Padding | All v113 Invariants Intact)
@@ -578,105 +580,90 @@
       height: clamp(360px, 58dvh, 620px);
     }
 
-    /* v114/v117: Seamless full-height edge-to-edge Screener Watchlist sheet (zero bottom band/seam on iOS safe-area + smooth 260ms/200ms animation) */
+    /* v119: True floating rounded iOS modal window for Screener Watchlist (zero bottom cutoff/skirt + reliable 280ms/210ms open-close animation) */
     #scrWatchlistBackdrop {
       position: fixed !important;
-      top: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
-      bottom: calc(-1 * max(40px, env(safe-area-inset-bottom, 0px))) !important;
+      inset: 0 !important;
       z-index: 9992 !important;
-      background: rgba(15, 23, 42, 0.36);
+      background: rgba(0, 0, 0, 0.55) !important;
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
       will-change: opacity;
-      transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 220ms !important;
+      transition: opacity 210ms ease, visibility 0s linear 230ms !important;
     }
     html[data-theme="light"] #scrWatchlistBackdrop {
-      background: rgba(15, 23, 42, 0.18);
+      background: rgba(15, 23, 42, 0.28) !important;
     }
     #scrWatchlistBackdrop.open {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s !important;
+      transition: opacity 240ms ease, visibility 0s linear 0s !important;
     }
     #scrWatchlistBackdrop.is-closing {
       opacity: 0;
       visibility: visible;
       pointer-events: none;
-      transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 220ms !important;
+      transition: opacity 210ms ease, visibility 0s linear 230ms !important;
     }
     #scrWatchlistBackdrop.hidden {
       display: none !important;
     }
     #scrWatchlistSheet {
       position: fixed !important;
-      top: max(10px, env(safe-area-inset-top, 0px)) !important;
-      bottom: calc(-1 * env(safe-area-inset-bottom, 0px)) !important;
-      left: 0 !important;
-      right: 0 !important;
-      width: 100% !important;
-      max-width: 560px !important;
-      margin: 0 auto !important;
-      height: auto !important;
-      min-height: calc(100dvh - max(10px, env(safe-area-inset-top, 0px)) + env(safe-area-inset-bottom, 0px)) !important;
-      max-height: none !important;
-      border-radius: 26px 26px 0 0 !important;
-      padding: 12px 16px calc(20px + env(safe-area-inset-bottom, 0px) * 2) !important;
       z-index: 9995 !important;
-      transform: translate3d(0, -18px, 0) scale(0.985) !important;
+      top: max(18px, calc(env(safe-area-inset-top, 0px) + 10px)) !important;
+      bottom: max(18px, calc(env(safe-area-inset-bottom, 0px) + 10px)) !important;
+      left: 12px !important;
+      right: 12px !important;
+      margin: 0 auto !important;
+      max-width: 520px !important;
+      width: auto !important;
+      height: auto !important;
+      max-height: none !important;
+      min-height: 0 !important;
+      border-radius: 28px !important;
+      padding: 14px 16px 12px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden !important;
+      transform: translate3d(0, 32px, 0) scale(0.96) !important;
       opacity: 0 !important;
       visibility: hidden !important;
       pointer-events: none !important;
       will-change: transform, opacity;
       background: #141923 !important;
-      border: none !important;
-      border-bottom: none !important;
-      box-shadow: none !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06) !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
       mask-image: none !important;
       -webkit-mask-image: none !important;
-      overflow: visible !important;
-      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 220ms !important;
-    }
-    #scrWatchlistSheet::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 99%;
-      height: 160px;
-      background: #141923;
-      pointer-events: none;
-      z-index: -1;
+      transition: transform 210ms cubic-bezier(0.32, 0, 0.67, 0), opacity 210ms cubic-bezier(0.32, 0, 0.67, 0), visibility 0s linear 230ms !important;
     }
     html[data-theme="light"] #scrWatchlistSheet {
       background: #FFFFFF !important;
       border: none !important;
-      border-bottom: none !important;
-      box-shadow: none !important;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.05) !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
-    }
-    html[data-theme="light"] #scrWatchlistSheet::after {
-      background: #FFFFFF;
     }
     #scrWatchlistSheet.open {
       transform: translate3d(0, 0, 0) scale(1) !important;
       opacity: 1 !important;
       visibility: visible !important;
       pointer-events: auto !important;
-      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s !important;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s !important;
     }
     #scrWatchlistSheet.is-closing {
-      transform: translate3d(0, -18px, 0) scale(0.985) !important;
+      transform: translate3d(0, 32px, 0) scale(0.96) !important;
       opacity: 0 !important;
       visibility: visible !important;
       pointer-events: none !important;
-      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 220ms !important;
+      transition: transform 210ms cubic-bezier(0.32, 0, 0.67, 0), opacity 210ms cubic-bezier(0.32, 0, 0.67, 0), visibility 0s linear 230ms !important;
     }
     #scrWatchlistSheet.hidden {
       display: none !important;
@@ -695,11 +682,15 @@
       line-height: 1.45 !important;
     }
     #scrWatchlistBody {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
       border-bottom: none !important;
       box-shadow: none !important;
       mask-image: none !important;
       -webkit-mask-image: none !important;
-      padding-bottom: max(18px, env(safe-area-inset-bottom, 0px));
+      padding-bottom: 12px !important;
     }
     @media (prefers-reduced-motion: reduce) {
       #scrWatchlistBackdrop,
@@ -14707,7 +14698,7 @@
     </div>
   </div>
 
-  <!-- v90/v114: Dedicated Screener Watchlist Sheet (Full-Height Edge-to-Edge + Smooth iOS Open/Close) -->
+  <!-- v90/v119: Dedicated Screener Watchlist Sheet (Floating Rounded iOS Modal + Reflow/RAF Open/Close Animation) -->
   <div id="scrWatchlistBackdrop" class="wl-chart-backdrop hidden" aria-hidden="true"></div>
   <div id="scrWatchlistSheet" class="wl-chart-sheet mf-v90-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="scrWatchlistTitle">
     <div class="scr-wl-header pt-1 shrink-0">
@@ -16205,8 +16196,18 @@ function normalizePersianGlossaryTerms(rawText) {
             isCustom: Boolean(meta.isCustom),
             fallbackBg: meta.fallbackBg,
             image: live && live.image ? sanitizeImageUrl(live.image) : '',
-            price: live && Number.isFinite(Number(live.current_price)) ? Number(live.current_price) : meta.fallbackPrice,
-            change24h: live && Number.isFinite(Number(live.price_change_percentage_24h)) ? Number(live.price_change_percentage_24h) : meta.fallbackChange,
+            price: (live && live.current_price !== null && live.current_price !== '' && typeof live.current_price !== 'boolean' && Number.isFinite(Number(live.current_price)) && Number(live.current_price) > 0) ? Number(live.current_price) : meta.fallbackPrice,
+            change24h: (() => {
+              if (!live) return meta.fallbackChange;
+              const cand = [live.price_change_percentage_24h, live.change24hPct, live.change24h, live.percent_change_24h, live.priceChangePercent, live.priceChange24h, live.change_24h];
+              for (let i = 0; i < cand.length; i++) {
+                const v = cand[i];
+                if (v === null || v === undefined || v === '' || typeof v === 'boolean') continue;
+                const n = Number(v);
+                if (Number.isFinite(n)) return n;
+              }
+              return meta.fallbackChange;
+            })(),
             spark: live && live.sparkline_in_7d && Array.isArray(live.sparkline_in_7d.price) && live.sparkline_in_7d.price.length >= 2
               ? live.sparkline_in_7d.price
               : meta.fallbackSpark
@@ -18907,9 +18908,11 @@ function normalizePersianGlossaryTerms(rawText) {
           bodyHtml = `
             <div class="watchlist-grid${watchlistEditMode ? ' is-edit-mode' : ''}" dir="ltr" lang="en">
               ${coins.map(c => {
-                const isPos = c.change24h >= 0;
-                const pctText = `${isPos ? '+' : ''}${c.change24h.toFixed(1)}%`;
-                const pctCls = isPos ? 'wl-pos' : 'wl-neg';
+                const chVal = (c.change24h !== null && c.change24h !== undefined && c.change24h !== '' && typeof c.change24h !== 'boolean' && Number.isFinite(Number(c.change24h))) ? Number(c.change24h) : 0;
+                const isFlat = Math.abs(chVal) < 0.05;
+                const isPos = chVal >= 0;
+                const pctText = isFlat ? '0.0%' : `${isPos ? '+' : ''}${chVal.toFixed(1)}%`;
+                const pctCls = isFlat ? 'text-slate-400' : (isPos ? 'wl-pos' : 'wl-neg');
                 const fallbackLetter = c.symbol === 'LIT' ? 'L' : c.symbol.slice(0, 2);
                 const capSym = (c.symbol === 'GRAM' ? 'ton' : c.symbol).toLowerCase();
                 const capFallback = `https://assets.coincap.io/assets/icons/${capSym}@2x.png`;
@@ -19704,7 +19707,7 @@ function normalizePersianGlossaryTerms(rawText) {
                 image: c.image || '',
                 priceSource: rejectDexMajor ? '' : cachedSrc,
                 current_price: rejectDexMajor ? NaN : c.current_price,
-                price_change_percentage_24h: rejectDexMajor ? 0 : c.price_change_percentage_24h,
+                price_change_percentage_24h: rejectDexMajor ? null : ((c.price_change_percentage_24h !== null && c.price_change_percentage_24h !== undefined && c.price_change_percentage_24h !== '' && typeof c.price_change_percentage_24h !== 'boolean' && Number.isFinite(Number(c.price_change_percentage_24h))) ? Number(c.price_change_percentage_24h) : null),
                 sparkline_in_7d: {
                   price: (c.sparkline_in_7d && Array.isArray(c.sparkline_in_7d.price))
                     ? c.sparkline_in_7d.price.slice(-48)
@@ -19715,7 +19718,7 @@ function normalizePersianGlossaryTerms(rawText) {
           }
           const ensureEntry = (id) => {
             if (!byId.has(id)) {
-              byId.set(id, { id, image: '', current_price: NaN, price_change_percentage_24h: 0, sparkline_in_7d: { price: [] } });
+              byId.set(id, { id, image: '', current_price: NaN, price_change_percentage_24h: null, sparkline_in_7d: { price: [] } });
             }
             return byId.get(id);
           };
@@ -19752,20 +19755,34 @@ function normalizePersianGlossaryTerms(rawText) {
                       entry.sparkline_in_7d = { price: row.sparkline_in_7d.price.slice(-48) };
                     }
                     if (rowSrc === 'dexscreener' && isMajorWlCoin(row.id, row.symbol)) return;
-                    const px = Number(row.current_price);
+                    const pxRaw = row.current_price ?? row.priceUsd ?? row.price ?? row.lastPrice;
+                    const px = (pxRaw === null || pxRaw === undefined || pxRaw === '' || typeof pxRaw === 'boolean') ? NaN : Number(pxRaw);
                     if (Number.isFinite(px) && px > 0) {
                       entry.current_price = px;
                       if (rowSrc) entry.priceSource = rowSrc;
-                      if (Number.isFinite(Number(row.price_change_percentage_24h))) {
-                        entry.price_change_percentage_24h = Number(row.price_change_percentage_24h);
+                      const pctCandidates = [row.price_change_percentage_24h, row.change24hPct, row.change24h, row.percent_change_24h, row.priceChangePercent, row.priceChange24h, row.change_24h];
+                      for (let k = 0; k < pctCandidates.length; k++) {
+                        const pv = pctCandidates[k];
+                        if (pv === null || pv === undefined || pv === '' || typeof pv === 'boolean') continue;
+                        const pn = Number(pv);
+                        if (Number.isFinite(pn)) {
+                          entry.price_change_percentage_24h = pn;
+                          break;
+                        }
                       }
                       workerFilledCount++;
                     }
                   });
                   if (workerFilledCount > 0) {
+                    const nonZeroPctCount = wJson.coins.filter(r => {
+                      const cand = [r?.price_change_percentage_24h, r?.change24hPct, r?.change24h, r?.percent_change_24h, r?.priceChangePercent, r?.priceChange24h, r?.change_24h];
+                      return cand.some(v => v !== null && v !== undefined && v !== '' && typeof v !== 'boolean' && Number.isFinite(Number(v)) && Math.abs(Number(v)) >= 0.01);
+                    }).length;
                     saveAndPaint();
-                    if (notify) showToast('قیمت‌های واچ‌لیست بروزرسانی شد', 'success');
-                    return true;
+                    if (nonZeroPctCount >= Math.max(1, Math.floor(workerFilledCount * 0.25))) {
+                      if (notify) showToast('قیمت‌های واچ‌لیست بروزرسانی شد', 'success');
+                      return true;
+                    }
                   }
                 }
               }
@@ -19791,8 +19808,9 @@ function normalizePersianGlossaryTerms(rawText) {
                     if (tick && Number.isFinite(Number(tick.lastPrice)) && Number(tick.lastPrice) > 0) {
                       const entry = ensureEntry(meta.id);
                       entry.current_price = Number(tick.lastPrice);
-                      if (Number.isFinite(Number(tick.priceChangePercent))) {
-                        entry.price_change_percentage_24h = Number(tick.priceChangePercent);
+                      const bPctRaw = tick.priceChangePercent;
+                      if (bPctRaw !== null && bPctRaw !== undefined && bPctRaw !== '' && typeof bPctRaw !== 'boolean' && Number.isFinite(Number(bPctRaw))) {
+                        entry.price_change_percentage_24h = Number(bPctRaw);
                       }
                       binFilledIds.add(meta.id);
                       binOk = true;
@@ -19818,8 +19836,9 @@ function normalizePersianGlossaryTerms(rawText) {
                 }
                 if (!binFilledIds.has(row.id) && Number.isFinite(Number(row.current_price)) && Number(row.current_price) > 0) {
                   entry.current_price = Number(row.current_price);
-                  if (Number.isFinite(Number(row.price_change_percentage_24h))) {
-                    entry.price_change_percentage_24h = Number(row.price_change_percentage_24h);
+                  const cgPctRaw = row.price_change_percentage_24h ?? row.price_change_percentage_24h_in_currency;
+                  if (cgPctRaw !== null && cgPctRaw !== undefined && cgPctRaw !== '' && typeof cgPctRaw !== 'boolean' && Number.isFinite(Number(cgPctRaw))) {
+                    entry.price_change_percentage_24h = Number(cgPctRaw);
                   }
                 }
               });
@@ -31808,7 +31827,7 @@ ${JSON.stringify(compactPayload)}`;
     <div class="mf-drawer-scroll">
       <!-- Group 1: Reference & Learning -->
       <div class="mf-drawer-group-wrap">
-        <div class="mf-drawer-group-title">۱. سایر اخبار و دانشنامه</div>
+        <div class="mf-drawer-group-title">سایر اخبار و دانشنامه</div>
         <div class="mf-drawer-group-card">
           <button type="button" data-v86-action="tab-ai" class="desktop-drawer-item">
             <span class="flex items-center gap-2.5 min-w-0">
@@ -31832,20 +31851,7 @@ ${JSON.stringify(compactPayload)}`;
               </span>
             </span>
             <span class="flex items-center gap-1.5 shrink-0">
-              <span class="mf-v86-drawer-tag">۱۰۰ مدخل</span>
-              <svg class="mf-drawer-chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-            </span>
-          </button>
-          <button type="button" data-v86-action="treemap" class="desktop-drawer-item">
-            <span class="flex items-center gap-2.5 min-w-0">
-              <span class="mf-drawer-ico-circle"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h6a1 1 0 011 1v7a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 16a1 1 0 011-1h6a1 1 0 011 1v3a1 1 0 01-1 1H5a1 1 0 01-1-1v-3zm10-4a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1v-7z"/></svg></span>
-              <span class="min-w-0">
-                <span class="block mf-drawer-row-title truncate">هیت‌مپ کل بازار</span>
-                <span class="block mf-drawer-row-sub truncate">نمای درختی تغییرات ۲۴ ساعته</span>
-              </span>
-            </span>
-            <span class="flex items-center gap-1.5 shrink-0">
-              <span class="mf-drawer-count-pill is-live">زنده</span>
+              <span id="v118GlossaryDrawerTag" class="mf-v86-drawer-tag">۲۶۵ مطلب</span>
               <svg class="mf-drawer-chev" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
             </span>
           </button>
@@ -31855,7 +31861,7 @@ ${JSON.stringify(compactPayload)}`;
 
       <!-- Group 2: Trading Tools -->
       <div class="mf-drawer-group-wrap">
-        <div class="mf-drawer-group-title">۲. ابزارهای ترید</div>
+        <div class="mf-drawer-group-title">ابزارهای ترید</div>
         <div class="mf-drawer-group-card">
           <button type="button" data-v86-action="tool-rr" class="desktop-drawer-item">
             <span class="flex items-center gap-2.5 min-w-0">
@@ -31901,7 +31907,7 @@ ${JSON.stringify(compactPayload)}`;
 
       <!-- Group 3: Content & Alerts -->
       <div class="mf-drawer-group-wrap">
-        <div class="mf-drawer-group-title">۳. محتوا و هشدارها</div>
+        <div class="mf-drawer-group-title">محتوا و هشدارها</div>
         <div class="mf-drawer-group-card">
           <button type="button" data-v86-action="saved" class="desktop-drawer-item">
             <span class="flex items-center gap-2.5 min-w-0">
@@ -31935,7 +31941,7 @@ ${JSON.stringify(compactPayload)}`;
 
       <!-- Group 4: Settings & System (NO theme toggle — already in header!) -->
       <div class="mf-drawer-group-wrap">
-        <div class="mf-drawer-group-title">۴. تنظیمات و سیستم</div>
+        <div class="mf-drawer-group-title">تنظیمات و سیستم</div>
         <div class="mf-drawer-group-card">
           <button type="button" data-v86-action="clear-cache" class="desktop-drawer-item">
             <span class="flex items-center gap-2.5 min-w-0">
@@ -38552,6 +38558,11 @@ ${JSON.stringify(compactPayload)}`;
           svgKey: it.svgKey || it.diagram || ''
         }));
         glState.loaded = true;
+        const _glDrawerTag = document.getElementById('v118GlossaryDrawerTag');
+        if (_glDrawerTag && glState.items.length > 0) {
+          const _toFaDigits = (n) => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+          _glDrawerTag.textContent = `${_toFaDigits(glState.items.length)} مطلب`;
+        }
       } catch (err) {
         glState.error = 'فایل ./glossary.json هنوز آپلود نشده یا در دسترس نیست.';
       } finally {
@@ -38705,6 +38716,7 @@ ${JSON.stringify(compactPayload)}`;
     };
     const tmGroups = [
       { k: 'all', label: 'همه' },
+      { k: 'etf', label: 'ETF' },
       { k: 'ai', label: 'AI' },
       { k: 'defi', label: 'DEX/DeFi' },
       { k: 'rwa', label: 'RWA' },
@@ -38712,6 +38724,8 @@ ${JSON.stringify(compactPayload)}`;
       { k: 'meme', label: 'Meme' },
       { k: 'stable', label: 'Stable' }
     ];
+    // Verified live US-listed spot crypto ETFs (as of late Dec 2026: BTC, ETH, SOL, XRP, LTC, HBAR, LINK, DOGE, ZEC, HYPE, AVAX, SUI, DOT, BNB)
+    const TM_ETF_SET = new Set(['BTC','ETH','SOL','XRP','LTC','HBAR','LINK','DOGE','ZEC','HYPE','AVAX','SUI','DOT','BNB']);
     let tmActiveGroup = 'all';
 
     function classifyTmGroup(sym) {
@@ -38774,6 +38788,17 @@ ${JSON.stringify(compactPayload)}`;
 
     let tmApiCache = { ts: 0, items: [] };
 
+    function tmParseFiniteNum(obj, keys) {
+      if (!obj || typeof obj !== 'object') return null;
+      for (let i = 0; i < keys.length; i++) {
+        const v = obj[keys[i]];
+        if (v === null || v === undefined || v === '' || typeof v === 'boolean') continue;
+        const n = Number(v);
+        if (Number.isFinite(n)) return n;
+      }
+      return null;
+    }
+
     async function fetchTop100Heatmap() {
       if (tmApiCache.items.length >= 20 && (Date.now() - tmApiCache.ts) < 5 * 60 * 1000) {
         return tmApiCache.items;
@@ -38783,16 +38808,35 @@ ${JSON.stringify(compactPayload)}`;
         if (res.ok) {
           const json = await res.json();
           if (json && json.ok && Array.isArray(json.items) && json.items.length >= 20) {
+            const liveBridgeMap = new Map();
+            try {
+              const bridgeRows = (window.__mfV86Bridge && window.__mfV86Bridge.getMarketData) ? window.__mfV86Bridge.getMarketData() : [];
+              bridgeRows.forEach(br => {
+                if (br && br.symbol) liveBridgeMap.set(String(br.symbol).toUpperCase(), br);
+              });
+            } catch (_) {}
             tmApiCache = {
               ts: Date.now(),
-              items: json.items.map(it => ({
-                id: it.id || String(it.symbol || '').toLowerCase(),
-                symbol: String(it.symbol || '').toUpperCase(),
-                name: it.name || it.symbol || '',
-                price: Number(it.priceUsd) || 0,
-                change24h: Number.isFinite(Number(it.change24hPct)) ? Number(it.change24hPct) : 0,
-                marketCap: Number(it.mcapUsd) || 0
-              }))
+              items: json.items.map(it => {
+                const sym = String(it.symbol || '').toUpperCase();
+                const br = liveBridgeMap.get(sym);
+                const parsedPct = tmParseFiniteNum(it, [
+                  'change24hPct', 'price_change_percentage_24h', 'change24h',
+                  'percent_change_24h', 'priceChangePercent', 'priceChange24h',
+                  'change_24h', 'pct24h', 'price_change_24h_pct', 'delta24h', 'change24hPercent'
+                ]);
+                const fallbackPct = br ? tmParseFiniteNum(br, ['change24h', 'price_change_percentage_24h', 'change24hPct']) : null;
+                const parsedPrice = tmParseFiniteNum(it, ['priceUsd', 'current_price', 'price', 'lastPrice']);
+                const parsedMcap = tmParseFiniteNum(it, ['mcapUsd', 'market_cap', 'marketCap', 'mcap']);
+                return {
+                  id: it.id || sym.toLowerCase(),
+                  symbol: sym,
+                  name: it.name || sym || '',
+                  price: (parsedPrice !== null && parsedPrice > 0) ? parsedPrice : ((br && Number.isFinite(br.price)) ? br.price : 0),
+                  change24h: parsedPct !== null ? parsedPct : (fallbackPct !== null ? fallbackPct : 0),
+                  marketCap: (parsedMcap !== null && parsedMcap > 0) ? parsedMcap : 0
+                };
+              })
             };
             return tmApiCache.items;
           }
@@ -38835,27 +38879,25 @@ ${JSON.stringify(compactPayload)}`;
         : ((window.__mfV86Bridge && window.__mfV86Bridge.getMarketData) ? window.__mfV86Bridge.getMarketData() : []);
       const prepared = raw.map(c => {
         const mc = c.marketCap > 0 ? c.marketCap : ((FALLBACK_MCAP_B[c.symbol] || 0.4) * 1e9);
+        const rawCh = tmParseFiniteNum(c, ['change24h', 'change24hPct', 'price_change_percentage_24h', 'percent_change_24h']);
         return {
           id: c.id,
-          symbol: c.symbol,
+          symbol: String(c.symbol || '').toUpperCase(),
           name: c.name,
           price: c.price,
-          change24h: Number.isFinite(c.change24h) ? c.change24h : 0,
+          change24h: rawCh !== null ? rawCh : 0,
           marketCap: mc,
           weight: Math.pow(mc, 0.35), // balanced root scaling (0.35) so lower-rank labels stay crisp and legible
           group: classifyTmGroup(c.symbol)
         };
-      }).filter(c => tmActiveGroup === 'all' || c.group === tmActiveGroup);
+      }).filter(c => {
+        if (tmActiveGroup === 'all') return true;
+        if (tmActiveGroup === 'etf') return TM_ETF_SET.has(c.symbol);
+        return c.group === tmActiveGroup;
+      });
 
-      if (statEl) {
-        const up = prepared.filter(x => x.change24h >= 0.05).length;
-        const down = prepared.filter(x => x.change24h <= -0.05).length;
-        const flat = prepared.length - up - down;
-        statEl.textContent = flat > 0
-          ? `${prepared.length} ارز · ${up} مثبت / ${down} منفی / ${flat} خنثی`
-          : `${prepared.length} ارز · ${up} مثبت / ${down} منفی`;
-      }
       if (!prepared.length) {
+        if (statEl) statEl.textContent = '0 ارز';
         stage.innerHTML = `<div class="h-full flex items-center justify-center text-xs font-bold opacity-65">در این گروه داده‌ای یافت نشد.</div>`;
         return;
       }
@@ -38863,7 +38905,32 @@ ${JSON.stringify(compactPayload)}`;
       const rect = stage.getBoundingClientRect();
       const W = Math.max(260, rect.width || 700);
       const H = Math.max(300, rect.height || 420);
-      const tiles = squarifyLayout(prepared, 0, 0, W, H);
+      // Omit unreadable tiny/sliver tiles and reflow cleanly so remaining tiles fill the stage
+      const isReadableTile = (t) => {
+        const isTall = t.w >= 20 && t.w < 44 && t.h >= 48;
+        const isWide = t.w >= 30 && t.h >= 22;
+        return (isTall || isWide) && (t.w * t.h >= 660);
+      };
+      let layoutPool = prepared.slice();
+      let tiles = [];
+      for (let pass = 0; pass < 6; pass++) {
+        tiles = squarifyLayout(layoutPool, 0, 0, W, H);
+        const badIds = new Set(tiles.filter(t => !isReadableTile(t)).map(t => t.item.id));
+        if (!badIds.size || badIds.size >= layoutPool.length) break;
+        const nextPool = layoutPool.filter(it => !badIds.has(it.id));
+        if (nextPool.length === layoutPool.length || nextPool.length === 0) break;
+        layoutPool = nextPool;
+      }
+
+      if (statEl) {
+        const renderedItems = tiles.map(t => t.item);
+        const up = renderedItems.filter(x => x.change24h >= 0.05).length;
+        const down = renderedItems.filter(x => x.change24h <= -0.05).length;
+        const flat = renderedItems.length - up - down;
+        statEl.textContent = flat > 0
+          ? `${renderedItems.length} ارز · ${up} مثبت / ${down} منفی / ${flat} خنثی`
+          : `${renderedItems.length} ارز · ${up} مثبت / ${down} منفی`;
+      }
 
       stage.innerHTML = tiles.map(t => {
         const c = t.item;
@@ -41945,6 +42012,7 @@ ${JSON.stringify(compactPayload)}`;
       }
 
       const _scrSheetCloseTimers = Object.create(null);
+      const _scrSheetOpenRafs = Object.create(null);
 
       function openSheet(sheetId, bdId) {
         const sh = document.getElementById(sheetId);
@@ -41953,18 +42021,25 @@ ${JSON.stringify(compactPayload)}`;
           clearTimeout(_scrSheetCloseTimers[sheetId]);
           delete _scrSheetCloseTimers[sheetId];
         }
+        if (_scrSheetOpenRafs[sheetId]) {
+          cancelAnimationFrame(_scrSheetOpenRafs[sheetId]);
+          delete _scrSheetOpenRafs[sheetId];
+        }
         if (sheetId === 'scrWatchlistSheet') {
           if (sh) {
             sh.classList.remove('hidden', 'is-closing');
             void sh.offsetWidth;
-            sh.classList.add('open');
           }
           if (bd) {
             bd.classList.remove('hidden', 'is-closing');
             void bd.offsetWidth;
-            bd.classList.add('open');
           }
           syncBodyLock();
+          _scrSheetOpenRafs[sheetId] = requestAnimationFrame(() => {
+            delete _scrSheetOpenRafs[sheetId];
+            if (sh && !sh.classList.contains('hidden')) sh.classList.add('open');
+            if (bd && !bd.classList.contains('hidden')) bd.classList.add('open');
+          });
           return;
         }
         if (sh) sh.classList.add('open');
@@ -41975,6 +42050,10 @@ ${JSON.stringify(compactPayload)}`;
       function closeSheet(sheetId, bdId) {
         const sh = document.getElementById(sheetId);
         const bd = document.getElementById(bdId);
+        if (_scrSheetOpenRafs[sheetId]) {
+          cancelAnimationFrame(_scrSheetOpenRafs[sheetId]);
+          delete _scrSheetOpenRafs[sheetId];
+        }
         if (_scrSheetCloseTimers[sheetId]) {
           clearTimeout(_scrSheetCloseTimers[sheetId]);
           delete _scrSheetCloseTimers[sheetId];
@@ -41999,7 +42078,7 @@ ${JSON.stringify(compactPayload)}`;
               bd.classList.remove('is-closing');
               bd.classList.add('hidden');
             }
-          }, 220);
+          }, 230);
           return;
         }
         if (sh) sh.classList.remove('open');
