@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- myFeed v131 -->
+<!-- myFeed v132 -->
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
   <style id="v129InstantBg">
@@ -14208,15 +14208,13 @@
         var(--mf-bg-base);
       opacity: 1;
       transform: scale(1) translateZ(0);
-      filter: blur(0px);
-      -webkit-filter: blur(0px);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       transition:
-        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-        -webkit-filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       overflow: hidden;
-      will-change: opacity, transform, filter;
+      will-change: opacity, transform;
       font-family: "Plus Jakarta Sans", "Vazirmatn", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     }
 
@@ -14260,9 +14258,7 @@
 
     #mfSplashOverlay.is-dismissing {
       opacity: 0;
-      transform: scale(1.04) translateZ(0);
-      filter: blur(10px);
-      -webkit-filter: blur(10px);
+      transform: scale(1.03) translateZ(0);
       pointer-events: none;
     }
     #mfSplashOverlay.is-hidden {
@@ -14277,8 +14273,9 @@
       pointer-events: none;
       overflow: hidden;
       z-index: 1;
-      filter: blur(42px);
-      -webkit-filter: blur(42px);
+      transform: translateZ(0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
     }
     #mfSplashOverlay .mf-mp-orb {
       position: absolute;
@@ -14331,19 +14328,15 @@
       100% { transform: translate3d(34px, 12px, 0) scale(0.96); opacity: 0.78; }
     }
 
-    /* Multi-Layer 3D Liquid Glass Stage (v129 smooth entrance animation) */
+    /* Multi-Layer 3D Liquid Glass Stage (v132 60fps iOS GPU-only entrance) */
     @keyframes mfStageEnterV129 {
       0% {
         opacity: 0;
-        transform: scale(0.94) translate3d(0, 10px, 0);
-        filter: blur(6px);
-        -webkit-filter: blur(6px);
+        transform: scale(0.95) translate3d(0, 12px, 0);
       }
       100% {
         opacity: 1;
         transform: scale(1) translate3d(0, 0, 0);
-        filter: blur(0px);
-        -webkit-filter: blur(0px);
       }
     }
     #mfSplashOverlay .mf-glass-stage {
@@ -14356,7 +14349,13 @@
       height: 204px;
       perspective: 900px;
       transform-style: preserve-3d;
-      will-change: transform, opacity, filter;
+      opacity: 0;
+      transform: scale(0.95) translate3d(0, 12px, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: transform, opacity;
+    }
+    #mfSplashOverlay .mf-glass-stage.is-entered {
       animation: mfStageEnterV129 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     #mfSplashOverlay .mf-ripple {
@@ -14388,10 +14387,12 @@
         radial-gradient(ellipse at 20% 34%, var(--mf-mp-teal), transparent 60%),
         radial-gradient(ellipse at 52% 80%, var(--mf-mp-cyan), transparent 62%),
         radial-gradient(ellipse at 82% 28%, var(--mf-mp-amber), transparent 60%);
-      filter: blur(34px);
-      -webkit-filter: blur(34px);
-      opacity: 0.78;
+      opacity: 0.68;
       pointer-events: none;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: transform, opacity;
+      transform: translateZ(0);
       animation: mfHaloPulse 3.6s ease-in-out infinite;
     }
     @keyframes mfHaloPulse {
@@ -14403,14 +14404,16 @@
       position: absolute;
       inset: 22px 16px;
       border-radius: 34px;
-      background: var(--mf-slab1-bg);
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.06) 52%, rgba(165, 200, 240, 0.12) 100%),
+        var(--mf-slab1-bg);
       border: 1px solid var(--mf-slab1-border);
-      backdrop-filter: blur(12px) saturate(145%);
-      -webkit-backdrop-filter: blur(12px) saturate(145%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 14px 36px rgba(15, 23, 42, 0.06);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.52), inset 0 -1px 0 rgba(15, 23, 42, 0.04), 0 14px 36px rgba(15, 23, 42, 0.06);
       transform: translate3d(-26px, 24px, -24px) rotate(-8.2deg) scale(0.95);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: transform, opacity;
       animation: mfSlabBackDrift 4.4s cubic-bezier(0.42, 0, 0.58, 1) infinite alternate;
-      will-change: transform;
       pointer-events: none;
     }
     @keyframes mfSlabBackDrift {
@@ -14422,14 +14425,16 @@
       position: absolute;
       inset: 20px 14px;
       border-radius: 34px;
-      background: var(--mf-slab2-bg);
+      background:
+        linear-gradient(142deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.08) 48%, rgba(245, 214, 186, 0.14) 100%),
+        var(--mf-slab2-bg);
       border: 1px solid var(--mf-slab2-border);
-      backdrop-filter: blur(16px) saturate(160%);
-      -webkit-backdrop-filter: blur(16px) saturate(160%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.46), 0 18px 42px rgba(15, 23, 42, 0.07);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.62), inset 0 -1px 0 rgba(15, 23, 42, 0.045), 0 18px 42px rgba(15, 23, 42, 0.07);
       transform: translate3d(26px, -22px, -12px) rotate(6.6deg) scale(0.96);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: transform, opacity;
       animation: mfSlabSecDrift 4.0s cubic-bezier(0.42, 0, 0.58, 1) infinite alternate;
-      will-change: transform;
       pointer-events: none;
     }
     @keyframes mfSlabSecDrift {
@@ -14443,15 +14448,18 @@
       width: 100%;
       padding: 14px;
       border-radius: 36px;
-      background: var(--mf-mid-bg);
+      background:
+        linear-gradient(155deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.16) 46%, rgba(218, 229, 255, 0.18) 100%),
+        var(--mf-mid-bg);
       border: 1px solid var(--mf-mid-border);
       box-shadow: var(--mf-mid-shadow);
-      backdrop-filter: blur(20px) saturate(195%);
-      -webkit-backdrop-filter: blur(20px) saturate(195%);
       overflow: hidden;
       isolation: isolate;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: transform, opacity;
       animation: mfMidFloat 4.2s cubic-bezier(0.42, 0, 0.58, 1) infinite alternate;
-      will-change: transform;
     }
     @keyframes mfMidFloat {
       0%   { transform: translate3d(0, 7px, 0) scale(0.985); }
@@ -14625,6 +14633,7 @@
       #mfSplashOverlay .mf-live-dot {
         animation: none !important;
         transform: none !important;
+        opacity: 1 !important;
       }
     }
   </style>
@@ -14715,6 +14724,22 @@
         } catch (_) {}
 
         root.classList.add('mf-splash-lock');
+
+        var stageEntered = false;
+        function enterGlassStage() {
+          if (stageEntered) return;
+          stageEntered = true;
+          try {
+            var stageEl = document.querySelector('#mfSplashOverlay .mf-glass-stage');
+            if (stageEl) stageEl.classList.add('is-entered');
+          } catch (_) {}
+        }
+        if (typeof requestAnimationFrame === 'function') {
+          requestAnimationFrame(function () {
+            requestAnimationFrame(enterGlassStage);
+          });
+        }
+        setTimeout(enterGlassStage, 120);
 
         function forceRevealAppShell() {
           try {
@@ -41713,6 +41738,50 @@ ${JSON.stringify(compactPayload)}`;
       // =========================================================================
       // UNIFIED COINGLASS FIXED-ROW MATRIX RENDERER (All 10 Coins Identical)
       // =========================================================================
+      // v132: Shared calibrated CoinGlass scale (p95/p98 + gamma 0.75 + continuous ramp) for Bands & Tooltip 3x3
+      let _v132RefMax = 0;
+      const _v132Lerp = (a, b, t) => Math.round(a + (b - a) * t);
+      const _v132StopsLight = [
+        [0.00, [252, 236, 184]], // #fcecb8 pale butter-cream
+        [0.35, [242, 185, 126]], // #f2b97e warm apricot/peach
+        [0.68, [217, 100, 114]], // #d96472 dusty coral/rose
+        [1.00, [61, 20, 72]]     // #3d1448 deep ink-plum
+      ];
+      const _v132StopsDark = [
+        [0.00, [61, 20, 72]],    // #3d1448 deep ink-plum
+        [0.35, [158, 53, 98]],   // #9e3562 rich berry
+        [0.68, [229, 136, 114]], // #e58872 warm coral
+        [1.00, [252, 236, 184]]  // #fcecb8 pale butter-cream
+      ];
+      const _v132RampRgb = (t, isLt) => {
+        const x = Math.max(0, Math.min(1, Number(t) || 0));
+        const stops = isLt ? _v132StopsLight : _v132StopsDark;
+        for (let si = 0; si < stops.length - 1; si++) {
+          const s0 = stops[si], s1 = stops[si + 1];
+          if (x <= s1[0]) {
+            const lt = (x - s0[0]) / Math.max(1e-6, s1[0] - s0[0]);
+            return [
+              _v132Lerp(s0[1][0], s1[1][0], lt),
+              _v132Lerp(s0[1][1], s1[1][1], lt),
+              _v132Lerp(s0[1][2], s1[1][2], lt)
+            ];
+          }
+        }
+        return stops[stops.length - 1][1];
+      };
+      const _v132RampCss = (t, isLt) => {
+        const rgb = _v132RampRgb(t, isLt);
+        return `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+      };
+      const _v132ScaleNorm = (usd, refMax) => {
+        const raw = Math.max(0, Math.min(1, (Number(usd) || 0) / Math.max(1, refMax)));
+        return Math.pow(raw, 0.75);
+      };
+      const _v132CellTextColor = (rgb) => {
+        const lum = (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
+        return lum >= 0.52 ? '#1f2430' : '#ffffff';
+      };
+
       let globalHistMaxUsd = 1;
       if (hasMatrix) {
         // Compute global unbucketed max USD first (used by tooltip exact raw values too)
@@ -41770,27 +41839,25 @@ ${JSON.stringify(compactPayload)}`;
             colBucketsList[ci] = bMap;
           }
 
+          // v132: Robust p95/p98 percentile refMax from bucketed chart rows (shared verbatim with Tooltip 3x3)
+          const _v132AllUsd = [];
+          for (let ci = 0; ci < colBucketsList.length; ci++) {
+            colBucketsList[ci].forEach(b => { if (b.totalUsd > 0) _v132AllUsd.push(b.totalUsd); });
+          }
+          _v132AllUsd.sort((a, b) => a - b);
+          const _v132Pct = (arr, p) => {
+            if (!arr.length) return 1;
+            const idx = Math.min(arr.length - 1, Math.max(0, Math.floor((arr.length - 1) * p)));
+            return Math.max(1, arr[idx]);
+          };
+          const _v132P95 = _v132AllUsd.length >= 10 ? _v132Pct(_v132AllUsd, 0.95) : globalBucketMaxUsd;
+          const _v132P98 = _v132AllUsd.length >= 10 ? _v132Pct(_v132AllUsd, 0.98) : globalBucketMaxUsd;
+          _v132RefMax = Math.max(1, _v132P95 * 0.5 + _v132P98 * 0.5);
+
           if (lmState.lens === 'Bands') {
-            // v128: Exact CoinGlass flat, razor-sharp horizontal ribbons (fillRect, NO blur, NO gradient feathering, NO 'screen').
+            // v128/v132: Exact CoinGlass flat, razor-sharp horizontal ribbons (fillRect, NO blur, NO gradient feathering, NO 'screen').
             // True horizontal run-merging across real recorded snapshots (bridging short real gaps <= 2.5 steps; ZERO fake history before first snapshot).
-            const _v128Lerp = (a, b, t) => Math.round(a + (b - a) * t);
-            const _v128Rgb = (c0, c1, t) => `rgb(${_v128Lerp(c0[0], c1[0], t)},${_v128Lerp(c0[1], c1[1], t)},${_v128Lerp(c0[2], c1[2], t)})`;
-            const _v128BandsColor = (inten) => {
-              const x = Math.max(0, Math.min(1, inten));
-              if (lightMode) {
-                // v131 CoinGlass Magma on pure crisp white (#FFFFFF):
-                // 0–36% warm butter-cream (#f9e2a4 -> #f2c47c)
-                // 36–64% coral/rose (#e58672 -> #c44d62)
-                // 64–100% deep dark plum (#521b5c -> #2b0c3b)
-                if (x <= 0.36) return _v128Rgb([249, 226, 164], [242, 196, 124], x / 0.36);
-                if (x <= 0.64) return _v128Rgb([229, 134, 114], [196, 77, 98], (x - 0.36) / 0.28);
-                return _v128Rgb([82, 27, 92], [43, 12, 59], (x - 0.64) / 0.36);
-              }
-              // Dark Mode (#0f1219): vivid legible magma stops
-              if (x <= 0.30) return _v128Rgb([92, 42, 108], [164, 66, 106], x / 0.30);
-              if (x <= 0.65) return _v128Rgb([213, 90, 106], [234, 145, 120], (x - 0.30) / 0.35);
-              return _v128Rgb([246, 204, 132], [250, 227, 162], (x - 0.65) / 0.35);
-            };
+            const _v128BandsColor = (inten) => _v132RampCss(inten, lightMode);
 
             // Quiet low-liquidity bins left completely blank (#FFFFFF Light / #0f1219 Dark)
             const bandFloor = Math.max(minCut, 0.18);
@@ -41836,8 +41903,8 @@ ${JSON.stringify(compactPayload)}`;
 
               bMap.forEach((b, r) => {
                 const inten = Number.isFinite(b.intensity) && b.totalUsd <= 0
-                  ? Math.max(0, Math.min(1, b.intensity))
-                  : Math.max(0, Math.min(1, b.totalUsd / globalBucketMaxUsd));
+                  ? Math.pow(Math.max(0, Math.min(1, b.intensity)), 0.75)
+                  : _v132ScaleNorm(b.totalUsd, _v132RefMax);
                 if (inten < bandFloor || inten > maxCut) return;
 
                 seenRows.add(r);
@@ -42264,11 +42331,15 @@ ${JSON.stringify(compactPayload)}`;
                 const match = cPos === 1 ? rp : findExactLevel(cObj, rp.price);
                 const val = match ? match.totalUsd : 0;
                 const mSide = match ? match.side : rp.side;
-                const ciInten = val > 0 ? Math.max(0.04, Math.min(1, val / globalHistMaxUsd)) : 0;
-                const bg = val > 0 ? getLmColor(ciInten, mSide, 0.90) : (lightMode ? '#F8FAFC' : 'rgba(255,255,255,0.04)');
-                const txtCol = val > 0 ? (ciInten > 0.56 ? '#FFFFFF' : '#0F172A') : (lightMode ? '#94A3B8' : '#64748B');
+                const ciRef = _v132RefMax > 0 ? _v132RefMax : globalHistMaxUsd;
+                const ciInten = val > 0 ? _v132ScaleNorm(val, ciRef) : 0;
+                const ciRgb = val > 0 ? _v132RampRgb(ciInten, lightMode) : null;
+                const bg = ciRgb ? `rgb(${ciRgb[0]},${ciRgb[1]},${ciRgb[2]})` : (lightMode ? '#F8FAFC' : 'rgba(255,255,255,0.04)');
+                const txtCol = ciRgb ? _v132CellTextColor(ciRgb) : (lightMode ? '#94A3B8' : '#64748B');
+                const bdrCol = lightMode ? 'rgba(15, 23, 42, 0.08)' : 'rgba(255, 255, 255, 0.12)';
                 const isCenter = (rPos === 1 && cPos === 1);
-                gridHtml += `<div class="v98-tt-cell ${isCenter ? 'is-center' : ''}" style="background:${bg};color:${txtCol};">${val > 0 ? fmtCompactNoSym(val) : '—'}</div>`;
+                const cellBdrStyle = isCenter ? '' : `border:1px solid ${bdrCol};`;
+                gridHtml += `<div class="v98-tt-cell ${isCenter ? 'is-center' : ''}" style="background:${bg};color:${txtCol};${cellBdrStyle}">${val > 0 ? fmtCompactNoSym(val) : '—'}</div>`;
               });
               const pCol = rp.side === 'short' ? posCol : negCol;
               gridHtml += `<div class="v98-tt-price ${rPos === 1 ? 'is-active' : ''}" style="color:${rPos === 1 ? '' : pCol};">${fmtAxisPrice(rp.price)}</div>`;
