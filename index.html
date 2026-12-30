@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- index_v109_final.html — myFeed Frontend v109 (Locked 10-Coin LiqMap Watchlist w/ Unmodified Coin Logos + Removed #v106LmHistoryPill + Unified Single CoinGlass Fixed-Row Chart Style [No Mode B] + 30-Min Cron intervalSec=1800/48 Cols + X-Axis minGapPx=46 Collision Fix)
+<!-- index_v110_final.html — myFeed Frontend v110 (Official TradingView Crisp SVG Logos for All 10 Locked LiqMap Coins [incl. New Polygon XTVCPOLYG & Blue Cardano XTVCADA] | All v109 Invariants Intact)
+     Prev: index_v109_final.html — myFeed Frontend v109 (Locked 10-Coin LiqMap Watchlist w/ Unmodified Coin Logos + Removed #v106LmHistoryPill + Unified Single CoinGlass Fixed-Row Chart Style [No Mode B] + 30-Min Cron intervalSec=1800/48 Cols + X-Axis minGapPx=46 Collision Fix)
      Prev: index_v108_final.html — myFeed Frontend v108 (Mode A Fixed Uniform Price-Row Bucketing Zero Checkerboard + Terminal Spot Line Connection to Dashed Spot Pill + Natural Persian Duration Formatting)
      Prev: index_v107_final.html — myFeed Frontend v107 (Seamless Zero-Gap CoinGlass Horizontal Ribbon Mode A + Solid Opaque #v91LmSymPopover w/ Sticky Search & Higher z-index + Full 207-Symbol Resilient Fetch/Filter)
      Prev: index_v106_final.html — myFeed Frontend v106 (CoinGlass-Grade Real 2D Historical LiqMap Matrix Renderer + Honest Right-Edge Depth Profile Fallback + Complete Cool Neutral Light-Mode Background Fix on All News Tabs)
@@ -38705,7 +38706,18 @@ ${JSON.stringify(compactPayload)}`;
       'BTCUSDT','ETHUSDT','SOLUSDT','BNBUSDT','XRPUSDT',
       'NEARUSDT','POLUSDT','SEIUSDT','ADAUSDT','ALGOUSDT'
     ];
-    const LM_COINCAP_ALIAS = { POL: 'matic' };
+    const LM_TV_LOGO_MAP = {
+      BTC: 'https://s3-symbol-logo.tradingview.com/crypto/XTVCBTC--big.svg',
+      ETH: 'https://s3-symbol-logo.tradingview.com/crypto/XTVCETH--big.svg',
+      SOL: 'https://s3-symbol-logo.tradingview.com/crypto/XTVCSOL--big.svg',
+      BNB: 'https://s3-symbol-logo.tradingview.com/crypto/XTVCBNB--big.svg',
+      XRP: 'https://s3-symbol-logo.tradingview.com/crypto/XTVCXRP--big.svg',
+      NEAR: 'https://s3-symbol-logo.tradingview.com/crypto/XTVCNEAR--big.svg',
+      POL: 'https://s3-symbol-logo.tradingview.com/crypto/XTVCPOLYG--big.svg',
+      SEI: 'https://s3-symbol-logo.tradingview.com/crypto/XTVCSEI--big.svg',
+      ADA: 'https://s3-symbol-logo.tradingview.com/crypto/XTVCADA--big.svg',
+      ALGO: 'https://s3-symbol-logo.tradingview.com/crypto/XTVCALGO--big.svg'
+    };
     const LM_POINTER_MODES = ['Pan', 'Measure'];
     const LM_LENSES = ['Heat', 'Bands', 'Blocks', 'Walls', 'Levels'];
     const LM_PRICE_MODES = ['Line', 'Candles', 'Hidden'];
@@ -38866,14 +38878,8 @@ ${JSON.stringify(compactPayload)}`;
 
     function getLmCoinLogoUrl(sym) {
       const short = fmtLmSymShort(sym);
-      const wlMatch = (typeof getMergedWatchlistCoins === 'function')
-        ? getMergedWatchlistCoins().find(c => String(c.symbol || '').toUpperCase() === short)
-        : null;
-      if (wlMatch && typeof wlMatch.image === 'string' && /^https:\/\//i.test(wlMatch.image)) {
-        return wlMatch.image;
-      }
-      const capKey = LM_COINCAP_ALIAS[short] || short.toLowerCase();
-      return `https://assets.coincap.io/assets/icons/${encodeURIComponent(capKey)}@2x.png`;
+      if (LM_TV_LOGO_MAP[short]) return LM_TV_LOGO_MAP[short];
+      return `https://s3-symbol-logo.tradingview.com/crypto/XTVC${encodeURIComponent(short)}--big.svg`;
     }
 
     function getLmCoinLogoHtml(sym, size) {
