@@ -3793,16 +3793,17 @@
       color: #1E1D1B !important;
       font-weight: 700 !important;
     }
-    /* v135: Finalized Light & Dark myFeed Glass Brand Logo (single CSS source, zero flicker) */
-    #brandBadge.brand-badge-glass {
-      background: transparent !important;
-      border: none !important;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22) !important;
-      padding: 0 !important;
-      overflow: hidden !important;
+    /* v137: Unified Flush Dark Obsidian myFeed Glass Logo (single shared CSS var, Light & Dark) */
+    :root {
+      --mf-brand-logo-dark: url("data:image/png;base64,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");
     }
-    html[data-theme="light"] #brandBadge.brand-badge-glass {
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.10) !important;
+    #brandBadge.brand-badge-glass {
+      background: #0f131b !important;
+      border: 0 !important;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18), 0 1px 2px rgba(15, 23, 42, 0.10) !important;
+      padding: 0 !important;
+      border-radius: 11px !important;
+      overflow: hidden !important;
     }
     #brandBadge.mf-logo-badge::after {
       content: "";
@@ -3812,10 +3813,9 @@
       background-position: center;
       background-repeat: no-repeat;
       background-size: cover;
-      background-image: url("data:image/png;base64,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");
-    }
-    html[data-theme="light"] #brandBadge.mf-logo-badge::after {
-      background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAB/lBMVEXL1dzT2+HY4eXN1txvkpWOk526yc8A///ifYFCoX2WVFurr/C6x84AAP8yeWebLTOanrHjXmLlnKDrvMFAf3FfyqD//388oHk/wo1VVVVVqqqZZpn/f3/tgX//qv///wAAAADy9vjj6+7a5OfM1trV3eLTaGyw189xyKi0x8v////IytBRt5CLybfPh4zPdHiQtrLlZ2jLpqtXw5jZVlnjV1jQlJnF4tyL0bq3h46zp6+Z08J2uKW64di1u75mt5zMtLrO09fUS07odne8x8hiw52zu8Poh4lQqImttrzHx87NnKE3l3S3c3qym6Ozu8fTXWG2k5uzaG/LfYLGvMPolZd/f3/lp6qay8Hm2dzgTE23fIJ5rKOPqKyiwr6xNTtRmoSxR07GPEGqqqzM1Ni2VVt40K67yNDV8+rtys2xO0HptbhoqJat//8zi27EzNTn3uFFl3y7yM+wKzJFiXh/f/+ZRU6yW2O7yM/BzdV///+ZOkO9ydDFOD7BzNPM1dkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACJiqo5AAAAgHRSTlOfzxNv//8lAf///wtxAf//Df//////Av//AwMFAv8DAQD+/v79/f////sB/P///////////////////////wv//xX//xf//v///xX/////Fv///////wL///////////////8ELP//z///////A/8v//+q//8C//+S0gL/Uf9OTe7hwB8AABECSURBVHja7ZuJV9vIssZNSDIzd+bOet++YXXLlixvGGPwzmpszGKM2S44wATCloSE7DPJzL/+qnqRWrJsy7lzzjvvnCmCMcbx9+uvq0stdSs08X8coT8B/h8AfBELELuxXfyHgb+I+McAvgj8If0D/n+l8mz3MwAU5X/7/vHjzaWl1U14WMJvJ1ZZbG6uzsvnq0tL80vzq/PwpPJwc9fn4wIBsLfvno2Ph0JjY2NkaOieoCLGxkKh0PjvZzH5mcEA8K33xkNjWvgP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");
+      transform: scale(1.06);
+      transform-origin: center;
+      background-image: var(--mf-brand-logo-dark);
     }
     /* Soft, smooth typography — eliminate harsh heavy/sharp edges on pills & headings */
     html, body {
@@ -7301,6 +7301,30 @@
       min-width: 0;
       overflow-x: auto;
       scrollbar-width: none;
+      direction: ltr;
+      justify-content: flex-start;
+    }
+    /* v137: Quiet inline 1-word English category badge (Meme / Alt / DeFi / RWA / Stable) */
+    .mf-gem-cat-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 5px;
+      height: 15px;
+      border-radius: 5px;
+      font-size: 8.5px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+      color: rgba(203, 213, 225, 0.78);
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    html[data-theme="light"] .mf-gem-cat-pill {
+      color: #475569;
+      background: rgba(100, 116, 139, 0.08);
+      border: 1px solid rgba(100, 116, 139, 0.18);
     }
     .mf-scr-preset-bar::-webkit-scrollbar { display: none; }
     /* === v87: 7-Day Screener Archive («رصد ۷ روزه») Controls & Cards === */
@@ -14234,8 +14258,8 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       transition:
-        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
       overflow: hidden;
       will-change: opacity, transform;
       font-family: "Plus Jakarta Sans", "Vazirmatn", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
@@ -14568,6 +14592,42 @@
       100% { transform: skewX(-20deg) translate3d(420%, 0, 0); opacity: 0; }
     }
 
+    /* v137: Inline LTR Splash Logo + Wordmark Lockup (GPU-only, zero halo/gap) */
+    #mfSplashOverlay .mf-brand-lockup {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      padding-top: 2px;
+    }
+    #mfSplashOverlay .mf-splash-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background-color: #0f131b;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22), 0 1px 3px rgba(15, 23, 42, 0.12);
+      transform: translateZ(0);
+    }
+    #mfSplashOverlay .mf-splash-logo::after {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      transform: scale(1.06);
+      transform-origin: center;
+      background-image: var(--mf-brand-logo-dark);
+    }
+
     /* Crisp Frame-0 Per-Letter Swell Wave (NO dimmed initial state!) */
     #mfSplashOverlay .mf-brand-word {
       position: relative;
@@ -14702,20 +14762,23 @@
       <div class="mf-layer-secondary" aria-hidden="true"></div>
       <div class="mf-layer-mid">
         <div class="mf-layer-front">
-          <div id="mfSplashBrandWord" class="mf-brand-word" lang="en" role="img" aria-label="myFeed.agency">
-            <span class="mf-char" style="--i:0" aria-hidden="true">m</span>
-            <span class="mf-char" style="--i:1" aria-hidden="true">y</span>
-            <span class="mf-char" style="--i:2" aria-hidden="true">F</span>
-            <span class="mf-char" style="--i:3" aria-hidden="true">e</span>
-            <span class="mf-char" style="--i:4" aria-hidden="true">e</span>
-            <span class="mf-char" style="--i:5" aria-hidden="true">d</span>
-            <span class="mf-char is-dot" style="--i:6" aria-hidden="true">.</span>
-            <span class="mf-char" style="--i:7" aria-hidden="true">a</span>
-            <span class="mf-char" style="--i:8" aria-hidden="true">g</span>
-            <span class="mf-char" style="--i:9" aria-hidden="true">e</span>
-            <span class="mf-char" style="--i:10" aria-hidden="true">n</span>
-            <span class="mf-char" style="--i:11" aria-hidden="true">c</span>
-            <span class="mf-char" style="--i:12" aria-hidden="true">y</span>
+          <div class="mf-brand-lockup" dir="ltr">
+            <span class="mf-splash-logo" aria-hidden="true"></span>
+            <div id="mfSplashBrandWord" class="mf-brand-word" lang="en" role="img" aria-label="myFeed.agency">
+              <span class="mf-char" style="--i:0" aria-hidden="true">m</span>
+              <span class="mf-char" style="--i:1" aria-hidden="true">y</span>
+              <span class="mf-char" style="--i:2" aria-hidden="true">F</span>
+              <span class="mf-char" style="--i:3" aria-hidden="true">e</span>
+              <span class="mf-char" style="--i:4" aria-hidden="true">e</span>
+              <span class="mf-char" style="--i:5" aria-hidden="true">d</span>
+              <span class="mf-char is-dot" style="--i:6" aria-hidden="true">.</span>
+              <span class="mf-char" style="--i:7" aria-hidden="true">a</span>
+              <span class="mf-char" style="--i:8" aria-hidden="true">g</span>
+              <span class="mf-char" style="--i:9" aria-hidden="true">e</span>
+              <span class="mf-char" style="--i:10" aria-hidden="true">n</span>
+              <span class="mf-char" style="--i:11" aria-hidden="true">c</span>
+              <span class="mf-char" style="--i:12" aria-hidden="true">y</span>
+            </div>
           </div>
           <div class="mf-subtitle">
             <span class="mf-live-dot" aria-hidden="true"></span>
@@ -18525,7 +18588,7 @@ function normalizePersianGlossaryTerms(rawText) {
       }
 
       // === v77: Explosive Low-Cap Gems Radar State (DexScreener Keyless Multi-Chain) ===
-      let scrPreset = 'top'; // 'top' | 'inflow' | 'lowcap'
+      let scrPreset = 'top'; // 'top' | 'hotcoin' | 'meme' | 'inflow' | 'outflow'
       let scrRows = [];
       let scrLoading = false;
       let scrError = '';
@@ -18613,6 +18676,79 @@ function normalizePersianGlossaryTerms(rawText) {
         const n = Number(val);
         return Number.isFinite(n) ? n : null;
       }
+      // v137: Read all valid numeric 24h change keys; preserve genuine 0, return null if missing
+      function scrReadChange24h(r) {
+        if (!r || typeof r !== 'object') return null;
+        const candidates = [
+          r.changeH24,
+          r.priceChange24h,
+          r.change24h,
+          r.priceChange && r.priceChange.h24,
+          r.pct24h,
+          r.change_24h,
+          r.price_change_percentage_24h,
+          r.priceChangePct24h,
+          r.changePct24h
+        ];
+        for (let i = 0; i < candidates.length; i++) {
+          const v = candidates[i];
+          if (v === null || v === undefined || v === '') continue;
+          const n = Number(v);
+          if (Number.isFinite(n)) return n;
+        }
+        return null;
+      }
+      // v137: Honest 1-word English category classification from real token metadata & metrics
+      function scrClassifyTokenCategory(r) {
+        if (!r || typeof r !== 'object') return 'Alt';
+        const sym = String(r.symbol || '').trim().toUpperCase();
+        const name = String(r.name || '').trim();
+        const full = `${sym} ${name}`;
+        const price = Number(r.priceUsd);
+        const mc = Number(r.marketCapUsd) || Number(r.fdvUsd) || 0;
+        const vl = Number(r.vlRatio) || (Number(r.liquidityUsd) > 0 ? (Number(r.volumeH24) || 0) / Number(r.liquidityUsd) : 0);
+        const txCount = (Number(r.buysH24) || 0) + (Number(r.sellsH24) || 0);
+
+        // 1. Stablecoins
+        const STABLE_SYMS = new Set([
+          'USDT','USDC','DAI','USDE','FDUSD','TUSD','PYUSD','USDD','FRAX',
+          'USD1','USDS','GUSD','BUSD','LUSD','CRVUSD','EURC','EURT','RLUSD','USDP'
+        ]);
+        if (STABLE_SYMS.has(sym) || (Number.isFinite(price) && price >= 0.96 && price <= 1.04 && /\b(usd|dollar|stable|eurc)\b/i.test(name))) {
+          return 'Stable';
+        }
+        // 2. Real-World Assets (tokenized commodities / treasuries)
+        const RWA_SYMS = new Set([
+          'PAXG','XAUT','ONDO','USYC','BUIDL','TBILL','OUSG','MPL','CFG','POLYX','TRU','OM','RIO','GFI','USDTB'
+        ]);
+        if (RWA_SYMS.has(sym) || /\b(gold|silver|treasury|t-bill|rwa|paxos gold|tether gold|tokenized)\b/i.test(name)) {
+          return 'RWA';
+        }
+        // 3. Meme coins / low-cap community tokens
+        const MEME_SYMS = new Set([
+          'DOGE','SHIB','PEPE','WIF','BONK','FLOKI','BOME','BRETT','POPCAT','MEW','MOG',
+          'PONKE','TRUMP','MELANIA','FARTCOIN','SPX','PNUT','NEIRO','TURBO','TOSHI',
+          'MOODENG','GOAT','AI16Z','PENGU','PUMP','MEME','BABYDOGE','ELON','WOJAK',
+          'GIGA','CHILLGUY','ACT','BCHCAT','COQ','LADYS','SNEK','KISHU','SAMO','MYRO'
+        ]);
+        if (MEME_SYMS.has(sym) || /\b(dog|doge|cat|pepe|frog|inu|shib|meme|wif|bonk|floki|wojak|chad|moon|baby|elon|pope|trump|fart|ape|monkey|duck|penguin|squirrel|hippo|hamster|kitty|puppy)\b/i.test(full)) {
+          return 'Meme';
+        }
+        // 4. DeFi protocols
+        const DEFI_SYMS = new Set([
+          'UNI','AAVE','MKR','CRV','LDO','PENDLE','JUP','RAY','CAKE','SUSHI','COMP',
+          'SNX','DYDX','GMX','ENA','AERO','MORPHO','CVX','BAL','1INCH','RUNE','KNC',
+          'SKY','SPK','VELO','ORCA','DRIFT','KAMINO','KMNO','HYPE','EIGEN','ETHFI','RPL','FXS'
+        ]);
+        if (DEFI_SYMS.has(sym) || /\b(swap|dex|finance|lend|lending|vault|yield|stake|staking|perps?|protocol|liquidity|amm)\b/i.test(name)) {
+          return 'DeFi';
+        }
+        // Low-cap active community token heuristic (strictly honest on-chain market cap/activity)
+        if (mc > 0 && mc < 15000000 && (vl >= 0.8 || txCount >= 500)) {
+          return 'Meme';
+        }
+        return 'Alt';
+      }
       function rxVolLiqRatio(r) {
         const liq = Number(r && r.liquidityUsd) || 0;
         if (liq <= 0) return null;
@@ -18680,25 +18816,53 @@ function normalizePersianGlossaryTerms(rawText) {
       }
       function scrApplyPreset(rows, presetKey) {
         const list = Array.isArray(rows) ? rows.filter(Boolean).slice() : [];
+        const getBr = (r) => {
+          const raw = (r.buyRatio !== null && r.buyRatio !== undefined && r.buyRatio !== '') ? Number(r.buyRatio) : rxBuyRatioVal(r);
+          return Number.isFinite(raw) ? raw : null;
+        };
+        const getVl = (r) => Number(r.vlRatio) || (Number(r.liquidityUsd) > 0 ? (Number(r.volumeH24) || 0) / Number(r.liquidityUsd) : 0);
+        if (presetKey === 'hotcoin') {
+          const nonMeme = list.filter(r => scrClassifyTokenCategory(r) !== 'Meme');
+          nonMeme.sort((a, b) => {
+            const chA = Math.abs(rxFiniteOrNull(a.changeH1) || 0);
+            const chB = Math.abs(rxFiniteOrNull(b.changeH1) || 0);
+            const scA = (Number(a.inflowScore) || 0) + chA * 2;
+            const scB = (Number(b.inflowScore) || 0) + chB * 2;
+            if (Math.abs(scB - scA) > 0.01) return scB - scA;
+            return (Number(b.volumeH24) || 0) - (Number(a.volumeH24) || 0);
+          });
+          return nonMeme.slice(0, 8);
+        }
+        if (presetKey === 'meme') {
+          const memes = list.filter(r => scrClassifyTokenCategory(r) === 'Meme');
+          memes.sort((a, b) => {
+            const va = getVl(a), vb = getVl(b);
+            if (Math.abs(vb - va) > 0.01) return vb - va;
+            return (Number(b.volumeH24) || 0) - (Number(a.volumeH24) || 0);
+          });
+          return memes.slice(0, 8);
+        }
         if (presetKey === 'inflow') {
-          list.sort((a, b) => {
-            const va = Number(a.vlRatio) || (Number(a.liquidityUsd) > 0 ? (Number(a.volumeH24) || 0) / Number(a.liquidityUsd) : 0);
-            const vb = Number(b.vlRatio) || (Number(b.liquidityUsd) > 0 ? (Number(b.volumeH24) || 0) / Number(b.liquidityUsd) : 0);
-            return vb - va;
+          const pool = list.filter(r => getBr(r) !== null);
+          (pool.length ? pool : list).sort((a, b) => {
+            const ba = getBr(a) ?? -1;
+            const bb = getBr(b) ?? -1;
+            if (Math.abs(bb - ba) > 0.001) return bb - ba;
+            return getVl(b) - getVl(a);
           });
-          return list.slice(0, 8);
+          return (pool.length ? pool : list).slice(0, 8);
         }
-        if (presetKey === 'lowcap') {
-          const hot = list.filter(r => {
-            const mc = Number(r.marketCapUsd) || Number(r.fdvUsd) || 0;
-            const br = (r.buyRatio !== null && r.buyRatio !== undefined) ? Number(r.buyRatio) : rxBuyRatioVal(r);
-            return mc > 0 && mc < 20000000 && br !== null && br >= 0.55;
+        if (presetKey === 'outflow') {
+          const pool = list.filter(r => getBr(r) !== null);
+          (pool.length ? pool : list).sort((a, b) => {
+            const ba = getBr(a) ?? 2;
+            const bb = getBr(b) ?? 2;
+            if (Math.abs(ba - bb) > 0.001) return ba - bb;
+            return (Number(b.sellVolume24h) || Number(b.volumeH24) || 0) - (Number(a.sellVolume24h) || Number(a.volumeH24) || 0);
           });
-          const pool = hot.length > 0 ? hot : list.filter(r => (Number(r.marketCapUsd) || Number(r.fdvUsd) || 0) > 0);
-          pool.sort((a, b) => (Number(a.marketCapUsd) || Number(a.fdvUsd) || 9e15) - (Number(b.marketCapUsd) || Number(b.fdvUsd) || 9e15));
-          return pool.slice(0, 8);
+          return (pool.length ? pool : list).slice(0, 8);
         }
-        // 'top' (default): highest real inflowScore
+        // 'top' (default): all verified tokens combined sorted by real inflowScore
         list.sort((a, b) => (Number(b.inflowScore) || 0) - (Number(a.inflowScore) || 0));
         return list.slice(0, 8);
       }
@@ -18706,7 +18870,7 @@ function normalizePersianGlossaryTerms(rawText) {
         const signals = [];
         if (!r) return signals;
         const sym = String(r.symbol || '').toUpperCase();
-        const ch24 = Number(r.changeH24) || 0;
+        const ch24 = scrReadChange24h(r);
         const vl = Number(r.vlRatio) || (Number(r.liquidityUsd) > 0 ? (Number(r.volumeH24) || 0) / Number(r.liquidityUsd) : 0);
         const br = (r.buyRatio !== null && r.buyRatio !== undefined) ? Number(r.buyRatio) : rxBuyRatioVal(r);
         const mc = Number(r.marketCapUsd) || Number(r.fdvUsd) || 0;
@@ -18725,7 +18889,7 @@ function normalizePersianGlossaryTerms(rawText) {
         if (mc > 0 && mc < 20000000) {
           signals.push({ key: 'lowcap', cls: 'mf-scr-sig-sync', label: 'کم‌کپ داغ', desc: `ارزش بازار زیر ۲۰ میلیون دلار (${rxFmtUsdCompact(mc)})` });
         }
-        if (Math.abs(ch24) >= 10) {
+        if (ch24 !== null && Math.abs(ch24) >= 10) {
           signals.push({ key: 'vol', cls: 'mf-scr-sig-vol', label: 'نوسان شدید', desc: `تغییر ۲۴ ساعته ${ch24 >= 0 ? '+' : ''}${ch24.toFixed(1)}٪` });
         }
         return signals;
@@ -18750,8 +18914,8 @@ function normalizePersianGlossaryTerms(rawText) {
         const sym = String(row.symbol || '').toUpperCase();
         const name = String(row.name || sym);
         const chainShort = scrShortChain(row.chain);
-        const ch24 = Number(row.changeH24) || 0;
-        const pos24 = ch24 >= 0;
+        const ch24 = scrReadChange24h(row);
+        const pos24 = ch24 !== null && ch24 >= 0;
         const h1 = rxFiniteOrNull(row.changeH1);
         const liq = Number(row.liquidityUsd) || 0;
         const vol24 = Number(row.volumeH24) || 0;
@@ -18782,7 +18946,7 @@ function normalizePersianGlossaryTerms(rawText) {
             name: name,
             logo: String(row.imageUrl || row.logo || ''),
             priceUsd: Number(row.priceUsd) || null,
-            priceChange24h: Number(row.changeH24) || null,
+            priceChange24h: ch24,
             liquidityUsd: liq || null,
             mcapUsd: mcVal || null,
             volume24hUsd: vol24 || null
@@ -18794,7 +18958,7 @@ function normalizePersianGlossaryTerms(rawText) {
           <div class="mf-scr-detail-cell">
             <div class="mf-scr-detail-lbl">قیمت لحظه‌ای</div>
             <div class="mf-scr-detail-val" dir="ltr">${escapeHtml(rxFmtPrice(row.priceUsd))}</div>
-            <div class="mf-scr-detail-hint ${pos24 ? 'mf-scr-pos-text' : 'mf-scr-neg-text'}" dir="ltr">${pos24 ? '+' : ''}${ch24.toFixed(2)}% (24h)${h1 !== null ? ` · ${h1 >= 0 ? '+' : ''}${h1.toFixed(1)}% (1h)` : ''}</div>
+            <div class="mf-scr-detail-hint ${ch24 !== null ? (pos24 ? 'mf-scr-pos-text' : 'mf-scr-neg-text') : 'opacity-70'}" dir="ltr">${ch24 !== null ? `${pos24 ? '+' : ''}${ch24.toFixed(2)}% (24h)` : '— (24h)'}${h1 !== null ? ` · ${h1 >= 0 ? '+' : ''}${h1.toFixed(1)}% (1h)` : ''}</div>
           </div>
           <div class="mf-scr-detail-cell">
             <div class="mf-scr-detail-lbl">ارزش بازار (MCap)</div>
@@ -20050,13 +20214,14 @@ function normalizePersianGlossaryTerms(rawText) {
         } else if (isRadar) {
           bodyHtml = buildTokenTerminalPanelHtml();
         } else if (isScreener) {
-          // v87: 4-tab Screener bar («برترین‌ها», «ورود پول», «کم‌کپ داغ», «رصد ۷ روزه»)
+          // v137: Exact left-to-right All-English Screener pills (Top first on left)
           const presetPills = [
-            { k: 'top', lbl: 'برترین‌ها' },
-            { k: 'inflow', lbl: 'ورود پول' },
-            { k: 'lowcap', lbl: 'کم‌کپ داغ' },
-            { k: 'history7d', lbl: '<span class="mf-scr-hot-pill-inner" dir="ltr" lang="en"><span>Hot Token</span><span class="mf-scr-flame-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span></span>' }
-          ].map(p => `<button type="button" data-scr-preset="${p.k}" aria-pressed="${scrPreset === p.k}" class="mf-scr-preset-pill ios-press ${scrPreset === p.k ? 'is-active' : ''}">${p.lbl}</button>`).join('');
+            { k: 'top', lbl: 'Top' },
+            { k: 'hotcoin', lbl: 'Hot Coin' },
+            { k: 'meme', lbl: 'Meme' },
+            { k: 'inflow', lbl: 'Inflow' },
+            { k: 'outflow', lbl: 'Outflow' }
+          ].map(p => `<button type="button" dir="ltr" lang="en" data-scr-preset="${p.k}" aria-pressed="${scrPreset === p.k}" class="mf-scr-preset-pill ios-press ${scrPreset === p.k ? 'is-active' : ''}">${p.lbl}</button>`).join('');
 
           let scrContent = '';
           let scrSubBar = '';
@@ -20155,11 +20320,17 @@ function normalizePersianGlossaryTerms(rawText) {
                 <button type="button" id="scrRetryBtn" class="mf-rx-chip ios-press px-3 py-1 text-[11px] font-bold">تلاش مجدد</button>
               </div>`;
             } else if (!sorted.length) {
-              scrContent = `<div class="mf-rx-card text-center py-6 text-xs opacity-65">فعلاً توکن کم‌کپ واجد شرایط یافت نشد.</div>`;
+              const emptyLbl = scrPreset === 'meme' ? 'فعلاً توکن Meme در لیست زنده موجود نیست.' : (scrPreset === 'hotcoin' ? 'فعلاً توکن غیرميم فعال موجود نیست.' : 'فعلاً توکن واجد شرایط یافت نشد.');
+              scrContent = `<div class="mf-rx-card text-center py-6 text-xs opacity-65">${emptyLbl}</div>`;
             } else {
               scrContent = `<div class="space-y-2">${sorted.map(r => {
-                const ch = Number(r.changeH24) || 0;
-                const pos = ch >= 0;
+                const ch = scrReadChange24h(r);
+                const pos = ch !== null && ch >= 0;
+                const chText = ch === null
+                  ? '—'
+                  : (Math.abs(ch) < 0.005 ? '0.0%' : (Math.abs(ch) < 0.05 ? ((pos ? '+' : '') + ch.toFixed(2) + '%') : ((pos ? '+' : '') + ch.toFixed(1) + '%')));
+                const chCls = (ch === null || Math.abs(ch) < 0.005) ? 'is-flat' : (pos ? 'is-pos' : 'is-neg');
+                const catLabel = scrClassifyTokenCategory(r);
                 const liq = Number(r.liquidityUsd) || 0;
                 const mc = (Number(r.marketCapUsd) > 0) ? Number(r.marketCapUsd) : (Number(r.fdvUsd) || 0);
                 const br = (r.buyRatio !== null && r.buyRatio !== undefined) ? Number(r.buyRatio) : rxBuyRatioVal(r);
@@ -20175,9 +20346,10 @@ function normalizePersianGlossaryTerms(rawText) {
                     ${scrBuildLogoHtml(r, 34)}
                     <div class="min-w-0 flex-1">
                       <div class="flex items-center gap-1.5 min-w-0">
-                        <span class="text-[12.5px] font-black truncate mf-scr-sym-trigger" dir="ltr" data-scr-open-chart="1" data-ch-chain="${escapeHtml(scrShortChain(r.chain).toLowerCase())}" data-ch-addr="${escapeHtml(r.address || '')}" data-ch-sym="${escapeHtml(r.symbol || '')}" data-ch-name="${escapeHtml(r.name || r.symbol || '')}" data-ch-logo="${escapeHtml(r.imageUrl || '')}" data-ch-price="${escapeHtml(String(r.priceUsd ?? ''))}" data-ch-pct="${escapeHtml(String(r.changeH24 ?? ''))}" data-ch-liq="${escapeHtml(String(liq))}" data-ch-mc="${escapeHtml(String(mc))}" data-ch-vol="${escapeHtml(String(r.volumeH24 ?? ''))}">${escapeHtml(r.symbol)}</span>
+                        <span class="text-[12.5px] font-black truncate mf-scr-sym-trigger" dir="ltr" data-scr-open-chart="1" data-ch-chain="${escapeHtml(scrShortChain(r.chain).toLowerCase())}" data-ch-addr="${escapeHtml(r.address || '')}" data-ch-sym="${escapeHtml(r.symbol || '')}" data-ch-name="${escapeHtml(r.name || r.symbol || '')}" data-ch-logo="${escapeHtml(r.imageUrl || '')}" data-ch-price="${escapeHtml(String(r.priceUsd ?? ''))}" data-ch-pct="${ch !== null ? escapeHtml(String(ch)) : ''}" data-ch-liq="${escapeHtml(String(liq))}" data-ch-mc="${escapeHtml(String(mc))}" data-ch-vol="${escapeHtml(String(r.volumeH24 ?? ''))}">${escapeHtml(r.symbol)}</span>
                         ${((Number(r.inflowScore) || 0) >= 70 || (Number(r.smartMoneyCount) || 0) >= 2 || (Number(r.sniperCount) || 0) >= 3) ? '<span class="mf-gem-diamond-ico" title="جم داغ / امتیاز بالا" aria-label="جم داغ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/><path d="M12 21 8.5 9 12 3l3.5 6L12 21z"/></svg></span>' : ''}
                         <span class="mf-gem-chain-pill" dir="ltr">${escapeHtml(scrShortChain(r.chain))}</span>
+                        <span class="mf-gem-cat-pill" dir="ltr" lang="en">${escapeHtml(catLabel)}</span>
                         ${topSig ? `<span class="mf-scr-sig-badge ${topSig.cls}">${escapeHtml(topSig.label)}</span>` : ''}
                       </div>
                       <div class="mf-gem-stats mt-0.5" dir="ltr">${escapeHtml(statParts.join(' · '))}</div>
@@ -20186,8 +20358,8 @@ function normalizePersianGlossaryTerms(rawText) {
                   <div class="flex flex-col items-end justify-center gap-1 shrink-0" dir="ltr">
                     <span class="text-[12px] font-black tabular-nums">${escapeHtml(rxFmtPrice(r.priceUsd))}</span>
                     <div class="flex items-center gap-1">
-                      <span class="mf-scr-pct-pill ${Math.abs(ch) < 0.005 ? 'is-flat' : (pos ? 'is-pos' : 'is-neg')}" style="padding:1px 6px;font-size:9.5px;">${Math.abs(ch) < 0.005 ? '0.0%' : (Math.abs(ch) < 0.05 ? ((pos ? '+' : '') + ch.toFixed(2) + '%') : ((pos ? '+' : '') + ch.toFixed(1) + '%'))}</span>
-                      <button type="button" class="mf-scr-star-btn ios-press" data-scr-star-btn="1" data-st-chain="${escapeHtml(scrShortChain(r.chain).toLowerCase())}" data-st-addr="${escapeHtml(r.address || '')}" data-st-sym="${escapeHtml(r.symbol || '')}" data-st-name="${escapeHtml(r.name || r.symbol || '')}" data-st-logo="${escapeHtml(r.imageUrl || '')}" data-st-price="${escapeHtml(String(r.priceUsd ?? ''))}" data-st-pct="${escapeHtml(String(r.changeH24 ?? ''))}" data-st-liq="${escapeHtml(String(liq))}" data-st-mc="${escapeHtml(String(mc))}" data-st-vol="${escapeHtml(String(r.volumeH24 ?? ''))}" aria-label="ستاره واچ‌لیست اسکرینر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+                      <span class="mf-scr-pct-pill ${chCls}" style="padding:1px 6px;font-size:9.5px;">${escapeHtml(chText)}</span>
+                      <button type="button" class="mf-scr-star-btn ios-press" data-scr-star-btn="1" data-st-chain="${escapeHtml(scrShortChain(r.chain).toLowerCase())}" data-st-addr="${escapeHtml(r.address || '')}" data-st-sym="${escapeHtml(r.symbol || '')}" data-st-name="${escapeHtml(r.name || r.symbol || '')}" data-st-logo="${escapeHtml(r.imageUrl || '')}" data-st-price="${escapeHtml(String(r.priceUsd ?? ''))}" data-st-pct="${ch !== null ? escapeHtml(String(ch)) : ''}" data-st-liq="${escapeHtml(String(liq))}" data-st-mc="${escapeHtml(String(mc))}" data-st-vol="${escapeHtml(String(r.volumeH24 ?? ''))}" aria-label="ستاره واچ‌لیست اسکرینر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
                     </div>
                     ${bPct !== null ? `<span class="mf-gem-microbar" title="خرید ${bPct}%"><span style="width:${Math.max(0, Math.min(100, bPct))}%"></span></span>` : ''}
                   </div>
@@ -20198,7 +20370,7 @@ function normalizePersianGlossaryTerms(rawText) {
 
           bodyHtml = `
             <div class="space-y-2">
-              <div class="mf-scr-preset-bar" role="group" aria-label="فیلتر سریع اسکرینر">${presetPills}</div>
+              <div class="mf-scr-preset-bar" dir="ltr" role="group" aria-label="Screener filters">${presetPills}</div>
               ${scrSubBar}
               ${scrContent}
               <p class="text-[9.5px] opacity-55 text-center pt-1">${scrFooterNote}</p>
@@ -34295,11 +34467,11 @@ ${JSON.stringify(compactPayload)}`;
   let lastFngFallback = null;
 
   const FNG_FA = {
-    'Extreme Fear': 'ترس شدید',
-    'Fear': 'ترس',
-    'Neutral': 'خنثی',
-    'Greed': 'طمع',
-    'Extreme Greed': 'طمع شدید'
+    'Extreme Fear': 'Extreme Fear',
+    'Fear': 'Fear',
+    'Neutral': 'Neutral',
+    'Greed': 'Greed',
+    'Extreme Greed': 'Extreme Greed'
   };
 
   function fngColor(v) {
@@ -34312,11 +34484,11 @@ ${JSON.stringify(compactPayload)}`;
 
   function fngLabelFa(v, cls) {
     if (cls && FNG_FA[cls]) return FNG_FA[cls];
-    if (v <= 24) return 'ترس شدید';
-    if (v <= 44) return 'ترس';
-    if (v <= 55) return 'خنثی';
-    if (v <= 74) return 'طمع';
-    return 'طمع شدید';
+    if (v <= 24) return 'Extreme Fear';
+    if (v <= 44) return 'Fear';
+    if (v <= 55) return 'Neutral';
+    if (v <= 74) return 'Greed';
+    return 'Extreme Greed';
   }
 
   function clampGaugeAngle(val, min, max) {
@@ -34447,7 +34619,7 @@ ${JSON.stringify(compactPayload)}`;
     const fuPillTone = pillBgForHex(fuBadgeHex);
     const fuStatus = fuVal === null
       ? (pulseAttempted ? 'در دسترس نیست' : 'در حال دریافت')
-      : (fuVal < -0.005 ? 'مایل به شورت' : (fuVal > 0.02 ? 'داغی لانگ' : (fuVal > 0 ? 'متعادل / مایل به لانگ' : 'متعادل')));
+      : (fuVal < -0.02 ? 'High Short' : (fuVal < -0.005 ? 'Mild Short' : (fuVal > 0.02 ? 'High Long' : (fuVal > 0 ? 'Mild Long' : 'Neutral'))));
     const fuNorm = fuVal === null ? 0 : Math.max(-0.05, Math.min(0.05, fuVal)) / 0.05; // -1..+1
     const fuTipAng = Math.PI / 2 - fuNorm * (Math.PI / 2);
     const fuTipX = cx + r * Math.cos(fuTipAng);
@@ -34653,7 +34825,7 @@ ${JSON.stringify(compactPayload)}`;
                   : (pulseAttempted ? `<span class="text-xs font-bold opacity-55 mb-0.5">—</span>` : `<span class="mp-shimmer mb-0.5"></span>`)}
               </div>
             </div>
-            <span class="mp-status-pill" style="background:${fgPillTone.bg};border-color:${fgPillTone.bd};color:${fgPillTone.fg};">${fgVal !== null ? fngLabelFa(fgVal, fg.classification) : (pulseAttempted ? 'در دسترس نیست' : 'در حال دریافت')}</span>
+            <span class="mp-status-pill" dir="ltr" style="background:${fgPillTone.bg};border-color:${fgPillTone.bd};color:${fgPillTone.fg};">${fgVal !== null ? fngLabelFa(fgVal, fg.classification) : (pulseAttempted ? 'در دسترس نیست' : 'در حال دریافت')}</span>
             ${fgCmpHtml}
           </button>
 
@@ -34679,7 +34851,7 @@ ${JSON.stringify(compactPayload)}`;
                   : (pulseAttempted ? `<span class="text-xs font-bold opacity-55 mb-0.5">—</span>` : `<span class="mp-shimmer mb-0.5"></span>`)}
               </div>
             </div>
-            <span class="mp-status-pill" style="background:${fuPillTone.bg};border-color:${fuPillTone.bd};color:${fuPillTone.fg};">${fuStatus}</span>
+            <span class="mp-status-pill" dir="ltr" style="background:${fuPillTone.bg};border-color:${fuPillTone.bd};color:${fuPillTone.fg};">${fuStatus}</span>
             ${fuSubHtml}
           </button>
         </div>
@@ -41878,7 +42050,7 @@ ${JSON.stringify(compactPayload)}`;
         const rgb = _v132RampRgb(t, isLt);
         return `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
       };
-      const _v135NoiseFloor = 0.14; // v135: skip weakest 14% of buckets for clean CoinGlass breathing gaps
+      const _v135NoiseFloor = 0.30; // v137: skip weakest 30% of buckets for crisp CoinGlass breathing gaps
       const _v132ScaleNorm = (usd, refMax) => {
         const raw = Math.max(0, Math.min(1, (Number(usd) || 0) / Math.max(1, refMax)));
         if (raw < _v135NoiseFloor) return 0;
