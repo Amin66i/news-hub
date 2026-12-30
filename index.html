@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- myFeed v127 -->
+<!-- myFeed v128 -->
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
   <script>
@@ -14119,22 +14119,22 @@
     }
 </style>
 
-  <style id="v127SplashStyles">
-    /* ===== v127 FULL-BLEED LIQUID GLASS SPLASH SCREEN (Desktop & Mobile) ===== */
+  <style id="v128SplashStyles">
+    /* ===== v128 FULL-BLEED LIQUID GLASS SPLASH SCREEN (Desktop & Mobile) ===== */
     html.mf-splash-lock .app-shell {
       opacity: 0;
       visibility: visible;
-      transform: scale(0.988) translateZ(0);
-      transform-origin: 50% 42%;
+      transform: translate3d(0, 18px, 0) scale(0.96);
+      transform-origin: 50% 44%;
       will-change: opacity, transform;
     }
     html.mf-splash-revealing .app-shell {
       opacity: 1 !important;
       visibility: visible !important;
-      transform: scale(1) translateZ(0) !important;
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(0, 0, 0) scale(1) !important;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    html:not(.mf-splash-lock) .app-shell {
+    html:not(.mf-splash-lock):not(.mf-splash-revealing) .app-shell {
       opacity: 1 !important;
       visibility: visible !important;
       transform: none !important;
@@ -14199,10 +14199,10 @@
       filter: blur(0px);
       -webkit-filter: blur(0px);
       transition:
-        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-        -webkit-filter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        -webkit-filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
       overflow: hidden;
       will-change: opacity, transform, filter;
       font-family: "Plus Jakarta Sans", "Vazirmatn", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
@@ -14248,9 +14248,9 @@
 
     #mfSplashOverlay.is-dismissing {
       opacity: 0;
-      transform: scale(1.035) translateZ(0);
-      filter: blur(8px);
-      -webkit-filter: blur(8px);
+      transform: scale(1.04) translateZ(0);
+      filter: blur(10px);
+      -webkit-filter: blur(10px);
       pointer-events: none;
     }
     #mfSplashOverlay.is-hidden {
@@ -14600,24 +14600,69 @@
     }
   </style>
 
-  <style id="v127BottomNavStyles">
-    /* ===== v127 iOS 26 LIQUID GLASS BOTTOM 5-TAB BAR ANIMATION (GPU transform/opacity ONLY) ===== */
+  <style id="v128BottomNavStyles">
+    /* ===== v128 SOLID FROSTED LIQUID GLASS BOTTOM 5-TAB BAR (Rock-Steady scale(1), ZERO Bleed-Through, Single Spring Pill) ===== */
     #bottomTabBar {
       position: relative;
       isolation: isolate;
     }
     @media (max-width: 1023px) {
-      html[data-theme="light"] #bottomTabBar {
-        background: rgba(255, 255, 255, 0.78) !important;
-        backdrop-filter: blur(26px) saturate(165%) !important;
-        -webkit-backdrop-filter: blur(26px) saturate(165%) !important;
+      #bottomNavWrap {
+        padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
+        overflow: visible !important;
+        transform: none !important;
       }
-      html[data-theme="dark"] #bottomTabBar {
-        background: rgba(18, 22, 32, 0.80) !important;
-        backdrop-filter: blur(26px) saturate(155%) !important;
-        -webkit-backdrop-filter: blur(26px) saturate(155%) !important;
+      #bottomNavWrap .liquid-nav-shell {
+        transform: none !important;
+        opacity: 1 !important;
+        transition: none !important;
+      }
+      html[data-theme="light"] #bottomNavWrap #bottomTabBar.glass-tabbar,
+      html:not(.is-android)[data-theme="light"] #bottomNavWrap #bottomTabBar.glass-tabbar,
+      html.is-android[data-theme="light"] #bottomNavWrap #bottomTabBar.glass-tabbar {
+        background: rgba(255, 255, 255, 0.96) !important;
+        backdrop-filter: blur(22px) saturate(160%) !important;
+        -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
+        border: 1px solid rgba(15, 23, 42, 0.08) !important;
+        box-shadow:
+          0 12px 32px rgba(15, 23, 42, 0.12),
+          0 2px 8px rgba(15, 23, 42, 0.06),
+          inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        transform: translate3d(0, 0, 0) scale(1) !important;
+        animation: none !important;
+      }
+      html[data-theme="dark"] #bottomNavWrap #bottomTabBar.glass-tabbar,
+      html:not(.is-android)[data-theme="dark"] #bottomNavWrap #bottomTabBar.glass-tabbar,
+      html.is-android[data-theme="dark"] #bottomNavWrap #bottomTabBar.glass-tabbar {
+        background: rgba(18, 22, 32, 0.96) !important;
+        backdrop-filter: blur(22px) saturate(150%) !important;
+        -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        box-shadow:
+          0 14px 34px rgba(0, 0, 0, 0.48),
+          0 2px 10px rgba(0, 0, 0, 0.28),
+          inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        transform: translate3d(0, 0, 0) scale(1) !important;
+        animation: none !important;
+      }
+      #bottomNavWrap.is-liquid-collapsed .liquid-nav-shell #bottomTabBar,
+      #bottomNavWrap.is-liquid-collapsed .liquid-nav-shell #bottomTabBar .tab-btn {
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        transform: translate3d(0, 0, 0) scale(1) !important;
+        animation: none !important;
+      }
+      #bottomNavWrap .liquid-nav-collapsed {
+        display: none !important;
+        pointer-events: none !important;
       }
     }
+
+    /* Single crisp spring-sliding active pill */
     #bottomTabBar .tab-active-pill {
       position: absolute !important;
       top: 4px !important;
@@ -14627,34 +14672,39 @@
       pointer-events: none !important;
       z-index: 0 !important;
       will-change: transform, opacity !important;
-      transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.22s ease !important;
+      transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.2s ease !important;
       transform-origin: center center !important;
     }
     #bottomTabBar .tab-active-pill.no-transition {
       transition: none !important;
     }
     html[data-theme="light"] #bottomTabBar .tab-active-pill {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(244, 247, 255, 0.72) 100%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.96) !important;
+      background: linear-gradient(180deg, rgba(241, 245, 249, 0.95) 0%, rgba(226, 232, 240, 0.78) 100%) !important;
+      border: 1px solid rgba(15, 23, 42, 0.08) !important;
       box-shadow:
-        0 6px 18px rgba(15, 23, 42, 0.10),
-        0 1.5px 4px rgba(15, 23, 42, 0.05),
-        inset 0 1.5px 0 rgba(255, 255, 255, 1),
-        inset 0 -1px 0 rgba(15, 23, 42, 0.05) !important;
+        0 3px 10px rgba(15, 23, 42, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
     }
     html[data-theme="dark"] #bottomTabBar .tab-active-pill {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.09) 100%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.28) !important;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.08) 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
       box-shadow:
-        0 8px 22px rgba(0, 0, 0, 0.34),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.06) !important;
+        0 6px 16px rgba(0, 0, 0, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
     }
-    #bottomTabBar .tab-btn {
+
+    /* Strip any duplicate background/border/shadow on active tab button so ONLY ONE pill ever renders */
+    #bottomTabBar .tab-btn,
+    #bottomTabBar .tab-btn.is-tab-active,
+    #bottomTabBar .tab-btn.active {
       position: relative !important;
       z-index: 1 !important;
+      background: transparent !important;
+      background-color: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
       transform: translate3d(0, 0, 0) scale(1);
-      transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.2s ease, color 0.2s ease !important;
+      transition: transform 0.2s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.2s ease, color 0.2s ease !important;
       -webkit-tap-highlight-color: transparent;
     }
     #bottomTabBar .tab-btn:active {
@@ -14664,61 +14714,17 @@
     #bottomTabBar .tab-btn svg,
     #bottomTabBar .tab-btn span {
       transform-origin: center center;
-      transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.2s ease;
+      transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.2s ease;
     }
     #bottomTabBar .tab-btn.is-tab-active svg {
       transform: translate3d(0, -1px, 0) scale(1.06);
-    }
-    #bottomTabBar .tab-btn.is-tab-active span:first-of-type {
-      transform: translate3d(0, -0.5px, 0) scale(1.03);
-    }
-    @keyframes mfV127TabPop {
-      0% { transform: translate3d(0, 0, 0) scale(0.92); }
-      55% { transform: translate3d(0, -1.5px, 0) scale(1.09); }
-      100% { transform: translate3d(0, -1px, 0) scale(1.06); }
-    }
-    #bottomTabBar .tab-btn.is-v127-pop svg {
-      animation: mfV127TabPop 0.36s cubic-bezier(0.32, 0.72, 0, 1) both;
-    }
-
-    @media (max-width: 1023px) {
-      #bottomNavWrap {
-        padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
-        overflow: visible !important;
-      }
-      #bottomNavWrap .liquid-nav-shell {
-        transform: translate3d(0, 0, 0) scale(1);
-        transform-origin: center bottom;
-        will-change: transform, opacity;
-        transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.28s ease !important;
-      }
-      #bottomNavWrap.is-v127-compact .liquid-nav-shell {
-        transform: translate3d(0, 6px, 0) scale(0.94) !important;
-        opacity: 0.92 !important;
-      }
-      #bottomNavWrap.is-v127-compact #bottomTabBar,
-      #bottomNavWrap.is-liquid-collapsed .liquid-nav-shell #bottomTabBar {
-        opacity: 1 !important;
-        pointer-events: auto !important;
-        transform: translate3d(0, 0, 0) scale(1) !important;
-        animation: none !important;
-      }
-      #bottomNavWrap.is-liquid-collapsed .liquid-nav-shell #bottomTabBar .tab-btn {
-        opacity: 1 !important;
-        transform: translate3d(0, 0, 0) scale(1) !important;
-      }
-      #bottomNavWrap .liquid-nav-collapsed {
-        display: none !important;
-        pointer-events: none !important;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
       #bottomTabBar .tab-active-pill,
       #bottomTabBar .tab-btn,
       #bottomTabBar .tab-btn svg,
-      #bottomTabBar .tab-btn span,
-      #bottomNavWrap .liquid-nav-shell {
+      #bottomTabBar .tab-btn span {
         transition: none !important;
         animation: none !important;
       }
@@ -14764,7 +14770,7 @@
       </div>
     </div>
   </section>
-  <script id="v127SplashScript">
+  <script id="v128SplashScript">
     (function () {
       try {
         var root = document.documentElement;
@@ -14772,7 +14778,7 @@
         var dismissed = false;
         var revealDone = false;
         var HOLD_MS = 6000;
-        var FADE_MS = 600;
+        var FADE_MS = 650;
 
         try {
           if (!root.getAttribute('data-theme')) {
@@ -14826,13 +14832,20 @@
               finishCleanup();
               return;
             }
-            root.classList.add('mf-splash-revealing');
-            forceRevealAppShell();
+            var shell = document.querySelector('.app-shell');
+            if (shell) {
+              shell.style.opacity = '';
+              shell.style.visibility = '';
+              shell.style.transform = '';
+              void shell.offsetWidth;
+            }
             var startFade = function () {
               try {
                 el.classList.add('is-dismissing');
+                root.classList.add('mf-splash-revealing');
+                root.classList.remove('mf-splash-lock');
               } catch (_) {}
-              setTimeout(finishCleanup, FADE_MS + 40);
+              setTimeout(finishCleanup, FADE_MS + 60);
             };
             if (typeof requestAnimationFrame === 'function') {
               requestAnimationFrame(startFade);
@@ -41568,11 +41581,10 @@ ${JSON.stringify(compactPayload)}`;
 
       const lightMode = isLight();
       const pal = LM_PALETTES[lmState.palette] || LM_PALETTES['Magma'] || LM_PALETTES['Viridis'];
-      // v125: Authentic CoinGlass dark thermal canvas INSIDE chart box ONLY (#0b0e18); page myTSE Light Mode stays untouched
-      const thermalDark = true;
-      const plotBg = thermalDark ? '#0b0e18' : (pal.bgLight || '#FFFFFF');
+      // v128: Authentic CoinGlass crisp pure-white Light Mode (#FFFFFF) & clean dark Dark Mode (#0f1219)
+      const plotBg = lightMode ? '#FFFFFF' : '#0f1219';
       wrap.style.background = plotBg;
-      wrap.style.borderColor = lightMode ? 'rgba(15,23,42,0.14)' : 'rgba(255,255,255,0.08)';
+      wrap.style.borderColor = lightMode ? 'rgba(15,23,42,0.10)' : 'rgba(255,255,255,0.08)';
       ctx.fillStyle = plotBg;
       ctx.fillRect(0, 0, W, H);
 
@@ -41691,8 +41703,8 @@ ${JSON.stringify(compactPayload)}`;
         if (curPrice > 0) { minP = curPrice * 0.95; maxP = curPrice * 1.05; }
         else return;
       }
-      // v124: Expand auto-fit Y-axis vertical span (~25–30% more breathing room) using nice round steps
-      const padSpan = Math.max((maxP - minP) * 0.30, curPrice > 0 ? curPrice * 0.022 : 0);
+      // v128: Wider airy CoinGlass Y-axis span (e.g. ~46,500–51,000 on BTC) with clean $500 round steps
+      const padSpan = Math.max((maxP - minP) * 0.48, curPrice > 0 ? curPrice * 0.044 : 0);
       let baseMinP = Math.max(0, minP - padSpan);
       let baseMaxP = maxP + padSpan;
       // Lock Y-axis envelope during horizontal Pan so prices never jump wildly while dragging left/right
@@ -41738,7 +41750,10 @@ ${JSON.stringify(compactPayload)}`;
         else mult = 10;
         return mult * mag;
       };
-      const tickStep = nicePriceStep(rangeP, 5);
+      let tickStep = nicePriceStep(rangeP, 6);
+      if (curPrice >= 20000 && curPrice <= 150000 && rangeP >= 1800 && rangeP <= 12000) {
+        tickStep = 500;
+      }
       const firstTickVal = Math.ceil(minP / tickStep) * tickStep;
       const yNiceTicks = [];
       for (let v = firstTickVal; v <= maxP + tickStep * 1e-6 && yNiceTicks.length < 14; v += tickStep) {
@@ -41833,11 +41848,29 @@ ${JSON.stringify(compactPayload)}`;
           }
 
           if (lmState.lens === 'Bands') {
-            // v125: Authentic CoinGlass-style continuous glowing horizontal thermal ribbons on dark #0b0e18 canvas.
-            // ZERO horizontal white gaps, ZERO vertical seams between consecutive real snapshots,
-            // soft vertical gradient feathering + luminous core for major liquidity clusters,
-            // and ZERO fabrication into empty unrecorded left history.
-            const bandFloor = Math.max(minCut, 0.12);
+            // v128: Exact CoinGlass flat, razor-sharp horizontal ribbons (fillRect, NO blur, NO gradient feathering, NO 'screen').
+            // True horizontal run-merging across real recorded snapshots (bridging short real gaps <= 2.5 steps; ZERO fake history before first snapshot).
+            const _v128Lerp = (a, b, t) => Math.round(a + (b - a) * t);
+            const _v128Rgb = (c0, c1, t) => `rgb(${_v128Lerp(c0[0], c1[0], t)},${_v128Lerp(c0[1], c1[1], t)},${_v128Lerp(c0[2], c1[2], t)})`;
+            const _v128BandsColor = (inten) => {
+              const x = Math.max(0, Math.min(1, inten));
+              if (lightMode) {
+                // CoinGlass Magma on pure crisp white (#FFFFFF):
+                // Low (0–30%): pale butter-cream #fae3a2 -> #f6cc84
+                // Med (30–65%): warm peach/coral/dusty rose #ea9178 -> #d55a6a
+                // High (65–100%): deep ink-plum #47194f -> #2e0e3d
+                if (x <= 0.30) return _v128Rgb([250, 227, 162], [246, 204, 132], x / 0.30);
+                if (x <= 0.65) return _v128Rgb([234, 145, 120], [213, 90, 106], (x - 0.30) / 0.35);
+                return _v128Rgb([71, 25, 79], [46, 14, 61], (x - 0.65) / 0.35);
+              }
+              // Dark Mode (#0f1219): vivid legible magma stops
+              if (x <= 0.30) return _v128Rgb([92, 42, 108], [164, 66, 106], x / 0.30);
+              if (x <= 0.65) return _v128Rgb([213, 90, 106], [234, 145, 120], (x - 0.30) / 0.35);
+              return _v128Rgb([246, 204, 132], [250, 227, 162], (x - 0.65) / 0.35);
+            };
+
+            // Quiet low-liquidity bins left completely blank (#FFFFFF Light / #0f1219 Dark)
+            const bandFloor = Math.max(minCut, 0.14);
             const activeRuns = new Map();
             const finishedRuns = [];
 
@@ -41853,12 +41886,15 @@ ${JSON.stringify(compactPayload)}`;
             for (let ci = 0; ci < histCols.length; ci++) {
               const col = histCols[ci];
               const nextCol = (ci + 1 < histCols.length) ? histCols[ci + 1] : null;
-              const isConsecutivePrev = (prevColT !== null) && (col.t - prevColT) > 0 && (col.t - prevColT) <= COL_STEP_MS * 1.15;
-              const isConsecutiveNext = Boolean(nextCol && (nextCol.t - col.t) > 0 && (nextCol.t - col.t) <= COL_STEP_MS * 1.15);
+              // Bridge short real gaps between recorded snapshots within recorded right-hand window (never before first snapshot)
+              const gapPrev = prevColT !== null ? (col.t - prevColT) : Infinity;
+              const gapNext = nextCol ? (nextCol.t - col.t) : Infinity;
+              const canMergePrev = gapPrev > 0 && gapPrev <= COL_STEP_MS * 2.5;
+              const canMergeNext = gapNext > 0 && gapNext <= COL_STEP_MS * 2.5;
               const rawX0 = xOfTs(col.t);
-              const rawX1 = isConsecutiveNext ? xOfTs(nextCol.t) : xOfTs(col.t + COL_STEP_MS);
+              const rawX1 = canMergeNext ? xOfTs(nextCol.t) : xOfTs(col.t + COL_STEP_MS);
 
-              if (!isConsecutivePrev && activeRuns.size > 0) {
+              if (!canMergePrev && activeRuns.size > 0) {
                 activeRuns.forEach(r => finishedRuns.push(r));
                 activeRuns.clear();
               }
@@ -41882,21 +41918,22 @@ ${JSON.stringify(compactPayload)}`;
                 if (inten < bandFloor || inten > maxCut) return;
 
                 seenRows.add(r);
-                const tier = Math.min(15, Math.floor(inten * 16));
+                const tier = Math.min(11, Math.floor(inten * 12));
                 const existing = activeRuns.get(r);
-                if (existing && isConsecutivePrev && existing.side === b.side && Math.abs(existing.tier - tier) <= 1) {
+                if (existing && canMergePrev && Math.abs(existing.tier - tier) <= 2) {
                   existing.endX = rawX1;
                   existing.intenSum += inten;
+                  existing.maxInten = Math.max(existing.maxInten, inten);
                   existing.count += 1;
                 } else {
                   if (existing) flushRun(r);
                   activeRuns.set(r, {
                     r,
-                    side: b.side,
                     tier,
                     startX: rawX0,
                     endX: rawX1,
                     intenSum: inten,
+                    maxInten: inten,
                     count: 1
                   });
                 }
@@ -41909,42 +41946,27 @@ ${JSON.stringify(compactPayload)}`;
             activeRuns.forEach(r => finishedRuns.push(r));
             activeRuns.clear();
 
-            // Render back-to-front by intensity so bright liquidity walls glow over softer halos
+            // Paint weaker stripes first, deep high-liquidity walls crisp on top
             finishedRuns.sort((a, b) => (a.intenSum / a.count) - (b.intenSum / b.count));
 
             ctx.save();
-            ctx.globalCompositeOperation = 'screen';
+            ctx.globalCompositeOperation = 'source-over';
+            const crispBarH = Math.max(2, Math.min(3.5, Math.round(Math.max(2, rowH * 0.72) * dpr) / dpr));
             for (let ri = 0; ri < finishedRuns.length; ri++) {
               const run = finishedRuns[ri];
               const yCenter = padT + (rowCount - 1 - run.r + 0.5) * rowH;
-              const avgInten = Math.max(0, Math.min(1, run.intenSum / run.count));
-              const spreadH = Math.max(4.6, rowH * (1.85 + avgInten * 0.95));
-              const gy0 = yCenter - spreadH * 0.5;
-              const gy1 = yCenter + spreadH * 0.5;
-              if (gy1 < padT || gy0 > padT + plotH) continue;
+              const yTop = Math.round((yCenter - crispBarH * 0.5) * dpr) / dpr;
+              if (yTop + crispBarH < padT || yTop > padT + plotH) continue;
 
-              const rx = Math.max(padL, run.startX);
-              const rw = Math.max(1 / dpr, Math.min(padL + plotW, run.endX) - rx);
+              const rx = Math.max(padL, Math.floor(run.startX * dpr) / dpr);
+              const rxEnd = Math.min(padL + plotW, Math.ceil(run.endX * dpr) / dpr);
+              const rw = rxEnd - rx;
               if (rw <= 0) continue;
 
-              const rgb = getLmPaletteRgb(avgInten, run.side);
-              const coreAlpha = Math.min(0.96, (0.34 + Math.pow(avgInten, 0.72) * 0.62) * alphaAnim);
-              const grad = ctx.createLinearGradient(0, gy0, 0, gy1);
-              grad.addColorStop(0, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0)`);
-              grad.addColorStop(0.24, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${(coreAlpha * 0.44).toFixed(3)})`);
-              grad.addColorStop(0.50, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${coreAlpha.toFixed(3)})`);
-              grad.addColorStop(0.76, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${(coreAlpha * 0.44).toFixed(3)})`);
-              grad.addColorStop(1, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0)`);
-              ctx.fillStyle = grad;
-              ctx.fillRect(rx, gy0, rw, spreadH);
-
-              // Subtle bright plasma filament inside high-liquidity walls
-              if (avgInten >= 0.55) {
-                const filamentH = Math.max(1.2, Math.min(2.6, rowH * 0.42));
-                const filAlpha = Math.min(0.85, ((avgInten - 0.5) * 1.45) * alphaAnim);
-                ctx.fillStyle = `rgba(${Math.min(255, rgb[0] + 28)},${Math.min(255, rgb[1] + 28)},${Math.min(255, rgb[2] + 22)},${filAlpha.toFixed(3)})`;
-                ctx.fillRect(rx, yCenter - filamentH * 0.5, rw, filamentH);
-              }
+              const avgInten = Math.max(0, Math.min(1, (run.intenSum / run.count) * 0.65 + run.maxInten * 0.35));
+              ctx.globalAlpha = Math.max(0, Math.min(1, alphaAnim));
+              ctx.fillStyle = _v128BandsColor(avgInten);
+              ctx.fillRect(rx, yTop, rw, crispBarH);
             }
             ctx.restore();
           } else {
@@ -42034,10 +42056,10 @@ ${JSON.stringify(compactPayload)}`;
           });
         } else {
           ctx.save();
-          ctx.strokeStyle = '#FFFFFF';
-          ctx.lineWidth = 1.5;
-          ctx.shadowColor = 'rgba(11,14,24,0.85)';
-          ctx.shadowBlur = 3;
+          ctx.strokeStyle = lightMode ? '#111827' : '#FFFFFF';
+          ctx.lineWidth = 1.15;
+          ctx.shadowColor = 'transparent';
+          ctx.shadowBlur = 0;
           ctx.lineJoin = 'round';
           ctx.lineCap = 'round';
           ctx.beginPath();
@@ -42065,7 +42087,7 @@ ${JSON.stringify(compactPayload)}`;
         const dotX = hasMatrix ? xOfTs(Math.max(lastSeriesTs, windowEndTs - COL_STEP_MS * 0.15)) : (padL + priceMaxW + xPan);
         const dotY = yOf(curPrice);
         ctx.save();
-        ctx.fillStyle = '#FFFFFF';
+        ctx.fillStyle = lightMode ? '#111827' : '#FFFFFF';
         ctx.beginPath();
         ctx.arc(dotX, dotY, 3, 0, Math.PI * 2);
         ctx.fill();
@@ -42100,7 +42122,7 @@ ${JSON.stringify(compactPayload)}`;
       ctx.font = '600 10px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#94A3B8';
+      ctx.fillStyle = lightMode ? '#64748B' : '#94A3B8';
       yNiceTicks.forEach(val => {
         const y = yOf(val);
         if (y < padT + 4 || y > padT + plotH - 4) return;
@@ -42115,7 +42137,7 @@ ${JSON.stringify(compactPayload)}`;
       };
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
-      ctx.fillStyle = '#94A3B8';
+      ctx.fillStyle = lightMode ? '#64748B' : '#94A3B8';
       const minGapPx = 46;
       let lastDrawnTickX = -Infinity;
       const drawXTick = (label, rawX) => {
@@ -42154,12 +42176,12 @@ ${JSON.stringify(compactPayload)}`;
         const cy = Math.max(padT + 8, Math.min(padT + plotH - 8, yOf(curPrice)));
         ctx.save();
         ctx.setLineDash([4, 4]);
-        ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+        ctx.strokeStyle = lightMode ? 'rgba(17,24,39,0.34)' : 'rgba(255,255,255,0.42)';
         ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(padL, cy); ctx.lineTo(padL + plotW, cy); ctx.stroke();
         ctx.restore();
-        ctx.fillStyle = '#1E293B';
-        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+        ctx.fillStyle = lightMode ? '#1f2430' : '#1E293B';
+        ctx.strokeStyle = lightMode ? 'rgba(17,24,39,0.20)' : 'rgba(255,255,255,0.22)';
         ctx.lineWidth = 1;
         const bw = 60, bh = 19, bx = padL + plotW + 3, by = cy - bh / 2;
         ctx.beginPath();
@@ -44066,8 +44088,8 @@ ${JSON.stringify(compactPayload)}`;
   </script>
 
 
-<script id="v127BottomNavScript">
-  /* ===== v127 iOS 26 Liquid Glass Bottom 5-Tab Bar Spring Pill & Scroll-Compact ===== */
+<script id="v128BottomNavScript">
+  /* ===== v128 Rock-Steady Bottom 5-Tab Bar Single Spring Pill Controller (NO scroll-shrink) ===== */
   (function () {
     try {
       var navWrap = document.getElementById('bottomNavWrap');
@@ -44075,23 +44097,7 @@ ${JSON.stringify(compactPayload)}`;
       var pill = document.getElementById('tabActivePill');
       if (!navWrap || !tabBar || !pill) return;
 
-      var mqMobile = window.matchMedia('(max-width: 1023px)');
-      var MODAL_SEL = [
-        'html.v122-modal-open',
-        '#manageModal.open', '#manageModal.is-open',
-        '#wlChartSheet.open', '#wlChartSheet.is-open',
-        '#onchainGlossarySheet.open', '#onchainGlossarySheet.is-open',
-        '#tgLightboxModal.open', '#tgLightboxModal.is-open',
-        '#notifCenterSheet.open', '#notifCenterSheet.is-open',
-        '#mpModalSheet.open', '#mpModalSheet.is-open',
-        '#articleReaderSheet.open', '#articleReaderSheet.is-open',
-        '#sourceProfileSheet.open', '#sourceProfileSheet.is-open',
-        '#desktopMenuDrawer.open', '#desktopMenuDrawer.is-open',
-        '#scrWatchlistSheet.open', '#scrWatchlistSheet.is-open',
-        '#whDetailSheet.open', '#whDetailSheet.is-open',
-        '#scrDetailSheet.open', '#scrDetailSheet.is-open',
-        '#v86LmSettingsDrawer.open', '#v86LmSettingsDrawer.is-open'
-      ].join(',');
+      navWrap.classList.remove('is-liquid-collapsed');
 
       var lastPillWidth = 0;
       var hasPositioned = false;
@@ -44107,7 +44113,7 @@ ${JSON.stringify(compactPayload)}`;
         return tabBar.querySelector('.tab-btn[data-tab="crypto"]') || tabBar.querySelector('.tab-btn');
       }
 
-      function syncPill(instant, triggerPop) {
+      function syncPill(instant) {
         try {
           var btn = getActiveBtn();
           if (!btn) return;
@@ -44125,6 +44131,9 @@ ${JSON.stringify(compactPayload)}`;
             lastPillWidth = w;
           }
           pill.style.transform = 'translate3d(' + x + 'px, 0, 0)';
+          pill.style.background = '';
+          pill.style.backgroundColor = '';
+          pill.style.borderColor = '';
           pill.style.opacity = '1';
 
           if (snap) {
@@ -44132,26 +44141,16 @@ ${JSON.stringify(compactPayload)}`;
             pill.classList.remove('no-transition');
             hasPositioned = true;
           }
-
-          if (triggerPop) {
-            btn.classList.remove('is-v127-pop');
-            void btn.offsetWidth;
-            btn.classList.add('is-v127-pop');
-          }
         } catch (_) {}
       }
 
-      // Bind crisp click feedback & spring pill sync
       tabBar.addEventListener('click', function (e) {
         var btn = e.target && e.target.closest ? e.target.closest('.tab-btn') : null;
         if (!btn) return;
-        requestAnimationFrame(function () {
-          syncPill(false, true);
-        });
-        setTimeout(function () { syncPill(false, false); }, 120);
+        requestAnimationFrame(function () { syncPill(false); });
+        setTimeout(function () { syncPill(false); }, 100);
       });
 
-      // Keep pill dead-center when app code toggles .is-tab-active
       try {
         var lastActiveTab = '';
         var obs = new MutationObserver(function () {
@@ -44159,88 +44158,24 @@ ${JSON.stringify(compactPayload)}`;
           var key = active ? (active.getAttribute('data-tab') || '') : '';
           if (key && key !== lastActiveTab) {
             lastActiveTab = key;
-            requestAnimationFrame(function () { syncPill(false, false); });
+            requestAnimationFrame(function () { syncPill(false); });
           }
         });
         obs.observe(tabBar, { subtree: true, attributes: true, attributeFilter: ['class'] });
       } catch (_) {}
 
-      // Sync on load, resize, orientationchange, and after splash finishes
       window.addEventListener('resize', function () {
-        requestAnimationFrame(function () { syncPill(true, false); });
+        requestAnimationFrame(function () { syncPill(true); });
       }, { passive: true });
       window.addEventListener('orientationchange', function () {
-        setTimeout(function () { syncPill(true, false); }, 120);
+        setTimeout(function () { syncPill(true); }, 120);
       }, { passive: true });
 
-      setTimeout(function () { syncPill(true, false); }, 60);
-      setTimeout(function () { syncPill(true, false); }, 350);
-      setTimeout(function () { syncPill(true, false); }, 6700);
+      setTimeout(function () { syncPill(true); }, 60);
+      setTimeout(function () { syncPill(true); }, 350);
+      setTimeout(function () { syncPill(true); }, 6800);
 
-      // Subtle scroll-compact controller (GPU transform/opacity ONLY; keeps all 5 tabs visible & tappable)
-      var lastY = Math.max(0, window.scrollY || window.pageYOffset || 0);
-      var compact = false;
-      var ticking = false;
-      var deltaAccum = 0;
-
-      function modalOpen() {
-        try {
-          if (window.__mfScrollLock && typeof window.__mfScrollLock.isLocked === 'function' && window.__mfScrollLock.isLocked()) {
-            return true;
-          }
-          return Boolean(document.querySelector(MODAL_SEL));
-        } catch (_) {
-          return false;
-        }
-      }
-
-      function setCompact(next) {
-        if (compact === next) return;
-        compact = next;
-        navWrap.classList.toggle('is-v127-compact', compact);
-        navWrap.classList.remove('is-liquid-collapsed');
-        requestAnimationFrame(function () { syncPill(false, false); });
-      }
-
-      function onScroll() {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(function () {
-          ticking = false;
-          if (!mqMobile.matches || modalOpen()) {
-            setCompact(false);
-            lastY = Math.max(0, window.scrollY || window.pageYOffset || 0);
-            deltaAccum = 0;
-            return;
-          }
-          var y = Math.max(0, window.scrollY || window.pageYOffset || 0);
-          var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-          var dy = y - lastY;
-          lastY = y;
-
-          if (y < 48 || (maxScroll > 0 && maxScroll - y < 60)) {
-            deltaAccum = 0;
-            setCompact(false);
-            return;
-          }
-          if ((dy > 0 && deltaAccum < 0) || (dy < 0 && deltaAccum > 0)) {
-            deltaAccum = 0;
-          }
-          deltaAccum += dy;
-
-          if (deltaAccum > 28 && y > 80) {
-            setCompact(true);
-            deltaAccum = 0;
-          } else if (deltaAccum < -22) {
-            setCompact(false);
-            deltaAccum = 0;
-          }
-        });
-      }
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.__mfV127SyncTabPill = syncPill;
-      window.__mfV127SetNavCompact = setCompact;
+      window.__mfV128SyncTabPill = syncPill;
     } catch (_) {}
   })();
 </script>
