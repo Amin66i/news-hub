@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- index_v118_final.html — myFeed Frontend v118 (Glossary Drawer Badge: ۲۶۵ مطلب + Dynamic Persian Count Sync After glossary.json Load + Removed Redundant Market Heatmap Row & Numbering from Hamburger Drawer Headings | All v117/v116/v115/v114 Invariants Intact)
-     index_v119_final.html — myFeed Frontend v119 (Screener Watchlist True Floating Rounded iOS Modal + Reflow/RAF Open-Close Animation | Watchlist & Market Heat Map Finite 24h % Parser Zero Null-as-Zero Overwrite | Market Heat Map Unreadable Sliver Tile Removal + Live Tile Count | Market Heat Map ETF Filter Pill Before AI | All v118/v117/v116/v115 Invariants Intact)
+<!-- index_v119_final.html — myFeed Frontend v119 (Floating Rounded iOS Modal #scrWatchlistSheet w/ Real rAF Open/Close Animations & Zero Bottom Cutoff | Fix 0.0% Bug via Finite Null-Safe Parsing & 0.005% Threshold Across Main Watchlist + Market Heat Map | Prune Unreadable Tiny Heatmap Slivers + Accurate Tile Count | Add Spot ETF Filter Pill Before AI | All v118/v117/v116/v115 Invariants Intact)
+     Prev: index_v118_final.html — myFeed Frontend v118 (Glossary Drawer Badge: ۲۶۵ مطلب + Dynamic Persian Count Sync After glossary.json Load + Removed Redundant Market Heatmap Row & Numbering from Hamburger Drawer Headings | All v117/v116/v115/v114 Invariants Intact)
      Prev: index_v117_final.html — myFeed Frontend v117 (Whale Alert Clean White Frosted Glass Capsules Zero Color Wash + Taller Airy Vertical Height + Seamless #scrWatchlistSheet Bottom Safe-Area Skirt Zero Cutoff/Band | All v116/v115/v114 Invariants Intact)
      Prev: index_v116_final.html — myFeed Frontend v116 (Fix #v115HeatmapSeg Full-Width 50/50 Flex Split + English Labels: Market Heat Map / Liquidity Heat Map | All v115/v114 Invariants Intact)
      Prev: index_v115_final.html — myFeed Frontend v115 (Merged Heatmap Tab: Exact Existing Market Heatmap [هیت‌مپ بازار] & Exact Existing Liquidity Heatmap [هیت‌مپ نقدینگی] Under One Native 2-Segment Switcher Inside #liqMapTabSection | Zero Redesign | All v114 Invariants Intact)
@@ -580,39 +580,43 @@
       height: clamp(360px, 58dvh, 620px);
     }
 
-    /* v119: True floating rounded iOS modal window for Screener Watchlist (zero bottom cutoff/skirt + reliable 280ms/210ms open-close animation) */
-    #scrWatchlistBackdrop {
+    /* v119: True floating rounded iOS modal window for #scrWatchlistSheet + dimmed blurred backdrop */
+    html body #scrWatchlistBackdrop {
       position: fixed !important;
       inset: 0 !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
       z-index: 9992 !important;
       background: rgba(0, 0, 0, 0.55) !important;
       backdrop-filter: blur(8px) !important;
       -webkit-backdrop-filter: blur(8px) !important;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
       will-change: opacity;
-      transition: opacity 210ms ease, visibility 0s linear 230ms !important;
+      transition: opacity 210ms cubic-bezier(0.32, 0, 0.67, 0), visibility 0s linear 230ms !important;
     }
-    html[data-theme="light"] #scrWatchlistBackdrop {
+    html[data-theme="light"] body #scrWatchlistBackdrop {
       background: rgba(15, 23, 42, 0.28) !important;
     }
-    #scrWatchlistBackdrop.open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
+    html body #scrWatchlistBackdrop.open {
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
       transition: opacity 240ms ease, visibility 0s linear 0s !important;
     }
-    #scrWatchlistBackdrop.is-closing {
-      opacity: 0;
-      visibility: visible;
-      pointer-events: none;
-      transition: opacity 210ms ease, visibility 0s linear 230ms !important;
+    html body #scrWatchlistBackdrop.is-closing {
+      opacity: 0 !important;
+      visibility: visible !important;
+      pointer-events: none !important;
+      transition: opacity 210ms cubic-bezier(0.32, 0, 0.67, 0), visibility 0s linear 230ms !important;
     }
-    #scrWatchlistBackdrop.hidden {
+    html body #scrWatchlistBackdrop.hidden {
       display: none !important;
     }
-    #scrWatchlistSheet {
+    html body #scrWatchlistSheet {
       position: fixed !important;
       z-index: 9995 !important;
       top: max(18px, calc(env(safe-area-inset-top, 0px) + 10px)) !important;
@@ -626,7 +630,7 @@
       max-height: none !important;
       min-height: 0 !important;
       border-radius: 28px !important;
-      padding: 14px 16px 12px !important;
+      padding: 14px 16px 14px !important;
       display: flex !important;
       flex-direction: column !important;
       overflow: hidden !important;
@@ -637,41 +641,42 @@
       will-change: transform, opacity;
       background: #141923 !important;
       border: 1px solid rgba(255, 255, 255, 0.08) !important;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06) !important;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06) !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
       mask-image: none !important;
       -webkit-mask-image: none !important;
       transition: transform 210ms cubic-bezier(0.32, 0, 0.67, 0), opacity 210ms cubic-bezier(0.32, 0, 0.67, 0), visibility 0s linear 230ms !important;
     }
-    html[data-theme="light"] #scrWatchlistSheet {
+    html[data-theme="light"] body #scrWatchlistSheet {
       background: #FFFFFF !important;
       border: none !important;
       box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.05) !important;
       backdrop-filter: none !important;
       -webkit-backdrop-filter: none !important;
     }
-    #scrWatchlistSheet.open {
+    html body #scrWatchlistSheet.open {
       transform: translate3d(0, 0, 0) scale(1) !important;
       opacity: 1 !important;
       visibility: visible !important;
       pointer-events: auto !important;
       transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s !important;
     }
-    #scrWatchlistSheet.is-closing {
+    html body #scrWatchlistSheet.is-closing {
       transform: translate3d(0, 32px, 0) scale(0.96) !important;
       opacity: 0 !important;
       visibility: visible !important;
       pointer-events: none !important;
       transition: transform 210ms cubic-bezier(0.32, 0, 0.67, 0), opacity 210ms cubic-bezier(0.32, 0, 0.67, 0), visibility 0s linear 230ms !important;
     }
-    #scrWatchlistSheet.hidden {
+    html body #scrWatchlistSheet.hidden {
       display: none !important;
     }
     #scrWatchlistSheet .scr-wl-header {
       padding-bottom: 12px;
       margin-bottom: 12px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
     }
     html[data-theme="light"] #scrWatchlistSheet .scr-wl-header {
       border-bottom-color: rgba(15, 23, 42, 0.07);
@@ -682,26 +687,26 @@
       line-height: 1.45 !important;
     }
     #scrWatchlistBody {
-      flex: 1 1 auto !important;
-      min-height: 0 !important;
-      overflow-y: auto !important;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
       -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
       border-bottom: none !important;
       box-shadow: none !important;
       mask-image: none !important;
       -webkit-mask-image: none !important;
-      padding-bottom: 12px !important;
+      padding-bottom: 8px;
     }
     @media (prefers-reduced-motion: reduce) {
-      #scrWatchlistBackdrop,
-      #scrWatchlistSheet {
-        transition: none !important;
+      html body #scrWatchlistBackdrop,
+      html body #scrWatchlistSheet {
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
         transform: none !important;
       }
-      #scrWatchlistSheet.open {
-        transform: none !important;
-      }
-      #scrWatchlistSheet.is-closing {
+      html body #scrWatchlistSheet.open,
+      html body #scrWatchlistSheet.is-closing {
         transform: none !important;
       }
     }
@@ -11288,7 +11293,7 @@
         transform: translate3d(-50%, -50%, 0) scale(1) !important;
         transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s !important;
       }
-      .wl-chart-sheet:not(#scrDetailSheet) {
+      .wl-chart-sheet:not(#scrDetailSheet):not(#scrWatchlistSheet) {
         top: 50% !important;
         bottom: auto !important;
         left: 50% !important;
@@ -11296,7 +11301,7 @@
         border-radius: 26px !important;
         transform: translate3d(-50%, -46%, 0) scale(0.96) !important;
       }
-      .wl-chart-sheet:not(#scrDetailSheet).open {
+      .wl-chart-sheet:not(#scrDetailSheet):not(#scrWatchlistSheet).open {
         transform: translate3d(-50%, -50%, 0) scale(1) !important;
       }
     }
@@ -14698,7 +14703,7 @@
     </div>
   </div>
 
-  <!-- v90/v119: Dedicated Screener Watchlist Sheet (Floating Rounded iOS Modal + Reflow/RAF Open/Close Animation) -->
+  <!-- v90/v119: Dedicated Screener Watchlist Floating Rounded iOS Modal (Direct child of body + Smooth rAF Open/Close) -->
   <div id="scrWatchlistBackdrop" class="wl-chart-backdrop hidden" aria-hidden="true"></div>
   <div id="scrWatchlistSheet" class="wl-chart-sheet mf-v90-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="scrWatchlistTitle">
     <div class="scr-wl-header pt-1 shrink-0">
@@ -16196,18 +16201,8 @@ function normalizePersianGlossaryTerms(rawText) {
             isCustom: Boolean(meta.isCustom),
             fallbackBg: meta.fallbackBg,
             image: live && live.image ? sanitizeImageUrl(live.image) : '',
-            price: (live && live.current_price !== null && live.current_price !== '' && typeof live.current_price !== 'boolean' && Number.isFinite(Number(live.current_price)) && Number(live.current_price) > 0) ? Number(live.current_price) : meta.fallbackPrice,
-            change24h: (() => {
-              if (!live) return meta.fallbackChange;
-              const cand = [live.price_change_percentage_24h, live.change24hPct, live.change24h, live.percent_change_24h, live.priceChangePercent, live.priceChange24h, live.change_24h];
-              for (let i = 0; i < cand.length; i++) {
-                const v = cand[i];
-                if (v === null || v === undefined || v === '' || typeof v === 'boolean') continue;
-                const n = Number(v);
-                if (Number.isFinite(n)) return n;
-              }
-              return meta.fallbackChange;
-            })(),
+            price: live && Number.isFinite(Number(live.current_price)) ? Number(live.current_price) : meta.fallbackPrice,
+            change24h: (live && live.price_change_percentage_24h !== null && live.price_change_percentage_24h !== undefined && live.price_change_percentage_24h !== '' && Number.isFinite(Number(live.price_change_percentage_24h))) ? Number(live.price_change_percentage_24h) : meta.fallbackChange,
             spark: live && live.sparkline_in_7d && Array.isArray(live.sparkline_in_7d.price) && live.sparkline_in_7d.price.length >= 2
               ? live.sparkline_in_7d.price
               : meta.fallbackSpark
@@ -17421,7 +17416,7 @@ function normalizePersianGlossaryTerms(rawText) {
                   spotSymbol: base,
                   name: item.name || base,
                   price: Number(item.current_price) || 0,
-                  change24h: Number(item.price_change_percentage_24h) || 0,
+                  change24h: (item.price_change_percentage_24h !== null && item.price_change_percentage_24h !== undefined && item.price_change_percentage_24h !== '' && Number.isFinite(Number(item.price_change_percentage_24h))) ? Number(item.price_change_percentage_24h) : null,
                   quoteVolume: Number(item.total_volume) || 0,
                   marketCap: Number(item.market_cap) || 0,
                   tradeCount: 0,
@@ -18908,11 +18903,12 @@ function normalizePersianGlossaryTerms(rawText) {
           bodyHtml = `
             <div class="watchlist-grid${watchlistEditMode ? ' is-edit-mode' : ''}" dir="ltr" lang="en">
               ${coins.map(c => {
-                const chVal = (c.change24h !== null && c.change24h !== undefined && c.change24h !== '' && typeof c.change24h !== 'boolean' && Number.isFinite(Number(c.change24h))) ? Number(c.change24h) : 0;
-                const isFlat = Math.abs(chVal) < 0.05;
-                const isPos = chVal >= 0;
-                const pctText = isFlat ? '0.0%' : `${isPos ? '+' : ''}${chVal.toFixed(1)}%`;
-                const pctCls = isFlat ? 'text-slate-400' : (isPos ? 'wl-pos' : 'wl-neg');
+                const chVal = (c.change24h !== null && c.change24h !== undefined && c.change24h !== '' && Number.isFinite(Number(c.change24h))) ? Number(c.change24h) : NaN;
+                const hasCh = Number.isFinite(chVal);
+                const isFlat = !hasCh || Math.abs(chVal) < 0.005;
+                const isPos = hasCh && chVal >= 0;
+                const pctText = !hasCh ? '--' : (Math.abs(chVal) < 0.005 ? '0.0%' : (Math.abs(chVal) < 0.05 ? `${chVal > 0 ? '+' : ''}${chVal.toFixed(2)}%` : `${chVal > 0 ? '+' : ''}${chVal.toFixed(1)}%`));
+                const pctCls = isFlat ? 'opacity-60 text-slate-400' : (isPos ? 'wl-pos' : 'wl-neg');
                 const fallbackLetter = c.symbol === 'LIT' ? 'L' : c.symbol.slice(0, 2);
                 const capSym = (c.symbol === 'GRAM' ? 'ton' : c.symbol).toLowerCase();
                 const capFallback = `https://assets.coincap.io/assets/icons/${capSym}@2x.png`;
@@ -19707,7 +19703,7 @@ function normalizePersianGlossaryTerms(rawText) {
                 image: c.image || '',
                 priceSource: rejectDexMajor ? '' : cachedSrc,
                 current_price: rejectDexMajor ? NaN : c.current_price,
-                price_change_percentage_24h: rejectDexMajor ? null : ((c.price_change_percentage_24h !== null && c.price_change_percentage_24h !== undefined && c.price_change_percentage_24h !== '' && typeof c.price_change_percentage_24h !== 'boolean' && Number.isFinite(Number(c.price_change_percentage_24h))) ? Number(c.price_change_percentage_24h) : null),
+                price_change_percentage_24h: rejectDexMajor ? null : (c.price_change_percentage_24h !== null && c.price_change_percentage_24h !== undefined && c.price_change_percentage_24h !== '' && Number.isFinite(Number(c.price_change_percentage_24h)) ? Number(c.price_change_percentage_24h) : null),
                 sparkline_in_7d: {
                   price: (c.sparkline_in_7d && Array.isArray(c.sparkline_in_7d.price))
                     ? c.sparkline_in_7d.price.slice(-48)
@@ -19755,34 +19751,21 @@ function normalizePersianGlossaryTerms(rawText) {
                       entry.sparkline_in_7d = { price: row.sparkline_in_7d.price.slice(-48) };
                     }
                     if (rowSrc === 'dexscreener' && isMajorWlCoin(row.id, row.symbol)) return;
-                    const pxRaw = row.current_price ?? row.priceUsd ?? row.price ?? row.lastPrice;
-                    const px = (pxRaw === null || pxRaw === undefined || pxRaw === '' || typeof pxRaw === 'boolean') ? NaN : Number(pxRaw);
+                    const px = Number(row.current_price);
                     if (Number.isFinite(px) && px > 0) {
                       entry.current_price = px;
                       if (rowSrc) entry.priceSource = rowSrc;
-                      const pctCandidates = [row.price_change_percentage_24h, row.change24hPct, row.change24h, row.percent_change_24h, row.priceChangePercent, row.priceChange24h, row.change_24h];
-                      for (let k = 0; k < pctCandidates.length; k++) {
-                        const pv = pctCandidates[k];
-                        if (pv === null || pv === undefined || pv === '' || typeof pv === 'boolean') continue;
-                        const pn = Number(pv);
-                        if (Number.isFinite(pn)) {
-                          entry.price_change_percentage_24h = pn;
-                          break;
-                        }
+                      const rawWCh = row.price_change_percentage_24h ?? row.change24hPct ?? row.change24h ?? row.priceChangePercent;
+                      if (rawWCh !== null && rawWCh !== undefined && rawWCh !== '' && Number.isFinite(Number(rawWCh))) {
+                        entry.price_change_percentage_24h = Number(rawWCh);
                       }
                       workerFilledCount++;
                     }
                   });
                   if (workerFilledCount > 0) {
-                    const nonZeroPctCount = wJson.coins.filter(r => {
-                      const cand = [r?.price_change_percentage_24h, r?.change24hPct, r?.change24h, r?.percent_change_24h, r?.priceChangePercent, r?.priceChange24h, r?.change_24h];
-                      return cand.some(v => v !== null && v !== undefined && v !== '' && typeof v !== 'boolean' && Number.isFinite(Number(v)) && Math.abs(Number(v)) >= 0.01);
-                    }).length;
                     saveAndPaint();
-                    if (nonZeroPctCount >= Math.max(1, Math.floor(workerFilledCount * 0.25))) {
-                      if (notify) showToast('قیمت‌های واچ‌لیست بروزرسانی شد', 'success');
-                      return true;
-                    }
+                    if (notify) showToast('قیمت‌های واچ‌لیست بروزرسانی شد', 'success');
+                    return true;
                   }
                 }
               }
@@ -19808,9 +19791,8 @@ function normalizePersianGlossaryTerms(rawText) {
                     if (tick && Number.isFinite(Number(tick.lastPrice)) && Number(tick.lastPrice) > 0) {
                       const entry = ensureEntry(meta.id);
                       entry.current_price = Number(tick.lastPrice);
-                      const bPctRaw = tick.priceChangePercent;
-                      if (bPctRaw !== null && bPctRaw !== undefined && bPctRaw !== '' && typeof bPctRaw !== 'boolean' && Number.isFinite(Number(bPctRaw))) {
-                        entry.price_change_percentage_24h = Number(bPctRaw);
+                      if (tick.priceChangePercent !== null && tick.priceChangePercent !== undefined && tick.priceChangePercent !== '' && Number.isFinite(Number(tick.priceChangePercent))) {
+                        entry.price_change_percentage_24h = Number(tick.priceChangePercent);
                       }
                       binFilledIds.add(meta.id);
                       binOk = true;
@@ -19836,9 +19818,9 @@ function normalizePersianGlossaryTerms(rawText) {
                 }
                 if (!binFilledIds.has(row.id) && Number.isFinite(Number(row.current_price)) && Number(row.current_price) > 0) {
                   entry.current_price = Number(row.current_price);
-                  const cgPctRaw = row.price_change_percentage_24h ?? row.price_change_percentage_24h_in_currency;
-                  if (cgPctRaw !== null && cgPctRaw !== undefined && cgPctRaw !== '' && typeof cgPctRaw !== 'boolean' && Number.isFinite(Number(cgPctRaw))) {
-                    entry.price_change_percentage_24h = Number(cgPctRaw);
+                  const rawCgCh = row.price_change_percentage_24h ?? row.price_change_percentage_24h_in_currency;
+                  if (rawCgCh !== null && rawCgCh !== undefined && rawCgCh !== '' && Number.isFinite(Number(rawCgCh))) {
+                    entry.price_change_percentage_24h = Number(rawCgCh);
                   }
                 }
               });
@@ -31526,7 +31508,7 @@ ${JSON.stringify(compactPayload)}`;
                 symbol: sym,
                 name: raw.name || sym,
                 price: Number(raw.current_price) || 0,
-                change24h: Number(raw.price_change_percentage_24h) || 0,
+                change24h: (raw.price_change_percentage_24h !== null && raw.price_change_percentage_24h !== undefined && raw.price_change_percentage_24h !== '' && Number.isFinite(Number(raw.price_change_percentage_24h))) ? Number(raw.price_change_percentage_24h) : null,
                 marketCap: Number(raw.market_cap) || 0,
                 volume24h: Number(raw.total_volume) || 0,
                 source: 'cache'
@@ -38714,6 +38696,11 @@ ${JSON.stringify(compactPayload)}`;
       NEAR: 7, UNI: 8, APT: 5, PEPE: 6, ARB: 4, OP: 4, HBAR: 11, ZEC: 1.2,
       XLM: 12, BCH: 10, ICP: 5, RENDER: 4, FET: 3.5, AAVE: 4.5, WIF: 2.5, BONK: 2.2
     };
+    // Verified active US-listed spot crypto ETFs (late Dec 2026)
+    const TM_SPOT_ETF_SYMS = new Set([
+      'BTC', 'ETH', 'SOL', 'XRP', 'ZEC', 'HYPE', 'LINK', 'NEAR',
+      'BNB', 'AVAX', 'SUI', 'DOT', 'LTC', 'HBAR', 'TRX', 'DOGE', 'INJ'
+    ]);
     const tmGroups = [
       { k: 'all', label: 'همه' },
       { k: 'etf', label: 'ETF' },
@@ -38724,8 +38711,6 @@ ${JSON.stringify(compactPayload)}`;
       { k: 'meme', label: 'Meme' },
       { k: 'stable', label: 'Stable' }
     ];
-    // Verified live US-listed spot crypto ETFs (as of late Dec 2026: BTC, ETH, SOL, XRP, LTC, HBAR, LINK, DOGE, ZEC, HYPE, AVAX, SUI, DOT, BNB)
-    const TM_ETF_SET = new Set(['BTC','ETH','SOL','XRP','LTC','HBAR','LINK','DOGE','ZEC','HYPE','AVAX','SUI','DOT','BNB']);
     let tmActiveGroup = 'all';
 
     function classifyTmGroup(sym) {
@@ -38788,15 +38773,27 @@ ${JSON.stringify(compactPayload)}`;
 
     let tmApiCache = { ts: 0, items: [] };
 
-    function tmParseFiniteNum(obj, keys) {
-      if (!obj || typeof obj !== 'object') return null;
-      for (let i = 0; i < keys.length; i++) {
-        const v = obj[keys[i]];
-        if (v === null || v === undefined || v === '' || typeof v === 'boolean') continue;
+    function tmParseFiniteChange(...candidates) {
+      for (const v of candidates) {
+        if (v === null || v === undefined || v === '') continue;
         const n = Number(v);
         if (Number.isFinite(n)) return n;
       }
       return null;
+    }
+
+    function tmFormatPct(pct, tipMode) {
+      if (!Number.isFinite(pct) || Math.abs(pct) < 0.005) return tipMode ? '0.00%' : '0.0%';
+      const sign = pct > 0 ? '+' : '';
+      if (tipMode) return `${sign}${pct.toFixed(2)}%`;
+      if (Math.abs(pct) < 0.05) return `${sign}${pct.toFixed(2)}%`;
+      return `${sign}${pct.toFixed(1)}%`;
+    }
+
+    function isTmTileLegible(t) {
+      const normal = t.w >= 34 && t.h >= 22 && (t.w * t.h) >= 900;
+      const tallNarrow = t.w >= 20 && t.w < 44 && t.h >= 52 && (t.w * t.h) >= 1040;
+      return normal || tallNarrow;
     }
 
     async function fetchTop100Heatmap() {
@@ -38808,33 +38805,29 @@ ${JSON.stringify(compactPayload)}`;
         if (res.ok) {
           const json = await res.json();
           if (json && json.ok && Array.isArray(json.items) && json.items.length >= 20) {
-            const liveBridgeMap = new Map();
-            try {
-              const bridgeRows = (window.__mfV86Bridge && window.__mfV86Bridge.getMarketData) ? window.__mfV86Bridge.getMarketData() : [];
-              bridgeRows.forEach(br => {
-                if (br && br.symbol) liveBridgeMap.set(String(br.symbol).toUpperCase(), br);
-              });
-            } catch (_) {}
+            const prevBySym = new Map(tmApiCache.items.map(x => [x.symbol, x]));
             tmApiCache = {
               ts: Date.now(),
               items: json.items.map(it => {
                 const sym = String(it.symbol || '').toUpperCase();
-                const br = liveBridgeMap.get(sym);
-                const parsedPct = tmParseFiniteNum(it, [
-                  'change24hPct', 'price_change_percentage_24h', 'change24h',
-                  'percent_change_24h', 'priceChangePercent', 'priceChange24h',
-                  'change_24h', 'pct24h', 'price_change_24h_pct', 'delta24h', 'change24hPercent'
-                ]);
-                const fallbackPct = br ? tmParseFiniteNum(br, ['change24h', 'price_change_percentage_24h', 'change24hPct']) : null;
-                const parsedPrice = tmParseFiniteNum(it, ['priceUsd', 'current_price', 'price', 'lastPrice']);
-                const parsedMcap = tmParseFiniteNum(it, ['mcapUsd', 'market_cap', 'marketCap', 'mcap']);
+                const parsedCh = tmParseFiniteChange(
+                  it.change24hPct,
+                  it.price_change_percentage_24h,
+                  it.change24h,
+                  it.price_change_percentage_24h_in_currency,
+                  it.priceChangePercent
+                );
+                const prev = prevBySym.get(sym);
+                const finalCh = parsedCh !== null ? parsedCh : (prev && Number.isFinite(prev.change24h) ? prev.change24h : null);
+                const px = Number(it.priceUsd ?? it.current_price ?? it.price);
+                const mc = Number(it.mcapUsd ?? it.market_cap ?? it.marketCap);
                 return {
                   id: it.id || sym.toLowerCase(),
                   symbol: sym,
-                  name: it.name || sym || '',
-                  price: (parsedPrice !== null && parsedPrice > 0) ? parsedPrice : ((br && Number.isFinite(br.price)) ? br.price : 0),
-                  change24h: parsedPct !== null ? parsedPct : (fallbackPct !== null ? fallbackPct : 0),
-                  marketCap: (parsedMcap !== null && parsedMcap > 0) ? parsedMcap : 0
+                  name: it.name || sym,
+                  price: Number.isFinite(px) && px > 0 ? px : ((prev && prev.price) || 0),
+                  change24h: finalCh,
+                  marketCap: Number.isFinite(mc) && mc > 0 ? mc : ((prev && prev.marketCap) || 0)
                 };
               })
             };
@@ -38846,16 +38839,16 @@ ${JSON.stringify(compactPayload)}`;
     }
 
     function tmColor(pct) {
-      if (!Number.isFinite(pct) || Math.abs(pct) < 0.05) { // align with 1-decimal 0.0% display (USDC fix)
+      if (!Number.isFinite(pct) || Math.abs(pct) < 0.005) {
         return isLight() ? 'rgba(100, 116, 139, 0.78)' : 'rgba(71, 85, 105, 0.80)';
       }
       const mag = Math.min(1, Math.abs(pct) / 7);
       if (isLight()) {
-        if (pct > 0) return `rgba(14, 146, 102, ${(0.84 + mag * 0.16).toFixed(2)})`;
-        return `rgba(209, 56, 83, ${(0.84 + mag * 0.16).toFixed(2)})`;
+        if (pct > 0) return `rgba(14, 146, 102, ${(0.76 + mag * 0.24).toFixed(2)})`;
+        return `rgba(209, 56, 83, ${(0.76 + mag * 0.24).toFixed(2)})`;
       } else {
-        if (pct > 0) return `rgba(75, 184, 146, ${(0.72 + mag * 0.24).toFixed(2)})`;
-        return `rgba(226, 120, 138, ${(0.72 + mag * 0.24).toFixed(2)})`;
+        if (pct > 0) return `rgba(75, 184, 146, ${(0.64 + mag * 0.32).toFixed(2)})`;
+        return `rgba(226, 120, 138, ${(0.64 + mag * 0.32).toFixed(2)})`;
       }
     }
 
@@ -38878,26 +38871,27 @@ ${JSON.stringify(compactPayload)}`;
         ? tmApiCache.items
         : ((window.__mfV86Bridge && window.__mfV86Bridge.getMarketData) ? window.__mfV86Bridge.getMarketData() : []);
       const prepared = raw.map(c => {
-        const mc = c.marketCap > 0 ? c.marketCap : ((FALLBACK_MCAP_B[c.symbol] || 0.4) * 1e9);
-        const rawCh = tmParseFiniteNum(c, ['change24h', 'change24hPct', 'price_change_percentage_24h', 'percent_change_24h']);
+        const sym = String(c.symbol || '').toUpperCase();
+        const mc = c.marketCap > 0 ? c.marketCap : ((FALLBACK_MCAP_B[sym] || 0.4) * 1e9);
+        const ch = tmParseFiniteChange(c.change24h, c.change24hPct, c.price_change_percentage_24h);
         return {
           id: c.id,
-          symbol: String(c.symbol || '').toUpperCase(),
+          symbol: sym,
           name: c.name,
           price: c.price,
-          change24h: rawCh !== null ? rawCh : 0,
+          change24h: ch,
           marketCap: mc,
           weight: Math.pow(mc, 0.35), // balanced root scaling (0.35) so lower-rank labels stay crisp and legible
-          group: classifyTmGroup(c.symbol)
+          group: classifyTmGroup(sym)
         };
       }).filter(c => {
         if (tmActiveGroup === 'all') return true;
-        if (tmActiveGroup === 'etf') return TM_ETF_SET.has(c.symbol);
+        if (tmActiveGroup === 'etf') return TM_SPOT_ETF_SYMS.has(c.symbol);
         return c.group === tmActiveGroup;
       });
 
       if (!prepared.length) {
-        if (statEl) statEl.textContent = '0 ارز';
+        if (statEl) statEl.textContent = '۰ ارز';
         stage.innerHTML = `<div class="h-full flex items-center justify-center text-xs font-bold opacity-65">در این گروه داده‌ای یافت نشد.</div>`;
         return;
       }
@@ -38905,38 +38899,33 @@ ${JSON.stringify(compactPayload)}`;
       const rect = stage.getBoundingClientRect();
       const W = Math.max(260, rect.width || 700);
       const H = Math.max(300, rect.height || 420);
-      // Omit unreadable tiny/sliver tiles and reflow cleanly so remaining tiles fill the stage
-      const isReadableTile = (t) => {
-        const isTall = t.w >= 20 && t.w < 44 && t.h >= 48;
-        const isWide = t.w >= 30 && t.h >= 22;
-        return (isTall || isWide) && (t.w * t.h >= 660);
-      };
-      let layoutPool = prepared.slice();
-      let tiles = [];
-      for (let pass = 0; pass < 6; pass++) {
-        tiles = squarifyLayout(layoutPool, 0, 0, W, H);
-        const badIds = new Set(tiles.filter(t => !isReadableTile(t)).map(t => t.item.id));
-        if (!badIds.size || badIds.size >= layoutPool.length) break;
-        const nextPool = layoutPool.filter(it => !badIds.has(it.id));
-        if (nextPool.length === layoutPool.length || nextPool.length === 0) break;
-        layoutPool = nextPool;
+
+      // Iteratively prune unreadable tiny sliver tiles and reflow remaining tiles cleanly across W x H
+      let pool = prepared.slice().sort((a, b) => b.weight - a.weight);
+      let tiles = squarifyLayout(pool, 0, 0, W, H);
+      for (let guard = 0; guard < 12 && pool.length > 6; guard++) {
+        const badIds = new Set(tiles.filter(t => !isTmTileLegible(t)).map(t => t.item.id));
+        if (badIds.size === 0) break;
+        const nextPool = pool.filter(it => !badIds.has(it.id));
+        if (nextPool.length === pool.length || nextPool.length === 0) break;
+        pool = nextPool.length >= 6 ? nextPool : pool.slice(0, Math.min(pool.length, 6));
+        tiles = squarifyLayout(pool, 0, 0, W, H);
       }
 
       if (statEl) {
-        const renderedItems = tiles.map(t => t.item);
-        const up = renderedItems.filter(x => x.change24h >= 0.05).length;
-        const down = renderedItems.filter(x => x.change24h <= -0.05).length;
-        const flat = renderedItems.length - up - down;
+        const up = tiles.filter(t => Number.isFinite(t.item.change24h) && t.item.change24h >= 0.005).length;
+        const down = tiles.filter(t => Number.isFinite(t.item.change24h) && t.item.change24h <= -0.005).length;
+        const flat = tiles.length - up - down;
         statEl.textContent = flat > 0
-          ? `${renderedItems.length} ارز · ${up} مثبت / ${down} منفی / ${flat} خنثی`
-          : `${renderedItems.length} ارز · ${up} مثبت / ${down} منفی`;
+          ? `${tiles.length} ارز · ${up} مثبت / ${down} منفی / ${flat} خنثی`
+          : `${tiles.length} ارز · ${up} مثبت / ${down} منفی`;
       }
 
       stage.innerHTML = tiles.map(t => {
         const c = t.item;
-        const isTallNarrow = t.w >= 16 && t.w < 44 && t.h >= 46;
-        const canShowSym = (t.w >= 26 && t.h >= 18) || isTallNarrow;
-        const ch = Math.abs(c.change24h) < 0.05 ? '0.0%' : `${c.change24h > 0 ? '+' : ''}${c.change24h.toFixed(1)}%`;
+        const isTallNarrow = t.w >= 20 && t.w < 44 && t.h >= 52;
+        const canShowSym = (t.w >= 34 && t.h >= 22) || isTallNarrow;
+        const ch = tmFormatPct(c.change24h, false);
         const minDim = Math.min(t.w, t.h);
         const fs = isTallNarrow
           ? Math.max(8.0, Math.min(12.5, t.w * 0.36))
@@ -38960,7 +38949,8 @@ ${JSON.stringify(compactPayload)}`;
           : `${canShowSym ? `<div style="${symStyle}" dir="ltr">${esc(c.symbol)}</div>` : ''}
              ${canShowPct ? `<div style="${pctStyle}" dir="ltr">${esc(ch)}</div>` : ''}
              ${showPrice ? `<div style="font-size:10px;opacity:0.85;margin-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums;" dir="ltr">${esc(fmtPrice(c.price))}</div>` : ''}`;
-        return `<div class="v86-tm-tile" data-tm-id="${esc(c.id)}" data-tm-sym="${esc(c.symbol)}" data-tm-price="${c.price}" data-tm-mc="${c.marketCap}" data-tm-ch="${c.change24h}"
+        const chAttr = Number.isFinite(c.change24h) ? c.change24h : '';
+        return `<div class="v86-tm-tile" data-tm-id="${esc(c.id)}" data-tm-sym="${esc(c.symbol)}" data-tm-price="${c.price}" data-tm-mc="${c.marketCap}" data-tm-ch="${chAttr}"
           style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;background:${tmColor(c.change24h)};overflow:hidden;">
           ${innerHtml}
         </div>`;
@@ -38971,11 +38961,13 @@ ${JSON.stringify(compactPayload)}`;
         const sym = el.getAttribute('data-tm-sym');
         const pr = Number(el.getAttribute('data-tm-price'));
         const mc = Number(el.getAttribute('data-tm-mc'));
-        const ch = Number(el.getAttribute('data-tm-ch'));
+        const rawCh = el.getAttribute('data-tm-ch');
+        const ch = (rawCh !== null && rawCh !== '' && Number.isFinite(Number(rawCh))) ? Number(rawCh) : NaN;
+        const chColor = (!Number.isFinite(ch) || Math.abs(ch) < 0.005) ? '#64748B' : (ch > 0 ? 'var(--v86-pos)' : 'var(--v86-neg)');
         tip.innerHTML = `<div class="font-black text-[12px]" dir="ltr">${esc(sym)}</div>
           <div class="flex justify-between gap-3" dir="ltr"><span class="opacity-70">Price</span><b>${esc(fmtPrice(pr))}</b></div>
           <div class="flex justify-between gap-3" dir="ltr"><span class="opacity-70">MCap</span><b>${esc(fmtUsdCompact(mc))}</b></div>
-          <div class="flex justify-between gap-3" dir="ltr"><span class="opacity-70">24h</span><b style="color:${Math.abs(ch)<0.05?'#64748B':(ch>0?'var(--v86-pos)':'var(--v86-neg)')}">${Math.abs(ch)<0.05?'0.00%':`${ch>0?'+':''}${ch.toFixed(2)}%`}</b></div>`;
+          <div class="flex justify-between gap-3" dir="ltr"><span class="opacity-70">24h</span><b style="color:${chColor}">${tmFormatPct(ch, true)}</b></div>`;
         tip.classList.add('is-visible');
         const px = (ev.clientX || (ev.touches && ev.touches[0].clientX) || 120) + 12;
         const py = (ev.clientY || (ev.touches && ev.touches[0].clientY) || 120) + 12;
@@ -42022,24 +42014,26 @@ ${JSON.stringify(compactPayload)}`;
           delete _scrSheetCloseTimers[sheetId];
         }
         if (_scrSheetOpenRafs[sheetId]) {
-          cancelAnimationFrame(_scrSheetOpenRafs[sheetId]);
+          if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(_scrSheetOpenRafs[sheetId]);
           delete _scrSheetOpenRafs[sheetId];
         }
         if (sheetId === 'scrWatchlistSheet') {
-          if (sh) {
-            sh.classList.remove('hidden', 'is-closing');
-            void sh.offsetWidth;
-          }
-          if (bd) {
-            bd.classList.remove('hidden', 'is-closing');
-            void bd.offsetWidth;
+          if (bd) bd.classList.remove('hidden', 'is-closing');
+          if (sh) sh.classList.remove('hidden', 'is-closing');
+          if (sh) void sh.offsetWidth;
+          if (bd) void bd.offsetWidth;
+          const applyOpen = () => {
+            delete _scrSheetOpenRafs[sheetId];
+            if (bd) bd.classList.add('open');
+            if (sh) sh.classList.add('open');
+            syncBodyLock();
+          };
+          if (typeof requestAnimationFrame === 'function') {
+            _scrSheetOpenRafs[sheetId] = requestAnimationFrame(applyOpen);
+          } else {
+            applyOpen();
           }
           syncBodyLock();
-          _scrSheetOpenRafs[sheetId] = requestAnimationFrame(() => {
-            delete _scrSheetOpenRafs[sheetId];
-            if (sh && !sh.classList.contains('hidden')) sh.classList.add('open');
-            if (bd && !bd.classList.contains('hidden')) bd.classList.add('open');
-          });
           return;
         }
         if (sh) sh.classList.add('open');
@@ -42050,13 +42044,13 @@ ${JSON.stringify(compactPayload)}`;
       function closeSheet(sheetId, bdId) {
         const sh = document.getElementById(sheetId);
         const bd = document.getElementById(bdId);
-        if (_scrSheetOpenRafs[sheetId]) {
-          cancelAnimationFrame(_scrSheetOpenRafs[sheetId]);
-          delete _scrSheetOpenRafs[sheetId];
-        }
         if (_scrSheetCloseTimers[sheetId]) {
           clearTimeout(_scrSheetCloseTimers[sheetId]);
           delete _scrSheetCloseTimers[sheetId];
+        }
+        if (_scrSheetOpenRafs[sheetId]) {
+          if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(_scrSheetOpenRafs[sheetId]);
+          delete _scrSheetOpenRafs[sheetId];
         }
         if (sheetId === 'scrWatchlistSheet') {
           if (sh) {
