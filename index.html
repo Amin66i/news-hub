@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- index_v120_final.html — myFeed Frontend v120 (LiqMap Display Settings iOS Scroll Lock + Reset Defaults Button w/ localStorage | Single-Row #v92LmInlineToolbar w/ Dead-Center SVG Zoom Icons | Clean CoinGlass LiqMap Visuals: No Green/Red Key Dashed Lines, Continuous Bands, Round nicePriceStep Y-Axis Ticks, 11% Default Noise Floor | Fix Stray toFixed(1) Sites | All v119-v115 Invariants Intact)
+<!-- index_v121_final.html — myFeed Frontend v121 (CoinGlass Gapless LiqMap Bands Default + Gapless Heat ZERO Fabrication | Relocate #v86LmSettingsDrawer + #v89LmSettingsBackdrop Direct Under <body> w/ z-index 9995/9992, Floating Rounded Modal & Smooth Inner Scroll Lock | Eliminate Global ~34px White Bottom Safe-Area Bar via Oversized Fixed Backdrops -80px/-20px | All v120-v115 Invariants Intact)
+     Prev: index_v120_final.html — myFeed Frontend v120 (LiqMap Display Settings iOS Scroll Lock + Reset Defaults Button w/ localStorage | Single-Row #v92LmInlineToolbar w/ Dead-Center SVG Zoom Icons | Clean CoinGlass LiqMap Visuals: No Green/Red Key Dashed Lines, Continuous Bands, Round nicePriceStep Y-Axis Ticks, 11% Default Noise Floor | Fix Stray toFixed(1) Sites | All v119-v115 Invariants Intact)
      Prev: index_v119_final.html — myFeed Frontend v119 (Floating Rounded iOS Modal #scrWatchlistSheet w/ Real rAF Open/Close Animations & Zero Bottom Cutoff | Fix 0.0% Bug via Finite Null-Safe Parsing & 0.005% Threshold Across Main Watchlist + Market Heat Map | Prune Unreadable Tiny Heatmap Slivers + Accurate Tile Count | Add Spot ETF Filter Pill Before AI | All v118/v117/v116/v115 Invariants Intact)
      Prev: index_v118_final.html — myFeed Frontend v118 (Glossary Drawer Badge: ۲۶۵ مطلب + Dynamic Persian Count Sync After glossary.json Load + Removed Redundant Market Heatmap Row & Numbering from Hamburger Drawer Headings | All v117/v116/v115/v114 Invariants Intact)
      Prev: index_v117_final.html — myFeed Frontend v117 (Whale Alert Clean White Frosted Glass Capsules Zero Color Wash + Taller Airy Vertical Height + Seamless #scrWatchlistSheet Bottom Safe-Area Skirt Zero Cutoff/Band | All v116/v115/v114 Invariants Intact)
@@ -584,11 +585,12 @@
     /* v119: True floating rounded iOS modal window for #scrWatchlistSheet + dimmed blurred backdrop */
     html body #scrWatchlistBackdrop {
       position: fixed !important;
-      inset: 0 !important;
-      top: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
-      bottom: 0 !important;
+      top: -80px !important;
+      bottom: -80px !important;
+      left: -20px !important;
+      right: -20px !important;
+      width: auto !important;
+      height: auto !important;
       z-index: 9992 !important;
       background: rgba(0, 0, 0, 0.55) !important;
       backdrop-filter: blur(8px) !important;
@@ -12684,61 +12686,100 @@
       box-shadow: 0 4px 14px rgba(14, 146, 102, 0.16);
     }
 
-    /* LiqMap Settings Backdrop + Full-Screen Mobile Settings */
+    /* v121: Floating rounded Display settings modal (direct child of body, z-index 9995) + full-physical-viewport backdrop (z-index 9992) */
+    html body #v89LmSettingsBackdrop,
     .v89-lm-settings-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 128;
-      background: rgba(6, 8, 15, 0.45);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      position: fixed !important;
+      top: -80px !important;
+      bottom: -80px !important;
+      left: -20px !important;
+      right: -20px !important;
+      width: auto !important;
+      height: auto !important;
+      z-index: 9992 !important;
+      background: rgba(0, 0, 0, 0.55) !important;
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 220ms ease, visibility 0s linear 220ms;
+      transition: opacity 210ms ease, visibility 0s linear 230ms;
     }
+    html[data-theme="light"] body #v89LmSettingsBackdrop,
     html[data-theme="light"] .v89-lm-settings-backdrop {
-      background: rgba(15, 23, 42, 0.22);
+      background: rgba(15, 23, 42, 0.28) !important;
     }
+    html body #v89LmSettingsBackdrop.open,
     .v89-lm-settings-backdrop.open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
       transition: opacity 240ms ease, visibility 0s linear 0s;
     }
+    html body #v86LmSettingsDrawer,
     .v86-lm-settings-drawer {
       position: fixed !important;
-      top: 14px !important;
-      left: 14px !important;
-      bottom: 14px !important;
-      width: min(332px, calc(100vw - 28px)) !important;
-      z-index: 130 !important;
-      border-radius: 24px !important;
-      transform: translate3d(-24px, 0, 0) scale(0.98) !important;
-      visibility: hidden;
-      transition: transform 280ms cubic-bezier(0.32, 0.72, 0, 1), opacity 220ms ease, visibility 0s linear 260ms !important;
+      z-index: 9995 !important;
+      top: max(18px, calc(env(safe-area-inset-top, 0px) + 10px)) !important;
+      bottom: max(18px, calc(env(safe-area-inset-bottom, 0px) + 10px)) !important;
+      left: 12px !important;
+      right: 12px !important;
+      max-width: 520px !important;
+      width: auto !important;
+      height: auto !important;
+      max-height: none !important;
+      min-height: 0 !important;
+      margin: 0 auto !important;
+      border-radius: 28px !important;
+      padding: 14px 16px 14px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0 !important;
+      overflow: hidden !important;
+      background: #141923 !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06) !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transform: translate3d(0, 32px, 0) scale(0.96) !important;
+      transition: transform 210ms cubic-bezier(0.32, 0, 0.67, 0), opacity 210ms cubic-bezier(0.32, 0, 0.67, 0), visibility 0s linear 230ms !important;
     }
+    html[data-theme="light"] body #v86LmSettingsDrawer,
+    html[data-theme="light"] .v86-lm-settings-drawer {
+      background: #FFFFFF !important;
+      border: none !important;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.05) !important;
+      color: #0F172A !important;
+    }
+    html body #v86LmSettingsDrawer.open,
     .v86-lm-settings-drawer.open {
-      visibility: visible;
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
       transform: translate3d(0, 0, 0) scale(1) !important;
-      transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1), opacity 220ms ease, visibility 0s linear 0s !important;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s !important;
     }
-    @media (max-width: 767px) {
-      .v86-lm-settings-drawer {
-        top: 0 !important;
-        left: 0 !important;
-        right: 0 !important;
-        bottom: 0 !important;
-        width: 100vw !important;
-        height: 100dvh !important;
-        border-radius: 0 !important;
-        border: none !important;
-        padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)) !important;
-        transform: translate3d(0, 26px, 0) !important;
-      }
-      .v86-lm-settings-drawer.open {
-        transform: translate3d(0, 0, 0) !important;
-      }
+    .v121-lm-settings-header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--v86-border, rgba(15, 23, 42, 0.08));
+    }
+    .v121-lm-settings-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain !important;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 0 2px 10px;
+      touch-action: pan-y !important;
     }
       .v86-glossary-svg svg, .v86-glossary-svg svg text { direction: ltr !important; unicode-bidi: isolate !important; }
 
@@ -13147,9 +13188,7 @@
       overscroll-behavior: none !important;
     }
     #desktopMenuDrawer .mf-drawer-scroll,
-    #v86LmSettingsDrawer { overflow-y: auto !important; }
-    #desktopMenuDrawer .mf-drawer-scroll,
-    #v86LmSettingsDrawer,
+    #v121LmSettingsBody,
     #manageModal .manage-sheet-scroll,
     #manageModal [data-scroll] {
       overscroll-behavior: contain !important;
@@ -14809,6 +14848,79 @@
     </div>
     <div id="scrWatchlistBody" class="mf-v90-sheet-body space-y-2"></div>
   </div>
+
+  <!-- v121: Display settings floating modal & backdrop relocated directly under <body> (z-index 9995 / 9992) -->
+  <div id="v89LmSettingsBackdrop" class="v89-lm-settings-backdrop" aria-hidden="true"></div>
+  <aside id="v86LmSettingsDrawer" class="v86-lm-settings-drawer" role="dialog" aria-modal="true" aria-label="تنظیمات LiqMap" dir="ltr">
+    <div class="v121-lm-settings-header">
+      <span class="text-[13px] font-black">Display settings</span>
+      <button type="button" id="v86LmSettingsCloseBtn" class="v86-close-btn" style="width:28px;height:28px;font-size:11px;" aria-label="بستن تنظیمات">✕</button>
+    </div>
+    <div id="v121LmSettingsBody" class="v121-lm-settings-body">
+      <div class="space-y-2">
+        <div class="text-[10.5px] font-extrabold opacity-75">Pointer mode</div>
+        <div id="v94LmPointerGrid" class="v86-lm-opt-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"></div>
+      </div>
+      <div class="space-y-2">
+        <div class="text-[10.5px] font-extrabold opacity-75">Lens</div>
+        <div id="v86LmLensGrid" class="v86-lm-opt-grid"></div>
+      </div>
+      <div class="space-y-2">
+        <div class="text-[10.5px] font-extrabold opacity-75">Colours</div>
+        <div id="v86LmColorGrid" class="v86-lm-opt-grid"></div>
+      </div>
+      <div class="space-y-2">
+        <div class="text-[10.5px] font-extrabold opacity-75">Price</div>
+        <div id="v86LmPriceGrid" class="v86-lm-opt-grid"></div>
+      </div>
+      <div class="space-y-1 pt-1 border-t border-[var(--v86-border)]">
+        <div class="v94-lm-check-row" data-lm-check-row="keyLevels">
+          <button type="button" role="checkbox" aria-checked="true" class="v94-lm-check-box is-checked" data-lm-check="keyLevels" aria-label="Key levels">
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5L4.8 9.2L10 3"/></svg>
+          </button>
+          <div class="min-w-0">
+            <div class="v94-lm-check-title">Key levels</div>
+          </div>
+        </div>
+        <div class="v94-lm-check-row" data-lm-check-row="liqMap">
+          <button type="button" role="checkbox" aria-checked="true" class="v94-lm-check-box is-checked" data-lm-check="liqMap" aria-label="Liquidation map">
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5L4.8 9.2L10 3"/></svg>
+          </button>
+          <div class="min-w-0">
+            <div class="v94-lm-check-title">Liquidation map</div>
+          </div>
+        </div>
+        <div class="v94-lm-check-row" data-lm-check-row="longShortColors">
+          <button type="button" role="checkbox" aria-checked="false" class="v94-lm-check-box" data-lm-check="longShortColors" aria-label="Long / short colours">
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5L4.8 9.2L10 3"/></svg>
+          </button>
+          <div class="min-w-0">
+            <div class="v94-lm-check-title">Long / short colours</div>
+            <div class="v94-lm-check-help">colour by long and short instead of the palette; the display form stays</div>
+          </div>
+        </div>
+        <div class="v94-lm-check-row" data-lm-check-row="sidePanel">
+          <button type="button" role="checkbox" aria-checked="true" class="v94-lm-check-box is-checked" data-lm-check="sidePanel" aria-label="Side panel">
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5L4.8 9.2L10 3"/></svg>
+          </button>
+          <div class="min-w-0">
+            <div class="v94-lm-check-title">Side panel</div>
+            <div class="v94-lm-check-help">key levels, market overview and the other cards on the right; off, the chart takes the whole row</div>
+          </div>
+        </div>
+      </div>
+      <div class="pt-2 border-t border-[var(--v86-border)] space-y-2">
+        <button type="button" id="v120LmResetSettingsBtn" class="v120-lm-reset-settings-btn">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Reset to defaults</span>
+        </button>
+        <button type="button" id="v86LmScreenshotBtn" class="v86-lm-shot-btn">
+          <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>Screenshot</span>
+        </button>
+      </div>
+    </div>
+  </aside>
 
   <!-- v90: Screener Token Price Chart Sheet (Matching Main .wl-chart-sheet) -->
   <div id="scrChartBackdrop" class="wl-chart-backdrop" aria-hidden="true"></div>
@@ -37684,76 +37796,7 @@ ${JSON.stringify(compactPayload)}`;
             </aside>
           </div>
 
-          <div id="v89LmSettingsBackdrop" class="v89-lm-settings-backdrop" aria-hidden="true"></div>
-          <!-- Full Settings Drawer inside LiqMap (CoinGlass Parity) -->
-          <aside id="v86LmSettingsDrawer" class="v86-lm-settings-drawer" aria-label="تنظیمات LiqMap" dir="ltr">
-            <div class="flex items-center justify-between pb-2 border-b border-[var(--v86-border)]">
-              <span class="text-[12.5px] font-black">Display settings</span>
-              <button type="button" id="v86LmSettingsCloseBtn" class="v86-close-btn" style="width:28px;height:28px;font-size:11px;" aria-label="بستن تنظیمات">✕</button>
-            </div>
-            <div class="space-y-2">
-              <div class="text-[10.5px] font-extrabold opacity-75">Pointer mode</div>
-              <div id="v94LmPointerGrid" class="v86-lm-opt-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"></div>
-            </div>
-            <div class="space-y-2">
-              <div class="text-[10.5px] font-extrabold opacity-75">Lens</div>
-              <div id="v86LmLensGrid" class="v86-lm-opt-grid"></div>
-            </div>
-            <div class="space-y-2">
-              <div class="text-[10.5px] font-extrabold opacity-75">Colours</div>
-              <div id="v86LmColorGrid" class="v86-lm-opt-grid"></div>
-            </div>
-            <div class="space-y-2">
-              <div class="text-[10.5px] font-extrabold opacity-75">Price</div>
-              <div id="v86LmPriceGrid" class="v86-lm-opt-grid"></div>
-            </div>
-            <div class="space-y-1 pt-1 border-t border-[var(--v86-border)]">
-              <div class="v94-lm-check-row" data-lm-check-row="keyLevels">
-                <button type="button" role="checkbox" aria-checked="true" class="v94-lm-check-box is-checked" data-lm-check="keyLevels" aria-label="Key levels">
-                  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5L4.8 9.2L10 3"/></svg>
-                </button>
-                <div class="min-w-0">
-                  <div class="v94-lm-check-title">Key levels</div>
-                </div>
-              </div>
-              <div class="v94-lm-check-row" data-lm-check-row="liqMap">
-                <button type="button" role="checkbox" aria-checked="true" class="v94-lm-check-box is-checked" data-lm-check="liqMap" aria-label="Liquidation map">
-                  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5L4.8 9.2L10 3"/></svg>
-                </button>
-                <div class="min-w-0">
-                  <div class="v94-lm-check-title">Liquidation map</div>
-                </div>
-              </div>
-              <div class="v94-lm-check-row" data-lm-check-row="longShortColors">
-                <button type="button" role="checkbox" aria-checked="false" class="v94-lm-check-box" data-lm-check="longShortColors" aria-label="Long / short colours">
-                  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5L4.8 9.2L10 3"/></svg>
-                </button>
-                <div class="min-w-0">
-                  <div class="v94-lm-check-title">Long / short colours</div>
-                  <div class="v94-lm-check-help">colour by long and short instead of the palette; the display form stays</div>
-                </div>
-              </div>
-              <div class="v94-lm-check-row" data-lm-check-row="sidePanel">
-                <button type="button" role="checkbox" aria-checked="true" class="v94-lm-check-box is-checked" data-lm-check="sidePanel" aria-label="Side panel">
-                  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5L4.8 9.2L10 3"/></svg>
-                </button>
-                <div class="min-w-0">
-                  <div class="v94-lm-check-title">Side panel</div>
-                  <div class="v94-lm-check-help">key levels, market overview and the other cards on the right; off, the chart takes the whole row</div>
-                </div>
-              </div>
-            </div>
-            <div class="pt-2 border-t border-[var(--v86-border)] space-y-2">
-              <button type="button" id="v120LmResetSettingsBtn" class="v120-lm-reset-settings-btn">
-                <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-                <span>Reset to defaults</span>
-              </button>
-              <button type="button" id="v86LmScreenshotBtn" class="v86-lm-shot-btn">
-                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                <span>Screenshot</span>
-              </button>
-            </div>
-          </aside>
+          <!-- v121: #v89LmSettingsBackdrop & #v86LmSettingsDrawer relocated directly under <body> -->
         </div>
 
         <div class="flex items-center justify-between gap-2 text-[10.5px] font-bold flex-wrap px-1" dir="ltr">
@@ -39163,7 +39206,7 @@ ${JSON.stringify(compactPayload)}`;
     const LM_SETTINGS_STORAGE_KEY = 'myfeed_lm_display_settings_v1';
     const LM_DEFAULT_SETTINGS = Object.freeze({
       pointerMode: 'Pan',
-      lens: 'Heat',
+      lens: 'Bands',
       palette: 'Magma',
       priceMode: 'Line',
       keyLevels: false,
@@ -40901,9 +40944,12 @@ ${JSON.stringify(compactPayload)}`;
                 ctx.fillStyle = getLmColor(inten, b.side, alpha);
                 ctx.fillRect(x0 + padG, yRow, Math.max(1 / dpr, cellW - padG * 2), barH);
               } else {
-                // Default 'Heat' — razor-sharp fixed-row horizontal ribbon (ZERO blur, ZERO checkerboard!)
+                // 'Heat' — gapless fixed-row horizontal ribbon strictly from real recorded 30-min snapshots (ZERO fabrication)
+                const heatY = Math.floor(padT + (rowCount - 1 - r) * rowH);
+                const heatH = Math.ceil(rowH) + 0.85;
+                const heatW = cellW + (isConsecutiveNext ? 0.65 : 0);
                 ctx.fillStyle = getLmColor(inten, b.side, alpha);
-                ctx.fillRect(x0, yRow, cellW, barH);
+                ctx.fillRect(x0, heatY, heatW, heatH);
               }
             });
           }
@@ -41742,9 +41788,24 @@ ${JSON.stringify(compactPayload)}`;
     const lmSetBackdrop = document.getElementById('v89LmSettingsBackdrop');
     let _lmLockedScrollY = 0;
     let _lmScrollLocked = false;
+    let _lmTouchStartY = 0;
+    const _lmOnTouchStart = (ev) => {
+      if (ev.touches && ev.touches.length) _lmTouchStartY = ev.touches[0].clientY;
+    };
     const _lmBlockBgTouch = (ev) => {
       if (!_lmScrollLocked) return;
-      if (lmSetDrawer && lmSetDrawer.contains(ev.target)) return;
+      const bodyEl = document.getElementById('v121LmSettingsBody');
+      if (bodyEl && bodyEl.contains(ev.target)) {
+        const curY = (ev.touches && ev.touches.length) ? ev.touches[0].clientY : _lmTouchStartY;
+        const deltaY = curY - _lmTouchStartY;
+        const atTop = bodyEl.scrollTop <= 0;
+        const atBottom = (bodyEl.scrollTop + bodyEl.clientHeight) >= (bodyEl.scrollHeight - 1);
+        const cannotScroll = bodyEl.scrollHeight <= bodyEl.clientHeight + 1;
+        if (cannotScroll || (atTop && deltaY > 0) || (atBottom && deltaY < 0)) {
+          ev.preventDefault();
+        }
+        return;
+      }
       ev.preventDefault();
     };
     const lockLmSettingsScroll = () => {
@@ -41757,12 +41818,14 @@ ${JSON.stringify(compactPayload)}`;
       document.body.style.left = '0';
       document.body.style.right = '0';
       document.body.style.width = '100%';
+      document.addEventListener('touchstart', _lmOnTouchStart, { passive: true });
       document.addEventListener('touchmove', _lmBlockBgTouch, { passive: false });
     };
     const unlockLmSettingsScroll = () => {
       if (!_lmScrollLocked) return;
       _lmScrollLocked = false;
       const restoreY = _lmLockedScrollY;
+      document.removeEventListener('touchstart', _lmOnTouchStart);
       document.removeEventListener('touchmove', _lmBlockBgTouch);
       document.documentElement.classList.remove('v120-lm-scroll-lock');
       document.body.style.position = '';
