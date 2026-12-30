@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- index_v110_final.html — myFeed Frontend v110 (Official TradingView Crisp SVG Logos for All 10 Locked LiqMap Coins [incl. New Polygon XTVCPOLYG & Blue Cardano XTVCADA] | All v109 Invariants Intact)
+<!-- index_v111_final.html — myFeed Frontend v111 (Fix Missing priceSeries Line from Real histCols Spots + Zero-Checkerboard Density-Matched Fixed Price-Row Grid + Clean pendingFirstCron Handling w/ Zero Stale Chart/KPIs | All v110 TradingView Logos & Invariants Intact)
+     Prev: index_v110_final.html — myFeed Frontend v110 (Official TradingView Crisp SVG Logos for All 10 Locked LiqMap Coins [incl. New Polygon XTVCPOLYG & Blue Cardano XTVCADA] | All v109 Invariants Intact)
      Prev: index_v109_final.html — myFeed Frontend v109 (Locked 10-Coin LiqMap Watchlist w/ Unmodified Coin Logos + Removed #v106LmHistoryPill + Unified Single CoinGlass Fixed-Row Chart Style [No Mode B] + 30-Min Cron intervalSec=1800/48 Cols + X-Axis minGapPx=46 Collision Fix)
      Prev: index_v108_final.html — myFeed Frontend v108 (Mode A Fixed Uniform Price-Row Bucketing Zero Checkerboard + Terminal Spot Line Connection to Dashed Spot Pill + Natural Persian Duration Formatting)
      Prev: index_v107_final.html — myFeed Frontend v107 (Seamless Zero-Gap CoinGlass Horizontal Ribbon Mode A + Solid Opaque #v91LmSymPopover w/ Sticky Search & Higher z-index + Full 207-Symbol Resilient Fetch/Filter)
@@ -38929,9 +38930,22 @@ ${JSON.stringify(compactPayload)}`;
     async function fetchLiqMap(force) {
       const sym = lmState.symbol;
       const reqSeq = (lmState._reqSeq = (lmState._reqSeq || 0) + 1);
-      if (!force && lmState.cache[sym] && (Date.now() - lmState.cache[sym].ts) < 60000) {
-        lmState.data = lmState.cache[sym].data;
+      // Immediately clear stale previous-coin canvas, KPIs, and histogram when switching symbols
+      if (!lmState.data || String(lmState.data.symbol || '').toUpperCase() !== sym) {
+        lmState.data = null;
+        lmState.lockedMinP = null;
+        lmState.lockedMaxP = null;
+        lmState.panX = 0;
+        lmState.panY = 0;
+        renderLmSummary();
+        drawLiqMap();
+      }
+      const cachedEntry = lmState.cache[sym];
+      const cacheTtlMs = (cachedEntry && cachedEntry.data && cachedEntry.data.pendingFirstCron) ? 10000 : 60000;
+      if (!force && cachedEntry && (Date.now() - cachedEntry.ts) < cacheTtlMs) {
+        lmState.data = cachedEntry.data;
         lmState.error = '';
+        setLmOverlay('', false);
         renderLmSummary();
         drawLiqMap();
         return;
@@ -38954,14 +38968,27 @@ ${JSON.stringify(compactPayload)}`;
         }
         if (!res.ok) throw new Error('خطای سرور (HTTP ' + res.status + ')');
         const json = await res.json();
+        if (reqSeq !== lmState._reqSeq || lmState.symbol !== sym) return;
+        // Handle pendingFirstCron cleanly BEFORE checking levels/heatmap!
+        if (json && json.ok !== false && json.pendingFirstCron === true) {
+          lmState.data = json;
+          lmState.cache[sym] = { ts: Date.now(), data: json };
+          setLmOverlay('', false);
+          return;
+        }
         if (!json || json.ok === false || (!Array.isArray(json.levels) && !json.heatmap)) {
           throw new Error('داده نقشه نقدینگی برای این جفت‌ارز در دسترس نیست');
         }
         if (!Array.isArray(json.priceSeries) || json.priceSeries.length < 2) {
           const klines = await fetchBinanceKlines(sym);
           if (klines.length >= 2) {
-            json.priceSeries = klines;
-            if (!Number(json.currentPrice)) json.currentPrice = klines[klines.length - 1].close;
+            const refP = Number(json.currentPrice) || 0;
+            const kClose = Number(klines[klines.length - 1].close) || 0;
+            // Only adopt Binance klines if price scale matches currentPrice (prevents Y-axis corruption)
+            if (!refP || (kClose > 0 && Math.abs(kClose - refP) / refP <= 0.25)) {
+              json.priceSeries = klines;
+              if (!refP) json.currentPrice = kClose;
+            }
           }
         }
         if (reqSeq !== lmState._reqSeq || lmState.symbol !== sym) return;
@@ -38971,6 +38998,7 @@ ${JSON.stringify(compactPayload)}`;
         setLmOverlay('', false);
       } catch (err) {
         if (reqSeq !== lmState._reqSeq || lmState.symbol !== sym) return;
+        lmState.data = null;
         lmState.error = 'امکان دریافت نقشه نقدینگی زنده وجود ندارد.';
         setLmOverlay(lmState.error, true);
       } finally {
@@ -39261,8 +39289,12 @@ ${JSON.stringify(compactPayload)}`;
       const st = document.getElementById('v86LmStatusBadge');
       if (!box) return;
       const d = lmState.data;
-      if (!d) {
+      if (!d || d.pendingFirstCron === true) {
         box.innerHTML = '';
+        if (upd) upd.textContent = '';
+        renderLmHistogramSlider();
+        if (typeof renderLmKeyLevelsStrip === 'function') renderLmKeyLevelsStrip();
+        if (typeof renderLmMarketOverview === 'function') renderLmMarketOverview();
         return;
       }
       if (st) st.textContent = '';
@@ -40134,7 +40166,7 @@ ${JSON.stringify(compactPayload)}`;
 
       const levels = Array.isArray(d.levels) ? d.levels : [];
       const series = Array.isArray(d.priceSeries) ? d.priceSeries : [];
-      const validSeries = series.filter(pt => {
+      let validSeries = series.filter(pt => {
         const p = Number(pt && (pt.close ?? pt.c ?? pt.price ?? pt.open ?? pt.o ?? (Array.isArray(pt) ? pt[1] : NaN)));
         return Number.isFinite(p) && p > 0;
       });
@@ -40153,6 +40185,16 @@ ${JSON.stringify(compactPayload)}`;
         if (nc) histCols.push(nc);
       }
       histCols.sort((a, b) => a.t - b.t);
+
+      // If Worker returned empty priceSeries (D1-locked) and Binance is blocked/mismatched, build real spot line from histCols!
+      if (validSeries.length < 2) {
+        const colSpots = histCols
+          .filter(c => Number(c.spot) > 0 && Number(c.t) > 0)
+          .map(c => ({ t: c.t, price: c.spot, close: c.spot }));
+        if (colSpots.length >= 2) {
+          validSeries = colSpots;
+        }
+      }
 
       // Compute exact 24h time window [windowStartTs, windowEndTs] unified across ALL 10 coins
       const DAY_MS = 24 * 60 * 60 * 1000;
@@ -40282,11 +40324,25 @@ ${JSON.stringify(compactPayload)}`;
         }
         if (lmState.liqMap) {
           const alphaAnim = Math.min(1, _ap * 1.25);
-          // Fixed uniform horizontal price-row grid across [minP, maxP] — eliminates staggered checkerboard squares!
-          const rowCount = Math.max(48, Math.min(96, Math.round(plotH / 4.2)));
+          // Density-matched fixed horizontal price-row grid across [minP, maxP] — eliminates sparse checkerboard gaps!
+          const stepSamples = [];
+          for (let ci = 0; ci < histCols.length; ci++) {
+            const pArr = histCols[ci].levels
+              .map(lv => lv.price)
+              .filter(p => p >= minP && p <= maxP)
+              .sort((a, b) => a - b);
+            for (let pi = 1; pi < pArr.length; pi++) {
+              const df = pArr[pi] - pArr[pi - 1];
+              if (df > rangeP * 0.002 && df < rangeP * 0.25) stepSamples.push(df);
+            }
+          }
+          stepSamples.sort((a, b) => a - b);
+          const medianStepP = stepSamples.length ? stepSamples[Math.floor(stepSamples.length * 0.5)] : (rangeP / 36);
+          const naturalRows = Math.round(rangeP / Math.max(rangeP / 72, medianStepP));
+          const rowCount = Math.max(24, Math.min(72, naturalRows || 36));
           const rowH = plotH / rowCount;
           const rowStepP = rangeP / rowCount;
-          const barH = Math.max(2.5, Math.round(rowH * 0.86));
+          const barH = Math.max(2.5, rowH - 0.35);
 
           // Bin each real snapshot column into fixed integer row indices using max USD per (col, row) (non-inflating!)
           const colBucketsList = new Array(histCols.length);
@@ -40441,6 +40497,16 @@ ${JSON.stringify(compactPayload)}`;
           ctx.stroke();
           ctx.restore();
         }
+      } else if (lmState.priceMode !== 'Hidden' && curPrice > 0) {
+        // Single-snapshot coin (e.g. NEAR awaiting 2nd Cron tick): show crisp spot anchor dot on the dashed line
+        const dotX = hasMatrix ? xOfTs(Math.max(lastSeriesTs, windowEndTs - COL_STEP_MS * 0.15)) : (padL + priceMaxW + xPan);
+        const dotY = yOf(curPrice);
+        ctx.save();
+        ctx.fillStyle = lightMode ? '#111827' : '#F3F4F6';
+        ctx.beginPath();
+        ctx.arc(dotX, dotY, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
       }
 
       // Highlight nearest real historical column when scrubbing
