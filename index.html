@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- index_v123_final.html — myFeed Frontend v123 (Surgical Cross-Chain Auto-Select Fix in Token Terminal Add Token Form: Generic Chain Normalization + Live DOM #ttChainSelect Re-Query + Safe Change Dispatch + Consistent Save Chain | All v122-v115 Invariants Intact)
+<!-- index_v124_final.html — myFeed Frontend v124 (myTSE Luminous Light Backdrop | Zero-Seam iOS WebKit Modal Blur Fix | Floating Rounded #whDetailSheet | Roomier Whale Alert Frosted Capsules | English ASCII Digits in LiqMap Summary Strip | Wider Y-Axis & Sleek Thin CoinGlass Bands Ribbons | All v123-v115 Invariants Intact)
+     Prev: index_v123_final.html — myFeed Frontend v123 (Surgical Cross-Chain Auto-Select Fix in Token Terminal Add Token Form: Generic Chain Normalization + Live DOM #ttChainSelect Re-Query + Safe Change Dispatch + Consistent Save Chain | All v122-v115 Invariants Intact)
      Prev: index_v122_final.html — myFeed Frontend v122 (Fix #v91LmSymPopover Clipping Inside #v92LmInlineToolbar via overflow:visible + High z-index Dropdown Card Showing All 10 Coins | True CoinGlass Merged Horizontal-Ribbon Renderer in Bands Mode w/ Zero Vertical Seams & Thin White Hairline Between Price Levels | Compact Single-Row #v92LmInlineToolbar Fitting 360px-390px w/ Zero Right-Edge Clipping | Delegate closeV86Modal/closeTopV86Modal to __v120CloseLmSettings | All v121-v115 Invariants Intact)
      Prev: index_v121_final.html — myFeed Frontend v121 (CoinGlass Gapless LiqMap Bands Default + Gapless Heat ZERO Fabrication | Relocate #v86LmSettingsDrawer + #v89LmSettingsBackdrop Direct Under <body> w/ z-index 9995/9992, Floating Rounded Modal & Smooth Inner Scroll Lock | Eliminate Global ~34px White Bottom Safe-Area Bar via Oversized Fixed Backdrops -80px/-20px | All v120-v115 Invariants Intact)
      Prev: index_v120_final.html — myFeed Frontend v120 (LiqMap Display Settings iOS Scroll Lock + Reset Defaults Button w/ localStorage | Single-Row #v92LmInlineToolbar w/ Dead-Center SVG Zoom Icons | Clean CoinGlass LiqMap Visuals: No Green/Red Key Dashed Lines, Continuous Bands, Round nicePriceStep Y-Axis Ticks, 11% Default Noise Floor | Fix Stray toFixed(1) Sites | All v119-v115 Invariants Intact)
@@ -383,7 +384,7 @@
   <link rel="manifest" href="./manifest.json" />
   <meta name="author" content="Amin Mehri" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta id="themeColorMeta" name="theme-color" content="#f5f7fa" />
+  <meta id="themeColorMeta" name="theme-color" content="#f7f8fc" />
   <link rel="apple-touch-icon" href="icon.jpg" />
   <link rel="icon" type="image/jpeg" href="icon.jpg" />
   <title>myFeed</title>
@@ -595,9 +596,9 @@
       height: auto !important;
       min-height: 100lvh !important;
       z-index: 9992 !important;
-      background: rgba(0, 0, 0, 0.55) !important;
-      backdrop-filter: blur(8px) !important;
-      -webkit-backdrop-filter: blur(8px) !important;
+      background: rgba(0, 0, 0, 0.50) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
       opacity: 0 !important;
       visibility: hidden !important;
       pointer-events: none !important;
@@ -605,7 +606,7 @@
       transition: opacity 210ms cubic-bezier(0.32, 0, 0.67, 0), visibility 0s linear 230ms !important;
     }
     html[data-theme="light"] body #scrWatchlistBackdrop {
-      background: rgba(15, 23, 42, 0.28) !important;
+      background: rgba(15, 23, 42, 0.24) !important;
     }
     html body #scrWatchlistBackdrop.open {
       opacity: 1 !important;
@@ -2052,7 +2053,7 @@
       background: linear-gradient(to bottom, #060810 0%, rgba(6, 8, 16, 0.55) 8%, rgba(6, 8, 16, 0) 20%);
     }
     html[data-theme="light"] .ambient-bg::after {
-      background: linear-gradient(to bottom, #f5f7fa 0%, rgba(245, 247, 250, 0.55) 8%, rgba(245, 247, 250, 0) 20%);
+      background: linear-gradient(to bottom, #f7f8fc 0%, rgba(247, 248, 252, 0.55) 8%, rgba(247, 248, 252, 0) 20%);
     }
 
     .glass-surface {
@@ -8311,25 +8312,29 @@
 
   <style id="myfeed-source-profile-theme">
     /* ===== Unified Crisp Cool Neutral (Light iOS) / Warm Obsidian (Dark iOS) / Flat Opaque (Android) ===== */
-    /* v106: Exact cool neutral Radar background across ALL Light Mode tabs (zero cream/peach/yellow!) */
+    /* v124: myTSE-harmonized crisp luminous Light Mode backdrop across ALL sections (Dark Mode 100% untouched) */
     html:not([data-theme="dark"]) {
-      --bg-base: #f5f7fa;
-      --bg-grad-1: rgba(226, 232, 240, 0.30);
-      --bg-grad-2: rgba(186, 230, 253, 0.16);
-      --bg-grad-3: rgba(233, 213, 255, 0.10);
+      --bg-base: #f7f8fc;
+      --bg-grad-1: rgba(255, 232, 206, 0.45);
+      --bg-grad-2: rgba(218, 229, 255, 0.38);
+      --bg-grad-3: rgba(218, 229, 255, 0.26);
     }
     html:not(.is-android):not([data-theme="dark"]),
     html:not(.is-android):not([data-theme="dark"]) body {
-      background-color: #f5f7fa !important;
-      background-image: none !important;
+      background-color: #f7f8fc !important;
+      background-image:
+        radial-gradient(circle at 88% 8%, rgba(255, 232, 206, 0.45) 0%, transparent 48%),
+        radial-gradient(circle at 12% 52%, rgba(218, 229, 255, 0.38) 0%, transparent 52%),
+        radial-gradient(circle at 80% 88%, rgba(218, 229, 255, 0.24) 0%, transparent 48%) !important;
+      background-attachment: fixed !important;
     }
     html:not(.is-android):not([data-theme="dark"]) .ambient-bg {
       opacity: 1 !important;
       background:
-        radial-gradient(circle at 14% 24%, rgba(226, 232, 240, 0.28), transparent 44%),
-        radial-gradient(circle at 86% 12%, rgba(186, 230, 253, 0.16), transparent 44%),
-        radial-gradient(circle at 80% 78%, rgba(233, 213, 255, 0.10), transparent 46%),
-        linear-gradient(165deg, #fcfdfe 0%, #f5f7fa 52%, #f9fafc 100%) !important;
+        radial-gradient(circle at 88% 8%, rgba(255, 232, 206, 0.45) 0%, transparent 48%),
+        radial-gradient(circle at 12% 52%, rgba(218, 229, 255, 0.38) 0%, transparent 52%),
+        radial-gradient(circle at 80% 88%, rgba(218, 229, 255, 0.24) 0%, transparent 48%),
+        #f7f8fc !important;
     }
     html:not(.is-android):not([data-theme="dark"]) .ambient-bg::before,
     html:not(.is-android):not([data-theme="dark"]) .ambient-bg::after {
@@ -9614,10 +9619,10 @@
       }
       html[data-theme="light"] #desktopHeaderBackdropShield {
         background: linear-gradient(to bottom,
-          rgba(251, 250, 248, 0.94) 0%,
-          rgba(248, 247, 245, 0.86) 66%,
-          rgba(246, 246, 248, 0.40) 88%,
-          rgba(246, 246, 248, 0) 100%);
+          rgba(247, 248, 252, 0.94) 0%,
+          rgba(247, 248, 252, 0.86) 66%,
+          rgba(247, 248, 252, 0.40) 88%,
+          rgba(247, 248, 252, 0) 100%);
       }
       html[data-theme="dark"] #desktopHeaderBackdropShield {
         background: linear-gradient(to bottom,
@@ -9642,13 +9647,13 @@
         filter: none !important;
         z-index: auto !important;
       }
-      /* v106: Crisp cool neutral desktop Light Mode (zero warm/peach orbs) */
+      /* v124: myTSE-harmonized desktop Light Mode backdrop */
       html[data-theme="light"] .ambient-bg {
         background:
-          radial-gradient(circle at 14% 24%, rgba(226, 232, 240, 0.28), transparent 44%),
-          radial-gradient(circle at 86% 12%, rgba(186, 230, 253, 0.16), transparent 44%),
-          radial-gradient(circle at 80% 78%, rgba(233, 213, 255, 0.10), transparent 46%),
-          linear-gradient(165deg, #fcfdfe 0%, #f5f7fa 52%, #f9fafc 100%) !important;
+          radial-gradient(circle at 88% 8%, rgba(255, 232, 206, 0.45) 0%, transparent 48%),
+          radial-gradient(circle at 12% 52%, rgba(218, 229, 255, 0.38) 0%, transparent 52%),
+          radial-gradient(circle at 80% 88%, rgba(218, 229, 255, 0.24) 0%, transparent 48%),
+          #f7f8fc !important;
       }
       /* Hide floating bottom nav bar & spacer on desktop; #bottomTabBar is moved into the header top row */
       .bottom-nav-wrap,
@@ -11220,69 +11225,87 @@
       object-fit: cover;
       display: block;
     }
-    /* Whale Detail Sheet */
+    /* Whale Detail Sheet (v124: Floating rounded modal on all 4 corners + pure translucent backdrop) */
     #whDetailBackdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 9980;
-      background: rgba(15, 23, 42, 0.36);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      position: fixed !important;
+      top: -80px !important;
+      bottom: -80px !important;
+      left: -20px !important;
+      right: -20px !important;
+      width: auto !important;
+      height: auto !important;
+      min-height: 100lvh !important;
+      z-index: 9992 !important;
+      background: rgba(15, 23, 42, 0.24) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 220ms ease;
+      transition: opacity 210ms ease, visibility 0s linear 230ms;
     }
-    #whDetailBackdrop.open { opacity: 1; pointer-events: auto; }
+    html[data-theme="dark"] #whDetailBackdrop {
+      background: rgba(0, 0, 0, 0.50) !important;
+    }
+    #whDetailBackdrop.open {
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+      transition: opacity 240ms ease, visibility 0s linear 0s !important;
+    }
     #whDetailSheet {
-      position: fixed;
-      left: 50%;
-      bottom: 0;
-      transform: translate(-50%, 104%);
-      width: min(520px, calc(100vw - 16px));
-      max-height: 84vh;
-      overflow-y: auto;
-      z-index: 9981;
-      border-radius: 26px 26px 18px 18px;
-      padding: 18px 18px calc(22px + env(safe-area-inset-bottom, 0px));
-      background: rgba(252, 253, 255, 0.94);
-      backdrop-filter: blur(30px) saturate(1.7);
-      -webkit-backdrop-filter: blur(30px) saturate(1.7);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 -10px 40px rgba(15, 23, 42, 0.14);
-      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      position: fixed !important;
+      left: 12px !important;
+      right: 12px !important;
+      max-width: 520px !important;
+      width: auto !important;
+      margin: 0 auto !important;
+      bottom: max(18px, calc(env(safe-area-inset-bottom, 0px) + 10px)) !important;
+      max-height: calc(100dvh - max(36px, env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px) + 20px)) !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+      z-index: 9995 !important;
+      border-radius: 28px !important;
+      padding: 18px 18px 20px !important;
+      background: #FFFFFF !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      border: none !important;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.05) !important;
+      color: #0F172A !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transform: translate3d(0, 32px, 0) scale(0.96) !important;
+      transition: transform 210ms cubic-bezier(0.32, 0, 0.67, 0), opacity 210ms cubic-bezier(0.32, 0, 0.67, 0), visibility 0s linear 230ms !important;
     }
     html[data-theme="dark"] #whDetailSheet {
-      background: rgba(18, 19, 24, 0.94);
-      border-color: rgba(255, 255, 255, 0.14);
-      box-shadow: 0 -12px 44px rgba(0, 0, 0, 0.55);
-      color: #f4f4f5;
+      background: #141923 !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06) !important;
+      color: #F4F4F5 !important;
     }
-    #whDetailSheet.open { transform: translate(-50%, -10px); }
+    #whDetailSheet.open {
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+      transform: translate3d(0, 0, 0) scale(1) !important;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s !important;
+    }
     @media (min-width: 1024px) {
       #whDetailSheet {
-        top: 50%;
-        bottom: auto;
-        left: 50%;
-        width: min(520px, calc(100vw - 32px));
-        max-height: min(88vh, 760px);
-        border-radius: 26px;
-        padding: 20px 22px 22px;
-        opacity: 0;
-        pointer-events: none;
-        visibility: hidden;
-        transform: translate3d(-50%, -46%, 0) scale(0.96);
-        box-shadow: 0 24px 64px rgba(15, 23, 42, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-        transition: transform 240ms cubic-bezier(0.4, 0, 1, 1), opacity 200ms ease, visibility 0s linear 240ms;
-      }
-      html[data-theme="dark"] #whDetailSheet {
-        box-shadow: 0 26px 70px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        top: 50% !important;
+        bottom: auto !important;
+        left: 50% !important;
+        right: auto !important;
+        width: min(520px, calc(100vw - 32px)) !important;
+        max-height: min(88vh, 760px) !important;
+        border-radius: 28px !important;
+        padding: 20px 22px 22px !important;
+        transform: translate3d(-50%, -46%, 0) scale(0.96) !important;
       }
       #whDetailSheet.open {
-        opacity: 1;
-        pointer-events: auto;
-        visibility: visible;
-        transform: translate3d(-50%, -50%, 0) scale(1);
-        transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+        transform: translate3d(-50%, -50%, 0) scale(1) !important;
       }
       #scrDetailSheet {
         top: 50% !important;
@@ -12610,12 +12633,20 @@
       text-overflow: ellipsis;
       margin: 0 !important;
     }
+    #v86LmSummaryGrid .v86-lm-kpi-row,
+    #v86LmSummaryGrid .v86-kpi-val,
+    #v86LmSummaryGrid .v86-lm-kpi-sub,
+    #v86LmUpdatedLabel {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-feature-settings: "ss01" 0, "locl" 0 !important;
+      font-variant-numeric: tabular-nums !important;
+      direction: ltr !important;
+    }
     #v86LmSummaryGrid .v86-lm-kpi-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 4px;
-      direction: ltr;
     }
     #v86LmSummaryGrid .v86-kpi-val {
       font-size: 13.5px !important;
@@ -12693,7 +12724,7 @@
     }
 
     /* v121: Floating rounded Display settings modal (direct child of body, z-index 9995) + full-physical-viewport backdrop (z-index 9992) */
-    /* v122: Seamless iOS Safari / PWA safe-area tint when any floating modal is open */
+    /* v124: Eliminate iOS ~34px bottom horizontal seam by blurring page content wrappers directly (zero backdrop-filter on fixed backdrops) */
     html.v122-modal-open,
     body.v122-modal-open {
       background: #090c11 !important;
@@ -12701,8 +12732,19 @@
     }
     html[data-theme="light"].v122-modal-open,
     html[data-theme="light"] body.v122-modal-open {
-      background: #b6bcc6 !important;
-      background-color: #b6bcc6 !important;
+      background-color: #f7f8fc !important;
+      background-image:
+        radial-gradient(circle at 88% 8%, rgba(255, 232, 206, 0.45) 0%, transparent 48%),
+        radial-gradient(circle at 12% 52%, rgba(218, 229, 255, 0.38) 0%, transparent 52%),
+        radial-gradient(circle at 80% 88%, rgba(218, 229, 255, 0.24) 0%, transparent 48%) !important;
+      background-attachment: fixed !important;
+    }
+    html.v122-modal-open .app-shell,
+    html.v122-modal-open #bottomNavWrap,
+    html.v122-modal-open #desktopHeaderBackdropShield {
+      filter: blur(7px) !important;
+      -webkit-filter: blur(7px) !important;
+      transition: filter 200ms ease;
     }
     html body #v89LmSettingsBackdrop,
     .v89-lm-settings-backdrop {
@@ -12715,9 +12757,9 @@
       height: auto !important;
       min-height: 100lvh !important;
       z-index: 9992 !important;
-      background: rgba(0, 0, 0, 0.55) !important;
-      backdrop-filter: blur(8px) !important;
-      -webkit-backdrop-filter: blur(8px) !important;
+      background: rgba(0, 0, 0, 0.50) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -12725,7 +12767,7 @@
     }
     html[data-theme="light"] body #v89LmSettingsBackdrop,
     html[data-theme="light"] .v89-lm-settings-backdrop {
-      background: rgba(15, 23, 42, 0.28) !important;
+      background: rgba(15, 23, 42, 0.24) !important;
     }
     html body #v89LmSettingsBackdrop.open,
     .v89-lm-settings-backdrop.open {
@@ -13834,9 +13876,9 @@
     .mf-wh-list {
       position: relative;
       z-index: 1;
-      gap: 7px !important;
+      gap: 9px !important;
     }
-    /* v117: Clean frosted white glass capsules (Light) / neutral frosted dark glass (Dark) + taller airy height */
+    /* v124: Roomier frosted white glass capsules on myTSE backdrop (Light) / neutral frosted dark glass (Dark) */
     .mf-wh-row,
     .mf-wh-row.is-acc-card,
     .mf-wh-row.is-dump-card,
@@ -13846,16 +13888,16 @@
       display: flex !important;
       flex-direction: column;
       justify-content: center;
-      gap: 6px !important;
+      gap: 8px !important;
       width: 100%;
-      padding: 11px 12px 11px 11px !important;
-      border-radius: 16px !important;
-      background: rgba(255, 255, 255, 0.82) !important;
+      padding: 14px 14px 14px 13px !important;
+      border-radius: 18px !important;
+      background: rgba(255, 255, 255, 0.86) !important;
       backdrop-filter: blur(14px) saturate(140%) !important;
       -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.90) !important;
-      border-right: 1px solid rgba(255, 255, 255, 0.90) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+      border: 1px solid rgba(255, 255, 255, 0.92) !important;
+      border-right: 1px solid rgba(255, 255, 255, 0.92) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 4px 14px rgba(15, 23, 42, 0.045) !important;
       transform: translate3d(0, 0, 0);
       -webkit-transform: translate3d(0, 0, 0);
       isolation: isolate;
@@ -13864,14 +13906,14 @@
       transition: background 0.16s ease, transform 0.14s ease !important;
     }
     button.mf-wh-row {
-      min-height: 66px !important;
+      min-height: 76px !important;
       max-height: none !important;
     }
     button.mf-wh-row::after {
       content: "";
       position: absolute;
-      top: 13px;
-      bottom: 13px;
+      top: 15px;
+      bottom: 15px;
       right: 0;
       width: 2.5px;
       border-radius: 99px;
@@ -14074,9 +14116,9 @@
     }
     html[data-theme="dark"] .mf-wh-time { color: #94a3b8 !important; }
     @media (min-width: 1024px) {
-      .mf-wh-list { gap: 7px !important; }
-      .mf-wh-row { padding: 7px 12px 7px 11px !important; border-radius: 15px !important; gap: 3px !important; }
-      button.mf-wh-row { min-height: 54px !important; max-height: 58px !important; }
+      .mf-wh-list { gap: 9px !important; }
+      .mf-wh-row { padding: 14px 14px 14px 13px !important; border-radius: 18px !important; gap: 8px !important; }
+      button.mf-wh-row { min-height: 76px !important; max-height: none !important; }
       .mf-wh-logo-wrap, .mf-wh-logo-wrap img { width: 22px !important; height: 22px !important; font-size: 8.5px !important; }
       .mf-wh-sym, .mf-wh-row .mf-wh-amt { font-size: 12px !important; }
       .mf-wh-row .mf-wh-smart-badge { padding: 2px 6.5px !important; font-size: 9.25px !important; }
@@ -31553,7 +31595,7 @@ ${JSON.stringify(compactPayload)}`;
         state.theme = theme === 'light' ? 'light' : 'dark';
         const isLight = state.theme === 'light';
         document.documentElement.setAttribute('data-theme', state.theme);
-        const themeHex = isLight ? '#f5f7fa' : '#060810';
+        const themeHex = isLight ? '#f7f8fc' : '#060810';
         if (themeColorMeta) {
           themeColorMeta.setAttribute('content', themeHex);
         }
@@ -37434,6 +37476,7 @@ ${JSON.stringify(compactPayload)}`;
       var b = document.getElementById('whDetailBackdrop');
       if (s) s.classList.remove('open');
       if (b) b.classList.remove('open');
+      if (typeof window.__v122SyncModalSafeArea === 'function') window.__v122SyncModalSafeArea();
       if (typeof syncBodyScrollLock === 'function') syncBodyScrollLock();
     }
     function buildMiniSparkSvg(pts, isPos) {
@@ -37565,6 +37608,7 @@ ${JSON.stringify(compactPayload)}`;
       }
       b.classList.add('open');
       s.classList.add('open');
+      if (typeof window.__v122SyncModalSafeArea === 'function') window.__v122SyncModalSafeArea();
       if (typeof syncBodyScrollLock === 'function') requestAnimationFrame(syncBodyScrollLock);
 
       if (!isStable) {
@@ -39930,34 +39974,34 @@ ${JSON.stringify(compactPayload)}`;
         return;
       }
       if (st) st.textContent = '';
-      if (upd) upd.textContent = d.updatedAt ? new Date(d.updatedAt).toLocaleTimeString('fa-IR', {hour:'2-digit',minute:'2-digit'}) : '';
+      if (upd) upd.textContent = d.updatedAt ? new Date(d.updatedAt).toLocaleTimeString('en-US', {hour:'2-digit',minute:'2-digit',hour12:false}) : '';
       const s = d.summary || {};
       const real = s.realLiquidations24h || (d.realLiquidations && d.realLiquidations.last24hTotals) || {};
       box.innerHTML = `
         <div class="v86-kpi-card">
           <div class="v86-kpi-lbl">نزدیک‌ترین کلاستر شورت</div>
-          <div class="v86-lm-kpi-row">
-            <div class="v86-kpi-val is-pos tabular-nums">${s.nearestShortPrice ? fmtAxisPrice(s.nearestShortPrice) : '--'}</div>
-            <div class="v86-lm-kpi-sub tabular-nums">${s.nearestShortUsd ? fmtUsdCompact(s.nearestShortUsd) : ''}</div>
+          <div class="v86-lm-kpi-row" dir="ltr" lang="en">
+            <div class="v86-kpi-val is-pos tabular-nums" dir="ltr" lang="en">${s.nearestShortPrice ? fmtAxisPrice(s.nearestShortPrice) : '--'}</div>
+            <div class="v86-lm-kpi-sub tabular-nums" dir="ltr" lang="en">${s.nearestShortUsd ? fmtUsdCompact(s.nearestShortUsd) : ''}</div>
           </div>
         </div>
         <div class="v86-kpi-card">
           <div class="v86-kpi-lbl">نزدیک‌ترین کلاستر لانگ</div>
-          <div class="v86-lm-kpi-row">
-            <div class="v86-kpi-val is-neg tabular-nums">${s.nearestLongPrice ? fmtAxisPrice(s.nearestLongPrice) : '--'}</div>
-            <div class="v86-lm-kpi-sub tabular-nums">${s.nearestLongUsd ? fmtUsdCompact(s.nearestLongUsd) : ''}</div>
+          <div class="v86-lm-kpi-row" dir="ltr" lang="en">
+            <div class="v86-kpi-val is-neg tabular-nums" dir="ltr" lang="en">${s.nearestLongPrice ? fmtAxisPrice(s.nearestLongPrice) : '--'}</div>
+            <div class="v86-lm-kpi-sub tabular-nums" dir="ltr" lang="en">${s.nearestLongUsd ? fmtUsdCompact(s.nearestLongUsd) : ''}</div>
           </div>
         </div>
         <div class="v86-kpi-card">
           <div class="v86-kpi-lbl">لیکویید لانگ ۲۴h</div>
-          <div class="v86-lm-kpi-row">
-            <div class="v86-kpi-val is-neg tabular-nums">${fmtUsdCompact(real.longUsd || s.totalLongUsd || 0)}</div>
+          <div class="v86-lm-kpi-row" dir="ltr" lang="en">
+            <div class="v86-kpi-val is-neg tabular-nums" dir="ltr" lang="en">${fmtUsdCompact(real.longUsd || s.totalLongUsd || 0)}</div>
           </div>
         </div>
         <div class="v86-kpi-card">
           <div class="v86-kpi-lbl">لیکویید شورت ۲۴h</div>
-          <div class="v86-lm-kpi-row">
-            <div class="v86-kpi-val is-pos tabular-nums">${fmtUsdCompact(real.shortUsd || s.totalShortUsd || 0)}</div>
+          <div class="v86-lm-kpi-row" dir="ltr" lang="en">
+            <div class="v86-kpi-val is-pos tabular-nums" dir="ltr" lang="en">${fmtUsdCompact(real.shortUsd || s.totalShortUsd || 0)}</div>
           </div>
         </div>`;
       renderLmHistogramSlider();
@@ -40883,7 +40927,8 @@ ${JSON.stringify(compactPayload)}`;
         if (curPrice > 0) { minP = curPrice * 0.95; maxP = curPrice * 1.05; }
         else return;
       }
-      const padSpan = Math.max((maxP - minP) * 0.14, curPrice > 0 ? curPrice * 0.012 : 0);
+      // v124: Expand auto-fit Y-axis vertical span (~25–30% more breathing room) using nice round steps
+      const padSpan = Math.max((maxP - minP) * 0.30, curPrice > 0 ? curPrice * 0.022 : 0);
       let baseMinP = Math.max(0, minP - padSpan);
       let baseMaxP = maxP + padSpan;
       // Lock Y-axis envelope during horizontal Pan so prices never jump wildly while dragging left/right
@@ -41028,9 +41073,10 @@ ${JSON.stringify(compactPayload)}`;
             // Merges consecutive real recorded snapshots of the same price level, side & intensity tier
             // into ONE uninterrupted fillRect(startX, y, endX - startX, ribbonH) — ZERO vertical seams inside ribbons,
             // thin delicate horizontal white hairline between distinct price levels, and ZERO fabrication into unrecorded time.
+            // v124: Sleek thin CoinGlass-style Bands ribbons (~4–6.5px max) with crisp 1.2–1.8px white gaps
             const bandFloor = Math.max(minCut, 0.14);
-            const bandGap = rowH >= 3.2 ? 0.65 : (rowH >= 2.0 ? 0.35 : 0);
-            const ribbonH = Math.max(1.0, rowH - bandGap);
+            const bandGap = rowH >= 5.0 ? Math.min(1.8, Math.max(1.2, rowH * 0.22)) : (rowH >= 3.0 ? 1.2 : 0.65);
+            const ribbonH = Math.max(1.8, Math.min(6.5, rowH - bandGap));
             const activeRuns = new Map();
             const finishedRuns = [];
 
@@ -41104,7 +41150,7 @@ ${JSON.stringify(compactPayload)}`;
 
             for (let ri = 0; ri < finishedRuns.length; ri++) {
               const run = finishedRuns[ri];
-              const yTop = padT + (rowCount - 1 - run.r) * rowH + bandGap * 0.5;
+              const yTop = padT + (rowCount - 1 - run.r) * rowH + (rowH - ribbonH) * 0.5;
               if (yTop + ribbonH < padT || yTop > padT + plotH) continue;
               const avgInten = Math.max(0, Math.min(1, run.intenSum / run.count));
               const alpha = Math.min(0.98, (0.60 + Math.pow(avgInten, 0.68) * 0.38) * alphaAnim);
@@ -42022,15 +42068,16 @@ ${JSON.stringify(compactPayload)}`;
     const syncV122ModalSafeArea = () => {
       const wlOpen = Boolean(document.getElementById('scrWatchlistSheet')?.classList.contains('open'));
       const lmOpen = Boolean(document.getElementById('v86LmSettingsDrawer')?.classList.contains('open'));
-      const anyOpen = wlOpen || lmOpen;
+      const whOpen = Boolean(document.getElementById('whDetailSheet')?.classList.contains('open'));
+      const anyOpen = wlOpen || lmOpen || whOpen;
       document.documentElement.classList.toggle('v122-modal-open', anyOpen);
       document.body.classList.toggle('v122-modal-open', anyOpen);
       const meta = document.getElementById('themeColorMeta');
       if (meta) {
         if (anyOpen) {
-          if (!meta.dataset.v122OrigColor) meta.dataset.v122OrigColor = meta.getAttribute('content') || '#f5f7fa';
+          if (!meta.dataset.v122OrigColor) meta.dataset.v122OrigColor = meta.getAttribute('content') || '#f7f8fc';
           const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-          meta.setAttribute('content', isLight ? '#b6bcc6' : '#090c11');
+          meta.setAttribute('content', isLight ? '#f7f8fc' : '#090c11');
         } else if (meta.dataset.v122OrigColor) {
           meta.setAttribute('content', meta.dataset.v122OrigColor);
           delete meta.dataset.v122OrigColor;
