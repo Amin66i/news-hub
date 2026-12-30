@@ -1,7 +1,15 @@
 <!DOCTYPE html>
-<!-- myFeed v128 -->
+<!-- myFeed v130 -->
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
+  <style id="v129InstantBg">
+    html { background-color: #f7f8fc; }
+    @media (prefers-color-scheme: dark) {
+      html { background-color: #0e0d12; }
+    }
+    html[data-theme="light"] { background-color: #f7f8fc; }
+    html[data-theme="dark"] { background-color: #0e0d12; }
+  </style>
   <script>
     (function () {
       var h = location.hostname;
@@ -343,6 +351,10 @@
   <meta name="author" content="Amin Mehri" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta id="themeColorMeta" name="theme-color" content="#f7f8fc" />
+  <meta name="theme-color" content="#f7f8fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e0d12" media="(prefers-color-scheme: dark)" />
+  <link rel="apple-touch-startup-image" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1170 2532'%3E%3Cdefs%3E%3CradialGradient id='mla' cx='86%25' cy='14%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%23ffe8ce' stop-opacity='0.54'/%3E%3Cstop offset='100%25' stop-color='%23f7f8fc' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='mlb' cx='14%25' cy='52%25' r='58%25'%3E%3Cstop offset='0%25' stop-color='%23dae5ff' stop-opacity='0.48'/%3E%3Cstop offset='100%25' stop-color='%23f7f8fc' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1170' height='2532' fill='%23f7f8fc'/%3E%3Crect width='1170' height='2532' fill='url(%23mla)'/%3E%3Crect width='1170' height='2532' fill='url(%23mlb)'/%3E%3C/svg%3E" media="(prefers-color-scheme: light)" />
+  <link rel="apple-touch-startup-image" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1170 2532'%3E%3Cdefs%3E%3CradialGradient id='mda' cx='86%25' cy='14%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%23c49874' stop-opacity='0.14'/%3E%3Cstop offset='100%25' stop-color='%230e0d12' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='mdb' cx='14%25' cy='52%25' r='58%25'%3E%3Cstop offset='0%25' stop-color='%234076c4' stop-opacity='0.16'/%3E%3Cstop offset='100%25' stop-color='%230e0d12' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1170' height='2532' fill='%230e0d12'/%3E%3Crect width='1170' height='2532' fill='url(%23mda)'/%3E%3Crect width='1170' height='2532' fill='url(%23mdb)'/%3E%3C/svg%3E" media="(prefers-color-scheme: dark)" />
   <link rel="apple-touch-icon" href="icon.jpg" />
   <link rel="icon" type="image/jpeg" href="icon.jpg" />
   <title>myFeed</title>
@@ -1340,7 +1352,7 @@
 
     /* myFeed v92: Native LiqMap 4th Tab styling (zero cream leak, seamless dock) */
     #liqMapTabSection .v86-lm-canvas-wrap {
-      height: clamp(300px, 44dvh, 380px);
+      height: clamp(350px, 51dvh, 440px);
     }
     #liqMapTabSection .v86-lm-side-panel {
       max-height: none;
@@ -14319,7 +14331,21 @@
       100% { transform: translate3d(34px, 12px, 0) scale(0.96); opacity: 0.78; }
     }
 
-    /* Multi-Layer 3D Liquid Glass Stage */
+    /* Multi-Layer 3D Liquid Glass Stage (v129 smooth entrance animation) */
+    @keyframes mfStageEnterV129 {
+      0% {
+        opacity: 0;
+        transform: scale(0.94) translate3d(0, 10px, 0);
+        filter: blur(6px);
+        -webkit-filter: blur(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translate3d(0, 0, 0);
+        filter: blur(0px);
+        -webkit-filter: blur(0px);
+      }
+    }
     #mfSplashOverlay .mf-glass-stage {
       position: relative;
       z-index: 2;
@@ -14330,6 +14356,8 @@
       height: 204px;
       perspective: 900px;
       transform-style: preserve-3d;
+      will-change: transform, opacity, filter;
+      animation: mfStageEnterV129 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     #mfSplashOverlay .mf-ripple {
       position: absolute;
@@ -14593,6 +14621,7 @@
       #mfSplashOverlay .mf-layer-secondary,
       #mfSplashOverlay .mf-layer-mid,
       #mfSplashOverlay .mf-layer-front::after,
+      #mfSplashOverlay .mf-glass-stage,
       #mfSplashOverlay .mf-live-dot {
         animation: none !important;
         transform: none !important;
@@ -14600,11 +14629,14 @@
     }
   </style>
 
-  <style id="v128BottomNavStyles">
-    /* ===== v128 SOLID FROSTED LIQUID GLASS BOTTOM 5-TAB BAR (Rock-Steady scale(1), ZERO Bleed-Through, Single Spring Pill) ===== */
+  <style id="v130BottomNavStyles">
+    /* ===== v130 iOS 26 SOLID FROSTED 5-TAB BAR <-> 2 FLOATING GLASS CIRCLES (Pure GPU transform/opacity ONLY) ===== */
     #bottomTabBar {
       position: relative;
       isolation: isolate;
+    }
+    .v130-morph-circles {
+      display: none;
     }
     @media (max-width: 1023px) {
       #bottomNavWrap {
@@ -14613,6 +14645,7 @@
         transform: none !important;
       }
       #bottomNavWrap .liquid-nav-shell {
+        position: relative !important;
         transform: none !important;
         opacity: 1 !important;
         transition: none !important;
@@ -14628,10 +14661,6 @@
           0 12px 32px rgba(15, 23, 42, 0.12),
           0 2px 8px rgba(15, 23, 42, 0.06),
           inset 0 1px 0 rgba(255, 255, 255, 1) !important;
-        opacity: 1 !important;
-        pointer-events: auto !important;
-        transform: translate3d(0, 0, 0) scale(1) !important;
-        animation: none !important;
       }
       html[data-theme="dark"] #bottomNavWrap #bottomTabBar.glass-tabbar,
       html:not(.is-android)[data-theme="dark"] #bottomNavWrap #bottomTabBar.glass-tabbar,
@@ -14644,21 +14673,113 @@
           0 14px 34px rgba(0, 0, 0, 0.48),
           0 2px 10px rgba(0, 0, 0, 0.28),
           inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+      }
+
+      /* Full 5-tab bar default & morphed states (GPU transform + opacity ONLY) */
+      #bottomNavWrap #bottomTabBar.glass-tabbar {
         opacity: 1 !important;
         pointer-events: auto !important;
         transform: translate3d(0, 0, 0) scale(1) !important;
+        transform-origin: center bottom !important;
+        will-change: transform, opacity;
+        transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.26s ease !important;
         animation: none !important;
+      }
+      #bottomNavWrap.is-v130-morphed #bottomTabBar.glass-tabbar {
+        opacity: 0 !important;
+        pointer-events: none !important;
+        transform: translate3d(0, 14px, 0) scale(0.84) !important;
       }
       #bottomNavWrap.is-liquid-collapsed .liquid-nav-shell #bottomTabBar,
       #bottomNavWrap.is-liquid-collapsed .liquid-nav-shell #bottomTabBar .tab-btn {
-        opacity: 1 !important;
-        pointer-events: auto !important;
-        transform: translate3d(0, 0, 0) scale(1) !important;
         animation: none !important;
       }
       #bottomNavWrap .liquid-nav-collapsed {
         display: none !important;
         pointer-events: none !important;
+      }
+
+      /* 2 Floating Opaque Frosted Glass Circles (54x54px) */
+      #bottomNavWrap .v130-morph-circles {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 4px;
+        pointer-events: none;
+        z-index: 4;
+      }
+      #bottomNavWrap .v130-float-circle {
+        width: 54px;
+        height: 54px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        pointer-events: none;
+        opacity: 0;
+        will-change: transform, opacity;
+        transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.24s ease !important;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html[data-theme="light"] #bottomNavWrap .v130-float-circle {
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(22px) saturate(160%);
+        -webkit-backdrop-filter: blur(22px) saturate(160%);
+        border: 1px solid rgba(15, 23, 42, 0.09);
+        color: #0f172a;
+        box-shadow:
+          0 12px 30px rgba(15, 23, 42, 0.14),
+          0 3px 10px rgba(15, 23, 42, 0.07),
+          inset 0 1.5px 0 rgba(255, 255, 255, 1);
+      }
+      html[data-theme="dark"] #bottomNavWrap .v130-float-circle {
+        background: rgba(18, 22, 32, 0.96);
+        backdrop-filter: blur(22px) saturate(150%);
+        -webkit-backdrop-filter: blur(22px) saturate(150%);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #f8fafc;
+        box-shadow:
+          0 14px 34px rgba(0, 0, 0, 0.50),
+          0 3px 10px rgba(0, 0, 0, 0.28),
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.18);
+      }
+      /* Subtle active accent specular rim on the Active-Tab circle */
+      html[data-theme="light"] #bottomNavWrap .v130-float-circle--active {
+        box-shadow:
+          0 12px 30px rgba(15, 23, 42, 0.14),
+          0 3px 10px rgba(15, 23, 42, 0.07),
+          inset 0 1.5px 0 rgba(255, 255, 255, 1),
+          0 0 0 1px rgba(15, 23, 42, 0.04);
+      }
+      #bottomNavWrap .v130-float-circle--active {
+        transform: translate3d(18px, 10px, 0) scale(0.72);
+      }
+      #bottomNavWrap .v130-float-circle--search {
+        transform: translate3d(-18px, 10px, 0) scale(0.72);
+      }
+      #bottomNavWrap.is-v130-morphed .v130-float-circle {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      #bottomNavWrap.is-v130-morphed .v130-float-circle:active {
+        transform: translate3d(0, 0, 0) scale(0.92);
+        transition-duration: 0.09s !important;
+      }
+      #bottomNavWrap .v130-circle-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+      }
+      #bottomNavWrap .v130-circle-icon svg {
+        width: 22px !important;
+        height: 22px !important;
+        margin: 0 !important;
       }
     }
 
@@ -14693,7 +14814,7 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
     }
 
-    /* Strip any duplicate background/border/shadow on active tab button so ONLY ONE pill ever renders */
+    /* Strip duplicate bg/border/shadow on active tab button so ONLY ONE pill ever renders */
     #bottomTabBar .tab-btn,
     #bottomTabBar .tab-btn.is-tab-active,
     #bottomTabBar .tab-btn.active {
@@ -14721,6 +14842,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      #bottomNavWrap #bottomTabBar.glass-tabbar,
+      #bottomNavWrap .v130-float-circle,
       #bottomTabBar .tab-active-pill,
       #bottomTabBar .tab-btn,
       #bottomTabBar .tab-btn svg,
@@ -14728,6 +14851,30 @@
         transition: none !important;
         animation: none !important;
       }
+    }
+  </style>
+
+  <style id="v129CoinGlassFrame">
+    #liqMapTabSection #v96LmHistWrap {
+      padding: 8px 12px 7px !important;
+      border-radius: 14px !important;
+    }
+    #liqMapTabSection #v96LmHistWrap .v96-hist-track {
+      height: 22px !important;
+      align-items: flex-end !important;
+    }
+    #liqMapTabSection #v96LmHistWrap .v96-hist-labels {
+      font-size: 10.5px !important;
+      font-weight: 600 !important;
+      margin-top: 3px !important;
+      opacity: 0.78 !important;
+    }
+    #liqMapTabSection #v86LmCanvasWrap {
+      border-radius: 14px !important;
+      border: 1px solid rgba(15, 23, 42, 0.09) !important;
+    }
+    html[data-theme="dark"] #liqMapTabSection #v86LmCanvasWrap {
+      border: 1px solid rgba(255, 255, 255, 0.09) !important;
     }
   </style>
 </head>
@@ -15117,6 +15264,18 @@
           </svg>
           <span class="text-[10px] font-bold leading-tight whitespace-nowrap">رادار</span>
           <span class="text-[8.5px] opacity-75 leading-tight mt-0.5 whitespace-nowrap ltr-inline" lang="en">Radar</span>
+        </button>
+      </div>
+      <!-- v130: iOS 26 Apple Music-style 2 Floating Frosted Glass Circles (pure GPU transform/opacity morph) -->
+      <div id="v130MorphCircles" class="v130-morph-circles" aria-hidden="true">
+        <button id="v130ActiveTabCircle" type="button" class="v130-float-circle v130-float-circle--active" aria-label="نمایش نوار تب‌ها" title="نمایش تب‌ها" tabindex="-1">
+          <span id="v130ActiveTabIcon" class="v130-circle-icon" aria-hidden="true"></span>
+        </button>
+        <button id="v130SearchCircle" type="button" class="v130-float-circle v130-float-circle--search" aria-label="جستجو در myFeed" title="جستجو" tabindex="-1">
+          <svg width="21" height="21" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.8-3.8" />
+          </svg>
         </button>
       </div>
       <!-- v58 Experimental: Collapsed Liquid Glass dual-circle controls (mobile <= 1023px only) -->
@@ -41855,13 +42014,12 @@ ${JSON.stringify(compactPayload)}`;
             const _v128BandsColor = (inten) => {
               const x = Math.max(0, Math.min(1, inten));
               if (lightMode) {
-                // CoinGlass Magma on pure crisp white (#FFFFFF):
-                // Low (0–30%): pale butter-cream #fae3a2 -> #f6cc84
-                // Med (30–65%): warm peach/coral/dusty rose #ea9178 -> #d55a6a
-                // High (65–100%): deep ink-plum #47194f -> #2e0e3d
-                if (x <= 0.30) return _v128Rgb([250, 227, 162], [246, 204, 132], x / 0.30);
-                if (x <= 0.65) return _v128Rgb([234, 145, 120], [213, 90, 106], (x - 0.30) / 0.35);
-                return _v128Rgb([71, 25, 79], [46, 14, 61], (x - 0.65) / 0.35);
+                // v129 CoinGlass Magma on pure crisp white (#FFFFFF):
+                // Wider soft butter-cream/yellow share (0–48%), coral/rose pushed higher (48–78%),
+                // deep ink-plum (#42184c -> #2c0d3d) strictly reserved for top liquidity walls (78–100%)
+                if (x <= 0.48) return _v128Rgb([252, 236, 184], [244, 198, 126], x / 0.48);
+                if (x <= 0.78) return _v128Rgb([236, 146, 120], [206, 86, 104], (x - 0.48) / 0.30);
+                return _v128Rgb([66, 24, 76], [44, 13, 61], (x - 0.78) / 0.22);
               }
               // Dark Mode (#0f1219): vivid legible magma stops
               if (x <= 0.30) return _v128Rgb([92, 42, 108], [164, 66, 106], x / 0.30);
@@ -41870,7 +42028,7 @@ ${JSON.stringify(compactPayload)}`;
             };
 
             // Quiet low-liquidity bins left completely blank (#FFFFFF Light / #0f1219 Dark)
-            const bandFloor = Math.max(minCut, 0.14);
+            const bandFloor = Math.max(minCut, 0.18);
             const activeRuns = new Map();
             const finishedRuns = [];
 
@@ -42117,6 +42275,20 @@ ${JSON.stringify(compactPayload)}`;
 
       ctx.restore(); // end plot clip
 
+      // v129: Clean hairline separators framing the chart plot area from the right Y-axis lane & bottom X-axis rail
+      ctx.save();
+      ctx.strokeStyle = lightMode ? 'rgba(15, 23, 42, 0.10)' : 'rgba(255, 255, 255, 0.10)';
+      ctx.lineWidth = 1;
+      const sepX = Math.floor((padL + plotW) * dpr) / dpr + 0.5 / dpr;
+      const sepY = Math.floor((padT + plotH) * dpr) / dpr + 0.5 / dpr;
+      ctx.beginPath();
+      ctx.moveTo(sepX, padT);
+      ctx.lineTo(sepX, padT + plotH);
+      ctx.moveTo(padL, sepY);
+      ctx.lineTo(padL + plotW, sepY);
+      ctx.stroke();
+      ctx.restore();
+
       // Right Y-Axis price ticks (suppress any tick within 14px of current-price pill to avoid overlap)
       const curPillY = curPrice > 0 ? Math.max(padT + 8, Math.min(padT + plotH - 8, yOf(curPrice))) : -999;
       ctx.font = '600 10px "Plus Jakarta Sans", sans-serif';
@@ -42149,10 +42321,14 @@ ${JSON.stringify(compactPayload)}`;
         lastDrawnTickX = x;
       };
       if (hasMatrix) {
-        const tickCount = 5;
-        for (let i = 0; i <= tickCount; i++) {
-          const ts = windowStartTs + (windowSpanMs * i) / tickCount;
-          drawXTick(fmtClock(ts), xOfTs(ts));
+        // v129: Geometrically & temporally uniform X-axis ticks (exact equal spacing between every adjacent pair)
+        const xTickFracs = [0.125, 0.375, 0.625, 0.875];
+        for (let i = 0; i < xTickFracs.length; i++) {
+          const ts = windowStartTs + windowSpanMs * xTickFracs[i];
+          const tx = xOfTs(ts);
+          if (tx >= padL + 16 && tx <= padL + plotW - 16) {
+            ctx.fillText(fmtClock(ts), tx, padT + plotH + 8);
+          }
         }
       } else {
         let xl = [];
@@ -44088,19 +44264,51 @@ ${JSON.stringify(compactPayload)}`;
   </script>
 
 
-<script id="v128BottomNavScript">
-  /* ===== v128 Rock-Steady Bottom 5-Tab Bar Single Spring Pill Controller (NO scroll-shrink) ===== */
+<script id="v130BottomNavScript">
+  /* ===== v130 iOS 26 5-Tab Bar <-> 2 Floating Frosted Circles Controller ===== */
   (function () {
     try {
       var navWrap = document.getElementById('bottomNavWrap');
       var tabBar = document.getElementById('bottomTabBar');
       var pill = document.getElementById('tabActivePill');
+      var morphLayer = document.getElementById('v130MorphCircles');
+      var activeCircle = document.getElementById('v130ActiveTabCircle');
+      var activeIconEl = document.getElementById('v130ActiveTabIcon');
+      var searchCircle = document.getElementById('v130SearchCircle');
       if (!navWrap || !tabBar || !pill) return;
 
       navWrap.classList.remove('is-liquid-collapsed');
+      var mqMobile = window.matchMedia('(max-width: 1023px)');
+
+      var MODAL_SEL = [
+        'html.mf-splash-lock',
+        'html.v122-modal-open',
+        '#manageModal.open', '#manageModal.is-open',
+        '#wlChartSheet.open', '#wlChartSheet.is-open',
+        '#onchainGlossarySheet.open', '#onchainGlossarySheet.is-open',
+        '#tgLightboxModal.open', '#tgLightboxModal.is-open',
+        '#notifCenterSheet.open', '#notifCenterSheet.is-open',
+        '#mpModalSheet.open', '#mpModalSheet.is-open',
+        '#articleReaderSheet.open', '#articleReaderSheet.is-open',
+        '#sourceProfileSheet.open', '#sourceProfileSheet.is-open',
+        '#desktopMenuDrawer.open', '#desktopMenuDrawer.is-open',
+        '#scrWatchlistSheet.open', '#scrWatchlistSheet.is-open',
+        '#whDetailSheet.open', '#whDetailSheet.is-open',
+        '#scrDetailSheet.open', '#scrDetailSheet.is-open',
+        '#v86LmSettingsDrawer.open', '#v86LmSettingsDrawer.is-open'
+      ].join(',');
+
+      var TAB_TITLES = {
+        crypto: 'کریپتو',
+        analysts: 'تحلیل',
+        fundamental: 'فاندامنتال',
+        liqmap: 'هیت‌مپ',
+        watchlist: 'رادار'
+      };
 
       var lastPillWidth = 0;
       var hasPositioned = false;
+      var isMorphed = false;
 
       function getActiveBtn() {
         var active = tabBar.querySelector('.tab-btn.is-tab-active');
@@ -44111,6 +44319,35 @@ ${JSON.stringify(compactPayload)}`;
           if (byData) return byData;
         }
         return tabBar.querySelector('.tab-btn[data-tab="crypto"]') || tabBar.querySelector('.tab-btn');
+      }
+
+      function syncActiveCircleIcon() {
+        if (!activeIconEl || !activeCircle) return;
+        try {
+          var btn = getActiveBtn();
+          if (!btn) return;
+          var key = btn.getAttribute('data-tab') || 'crypto';
+          var label = TAB_TITLES[key] || 'تب فعلی';
+          activeCircle.setAttribute('aria-label', 'نمایش نوار تب‌ها (' + label + ')');
+          activeCircle.setAttribute('title', label);
+          var svg = btn.querySelector('svg');
+          if (svg) {
+            var clone = svg.cloneNode(true);
+            clone.removeAttribute('class');
+            clone.setAttribute('width', '22');
+            clone.setAttribute('height', '22');
+            // Avoid duplicate SVG mask IDs when cloning the crypto newspaper icon
+            var maskEl = clone.querySelector('mask');
+            if (maskEl && maskEl.id) {
+              var newMaskId = maskEl.id + '_v130';
+              maskEl.id = newMaskId;
+              var masked = clone.querySelector('[mask="url(#' + maskEl.id.replace('_v130', '') + ')"]');
+              if (masked) masked.setAttribute('mask', 'url(#' + newMaskId + ')');
+            }
+            activeIconEl.innerHTML = '';
+            activeIconEl.appendChild(clone);
+          }
+        } catch (_) {}
       }
 
       function syncPill(instant) {
@@ -44144,11 +44381,62 @@ ${JSON.stringify(compactPayload)}`;
         } catch (_) {}
       }
 
+      function setMorphed(next) {
+        if (isMorphed === next) return;
+        isMorphed = next;
+        navWrap.classList.toggle('is-v130-morphed', isMorphed);
+        if (morphLayer) morphLayer.setAttribute('aria-hidden', isMorphed ? 'false' : 'true');
+        if (activeCircle) activeCircle.setAttribute('tabindex', isMorphed ? '0' : '-1');
+        if (searchCircle) searchCircle.setAttribute('tabindex', isMorphed ? '0' : '-1');
+        if (isMorphed) {
+          syncActiveCircleIcon();
+        } else {
+          requestAnimationFrame(function () { syncPill(false); });
+        }
+      }
+
+      function isBlocked() {
+        try {
+          if (window.__mfScrollLock && typeof window.__mfScrollLock.isLocked === 'function' && window.__mfScrollLock.isLocked()) {
+            return true;
+          }
+          return Boolean(document.querySelector(MODAL_SEL));
+        } catch (_) {
+          return false;
+        }
+      }
+
+      if (activeCircle) {
+        activeCircle.addEventListener('click', function () {
+          setMorphed(false);
+        });
+      }
+
+      if (searchCircle) {
+        searchCircle.addEventListener('click', function () {
+          setMorphed(false);
+          try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) { window.scrollTo(0, 0); }
+          setTimeout(function () {
+            try {
+              var s = document.getElementById('searchInput');
+              if (s) s.focus({ preventScroll: true });
+            } catch (_) {}
+          }, 260);
+        });
+      }
+
       tabBar.addEventListener('click', function (e) {
         var btn = e.target && e.target.closest ? e.target.closest('.tab-btn') : null;
         if (!btn) return;
-        requestAnimationFrame(function () { syncPill(false); });
-        setTimeout(function () { syncPill(false); }, 100);
+        setMorphed(false);
+        requestAnimationFrame(function () {
+          syncPill(false);
+          syncActiveCircleIcon();
+        });
+        setTimeout(function () {
+          syncPill(false);
+          syncActiveCircleIcon();
+        }, 120);
       });
 
       try {
@@ -44158,24 +44446,72 @@ ${JSON.stringify(compactPayload)}`;
           var key = active ? (active.getAttribute('data-tab') || '') : '';
           if (key && key !== lastActiveTab) {
             lastActiveTab = key;
-            requestAnimationFrame(function () { syncPill(false); });
+            requestAnimationFrame(function () {
+              syncPill(false);
+              syncActiveCircleIcon();
+            });
           }
         });
         obs.observe(tabBar, { subtree: true, attributes: true, attributeFilter: ['class'] });
       } catch (_) {}
 
+      // Scroll listener (GPU morph: down >= 10px past 90px -> 2 circles; up <= -10px / near top / near bottom -> full 5-tab bar)
+      var lastY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+      var deltaAccum = 0;
+      var ticking = false;
+
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          ticking = false;
+          if (!mqMobile.matches || isBlocked()) {
+            setMorphed(false);
+            lastY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+            deltaAccum = 0;
+            return;
+          }
+          var y = Math.max(0, window.scrollY || window.pageYOffset || 0);
+          var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          var dy = y - lastY;
+          lastY = y;
+
+          if (y <= 60 || (maxScroll > 0 && maxScroll - y <= 60)) {
+            deltaAccum = 0;
+            setMorphed(false);
+            return;
+          }
+          if ((dy > 0 && deltaAccum < 0) || (dy < 0 && deltaAccum > 0)) {
+            deltaAccum = 0;
+          }
+          deltaAccum += dy;
+
+          if (deltaAccum >= 10 && y >= 90) {
+            setMorphed(true);
+            deltaAccum = 0;
+          } else if (deltaAccum <= -10) {
+            setMorphed(false);
+            deltaAccum = 0;
+          }
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', function () {
+        if (!mqMobile.matches) setMorphed(false);
         requestAnimationFrame(function () { syncPill(true); });
       }, { passive: true });
       window.addEventListener('orientationchange', function () {
-        setTimeout(function () { syncPill(true); }, 120);
+        setTimeout(function () { syncPill(true); syncActiveCircleIcon(); }, 120);
       }, { passive: true });
 
-      setTimeout(function () { syncPill(true); }, 60);
-      setTimeout(function () { syncPill(true); }, 350);
-      setTimeout(function () { syncPill(true); }, 6800);
+      setTimeout(function () { syncPill(true); syncActiveCircleIcon(); }, 60);
+      setTimeout(function () { syncPill(true); syncActiveCircleIcon(); }, 350);
+      setTimeout(function () { syncPill(true); syncActiveCircleIcon(); }, 6800);
 
-      window.__mfV128SyncTabPill = syncPill;
+      window.__mfV130SyncTabPill = syncPill;
+      window.__mfV130SetMorphed = setMorphed;
+      window.__mfV130SyncCircleIcon = syncActiveCircleIcon;
     } catch (_) {}
   })();
 </script>
