@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- index_v106_final.html — myFeed Frontend v106 (CoinGlass-Grade Real 2D Historical LiqMap Matrix Renderer + Honest Right-Edge Depth Profile Fallback + Complete Cool Neutral Light-Mode Background Fix on All News Tabs)
+<!-- index_v107_final.html — myFeed Frontend v107 (Seamless Zero-Gap CoinGlass Horizontal Ribbon Mode A + Solid Opaque #v91LmSymPopover w/ Sticky Search & Higher z-index + Full 207-Symbol Resilient Fetch/Filter)
+     Prev: index_v106_final.html — myFeed Frontend v106 (CoinGlass-Grade Real 2D Historical LiqMap Matrix Renderer + Honest Right-Edge Depth Profile Fallback + Complete Cool Neutral Light-Mode Background Fix on All News Tabs)
      Prev: index_v105_final.html — myFeed Frontend v105 (Approved Compact Liquid Glass Whale Alert Capsules w/ Ambient Refraction Blooms & 22px CoinCap Logos + Shortened Symbol Search Placeholder "Search" + Verified Zero Stray Heatmap Buttons Above Radar Sub-Tabs | All v104/v103/v102/v101 Invariants Intact)
      Prev: index_v104_final.html — myFeed Frontend v104 (Removed Radar Header Heatmap Pill + Hide News Top Filter Bar Inside Radar Tab | All v103/v102/v101 Invariants Intact)
      Prev: index_v103_final.html — myFeed Frontend v103 (Market Heatmap Proportional % Labels on Horizontal & Vertical Tiles + Neutral 0.0% Color/Sign Alignment [USDC Fix] + Compact Mobile Heatmap Filter Chip Row [Stablecoin Zero Clip] | All v102 Invariants Intact)
@@ -845,11 +846,12 @@
       cursor: pointer;
     }
 
-    /* Searchable 202-Perpetual Coin Picker inside LiqMap */
+    /* Searchable 207-Perpetual Coin Picker inside LiqMap */
     .v91-sym-picker-wrap {
       position: relative;
       display: inline-flex;
       align-items: center;
+      z-index: 60;
     }
     .v91-sym-trigger {
       display: inline-flex;
@@ -884,50 +886,63 @@
       display: grid;
       grid-template-rows: 0fr;
       border-radius: 14px;
-      background: rgba(18, 24, 36, 0.88);
+      background: #141923;
       border: 0 solid transparent;
-      backdrop-filter: blur(26px) saturate(180%);
-      -webkit-backdrop-filter: blur(26px) saturate(180%);
       box-shadow: none;
-      z-index: 160;
+      z-index: 320;
+      isolation: isolate;
       pointer-events: none;
       opacity: 0;
       overflow: hidden;
       transition: grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
     }
     html[data-theme="light"] .v91-sym-popover {
-      background: rgba(255, 255, 255, 0.90);
+      background: #FFFFFF;
     }
     .v91-sym-popover.open {
       grid-template-rows: 1fr;
       opacity: 1;
       pointer-events: auto;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 16px 40px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.50), 0 4px 12px rgba(0, 0, 0, 0.28);
     }
     html[data-theme="light"] .v91-sym-popover.open {
-      border: 1px solid rgba(15, 23, 42, 0.10);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 14px 34px rgba(15, 23, 42, 0.16);
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.18), 0 4px 10px rgba(15, 23, 42, 0.08);
     }
     .v91-sym-popover-inner {
       overflow: hidden;
       min-height: 0;
       display: flex;
       flex-direction: column;
+      background: #141923;
+    }
+    html[data-theme="light"] .v91-sym-popover-inner {
+      background: #FFFFFF;
     }
     .v91-sym-search {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      flex-shrink: 0;
       width: 100%;
       box-sizing: border-box;
-      padding: 9px 12px;
+      padding: 10px 12px;
       font-size: 12px;
       font-weight: 600;
-      background: transparent;
+      background: #141923;
       border: none;
-      border-bottom: 1px solid var(--v86-border);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
       color: var(--v86-text);
       outline: none;
       direction: ltr;
       text-align: left;
+    }
+    html[data-theme="light"] .v91-sym-search {
+      background: #FFFFFF;
+      border-bottom-color: rgba(15, 23, 42, 0.09);
+      color: #0F172A;
     }
     .v91-sym-list {
       overflow-y: auto;
@@ -935,7 +950,14 @@
       padding: 6px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
+      background: #141923;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+      -webkit-overflow-scrolling: touch;
+    }
+    html[data-theme="light"] .v91-sym-list {
+      background: #FFFFFF;
     }
     .v91-sym-item {
       padding: 7px 8px;
@@ -12550,7 +12572,10 @@
       gap: 6px;
       width: 100%;
       flex-wrap: nowrap;
+      position: relative;
     }
+    .v97-lm-row1 { z-index: 40; }
+    .v97-lm-row2 { z-index: 10; }
     .v97-lm-group {
       display: inline-flex;
       align-items: center;
@@ -38894,19 +38919,38 @@ ${JSON.stringify(compactPayload)}`;
     }
 
     async function fetchLmSymbolsOnce() {
-      if (lmState.symbolsLoaded) return;
-      lmState.symbolsLoaded = true;
+      if (lmState.symbolsLoaded || lmState._symbolsFetching) return;
+      lmState._symbolsFetching = true;
       try {
         const res = await fetch(LM_API_BASE + '/api/liqmap/symbols', { cache: 'no-cache' });
         if (!res.ok) return;
         const json = await res.json();
-        const arr = Array.isArray(json) ? json : (Array.isArray(json.symbols) ? json.symbols : []);
-        const cleaned = arr.map(x => typeof x === 'string' ? x : (x && (x.symbol || x.pair || ''))).filter(Boolean);
+        const arr = Array.isArray(json)
+          ? json
+          : (Array.isArray(json && json.symbols)
+              ? json.symbols
+              : (Array.isArray(json && json.pairs)
+                  ? json.pairs
+                  : (Array.isArray(json && json.data) ? json.data : [])));
+        const seen = new Set();
+        const cleaned = [];
+        for (let i = 0; i < arr.length; i++) {
+          const x = arr[i];
+          const raw = typeof x === 'string' ? x : (x && (x.symbol || x.pair || x.name || ''));
+          const sym = String(raw || '').trim().toUpperCase();
+          if (!sym || seen.has(sym)) continue;
+          seen.add(sym);
+          cleaned.push(sym);
+        }
         if (cleaned.length >= 3) {
           lmState.symbols = cleaned;
-          populateLmSymbols();
+          lmState.symbolsLoaded = true;
+          const searchEl = document.getElementById('v91LmSymSearch');
+          populateLmSymbols(searchEl ? searchEl.value : '');
         }
-      } catch (_) {}
+      } catch (_) {} finally {
+        lmState._symbolsFetching = false;
+      }
     }
 
     async function fetchLiqMap(force) {
@@ -40279,17 +40323,21 @@ ${JSON.stringify(compactPayload)}`;
           sampleGaps.sort((a, b) => a - b);
           const medGapP = sampleGaps.length ? sampleGaps[Math.floor(sampleGaps.length * 0.5)] : (rangeP / 80);
           const rawCellH = (medGapP / rangeP) * plotH;
-          const cellH = Math.max(2 / dpr, Math.min(Math.max(5.5, plotH / 42), Math.max(2.0, rawCellH * 0.96)));
+          // Snug CoinGlass-exact ribbon thickness (~3.0–4.2px CSS, zero vertical smudge)
+          const cellH = Math.max(2.6, Math.min(4.2, Math.max(3.0, rawCellH * 0.96)));
           const alignedCellH = Math.max(1 / dpr, Math.round(cellH * dpr) / dpr);
 
           for (let ci = 0; ci < histCols.length; ci++) {
             const col = histCols[ci];
+            const nextCol = (ci + 1 < histCols.length) ? histCols[ci + 1] : null;
+            const isConsecutiveNext = Boolean(nextCol && (nextCol.t - col.t) > 0 && (nextCol.t - col.t) <= COL_STEP_MS * 1.15);
             const rawX0 = xOfTs(col.t);
-            const rawX1 = xOfTs(col.t + COL_STEP_MS);
+            const rawX1 = isConsecutiveNext ? xOfTs(nextCol.t) : xOfTs(col.t + COL_STEP_MS);
             if (rawX1 < padL - 2 || rawX0 > padL + plotW + 2) continue;
 
+            // Round to device pixels and add +0.75px right-edge overlap on consecutive real columns for seamless horizontal ribbons
             const x0 = Math.floor(rawX0 * dpr) / dpr;
-            const x1 = Math.ceil(rawX1 * dpr) / dpr;
+            const x1 = Math.ceil(rawX1 * dpr) / dpr + (isConsecutiveNext ? 0.75 : 0);
             const cellW = Math.max(1 / dpr, x1 - x0);
 
             const lvls = col.levels;
@@ -40887,12 +40935,14 @@ ${JSON.stringify(compactPayload)}`;
             v91SymPop.style.left = '0';
             v91SymPop.style.right = 'auto';
           }
+          if (!lmState.symbolsLoaded && typeof fetchLmSymbolsOnce === 'function') fetchLmSymbolsOnce();
           populateLmSymbols('');
           if (v91SymSearch) { v91SymSearch.value = ''; setTimeout(() => v91SymSearch.focus(), 40); }
         }
       });
       if (v91SymSearch) {
         v91SymSearch.addEventListener('input', () => populateLmSymbols(v91SymSearch.value));
+        v91SymSearch.addEventListener('search', () => populateLmSymbols(v91SymSearch.value));
         v91SymSearch.addEventListener('click', (e) => e.stopPropagation());
       }
       document.addEventListener('click', (e) => {
