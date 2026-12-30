@@ -1,155 +1,5 @@
 <!DOCTYPE html>
-<!-- index_v126_final.html — myFeed Frontend v126 (Lightweight Full-Bleed Liquid Glass Splash Screen w/ 4 Separating 3D Glass Slabs, Soft Understated Luxury Palette, Crisp Frame-0 Per-Letter Swell Wave on myFeed.agency, Rich Emerald Status Dot Next to "در حال دریافت آخرین اخبار" [Vazirmatn], & Smooth 550ms Cross-Fade/Lift Transition to .app-shell on Mobile & Desktop w/ 2.8s Safety Ceiling | All v125-v115 Invariants Intact)
-     Prev: index_v125_final.html — myFeed Frontend v125 (Eliminate ALL iOS ~34px Bottom Safe-Area Solid Bar Leaks by Removing body position:fixed Scroll-Lock + Non-Clipping overflow/overscroll/touchmove Lock + Oversized Safe-Area Backdrops | Authentic CoinGlass Dark Thermal Canvas #0b0e18 & Continuous Feathered Horizontal Glowing Bands Ribbons w/ ZERO Fake Left Data | All v124-v115 Invariants Intact)
-     Prev: index_v124_final.html — myFeed Frontend v124 (myTSE Luminous Light Backdrop | Zero-Seam iOS WebKit Modal Blur Fix | Floating Rounded #whDetailSheet | Roomier Whale Alert Frosted Capsules | English ASCII Digits in LiqMap Summary Strip | Wider Y-Axis & Sleek Thin CoinGlass Bands Ribbons | All v123-v115 Invariants Intact)
-     Prev: index_v123_final.html — myFeed Frontend v123 (Surgical Cross-Chain Auto-Select Fix in Token Terminal Add Token Form: Generic Chain Normalization + Live DOM #ttChainSelect Re-Query + Safe Change Dispatch + Consistent Save Chain | All v122-v115 Invariants Intact)
-     Prev: index_v122_final.html — myFeed Frontend v122 (Fix #v91LmSymPopover Clipping Inside #v92LmInlineToolbar via overflow:visible + High z-index Dropdown Card Showing All 10 Coins | True CoinGlass Merged Horizontal-Ribbon Renderer in Bands Mode w/ Zero Vertical Seams & Thin White Hairline Between Price Levels | Compact Single-Row #v92LmInlineToolbar Fitting 360px-390px w/ Zero Right-Edge Clipping | Delegate closeV86Modal/closeTopV86Modal to __v120CloseLmSettings | All v121-v115 Invariants Intact)
-     Prev: index_v121_final.html — myFeed Frontend v121 (CoinGlass Gapless LiqMap Bands Default + Gapless Heat ZERO Fabrication | Relocate #v86LmSettingsDrawer + #v89LmSettingsBackdrop Direct Under <body>
-  <!-- v126: Lightweight Full-Bleed Liquid Glass Splash Overlay -->
-  <section id="mfSplashOverlay" role="status" aria-live="polite" aria-label="myFeed.agency در حال دریافت آخرین اخبار">
-    <div class="mf-pulse-field" aria-hidden="true">
-      <div class="mf-mp-orb mf-mp-teal"></div>
-      <div class="mf-mp-orb mf-mp-cyan"></div>
-      <div class="mf-mp-orb mf-mp-amber"></div>
-      <div class="mf-mp-orb mf-mp-coral"></div>
-    </div>
-    <div class="mf-glass-stage">
-      <span class="mf-ripple" aria-hidden="true"></span>
-      <span class="mf-ripple r2" aria-hidden="true"></span>
-      <div class="mf-glass-halo" aria-hidden="true"></div>
-      <div class="mf-layer-back" aria-hidden="true"></div>
-      <div class="mf-layer-secondary" aria-hidden="true"></div>
-      <div class="mf-layer-mid">
-        <div class="mf-layer-front">
-          <div id="mfSplashBrandWord" class="mf-brand-word" lang="en" role="img" aria-label="myFeed.agency">
-            <span class="mf-char" style="--i:0" aria-hidden="true">m</span>
-            <span class="mf-char" style="--i:1" aria-hidden="true">y</span>
-            <span class="mf-char" style="--i:2" aria-hidden="true">F</span>
-            <span class="mf-char" style="--i:3" aria-hidden="true">e</span>
-            <span class="mf-char" style="--i:4" aria-hidden="true">e</span>
-            <span class="mf-char" style="--i:5" aria-hidden="true">d</span>
-            <span class="mf-char is-dot" style="--i:6" aria-hidden="true">.</span>
-            <span class="mf-char" style="--i:7" aria-hidden="true">a</span>
-            <span class="mf-char" style="--i:8" aria-hidden="true">g</span>
-            <span class="mf-char" style="--i:9" aria-hidden="true">e</span>
-            <span class="mf-char" style="--i:10" aria-hidden="true">n</span>
-            <span class="mf-char" style="--i:11" aria-hidden="true">c</span>
-            <span class="mf-char" style="--i:12" aria-hidden="true">y</span>
-          </div>
-          <div class="mf-subtitle">
-            <span class="mf-live-dot" aria-hidden="true"></span>
-            <span>در حال دریافت آخرین اخبار</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var t0 = Date.now();
-      var dismissed = false;
-      var revealDone = false;
-      var MIN_SHOW_MS = 950;
-      var MAX_CEILING_MS = 2800;
-
-      // Sync theme instantly before first paint fallback if data-theme isn't set yet
-      try {
-        if (!root.getAttribute('data-theme')) {
-          var saved = localStorage.getItem('myfeed_theme') || localStorage.getItem('mf_theme') || localStorage.getItem('theme');
-          if (saved === 'light' || saved === 'dark') {
-            root.setAttribute('data-theme', saved);
-          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-            root.setAttribute('data-theme', 'light');
-          }
-        }
-      } catch (_) {}
-
-      root.classList.add('mf-splash-lock');
-
-      function finishCleanup() {
-        if (revealDone) return;
-        revealDone = true;
-        var el = document.getElementById('mfSplashOverlay');
-        if (el) {
-          el.classList.add('is-hidden');
-          el.setAttribute('aria-hidden', 'true');
-        }
-        root.classList.remove('mf-splash-lock');
-        root.classList.remove('mf-splash-revealing');
-      }
-
-      function performDismiss() {
-        if (dismissed) return;
-        dismissed = true;
-        var el = document.getElementById('mfSplashOverlay');
-        if (!el) {
-          finishCleanup();
-          return;
-        }
-        requestAnimationFrame(function () {
-          el.classList.add('is-dismissing');
-          root.classList.add('mf-splash-revealing');
-          setTimeout(finishCleanup, 600);
-        });
-      }
-
-      function requestDismiss(forceImmediate) {
-        if (dismissed) return;
-        var elapsed = Date.now() - t0;
-        if (forceImmediate || elapsed >= MIN_SHOW_MS) {
-          performDismiss();
-        } else {
-          setTimeout(performDismiss, MIN_SHOW_MS - elapsed);
-        }
-      }
-
-      window.__mfDismissSplash = requestDismiss;
-      window.__mfSplashBootedAt = t0;
-
-      // Safety ceiling so slow/offline networks never trap the user
-      setTimeout(function () { requestDismiss(true); }, MAX_CEILING_MS);
-    })();
-  </script> w/ z-index 9995/9992, Floating Rounded Modal & Smooth Inner Scroll Lock | Eliminate Global ~34px White Bottom Safe-Area Bar via Oversized Fixed Backdrops -80px/-20px | All v120-v115 Invariants Intact)
-     Prev: index_v120_final.html — myFeed Frontend v120 (LiqMap Display Settings iOS Scroll Lock + Reset Defaults Button w/ localStorage | Single-Row #v92LmInlineToolbar w/ Dead-Center SVG Zoom Icons | Clean CoinGlass LiqMap Visuals: No Green/Red Key Dashed Lines, Continuous Bands, Round nicePriceStep Y-Axis Ticks, 11% Default Noise Floor | Fix Stray toFixed(1) Sites | All v119-v115 Invariants Intact)
-     Prev: index_v119_final.html — myFeed Frontend v119 (Floating Rounded iOS Modal #scrWatchlistSheet w/ Real rAF Open/Close Animations & Zero Bottom Cutoff | Fix 0.0% Bug via Finite Null-Safe Parsing & 0.005% Threshold Across Main Watchlist + Market Heat Map | Prune Unreadable Tiny Heatmap Slivers + Accurate Tile Count | Add Spot ETF Filter Pill Before AI | All v118/v117/v116/v115 Invariants Intact)
-     Prev: index_v118_final.html — myFeed Frontend v118 (Glossary Drawer Badge: ۲۶۵ مطلب + Dynamic Persian Count Sync After glossary.json Load + Removed Redundant Market Heatmap Row & Numbering from Hamburger Drawer Headings | All v117/v116/v115/v114 Invariants Intact)
-     Prev: index_v117_final.html — myFeed Frontend v117 (Whale Alert Clean White Frosted Glass Capsules Zero Color Wash + Taller Airy Vertical Height + Seamless #scrWatchlistSheet Bottom Safe-Area Skirt Zero Cutoff/Band | All v116/v115/v114 Invariants Intact)
-     Prev: index_v116_final.html — myFeed Frontend v116 (Fix #v115HeatmapSeg Full-Width 50/50 Flex Split + English Labels: Market Heat Map / Liquidity Heat Map | All v115/v114 Invariants Intact)
-     Prev: index_v115_final.html — myFeed Frontend v115 (Merged Heatmap Tab: Exact Existing Market Heatmap [هیت‌مپ بازار] & Exact Existing Liquidity Heatmap [هیت‌مپ نقدینگی] Under One Native 2-Segment Switcher Inside #liqMapTabSection | Zero Redesign | All v114 Invariants Intact)
-     Prev: index_v114_final.html — myFeed Frontend v114 (Screener Watchlist #scrWatchlistSheet Full-Height Edge-to-Edge Zero Bottom Cutoff + Opaque #FFFFFF/#141923 Surface + Smooth iOS-Style 260ms/200ms Open/Close Animations w/ 220ms Close Timer & Reduced-Motion Support + Comfortable Subtitle Padding | All v113 Invariants Intact)
-     Prev: index_v113_final.html — myFeed Frontend v113 (Cross-Chain Token Terminal Audit & Fix: Subscript rxFmtPrice Zero Scientific Notation + Defensive vol/liq Fallbacks + Multi-Key Holder % Pill + Neutral 0.0% Flow Chips + NaN/Infinity Guards + Top-Anchored Full-Height #scrWatchlistSheet + Neutral 0.0% Screener Pills | All v112 LiqMap & UI Invariants Intact)
-     Prev: index_v112_final.html — myFeed Frontend v112 (Eliminate Cross-Origin no-cache Preflight & Blocked-Binance Stall on serverOnly Responses + One Auto-Retry + Exact Error Detail + pendingFirstCron Guards in KeyLevels/MarketOverview | All v111/v110 Invariants Intact)
-     Prev: index_v111_final.html — myFeed Frontend v111 (Fix Missing priceSeries Line from Real histCols Spots + Zero-Checkerboard Density-Matched Fixed Price-Row Grid + Clean pendingFirstCron Handling w/ Zero Stale Chart/KPIs | All v110 TradingView Logos & Invariants Intact)
-     Prev: index_v110_final.html — myFeed Frontend v110 (Official TradingView Crisp SVG Logos for All 10 Locked LiqMap Coins [incl. New Polygon XTVCPOLYG & Blue Cardano XTVCADA] | All v109 Invariants Intact)
-     Prev: index_v109_final.html — myFeed Frontend v109 (Locked 10-Coin LiqMap Watchlist w/ Unmodified Coin Logos + Removed #v106LmHistoryPill + Unified Single CoinGlass Fixed-Row Chart Style [No Mode B] + 30-Min Cron intervalSec=1800/48 Cols + X-Axis minGapPx=46 Collision Fix)
-     Prev: index_v108_final.html — myFeed Frontend v108 (Mode A Fixed Uniform Price-Row Bucketing Zero Checkerboard + Terminal Spot Line Connection to Dashed Spot Pill + Natural Persian Duration Formatting)
-     Prev: index_v107_final.html — myFeed Frontend v107 (Seamless Zero-Gap CoinGlass Horizontal Ribbon Mode A + Solid Opaque #v91LmSymPopover w/ Sticky Search & Higher z-index + Full 207-Symbol Resilient Fetch/Filter)
-     Prev: index_v106_final.html — myFeed Frontend v106 (CoinGlass-Grade Real 2D Historical LiqMap Matrix Renderer + Honest Right-Edge Depth Profile Fallback + Complete Cool Neutral Light-Mode Background Fix on All News Tabs)
-     Prev: index_v105_final.html — myFeed Frontend v105 (Approved Compact Liquid Glass Whale Alert Capsules w/ Ambient Refraction Blooms & 22px CoinCap Logos + Shortened Symbol Search Placeholder "Search" + Verified Zero Stray Heatmap Buttons Above Radar Sub-Tabs | All v104/v103/v102/v101 Invariants Intact)
-     Prev: index_v104_final.html — myFeed Frontend v104 (Removed Radar Header Heatmap Pill + Hide News Top Filter Bar Inside Radar Tab | All v103/v102/v101 Invariants Intact)
-     Prev: index_v103_final.html — myFeed Frontend v103 (Market Heatmap Proportional % Labels on Horizontal & Vertical Tiles + Neutral 0.0% Color/Sign Alignment [USDC Fix] + Compact Mobile Heatmap Filter Chip Row [Stablecoin Zero Clip] | All v102 Invariants Intact)
-     Prev: index_v102_final.html — myFeed Frontend v102 (Compact 2×2 LiqMap Summary Capsules + Verbatim Meta/OG/Twitter/About Persian Description + Smooth Continuous Thermal LiqMap Heatmap | All v101 Invariants Intact)
-     Prev: index_v101_final.html — myFeed Frontend v101 (All 5 LiqMap Audit Fixes + Single-Column Liquid Glass BTC Accordion + Site-Wide Math Fixes [R:R/TargetMCap/DCA/Screener/Heatmap/ETF/Hashrate] + Compact Unified Liquid Glass Glossary Header + Top 100 Heatmap 0.35 Exponent & Tech Filters | All v100 Invariants Intact)
-     Prev: index_v87_final.html — myFeed Frontend v87 (7-Day Screener Journal «رصد ۷ روزه» w/ Timeframe/Sort Filters & Discovery Detail Box | All v86/v85 Invariants Intact)
-  myFeed Frontend v90 — Screener Anti-Fake Search + Dedicated Screener Watchlist (Glass Star) + Interactive Token Price Chart (GMGN/GeckoTerminal) | All v89/v88/v87/v86/v85 Features Intact
-     Prev: index_v86_final.html — myFeed Frontend v86 (Unified Desktop+Mobile 4-Group Hamburger Drawer w/ 3 Live Trade Calculators | Illustrated Visual Glossary w/ Lazy ./glossary.json & 15 Theme-Adaptive SVGs | Zero-API Squarified Crypto Market Heatmap (Treemap) | CoinGlass Magma-Style Liquidation Heatmap (LiqMap) w/ 5 Lenses, 9 Palettes & Settings Drawer | All v85/v84/v83/v82 Invariants Intact)
-     Prev: index_v85_final.html — myFeed Frontend v85 (Desktop Vertically Centered #whDetailSheet/#scrDetailSheet/.wl-chart-sheet Modals | #whDetailSheet Clean Volume Share Copy | Upgraded Balanced 48h Whale Sentiment Glass Banner w/ Ratio Bar & 4-Card Net Flow | Roomier Premium Whale Alert Capsules w/ Larger Crisp Logos/Type/Hover Glass | Whiter Cooler Frosted Glass Token Terminal Capsules | All v84/v83/v82 Invariants Intact)
-     Prev: index_v84_final.html — myFeed Frontend v84 (myFeed Screener Header Cleanup + Real Logos w/ Chain Mini-Badge + LTR Monogram Fix + Minimal Diamond Gem Icon + Theme-Matched Pills + 6 Legacy #0284c7 Cleanup + #whDetailSheet 100% In-App & Volume Share + 4-Trigger Notification Center)
-     Prev: index_v83_final.html — myFeed Frontend v83 (Screener Detail Sheet Swipe-to-Dismiss + Elastic GPU Spring + Exact Market Pulse Green/Red Bar | Whale Alert Capsules RTL Real Coin Logos + Frosted-Glass Neutral Styling w/ Zero Loud Amber | #whDetailSheet Enriched Worker/Watchlist Prices & Volume Share + Theme-Matched Watchlist/Chart Button | Whiter Cleaner Light Theme & Zero Stray Bright Blue CTAs | Subtle NearBlocks Attribution in Token Terminal NEAR View | All v82/v81 Invariants Intact)
-     Prev: index_v82_final.html — myFeed Frontend v82 (BigInt-Safe Holder Decimals Fallback + Auto-Refresh Poisoned Cache + Guaranteed 2×2 KPI Grid & Buy/Sell Bar + RTL Accordion Header Alignment + Always-Visible 1D/7D/30D Flow Chips + Clean Non-Truncated DEX/Burn Holder Pills + Fixed #whDetailSheet Cross-IIFE whaleItems Access & Filtered Index + All v81 Invariants Intact)
-     Prev: index_v81_final.html — myFeed Frontend v81 (Token Terminal Real Logo + Chain Badge + 2×2 Glass KPI Grid + Top-5 Ex-Burn + Clean Holders w/o External NearBlocks Button + Whale Alert 48h Sentiment Glass Banner + Smart Badges + Upgraded Watchlist-Level #whDetailSheet w/ Live Price/Sparkline & 1-Tap Watchlist Add + All v80 Invariants Intact)
-     Prev: index_v78_final.html — myFeed Frontend v78 (Token Terminal Auto-Lookup & Auto-Fill + Crisp 220ms GPU 5-Tab Enter Transition + GPU-Only Lag-Free Mobile Bottom-Nav Morph w/ Intentional 36px Scroll-Up Expand + All v77 Invariants Intact)
-     Prev: index_v77_final.html — myFeed Frontend v77 (Explosive Low-Cap Gems Radar: Compact 2-Line Frosted Rows w/ 34px Logos + 3 Presets [برترین‌ها / ورود پول / کم‌کپ داغ] + Symmetrical 2×2 Padded #scrDetailSheet + GMGN Ready Hook + Zero Chain Dropdown Clutter + All v76 Invariants Intact)
-     Prev: index_v76_final.html — myFeed Frontend v76 (Fixed /api/whales Worker Base URL + Persistent GPU Sliding Pill Across All 4 Tabs + Ultra-Minimal 3-Preset In-App Screener w/ Real Signal Badges & Bottom Sheet + Watchlist Add + Dead Code Cleanup + All v75 Invariants Intact)
-     Prev: index_v75_final.html — myFeed Frontend v75 (Clean NEAR Admin Pill + Sleeker Liquid Glass 4-Tab Capsule w/ GPU Sliding Active Pill + Mobile Bottom-Nav Collapse-Lock + Fixed Screener Item Click Bug + All v74 Invariants Intact)
-     Prev: index_v74_final.html — myFeed Frontend v74 (Silky 820ms Two-Piece Liquid Glass Mobile Bottom-Nav Split Morph from c_a0cbb33637963b7a + All v73 Invariants Intact)
-     Prev: index_v73_final.html — myFeed Frontend v73 (Verbatim Approved Design #1 4-Tab Full-Pill Radar Bar Copied from c_571944194c13f32f: Solid Humpback Whale w/ Throat Grooves, Exact Star/Terminal/Sonar SVGs, Full-Pill Warm Ivory/Obsidian Capsule + All v72 Invariants Intact)
-     Prev: index_v72_final.html — myFeed Frontend v72 (Pointer Events Drag & Drop Reordering Inside Watchlist Manage Mode w/ localStorage Persistence `myfeed_wl_order_v1` + All v71 Invariants Intact)
-     Prev: index_v71_final.html — myFeed Frontend v71 (Design #1 Stacked Vertical 4-Tab Radar Bar: 19px Icons Above Single-Line Labels, Humpback Whale Silhouette, Balanced 390px Mobile Spacing + All v70 Invariants Intact)
-     Prev: index_v70_final.html — myFeed Frontend v70 (Plug & Play Token Terminal: Zero-Key NEAR Day-0 + Auto-Activating Secrets + localStorage per User + Private Admin D1 Sync + Admin-Only Setup Strip + v69 Invariants Intact)
-     Prev: index_v69_final.html — myFeed Frontend v69 (Design #1 4-Tab Radar Bar [Watchlist / Whale Alert / Token Terminal / Screener] + Live /api/whales Ultra-Minimal Panel w/ Anti-Fake Footer + Slim Dominance Row Above Open Interest/Network Hash + Compact Desktop ETF Strip + #mfStatusPill Suppressed + v68 Invariants Intact)
-     Prev: index_v68_final.html — myFeed Frontend v68 (Pro-Grade DEX Screener: 8 Sorts incl. V/L, Buy Pressure & 1h Momentum + Toggleable Pro Filter Bar [minLiq/minVol/buy55/vol10/momentum1h/Reset/Count] + MCap/FDV & 1h Badges [null-safe for Worker v58] + Warm Ivory/Obsidian Frosted Glass Polish + Graceful CoinGecko-Trending Notice + v67 Invariants Intact) -->
+<!-- myFeed v127 -->
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
   <script>
@@ -14269,18 +14119,25 @@
     }
 </style>
 
-  <style id="v126SplashStyles">
-    /* ===== v126 FULL-BLEED LIQUID GLASS SPLASH SCREEN (Desktop & Mobile) ===== */
+  <style id="v127SplashStyles">
+    /* ===== v127 FULL-BLEED LIQUID GLASS SPLASH SCREEN (Desktop & Mobile) ===== */
     html.mf-splash-lock .app-shell {
       opacity: 0;
+      visibility: visible;
       transform: scale(0.988) translateZ(0);
       transform-origin: 50% 42%;
       will-change: opacity, transform;
     }
     html.mf-splash-revealing .app-shell {
-      opacity: 1;
-      transform: scale(1) translateZ(0);
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: scale(1) translateZ(0) !important;
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html:not(.mf-splash-lock) .app-shell {
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: none !important;
     }
 
     #mfSplashOverlay {
@@ -14342,10 +14199,10 @@
       filter: blur(0px);
       -webkit-filter: blur(0px);
       transition:
-        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-        -webkit-filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        -webkit-filter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       overflow: hidden;
       will-change: opacity, transform, filter;
       font-family: "Plus Jakarta Sans", "Vazirmatn", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
@@ -14742,8 +14599,291 @@
       }
     }
   </style>
+
+  <style id="v127BottomNavStyles">
+    /* ===== v127 iOS 26 LIQUID GLASS BOTTOM 5-TAB BAR ANIMATION (GPU transform/opacity ONLY) ===== */
+    #bottomTabBar {
+      position: relative;
+      isolation: isolate;
+    }
+    @media (max-width: 1023px) {
+      html[data-theme="light"] #bottomTabBar {
+        background: rgba(255, 255, 255, 0.78) !important;
+        backdrop-filter: blur(26px) saturate(165%) !important;
+        -webkit-backdrop-filter: blur(26px) saturate(165%) !important;
+      }
+      html[data-theme="dark"] #bottomTabBar {
+        background: rgba(18, 22, 32, 0.80) !important;
+        backdrop-filter: blur(26px) saturate(155%) !important;
+        -webkit-backdrop-filter: blur(26px) saturate(155%) !important;
+      }
+    }
+    #bottomTabBar .tab-active-pill {
+      position: absolute !important;
+      top: 4px !important;
+      bottom: 4px !important;
+      left: 0 !important;
+      border-radius: 18px !important;
+      pointer-events: none !important;
+      z-index: 0 !important;
+      will-change: transform, opacity !important;
+      transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.22s ease !important;
+      transform-origin: center center !important;
+    }
+    #bottomTabBar .tab-active-pill.no-transition {
+      transition: none !important;
+    }
+    html[data-theme="light"] #bottomTabBar .tab-active-pill {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(244, 247, 255, 0.72) 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.96) !important;
+      box-shadow:
+        0 6px 18px rgba(15, 23, 42, 0.10),
+        0 1.5px 4px rgba(15, 23, 42, 0.05),
+        inset 0 1.5px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.05) !important;
+    }
+    html[data-theme="dark"] #bottomTabBar .tab-active-pill {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.09) 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.28) !important;
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.34),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06) !important;
+    }
+    #bottomTabBar .tab-btn {
+      position: relative !important;
+      z-index: 1 !important;
+      transform: translate3d(0, 0, 0) scale(1);
+      transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.2s ease, color 0.2s ease !important;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #bottomTabBar .tab-btn:active {
+      transform: translate3d(0, 0, 0) scale(0.95) !important;
+      transition-duration: 0.09s !important;
+    }
+    #bottomTabBar .tab-btn svg,
+    #bottomTabBar .tab-btn span {
+      transform-origin: center center;
+      transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.2s ease;
+    }
+    #bottomTabBar .tab-btn.is-tab-active svg {
+      transform: translate3d(0, -1px, 0) scale(1.06);
+    }
+    #bottomTabBar .tab-btn.is-tab-active span:first-of-type {
+      transform: translate3d(0, -0.5px, 0) scale(1.03);
+    }
+    @keyframes mfV127TabPop {
+      0% { transform: translate3d(0, 0, 0) scale(0.92); }
+      55% { transform: translate3d(0, -1.5px, 0) scale(1.09); }
+      100% { transform: translate3d(0, -1px, 0) scale(1.06); }
+    }
+    #bottomTabBar .tab-btn.is-v127-pop svg {
+      animation: mfV127TabPop 0.36s cubic-bezier(0.32, 0.72, 0, 1) both;
+    }
+
+    @media (max-width: 1023px) {
+      #bottomNavWrap {
+        padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
+        overflow: visible !important;
+      }
+      #bottomNavWrap .liquid-nav-shell {
+        transform: translate3d(0, 0, 0) scale(1);
+        transform-origin: center bottom;
+        will-change: transform, opacity;
+        transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.28s ease !important;
+      }
+      #bottomNavWrap.is-v127-compact .liquid-nav-shell {
+        transform: translate3d(0, 6px, 0) scale(0.94) !important;
+        opacity: 0.92 !important;
+      }
+      #bottomNavWrap.is-v127-compact #bottomTabBar,
+      #bottomNavWrap.is-liquid-collapsed .liquid-nav-shell #bottomTabBar {
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        transform: translate3d(0, 0, 0) scale(1) !important;
+        animation: none !important;
+      }
+      #bottomNavWrap.is-liquid-collapsed .liquid-nav-shell #bottomTabBar .tab-btn {
+        opacity: 1 !important;
+        transform: translate3d(0, 0, 0) scale(1) !important;
+      }
+      #bottomNavWrap .liquid-nav-collapsed {
+        display: none !important;
+        pointer-events: none !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #bottomTabBar .tab-active-pill,
+      #bottomTabBar .tab-btn,
+      #bottomTabBar .tab-btn svg,
+      #bottomTabBar .tab-btn span,
+      #bottomNavWrap .liquid-nav-shell {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
+  <section id="mfSplashOverlay" role="status" aria-live="polite" aria-label="myFeed.agency در حال دریافت آخرین اخبار">
+    <div class="mf-pulse-field" aria-hidden="true">
+      <div class="mf-mp-orb mf-mp-teal"></div>
+      <div class="mf-mp-orb mf-mp-cyan"></div>
+      <div class="mf-mp-orb mf-mp-amber"></div>
+      <div class="mf-mp-orb mf-mp-coral"></div>
+    </div>
+    <div class="mf-glass-stage">
+      <span class="mf-ripple" aria-hidden="true"></span>
+      <span class="mf-ripple r2" aria-hidden="true"></span>
+      <div class="mf-glass-halo" aria-hidden="true"></div>
+      <div class="mf-layer-back" aria-hidden="true"></div>
+      <div class="mf-layer-secondary" aria-hidden="true"></div>
+      <div class="mf-layer-mid">
+        <div class="mf-layer-front">
+          <div id="mfSplashBrandWord" class="mf-brand-word" lang="en" role="img" aria-label="myFeed.agency">
+            <span class="mf-char" style="--i:0" aria-hidden="true">m</span>
+            <span class="mf-char" style="--i:1" aria-hidden="true">y</span>
+            <span class="mf-char" style="--i:2" aria-hidden="true">F</span>
+            <span class="mf-char" style="--i:3" aria-hidden="true">e</span>
+            <span class="mf-char" style="--i:4" aria-hidden="true">e</span>
+            <span class="mf-char" style="--i:5" aria-hidden="true">d</span>
+            <span class="mf-char is-dot" style="--i:6" aria-hidden="true">.</span>
+            <span class="mf-char" style="--i:7" aria-hidden="true">a</span>
+            <span class="mf-char" style="--i:8" aria-hidden="true">g</span>
+            <span class="mf-char" style="--i:9" aria-hidden="true">e</span>
+            <span class="mf-char" style="--i:10" aria-hidden="true">n</span>
+            <span class="mf-char" style="--i:11" aria-hidden="true">c</span>
+            <span class="mf-char" style="--i:12" aria-hidden="true">y</span>
+          </div>
+          <div class="mf-subtitle">
+            <span class="mf-live-dot" aria-hidden="true"></span>
+            <span>در حال دریافت آخرین اخبار</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script id="v127SplashScript">
+    (function () {
+      try {
+        var root = document.documentElement;
+        var t0 = Date.now();
+        var dismissed = false;
+        var revealDone = false;
+        var HOLD_MS = 6000;
+        var FADE_MS = 600;
+
+        try {
+          if (!root.getAttribute('data-theme')) {
+            var saved = localStorage.getItem('myfeed_theme') || localStorage.getItem('mf_theme') || localStorage.getItem('theme');
+            if (saved === 'light' || saved === 'dark') {
+              root.setAttribute('data-theme', saved);
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+              root.setAttribute('data-theme', 'light');
+            }
+          }
+        } catch (_) {}
+
+        root.classList.add('mf-splash-lock');
+
+        function forceRevealAppShell() {
+          try {
+            var shells = document.querySelectorAll('.app-shell');
+            for (var i = 0; i < shells.length; i++) {
+              shells[i].style.opacity = '1';
+              shells[i].style.visibility = 'visible';
+              shells[i].style.transform = 'none';
+            }
+          } catch (_) {}
+        }
+
+        function finishCleanup() {
+          if (revealDone) return;
+          revealDone = true;
+          try {
+            var el = document.getElementById('mfSplashOverlay');
+            if (el) {
+              el.classList.add('is-hidden');
+              el.setAttribute('aria-hidden', 'true');
+              el.style.display = 'none';
+              el.style.pointerEvents = 'none';
+            }
+          } catch (_) {}
+          try {
+            root.classList.remove('mf-splash-lock');
+            root.classList.remove('mf-splash-revealing');
+          } catch (_) {}
+          forceRevealAppShell();
+        }
+
+        function performDismiss() {
+          if (dismissed) return;
+          dismissed = true;
+          try {
+            var el = document.getElementById('mfSplashOverlay');
+            if (!el) {
+              finishCleanup();
+              return;
+            }
+            root.classList.add('mf-splash-revealing');
+            forceRevealAppShell();
+            var startFade = function () {
+              try {
+                el.classList.add('is-dismissing');
+              } catch (_) {}
+              setTimeout(finishCleanup, FADE_MS + 40);
+            };
+            if (typeof requestAnimationFrame === 'function') {
+              requestAnimationFrame(startFade);
+            } else {
+              startFade();
+            }
+          } catch (_) {
+            finishCleanup();
+          }
+        }
+
+        function requestDismiss(forceImmediate) {
+          if (dismissed) return;
+          try {
+            var elapsed = Date.now() - t0;
+            if (forceImmediate || elapsed >= HOLD_MS) {
+              performDismiss();
+            } else {
+              setTimeout(performDismiss, Math.max(0, HOLD_MS - elapsed));
+            }
+          } catch (_) {
+            finishCleanup();
+          }
+        }
+
+        window.__mfDismissSplash = requestDismiss;
+        window.__mfSplashBootedAt = t0;
+
+        // Exact 6000ms hold timer (fail-safe: exits cleanly even if API calls hang or throw)
+        setTimeout(function () { requestDismiss(true); }, HOLD_MS);
+        // Belt-and-suspenders safety net in case rAF or transition is throttled
+        setTimeout(finishCleanup, HOLD_MS + FADE_MS + 250);
+      } catch (_) {
+        try {
+          document.documentElement.classList.remove('mf-splash-lock');
+          document.documentElement.classList.remove('mf-splash-revealing');
+          var fallbackEl = document.getElementById('mfSplashOverlay');
+          if (fallbackEl) {
+            fallbackEl.style.display = 'none';
+            fallbackEl.style.pointerEvents = 'none';
+          }
+          var fallbackShell = document.querySelector('.app-shell');
+          if (fallbackShell) {
+            fallbackShell.style.opacity = '1';
+            fallbackShell.style.visibility = 'visible';
+            fallbackShell.style.transform = 'none';
+          }
+        } catch (__) {}
+      }
+    })();
+  </script>
   <div id="mfStatusPill" role="status" aria-live="polite" aria-hidden="true" hidden style="display:none !important;"><span class="mf-status-dot"></span><span id="mfStatusPillText"></span></div>
   <div class="mf-statusbar-scrim" aria-hidden="true"></div>
   <div id="ambientBg" class="ambient-bg"></div>
@@ -18621,7 +18761,7 @@ function normalizePersianGlossaryTerms(rawText) {
           const imgUrl = (typeof row.imageUrl === 'string' && /^https:\/\//i.test(row.imageUrl)) ? row.imageUrl : '';
           const mono = escapeHtml(sym.slice(0, 2));
           logoEl.innerHTML = imgUrl
-            ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(sym)}" referrerpolicy="no-referrer" onerror="this.remove();this.parentNode.textContent='${mono}';" />`
+            ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(sym)}" referrerpolicy="no-referrer" onerror="var _p=this.parentNode;this.remove();if(_p)_p.textContent='${mono}';" />`
             : mono;
         }
         if (titleEl) titleEl.textContent = sym;
@@ -19708,7 +19848,7 @@ function normalizePersianGlossaryTerms(rawText) {
                 ? wlMatch.image
                 : `https://assets.coincap.io/assets/icons/${encodeURIComponent(symRaw.toLowerCase())}@2x.png`);
             const whMono = escapeHtml(symRaw.slice(0, 2) || '•');
-            const whLogoHtml = `<span class="mf-wh-logo-wrap" aria-hidden="true"><img src="${escapeHtml(logoSrcRaw)}" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();this.parentNode.textContent='${whMono}';" /></span>`;
+            const whLogoHtml = `<span class="mf-wh-logo-wrap" aria-hidden="true"><img src="${escapeHtml(logoSrcRaw)}" alt="" width="22" height="22" loading="lazy" referrerpolicy="no-referrer" onerror="var _p=this.parentNode;this.remove();if(_p)_p.textContent='${whMono}';" /></span>`;
             return `<button type="button" data-wh-detail-idx="${rowIdx}" class="mf-wh-row ${cardCls} ios-press">
               <div class="mf-wh-card-row">
                 <div class="mf-wh-head-left">
@@ -40171,7 +40311,7 @@ ${JSON.stringify(compactPayload)}`;
       const sz = size || 20;
       const mono = esc(short.slice(0, 2) || '•');
       const src = esc(getLmCoinLogoUrl(short));
-      return `<span class="v91-sym-logo" style="width:${sz}px;height:${sz}px;" aria-hidden="true"><img src="${src}" alt="" width="${sz}" height="${sz}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();this.parentNode.textContent='${mono}';" /></span>`;
+      return `<span class="v91-sym-logo" style="width:${sz}px;height:${sz}px;" aria-hidden="true"><img src="${src}" alt="" width="${sz}" height="${sz}" loading="lazy" referrerpolicy="no-referrer" onerror="var _p=this.parentNode;this.remove();if(_p)_p.textContent='${mono}';" /></span>`;
     }
 
     function populateLmSymbols(filterText) {
@@ -43161,7 +43301,7 @@ ${JSON.stringify(compactPayload)}`;
         const mono = esc(cleanSym.slice(0, 2));
         const safeUrl = (typeof logoUrl === 'string' && /^https:\/\//i.test(logoUrl)) ? logoUrl : '';
         if (safeUrl) {
-          return `<div class="mf-gem-logo" style="width:${sz}px;height:${sz}px;font-size:${Math.max(10, Math.round(sz * 0.32))}px;" dir="ltr"><img src="${esc(safeUrl)}" alt="${esc(cleanSym)}" referrerpolicy="no-referrer" onerror="this.remove();this.parentNode.textContent='${mono}';" /></div>`;
+          return `<div class="mf-gem-logo" style="width:${sz}px;height:${sz}px;font-size:${Math.max(10, Math.round(sz * 0.32))}px;" dir="ltr"><img src="${esc(safeUrl)}" alt="${esc(cleanSym)}" referrerpolicy="no-referrer" onerror="var _p=this.parentNode;this.remove();if(_p)_p.textContent='${mono}';" /></div>`;
         }
         return `<div class="mf-gem-logo" style="width:${sz}px;height:${sz}px;font-size:${Math.max(10, Math.round(sz * 0.32))}px;" dir="ltr">${mono}</div>`;
       }
@@ -43925,5 +44065,184 @@ ${JSON.stringify(compactPayload)}`;
     })();
   </script>
 
+
+<script id="v127BottomNavScript">
+  /* ===== v127 iOS 26 Liquid Glass Bottom 5-Tab Bar Spring Pill & Scroll-Compact ===== */
+  (function () {
+    try {
+      var navWrap = document.getElementById('bottomNavWrap');
+      var tabBar = document.getElementById('bottomTabBar');
+      var pill = document.getElementById('tabActivePill');
+      if (!navWrap || !tabBar || !pill) return;
+
+      var mqMobile = window.matchMedia('(max-width: 1023px)');
+      var MODAL_SEL = [
+        'html.v122-modal-open',
+        '#manageModal.open', '#manageModal.is-open',
+        '#wlChartSheet.open', '#wlChartSheet.is-open',
+        '#onchainGlossarySheet.open', '#onchainGlossarySheet.is-open',
+        '#tgLightboxModal.open', '#tgLightboxModal.is-open',
+        '#notifCenterSheet.open', '#notifCenterSheet.is-open',
+        '#mpModalSheet.open', '#mpModalSheet.is-open',
+        '#articleReaderSheet.open', '#articleReaderSheet.is-open',
+        '#sourceProfileSheet.open', '#sourceProfileSheet.is-open',
+        '#desktopMenuDrawer.open', '#desktopMenuDrawer.is-open',
+        '#scrWatchlistSheet.open', '#scrWatchlistSheet.is-open',
+        '#whDetailSheet.open', '#whDetailSheet.is-open',
+        '#scrDetailSheet.open', '#scrDetailSheet.is-open',
+        '#v86LmSettingsDrawer.open', '#v86LmSettingsDrawer.is-open'
+      ].join(',');
+
+      var lastPillWidth = 0;
+      var hasPositioned = false;
+
+      function getActiveBtn() {
+        var active = tabBar.querySelector('.tab-btn.is-tab-active');
+        if (active) return active;
+        var cur = (typeof window.__mfCurrentActiveTab === 'string' && window.__mfCurrentActiveTab) || '';
+        if (cur) {
+          var byData = tabBar.querySelector('.tab-btn[data-tab="' + cur + '"]');
+          if (byData) return byData;
+        }
+        return tabBar.querySelector('.tab-btn[data-tab="crypto"]') || tabBar.querySelector('.tab-btn');
+      }
+
+      function syncPill(instant, triggerPop) {
+        try {
+          var btn = getActiveBtn();
+          if (!btn) return;
+          var barRect = tabBar.getBoundingClientRect();
+          var btnRect = btn.getBoundingClientRect();
+          if (!btnRect.width || !barRect.width) return;
+
+          var x = Math.round((btnRect.left - barRect.left) * 100) / 100;
+          var w = Math.round(btnRect.width * 100) / 100;
+          var snap = Boolean(instant || !hasPositioned);
+
+          if (snap) pill.classList.add('no-transition');
+          if (Math.abs(w - lastPillWidth) > 0.5) {
+            pill.style.width = w + 'px';
+            lastPillWidth = w;
+          }
+          pill.style.transform = 'translate3d(' + x + 'px, 0, 0)';
+          pill.style.opacity = '1';
+
+          if (snap) {
+            void pill.offsetWidth;
+            pill.classList.remove('no-transition');
+            hasPositioned = true;
+          }
+
+          if (triggerPop) {
+            btn.classList.remove('is-v127-pop');
+            void btn.offsetWidth;
+            btn.classList.add('is-v127-pop');
+          }
+        } catch (_) {}
+      }
+
+      // Bind crisp click feedback & spring pill sync
+      tabBar.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('.tab-btn') : null;
+        if (!btn) return;
+        requestAnimationFrame(function () {
+          syncPill(false, true);
+        });
+        setTimeout(function () { syncPill(false, false); }, 120);
+      });
+
+      // Keep pill dead-center when app code toggles .is-tab-active
+      try {
+        var lastActiveTab = '';
+        var obs = new MutationObserver(function () {
+          var active = getActiveBtn();
+          var key = active ? (active.getAttribute('data-tab') || '') : '';
+          if (key && key !== lastActiveTab) {
+            lastActiveTab = key;
+            requestAnimationFrame(function () { syncPill(false, false); });
+          }
+        });
+        obs.observe(tabBar, { subtree: true, attributes: true, attributeFilter: ['class'] });
+      } catch (_) {}
+
+      // Sync on load, resize, orientationchange, and after splash finishes
+      window.addEventListener('resize', function () {
+        requestAnimationFrame(function () { syncPill(true, false); });
+      }, { passive: true });
+      window.addEventListener('orientationchange', function () {
+        setTimeout(function () { syncPill(true, false); }, 120);
+      }, { passive: true });
+
+      setTimeout(function () { syncPill(true, false); }, 60);
+      setTimeout(function () { syncPill(true, false); }, 350);
+      setTimeout(function () { syncPill(true, false); }, 6700);
+
+      // Subtle scroll-compact controller (GPU transform/opacity ONLY; keeps all 5 tabs visible & tappable)
+      var lastY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+      var compact = false;
+      var ticking = false;
+      var deltaAccum = 0;
+
+      function modalOpen() {
+        try {
+          if (window.__mfScrollLock && typeof window.__mfScrollLock.isLocked === 'function' && window.__mfScrollLock.isLocked()) {
+            return true;
+          }
+          return Boolean(document.querySelector(MODAL_SEL));
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function setCompact(next) {
+        if (compact === next) return;
+        compact = next;
+        navWrap.classList.toggle('is-v127-compact', compact);
+        navWrap.classList.remove('is-liquid-collapsed');
+        requestAnimationFrame(function () { syncPill(false, false); });
+      }
+
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          ticking = false;
+          if (!mqMobile.matches || modalOpen()) {
+            setCompact(false);
+            lastY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+            deltaAccum = 0;
+            return;
+          }
+          var y = Math.max(0, window.scrollY || window.pageYOffset || 0);
+          var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          var dy = y - lastY;
+          lastY = y;
+
+          if (y < 48 || (maxScroll > 0 && maxScroll - y < 60)) {
+            deltaAccum = 0;
+            setCompact(false);
+            return;
+          }
+          if ((dy > 0 && deltaAccum < 0) || (dy < 0 && deltaAccum > 0)) {
+            deltaAccum = 0;
+          }
+          deltaAccum += dy;
+
+          if (deltaAccum > 28 && y > 80) {
+            setCompact(true);
+            deltaAccum = 0;
+          } else if (deltaAccum < -22) {
+            setCompact(false);
+            deltaAccum = 0;
+          }
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.__mfV127SyncTabPill = syncPill;
+      window.__mfV127SetNavCompact = setCompact;
+    } catch (_) {}
+  })();
+</script>
 </body>
 </html>
