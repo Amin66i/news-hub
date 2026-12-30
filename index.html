@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<!-- index_v121_final.html — myFeed Frontend v121 (CoinGlass Gapless LiqMap Bands Default + Gapless Heat ZERO Fabrication | Relocate #v86LmSettingsDrawer + #v89LmSettingsBackdrop Direct Under <body> w/ z-index 9995/9992, Floating Rounded Modal & Smooth Inner Scroll Lock | Eliminate Global ~34px White Bottom Safe-Area Bar via Oversized Fixed Backdrops -80px/-20px | All v120-v115 Invariants Intact)
+<!-- index_v123_final.html — myFeed Frontend v123 (Surgical Cross-Chain Auto-Select Fix in Token Terminal Add Token Form: Generic Chain Normalization + Live DOM #ttChainSelect Re-Query + Safe Change Dispatch + Consistent Save Chain | All v122-v115 Invariants Intact)
+     Prev: index_v122_final.html — myFeed Frontend v122 (Fix #v91LmSymPopover Clipping Inside #v92LmInlineToolbar via overflow:visible + High z-index Dropdown Card Showing All 10 Coins | True CoinGlass Merged Horizontal-Ribbon Renderer in Bands Mode w/ Zero Vertical Seams & Thin White Hairline Between Price Levels | Compact Single-Row #v92LmInlineToolbar Fitting 360px-390px w/ Zero Right-Edge Clipping | Delegate closeV86Modal/closeTopV86Modal to __v120CloseLmSettings | All v121-v115 Invariants Intact)
+     Prev: index_v121_final.html — myFeed Frontend v121 (CoinGlass Gapless LiqMap Bands Default + Gapless Heat ZERO Fabrication | Relocate #v86LmSettingsDrawer + #v89LmSettingsBackdrop Direct Under <body> w/ z-index 9995/9992, Floating Rounded Modal & Smooth Inner Scroll Lock | Eliminate Global ~34px White Bottom Safe-Area Bar via Oversized Fixed Backdrops -80px/-20px | All v120-v115 Invariants Intact)
      Prev: index_v120_final.html — myFeed Frontend v120 (LiqMap Display Settings iOS Scroll Lock + Reset Defaults Button w/ localStorage | Single-Row #v92LmInlineToolbar w/ Dead-Center SVG Zoom Icons | Clean CoinGlass LiqMap Visuals: No Green/Red Key Dashed Lines, Continuous Bands, Round nicePriceStep Y-Axis Ticks, 11% Default Noise Floor | Fix Stray toFixed(1) Sites | All v119-v115 Invariants Intact)
      Prev: index_v119_final.html — myFeed Frontend v119 (Floating Rounded iOS Modal #scrWatchlistSheet w/ Real rAF Open/Close Animations & Zero Bottom Cutoff | Fix 0.0% Bug via Finite Null-Safe Parsing & 0.005% Threshold Across Main Watchlist + Market Heat Map | Prune Unreadable Tiny Heatmap Slivers + Accurate Tile Count | Add Spot ETF Filter Pill Before AI | All v118/v117/v116/v115 Invariants Intact)
      Prev: index_v118_final.html — myFeed Frontend v118 (Glossary Drawer Badge: ۲۶۵ مطلب + Dynamic Persian Count Sync After glossary.json Load + Removed Redundant Market Heatmap Row & Numbering from Hamburger Drawer Headings | All v117/v116/v115/v114 Invariants Intact)
@@ -591,6 +593,7 @@
       right: -20px !important;
       width: auto !important;
       height: auto !important;
+      min-height: 100lvh !important;
       z-index: 9992 !important;
       background: rgba(0, 0, 0, 0.55) !important;
       backdrop-filter: blur(8px) !important;
@@ -1065,7 +1068,7 @@
       position: relative;
       display: inline-flex;
       align-items: center;
-      z-index: 60;
+      z-index: 80;
     }
     .v91-sym-trigger {
       display: inline-flex;
@@ -1103,12 +1106,13 @@
       background: #141923;
       border: 0 solid transparent;
       box-shadow: none;
-      z-index: 320;
+      z-index: 950;
       isolation: isolate;
       pointer-events: none;
       opacity: 0;
+      visibility: hidden;
       overflow: hidden;
-      transition: grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+      transition: grid-template-rows 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease, visibility 0s linear 220ms;
     }
     html[data-theme="light"] .v91-sym-popover {
       background: #FFFFFF;
@@ -1116,9 +1120,11 @@
     .v91-sym-popover.open {
       grid-template-rows: 1fr;
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.50), 0 4px 12px rgba(0, 0, 0, 0.28);
+      transition: grid-template-rows 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease, visibility 0s linear 0s;
     }
     html[data-theme="light"] .v91-sym-popover.open {
       background: #FFFFFF;
@@ -12687,6 +12693,17 @@
     }
 
     /* v121: Floating rounded Display settings modal (direct child of body, z-index 9995) + full-physical-viewport backdrop (z-index 9992) */
+    /* v122: Seamless iOS Safari / PWA safe-area tint when any floating modal is open */
+    html.v122-modal-open,
+    body.v122-modal-open {
+      background: #090c11 !important;
+      background-color: #090c11 !important;
+    }
+    html[data-theme="light"].v122-modal-open,
+    html[data-theme="light"] body.v122-modal-open {
+      background: #b6bcc6 !important;
+      background-color: #b6bcc6 !important;
+    }
     html body #v89LmSettingsBackdrop,
     .v89-lm-settings-backdrop {
       position: fixed !important;
@@ -12696,6 +12713,7 @@
       right: -20px !important;
       width: auto !important;
       height: auto !important;
+      min-height: 100lvh !important;
       z-index: 9992 !important;
       background: rgba(0, 0, 0, 0.55) !important;
       backdrop-filter: blur(8px) !important;
@@ -12790,7 +12808,7 @@
       user-select: none;
       -webkit-touch-callout: none;
     }
-    /* v120: Single-row compact LiqMap inline toolbar */
+    /* v122: Single-row compact LiqMap inline toolbar — overflow:visible so #v91LmSymPopover is never clipped! */
     .v97-lm-toolbar,
     #v92LmInlineToolbar {
       display: flex;
@@ -12798,44 +12816,63 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: nowrap;
-      gap: 4px;
+      gap: 3px;
       width: 100%;
-      margin-bottom: 4px;
-      overflow-x: auto;
-      overflow-y: visible;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      -webkit-overflow-scrolling: touch;
+      box-sizing: border-box;
+      padding-left: 2px !important;
+      padding-right: 2px !important;
+      margin-bottom: 6px;
+      overflow: visible !important;
       position: relative;
-      z-index: 40;
+      z-index: 60;
     }
-    #v92LmInlineToolbar::-webkit-scrollbar { display: none; }
     .v97-lm-row1, .v97-lm-row2 {
       display: contents;
     }
     .v97-lm-group {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       min-width: 0;
       flex-shrink: 0;
       flex-wrap: nowrap;
     }
     #v92LmInlineToolbar .v91-sym-trigger {
-      height: 28px !important;
-      min-height: 28px !important;
-      padding: 0 7px !important;
-      font-size: 11px !important;
+      height: 26px !important;
+      min-height: 26px !important;
+      padding: 0 6px !important;
+      font-size: 10.5px !important;
+      gap: 3px !important;
+      box-sizing: border-box;
+    }
+    #v92LmInlineToolbar .v91-sym-trigger .v91-sym-logo {
+      width: 15px !important;
+      height: 15px !important;
+    }
+    #v92LmInlineToolbar .v91-sym-trigger .v91-sym-logo img {
+      width: 15px !important;
+      height: 15px !important;
+    }
+    #v92LmInlineToolbar .v91-sym-trigger > svg {
+      width: 11px !important;
+      height: 11px !important;
+    }
+    #v92LmInlineToolbar .v91-sym-label-inner {
       gap: 3px !important;
     }
     #v92LmInlineToolbar .v99-tf-static-pill {
-      height: 28px !important;
-      min-height: 28px !important;
-      padding: 0 7px !important;
-      font-size: 10px !important;
+      height: 26px !important;
+      min-height: 26px !important;
+      padding: 0 6px !important;
+      font-size: 9.5px !important;
+      box-sizing: border-box;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      white-space: nowrap;
     }
     #v92LmInlineToolbar .v94-lm-pointer-seg {
-      height: 28px !important;
+      height: 26px !important;
       padding: 2px !important;
       display: inline-flex !important;
       align-items: center !important;
@@ -12843,21 +12880,57 @@
       flex-shrink: 0;
     }
     #v92LmInlineToolbar .v94-lm-pointer-btn {
-      height: 22px !important;
-      line-height: 22px !important;
+      height: 20px !important;
+      line-height: 20px !important;
       padding: 0 6px !important;
-      font-size: 10px !important;
+      font-size: 9.5px !important;
+      white-space: nowrap;
+    }
+    #v92LmInlineToolbar .v97-zoom-btn {
+      width: 26px !important;
+      height: 26px !important;
+      min-width: 26px !important;
+      min-height: 26px !important;
+      padding: 0 !important;
+      border-radius: 999px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box;
+      flex-shrink: 0;
+    }
+    #v92LmInlineToolbar .v94-lm-reset-btn {
+      width: 24px !important;
+      height: 24px !important;
+      min-width: 24px !important;
+      min-height: 24px !important;
+      padding: 0 !important;
+      border-radius: 999px !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      flex-shrink: 0;
+    }
+    #v92LmInlineToolbar .v94-lm-reset-btn.hidden {
+      display: none !important;
     }
     #v92LmInlineToolbar .v86-icon-btn {
-      width: 28px !important;
-      height: 28px !important;
-      min-height: 28px !important;
+      width: 26px !important;
+      height: 26px !important;
+      min-width: 26px !important;
+      min-height: 26px !important;
       padding: 0 !important;
       display: inline-flex !important;
       align-items: center !important;
       justify-content: center !important;
       border-radius: 999px !important;
+      box-sizing: border-box;
       flex-shrink: 0;
+    }
+    #v92LmInlineToolbar .v86-icon-btn svg {
+      width: 14px !important;
+      height: 14px !important;
     }
     html.v120-lm-scroll-lock,
     html.v120-lm-scroll-lock body {
@@ -18314,6 +18387,33 @@ function normalizePersianGlossaryTerms(rawText) {
       let ttDataMap = {}; // id -> { loading, error, data }
       let ttFormOpen = false;
       let ttFormChain = 'near';
+      let ttDetectedChain = '';
+      function ttNormalizeChainKey(raw) {
+        const s = String(raw || '').trim().toLowerCase().replace(/[\s_]+/g, '-');
+        if (!s) return '';
+        if (['bsc', 'bnb', 'bep20', 'bep-20', 'binance', 'binance-smart-chain', 'bnb-smart-chain', 'bnbchain', 'bsc-mainnet'].includes(s)) return 'bsc';
+        if (['polygon', 'matic', 'pol', 'polygon-pos', 'polygon-mainnet'].includes(s)) return 'polygon';
+        if (['solana', 'sol', 'spl', 'sol-mainnet'].includes(s)) return 'solana';
+        if (['near', 'near-protocol', 'near-mainnet'].includes(s)) return 'near';
+        if (['ethereum', 'eth', 'erc20', 'erc-20', 'eth-mainnet'].includes(s)) return 'ethereum';
+        if (['arbitrum', 'arb', 'arbitrum-one'].includes(s)) return 'arbitrum';
+        if (['base', 'base-mainnet'].includes(s)) return 'base';
+        if (['avalanche', 'avax', 'avax-c'].includes(s)) return 'avalanche';
+        return s;
+      }
+      function ttApplyChainToSelect(selectEl, normChain) {
+        if (!selectEl || !normChain) return '';
+        const opts = Array.from(selectEl.options || []);
+        const match = opts.find(o => ttNormalizeChainKey(o.value) === normChain || ttNormalizeChainKey(o.textContent) === normChain);
+        if (!match) return '';
+        if (selectEl.value !== match.value) {
+          selectEl.value = match.value;
+          selectEl.dataset.ttAutoSetting = '1';
+          try { selectEl.dispatchEvent(new Event('change', { bubbles: true })); } catch (_e) {}
+          delete selectEl.dataset.ttAutoSetting;
+        }
+        return match.value;
+      }
       let ttFormContract = '';
       let ttFormSymbol = '';
       let ttFormWallets = '';
@@ -19480,6 +19580,8 @@ function normalizePersianGlossaryTerms(rawText) {
           if (chainSel) {
             chainSel.addEventListener('change', () => {
               ttFormChain = chainSel.value;
+              if (chainSel.dataset.ttAutoSetting === '1') return;
+              ttDetectedChain = '';
               const curCon = document.getElementById('ttContractInput');
               if (curCon && curCon.value.trim().length >= 6) runTtLookup(curCon.value);
             });
@@ -19495,20 +19597,22 @@ function normalizePersianGlossaryTerms(rawText) {
             const previewEl = document.getElementById('ttLookupPreview');
             if (addr.length < 6) {
               ttLookupHtml = '';
+              ttDetectedChain = '';
               if (previewEl) previewEl.innerHTML = '';
               return;
             }
-            const detected = ttDetectChainClient(addr);
-            if ((detected === 'near' || detected === 'solana') && chainSel && chainSel.value !== detected) {
-              chainSel.value = detected;
-              ttFormChain = detected;
+            const preChainSel = document.getElementById('ttChainSelect');
+            const detected = ttNormalizeChainKey(ttDetectChainClient(addr));
+            if (detected && detected !== 'evm' && preChainSel) {
+              const appliedPre = ttApplyChainToSelect(preChainSel, detected);
+              if (appliedPre) ttFormChain = appliedPre;
             }
             const myReqId = ++ttLookupReqId;
             ttLookupHtml = '<span class="opacity-70">در حال بررسی...</span>';
             if (previewEl) previewEl.innerHTML = ttLookupHtml;
             try {
               const { url } = ttGetWorkerInfo();
-              const selVal = chainSel ? String(chainSel.value || '').toLowerCase() : '';
+              const selVal = preChainSel ? ttNormalizeChainKey(preChainSel.value) : '';
               const chParam = (detected === 'evm' && (selVal === 'near' || selVal === 'solana'))
                 ? 'auto'
                 : ((detected && detected !== 'evm') ? detected : (selVal || 'auto'));
@@ -19516,11 +19620,18 @@ function normalizePersianGlossaryTerms(rawText) {
               const j = await res.json().catch(() => null);
               if (myReqId !== ttLookupReqId) return;
               const livePreview = document.getElementById('ttLookupPreview');
+              const liveChainSel = document.getElementById('ttChainSelect');
               if (j && j.ok && (j.symbol || j.name)) {
-                const detChain = String(j.detectedChain || '').toLowerCase();
-                if ((detChain === 'near' || detChain === 'solana' || detChain === 'polygon' || detChain === 'bsc') && chainSel) {
-                  chainSel.value = detChain;
-                  ttFormChain = detChain;
+                const detChain = ttNormalizeChainKey(j.detectedChain || j.chain || j.network || '');
+                if (detChain) {
+                  const applied = ttApplyChainToSelect(liveChainSel, detChain);
+                  if (applied) {
+                    ttFormChain = applied;
+                    ttDetectedChain = applied;
+                  } else if (typeof TT_CHAIN_META === 'object' && TT_CHAIN_META && TT_CHAIN_META[detChain]) {
+                    ttFormChain = detChain;
+                    ttDetectedChain = detChain;
+                  }
                 }
                 const liveSym = document.getElementById('ttSymbolInput');
                 if (!ttSymbolManual && liveSym && !liveSym.value.trim()) {
@@ -19559,10 +19670,15 @@ function normalizePersianGlossaryTerms(rawText) {
           const saveBtn = document.getElementById('ttSaveTokenBtn');
           if (saveBtn) {
             saveBtn.addEventListener('click', async () => {
-              const chain = String((chainSel && chainSel.value) || ttFormChain || 'near').toLowerCase();
-              const contract = String((conInp && conInp.value) || ttFormContract || '').trim();
-              const symbol = String((symInp && symInp.value) || ttFormSymbol || '').trim();
-              const wallets = ttParseWallets((walInp && walInp.value) || ttFormWallets || '');
+              const liveChainSel = document.getElementById('ttChainSelect');
+              const liveConInp = document.getElementById('ttContractInput');
+              const liveSymInp = document.getElementById('ttSymbolInput');
+              const liveWalInp = document.getElementById('ttWalletsInput');
+              const chain = ttNormalizeChainKey(ttDetectedChain || (liveChainSel && liveChainSel.value) || ttFormChain || 'near') || 'near';
+              if (liveChainSel) ttApplyChainToSelect(liveChainSel, chain);
+              const contract = String((liveConInp && liveConInp.value) || ttFormContract || '').trim();
+              const symbol = String((liveSymInp && liveSymInp.value) || ttFormSymbol || '').trim();
+              const wallets = ttParseWallets((liveWalInp && liveWalInp.value) || ttFormWallets || '');
               if (!contract) {
                 if (typeof showToast === 'function') showToast('آدرس کانترکت را وارد کنید', 'warn');
                 return;
@@ -19581,6 +19697,7 @@ function normalizePersianGlossaryTerms(rawText) {
               ttFormContract = '';
               ttFormSymbol = '';
               ttFormWallets = '';
+              ttDetectedChain = '';
               ttSymbolManual = false;
               ttLookupHtml = '';
               host.dataset.wlSig = '';
@@ -38012,12 +38129,16 @@ ${JSON.stringify(compactPayload)}`;
       const el = document.getElementById(id);
       if (!el) return;
       if (id === 'v86LiqMapModal') {
-        const sd = document.getElementById('v86LmSettingsDrawer');
-        const sb = document.getElementById('v89LmSettingsBackdrop');
-        const sbtn = document.getElementById('v86LmSettingsBtn');
-        if (sd) sd.classList.remove('open');
-        if (sb) { sb.classList.remove('open'); sb.setAttribute('aria-hidden', 'true'); }
-        if (sbtn) sbtn.classList.remove('is-active');
+        if (typeof window.__v120CloseLmSettings === 'function') {
+          window.__v120CloseLmSettings();
+        } else {
+          const sd = document.getElementById('v86LmSettingsDrawer');
+          const sb = document.getElementById('v89LmSettingsBackdrop');
+          const sbtn = document.getElementById('v86LmSettingsBtn');
+          if (sd) sd.classList.remove('open');
+          if (sb) { sb.classList.remove('open'); sb.setAttribute('aria-hidden', 'true'); }
+          if (sbtn) sbtn.classList.remove('is-active');
+        }
       }
       el.classList.remove('open');
       el.setAttribute('aria-hidden', 'true');
@@ -38034,12 +38155,16 @@ ${JSON.stringify(compactPayload)}`;
     function closeTopV86Modal() {
       const sd = document.getElementById('v86LmSettingsDrawer');
       if (sd && sd.classList.contains('open')) {
-        sd.classList.remove('open');
-        const sb = document.getElementById('v89LmSettingsBackdrop');
-        const sbtn = document.getElementById('v86LmSettingsBtn');
-        if (sb) { sb.classList.remove('open'); sb.setAttribute('aria-hidden', 'true'); }
-        if (sbtn) sbtn.classList.remove('is-active');
-        if (window.__myFeedScrollSync) window.__myFeedScrollSync();
+        if (typeof window.__v120CloseLmSettings === 'function') {
+          window.__v120CloseLmSettings();
+        } else {
+          sd.classList.remove('open');
+          const sb = document.getElementById('v89LmSettingsBackdrop');
+          const sbtn = document.getElementById('v86LmSettingsBtn');
+          if (sb) { sb.classList.remove('open'); sb.setAttribute('aria-hidden', 'true'); }
+          if (sbtn) sbtn.classList.remove('is-active');
+          if (window.__myFeedScrollSync) window.__myFeedScrollSync();
+        }
         return;
       }
       if (modalStack.length > 0) closeV86Modal(modalStack[modalStack.length - 1]);
@@ -40898,60 +41023,144 @@ ${JSON.stringify(compactPayload)}`;
             colBucketsList[ci] = bMap;
           }
 
-          for (let ci = 0; ci < histCols.length; ci++) {
-            const col = histCols[ci];
-            const nextCol = (ci + 1 < histCols.length) ? histCols[ci + 1] : null;
-            const isConsecutiveNext = Boolean(nextCol && (nextCol.t - col.t) > 0 && (nextCol.t - col.t) <= COL_STEP_MS * 1.15);
-            const rawX0 = xOfTs(col.t);
-            const rawX1 = isConsecutiveNext ? xOfTs(nextCol.t) : xOfTs(col.t + COL_STEP_MS);
-            if (rawX1 < padL - 2 || rawX0 > padL + plotW + 2) continue;
+          if (lmState.lens === 'Bands') {
+            // v122: TRUE CoinGlass-style merged horizontal-ribbon renderer.
+            // Merges consecutive real recorded snapshots of the same price level, side & intensity tier
+            // into ONE uninterrupted fillRect(startX, y, endX - startX, ribbonH) — ZERO vertical seams inside ribbons,
+            // thin delicate horizontal white hairline between distinct price levels, and ZERO fabrication into unrecorded time.
+            const bandFloor = Math.max(minCut, 0.14);
+            const bandGap = rowH >= 3.2 ? 0.65 : (rowH >= 2.0 ? 0.35 : 0);
+            const ribbonH = Math.max(1.0, rowH - bandGap);
+            const activeRuns = new Map();
+            const finishedRuns = [];
 
-            // Round to device pixels and add +0.75px right-edge overlap on consecutive real columns for seamless horizontal ribbons
-            const x0 = Math.floor(rawX0 * dpr) / dpr;
-            const x1 = Math.ceil(rawX1 * dpr) / dpr + (isConsecutiveNext ? 0.75 : 0);
-            const cellW = Math.max(1 / dpr, x1 - x0);
-
-            const bMap = colBucketsList[ci];
-            bMap.forEach((b, r) => {
-              const inten = Number.isFinite(b.intensity) && b.totalUsd <= 0
-                ? Math.max(0, Math.min(1, b.intensity))
-                : Math.max(0, Math.min(1, b.totalUsd / globalBucketMaxUsd));
-              if (inten < minCut || inten > maxCut) return;
-
-              // Exact fixed integer pixel row — consecutive columns fuse into dead-straight horizontal CoinGlass ribbons!
-              const yRow = Math.round(padT + (rowCount - 1 - r) * rowH);
-              if (yRow + barH < padT || yRow > padT + plotH) return;
-
-              const alpha = Math.min(0.98, (0.54 + Math.pow(inten, 0.72) * 0.44) * alphaAnim);
-
-              if (lmState.lens === 'Levels') {
-                ctx.fillStyle = getLmColor(inten, b.side, Math.min(0.95, alpha));
-                const thinH = Math.max(1.2, Math.round(Math.max(1.2, 1.0 + inten * 1.5)));
-                ctx.fillRect(x0, Math.round(yRow + (barH - thinH) * 0.5), cellW, thinH);
-              } else if (lmState.lens === 'Walls') {
-                if (inten < Math.max(0.35, minCut)) return;
-                ctx.fillStyle = getLmColor(inten, b.side, Math.min(0.98, alpha + 0.08));
-                ctx.fillRect(x0, yRow, cellW, barH);
-              } else if (lmState.lens === 'Bands') {
-                // Smooth continuous horizontal bands with zero vertical/horizontal white seams
-                const bandY = Math.floor(padT + (rowCount - 1 - r) * rowH);
-                const bandH = Math.ceil(rowH) + 0.85;
-                const bandW = cellW + (isConsecutiveNext ? 0.6 : 0);
-                ctx.fillStyle = getLmColor(inten, b.side, Math.min(0.96, alpha * 0.94));
-                ctx.fillRect(x0, bandY, bandW, bandH);
-              } else if (lmState.lens === 'Blocks') {
-                const padG = cellW > 4 ? 0.6 : 0;
-                ctx.fillStyle = getLmColor(inten, b.side, alpha);
-                ctx.fillRect(x0 + padG, yRow, Math.max(1 / dpr, cellW - padG * 2), barH);
-              } else {
-                // 'Heat' — gapless fixed-row horizontal ribbon strictly from real recorded 30-min snapshots (ZERO fabrication)
-                const heatY = Math.floor(padT + (rowCount - 1 - r) * rowH);
-                const heatH = Math.ceil(rowH) + 0.85;
-                const heatW = cellW + (isConsecutiveNext ? 0.65 : 0);
-                ctx.fillStyle = getLmColor(inten, b.side, alpha);
-                ctx.fillRect(x0, heatY, heatW, heatH);
+            const flushRun = (rKey) => {
+              const run = activeRuns.get(rKey);
+              if (run) {
+                finishedRuns.push(run);
+                activeRuns.delete(rKey);
               }
-            });
+            };
+
+            let prevColT = null;
+            for (let ci = 0; ci < histCols.length; ci++) {
+              const col = histCols[ci];
+              const nextCol = (ci + 1 < histCols.length) ? histCols[ci + 1] : null;
+              const isConsecutivePrev = (prevColT !== null) && (col.t - prevColT) > 0 && (col.t - prevColT) <= COL_STEP_MS * 1.15;
+              const isConsecutiveNext = Boolean(nextCol && (nextCol.t - col.t) > 0 && (nextCol.t - col.t) <= COL_STEP_MS * 1.15);
+              const rawX0 = xOfTs(col.t);
+              const rawX1 = isConsecutiveNext ? xOfTs(nextCol.t) : xOfTs(col.t + COL_STEP_MS);
+
+              if (!isConsecutivePrev && activeRuns.size > 0) {
+                activeRuns.forEach(r => finishedRuns.push(r));
+                activeRuns.clear();
+              }
+
+              prevColT = col.t;
+              if (rawX1 < padL - 2 || rawX0 > padL + plotW + 2) {
+                if (activeRuns.size > 0) {
+                  activeRuns.forEach(r => finishedRuns.push(r));
+                  activeRuns.clear();
+                }
+                continue;
+              }
+
+              const bMap = colBucketsList[ci];
+              const seenRows = new Set();
+
+              bMap.forEach((b, r) => {
+                const inten = Number.isFinite(b.intensity) && b.totalUsd <= 0
+                  ? Math.max(0, Math.min(1, b.intensity))
+                  : Math.max(0, Math.min(1, b.totalUsd / globalBucketMaxUsd));
+                if (inten < bandFloor || inten > maxCut) return;
+
+                seenRows.add(r);
+                const tier = Math.min(11, Math.floor(inten * 12));
+                const existing = activeRuns.get(r);
+                if (existing && isConsecutivePrev && existing.side === b.side && existing.tier === tier) {
+                  existing.endX = rawX1;
+                  existing.intenSum += inten;
+                  existing.count += 1;
+                } else {
+                  if (existing) flushRun(r);
+                  activeRuns.set(r, {
+                    r,
+                    side: b.side,
+                    tier,
+                    startX: rawX0,
+                    endX: rawX1,
+                    intenSum: inten,
+                    count: 1
+                  });
+                }
+              });
+
+              activeRuns.forEach((_, rKey) => {
+                if (!seenRows.has(rKey)) flushRun(rKey);
+              });
+            }
+            activeRuns.forEach(r => finishedRuns.push(r));
+            activeRuns.clear();
+
+            for (let ri = 0; ri < finishedRuns.length; ri++) {
+              const run = finishedRuns[ri];
+              const yTop = padT + (rowCount - 1 - run.r) * rowH + bandGap * 0.5;
+              if (yTop + ribbonH < padT || yTop > padT + plotH) continue;
+              const avgInten = Math.max(0, Math.min(1, run.intenSum / run.count));
+              const alpha = Math.min(0.98, (0.60 + Math.pow(avgInten, 0.68) * 0.38) * alphaAnim);
+              const rx = Math.max(padL, run.startX);
+              const rw = Math.max(1 / dpr, Math.min(padL + plotW, run.endX) - rx);
+              if (rw <= 0) continue;
+              ctx.fillStyle = getLmColor(avgInten, run.side, alpha);
+              ctx.fillRect(rx, yTop, rw, ribbonH);
+            }
+          } else {
+            for (let ci = 0; ci < histCols.length; ci++) {
+              const col = histCols[ci];
+              const nextCol = (ci + 1 < histCols.length) ? histCols[ci + 1] : null;
+              const isConsecutiveNext = Boolean(nextCol && (nextCol.t - col.t) > 0 && (nextCol.t - col.t) <= COL_STEP_MS * 1.15);
+              const rawX0 = xOfTs(col.t);
+              const rawX1 = isConsecutiveNext ? xOfTs(nextCol.t) : xOfTs(col.t + COL_STEP_MS);
+              if (rawX1 < padL - 2 || rawX0 > padL + plotW + 2) continue;
+
+              const x0 = Math.floor(rawX0 * dpr) / dpr;
+              const x1 = Math.ceil(rawX1 * dpr) / dpr + (isConsecutiveNext ? 0.75 : 0);
+              const cellW = Math.max(1 / dpr, x1 - x0);
+
+              const bMap = colBucketsList[ci];
+              bMap.forEach((b, r) => {
+                const inten = Number.isFinite(b.intensity) && b.totalUsd <= 0
+                  ? Math.max(0, Math.min(1, b.intensity))
+                  : Math.max(0, Math.min(1, b.totalUsd / globalBucketMaxUsd));
+                if (inten < minCut || inten > maxCut) return;
+
+                const yRow = Math.round(padT + (rowCount - 1 - r) * rowH);
+                if (yRow + barH < padT || yRow > padT + plotH) return;
+
+                const alpha = Math.min(0.98, (0.54 + Math.pow(inten, 0.72) * 0.44) * alphaAnim);
+
+                if (lmState.lens === 'Levels') {
+                  ctx.fillStyle = getLmColor(inten, b.side, Math.min(0.95, alpha));
+                  const thinH = Math.max(1.2, Math.round(Math.max(1.2, 1.0 + inten * 1.5)));
+                  ctx.fillRect(x0, Math.round(yRow + (barH - thinH) * 0.5), cellW, thinH);
+                } else if (lmState.lens === 'Walls') {
+                  if (inten < Math.max(0.35, minCut)) return;
+                  ctx.fillStyle = getLmColor(inten, b.side, Math.min(0.98, alpha + 0.08));
+                  ctx.fillRect(x0, yRow, cellW, barH);
+                } else if (lmState.lens === 'Blocks') {
+                  const padG = cellW > 4 ? 0.6 : 0;
+                  ctx.fillStyle = getLmColor(inten, b.side, alpha);
+                  ctx.fillRect(x0 + padG, yRow, Math.max(1 / dpr, cellW - padG * 2), barH);
+                } else {
+                  // 'Heat' — gapless fixed-row horizontal ribbon strictly from real recorded 30-min snapshots (ZERO fabrication)
+                  const heatY = Math.floor(padT + (rowCount - 1 - r) * rowH);
+                  const heatH = Math.ceil(rowH) + 0.85;
+                  const heatW = cellW + (isConsecutiveNext ? 0.65 : 0);
+                  ctx.fillStyle = getLmColor(inten, b.side, alpha);
+                  ctx.fillRect(x0, heatY, heatW, heatH);
+                }
+              });
+            }
           }
         }
       }
@@ -41550,7 +41759,9 @@ ${JSON.stringify(compactPayload)}`;
       resetViewBtn.type = 'button';
       resetViewBtn.className = 'v94-lm-reset-btn hidden';
       resetViewBtn.setAttribute('dir', 'ltr');
-      resetViewBtn.textContent = 'Reset';
+      resetViewBtn.setAttribute('aria-label', 'بازنشانی نما');
+      resetViewBtn.setAttribute('title', 'Reset view');
+      resetViewBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
       resetViewBtn.addEventListener('click', () => {
         lmState.panX = 0; lmState.panY = 0;
         lmState.lockedMinP = null; lmState.lockedMaxP = null;
@@ -41808,6 +42019,25 @@ ${JSON.stringify(compactPayload)}`;
       }
       ev.preventDefault();
     };
+    const syncV122ModalSafeArea = () => {
+      const wlOpen = Boolean(document.getElementById('scrWatchlistSheet')?.classList.contains('open'));
+      const lmOpen = Boolean(document.getElementById('v86LmSettingsDrawer')?.classList.contains('open'));
+      const anyOpen = wlOpen || lmOpen;
+      document.documentElement.classList.toggle('v122-modal-open', anyOpen);
+      document.body.classList.toggle('v122-modal-open', anyOpen);
+      const meta = document.getElementById('themeColorMeta');
+      if (meta) {
+        if (anyOpen) {
+          if (!meta.dataset.v122OrigColor) meta.dataset.v122OrigColor = meta.getAttribute('content') || '#f5f7fa';
+          const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+          meta.setAttribute('content', isLight ? '#b6bcc6' : '#090c11');
+        } else if (meta.dataset.v122OrigColor) {
+          meta.setAttribute('content', meta.dataset.v122OrigColor);
+          delete meta.dataset.v122OrigColor;
+        }
+      }
+    };
+    window.__v122SyncModalSafeArea = syncV122ModalSafeArea;
     const lockLmSettingsScroll = () => {
       if (_lmScrollLocked) return;
       _lmScrollLocked = true;
@@ -41818,6 +42048,7 @@ ${JSON.stringify(compactPayload)}`;
       document.body.style.left = '0';
       document.body.style.right = '0';
       document.body.style.width = '100%';
+      syncV122ModalSafeArea();
       document.addEventListener('touchstart', _lmOnTouchStart, { passive: true });
       document.addEventListener('touchmove', _lmBlockBgTouch, { passive: false });
     };
@@ -41833,6 +42064,7 @@ ${JSON.stringify(compactPayload)}`;
       document.body.style.left = '';
       document.body.style.right = '';
       document.body.style.width = '';
+      syncV122ModalSafeArea();
       try {
         window.scrollTo({ top: restoreY, left: 0, behavior: 'auto' });
       } catch (_e) {
@@ -41844,6 +42076,7 @@ ${JSON.stringify(compactPayload)}`;
       if (lmSetBackdrop) { lmSetBackdrop.classList.remove('open'); lmSetBackdrop.setAttribute('aria-hidden', 'true'); }
       if (lmSetBtn) lmSetBtn.classList.remove('is-active');
       unlockLmSettingsScroll();
+      syncV122ModalSafeArea();
     };
     window.__v120CloseLmSettings = closeLmSettings;
     if (lmSetBtn && lmSetDrawer) lmSetBtn.addEventListener('click', () => {
@@ -42327,6 +42560,7 @@ ${JSON.stringify(compactPayload)}`;
             delete _scrSheetOpenRafs[sheetId];
             if (bd) bd.classList.add('open');
             if (sh) sh.classList.add('open');
+            if (typeof window.__v122SyncModalSafeArea === 'function') window.__v122SyncModalSafeArea();
             syncBodyLock();
           };
           if (typeof requestAnimationFrame === 'function') {
@@ -42362,6 +42596,7 @@ ${JSON.stringify(compactPayload)}`;
             bd.classList.remove('open');
             bd.classList.add('is-closing');
           }
+          if (typeof window.__v122SyncModalSafeArea === 'function') window.__v122SyncModalSafeArea();
           syncBodyLock();
           _scrSheetCloseTimers[sheetId] = setTimeout(() => {
             delete _scrSheetCloseTimers[sheetId];
