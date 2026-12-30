@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- index_v112_final.html — myFeed Frontend v112 (Eliminate Cross-Origin no-cache Preflight & Blocked-Binance Stall on serverOnly Responses + One Auto-Retry + Exact Error Detail + pendingFirstCron Guards in KeyLevels/MarketOverview | All v111/v110 Invariants Intact)
+<!-- index_v113_final.html — myFeed Frontend v113 (Cross-Chain Token Terminal Audit & Fix: Subscript rxFmtPrice Zero Scientific Notation + Defensive vol/liq Fallbacks + Multi-Key Holder % Pill + Neutral 0.0% Flow Chips + NaN/Infinity Guards + Top-Anchored Full-Height #scrWatchlistSheet + Neutral 0.0% Screener Pills | All v112 LiqMap & UI Invariants Intact)
+     Prev: index_v112_final.html — myFeed Frontend v112 (Eliminate Cross-Origin no-cache Preflight & Blocked-Binance Stall on serverOnly Responses + One Auto-Retry + Exact Error Detail + pendingFirstCron Guards in KeyLevels/MarketOverview | All v111/v110 Invariants Intact)
      Prev: index_v111_final.html — myFeed Frontend v111 (Fix Missing priceSeries Line from Real histCols Spots + Zero-Checkerboard Density-Matched Fixed Price-Row Grid + Clean pendingFirstCron Handling w/ Zero Stale Chart/KPIs | All v110 TradingView Logos & Invariants Intact)
      Prev: index_v110_final.html — myFeed Frontend v110 (Official TradingView Crisp SVG Logos for All 10 Locked LiqMap Coins [incl. New Polygon XTVCPOLYG & Blue Cardano XTVCADA] | All v109 Invariants Intact)
      Prev: index_v109_final.html — myFeed Frontend v109 (Locked 10-Coin LiqMap Watchlist w/ Unmodified Coin Logos + Removed #v106LmHistoryPill + Unified Single CoinGlass Fixed-Row Chart Style [No Mode B] + 30-Min Cron intervalSec=1800/48 Cols + X-Axis minGapPx=46 Collision Fix)
@@ -505,6 +506,41 @@
       padding: 0 2px 10px;
       flex: 1 1 auto;
       min-height: 0;
+    }
+    /* v113: Top-anchored full-height Screener Watchlist sheet extending cleanly from top of viewport */
+    #scrWatchlistBackdrop {
+      z-index: 350 !important;
+    }
+    #scrWatchlistSheet {
+      top: max(12px, env(safe-area-inset-top)) !important;
+      bottom: auto !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: calc(100% - 16px) !important;
+      max-width: 560px !important;
+      margin: 0 auto !important;
+      height: calc(100dvh - max(24px, env(safe-area-inset-top) + env(safe-area-inset-bottom) + 12px)) !important;
+      max-height: calc(100dvh - max(24px, env(safe-area-inset-top) + env(safe-area-inset-bottom) + 12px)) !important;
+      border-radius: 24px !important;
+      padding: 14px 16px calc(16px + env(safe-area-inset-bottom)) !important;
+      z-index: 360 !important;
+      transform: translate3d(0, -108%, 0) !important;
+      opacity: 0;
+      pointer-events: none;
+      background: #141923;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease !important;
+    }
+    html[data-theme="light"] #scrWatchlistSheet {
+      background: #FFFFFF;
+      border-color: rgba(15, 23, 42, 0.10);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+    }
+    #scrWatchlistSheet.open {
+      transform: translate3d(0, 0, 0) !important;
+      opacity: 1;
+      pointer-events: auto;
     }
     .mf-v90-search-box {
       display: flex;
@@ -7299,6 +7335,11 @@
       color: #E2788A;
     }
     html[data-theme="light"] .mf-scr-pct-pill.is-neg { color: #D13853; }
+    .mf-scr-pct-pill.is-flat {
+      background: rgba(100, 116, 139, 0.14);
+      color: #94a3b8;
+    }
+    html[data-theme="light"] .mf-scr-pct-pill.is-flat { color: #64748b; }
     .mf-scr-caption {
       font-size: 10px;
       line-height: 1.5;
@@ -17306,7 +17347,17 @@ function normalizePersianGlossaryTerms(rawText) {
         if (n >= 1000) return `$${n.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
         if (n >= 1) return `$${n.toFixed(3)}`;
         if (n >= 0.001) return `$${n.toFixed(5)}`;
-        return `$${n.toPrecision(3)}`;
+        const sci = n.toExponential(2);
+        const sciParts = sci.split('e');
+        const expVal = Number(sciParts[1] || 0);
+        const leadingZeros = Math.max(0, -expVal - 1);
+        const sigDigits = sciParts[0].replace('.', '').replace(/0+$/, '') || sciParts[0].replace('.', '');
+        if (leadingZeros <= 3) {
+          return `$0.${'0'.repeat(leadingZeros)}${sigDigits}`;
+        }
+        const subMap = '₀₁₂₃₄₅₆₇₈₉';
+        const subCount = String(leadingZeros).replace(/\d/g, d => subMap[Number(d)]);
+        return `$0.0${subCount}${sigDigits}`;
       }
       function rxRelTime(isoStr) {
         const ts = Date.parse(String(isoStr || ''));
@@ -18260,10 +18311,15 @@ function normalizePersianGlossaryTerms(rawText) {
               const fl = data.flow || {};
               const priceVal = Number(data.priceUsd != null ? data.priceUsd : (fl.priceUsd != null ? fl.priceUsd : (data.meta && data.meta.priceUsd)));
               const chg24Val = (typeof data.change24h === 'number') ? data.change24h : ((typeof fl.change24h === 'number') ? fl.change24h : null);
-              const mcapVal = Number(data.marketCapUsd != null ? data.marketCapUsd : fl.marketCapUsd) || 0;
-              const liqVal = Number(data.liquidityUsd != null ? data.liquidityUsd : fl.liquidityUsd) || 0;
-              const volVal = Number(data.volume24h != null ? data.volume24h : fl.volume24h) || 0;
-              const top5ExBurn = (typeof data.top5ExBurnPct === 'number') ? data.top5ExBurnPct : ((typeof fl.top5ExBurnPct === 'number') ? fl.top5ExBurnPct : null);
+              const _mcapRaw = data.marketCapUsd ?? fl.marketCapUsd ?? data.fdvUsd ?? fl.fdvUsd;
+              const mcapVal = (Number.isFinite(Number(_mcapRaw)) && Number(_mcapRaw) > 0) ? Number(_mcapRaw) : 0;
+              const _liqRaw = data.liquidityUsd ?? fl.liquidityUsd ?? data.totalLiquidityUsd ?? fl.totalLiquidityUsd;
+              const liqVal = (Number.isFinite(Number(_liqRaw)) && Number(_liqRaw) > 0) ? Number(_liqRaw) : 0;
+              const _volRaw = data.volume24h ?? fl.volume24h ?? data.volume24hUsd ?? fl.volume24hUsd ?? data.vol24h;
+              const volVal = (Number.isFinite(Number(_volRaw)) && Number(_volRaw) > 0) ? Number(_volRaw) : 0;
+              const _t5Raw = data.top5ExBurnPct ?? fl.top5ExBurnPct;
+              const _t5Num = (_t5Raw !== null && _t5Raw !== undefined && _t5Raw !== '') ? Number(_t5Raw) : NaN;
+              const top5ExBurn = Number.isFinite(_t5Num) ? _t5Num : null;
               const blocks = [];
               if (data.warning) {
                 blocks.push(`<div class="text-[10px] opacity-70 leading-relaxed">${escapeHtml(data.warning)}</div>`);
@@ -18304,7 +18360,11 @@ function normalizePersianGlossaryTerms(rawText) {
                   const tagCls = isBurn ? 'is-burn' : (isDex ? 'is-dex' : (isCex ? 'is-cex' : ''));
                   const tagShort = isBurn ? 'Burn' : (isDex ? 'DEX' : (isCex ? 'CEX' : lblRaw));
                   const tagHtml = tagShort ? `<span class="mf-tt-tag-pill ${tagCls}">${escapeHtml(tagShort)}</span>` : '';
-                  const pctHtml = (typeof h.pctSupply === 'number' && Number.isFinite(h.pctSupply)) ? `<span class="mf-tt-pct-pill tabular-nums">${h.pctSupply.toFixed(1)}%</span>` : '';
+                  const _hPctRaw = h.pctSupply ?? h.pct ?? h.percentage ?? h.percent ?? h.sharePct;
+                  const _hPctNum = (_hPctRaw !== null && _hPctRaw !== undefined && _hPctRaw !== '') ? Number(_hPctRaw) : NaN;
+                  const pctHtml = (Number.isFinite(_hPctNum) && _hPctNum >= 0)
+                    ? `<span class="mf-tt-pct-pill tabular-nums whitespace-nowrap">${(_hPctNum > 0 && _hPctNum < 0.01) ? '&lt;0.01%' : _hPctNum.toFixed(2) + '%'}</span>`
+                    : '';
                   const balStr = ttFmtHolderBal(h, data.meta, tok.chain);
                   return `<div class="mf-tt-subrow" dir="ltr"><div class="flex items-center gap-1.5 min-w-0"><span class="font-mono opacity-85 whitespace-nowrap">#${h.rank} ${escapeHtml(ttShortAddr(h.address))}</span>${tagHtml}</div><span class="shrink-0 inline-flex items-center gap-1.5">${pctHtml}<span class="font-bold tabular-nums">${escapeHtml(balStr)}</span></span></div>`;
                 }).join('')}</div>`);
@@ -18324,11 +18384,18 @@ function normalizePersianGlossaryTerms(rawText) {
 
             const sigText = (data && data.signalBadge) ? String(data.signalBadge) : 'Neutral';
             const sigCls = /accum|outflow/i.test(sigText) ? 'is-acc' : (/dist|inflow/i.test(sigText) ? 'is-dist' : 'is-neu');
-            const fmtDeltaTop = (v) => (typeof v === 'number' && Number.isFinite(v)) ? `<span dir="ltr" class="${v >= 0 ? 'text-emerald-500' : 'text-rose-500'} font-black">${v >= 0 ? '+' : ''}${v.toFixed(1)}%</span>` : '<span class="opacity-55 text-[9px]">در حال ثبت</span>';
+            const flTop = (data && data.flow && typeof data.flow === 'object') ? data.flow : {};
+            const fmtDeltaTop = (v) => {
+              if (v === null || v === undefined || v === '') return '<span class="opacity-55 text-[9px]">در حال ثبت</span>';
+              const n = Number(v);
+              if (!Number.isFinite(n)) return '<span class="opacity-55 text-[9px]">در حال ثبت</span>';
+              if (Math.abs(n) < 0.05) return '<span dir="ltr" class="text-slate-500 dark:text-slate-400 font-black">0.0%</span>';
+              return `<span dir="ltr" class="${n > 0 ? 'text-emerald-500' : 'text-rose-500'} font-black">${n > 0 ? '+' : ''}${n.toFixed(1)}%</span>`;
+            };
             const flowChipsHtml = `<div class="mf-tt-flow-chips" dir="ltr" lang="en">
-              <div class="mf-tt-flow-chip" dir="ltr" lang="en"><div class="text-[9px] opacity-60 font-bold" dir="ltr" lang="en">1D Flow</div><div class="text-[10.5px] mt-0.5">${fmtDeltaTop(data && data.delta1d)}</div></div>
-              <div class="mf-tt-flow-chip" dir="ltr" lang="en"><div class="text-[9px] opacity-60 font-bold" dir="ltr" lang="en">7D Flow</div><div class="text-[10.5px] mt-0.5">${fmtDeltaTop(data && data.delta7d)}</div></div>
-              <div class="mf-tt-flow-chip" dir="ltr" lang="en"><div class="text-[9px] opacity-60 font-bold" dir="ltr" lang="en">30D Flow</div><div class="text-[10.5px] mt-0.5">${fmtDeltaTop(data && data.delta30d)}</div></div>
+              <div class="mf-tt-flow-chip" dir="ltr" lang="en"><div class="text-[9px] opacity-60 font-bold" dir="ltr" lang="en">1D Flow</div><div class="text-[10.5px] mt-0.5">${fmtDeltaTop(data ? (data.delta1d ?? flTop.delta1d) : null)}</div></div>
+              <div class="mf-tt-flow-chip" dir="ltr" lang="en"><div class="text-[9px] opacity-60 font-bold" dir="ltr" lang="en">7D Flow</div><div class="text-[10.5px] mt-0.5">${fmtDeltaTop(data ? (data.delta7d ?? flTop.delta7d) : null)}</div></div>
+              <div class="mf-tt-flow-chip" dir="ltr" lang="en"><div class="text-[9px] opacity-60 font-bold" dir="ltr" lang="en">30D Flow</div><div class="text-[10.5px] mt-0.5">${fmtDeltaTop(data ? (data.delta30d ?? flTop.delta30d) : null)}</div></div>
             </div>`;
             let openMap = {};
             try { openMap = JSON.parse(localStorage.getItem('myfeed_tt_open_v1') || '{}') || {}; } catch (_e) {}
@@ -18856,7 +18923,7 @@ function normalizePersianGlossaryTerms(rawText) {
                   <div class="flex flex-col items-end justify-center gap-1 shrink-0" dir="ltr">
                     <span class="text-[12px] font-black tabular-nums">${escapeHtml(rxFmtPrice(r.priceUsd))}</span>
                     <div class="flex items-center gap-1">
-                      <span class="mf-scr-pct-pill ${pos ? 'is-pos' : 'is-neg'}" style="padding:1px 6px;font-size:9.5px;">${pos ? '+' : ''}${ch.toFixed(1)}%</span>
+                      <span class="mf-scr-pct-pill ${Math.abs(ch) < 0.05 ? 'is-flat' : (pos ? 'is-pos' : 'is-neg')}" style="padding:1px 6px;font-size:9.5px;">${Math.abs(ch) < 0.05 ? '0.0%' : ((pos ? '+' : '') + ch.toFixed(1) + '%')}</span>
                       <button type="button" class="mf-scr-star-btn ios-press" data-scr-star-btn="1" data-st-chain="${escapeHtml(scrShortChain(r.chain).toLowerCase())}" data-st-addr="${escapeHtml(r.address || '')}" data-st-sym="${escapeHtml(r.symbol || '')}" data-st-name="${escapeHtml(r.name || r.symbol || '')}" data-st-logo="${escapeHtml(r.imageUrl || '')}" data-st-price="${escapeHtml(String(r.priceUsd ?? ''))}" data-st-pct="${escapeHtml(String(r.changeH24 ?? ''))}" data-st-liq="${escapeHtml(String(liq))}" data-st-mc="${escapeHtml(String(mc))}" data-st-vol="${escapeHtml(String(r.volumeH24 ?? ''))}" aria-label="ستاره واچ‌لیست اسکرینر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
                     </div>
                     ${bPct !== null ? `<span class="mf-gem-microbar" title="خرید ${bPct}%"><span style="width:${Math.max(0, Math.min(100, bPct))}%"></span></span>` : ''}
@@ -41688,7 +41755,7 @@ ${JSON.stringify(compactPayload)}`;
           <div class="flex items-center gap-2 shrink-0" dir="ltr">
             <div class="flex flex-col items-end">
               <span class="text-[12px] font-black tabular-nums">${esc(fmtPrice(item.priceUsd))}</span>
-              <span class="text-[10px] font-bold tabular-nums ${pct !== null ? (pos ? 'mf-v90-pos' : 'mf-v90-neg') : 'opacity-50'}">${pct !== null ? ((pos ? '+' : '') + pct.toFixed(1) + '%') : '—'}</span>
+              <span class="text-[10px] font-bold tabular-nums ${pct === null ? 'opacity-50' : (Math.abs(pct) < 0.05 ? 'text-slate-500 dark:text-slate-400' : (pos ? 'mf-v90-pos' : 'mf-v90-neg'))}">${pct === null ? '—' : (Math.abs(pct) < 0.05 ? '0.0%' : ((pos ? '+' : '') + pct.toFixed(1) + '%'))}</span>
             </div>
             <button type="button" class="mf-scr-star-btn ios-press ${active ? 'is-starred' : ''}" data-scr-star-btn="1" data-st-chain="${esc(ch)}" data-st-addr="${esc(addr)}" data-st-sym="${esc(sym)}" data-st-name="${esc(name)}" data-st-logo="${esc(item.logo || '')}" data-st-price="${esc(String(item.priceUsd ?? ''))}" data-st-pct="${esc(String(pct ?? ''))}" data-st-liq="${esc(String(item.liquidityUsd ?? ''))}" data-st-mc="${escapeAttr(item.mcapUsd)}" data-st-vol="${escapeAttr(item.volume24hUsd)}" aria-label="${opts && opts.wl ? 'حذف از واچ‌لیست اسکرینر' : 'افزودن به واچ‌لیست اسکرینر'}">${starSvg(active)}</button>
           </div>
