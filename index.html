@@ -7414,8 +7414,62 @@
       border: 1px solid rgba(255, 255, 255, 0.10);
     }
     html[data-theme="light"] .mf-radar-alert-box {
-      background: rgba(255, 255, 255, 0.72);
-      border-color: rgba(15, 23, 42, 0.08);
+      background: rgba(255, 255, 255, 0.80);
+      border-color: rgba(15, 23, 42, 0.09);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .mf-radar-pill-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .mf-radar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      justify-content: flex-start;
+      padding: 6px 9px;
+      border-radius: 10px;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.15;
+      white-space: nowrap;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+    .mf-radar-pill .mf-radar-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(148, 163, 184, 0.55);
+      flex-shrink: 0;
+    }
+    .mf-radar-pill.is-on {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.48);
+      color: #6ee7b7;
+    }
+    .mf-radar-pill.is-on .mf-radar-pill-dot {
+      background: #10b981;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    }
+    html[data-theme="light"] .mf-radar-pill {
+      background: rgba(15, 23, 42, 0.045);
+      border-color: rgba(15, 23, 42, 0.12);
+      color: #475569;
+    }
+    html[data-theme="light"] .mf-radar-pill.is-on {
+      background: rgba(14, 146, 102, 0.12);
+      border-color: rgba(14, 146, 102, 0.42);
+      color: #065f46;
+    }
+    html[data-theme="light"] .mf-radar-pill.is-on .mf-radar-pill-dot {
+      background: #0e9266;
+      box-shadow: 0 0 0 2px rgba(14, 146, 102, 0.20);
     }
     .mf-hunter-modal-backdrop {
       position: fixed;
@@ -15366,6 +15420,9 @@
                 <button type="button" data-push-cat="radar_gems" class="mf-cat-pill is-on ios-press"><span class="mf-cat-dot"></span><span>جم‌های تاییدشده</span></button>
                 <button type="button" data-push-cat="radar_whales" class="mf-cat-pill is-on ios-press"><span class="mf-cat-dot"></span><span>نهنگ‌های بالای ۲۵M$</span></button>
                 <button type="button" data-push-cat="radar_vol_spike" class="mf-cat-pill is-on ios-press"><span class="mf-cat-dot"></span><span>جهش حجم مشکوک</span></button>
+                <button type="button" data-push-cat="radar_liq_wall" class="mf-cat-pill is-on ios-press"><span class="mf-cat-dot"></span><span>دیوار لیکوییدیشن</span></button>
+                <button type="button" data-push-cat="radar_watchlist" class="mf-cat-pill is-on ios-press"><span class="mf-cat-dot"></span><span>نوسان واچ‌لیست</span></button>
+                <button type="button" data-push-cat="radar_sentiment" class="mf-cat-pill is-on ios-press"><span class="mf-cat-dot"></span><span>احساسات شدید بازار</span></button>
               </div>
             </div>
 
@@ -18918,11 +18975,78 @@ function normalizePersianGlossaryTerms(rawText) {
         const k = String(ch || '').trim().toLowerCase();
         return SCR_SHORT_CHAIN[k] || (k && k !== 'all' ? k.toUpperCase().slice(0, 5) : 'DEX');
       }
+      window.__mfHandleCoinLogoErr = function(imgEl) {
+        if (!imgEl) return;
+        const listRaw = imgEl.getAttribute('data-fb-list') || '';
+        const list = listRaw ? listRaw.split('|').filter(Boolean) : [];
+        let idx = parseInt(imgEl.getAttribute('data-fallback-idx') || '0', 10);
+        if (!Number.isFinite(idx) || idx < 0) idx = 0;
+        if (idx < list.length) {
+          imgEl.setAttribute('data-fallback-idx', String(idx + 1));
+          imgEl.src = list[idx];
+          return;
+        }
+        imgEl.style.display = 'none';
+        if (imgEl.nextElementSibling) imgEl.nextElementSibling.style.display = 'flex';
+      };
+      function mfResolveCoinLogoCandidates(row) {
+        const sym = String((row && row.symbol) || '').trim().toUpperCase();
+        const ch = String((row && row.chain) || '').trim().toLowerCase();
+        const addr = String((row && row.address) || '').trim();
+        const cands = [];
+        const addUrl = (u) => {
+          const s = String(u || '').trim();
+          if (/^https:\/\//i.test(s) && !cands.includes(s)) cands.push(s);
+        };
+        // Tier 1: direct URL fields on row
+        if (row && typeof row === 'object') {
+          addUrl(row.imageUrl);
+          addUrl(row.logo);
+          addUrl(row.logoUrl);
+          addUrl(row.image);
+          addUrl(row.icon);
+        }
+        // Tier 2: Watchlist & global symbol->logo cache (so LIT inherits exact Watchlist logo!)
+        if (sym) {
+          try {
+            if (typeof getWatchlistDisplayData === 'function') {
+              const wl = getWatchlistDisplayData();
+              const wlCoins = (wl && Array.isArray(wl.coins)) ? wl.coins : [];
+              for (let i = 0; i < wlCoins.length; i++) {
+                const c = wlCoins[i];
+                if (c && String(c.symbol || '').trim().toUpperCase() === sym) {
+                  addUrl(c.image);
+                }
+              }
+            }
+          } catch (_wlErr) {}
+          if (window.__mfCoinLogoMap && typeof window.__mfCoinLogoMap === 'object' && window.__mfCoinLogoMap[sym]) {
+            addUrl(window.__mfCoinLogoMap[sym]);
+          }
+        }
+        // Tier 3: TrustWallet Assets CDN by chain + contract address
+        if (addr) {
+          const twSlug = ({ eth: 'ethereum', ethereum: 'ethereum', bsc: 'smartchain', bnb: 'smartchain', base: 'base', sol: 'solana', solana: 'solana', arbitrum: 'arbitrum', polygon: 'polygon' })[ch] || '';
+          if (twSlug) {
+            addUrl(`https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/${twSlug}/assets/${addr}/logo.png`);
+          }
+        }
+        // Tier 4: CoinCap symbol icon fallback
+        if (sym) {
+          const capSym = (sym === 'GRAM' ? 'ton' : sym).toLowerCase();
+          if (/^[a-z0-9]{1,12}$/.test(capSym)) {
+            addUrl(`https://assets.coincap.io/assets/icons/${capSym}@2x.png`);
+          }
+        }
+        return cands;
+      }
       function scrBuildLogoHtml(row, sizePx = 34) {
         const sym = String((row && row.symbol) || '?').toUpperCase();
-        const monoRaw = sym.slice(0, 2).replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+        const monoRaw = (sym === 'LIT' ? 'L' : sym.slice(0, 2)).replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
         const mono = escapeHtml(monoRaw);
-        const imgUrl = (row && typeof row.imageUrl === 'string' && /^https:\/\//i.test(row.imageUrl)) ? row.imageUrl : '';
+        const cands = mfResolveCoinLogoCandidates(row);
+        const primaryUrl = cands[0] || '';
+        const fallbackList = cands.slice(1).join('|');
         const ch = String((row && row.chain) || '').toLowerCase();
         const chainIcons = {
           solana: 'https://assets.coincap.io/assets/icons/sol@2x.png',
@@ -18937,8 +19061,8 @@ function normalizePersianGlossaryTerms(rawText) {
         };
         const miniUrl = chainIcons[ch] || '';
         const miniHtml = miniUrl ? `<img src="${escapeHtml(miniUrl)}" alt="${escapeHtml(ch)}" class="mf-gem-chain-mini" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';" />` : '';
-        const core = imgUrl
-          ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(sym)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';" /><span class="mf-gem-mono-fb" dir="ltr" lang="en" style="display:none;">${mono}</span>`
+        const core = primaryUrl
+          ? `<img src="${escapeHtml(primaryUrl)}" alt="${escapeHtml(sym)}" loading="lazy" referrerpolicy="no-referrer" data-fb-list="${escapeHtml(fallbackList)}" data-fallback-idx="0" onerror="window.__mfHandleCoinLogoErr(this);" /><span class="mf-gem-mono-fb" dir="ltr" lang="en" style="display:none;">${mono}</span>`
           : `<span class="mf-gem-mono-fb" dir="ltr" lang="en">${mono}</span>`;
         return `<div class="mf-gem-logo-wrap" style="width:${sizePx}px;height:${sizePx}px;" dir="ltr" lang="en"><div class="mf-gem-logo" style="width:${sizePx}px;height:${sizePx}px;" dir="ltr" lang="en">${core}</div>${miniHtml}</div>`;
       }
@@ -20381,7 +20505,10 @@ function normalizePersianGlossaryTerms(rawText) {
               { k: 'radar_hunters', lbl: 'خرید هانتر Fav' },
               { k: 'radar_gems', lbl: 'جم‌های تاییدشده' },
               { k: 'radar_whales', lbl: 'نهنگ ۲۵M$+' },
-              { k: 'radar_vol_spike', lbl: 'جهش حجم مشکوک' }
+              { k: 'radar_vol_spike', lbl: 'جهش حجم مشکوک' },
+              { k: 'radar_liq_wall', lbl: 'دیوار لیکوییدیشن' },
+              { k: 'radar_watchlist', lbl: 'نوسان واچ‌لیست' },
+              { k: 'radar_sentiment', lbl: 'احساسات شدید بازار' }
             ];
             let curPrefs = {};
             try {
@@ -20390,7 +20517,7 @@ function normalizePersianGlossaryTerms(rawText) {
             } catch (_e) {}
             const radarPillsHtml = radarCats.map(rc => {
               const on = curPrefs[rc.k] === undefined ? true : Boolean(curPrefs[rc.k]);
-              return `<button type="button" data-radar-push-cat="${rc.k}" aria-pressed="${on}" class="mf-cat-pill ${on ? 'is-on' : ''} ios-press" style="font-size:10px;padding:3px 9px;"><span class="mf-cat-dot"></span><span>${rc.lbl}</span></button>`;
+              return `<button type="button" data-radar-push-cat="${rc.k}" aria-pressed="${on}" class="mf-radar-pill ${on ? 'is-on' : ''} ios-press"><span class="mf-radar-pill-dot"></span><span>${rc.lbl}</span></button>`;
             }).join('');
 
             const alertStripHtml = `<div class="mf-radar-alert-box space-y-2">
@@ -20401,7 +20528,7 @@ function normalizePersianGlossaryTerms(rawText) {
                 </div>
                 <button type="button" id="mfHuntersPushEnableBtn" class="mf-scr-preset-pill is-active ios-press shrink-0" style="font-size:10px;padding:4px 10px;" ${hs.pushBusy ? 'disabled' : ''}>${hs.pushBusy ? 'در حال فعال‌سازی...' : 'فعال‌سازی اعلان'}</button>
               </div>
-              <div class="flex flex-wrap gap-1.5">${radarPillsHtml}</div>
+              <div class="mf-radar-pill-row" role="group" aria-label="دسته‌بندی‌های اعلان رادار">${radarPillsHtml}</div>
               ${hs.pushStatus ? `<div class="text-[10px] opacity-85 pt-0.5">${escapeHtml(hs.pushStatus)}</div>` : ''}
             </div>`;
 
@@ -27859,8 +27986,8 @@ function normalizePersianGlossaryTerms(rawText) {
             workerTokenInput.type = workerTokenInput.type === 'password' ? 'text' : 'password';
           });
         }
-        const PUSH_DEFAULT_CATS = { crypto: true, analysis: true, macro: true, watchlist: true, screener: true, ai: false, radar_movers: true, radar_hunters: true, radar_gems: true, radar_whales: true, radar_vol_spike: true };
-        const PUSH_CAT_LABELS = { crypto: 'کریپتو', analysis: 'تحلیل', macro: 'اقتصاد کلان', watchlist: 'واچ لیست', screener: 'اسکرینر ارز دیجیتال', ai: 'هوش مصنوعی (AI)', radar_movers: 'رشد/ریزش', radar_hunters: 'هانتر Fav', radar_gems: 'جم‌ها', radar_whales: 'نهنگ ۲۵M$', radar_vol_spike: 'حجم مشکوک' };
+        const PUSH_DEFAULT_CATS = { crypto: true, analysis: true, macro: true, watchlist: true, screener: true, ai: false, radar_movers: true, radar_hunters: true, radar_gems: true, radar_whales: true, radar_vol_spike: true, radar_liq_wall: true, radar_watchlist: true, radar_sentiment: true };
+        const PUSH_CAT_LABELS = { crypto: 'کریپتو', analysis: 'تحلیل', macro: 'اقتصاد کلان', watchlist: 'واچ لیست', screener: 'اسکرینر ارز دیجیتال', ai: 'هوش مصنوعی (AI)', radar_movers: 'رشد/ریزش', radar_hunters: 'هانتر Fav', radar_gems: 'جم‌ها', radar_whales: 'نهنگ ۲۵M$', radar_vol_spike: 'حجم مشکوک', radar_liq_wall: 'لیکوییدیشن', radar_watchlist: 'واچ‌لیست', radar_sentiment: 'احساسات بازار' };
         const PUSH_CATS_KEY = 'myfeed_push_categories_v1';
         const PUSH_DEVICE_KEY = 'myfeed_push_device_id_v1';
         const pushCatsSummaryEl = document.getElementById('myfeedPushCatsSummary');
@@ -27893,7 +28020,10 @@ function normalizePersianGlossaryTerms(rawText) {
               radar_hunters: parsed.radar_hunters === undefined ? true : Boolean(parsed.radar_hunters),
               radar_gems: parsed.radar_gems === undefined ? true : Boolean(parsed.radar_gems),
               radar_whales: parsed.radar_whales === undefined ? true : Boolean(parsed.radar_whales),
-              radar_vol_spike: parsed.radar_vol_spike === undefined ? true : Boolean(parsed.radar_vol_spike)
+              radar_vol_spike: parsed.radar_vol_spike === undefined ? true : Boolean(parsed.radar_vol_spike),
+              radar_liq_wall: parsed.radar_liq_wall === undefined ? true : Boolean(parsed.radar_liq_wall),
+              radar_watchlist: parsed.radar_watchlist === undefined ? true : Boolean(parsed.radar_watchlist),
+              radar_sentiment: parsed.radar_sentiment === undefined ? true : Boolean(parsed.radar_sentiment)
             };
           } catch (_e) {
             return { ...PUSH_DEFAULT_CATS };
@@ -34957,9 +35087,12 @@ ${JSON.stringify(compactPayload)}`;
     const hrNote = (hr && hr.currentEhLabel) ? String(hr.currentEhLabel) : ((hr && Number.isFinite(hr.currentEh) && Number.isFinite(hrLastRaw) && Math.abs(hr.currentEh - hrLastRaw) > Math.max(10, hr.currentEh * 0.05)) ? '7d avg' : '');
     const hrTitleAttr = hrNote ? ` title="Reported: ${hrNote}${Number.isFinite(hrLastRaw) ? ` · Latest raw: ${Math.round(hrLastRaw)} EH/s` : ''}"` : '';
     const hrValHtml = hr && Number.isFinite(hr.currentEh)
-      ? `<div class="flex items-baseline justify-between gap-1.5 min-w-0" dir="ltr"${hrTitleAttr}>
-          <span class="text-[14px] font-black tabular-nums leading-tight truncate">${Math.round(hr.currentEh)} EH/s${hrNote ? ` <span class="text-[9px] font-semibold opacity-60">(${esc(hrNote)})</span>` : ''}</span>
-          ${hrDelta !== null ? `<span class="text-[9.5px] font-bold tabular-nums shrink-0 ${hrDelta >= 0 ? 'text-emerald-600' : 'text-red-600'}">${hrDelta >= 0 ? '+' : ''}${hrDelta.toFixed(1)}%</span>` : ''}
+      ? `<div class="flex flex-col gap-0.5 min-w-0"${hrTitleAttr}>
+          <div class="flex items-baseline justify-between gap-1.5 min-w-0" dir="ltr">
+            <span class="text-[14px] font-black tabular-nums leading-tight whitespace-nowrap">${Math.round(hr.currentEh)} EH/s</span>
+            ${hrDelta !== null ? `<span class="text-[9.5px] font-bold tabular-nums shrink-0 ${hrDelta >= 0 ? 'text-emerald-600' : 'text-red-600'}">${hrDelta >= 0 ? '+' : ''}${hrDelta.toFixed(1)}%</span>` : ''}
+          </div>
+          ${hrNote ? `<span class="text-[8.5px] font-medium opacity-60 leading-snug whitespace-normal break-words text-right">${esc(hrNote)}</span>` : ''}
          </div>`
       : (pulseAttempted ? '<span class="text-[10px] font-semibold opacity-55">در دسترس نیست</span>' : '<span class="mp-shimmer" aria-label="در حال بارگذاری"></span>');
 
