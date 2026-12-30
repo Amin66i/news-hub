@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- index_v108_final.html — myFeed Frontend v108 (Mode A Fixed Uniform Price-Row Bucketing Zero Checkerboard + Terminal Spot Line Connection to Dashed Spot Pill + Natural Persian Duration Formatting)
+<!-- index_v109_final.html — myFeed Frontend v109 (Locked 10-Coin LiqMap Watchlist w/ Unmodified Coin Logos + Removed #v106LmHistoryPill + Unified Single CoinGlass Fixed-Row Chart Style [No Mode B] + 30-Min Cron intervalSec=1800/48 Cols + X-Axis minGapPx=46 Collision Fix)
+     Prev: index_v108_final.html — myFeed Frontend v108 (Mode A Fixed Uniform Price-Row Bucketing Zero Checkerboard + Terminal Spot Line Connection to Dashed Spot Pill + Natural Persian Duration Formatting)
      Prev: index_v107_final.html — myFeed Frontend v107 (Seamless Zero-Gap CoinGlass Horizontal Ribbon Mode A + Solid Opaque #v91LmSymPopover w/ Sticky Search & Higher z-index + Full 207-Symbol Resilient Fetch/Filter)
      Prev: index_v106_final.html — myFeed Frontend v106 (CoinGlass-Grade Real 2D Historical LiqMap Matrix Renderer + Honest Right-Edge Depth Profile Fallback + Complete Cool Neutral Light-Mode Background Fix on All News Tabs)
      Prev: index_v105_final.html — myFeed Frontend v105 (Approved Compact Liquid Glass Whale Alert Capsules w/ Ambient Refraction Blooms & 22px CoinCap Logos + Shortened Symbol Search Placeholder "Search" + Verified Zero Stray Heatmap Buttons Above Radar Sub-Tabs | All v104/v103/v102/v101 Invariants Intact)
@@ -847,7 +848,7 @@
       cursor: pointer;
     }
 
-    /* Searchable 207-Perpetual Coin Picker inside LiqMap */
+    /* Searchable Locked 10-Coin Picker inside LiqMap (w/ unmodified coin logos) */
     .v91-sym-picker-wrap {
       position: relative;
       display: inline-flex;
@@ -960,10 +961,48 @@
     html[data-theme="light"] .v91-sym-list {
       background: #FFFFFF;
     }
+    .v91-sym-label-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      line-height: 1;
+    }
+    .v91-sym-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      font-size: 8px;
+      font-weight: 800;
+      color: var(--v86-text);
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    html[data-theme="dark"] .v91-sym-logo,
+    html.dark .v91-sym-logo {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .v91-sym-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
     .v91-sym-item {
-      padding: 7px 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 6px 8px;
       border-radius: 10px;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--v86-text);
       background: transparent;
@@ -8045,70 +8084,6 @@
       color: #fde68a;
     }
 
-    /* === myFeed v106: Honest LiqMap History Progress Pill (CoinGlass-grade micro-badge) === */
-    .v106-lm-hist-pill {
-      position: absolute;
-      top: 8px;
-      left: 42px;
-      z-index: 32;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      max-width: calc(100% - 118px);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-family: "Vazirmatn", "Plus Jakarta Sans", sans-serif;
-      font-size: 10.5px;
-      font-weight: 700;
-      line-height: 1.25;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      pointer-events: none;
-      direction: rtl;
-      color: #334155;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(15, 23, 42, 0.10);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-    .v106-lm-hist-pill.hidden { display: none !important; }
-    .v106-lm-hist-pill::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: #0E9266;
-      box-shadow: 0 0 0 3px rgba(14, 146, 102, 0.16);
-      flex-shrink: 0;
-    }
-    .v106-lm-hist-pill.is-cold::before {
-      background: #64748B;
-      box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.18);
-    }
-    html[data-theme="dark"] .v106-lm-hist-pill,
-    html.dark .v106-lm-hist-pill {
-      color: #E2E8F0;
-      background: rgba(15, 18, 25, 0.88);
-      border-color: rgba(255, 255, 255, 0.14);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.36);
-    }
-    html[data-theme="dark"] .v106-lm-hist-pill::before,
-    html.dark .v106-lm-hist-pill::before {
-      background: #4BB892;
-      box-shadow: 0 0 0 3px rgba(75, 184, 146, 0.22);
-    }
-    html[data-theme="dark"] .v106-lm-hist-pill.is-cold::before,
-    html.dark .v106-lm-hist-pill.is-cold::before {
-      background: #94A3B8;
-      box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.22);
-    }
-    html.is-android .v106-lm-hist-pill {
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
-    }
   </style>
 
   <style id="myfeed-source-profile-theme">
@@ -37348,7 +37323,7 @@ ${JSON.stringify(compactPayload)}`;
             <span id="v91LmSymLabel">BTC</span>
             <svg class="w-3.5 h-3.5 opacity-65" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </button>
-          <div id="v91LmSymPopover" class="v91-sym-popover" role="listbox" aria-label="جستجوی ۲۰۷ جفت‌ارز پرپچوال">
+          <div id="v91LmSymPopover" class="v91-sym-popover" role="listbox" aria-label="انتخاب ارز">
             <div class="v91-sym-popover-inner">
               <input id="v91LmSymSearch" type="search" class="v91-sym-search" placeholder="Search" autocomplete="off" />
               <div id="v91LmSymList" class="v91-sym-list"></div>
@@ -37388,7 +37363,6 @@ ${JSON.stringify(compactPayload)}`;
           <div id="v86LmMainGrid" class="v86-lm-main-grid">
             <div id="v86LmCanvasWrap" class="v86-lm-canvas-wrap">
               <canvas id="v86LmCanvas"></canvas>
-              <div id="v106LmHistoryPill" class="v106-lm-hist-pill hidden" aria-live="polite"></div>
               <div id="v98LmTooltipCard" class="v98-lm-tooltip hidden" aria-hidden="true"></div>
               <div id="v86LmOverlayMsg" class="hidden absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center" style="background:rgba(15,23,42,0.06);backdrop-filter:blur(4px);"></div>
             </div>
@@ -38728,11 +38702,10 @@ ${JSON.stringify(compactPayload)}`;
     // =========================================================================
     const LM_API_BASE = 'https://api.myfeed.agency';
     const LM_FALLBACK_SYMS = [
-      'BTCUSDT','ETHUSDT','SOLUSDT','XRPUSDT','BNBUSDT','DOGEUSDT','ADAUSDT','AVAXUSDT',
-      'LINKUSDT','SUIUSDT','TRXUSDT','DOTUSDT','NEARUSDT','LTCUSDT','APTUSDT','ARBUSDT',
-      'OPUSDT','PEPEUSDT','WIFUSDT','SHIBUSDT','BCHUSDT','ETCUSDT','FILUSDT','ATOMUSDT',
-      'UNIUSDT','AAVEUSDT','RENDERUSDT','FETUSDT','INJUSDT','TONUSDT'
+      'BTCUSDT','ETHUSDT','SOLUSDT','BNBUSDT','XRPUSDT',
+      'NEARUSDT','POLUSDT','SEIUSDT','ADAUSDT','ALGOUSDT'
     ];
+    const LM_COINCAP_ALIAS = { POL: 'matic' };
     const LM_POINTER_MODES = ['Pan', 'Measure'];
     const LM_LENSES = ['Heat', 'Bands', 'Blocks', 'Walls', 'Levels'];
     const LM_PRICE_MODES = ['Line', 'Candles', 'Hidden'];
@@ -38891,22 +38864,43 @@ ${JSON.stringify(compactPayload)}`;
       return String(s || 'BTCUSDT').toUpperCase().replace(/USDT$/i, '') || String(s || 'BTC');
     }
 
+    function getLmCoinLogoUrl(sym) {
+      const short = fmtLmSymShort(sym);
+      const wlMatch = (typeof getMergedWatchlistCoins === 'function')
+        ? getMergedWatchlistCoins().find(c => String(c.symbol || '').toUpperCase() === short)
+        : null;
+      if (wlMatch && typeof wlMatch.image === 'string' && /^https:\/\//i.test(wlMatch.image)) {
+        return wlMatch.image;
+      }
+      const capKey = LM_COINCAP_ALIAS[short] || short.toLowerCase();
+      return `https://assets.coincap.io/assets/icons/${encodeURIComponent(capKey)}@2x.png`;
+    }
+
+    function getLmCoinLogoHtml(sym, size) {
+      const short = fmtLmSymShort(sym);
+      const sz = size || 20;
+      const mono = esc(short.slice(0, 2) || '•');
+      const src = esc(getLmCoinLogoUrl(short));
+      return `<span class="v91-sym-logo" style="width:${sz}px;height:${sz}px;" aria-hidden="true"><img src="${src}" alt="" width="${sz}" height="${sz}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove();this.parentNode.textContent='${mono}';" /></span>`;
+    }
+
     function populateLmSymbols(filterText) {
       const lbl = document.getElementById('v91LmSymLabel');
       const list = document.getElementById('v91LmSymList');
-      if (lbl) lbl.textContent = fmtLmSymShort(lmState.symbol);
+      lmState.symbols = LM_FALLBACK_SYMS.slice();
+      if (lbl) lbl.innerHTML = `<span class="v91-sym-label-inner">${getLmCoinLogoHtml(lmState.symbol, 18)}<span>${esc(fmtLmSymShort(lmState.symbol))}</span></span>`;
       if (list) {
         const q = String(filterText || '').trim().toUpperCase();
-        const filtered = q ? lmState.symbols.filter(s => s.toUpperCase().includes(q)) : lmState.symbols;
+        const filtered = q ? lmState.symbols.filter(s => s.toUpperCase().includes(q) || fmtLmSymShort(s).includes(q)) : lmState.symbols;
         if (!filtered.length) {
-          list.innerHTML = '<div class="col-span-2 text-center text-[11px] opacity-60 py-3">Not found</div>';
+          list.innerHTML = '<div class="text-center text-[11px] opacity-60 py-3">Not found</div>';
         } else {
-          list.innerHTML = filtered.map(s => `<button type="button" class="v91-sym-item ${s===lmState.symbol?'is-active':''}" data-v91-sym="${esc(s)}">${esc(fmtLmSymShort(s))}</button>`).join('');
+          list.innerHTML = filtered.map(s => `<button type="button" class="v91-sym-item ${s===lmState.symbol?'is-active':''}" data-v91-sym="${esc(s)}" role="option" aria-selected="${s===lmState.symbol?'true':'false'}">${getLmCoinLogoHtml(s, 20)}<span>${esc(fmtLmSymShort(s))}</span></button>`).join('');
           list.querySelectorAll('[data-v91-sym]').forEach(btn => btn.addEventListener('click', () => {
             const picked = btn.getAttribute('data-v91-sym');
             if (!picked) return;
             lmState.symbol = picked;
-            if (lbl) lbl.textContent = fmtLmSymShort(picked);
+            if (lbl) lbl.innerHTML = `<span class="v91-sym-label-inner">${getLmCoinLogoHtml(picked, 18)}<span>${esc(fmtLmSymShort(picked))}</span></span>`;
             const pop = document.getElementById('v91LmSymPopover');
             const trg = document.getElementById('v91LmSymBtn');
             if (pop) pop.classList.remove('open');
@@ -38920,38 +38914,10 @@ ${JSON.stringify(compactPayload)}`;
     }
 
     async function fetchLmSymbolsOnce() {
-      if (lmState.symbolsLoaded || lmState._symbolsFetching) return;
-      lmState._symbolsFetching = true;
-      try {
-        const res = await fetch(LM_API_BASE + '/api/liqmap/symbols', { cache: 'no-cache' });
-        if (!res.ok) return;
-        const json = await res.json();
-        const arr = Array.isArray(json)
-          ? json
-          : (Array.isArray(json && json.symbols)
-              ? json.symbols
-              : (Array.isArray(json && json.pairs)
-                  ? json.pairs
-                  : (Array.isArray(json && json.data) ? json.data : [])));
-        const seen = new Set();
-        const cleaned = [];
-        for (let i = 0; i < arr.length; i++) {
-          const x = arr[i];
-          const raw = typeof x === 'string' ? x : (x && (x.symbol || x.pair || x.name || ''));
-          const sym = String(raw || '').trim().toUpperCase();
-          if (!sym || seen.has(sym)) continue;
-          seen.add(sym);
-          cleaned.push(sym);
-        }
-        if (cleaned.length >= 3) {
-          lmState.symbols = cleaned;
-          lmState.symbolsLoaded = true;
-          const searchEl = document.getElementById('v91LmSymSearch');
-          populateLmSymbols(searchEl ? searchEl.value : '');
-        }
-      } catch (_) {} finally {
-        lmState._symbolsFetching = false;
-      }
+      lmState.symbols = LM_FALLBACK_SYMS.slice();
+      lmState.symbolsLoaded = true;
+      const searchEl = document.getElementById('v91LmSymSearch');
+      populateLmSymbols(searchEl ? searchEl.value : '');
     }
 
     async function fetchLiqMap(force) {
@@ -38995,10 +38961,7 @@ ${JSON.stringify(compactPayload)}`;
         if (reqSeq !== lmState._reqSeq || lmState.symbol !== sym) return;
         lmState.data = json;
         lmState.cache[sym] = { ts: Date.now(), data: json };
-        if (Array.isArray(json.symbols) && json.symbols.length >= 3) {
-          lmState.symbols = json.symbols.map(x => typeof x === 'string' ? x : (x && x.symbol || '')).filter(Boolean);
-          populateLmSymbols();
-        }
+        // Locked 10-coin watchlist: ignore external json.symbols list
         setLmOverlay('', false);
       } catch (err) {
         if (reqSeq !== lmState._reqSeq || lmState.symbol !== sym) return;
@@ -40075,20 +40038,6 @@ ${JSON.stringify(compactPayload)}`;
     })();
 
 
-    function _v106ToFaDigits(val) {
-      return String(val).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
-    }
-
-    function _v108FmtFaDuration(count, intervalSec) {
-      const stepMin = Math.max(1, Math.round((Number(intervalSec) || 900) / 60));
-      const totalMin = Math.max(0, Math.round((Number(count) || 0) * stepMin));
-      const hrs = Math.floor(totalMin / 60);
-      const mins = totalMin % 60;
-      if (hrs <= 0) return `${_v106ToFaDigits(mins)} دقیقه`;
-      if (mins === 0) return `${_v106ToFaDigits(hrs)} ساعت`;
-      return `${_v106ToFaDigits(hrs)} ساعت و ${_v106ToFaDigits(mins)} دقیقه`;
-    }
-
     function _v106NormTs(raw) {
       const n = Number(raw);
       if (!Number.isFinite(n) || n <= 0) return 0;
@@ -40150,15 +40099,32 @@ ${JSON.stringify(compactPayload)}`;
       ctx.fillRect(0, 0, W, H);
 
       const d = lmState.data;
-      const histPill = document.getElementById('v106LmHistoryPill');
-      if (!d) {
-        if (histPill) histPill.classList.add('hidden');
-        return;
-      }
+      if (!d) return;
 
       const padL = 34, padR = 66, padT = 16, padB = 28;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
+
+      // Gracefully handle newly added coin awaiting its first 30-min Cron tick
+      if (d.pendingFirstCron === true) {
+        const ttPending = document.getElementById('v98LmTooltipCard');
+        if (ttPending) ttPending.classList.add('hidden');
+        ctx.save();
+        ctx.strokeStyle = lightMode ? 'rgba(15,23,42,0.08)' : 'rgba(255,255,255,0.08)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(padL + 0.5, padT + 0.5, plotW - 1, plotH - 1);
+        ctx.fillStyle = lightMode ? '#334155' : '#E2E8F0';
+        ctx.font = '700 13px "Vazirmatn", "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.direction = 'rtl';
+        ctx.fillText('در انتظار نخستین اسنپ‌شات دوره‌ای (هر ۳۰ دقیقه)', padL + plotW * 0.5, padT + plotH * 0.46);
+        ctx.fillStyle = lightMode ? '#64748B' : '#94A3B8';
+        ctx.font = '500 11px "Vazirmatn", "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('نقشه نقدینگی این ارز پس از اجرای بعدی Cron نمایش داده می‌شود.', padL + plotW * 0.5, padT + plotH * 0.55);
+        ctx.restore();
+        return;
+      }
 
       const levels = Array.isArray(d.levels) ? d.levels : [];
       const series = Array.isArray(d.priceSeries) ? d.priceSeries : [];
@@ -40168,8 +40134,12 @@ ${JSON.stringify(compactPayload)}`;
       });
       const curPrice = Number(d.currentPrice) || (validSeries.length ? Number(validSeries[validSeries.length - 1].close || validSeries[validSeries.length - 1].price || validSeries[validSeries.length - 1][1] || 0) : 0);
 
-      // Normalize Worker v89 real 15-minute historical columns (d.history.cols)
+      // Normalize real historical columns dynamically (default intervalSec = 1800 / 30 min, targetCols = 48 for 24h)
       const histObj = (d.history && typeof d.history === 'object') ? d.history : null;
+      const intervalSec = (histObj && Number(histObj.intervalSec) > 0) ? Number(histObj.intervalSec) : 1800;
+      const COL_STEP_MS = intervalSec * 1000;
+      const intervalMin = Math.max(1, Math.round(intervalSec / 60));
+      const targetCols = Math.max(2, Number(histObj && histObj.targetCols) || Math.round(86400 / intervalSec) || 48);
       const rawHistCols = (histObj && Array.isArray(histObj.cols)) ? histObj.cols : [];
       const histCols = [];
       for (let i = 0; i < rawHistCols.length; i++) {
@@ -40177,39 +40147,24 @@ ${JSON.stringify(compactPayload)}`;
         if (nc) histCols.push(nc);
       }
       histCols.sort((a, b) => a.t - b.t);
-      const hasRealHistory = histCols.length >= 2;
-      const targetCols = Math.max(2, Number(histObj && histObj.targetCols) || 96);
-      const reportedCount = Math.max(histCols.length, Number(histObj && histObj.count) || 0);
 
-      // Update Honest History Progress Pill (auto-hides once count >= targetCols)
-      if (histPill) {
-        if (hasRealHistory) {
-          if (reportedCount < targetCols) {
-            const durLabel = _v108FmtFaDuration(reportedCount, histObj && histObj.intervalSec);
-            histPill.textContent = `تاریخچه واقعی در حال تکمیل: ${_v106ToFaDigits(reportedCount)} / ${_v106ToFaDigits(targetCols)} ستون (${durLabel})`;
-            histPill.classList.remove('hidden', 'is-cold');
-          } else {
-            histPill.classList.add('hidden');
-            histPill.classList.remove('is-cold');
-          }
-        } else {
-          const snapCount = Math.max(levels.length > 0 ? 1 : 0, reportedCount);
-          histPill.textContent = `در حال ثبت تاریخچه واقعی ۱۵ دقیقه‌ای... (فعلاً ${_v106ToFaDigits(snapCount)} اسنپ‌شات زنده)`;
-          histPill.classList.remove('hidden');
-          histPill.classList.add('is-cold');
-        }
-      }
-
-      // Compute exact 24h time window [windowStartTs, windowEndTs] for Mode A
+      // Compute exact 24h time window [windowStartTs, windowEndTs] unified across ALL 10 coins
       const DAY_MS = 24 * 60 * 60 * 1000;
-      const COL_STEP_MS = 15 * 60 * 1000;
       const lastSeriesTs = validSeries.length ? _v106NormTs(validSeries[validSeries.length - 1].t ?? validSeries[validSeries.length - 1].time) : 0;
+
+      // Unify 1-snapshot / cold coins into the exact same column structure (ZERO Mode B divergence!)
+      if (!histCols.length && levels.length > 0) {
+        const snapTs = _v106NormTs(d.ts ?? d.timestamp ?? (histObj && histObj.newestTs)) || (lastSeriesTs > 0 ? lastSeriesTs : Date.now());
+        const singleCol = _v106NormHistCol({ t: snapTs, spot: curPrice, levels }, curPrice);
+        if (singleCol && singleCol.levels.length > 0) histCols.push(singleCol);
+      }
+      const hasMatrix = histCols.length >= 1;
       const newestHistTs = Math.max(
         _v106NormTs(histObj && histObj.newestTs),
         histCols.length ? histCols[histCols.length - 1].t : 0
       );
       const anchorEndTs = Math.max(newestHistTs, lastSeriesTs);
-      const windowEndTs = anchorEndTs > 0 ? (anchorEndTs + (hasRealHistory ? COL_STEP_MS : 0)) : Date.now();
+      const windowEndTs = anchorEndTs > 0 ? (anchorEndTs + (hasMatrix ? COL_STEP_MS : 0)) : Date.now();
       const windowStartTs = windowEndTs - DAY_MS;
       const windowSpanMs = Math.max(COL_STEP_MS, windowEndTs - windowStartTs);
 
@@ -40281,9 +40236,8 @@ ${JSON.stringify(compactPayload)}`;
       const maxCut = Math.max(minCut, Math.min(1, (Number(lmState.thresholdMax ?? 100)) / 100));
       const _ap = (typeof _lmAnimProgress === 'number') ? _lmAnimProgress : 1;
 
-      // Mode B layout: keep right-edge depth profile cleanly anchored inside plot edge
-      const profileW = !hasRealHistory ? Math.max(56, Math.min(118, Math.round(plotW * 0.30))) : 0;
-      const pricePlotFracW = !hasRealHistory ? Math.max(0.55, (plotW - profileW - 10) / Math.max(1, plotW)) : 1;
+      // Unified single layout across all 10 coins (no Mode B right-edge divergence)
+      const pricePlotFracW = 1;
 
       // Clip plotting area cleanly so panned cells/candles never bleed over axes
       ctx.save();
@@ -40303,15 +40257,15 @@ ${JSON.stringify(compactPayload)}`;
         ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
       }
 
-      // Track hovered real column highlight in Mode A
+      // Track hovered real column highlight across unified matrix
       let hoveredHistColIdx = -1;
       const showHover = !lmState.isDragging && !lmState.isMeasuring && lmState.hoverX !== null && lmState.hoverY !== null && lmState.hoverX >= padL && lmState.hoverX <= padL + plotW && lmState.hoverY >= padT && lmState.hoverY <= padT + plotH;
 
       // =========================================================================
-      // MODE A — Authentic CoinGlass-Grade Real 2D Historical Matrix Renderer
+      // UNIFIED COINGLASS FIXED-ROW MATRIX RENDERER (All 10 Coins Identical)
       // =========================================================================
       let globalHistMaxUsd = 1;
-      if (hasRealHistory) {
+      if (hasMatrix) {
         // Compute global unbucketed max USD first (used by tooltip exact raw values too)
         for (let ci = 0; ci < histCols.length; ci++) {
           const lvls = histCols[ci].levels;
@@ -40405,51 +40359,6 @@ ${JSON.stringify(compactPayload)}`;
         }
       }
 
-      // =========================================================================
-      // MODE B — Honest Cold-Start / Untracked Right-Edge Depth Profile Fallback
-      // =========================================================================
-      if (!hasRealHistory && lmState.liqMap && levels.length > 0) {
-        const maxLvlUsd = Math.max(1, ...levels.map(l => Number(l.totalUsd) || 0));
-        const visLevels = [];
-        for (let i = 0; i < levels.length; i++) {
-          const l = levels[i];
-          const price = Number(l.price);
-          if (!Number.isFinite(price) || price <= 0 || price < minP || price > maxP) continue;
-          const usd = Number(l.totalUsd) || 0;
-          const inten = Math.max(0, Math.min(1, usd / maxLvlUsd));
-          if (inten <= 0 || inten < minCut || inten > maxCut) continue;
-          visLevels.push({
-            price,
-            usd,
-            inten,
-            side: l.side || (price >= curPrice ? 'short' : 'long')
-          });
-        }
-        const barH = Math.max(2 / dpr, Math.min(5.0, (plotH / Math.max(48, visLevels.length || 64)) * 0.88));
-        const alignedBarH = Math.max(1 / dpr, Math.round(barH * dpr) / dpr);
-        const rightAnchorX = snapPx(padL + plotW);
-        const alphaAnim = Math.min(1, _ap * 1.25);
-
-        // Subtle baseline hairline separating the real right-edge depth profile
-        ctx.save();
-        ctx.strokeStyle = lightMode ? 'rgba(15,23,42,0.10)' : 'rgba(255,255,255,0.12)';
-        ctx.lineWidth = 0.8;
-        ctx.setLineDash([2, 3]);
-        const profStartLineX = Math.round(padL + plotW - profileW) + 0.5;
-        ctx.beginPath(); ctx.moveTo(profStartLineX, padT); ctx.lineTo(profStartLineX, padT + plotH); ctx.stroke();
-        ctx.restore();
-
-        for (let i = 0; i < visLevels.length; i++) {
-          const lv = visLevels[i];
-          const yc = yOf(lv.price);
-          const y0 = snapPx(yc - alignedBarH * 0.5);
-          if (y0 + alignedBarH < padT || y0 > padT + plotH) continue;
-          const barLen = Math.max(2 / dpr, snapPx((lv.usd / maxLvlUsd) * profileW * Math.min(1, _ap * 1.15)));
-          const alpha = Math.min(0.96, (0.56 + Math.pow(lv.inten, 0.65) * 0.40) * alphaAnim);
-          ctx.fillStyle = getLmColor(lv.inten, lv.side, alpha);
-          ctx.fillRect(rightAnchorX - barLen, y0, barLen, alignedBarH);
-        }
-      }
 
       // Key levels dashed highlight
       if (lmState.keyLevels && d.summary) {
@@ -40469,10 +40378,10 @@ ${JSON.stringify(compactPayload)}`;
         });
       }
 
-      // Price Series (Line / Candles / Hidden) — exact timestamp alignment in Mode A
+      // Price Series (Line / Candles / Hidden) — exact timestamp alignment across unified chart
       const priceMaxW = scaledW * pricePlotFracW;
       const getSeriesX = (pt, idx) => {
-        if (hasRealHistory) {
+        if (hasMatrix) {
           const ts = _v106NormTs(pt.t ?? pt.time);
           if (ts > 0) return xOfTs(ts);
         }
@@ -40518,7 +40427,7 @@ ${JSON.stringify(compactPayload)}`;
             if (!started) { ctx.moveTo(x, y); started = true; } else { ctx.lineTo(x, y); }
           }
           if (started && curPrice > 0 && _visLen >= validSeries.length) {
-            const endX = hasRealHistory
+            const endX = hasMatrix
               ? xOfTs(Math.max(lastSeriesTs, windowEndTs - COL_STEP_MS * 0.15))
               : (padL + priceMaxW + xPan);
             ctx.lineTo(endX, yOf(curPrice));
@@ -40528,8 +40437,8 @@ ${JSON.stringify(compactPayload)}`;
         }
       }
 
-      // Highlight nearest real historical column when scrubbing in Mode A
-      if (showHover && hasRealHistory) {
+      // Highlight nearest real historical column when scrubbing
+      if (showHover && hasMatrix) {
         const fracX = Math.max(0, Math.min(1, (lmState.hoverX - padL - xPan) / Math.max(1, scaledW)));
         const hoverTs = windowStartTs + fracX * windowSpanMs;
         let bestDist = Infinity;
@@ -40564,7 +40473,7 @@ ${JSON.stringify(compactPayload)}`;
         ctx.fillText(fmtAxisPrice(val), padL + plotW + 6, y);
       }
 
-      // Bottom X-axis labels synchronized to real timestamps
+      // Bottom X-axis labels synchronized to real timestamps with minGapPx collision guard
       const fmtClock = (ts) => {
         const dt = new Date(ts);
         return String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0');
@@ -40572,14 +40481,21 @@ ${JSON.stringify(compactPayload)}`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
       ctx.fillStyle = lightMode ? '#64748B' : '#94A3B8';
-      if (hasRealHistory) {
+      const minGapPx = 46;
+      let lastDrawnTickX = -Infinity;
+      const drawXTick = (label, rawX) => {
+        if (!label) return;
+        if (rawX < padL - 6 || rawX > padL + plotW + 6) return;
+        const x = Math.max(padL + 18, Math.min(padL + plotW - 18, rawX));
+        if (x - lastDrawnTickX < minGapPx) return;
+        ctx.fillText(label, x, padT + plotH + 8);
+        lastDrawnTickX = x;
+      };
+      if (hasMatrix) {
         const tickCount = 5;
         for (let i = 0; i <= tickCount; i++) {
           const ts = windowStartTs + (windowSpanMs * i) / tickCount;
-          const rawX = xOfTs(ts);
-          if (rawX < padL - 6 || rawX > padL + plotW + 6) continue;
-          const x = Math.max(padL + 16, Math.min(padL + plotW - 16, rawX));
-          ctx.fillText(fmtClock(ts), x, padT + plotH + 8);
+          drawXTick(fmtClock(ts), xOfTs(ts));
         }
       } else {
         let xl = [];
@@ -40593,10 +40509,7 @@ ${JSON.stringify(compactPayload)}`;
         if (xl.length >= 2) {
           const step = Math.max(1, Math.floor(xl.length / 5));
           for (let i = 0; i < xl.length; i += step) {
-            const rawX = padL + (i / (xl.length - 1)) * priceMaxW + xPan;
-            if (rawX < padL - 6 || rawX > padL + plotW + 6) continue;
-            const x = Math.max(padL + 16, Math.min(padL + plotW - 16, rawX));
-            ctx.fillText(String(xl[i]), x, padT + plotH + 8);
+            drawXTick(String(xl[i]), padL + (i / (xl.length - 1)) * priceMaxW + xPan);
           }
         }
       }
@@ -40624,7 +40537,7 @@ ${JSON.stringify(compactPayload)}`;
 
       // CoinGlass-style Interactive Crosshair + Axis Pills + Real Historical Tooltip Card
       const ttCard = document.getElementById('v98LmTooltipCard');
-      if (showHover && (hasRealHistory || levels.length > 0)) {
+      if (showHover && (hasMatrix || levels.length > 0)) {
         const hy = Math.round(lmState.hoverY) + 0.5;
         const hx = Math.round(lmState.hoverX) + 0.5;
         ctx.save();
@@ -40648,7 +40561,7 @@ ${JSON.stringify(compactPayload)}`;
         };
 
         let activeTimeTxt = '—';
-        if (hasRealHistory && hoveredHistColIdx >= 0) {
+        if (hasMatrix && hoveredHistColIdx >= 0) {
           activeTimeTxt = fmtClock(histCols[hoveredHistColIdx].t);
         } else if (validSeries.length > 0) {
           const si = Math.max(0, Math.min(validSeries.length - 1, Math.round(Math.min(1, fracX / Math.max(0.01, pricePlotFracW)) * (validSeries.length - 1))));
@@ -40681,8 +40594,8 @@ ${JSON.stringify(compactPayload)}`;
         ctx.restore();
 
         if (ttCard) {
-          if (hasRealHistory && hoveredHistColIdx >= 0) {
-            // Mode A tooltip: 100% REAL historical column values (ZERO synthetic multipliers!)
+          if (hasMatrix && hoveredHistColIdx >= 0) {
+            // Unified real snapshot column tooltip (ZERO synthetic multipliers!)
             const hCol = histCols[hoveredHistColIdx];
             const prevCol = hoveredHistColIdx > 0 ? histCols[hoveredHistColIdx - 1] : null;
             const nextCol = hoveredHistColIdx < histCols.length - 1 ? histCols[hoveredHistColIdx + 1] : null;
@@ -40776,12 +40689,12 @@ ${JSON.stringify(compactPayload)}`;
                   <span><strong style="color:${posCol};">${shortSum > 0 ? fmtCompactNoSym(shortSum) : '—'}</strong> · <strong style="color:${negCol};">${longSum > 0 ? fmtCompactNoSym(longSum) : '—'}</strong></span>
                 </div>
                 <div class="v98-tt-frow" style="opacity:.62;font-size:9px;line-height:1.25;">
-                  <span>Real 15m snapshot · ${hoveredHistColIdx + 1}/${histCols.length}</span>
+                  <span>Real ${intervalMin}m snapshot · ${hoveredHistColIdx + 1}/${targetCols}</span>
                 </div>
               </div>
             `;
           } else {
-            // Mode B tooltip: Honest single live snapshot values (zero fake history/multipliers!)
+            // Fallback tooltip when only raw levels exist
             const sortedLevels = levels.slice().sort((a, b) => Number(b.price) - Number(a.price));
             let rIdx = 0, bestD = Infinity;
             for (let i = 0; i < sortedLevels.length; i++) {
@@ -40828,7 +40741,7 @@ ${JSON.stringify(compactPayload)}`;
                   <span><strong style="color:${posCol};">${shortSum > 0 ? fmtCompactNoSym(shortSum) : '—'}</strong> · <strong style="color:${negCol};">${longSum > 0 ? fmtCompactNoSym(longSum) : '—'}</strong></span>
                 </div>
                 <div class="v98-tt-frow" style="opacity:.62;font-size:9px;line-height:1.25;">
-                  <span>Single live snapshot (awaiting 15m history)</span>
+                  <span>Single live snapshot (awaiting ${intervalMin}m history)</span>
                 </div>
               </div>
             `;
