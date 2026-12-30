@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<!-- index_v115_final.html — myFeed Frontend v115 (Merged Heatmap Tab: Exact Existing Market Heatmap [هیت‌مپ بازار] & Exact Existing Liquidity Heatmap [هیت‌مپ نقدینگی] Under One Native 2-Segment Switcher Inside #liqMapTabSection | Zero Redesign | All v114 Invariants Intact)
+<!-- index_v117_final.html — myFeed Frontend v117 (Whale Alert Clean White Frosted Glass Capsules Zero Color Wash + Taller Airy Vertical Height + Seamless #scrWatchlistSheet Bottom Safe-Area Skirt Zero Cutoff/Band | All v116/v115/v114 Invariants Intact)
+     Prev: index_v116_final.html — myFeed Frontend v116 (Fix #v115HeatmapSeg Full-Width 50/50 Flex Split + English Labels: Market Heat Map / Liquidity Heat Map | All v115/v114 Invariants Intact)
+     Prev: index_v115_final.html — myFeed Frontend v115 (Merged Heatmap Tab: Exact Existing Market Heatmap [هیت‌مپ بازار] & Exact Existing Liquidity Heatmap [هیت‌مپ نقدینگی] Under One Native 2-Segment Switcher Inside #liqMapTabSection | Zero Redesign | All v114 Invariants Intact)
      Prev: index_v114_final.html — myFeed Frontend v114 (Screener Watchlist #scrWatchlistSheet Full-Height Edge-to-Edge Zero Bottom Cutoff + Opaque #FFFFFF/#141923 Surface + Smooth iOS-Style 260ms/200ms Open/Close Animations w/ 220ms Close Timer & Reduced-Motion Support + Comfortable Subtitle Padding | All v113 Invariants Intact)
      Prev: index_v113_final.html — myFeed Frontend v113 (Cross-Chain Token Terminal Audit & Fix: Subscript rxFmtPrice Zero Scientific Notation + Defensive vol/liq Fallbacks + Multi-Key Holder % Pill + Neutral 0.0% Flow Chips + NaN/Infinity Guards + Top-Anchored Full-Height #scrWatchlistSheet + Neutral 0.0% Screener Pills | All v112 LiqMap & UI Invariants Intact)
      Prev: index_v112_final.html — myFeed Frontend v112 (Eliminate Cross-Origin no-cache Preflight & Blocked-Binance Stall on serverOnly Responses + One Auto-Retry + Exact Error Detail + pendingFirstCron Guards in KeyLevels/MarketOverview | All v111/v110 Invariants Intact)
@@ -509,32 +511,54 @@
       flex: 1 1 auto;
       min-height: 0;
     }
-    /* v115: Merged Heatmap 2-segment switcher reusing exact .wl-mode-seg / .wl-seg-slider CSS */
-    .v115-hm-seg {
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      margin-bottom: 10px;
+    /* v116: Merged Heatmap 2-segment switcher — full-width 50/50 flex split (ID specificity overrides .wl-mode-seg 4-col grid) */
+    #v115HeatmapSeg.v115-hm-seg {
+      display: flex !important;
+      width: 100% !important;
+      position: relative !important;
+      gap: 4px !important;
+      padding: 4px !important;
+      margin-bottom: 10px !important;
+      box-sizing: border-box !important;
+      direction: rtl !important;
     }
-    .v115-hm-seg .wl-seg-slider {
-      width: calc((100% - 12px) / 2) !important;
+    #v115HeatmapSeg #v115HmSegSlider {
+      position: absolute !important;
+      top: 4px !important;
+      bottom: 4px !important;
       right: 4px !important;
       left: auto !important;
+      width: calc((100% - 12px) / 2) !important;
       transform: translate3d(calc(-100% - 4px), 0, 0);
     }
-    .v115-hm-seg .wl-mode-seg-btn {
+    #v115HeatmapSeg .wl-mode-seg-btn {
+      flex: 1 1 0 !important;
+      min-width: 0 !important;
       flex-direction: row !important;
       min-height: 40px !important;
-      padding: 8px 12px !important;
+      padding: 8px 8px !important;
       gap: 6px !important;
-      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif !important;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
       font-size: 12px !important;
-      font-weight: 800 !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.01em !important;
+      text-align: center !important;
       justify-content: center !important;
       align-items: center !important;
+      white-space: nowrap !important;
     }
-    .v115-hm-seg .wl-mode-seg-btn .wl-tab-lbl {
-      direction: rtl;
+    #v115HeatmapSeg .wl-mode-seg-btn .wl-tab-lbl {
+      direction: ltr;
       white-space: nowrap;
       line-height: 1.2;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 390px) {
+      #v115HeatmapSeg .wl-mode-seg-btn {
+        font-size: 11.2px !important;
+        padding: 8px 5px !important;
+      }
     }
     .v115-hm-panel.hidden {
       display: none !important;
@@ -554,11 +578,14 @@
       height: clamp(360px, 58dvh, 620px);
     }
 
-    /* v114: Full-height edge-to-edge Screener Watchlist sheet (zero bottom cutoff + smooth iOS open/close animation) */
+    /* v114/v117: Seamless full-height edge-to-edge Screener Watchlist sheet (zero bottom band/seam on iOS safe-area + smooth 260ms/200ms animation) */
     #scrWatchlistBackdrop {
       position: fixed !important;
-      inset: 0 !important;
-      z-index: 350 !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: calc(-1 * max(40px, env(safe-area-inset-bottom, 0px))) !important;
+      z-index: 9992 !important;
       background: rgba(15, 23, 42, 0.36);
       opacity: 0;
       visibility: hidden;
@@ -586,34 +613,56 @@
     }
     #scrWatchlistSheet {
       position: fixed !important;
-      top: max(10px, env(safe-area-inset-top)) !important;
-      bottom: 0 !important;
+      top: max(10px, env(safe-area-inset-top, 0px)) !important;
+      bottom: calc(-1 * env(safe-area-inset-bottom, 0px)) !important;
       left: 0 !important;
       right: 0 !important;
       width: 100% !important;
       max-width: 560px !important;
       margin: 0 auto !important;
       height: auto !important;
+      min-height: calc(100dvh - max(10px, env(safe-area-inset-top, 0px)) + env(safe-area-inset-bottom, 0px)) !important;
       max-height: none !important;
       border-radius: 26px 26px 0 0 !important;
-      padding: 12px 16px max(16px, env(safe-area-inset-bottom)) !important;
-      z-index: 360 !important;
+      padding: 12px 16px calc(20px + env(safe-area-inset-bottom, 0px) * 2) !important;
+      z-index: 9995 !important;
       transform: translate3d(0, -18px, 0) scale(0.985) !important;
       opacity: 0 !important;
       visibility: hidden !important;
       pointer-events: none !important;
       will-change: transform, opacity;
       background: #141923 !important;
-      border: 1px solid rgba(255, 255, 255, 0.10) !important;
+      border: none !important;
       border-bottom: none !important;
-      box-shadow: 0 -10px 44px rgba(0, 0, 0, 0.46) !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      mask-image: none !important;
+      -webkit-mask-image: none !important;
+      overflow: visible !important;
       transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 220ms !important;
+    }
+    #scrWatchlistSheet::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 99%;
+      height: 160px;
+      background: #141923;
+      pointer-events: none;
+      z-index: -1;
     }
     html[data-theme="light"] #scrWatchlistSheet {
       background: #FFFFFF !important;
-      border-color: rgba(15, 23, 42, 0.08) !important;
+      border: none !important;
       border-bottom: none !important;
-      box-shadow: 0 -10px 44px rgba(15, 23, 42, 0.14) !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    html[data-theme="light"] #scrWatchlistSheet::after {
+      background: #FFFFFF;
     }
     #scrWatchlistSheet.open {
       transform: translate3d(0, 0, 0) scale(1) !important;
@@ -647,7 +696,10 @@
     }
     #scrWatchlistBody {
       border-bottom: none !important;
-      padding-bottom: max(18px, env(safe-area-inset-bottom));
+      box-shadow: none !important;
+      mask-image: none !important;
+      -webkit-mask-image: none !important;
+      padding-bottom: max(18px, env(safe-area-inset-bottom, 0px));
     }
     @media (prefers-reduced-motion: reduce) {
       #scrWatchlistBackdrop,
@@ -13516,27 +13568,14 @@
       border-radius: 18px;
       padding: 2px 0;
     }
+    /* v117: Neutralize loud color mesh blooms behind Whale Alert capsules for crisp frosted glass */
     .mf-wh-ambient-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
+      display: none !important;
     }
     .mf-wh-bloom {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(46px);
-      will-change: transform;
+      display: none !important;
+      background: transparent !important;
     }
-    .mf-wh-bloom-1 { width: 230px; height: 170px; top: 4px; right: -35px; background: rgba(56, 189, 248, 0.24); }
-    .mf-wh-bloom-2 { width: 210px; height: 180px; top: 75px; left: -40px; background: rgba(99, 102, 241, 0.15); }
-    .mf-wh-bloom-3 { width: 220px; height: 155px; top: 155px; right: 10px; background: rgba(209, 56, 83, 0.14); }
-    .mf-wh-bloom-4 { width: 240px; height: 165px; bottom: 0; left: -30px; background: rgba(14, 146, 102, 0.15); }
-    html[data-theme="dark"] .mf-wh-bloom-1 { background: rgba(56, 189, 248, 0.16); }
-    html[data-theme="dark"] .mf-wh-bloom-2 { background: rgba(99, 102, 241, 0.15); }
-    html[data-theme="dark"] .mf-wh-bloom-3 { background: rgba(226, 120, 138, 0.13); }
-    html[data-theme="dark"] .mf-wh-bloom-4 { background: rgba(75, 184, 146, 0.14); }
     .mf-wh-filters {
       display: inline-grid !important;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -13596,23 +13635,28 @@
     .mf-wh-list {
       position: relative;
       z-index: 1;
-      gap: 6px !important;
+      gap: 7px !important;
     }
-    .mf-wh-row {
+    /* v117: Clean frosted white glass capsules (Light) / neutral frosted dark glass (Dark) + taller airy height */
+    .mf-wh-row,
+    .mf-wh-row.is-acc-card,
+    .mf-wh-row.is-dump-card,
+    .mf-wh-row.is-neutral-card,
+    .mf-wh-row.is-slate-card {
       position: relative;
       display: flex !important;
       flex-direction: column;
       justify-content: center;
-      gap: 3px !important;
+      gap: 6px !important;
       width: 100%;
-      padding: 7px 11px 7px 10px !important;
-      border-radius: 15px !important;
-      background: rgba(255, 255, 255, 0.38) !important;
-      backdrop-filter: blur(22px) saturate(190%) !important;
-      -webkit-backdrop-filter: blur(22px) saturate(190%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.78) !important;
-      border-right: 1px solid rgba(255, 255, 255, 0.78) !important;
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.90), inset 0 -1px 1px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.07) !important;
+      padding: 11px 12px 11px 11px !important;
+      border-radius: 16px !important;
+      background: rgba(255, 255, 255, 0.82) !important;
+      backdrop-filter: blur(14px) saturate(140%) !important;
+      -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.90) !important;
+      border-right: 1px solid rgba(255, 255, 255, 0.90) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.06) !important;
       transform: translate3d(0, 0, 0);
       -webkit-transform: translate3d(0, 0, 0);
       isolation: isolate;
@@ -13621,20 +13665,14 @@
       transition: background 0.16s ease, transform 0.14s ease !important;
     }
     button.mf-wh-row {
-      min-height: 54px !important;
-      max-height: 58px !important;
-    }
-    .mf-wh-row.is-dump-card,
-    .mf-wh-row.is-neutral-card,
-    .mf-wh-row.is-slate-card {
-      border: 1px solid rgba(255, 255, 255, 0.78) !important;
-      border-right: 1px solid rgba(255, 255, 255, 0.78) !important;
+      min-height: 66px !important;
+      max-height: none !important;
     }
     button.mf-wh-row::after {
       content: "";
       position: absolute;
-      top: 11px;
-      bottom: 11px;
+      top: 13px;
+      bottom: 13px;
       right: 0;
       width: 2.5px;
       border-radius: 99px;
@@ -13644,15 +13682,16 @@
     button.mf-wh-row.is-acc-card::after { background: rgba(14, 146, 102, 0.78); }
     button.mf-wh-row.is-dump-card::after { background: rgba(209, 56, 83, 0.78); }
     html[data-theme="dark"] .mf-wh-row,
+    html[data-theme="dark"] .mf-wh-row.is-acc-card,
     html[data-theme="dark"] .mf-wh-row.is-dump-card,
     html[data-theme="dark"] .mf-wh-row.is-neutral-card,
     html[data-theme="dark"] .mf-wh-row.is-slate-card {
-      background: rgba(255, 255, 255, 0.06) !important;
-      backdrop-filter: blur(22px) saturate(180%) !important;
-      -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.16) !important;
-      border-right: 1px solid rgba(255, 255, 255, 0.16) !important;
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12), inset 0 -1px 1px rgba(0, 0, 0, 0.20), 0 8px 24px rgba(0, 0, 0, 0.30) !important;
+      background: rgba(255, 255, 255, 0.065) !important;
+      backdrop-filter: blur(14px) saturate(135%) !important;
+      -webkit-backdrop-filter: blur(14px) saturate(135%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 4px 16px rgba(0, 0, 0, 0.28) !important;
       color: #F5F5F7;
     }
     html[data-theme="dark"] button.mf-wh-row::after { background: rgba(148, 163, 184, 0.50); }
@@ -13660,13 +13699,13 @@
     html[data-theme="dark"] button.mf-wh-row.is-dump-card::after { background: rgba(226, 120, 138, 0.85); }
     @media (hover: hover) {
       button.mf-wh-row:hover {
-        background: rgba(255, 255, 255, 0.54) !important;
+        background: rgba(255, 255, 255, 0.94) !important;
         transform: none !important;
-        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.90), inset 0 -1px 1px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.07) !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 2px 6px rgba(15, 23, 42, 0.05), 0 6px 16px rgba(15, 23, 42, 0.07) !important;
       }
       html[data-theme="dark"] button.mf-wh-row:hover {
         background: rgba(255, 255, 255, 0.10) !important;
-        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12), inset 0 -1px 1px rgba(0, 0, 0, 0.20), 0 8px 24px rgba(0, 0, 0, 0.30) !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 18px rgba(0, 0, 0, 0.30) !important;
       }
     }
     button.mf-wh-row:active { transform: scale(0.985) !important; }
@@ -13836,7 +13875,7 @@
     }
     html[data-theme="dark"] .mf-wh-time { color: #94a3b8 !important; }
     @media (min-width: 1024px) {
-      .mf-wh-list { gap: 6px !important; }
+      .mf-wh-list { gap: 7px !important; }
       .mf-wh-row { padding: 7px 12px 7px 11px !important; border-radius: 15px !important; gap: 3px !important; }
       button.mf-wh-row { min-height: 54px !important; max-height: 58px !important; }
       .mf-wh-logo-wrap, .mf-wh-logo-wrap img { width: 22px !important; height: 22px !important; font-size: 8.5px !important; }
@@ -41328,10 +41367,10 @@ ${JSON.stringify(compactPayload)}`;
       segWrap.innerHTML = `
         <span class="wl-seg-slider" id="v115HmSegSlider" aria-hidden="true"></span>
         <button type="button" role="tab" id="v115HmTabMarket" data-hm-view="market" aria-selected="false" aria-controls="v115HmMarketPanel" class="wl-mode-seg-btn">
-          <span class="wl-tab-lbl">هیت‌مپ بازار</span>
+          <span class="wl-tab-lbl">Market Heat Map</span>
         </button>
         <button type="button" role="tab" id="v115HmTabLiq" data-hm-view="liq" aria-selected="true" aria-controls="v115HmLiqPanel" class="wl-mode-seg-btn is-active">
-          <span class="wl-tab-lbl">هیت‌مپ نقدینگی</span>
+          <span class="wl-tab-lbl">Liquidity Heat Map</span>
         </button>
       `;
 
