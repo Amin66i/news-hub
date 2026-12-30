@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<!-- index_v119_final.html — myFeed Frontend v119 (Floating Rounded iOS Modal #scrWatchlistSheet w/ Real rAF Open/Close Animations & Zero Bottom Cutoff | Fix 0.0% Bug via Finite Null-Safe Parsing & 0.005% Threshold Across Main Watchlist + Market Heat Map | Prune Unreadable Tiny Heatmap Slivers + Accurate Tile Count | Add Spot ETF Filter Pill Before AI | All v118/v117/v116/v115 Invariants Intact)
+<!-- index_v120_final.html — myFeed Frontend v120 (LiqMap Display Settings iOS Scroll Lock + Reset Defaults Button w/ localStorage | Single-Row #v92LmInlineToolbar w/ Dead-Center SVG Zoom Icons | Clean CoinGlass LiqMap Visuals: No Green/Red Key Dashed Lines, Continuous Bands, Round nicePriceStep Y-Axis Ticks, 11% Default Noise Floor | Fix Stray toFixed(1) Sites | All v119-v115 Invariants Intact)
+     Prev: index_v119_final.html — myFeed Frontend v119 (Floating Rounded iOS Modal #scrWatchlistSheet w/ Real rAF Open/Close Animations & Zero Bottom Cutoff | Fix 0.0% Bug via Finite Null-Safe Parsing & 0.005% Threshold Across Main Watchlist + Market Heat Map | Prune Unreadable Tiny Heatmap Slivers + Accurate Tile Count | Add Spot ETF Filter Pill Before AI | All v118/v117/v116/v115 Invariants Intact)
      Prev: index_v118_final.html — myFeed Frontend v118 (Glossary Drawer Badge: ۲۶۵ مطلب + Dynamic Persian Count Sync After glossary.json Load + Removed Redundant Market Heatmap Row & Numbering from Hamburger Drawer Headings | All v117/v116/v115/v114 Invariants Intact)
      Prev: index_v117_final.html — myFeed Frontend v117 (Whale Alert Clean White Frosted Glass Capsules Zero Color Wash + Taller Airy Vertical Height + Seamless #scrWatchlistSheet Bottom Safe-Area Skirt Zero Cutoff/Band | All v116/v115/v114 Invariants Intact)
      Prev: index_v116_final.html — myFeed Frontend v116 (Fix #v115HeatmapSeg Full-Width 50/50 Flex Split + English Labels: Market Heat Map / Liquidity Heat Map | All v115/v114 Invariants Intact)
@@ -12748,30 +12749,79 @@
       user-select: none;
       -webkit-touch-callout: none;
     }
-    .v97-lm-toolbar {
+    /* v120: Single-row compact LiqMap inline toolbar */
+    .v97-lm-toolbar,
+    #v92LmInlineToolbar {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-      width: 100%;
-      margin-bottom: 2px;
-    }
-    .v97-lm-row1, .v97-lm-row2 {
-      display: flex;
+      flex-direction: row;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      width: 100%;
       flex-wrap: nowrap;
+      gap: 4px;
+      width: 100%;
+      margin-bottom: 4px;
+      overflow-x: auto;
+      overflow-y: visible;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
       position: relative;
+      z-index: 40;
     }
-    .v97-lm-row1 { z-index: 40; }
-    .v97-lm-row2 { z-index: 10; }
+    #v92LmInlineToolbar::-webkit-scrollbar { display: none; }
+    .v97-lm-row1, .v97-lm-row2 {
+      display: contents;
+    }
     .v97-lm-group {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       min-width: 0;
       flex-shrink: 0;
+      flex-wrap: nowrap;
+    }
+    #v92LmInlineToolbar .v91-sym-trigger {
+      height: 28px !important;
+      min-height: 28px !important;
+      padding: 0 7px !important;
+      font-size: 11px !important;
+      gap: 3px !important;
+    }
+    #v92LmInlineToolbar .v99-tf-static-pill {
+      height: 28px !important;
+      min-height: 28px !important;
+      padding: 0 7px !important;
+      font-size: 10px !important;
+    }
+    #v92LmInlineToolbar .v94-lm-pointer-seg {
+      height: 28px !important;
+      padding: 2px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      box-sizing: border-box;
+      flex-shrink: 0;
+    }
+    #v92LmInlineToolbar .v94-lm-pointer-btn {
+      height: 22px !important;
+      line-height: 22px !important;
+      padding: 0 6px !important;
+      font-size: 10px !important;
+    }
+    #v92LmInlineToolbar .v86-icon-btn {
+      width: 28px !important;
+      height: 28px !important;
+      min-height: 28px !important;
+      padding: 0 !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      border-radius: 999px !important;
+      flex-shrink: 0;
+    }
+    html.v120-lm-scroll-lock,
+    html.v120-lm-scroll-lock body {
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
     }
     .v97-lm-row1 .v91-sym-trigger,
     .v97-lm-row1 .v86-icon-btn,
@@ -12900,9 +12950,48 @@
       white-space: nowrap;
     }
     .v97-zoom-btn {
-      width: 28px !important;
+      width: 26px !important;
+      height: 26px !important;
+      min-height: 26px !important;
       padding: 0 !important;
-      font-size: 14px;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      line-height: 1 !important;
+      flex-shrink: 0;
+    }
+    .v97-zoom-btn svg {
+      display: block;
+      width: 13px;
+      height: 13px;
+      pointer-events: none;
+    }
+    .v120-lm-reset-settings-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--v86-border, rgba(15,23,42,0.12));
+      background: var(--v86-surface-2, rgba(15,23,42,0.04));
+      color: var(--v86-text, #0f172a);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .v120-lm-reset-settings-btn:hover {
+      background: rgba(15,23,42,0.08);
+    }
+    html.dark .v120-lm-reset-settings-btn {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.14);
+      color: #f1f5f9;
+    }
+    html.dark .v120-lm-reset-settings-btn:hover {
+      background: rgba(255,255,255,0.11);
     }
     html.dark .v97-zoom-btn, html.dark .v97-lm-row2 .v94-lm-reset-btn {
       background: rgba(255,255,255,0.08);
@@ -13057,6 +13146,8 @@
       touch-action: none !important;
       overscroll-behavior: none !important;
     }
+    #desktopMenuDrawer .mf-drawer-scroll,
+    #v86LmSettingsDrawer { overflow-y: auto !important; }
     #desktopMenuDrawer .mf-drawer-scroll,
     #v86LmSettingsDrawer,
     #manageModal .manage-sheet-scroll,
@@ -16903,9 +16994,10 @@ function normalizePersianGlossaryTerms(rawText) {
               if (_pEl) _pEl.textContent = formatWatchlistPrice(lastP);
               const _cEl = _cardEl.querySelector('.wl-change');
               if (_cEl && Number.isFinite(_pct1D)) {
+                const _flat = Math.abs(_pct1D) < 0.005;
                 const _pos = _pct1D >= 0;
-                _cEl.textContent = `${_pos ? '+' : ''}${_pct1D.toFixed(1)}%`;
-                _cEl.className = `wl-change text-[11.5px] font-bold tabular-nums mt-1.5 ${_pos ? 'text-emerald-500' : 'text-rose-500'}`;
+                _cEl.textContent = _flat ? '0.0%' : (Math.abs(_pct1D) < 0.05 ? `${_pos ? '+' : ''}${_pct1D.toFixed(2)}%` : `${_pos ? '+' : ''}${_pct1D.toFixed(1)}%`);
+                _cEl.className = `wl-change text-[11.5px] font-bold tabular-nums mt-1.5 ${_flat ? 'opacity-60 text-slate-400' : (_pos ? 'text-emerald-500' : 'text-rose-500')}`;
               }
             }
           }
@@ -19083,7 +19175,7 @@ function normalizePersianGlossaryTerms(rawText) {
                   <div class="flex flex-col items-end justify-center gap-1 shrink-0" dir="ltr">
                     <span class="text-[12px] font-black tabular-nums">${escapeHtml(rxFmtPrice(r.priceUsd))}</span>
                     <div class="flex items-center gap-1">
-                      <span class="mf-scr-pct-pill ${Math.abs(ch) < 0.05 ? 'is-flat' : (pos ? 'is-pos' : 'is-neg')}" style="padding:1px 6px;font-size:9.5px;">${Math.abs(ch) < 0.05 ? '0.0%' : ((pos ? '+' : '') + ch.toFixed(1) + '%')}</span>
+                      <span class="mf-scr-pct-pill ${Math.abs(ch) < 0.005 ? 'is-flat' : (pos ? 'is-pos' : 'is-neg')}" style="padding:1px 6px;font-size:9.5px;">${Math.abs(ch) < 0.005 ? '0.0%' : (Math.abs(ch) < 0.05 ? ((pos ? '+' : '') + ch.toFixed(2) + '%') : ((pos ? '+' : '') + ch.toFixed(1) + '%'))}</span>
                       <button type="button" class="mf-scr-star-btn ios-press" data-scr-star-btn="1" data-st-chain="${escapeHtml(scrShortChain(r.chain).toLowerCase())}" data-st-addr="${escapeHtml(r.address || '')}" data-st-sym="${escapeHtml(r.symbol || '')}" data-st-name="${escapeHtml(r.name || r.symbol || '')}" data-st-logo="${escapeHtml(r.imageUrl || '')}" data-st-price="${escapeHtml(String(r.priceUsd ?? ''))}" data-st-pct="${escapeHtml(String(r.changeH24 ?? ''))}" data-st-liq="${escapeHtml(String(liq))}" data-st-mc="${escapeHtml(String(mc))}" data-st-vol="${escapeHtml(String(r.volumeH24 ?? ''))}" aria-label="ستاره واچ‌لیست اسکرینر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
                     </div>
                     ${bPct !== null ? `<span class="mf-gem-microbar" title="خرید ${bPct}%"><span style="width:${Math.max(0, Math.min(100, bPct))}%"></span></span>` : ''}
@@ -24555,6 +24647,7 @@ function normalizePersianGlossaryTerms(rawText) {
       });
 
       window.switchToTab = function(nextTab) {
+        if (typeof window.__v120CloseLmSettings === "function") window.__v120CloseLmSettings();
         if (!nextTab) return;
         window.__mfActiveInlineSection = null;
         window.__mfCurrentActiveTab = nextTab;
@@ -37650,7 +37743,11 @@ ${JSON.stringify(compactPayload)}`;
                 </div>
               </div>
             </div>
-            <div class="pt-2 border-t border-[var(--v86-border)]">
+            <div class="pt-2 border-t border-[var(--v86-border)] space-y-2">
+              <button type="button" id="v120LmResetSettingsBtn" class="v120-lm-reset-settings-btn">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                <span>Reset to defaults</span>
+              </button>
               <button type="button" id="v86LmScreenshotBtn" class="v86-lm-shot-btn">
                 <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                 <span>Screenshot</span>
@@ -39063,12 +39160,8 @@ ${JSON.stringify(compactPayload)}`;
       }
     };
 
-    const lmState = {
-      symbol: 'BTCUSDT',
-      symbols: LM_FALLBACK_SYMS.slice(),
-      symbolsLoaded: false,
-      threshold: 0,
-      thresholdMax: 100,
+    const LM_SETTINGS_STORAGE_KEY = 'myfeed_lm_display_settings_v1';
+    const LM_DEFAULT_SETTINGS = Object.freeze({
       pointerMode: 'Pan',
       lens: 'Heat',
       palette: 'Magma',
@@ -39077,6 +39170,63 @@ ${JSON.stringify(compactPayload)}`;
       liqMap: true,
       longShortColors: false,
       sidePanel: true,
+      threshold: 0,
+      thresholdMax: 100
+    });
+    function loadLmDisplaySettings() {
+      try {
+        const raw = localStorage.getItem(LM_SETTINGS_STORAGE_KEY);
+        if (!raw) return { ...LM_DEFAULT_SETTINGS };
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return { ...LM_DEFAULT_SETTINGS };
+        return {
+          pointerMode: LM_POINTER_MODES.includes(parsed.pointerMode) ? parsed.pointerMode : LM_DEFAULT_SETTINGS.pointerMode,
+          lens: LM_LENSES.includes(parsed.lens) ? parsed.lens : LM_DEFAULT_SETTINGS.lens,
+          palette: (parsed.palette && LM_PALETTES[parsed.palette]) ? parsed.palette : LM_DEFAULT_SETTINGS.palette,
+          priceMode: LM_PRICE_MODES.includes(parsed.priceMode) ? parsed.priceMode : LM_DEFAULT_SETTINGS.priceMode,
+          keyLevels: Boolean(parsed.keyLevels),
+          liqMap: parsed.liqMap === undefined ? LM_DEFAULT_SETTINGS.liqMap : Boolean(parsed.liqMap),
+          longShortColors: Boolean(parsed.longShortColors),
+          sidePanel: parsed.sidePanel === undefined ? LM_DEFAULT_SETTINGS.sidePanel : Boolean(parsed.sidePanel),
+          threshold: Number.isFinite(Number(parsed.threshold)) ? Math.max(0, Math.min(100, Number(parsed.threshold))) : 0,
+          thresholdMax: Number.isFinite(Number(parsed.thresholdMax)) ? Math.max(0, Math.min(100, Number(parsed.thresholdMax))) : 100
+        };
+      } catch (_e) {
+        return { ...LM_DEFAULT_SETTINGS };
+      }
+    }
+    function saveLmDisplaySettings() {
+      try {
+        localStorage.setItem(LM_SETTINGS_STORAGE_KEY, JSON.stringify({
+          pointerMode: lmState.pointerMode,
+          lens: lmState.lens,
+          palette: lmState.palette,
+          priceMode: lmState.priceMode,
+          keyLevels: Boolean(lmState.keyLevels),
+          liqMap: Boolean(lmState.liqMap),
+          longShortColors: Boolean(lmState.longShortColors),
+          sidePanel: Boolean(lmState.sidePanel),
+          threshold: Number(lmState.threshold) || 0,
+          thresholdMax: Number.isFinite(Number(lmState.thresholdMax)) ? Number(lmState.thresholdMax) : 100
+        }));
+      } catch (_e) {}
+    }
+    const _initLmSet = loadLmDisplaySettings();
+
+    const lmState = {
+      symbol: 'BTCUSDT',
+      symbols: LM_FALLBACK_SYMS.slice(),
+      symbolsLoaded: false,
+      threshold: _initLmSet.threshold,
+      thresholdMax: _initLmSet.thresholdMax,
+      pointerMode: _initLmSet.pointerMode,
+      lens: _initLmSet.lens,
+      palette: _initLmSet.palette,
+      priceMode: _initLmSet.priceMode,
+      keyLevels: _initLmSet.keyLevels,
+      liqMap: _initLmSet.liqMap,
+      longShortColors: _initLmSet.longShortColors,
+      sidePanel: _initLmSet.sidePanel,
       loading: false,
       error: '',
       data: null,
@@ -39355,6 +39505,7 @@ ${JSON.stringify(compactPayload)}`;
           lmState.pointerMode = b.getAttribute('data-lm-pointer') || 'Pan';
           lmState.isDragging = false;
           lmState.isMeasuring = false;
+          saveLmDisplaySettings();
           syncLmPointerUi();
           drawLiqMap();
         }));
@@ -39363,6 +39514,7 @@ ${JSON.stringify(compactPayload)}`;
         lg.innerHTML = LM_LENSES.map(l => `<button type="button" class="v86-lm-opt-btn ${lmState.lens===l?'is-active':''}" data-lm-lens="${l}">${l}</button>`).join('');
         lg.querySelectorAll('[data-lm-lens]').forEach(b => b.addEventListener('click', () => {
           lmState.lens = b.getAttribute('data-lm-lens');
+          saveLmDisplaySettings();
           buildLmSettingsUi();
           drawLiqMap();
         }));
@@ -39374,6 +39526,7 @@ ${JSON.stringify(compactPayload)}`;
         }).join('');
         cg.querySelectorAll('[data-lm-pal]').forEach(b => b.addEventListener('click', () => {
           lmState.palette = b.getAttribute('data-lm-pal');
+          saveLmDisplaySettings();
           buildLmSettingsUi();
           renderLmHistogramSlider();
           drawLiqMap();
@@ -39383,6 +39536,7 @@ ${JSON.stringify(compactPayload)}`;
         pg.innerHTML = LM_PRICE_MODES.map(m => `<button type="button" class="v86-lm-opt-btn ${lmState.priceMode===m?'is-active':''}" data-lm-pmode="${m}">${m}</button>`).join('');
         pg.querySelectorAll('[data-lm-pmode]').forEach(b => b.addEventListener('click', () => {
           lmState.priceMode = b.getAttribute('data-lm-pmode');
+          saveLmDisplaySettings();
           buildLmSettingsUi();
           drawLiqMap();
         }));
@@ -40589,9 +40743,30 @@ ${JSON.stringify(compactPayload)}`;
       const xOfTs = (ts) => padL + ((ts - windowStartTs) / windowSpanMs) * scaledW + xPan;
       const snapPx = (v) => Math.round(v * dpr) / dpr;
 
-      // Exact dual-handle slider bounds — NO hidden 1.5% floor!
-      const minCut = Math.max(0, Math.min(1, (Number(lmState.threshold) || 0) / 100));
+      // Gentle default noise floor (~11% relative peak when slider min is at default 0%) for clean breathing room
+      const rawMinPct = Number(lmState.threshold) || 0;
+      const minCut = rawMinPct <= 0 ? 0.11 : Math.max(0, Math.min(1, rawMinPct / 100));
       const maxCut = Math.max(minCut, Math.min(1, (Number(lmState.thresholdMax ?? 100)) / 100));
+      const nicePriceStep = (span, targetCount) => {
+        const s = Math.abs(Number(span) || 0);
+        if (s <= 0) return 1;
+        const raw = s / Math.max(1, targetCount || 5);
+        const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+        const norm = raw / mag;
+        let mult = 1;
+        if (norm <= 1) mult = 1;
+        else if (norm <= 2) mult = 2;
+        else if (norm <= 2.5) mult = 2.5;
+        else if (norm <= 5) mult = 5;
+        else mult = 10;
+        return mult * mag;
+      };
+      const tickStep = nicePriceStep(rangeP, 5);
+      const firstTickVal = Math.ceil(minP / tickStep) * tickStep;
+      const yNiceTicks = [];
+      for (let v = firstTickVal; v <= maxP + tickStep * 1e-6 && yNiceTicks.length < 14; v += tickStep) {
+        if (v >= minP - tickStep * 1e-6 && v <= maxP + tickStep * 1e-6) yNiceTicks.push(v);
+      }
       const _ap = (typeof _lmAnimProgress === 'number') ? _lmAnimProgress : 1;
 
       // Unified single layout across all 10 coins (no Mode B right-edge divergence)
@@ -40610,10 +40785,11 @@ ${JSON.stringify(compactPayload)}`;
       // Subtle hairline gridlines (CoinGlass polish)
       ctx.strokeStyle = lightMode ? 'rgba(15,23,42,0.055)' : 'rgba(255,255,255,0.05)';
       ctx.lineWidth = 0.75;
-      for (let i = 0; i <= 5; i++) {
-        const y = Math.round(padT + (plotH * i) / 5) + 0.5;
+      yNiceTicks.forEach(val => {
+        const y = Math.round(yOf(val)) + 0.5;
+        if (y < padT || y > padT + plotH) return;
         ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
-      }
+      });
 
       // Track hovered real column highlight across unified matrix
       let hoveredHistColIdx = -1;
@@ -40714,9 +40890,12 @@ ${JSON.stringify(compactPayload)}`;
                 ctx.fillStyle = getLmColor(inten, b.side, Math.min(0.98, alpha + 0.08));
                 ctx.fillRect(x0, yRow, cellW, barH);
               } else if (lmState.lens === 'Bands') {
-                const bandH = Math.max(barH, Math.round(rowH));
-                ctx.fillStyle = getLmColor(inten, b.side, Math.min(0.92, alpha * 0.88));
-                ctx.fillRect(x0, yRow, cellW, bandH);
+                // Smooth continuous horizontal bands with zero vertical/horizontal white seams
+                const bandY = Math.floor(padT + (rowCount - 1 - r) * rowH);
+                const bandH = Math.ceil(rowH) + 0.85;
+                const bandW = cellW + (isConsecutiveNext ? 0.6 : 0);
+                ctx.fillStyle = getLmColor(inten, b.side, Math.min(0.96, alpha * 0.94));
+                ctx.fillRect(x0, bandY, bandW, bandH);
               } else if (lmState.lens === 'Blocks') {
                 const padG = cellW > 4 ? 0.6 : 0;
                 ctx.fillStyle = getLmColor(inten, b.side, alpha);
@@ -40732,23 +40911,7 @@ ${JSON.stringify(compactPayload)}`;
       }
 
 
-      // Key levels dashed highlight
-      if (lmState.keyLevels && d.summary) {
-        const keys = [
-          { p: Number(d.summary.nearestShortPrice), side: 'short' },
-          { p: Number(d.summary.nearestLongPrice), side: 'long' }
-        ];
-        keys.forEach(k => {
-          if (!Number.isFinite(k.p) || k.p <= 0) return;
-          const y = yOf(k.p);
-          ctx.save();
-          ctx.setLineDash([4, 4]);
-          ctx.strokeStyle = k.side === 'short' ? (lightMode ? '#0E9266' : '#4BB892') : (lightMode ? '#D13853' : '#E2788A');
-          ctx.lineWidth = 1.3;
-          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + plotW, y); ctx.stroke();
-          ctx.restore();
-        });
-      }
+      // v120: Extra green/red horizontal dashed key lines intentionally removed for clean CoinGlass heatmap; only gray dashed spot line remains.
 
       // Price Series (Line / Candles / Hidden) — exact timestamp alignment across unified chart
       const priceMaxW = scaledW * pricePlotFracW;
@@ -40848,12 +41011,12 @@ ${JSON.stringify(compactPayload)}`;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = lightMode ? '#64748B' : '#94A3B8';
-      for (let i = 0; i <= 5; i++) {
-        const val = maxP - (rangeP * i) / 5;
-        const y = padT + (plotH * i) / 5;
-        if (Math.abs(y - curPillY) < 14) continue;
+      yNiceTicks.forEach(val => {
+        const y = yOf(val);
+        if (y < padT + 4 || y > padT + plotH - 4) return;
+        if (Math.abs(y - curPillY) < 14) return;
         ctx.fillText(fmtAxisPrice(val), padL + plotW + 6, y);
-      }
+      });
 
       // Bottom X-axis labels synchronized to real timestamps with minGapPx collision guard
       const fmtClock = (ts) => {
@@ -41367,7 +41530,7 @@ ${JSON.stringify(compactPayload)}`;
       zoomOutBtn.id = 'v97LmZoomOut';
       zoomOutBtn.className = 'v97-zoom-btn';
       zoomOutBtn.setAttribute('aria-label', 'کوچک‌نمایی نمودار');
-      zoomOutBtn.textContent = '−';
+      zoomOutBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3.5" y1="8" x2="12.5" y2="8"/></svg>';
       zoomOutBtn.addEventListener('click', () => window.__v97LmZoom && window.__v97LmZoom(0.8));
 
       const zoomInBtn = document.createElement('button');
@@ -41375,7 +41538,7 @@ ${JSON.stringify(compactPayload)}`;
       zoomInBtn.id = 'v97LmZoomIn';
       zoomInBtn.className = 'v97-zoom-btn';
       zoomInBtn.setAttribute('aria-label', 'بزرگ‌نمایی نمودار');
-      zoomInBtn.textContent = '+';
+      zoomInBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="8" y1="3.5" x2="8" y2="12.5"/><line x1="3.5" y1="8" x2="12.5" y2="8"/></svg>';
       zoomInBtn.addEventListener('click', () => window.__v97LmZoom && window.__v97LmZoom(1.25));
 
       resetViewBtn.addEventListener('click', () => {
@@ -41413,9 +41576,23 @@ ${JSON.stringify(compactPayload)}`;
       if (oldStatus) oldStatus.remove();
       row2.appendChild(r2Left);
 
+      // Single-row compact layout: [BTC] [24H] [Pan|Measure] [−] [+] [Reset] [↻] [⚙️]
+      const singleLeft = document.createElement('div');
+      singleLeft.className = 'v97-lm-group';
+      if (symWrapV97) singleLeft.appendChild(symWrapV97);
+      singleLeft.appendChild(tfWrap);
+      singleLeft.appendChild(ptrSeg);
+      const singleRight = document.createElement('div');
+      singleRight.className = 'v97-lm-group';
+      singleRight.appendChild(zoomOutBtn);
+      singleRight.appendChild(zoomInBtn);
+      singleRight.appendChild(resetViewBtn);
+      if (refBtn) singleRight.appendChild(refBtn);
+      if (setBtn) singleRight.appendChild(setBtn);
       toolbar.className = 'v97-lm-toolbar';
-      toolbar.appendChild(row1);
-      toolbar.appendChild(row2);
+      toolbar.setAttribute('dir', 'ltr');
+      toolbar.appendChild(singleLeft);
+      toolbar.appendChild(singleRight);
 
       // v115: Native 2-segment Heatmap switcher (RTL: هیت‌مپ بازار on RIGHT, هیت‌مپ نقدینگی on LEFT)
       const segWrap = document.createElement('div');
@@ -41563,11 +41740,49 @@ ${JSON.stringify(compactPayload)}`;
     const lmSetDrawer = document.getElementById('v86LmSettingsDrawer');
     const lmSetClose = document.getElementById('v86LmSettingsCloseBtn');
     const lmSetBackdrop = document.getElementById('v89LmSettingsBackdrop');
+    let _lmLockedScrollY = 0;
+    let _lmScrollLocked = false;
+    const _lmBlockBgTouch = (ev) => {
+      if (!_lmScrollLocked) return;
+      if (lmSetDrawer && lmSetDrawer.contains(ev.target)) return;
+      ev.preventDefault();
+    };
+    const lockLmSettingsScroll = () => {
+      if (_lmScrollLocked) return;
+      _lmScrollLocked = true;
+      _lmLockedScrollY = window.scrollY || window.pageYOffset || 0;
+      document.documentElement.classList.add('v120-lm-scroll-lock');
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${_lmLockedScrollY}px`;
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.style.width = '100%';
+      document.addEventListener('touchmove', _lmBlockBgTouch, { passive: false });
+    };
+    const unlockLmSettingsScroll = () => {
+      if (!_lmScrollLocked) return;
+      _lmScrollLocked = false;
+      const restoreY = _lmLockedScrollY;
+      document.removeEventListener('touchmove', _lmBlockBgTouch);
+      document.documentElement.classList.remove('v120-lm-scroll-lock');
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+      try {
+        window.scrollTo({ top: restoreY, left: 0, behavior: 'auto' });
+      } catch (_e) {
+        window.scrollTo(0, restoreY);
+      }
+    };
     const closeLmSettings = () => {
       if (lmSetDrawer) lmSetDrawer.classList.remove('open');
       if (lmSetBackdrop) { lmSetBackdrop.classList.remove('open'); lmSetBackdrop.setAttribute('aria-hidden', 'true'); }
       if (lmSetBtn) lmSetBtn.classList.remove('is-active');
+      unlockLmSettingsScroll();
     };
+    window.__v120CloseLmSettings = closeLmSettings;
     if (lmSetBtn && lmSetDrawer) lmSetBtn.addEventListener('click', () => {
       const open = lmSetDrawer.classList.toggle('open');
       lmSetBtn.classList.toggle('is-active', open);
@@ -41575,9 +41790,29 @@ ${JSON.stringify(compactPayload)}`;
         lmSetBackdrop.classList.toggle('open', open);
         lmSetBackdrop.setAttribute('aria-hidden', String(!open));
       }
+      if (open) lockLmSettingsScroll();
+      else unlockLmSettingsScroll();
     });
     if (lmSetClose) lmSetClose.addEventListener('click', closeLmSettings);
     if (lmSetBackdrop) lmSetBackdrop.addEventListener('click', closeLmSettings);
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && lmSetDrawer && lmSetDrawer.classList.contains('open')) {
+        closeLmSettings();
+      }
+    });
+    function resetLmDisplaySettings() {
+      Object.assign(lmState, LM_DEFAULT_SETTINGS);
+      const thrMinEl = document.getElementById('v86LmThreshold');
+      const thrMaxEl = document.getElementById('v96LmThresholdMax');
+      if (thrMinEl) thrMinEl.value = String(LM_DEFAULT_SETTINGS.threshold);
+      if (thrMaxEl) thrMaxEl.value = String(LM_DEFAULT_SETTINGS.thresholdMax);
+      saveLmDisplaySettings();
+      buildLmSettingsUi();
+      renderLmHistogramSlider();
+      drawLiqMap();
+    }
+    const lmResetSetBtn = document.getElementById('v120LmResetSettingsBtn');
+    if (lmResetSetBtn) lmResetSetBtn.addEventListener('click', resetLmDisplaySettings);
     const lmDockHome = document.getElementById('v89LmDockHomeBtn');
     if (lmDockHome) lmDockHome.addEventListener('click', () => {
       closeLmSettings();
@@ -41589,6 +41824,7 @@ ${JSON.stringify(compactPayload)}`;
       const v = Number(lmThr.value) || 0;
       lmState.threshold = Math.min(v, Number(lmState.thresholdMax ?? 100));
       lmThr.value = String(lmState.threshold);
+      saveLmDisplaySettings();
       renderLmHistogramSlider();
       drawLiqMap();
     });
@@ -41596,6 +41832,7 @@ ${JSON.stringify(compactPayload)}`;
       const v = Number(lmThrMax.value);
       lmState.thresholdMax = Math.max(Number.isFinite(v) ? v : 100, Number(lmState.threshold) || 0);
       lmThrMax.value = String(lmState.thresholdMax);
+      saveLmDisplaySettings();
       renderLmHistogramSlider();
       drawLiqMap();
     });
@@ -41605,6 +41842,7 @@ ${JSON.stringify(compactPayload)}`;
         const k = row.getAttribute('data-lm-check-row');
         if (!k) return;
         lmState[k] = !lmState[k];
+        saveLmDisplaySettings();
         const cb = row.querySelector('[data-lm-check]');
         if (cb) {
           cb.classList.toggle('is-checked', lmState[k]);
@@ -42156,7 +42394,7 @@ ${JSON.stringify(compactPayload)}`;
           <div class="flex items-center gap-2 shrink-0" dir="ltr">
             <div class="flex flex-col items-end">
               <span class="text-[12px] font-black tabular-nums">${esc(fmtPrice(item.priceUsd))}</span>
-              <span class="text-[10px] font-bold tabular-nums ${pct === null ? 'opacity-50' : (Math.abs(pct) < 0.05 ? 'text-slate-500 dark:text-slate-400' : (pos ? 'mf-v90-pos' : 'mf-v90-neg'))}">${pct === null ? '—' : (Math.abs(pct) < 0.05 ? '0.0%' : ((pos ? '+' : '') + pct.toFixed(1) + '%'))}</span>
+              <span class="text-[10px] font-bold tabular-nums ${pct === null ? 'opacity-50' : (Math.abs(pct) < 0.005 ? 'text-slate-500 dark:text-slate-400' : (pos ? 'mf-v90-pos' : 'mf-v90-neg'))}">${pct === null ? '—' : (Math.abs(pct) < 0.005 ? '0.0%' : (Math.abs(pct) < 0.05 ? ((pos ? '+' : '') + pct.toFixed(2) + '%') : ((pos ? '+' : '') + pct.toFixed(1) + '%')))}</span>
             </div>
             <button type="button" class="mf-scr-star-btn ios-press ${active ? 'is-starred' : ''}" data-scr-star-btn="1" data-st-chain="${esc(ch)}" data-st-addr="${esc(addr)}" data-st-sym="${esc(sym)}" data-st-name="${esc(name)}" data-st-logo="${esc(item.logo || '')}" data-st-price="${esc(String(item.priceUsd ?? ''))}" data-st-pct="${esc(String(pct ?? ''))}" data-st-liq="${esc(String(item.liquidityUsd ?? ''))}" data-st-mc="${escapeAttr(item.mcapUsd)}" data-st-vol="${escapeAttr(item.volume24hUsd)}" aria-label="${opts && opts.wl ? 'حذف از واچ‌لیست اسکرینر' : 'افزودن به واچ‌لیست اسکرینر'}">${starSvg(active)}</button>
           </div>
