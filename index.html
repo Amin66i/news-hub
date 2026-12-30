@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<!-- index_v113_final.html — myFeed Frontend v113 (Cross-Chain Token Terminal Audit & Fix: Subscript rxFmtPrice Zero Scientific Notation + Defensive vol/liq Fallbacks + Multi-Key Holder % Pill + Neutral 0.0% Flow Chips + NaN/Infinity Guards + Top-Anchored Full-Height #scrWatchlistSheet + Neutral 0.0% Screener Pills | All v112 LiqMap & UI Invariants Intact)
+<!-- index_v115_final.html — myFeed Frontend v115 (Merged Heatmap Tab: Exact Existing Market Heatmap [هیت‌مپ بازار] & Exact Existing Liquidity Heatmap [هیت‌مپ نقدینگی] Under One Native 2-Segment Switcher Inside #liqMapTabSection | Zero Redesign | All v114 Invariants Intact)
+     Prev: index_v114_final.html — myFeed Frontend v114 (Screener Watchlist #scrWatchlistSheet Full-Height Edge-to-Edge Zero Bottom Cutoff + Opaque #FFFFFF/#141923 Surface + Smooth iOS-Style 260ms/200ms Open/Close Animations w/ 220ms Close Timer & Reduced-Motion Support + Comfortable Subtitle Padding | All v113 Invariants Intact)
+     Prev: index_v113_final.html — myFeed Frontend v113 (Cross-Chain Token Terminal Audit & Fix: Subscript rxFmtPrice Zero Scientific Notation + Defensive vol/liq Fallbacks + Multi-Key Holder % Pill + Neutral 0.0% Flow Chips + NaN/Infinity Guards + Top-Anchored Full-Height #scrWatchlistSheet + Neutral 0.0% Screener Pills | All v112 LiqMap & UI Invariants Intact)
      Prev: index_v112_final.html — myFeed Frontend v112 (Eliminate Cross-Origin no-cache Preflight & Blocked-Binance Stall on serverOnly Responses + One Auto-Retry + Exact Error Detail + pendingFirstCron Guards in KeyLevels/MarketOverview | All v111/v110 Invariants Intact)
      Prev: index_v111_final.html — myFeed Frontend v111 (Fix Missing priceSeries Line from Real histCols Spots + Zero-Checkerboard Density-Matched Fixed Price-Row Grid + Clean pendingFirstCron Handling w/ Zero Stale Chart/KPIs | All v110 TradingView Logos & Invariants Intact)
      Prev: index_v110_final.html — myFeed Frontend v110 (Official TradingView Crisp SVG Logos for All 10 Locked LiqMap Coins [incl. New Polygon XTVCPOLYG & Blue Cardano XTVCADA] | All v109 Invariants Intact)
@@ -507,40 +509,158 @@
       flex: 1 1 auto;
       min-height: 0;
     }
-    /* v113: Top-anchored full-height Screener Watchlist sheet extending cleanly from top of viewport */
+    /* v115: Merged Heatmap 2-segment switcher reusing exact .wl-mode-seg / .wl-seg-slider CSS */
+    .v115-hm-seg {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      margin-bottom: 10px;
+    }
+    .v115-hm-seg .wl-seg-slider {
+      width: calc((100% - 12px) / 2) !important;
+      right: 4px !important;
+      left: auto !important;
+      transform: translate3d(calc(-100% - 4px), 0, 0);
+    }
+    .v115-hm-seg .wl-mode-seg-btn {
+      flex-direction: row !important;
+      min-height: 40px !important;
+      padding: 8px 12px !important;
+      gap: 6px !important;
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif !important;
+      font-size: 12px !important;
+      font-weight: 800 !important;
+      justify-content: center !important;
+      align-items: center !important;
+    }
+    .v115-hm-seg .wl-mode-seg-btn .wl-tab-lbl {
+      direction: rtl;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .v115-hm-panel.hidden {
+      display: none !important;
+    }
+    .v115-hm-market-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 4px 8px;
+    }
+    .v115-hm-market-wrap .v86-modal-body {
+      padding: 0 !important;
+      overflow: visible !important;
+    }
+    .v115-hm-market-wrap .v86-tm-stage {
+      height: clamp(360px, 58dvh, 620px);
+    }
+
+    /* v114: Full-height edge-to-edge Screener Watchlist sheet (zero bottom cutoff + smooth iOS open/close animation) */
     #scrWatchlistBackdrop {
+      position: fixed !important;
+      inset: 0 !important;
       z-index: 350 !important;
+      background: rgba(15, 23, 42, 0.36);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      will-change: opacity;
+      transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 220ms !important;
+    }
+    html[data-theme="light"] #scrWatchlistBackdrop {
+      background: rgba(15, 23, 42, 0.18);
+    }
+    #scrWatchlistBackdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s !important;
+    }
+    #scrWatchlistBackdrop.is-closing {
+      opacity: 0;
+      visibility: visible;
+      pointer-events: none;
+      transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 220ms !important;
+    }
+    #scrWatchlistBackdrop.hidden {
+      display: none !important;
     }
     #scrWatchlistSheet {
-      top: max(12px, env(safe-area-inset-top)) !important;
-      bottom: auto !important;
+      position: fixed !important;
+      top: max(10px, env(safe-area-inset-top)) !important;
+      bottom: 0 !important;
       left: 0 !important;
       right: 0 !important;
-      width: calc(100% - 16px) !important;
+      width: 100% !important;
       max-width: 560px !important;
       margin: 0 auto !important;
-      height: calc(100dvh - max(24px, env(safe-area-inset-top) + env(safe-area-inset-bottom) + 12px)) !important;
-      max-height: calc(100dvh - max(24px, env(safe-area-inset-top) + env(safe-area-inset-bottom) + 12px)) !important;
-      border-radius: 24px !important;
-      padding: 14px 16px calc(16px + env(safe-area-inset-bottom)) !important;
+      height: auto !important;
+      max-height: none !important;
+      border-radius: 26px 26px 0 0 !important;
+      padding: 12px 16px max(16px, env(safe-area-inset-bottom)) !important;
       z-index: 360 !important;
-      transform: translate3d(0, -108%, 0) !important;
-      opacity: 0;
-      pointer-events: none;
-      background: #141923;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52);
-      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease !important;
+      transform: translate3d(0, -18px, 0) scale(0.985) !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      will-change: transform, opacity;
+      background: #141923 !important;
+      border: 1px solid rgba(255, 255, 255, 0.10) !important;
+      border-bottom: none !important;
+      box-shadow: 0 -10px 44px rgba(0, 0, 0, 0.46) !important;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 220ms !important;
     }
     html[data-theme="light"] #scrWatchlistSheet {
-      background: #FFFFFF;
-      border-color: rgba(15, 23, 42, 0.10);
-      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+      background: #FFFFFF !important;
+      border-color: rgba(15, 23, 42, 0.08) !important;
+      border-bottom: none !important;
+      box-shadow: 0 -10px 44px rgba(15, 23, 42, 0.14) !important;
     }
     #scrWatchlistSheet.open {
-      transform: translate3d(0, 0, 0) !important;
-      opacity: 1;
-      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1) !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s !important;
+    }
+    #scrWatchlistSheet.is-closing {
+      transform: translate3d(0, -18px, 0) scale(0.985) !important;
+      opacity: 0 !important;
+      visibility: visible !important;
+      pointer-events: none !important;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 220ms !important;
+    }
+    #scrWatchlistSheet.hidden {
+      display: none !important;
+    }
+    #scrWatchlistSheet .scr-wl-header {
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    html[data-theme="light"] #scrWatchlistSheet .scr-wl-header {
+      border-bottom-color: rgba(15, 23, 42, 0.07);
+    }
+    #scrWatchlistSub {
+      margin-top: 4px !important;
+      padding-bottom: 2px !important;
+      line-height: 1.45 !important;
+    }
+    #scrWatchlistBody {
+      border-bottom: none !important;
+      padding-bottom: max(18px, env(safe-area-inset-bottom));
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #scrWatchlistBackdrop,
+      #scrWatchlistSheet {
+        transition: none !important;
+        transform: none !important;
+      }
+      #scrWatchlistSheet.open {
+        transform: none !important;
+      }
+      #scrWatchlistSheet.is-closing {
+        transform: none !important;
+      }
     }
     .mf-v90-search-box {
       display: flex;
@@ -672,9 +792,11 @@
       -webkit-backdrop-filter: none !important;
     }
     html.is-android[data-theme="light"] #scrSearchSheet,
-    html.is-android[data-theme="light"] #scrWatchlistSheet,
     html.is-android[data-theme="light"] #scrChartSheet {
       background: #f8fafc !important;
+    }
+    html.is-android[data-theme="light"] #scrWatchlistSheet {
+      background: #FFFFFF !important;
     }
 
     /* === myFeed v92: True Edge-to-Edge Hidden Tabs, Frosted Header, Dual Floating Orbs === */
@@ -13939,7 +14061,7 @@
           <svg class="w-[18px] h-[18px] mb-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 16v-4m4 4V8m4 8v-6m4 6V5" />
           </svg>
-          <span class="text-[10px] font-bold leading-tight whitespace-nowrap">نقدینگی</span>
+          <span class="text-[10px] font-bold leading-tight whitespace-nowrap">هیت‌مپ</span>
           <span class="text-[8.5px] opacity-75 leading-tight mt-0.5 whitespace-nowrap ltr-inline" lang="en">LiqMap</span>
         </button>
 
@@ -14546,15 +14668,15 @@
     </div>
   </div>
 
-  <!-- v90: Dedicated Screener Watchlist Sheet -->
-  <div id="scrWatchlistBackdrop" class="wl-chart-backdrop" aria-hidden="true"></div>
-  <div id="scrWatchlistSheet" class="wl-chart-sheet mf-v90-sheet" role="dialog" aria-modal="true" aria-labelledby="scrWatchlistTitle">
-    <div class="pt-1 shrink-0">
+  <!-- v90/v114: Dedicated Screener Watchlist Sheet (Full-Height Edge-to-Edge + Smooth iOS Open/Close) -->
+  <div id="scrWatchlistBackdrop" class="wl-chart-backdrop hidden" aria-hidden="true"></div>
+  <div id="scrWatchlistSheet" class="wl-chart-sheet mf-v90-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="scrWatchlistTitle">
+    <div class="scr-wl-header pt-1 shrink-0">
       <div class="w-10 h-1 rounded-full bg-slate-400/45 mx-auto mb-3"></div>
-      <div class="flex items-center justify-between gap-2 mb-3">
+      <div class="flex items-center justify-between gap-2">
         <div class="min-w-0">
           <h3 id="scrWatchlistTitle" class="text-[14.5px] font-black truncate">واچ‌لیست اسکرینر</h3>
-          <p id="scrWatchlistSub" class="text-[10px] opacity-65 mt-0.5 truncate">مستقل از واچ‌لیست اصلی · ذخیره دائم تا حذف دستی</p>
+          <p id="scrWatchlistSub" class="text-[10px] opacity-65 mt-1 pb-0.5 truncate">مستقل از واچ‌لیست اصلی · ذخیره دائم تا حذف دستی</p>
         </div>
         <button type="button" id="scrWatchlistCloseBtn" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-base leading-none shrink-0" aria-label="بستن">×</button>
       </div>
@@ -36100,7 +36222,7 @@ ${JSON.stringify(compactPayload)}`;
       analysts: 'تحلیل',
       fundamental: 'فاندامنتال',
       ai: 'تکنولوژی',
-      liqmap: 'نقدینگی',
+      liqmap: 'هیت‌مپ',
       watchlist: 'رادار'
     };
     const toastEl = document.getElementById('desktopNewNewsToast');
@@ -36641,7 +36763,7 @@ ${JSON.stringify(compactPayload)}`;
       analysts: 'تحلیل',
       fundamental: 'فاندامنتال',
       ai: 'تکنولوژی',
-      liqmap: 'نقدینگی',
+      liqmap: 'هیت‌مپ',
       watchlist: 'رادار'
     };
     const MODAL_SELECTORS = [
@@ -37782,8 +37904,8 @@ ${JSON.stringify(compactPayload)}`;
 
     // Re-render charts on theme toggle (inline + modal)
     const themeObserver = new MutationObserver(() => {
-      if (window.__mfActiveInlineSection === 'treemap' || modalStack.includes('v86TreemapModal')) renderTreemap();
-      if (document.getElementById('liqMapTabSection') && !document.getElementById('liqMapTabSection').classList.contains('hidden')) drawLiqMap();
+      if (window.__mfActiveInlineSection === 'treemap' || modalStack.includes('v86TreemapModal') || (window.__v115HeatmapView === 'market' && document.getElementById('liqMapTabSection') && !document.getElementById('liqMapTabSection').classList.contains('hidden'))) renderTreemap();
+      if (document.getElementById('liqMapTabSection') && !document.getElementById('liqMapTabSection').classList.contains('hidden') && window.__v115HeatmapView !== 'market') drawLiqMap();
       else if (modalStack.includes('v86LiqMapModal')) drawLiqMap();
     });
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
@@ -37799,7 +37921,7 @@ ${JSON.stringify(compactPayload)}`;
           const runAction = () => {
             if (act === 'tab-ai') { if (typeof window.switchToTab === 'function') window.switchToTab('ai'); }
             else if (act === 'visual-glossary') openInlineSection('glossary');
-            else if (act === 'treemap') openInlineSection('treemap');
+            else if (act === 'treemap') { if (typeof openTreemapModal === 'function') openTreemapModal(); else openInlineSection('treemap'); }
             else if (act === 'liqmap') { if (typeof window.switchToTab === 'function') window.switchToTab('liqmap'); else openLiqMapModal(); }
             else if (act === 'tool-rr') openInlineSection('tools', 'rr');
             else if (act === 'tool-mcap') openInlineSection('tools', 'mcap');
@@ -37946,7 +38068,7 @@ ${JSON.stringify(compactPayload)}`;
       } else if (kind === 'treemap') {
         renderTreemap();
         fetchTop100Heatmap().then(items => {
-          if (items.length >= 20 && window.__mfActiveInlineSection === 'treemap') renderTreemap();
+          if (items.length >= 20 && (window.__mfActiveInlineSection === 'treemap' || window.__v115HeatmapView === 'market')) renderTreemap();
         });
       } else if (kind === 'tools') {
         activeTool = (subKind === 'mcap' || subKind === 'dca') ? subKind : 'rr';
@@ -38565,6 +38687,11 @@ ${JSON.stringify(compactPayload)}`;
     }
 
     function openTreemapModal() {
+      if (typeof window.switchToTab === 'function') {
+        window.switchToTab('liqmap');
+        if (typeof window.setHeatmapView === 'function') window.setHeatmapView('market');
+        return;
+      }
       openInlineSection('treemap');
     }
     window.openTreemapModal = openTreemapModal;
@@ -41191,11 +41318,121 @@ ${JSON.stringify(compactPayload)}`;
       toolbar.className = 'v97-lm-toolbar';
       toolbar.appendChild(row1);
       toolbar.appendChild(row2);
+
+      // v115: Native 2-segment Heatmap switcher (RTL: هیت‌مپ بازار on RIGHT, هیت‌مپ نقدینگی on LEFT)
+      const segWrap = document.createElement('div');
+      segWrap.id = 'v115HeatmapSeg';
+      segWrap.className = 'wl-mode-seg v115-hm-seg';
+      segWrap.setAttribute('role', 'tablist');
+      segWrap.setAttribute('aria-label', 'انتخاب نوع هیت‌مپ');
+      segWrap.innerHTML = `
+        <span class="wl-seg-slider" id="v115HmSegSlider" aria-hidden="true"></span>
+        <button type="button" role="tab" id="v115HmTabMarket" data-hm-view="market" aria-selected="false" aria-controls="v115HmMarketPanel" class="wl-mode-seg-btn">
+          <span class="wl-tab-lbl">هیت‌مپ بازار</span>
+        </button>
+        <button type="button" role="tab" id="v115HmTabLiq" data-hm-view="liq" aria-selected="true" aria-controls="v115HmLiqPanel" class="wl-mode-seg-btn is-active">
+          <span class="wl-tab-lbl">هیت‌مپ نقدینگی</span>
+        </button>
+      `;
+
+      // Panel 1: Exact existing Market Heatmap (#v86TreemapModal body + stats moved verbatim)
+      const marketPanel = document.createElement('div');
+      marketPanel.id = 'v115HmMarketPanel';
+      marketPanel.className = 'v115-hm-panel v115-hm-market-wrap hidden';
+      marketPanel.setAttribute('role', 'tabpanel');
+      marketPanel.setAttribute('aria-labelledby', 'v115HmTabMarket');
+      const tmModalBody = document.querySelector('#v86TreemapModal .v86-modal-body');
+      const tmStatsEl = document.getElementById('v86TmStats');
+      if (tmStatsEl) {
+        const mHead = document.createElement('div');
+        mHead.className = 'v115-hm-market-head';
+        const mTitle = document.createElement('div');
+        mTitle.className = 'v86-modal-title';
+        mTitle.style.fontSize = '14px';
+        mTitle.textContent = 'هیت‌مپ کل بازار';
+        mHead.appendChild(mTitle);
+        mHead.appendChild(tmStatsEl);
+        marketPanel.appendChild(mHead);
+      }
+      if (tmModalBody) marketPanel.appendChild(tmModalBody);
+
+      // Panel 2: Exact existing Liquidity Heatmap (100% verbatim)
+      const liqPanel = document.createElement('div');
+      liqPanel.id = 'v115HmLiqPanel';
+      liqPanel.className = 'v115-hm-panel';
+      liqPanel.setAttribute('role', 'tabpanel');
+      liqPanel.setAttribute('aria-labelledby', 'v115HmTabLiq');
+      liqPanel.appendChild(toolbar);
+      liqPanel.appendChild(shell);
+
       host.innerHTML = '';
-      host.appendChild(toolbar);
-      host.appendChild(shell);
+      host.appendChild(segWrap);
+      host.appendChild(marketPanel);
+      host.appendChild(liqPanel);
       host.dataset.lmMounted = '1';
+
+      segWrap.querySelectorAll('[data-hm-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setHeatmapView(btn.getAttribute('data-hm-view') || 'liq');
+        });
+      });
+
+      if (typeof window.__v115HeatmapView !== 'string') window.__v115HeatmapView = 'liq';
+      setHeatmapView(window.__v115HeatmapView);
     }
+
+    function setHeatmapView(view) {
+      const next = view === 'market' ? 'market' : 'liq';
+      window.__v115HeatmapView = next;
+      const isMarket = next === 'market';
+      const tabMarket = document.getElementById('v115HmTabMarket');
+      const tabLiq = document.getElementById('v115HmTabLiq');
+      const slider = document.getElementById('v115HmSegSlider');
+      const marketPanel = document.getElementById('v115HmMarketPanel');
+      const liqPanel = document.getElementById('v115HmLiqPanel');
+
+      if (tabMarket) {
+        tabMarket.classList.toggle('is-active', isMarket);
+        tabMarket.setAttribute('aria-selected', String(isMarket));
+      }
+      if (tabLiq) {
+        tabLiq.classList.toggle('is-active', !isMarket);
+        tabLiq.setAttribute('aria-selected', String(!isMarket));
+      }
+      if (slider) {
+        slider.style.transform = isMarket ? 'translate3d(0, 0, 0)' : 'translate3d(calc(-100% - 4px), 0, 0)';
+      }
+      if (marketPanel) marketPanel.classList.toggle('hidden', !isMarket);
+      if (liqPanel) liqPanel.classList.toggle('hidden', isMarket);
+
+      if (isMarket) {
+        if (typeof renderTreemap === 'function') renderTreemap();
+        if (typeof fetchTop100Heatmap === 'function') {
+          fetchTop100Heatmap().then(items => {
+            if (Array.isArray(items) && items.length >= 20 && window.__v115HeatmapView === 'market' && typeof renderTreemap === 'function') {
+              renderTreemap();
+            }
+          });
+        }
+        if (typeof requestAnimationFrame === 'function') {
+          requestAnimationFrame(() => {
+            if (window.__v115HeatmapView === 'market' && typeof renderTreemap === 'function') renderTreemap();
+          });
+        }
+      } else {
+        if (typeof requestAnimationFrame === 'function') {
+          requestAnimationFrame(() => {
+            if (window.__v115HeatmapView === 'liq') {
+              if (typeof renderLmKeyLevelsStrip === 'function') renderLmKeyLevelsStrip();
+              if (typeof drawLiqMap === 'function') drawLiqMap();
+            }
+          });
+        } else if (typeof drawLiqMap === 'function') {
+          drawLiqMap();
+        }
+      }
+    }
+    window.setHeatmapView = setHeatmapView;
 
     function mountLiqMapInline() {
       buildInlineLiqMapToolbar();
@@ -41203,7 +41440,12 @@ ${JSON.stringify(compactPayload)}`;
       buildLmSettingsUi();
       fetchLmSymbolsOnce();
       fetchLiqMap(false);
-      requestAnimationFrame(() => triggerLiqMapReveal());
+      if (window.__v115HeatmapView === 'market') {
+        setHeatmapView('market');
+      } else {
+        setHeatmapView('liq');
+        requestAnimationFrame(() => triggerLiqMapReveal());
+      }
     }
     window.mountLiqMapInline = mountLiqMapInline;
 
@@ -41504,8 +41746,8 @@ ${JSON.stringify(compactPayload)}`;
     }
 
     window.addEventListener('resize', () => {
-      if (window.__mfActiveInlineSection === 'treemap' || modalStack.includes('v86TreemapModal')) renderTreemap();
-      if ((document.getElementById('liqMapTabSection') && !document.getElementById('liqMapTabSection').classList.contains('hidden')) || modalStack.includes('v86LiqMapModal')) drawLiqMap();
+      if (window.__mfActiveInlineSection === 'treemap' || modalStack.includes('v86TreemapModal') || (window.__v115HeatmapView === 'market' && document.getElementById('liqMapTabSection') && !document.getElementById('liqMapTabSection').classList.contains('hidden'))) renderTreemap();
+      if ((document.getElementById('liqMapTabSection') && !document.getElementById('liqMapTabSection').classList.contains('hidden') && window.__v115HeatmapView !== 'market') || modalStack.includes('v86LiqMapModal')) drawLiqMap();
     });
   })();
   </script>
@@ -41663,9 +41905,29 @@ ${JSON.stringify(compactPayload)}`;
         if (typeof window.__myFeedScrollSync === 'function') window.__myFeedScrollSync();
       }
 
+      const _scrSheetCloseTimers = Object.create(null);
+
       function openSheet(sheetId, bdId) {
         const sh = document.getElementById(sheetId);
         const bd = document.getElementById(bdId);
+        if (_scrSheetCloseTimers[sheetId]) {
+          clearTimeout(_scrSheetCloseTimers[sheetId]);
+          delete _scrSheetCloseTimers[sheetId];
+        }
+        if (sheetId === 'scrWatchlistSheet') {
+          if (sh) {
+            sh.classList.remove('hidden', 'is-closing');
+            void sh.offsetWidth;
+            sh.classList.add('open');
+          }
+          if (bd) {
+            bd.classList.remove('hidden', 'is-closing');
+            void bd.offsetWidth;
+            bd.classList.add('open');
+          }
+          syncBodyLock();
+          return;
+        }
         if (sh) sh.classList.add('open');
         if (bd) bd.classList.add('open');
         syncBodyLock();
@@ -41674,6 +41936,33 @@ ${JSON.stringify(compactPayload)}`;
       function closeSheet(sheetId, bdId) {
         const sh = document.getElementById(sheetId);
         const bd = document.getElementById(bdId);
+        if (_scrSheetCloseTimers[sheetId]) {
+          clearTimeout(_scrSheetCloseTimers[sheetId]);
+          delete _scrSheetCloseTimers[sheetId];
+        }
+        if (sheetId === 'scrWatchlistSheet') {
+          if (sh) {
+            sh.classList.remove('open');
+            sh.classList.add('is-closing');
+          }
+          if (bd) {
+            bd.classList.remove('open');
+            bd.classList.add('is-closing');
+          }
+          syncBodyLock();
+          _scrSheetCloseTimers[sheetId] = setTimeout(() => {
+            delete _scrSheetCloseTimers[sheetId];
+            if (sh && !sh.classList.contains('open')) {
+              sh.classList.remove('is-closing');
+              sh.classList.add('hidden');
+            }
+            if (bd && !bd.classList.contains('open')) {
+              bd.classList.remove('is-closing');
+              bd.classList.add('hidden');
+            }
+          }, 220);
+          return;
+        }
         if (sh) sh.classList.remove('open');
         if (bd) bd.classList.remove('open');
         syncBodyLock();
