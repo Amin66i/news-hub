@@ -680,6 +680,301 @@
       display: none !important;
     }
 
+    /* === v158: Restored Persian نبض بازار Host + Sleek Expansion Cards === */
+    #v158OriginalPulseHost {
+      direction: rtl;
+      width: 100%;
+    }
+    #v158OriginalPulseHost #onchainMetricsSection {
+      display: block !important;
+      padding: 0 !important;
+      margin: 0 0 12px 0 !important;
+      width: 100% !important;
+      max-width: none !important;
+      position: static !important;
+    }
+    #v158OriginalPulseHost #onchainMetricsSection.hidden {
+      display: none !important;
+    }
+    #v158PulseExpansionHost {
+      direction: rtl;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    #v158PulseExpansionHost .v158-exp-card {
+      direction: rtl;
+      border-radius: 22px;
+      padding: 13px 14px;
+      background: rgba(15, 23, 42, 0.54);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+    }
+    html[data-theme="light"] #v158PulseExpansionHost .v158-exp-card {
+      background: rgba(255, 255, 255, 0.86);
+      border-color: rgba(15, 23, 42, 0.08);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
+    .v158-exp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .v158-exp-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: -0.01em;
+    }
+    html[data-theme="light"] .v158-exp-title {
+      color: #0f172a;
+    }
+    .v158-exp-sub {
+      font-size: 10px;
+      font-weight: 600;
+      color: #94a3b8;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .v158-worker-note {
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.7;
+      color: #94a3b8;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px dashed rgba(148, 163, 184, 0.28);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    html[data-theme="light"] .v158-worker-note {
+      color: #475569;
+      background: rgba(15, 23, 42, 0.035);
+      border-color: rgba(15, 23, 42, 0.14);
+    }
+    #v158PulseExpansionHost .v156-comm-grid {
+      direction: ltr;
+    }
+    #v158PulseExpansionHost .v156-comm-card {
+      direction: ltr;
+      text-align: left;
+      border-radius: 16px;
+    }
+    #v158PulseExpansionHost .v158-stbl-metrics {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    #v158PulseExpansionHost .v158-stbl-total {
+      font-size: 18px;
+      font-weight: 800;
+      color: #f8fafc;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    html[data-theme="light"] #v158PulseExpansionHost .v158-stbl-total {
+      color: #0f172a;
+    }
+    #v158PulseExpansionHost .v158-breadth-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    /* === v159: Restored Original Perp DEXs (Hyperliquid · Aster) Gauges + Expansion Host === */
+    #v159OriginalPerpHost,
+    #v159PerpExpansionHost {
+      direction: ltr;
+      text-align: left;
+      width: 100%;
+    }
+    #v159PerpExpansionHost {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pdx-wrap {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    .pdx-wrap .mp-etf-strip {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      justify-content: flex-start !important;
+      gap: 8px !important;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .pdx-wrap .mp-slim-pill-compact {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .pdx-wrap .pdx-vol-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      flex-wrap: nowrap;
+    }
+    .pdx-wrap .pdx-vol-sub {
+      text-align: right;
+      font-size: 9.8px;
+      line-height: 1.35;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pdx-gauge-card {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 10px 11px !important;
+      gap: 4px;
+    }
+    .pdx-gauge-svg {
+      width: 100%;
+      max-width: 138px;
+      height: 76px;
+      overflow: visible;
+      display: block;
+      margin: 2px auto 0;
+    }
+    .pdx-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 9.8px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .pdx-pill-long { background: rgba(245, 158, 11, 0.16); color: #d97706; }
+    .pdx-pill-short { background: rgba(16, 185, 129, 0.16); color: #059669; }
+    .pdx-pill-flat { background: rgba(148, 163, 184, 0.18); color: #64748b; }
+    html[data-theme="dark"] .pdx-pill-long { color: #fbbf24; }
+    html[data-theme="dark"] .pdx-pill-short { color: #34d399; }
+    html[data-theme="dark"] .pdx-pill-flat { color: #cbd5e1; }
+    .pdx-share-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: rgba(148, 163, 184, 0.16);
+      padding: 1px;
+      gap: 2px;
+      box-sizing: border-box;
+    }
+    .pdx-share-hl {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #059669, #10b981);
+      transition: width 0.35s ease;
+    }
+    .pdx-share-as {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      transition: width 0.35s ease;
+    }
+    .pdx-fbar-track {
+      position: relative;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+    }
+    .pdx-fbar-mid {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(148, 163, 184, 0.45);
+    }
+    .pdx-fbar-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 999px;
+      transition: width 0.3s ease, left 0.3s ease;
+    }
+    .pdx-vbar-bg {
+      height: 5px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      overflow: hidden;
+    }
+    .pdx-vbar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .pdx-mkt-item {
+      padding: 7px 0;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .pdx-mkt-item:first-child {
+      border-top: 0;
+      padding-top: 2px;
+    }
+    .pdx-dot-hl { background: #10b981; }
+    .pdx-dot-as { background: #f59e0b; }
+    .pdx-mini-seg {
+      display: inline-flex;
+      gap: 2px;
+      padding: 2px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+    }
+    .pdx-mini-btn {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      opacity: 0.68;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .pdx-mini-btn.is-active {
+      opacity: 1;
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
+    html[data-theme="dark"] .pdx-mini-btn.is-active {
+      background: rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+    }
+    .pdx-pos { color: #10b981; }
+    .pdx-neg { color: #ef4444; }
+    .pdx-muted { opacity: 0.65; }
+
     /* Markets Tab Surface */
     #marketsTabSection {
       direction: ltr;
@@ -25897,9 +26192,10 @@ function normalizePersianGlossaryTerms(rawText) {
           if (wlElM) wlElM.classList.add('hidden');
           const mbElM = document.getElementById('macroBriefingSection');
           if (mbElM) mbElM.classList.add('hidden');
-          const ocElM = document.getElementById('onchainMetricsSection');
-          if (ocElM) ocElM.classList.add('hidden');
           if (typeof window.mountMarketsTab === 'function') window.mountMarketsTab();
+          const ocElM = document.getElementById('onchainMetricsSection');
+          if (ocElM) ocElM.classList.toggle('hidden', window.__v156MarketsView === 'perp');
+          if (typeof renderOnchainMetrics === 'function') renderOnchainMetrics();
           return;
         }
         if (isLiqTab) {
@@ -26789,6 +27085,13 @@ function normalizePersianGlossaryTerms(rawText) {
 
       function syncOnchainMetricsPlacement(isDesktopV4) {
         if (!onchainMetricsSection) return;
+        const pulseHost = document.getElementById('v158OriginalPulseHost');
+        if (!state.onlyBookmarks && state.activeTab === 'markets' && pulseHost) {
+          if (onchainMetricsSection.parentElement !== pulseHost) {
+            pulseHost.appendChild(onchainMetricsSection);
+          }
+          return;
+        }
         if (isDesktopV4) {
           const sidebarCol = document.querySelector('.desktop-v4-sidebar-col');
           if (sidebarCol && onchainMetricsSection.parentElement !== sidebarCol) {
@@ -26804,6 +27107,7 @@ function normalizePersianGlossaryTerms(rawText) {
           }
         }
       }
+      window.__mfState = state;
       window.syncOnchainMetricsPlacement = syncOnchainMetricsPlacement;
 
       function renderOnchainMetrics() {
@@ -26813,9 +27117,10 @@ function normalizePersianGlossaryTerms(rawText) {
         if (!onchainMetricsSection) return;
         const isDesktopV4 = (typeof window !== 'undefined') && window.innerWidth >= 1024;
         syncOnchainMetricsPlacement(isDesktopV4);
+        const isMarketsPulse = !state.onlyBookmarks && state.activeTab === 'markets' && window.__v156MarketsView !== 'perp';
         const show = isDesktopV4
-          ? (state.activeTab !== 'watchlist' && state.activeTab !== 'liqmap')
-          : (!state.onlyBookmarks && state.activeTab === 'analysts');
+          ? (state.activeTab !== 'watchlist' && state.activeTab !== 'liqmap' && !(state.activeTab === 'markets' && window.__v156MarketsView === 'perp'))
+          : isMarketsPulse;
         onchainMetricsSection.classList.toggle('hidden', !show);
         const _dg = document.getElementById('desktopMainGrid');
         if (_dg) _dg.classList.toggle('is-full-width', isDesktopV4 && (state.activeTab === 'watchlist' || state.activeTab === 'liqmap'));
@@ -46782,252 +47087,570 @@ ${JSON.stringify(compactPayload)}`;
   let _traceLoading = false;
   let _traceError = '';
 
+  let _v158StblFallback = null;
+  let _v158StblFallbackTried = false;
+
+  async function loadStablecoinFallback() {
+    if (_v158StblFallbackTried) return;
+    _v158StblFallbackTried = true;
+    try {
+      const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
+      const resp = await fetch('https://stablecoins.llama.fi/stablecoins?includePrices=true', ctrl ? { signal: ctrl.signal } : undefined);
+      if (timer) clearTimeout(timer);
+      if (!resp.ok) return;
+      const data = await resp.json();
+      const assets = Array.isArray(data && data.peggedAssets) ? data.peggedAssets : [];
+      if (!assets.length) return;
+      let totalNow = 0, totalPrevDay = 0, totalPrevWeek = 0;
+      const scored = [];
+      for (const a of assets) {
+        const cur = Number(a && a.circulating && a.circulating.peggedUSD);
+        if (!Number.isFinite(cur) || cur <= 0) continue;
+        const pDay = Number(a && a.circulatingPrevDay && a.circulatingPrevDay.peggedUSD);
+        const pWeek = Number(a && a.circulatingPrevWeek && a.circulatingPrevWeek.peggedUSD);
+        totalNow += cur;
+        if (Number.isFinite(pDay) && pDay > 0) totalPrevDay += pDay;
+        if (Number.isFinite(pWeek) && pWeek > 0) totalPrevWeek += pWeek;
+        scored.push({ symbol: String(a.symbol || '').toUpperCase(), mcapUsd: cur });
+      }
+      scored.sort((x, y) => y.mcapUsd - x.mcapUsd);
+      _v158StblFallback = {
+        totalUsd: totalNow > 0 ? totalNow : null,
+        change24hPct: totalPrevDay > 0 ? ((totalNow - totalPrevDay) / totalPrevDay) * 100 : null,
+        change7dPct: totalPrevWeek > 0 ? ((totalNow - totalPrevWeek) / totalPrevWeek) * 100 : null,
+        top: scored.slice(0, 4)
+      };
+      renderPulsePanel();
+    } catch (_e) {
+      // silent best-effort fallback
+    }
+  }
+
+  function ensurePulseHosts(el) {
+    let origHost = document.getElementById('v158OriginalPulseHost');
+    let expHost = document.getElementById('v158PulseExpansionHost');
+    if (!origHost || !expHost || origHost.parentElement !== el || expHost.parentElement !== el) {
+      el.innerHTML = '';
+      origHost = document.createElement('div');
+      origHost.id = 'v158OriginalPulseHost';
+      expHost = document.createElement('div');
+      expHost.id = 'v158PulseExpansionHost';
+      el.appendChild(origHost);
+      el.appendChild(expHost);
+    }
+    const oc = document.getElementById('onchainMetricsSection');
+    const _st = window.__mfState; if (oc && window.__v156MarketsView !== 'perp' && (!_st || (!_st.onlyBookmarks && _st.activeTab === 'markets'))) {
+      if (oc.parentElement !== origHost) {
+        origHost.appendChild(oc);
+      }
+      oc.classList.remove('hidden');
+    }
+    return { origHost, expHost };
+  }
+
   function renderPulsePanel() {
     const el = document.getElementById('v156MkPulsePanel');
     if (!el) return;
-    if (_pulseLoading && !_pulseData) {
-      el.innerHTML = `<div class="v156-mk-card" style="text-align:center;padding:24px;color:#94a3b8;font-size:12px;">Loading live Market Pulse...</div>`;
-      return;
+    const { expHost } = ensurePulseHosts(el);
+    if (typeof window.renderOnchainMetrics === 'function') {
+      window.renderOnchainMetrics();
     }
+
     const d = _pulseData || {};
-    const reg = d.regime || { label: '—', tone: 'neutral', signals: [] };
-    const fg = d.fearGreed || {};
-    const dom = d.dominance || {};
     const comms = Array.isArray(d.commodities) ? d.commodities : [];
-    const stb = d.stablecoins || {};
+    const hasWorkerPulse = Boolean(comms.length > 0);
+    const workerStb = d.stablecoins && d.stablecoins.totalUsd != null ? d.stablecoins : null;
+    const stb = workerStb || _v158StblFallback || {};
     const br = d.breadth || {};
-    const dh = d.derivativesHeat || {};
+    const hasBreadth = Number.isFinite(Number(br.greenPct)) && (br.green != null || br.red != null);
+    const greenW = hasBreadth ? Math.max(0, Math.min(100, Number(br.greenPct))) : 50;
 
-    const toneCls = reg.tone === 'on' ? 'is-on' : (reg.tone === 'off' ? 'is-off' : (reg.tone === 'rotation' ? 'is-rotation' : ''));
-    const greenW = Number.isFinite(Number(br.greenPct)) ? Math.max(0, Math.min(100, Number(br.greenPct))) : 50;
+    if (!workerStb && !_v158StblFallback && !_pulseLoading) {
+      loadStablecoinFallback();
+    }
 
-    const commCards = comms.map(c => {
-      const ch = Number(c.changePct);
-      const isPos = Number.isFinite(ch) ? ch >= 0 : null;
-      return `
-        <div class="v156-comm-card" data-mk-filter="${esc((c.displaySymbol || '') + ' ' + (c.name || '') + ' ' + (c.symbol || ''))}">
-          <div class="v156-comm-top">
-            <span class="v156-comm-sym">${esc(c.displaySymbol || c.symbol || '—')}</span>
-            <span class="v156-chg-badge ${chgClass(c.changePct)}">${fmtPct(c.changePct, true)}</span>
-          </div>
-          <div class="v156-comm-name">${esc(c.name || '')}</div>
-          <div class="v156-comm-bot">
-            <span class="v156-comm-price">${c.price != null ? fmtPrice(c.price) : '—'}</span>
-            ${buildSparkSvg(c.spark, isPos)}
-          </div>
-        </div>
-      `;
-    }).join('');
+    const commFaNames = {
+      'GC=F': 'طلا',
+      'SI=F': 'نقره',
+      'HG=F': 'مس',
+      'CL=F': 'نفت WTI',
+      'BZ=F': 'نفت برنت',
+      'NG=F': 'گاز طبیعی',
+      'DX-Y.NYB': 'شاخص دلار',
+      '^GSPC': 'S&P 500'
+    };
+
+    const commBody = comms.length
+      ? `<div class="v156-comm-grid">${comms.map(c => {
+          const ch = Number(c.changePct);
+          const isPos = Number.isFinite(ch) ? ch >= 0 : null;
+          const faName = commFaNames[c.symbol] || c.name || '';
+          return `
+            <div class="v156-comm-card" data-mk-filter="${esc((c.displaySymbol || '') + ' ' + (c.name || '') + ' ' + faName + ' ' + (c.symbol || ''))}">
+              <div class="v156-comm-top">
+                <span class="v156-comm-sym">${esc(c.displaySymbol || c.symbol || '—')}</span>
+                <span class="v156-chg-badge ${chgClass(c.changePct)}">${fmtPct(c.changePct, true)}</span>
+              </div>
+              <div class="v156-comm-name">${esc(faName)}</div>
+              <div class="v156-comm-bot">
+                <span class="v156-comm-price">${c.price != null ? fmtPrice(c.price) : '—'}</span>
+                ${buildSparkSvg(c.spark, isPos)}
+              </div>
+            </div>
+          `;
+        }).join('')}</div>`
+      : (_pulseLoading
+          ? `<div class="v158-worker-note">در حال دریافت دیتای زنده کالاها و فلزات کلان...</div>`
+          : `<div class="v158-worker-note">پس از آپدیت ورکر به v115، دیتای زنده کالاها و استیبل‌کوین‌ها فعال می‌شود.</div>`);
 
     const topStablesHtml = Array.isArray(stb.top) && stb.top.length
-      ? stb.top.map(s => `<span style="font-size:10.5px;color:#94a3b8;white-space:nowrap;"><strong>${esc(s.symbol)}</strong> ${fmtUsdCompact(s.mcapUsd)}</span>`).join('<span style="opacity:.35;">•</span>')
+      ? stb.top.map(s => `<span style="font-size:10.5px;color:#94a3b8;white-space:nowrap;direction:ltr;unicode-bidi:isolate;"><strong>${esc(s.symbol)}</strong> ${fmtUsdCompact(s.mcapUsd)}</span>`).join('<span style="opacity:.35;">•</span>')
       : '';
 
-    el.innerHTML = `
-      <div class="v156-mk-head">
-        <div>
-          <div class="v156-mk-title">Market Pulse</div>
-          <div class="v156-mk-sub">Multi-asset regime, commodities, stablecoins &amp; derivatives</div>
-        </div>
-        <button type="button" id="v156PulseRefreshBtn" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-sky-300 shrink-0" aria-label="Refresh Market Pulse">
-          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-        </button>
-      </div>
-
-      <!-- 1. Market Regime & Macro Strip -->
-      <div class="v156-mk-card" data-mk-filter="regime fear greed btc eth usdt dominance">
-        <div class="v156-mk-sec-label">
-          <span>Market Regime &amp; Macro Strip</span>
-          <span style="font-size:9.5px;font-weight:600;opacity:.75;">${d.updatedAt ? esc(new Date(d.updatedAt).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})) : '—'}</span>
-        </div>
-        <div class="v156-regime-row">
-          <span class="v156-regime-pill ${toneCls}">${esc(reg.label || '—')}</span>
-          <span style="font-size:10.5px;color:#94a3b8;">${Array.isArray(reg.signals) ? esc(reg.signals.join(' · ')) : ''}</span>
-        </div>
-        <div class="v156-kpi-strip">
-          <div class="v156-kpi-box">
-            <div class="v156-kpi-lbl">Fear &amp; Greed</div>
-            <div class="v156-kpi-val">${fg.value != null ? esc(fg.value) : '—'}</div>
-            <div class="v156-kpi-sub">${esc(fg.classification || '—')}</div>
-          </div>
-          <div class="v156-kpi-box">
-            <div class="v156-kpi-lbl">BTC.D</div>
-            <div class="v156-kpi-val">${dom.btc != null ? Number(dom.btc).toFixed(1) + '%' : '—'}</div>
-            <div class="v156-kpi-sub">Share</div>
-          </div>
-          <div class="v156-kpi-box">
-            <div class="v156-kpi-lbl">ETH.D</div>
-            <div class="v156-kpi-val">${dom.eth != null ? Number(dom.eth).toFixed(1) + '%' : '—'}</div>
-            <div class="v156-kpi-sub">Share</div>
-          </div>
-          <div class="v156-kpi-box">
-            <div class="v156-kpi-lbl">USDT.D</div>
-            <div class="v156-kpi-val">${dom.usdt != null ? Number(dom.usdt).toFixed(1) + '%' : '—'}</div>
-            <div class="v156-kpi-sub">Share</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. Commodities & Macro Metals -->
-      <div class="v156-mk-card">
-        <div class="v156-mk-sec-label">
-          <span>Commodities &amp; Macro Metals</span>
-          <span style="font-size:9.5px;font-weight:600;opacity:.75;">Yahoo 1D</span>
-        </div>
-        <div class="v156-comm-grid">
-          ${commCards || '<div style="font-size:11.5px;color:#94a3b8;">No live commodity data available.</div>'}
-        </div>
-      </div>
-
-      <!-- 3. Capital Flow & Market Breadth -->
-      <div class="v156-mk-card" data-mk-filter="stablecoins usdt usdc liquidity breadth">
-        <div class="v156-mk-sec-label">
-          <span>Capital Flow &amp; Breadth</span>
-          <span style="font-size:9.5px;font-weight:600;opacity:.75;">DefiLlama · Top 100</span>
-        </div>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    const stblSectionBody = stb.totalUsd != null
+      ? `
+        <div class="v158-stbl-metrics">
           <div>
-            <div style="font-size:10px;color:#94a3b8;font-weight:700;">Stablecoin Total Market Cap</div>
-            <div style="font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;">${stb.totalUsd != null ? fmtUsdCompact(stb.totalUsd) : '—'}</div>
+            <div style="font-size:11px;color:#94a3b8;margin-bottom:2px;">کل ارزش بازار استیبل‌کوین‌ها</div>
+            <div class="v158-stbl-total">${fmtUsdCompact(stb.totalUsd)}</div>
           </div>
-          <div style="display:flex;gap:6px;">
+          <div style="display:flex;gap:6px;direction:ltr;">
             <span class="v156-chg-badge ${chgClass(stb.change24hPct)}">24h ${fmtPct(stb.change24hPct, true)}</span>
             <span class="v156-chg-badge ${chgClass(stb.change7dPct)}">7d ${fmtPct(stb.change7dPct, true)}</span>
           </div>
         </div>
-        ${topStablesHtml ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:7px;">${topStablesHtml}</div>` : ''}
-        <div style="margin-top:11px;">
-          <div style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;">
-            <span style="color:#10b981;">Advancers: ${br.advancers != null ? br.advancers : '—'}</span>
-            <span style="color:#94a3b8;">${br.greenPct != null ? br.greenPct.toFixed(1) + '% Green' : '—'}</span>
-            <span style="color:#f43f5e;">Decliners: ${br.decliners != null ? br.decliners : '—'}</span>
+        ${topStablesHtml ? `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:${hasBreadth ? '10px' : '0'};direction:ltr;justify-content:flex-start;">${topStablesHtml}</div>` : ''}
+      `
+      : (!hasWorkerPulse && !_pulseLoading
+          ? `<div class="v158-worker-note">پس از آپدیت ورکر به v115، دیتای زنده کالاها و استیبل‌کوین‌ها فعال می‌شود.</div>`
+          : `<div class="v158-worker-note">در حال دریافت جریان استیبل‌کوین‌ها...</div>`);
+
+    const breadthBlock = hasBreadth
+      ? `
+        <div style="margin-top:8px;">
+          <div class="v158-breadth-row">
+            <span style="color:#10b981;">صعودی: ${esc(br.green)}</span>
+            <span style="color:#94a3b8;font-size:10px;direction:ltr;">${Number(br.greenPct).toFixed(0)}% / ${(100 - Number(br.greenPct)).toFixed(0)}%</span>
+            <span style="color:#f43f5e;">نزولی: ${esc(br.red)}</span>
           </div>
           <div class="v156-breadth-track"><div class="v156-breadth-fill" style="width:${greenW}%;"></div></div>
         </div>
+      `
+      : '';
+
+    expHost.innerHTML = `
+      <div class="v158-exp-card" data-mk-filter="commodities metals gold silver copper oil wti brent gas dxy sp500 طلا نقره مس نفت گاز">
+        <div class="v158-exp-head">
+          <div class="v158-exp-title">کالاها و فلزات کلان</div>
+          <div class="v158-exp-sub">YAHOO 1D</div>
+        </div>
+        ${commBody}
       </div>
 
-      <!-- 4. Derivatives Heat Summary -->
-      <div class="v156-mk-card" data-mk-filter="derivatives funding open interest hyperliquid aster">
-        <div class="v156-mk-sec-label">
-          <span>Derivatives Heat Summary</span>
-          <span style="font-size:9.5px;font-weight:600;opacity:.75;">Perp DEX Live</span>
+      <div class="v158-exp-card" data-mk-filter="stablecoins usdt usdc dai liquidity breadth استیبل کوین نقدینگی پهنای بازار">
+        <div class="v158-exp-head">
+          <div class="v158-exp-title">جریان استیبل‌کوین‌ها و پهنای بازار</div>
+          <div class="v158-exp-sub">DEFILLAMA</div>
         </div>
-        <div class="v156-kpi-strip" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:2px;">
-          <div class="v156-kpi-box">
-            <div class="v156-kpi-lbl">Avg Funding (Ann.)</div>
-            <div class="v156-kpi-val" style="color:${Number(dh.avgFundingAnnPct) > 0 ? '#10b981' : (Number(dh.avgFundingAnnPct) < 0 ? '#f43f5e' : 'inherit')};">${fmtPct(dh.avgFundingAnnPct, true)}</div>
-          </div>
-          <div class="v156-kpi-box">
-            <div class="v156-kpi-lbl">HL Open Interest</div>
-            <div class="v156-kpi-val">${fmtUsdCompact(dh.totalTrackedOiUsd)}</div>
-          </div>
-          <div class="v156-kpi-box">
-            <div class="v156-kpi-lbl">HL / Aster 24h Vol</div>
-            <div class="v156-kpi-val" style="font-size:11.5px;">${fmtUsdCompact(dh.hlVol24hUsd)} / ${fmtUsdCompact(dh.asterVol24hUsd)}</div>
-          </div>
-        </div>
+        ${stblSectionBody}
+        ${breadthBlock}
       </div>
     `;
+  }
 
-    const rb = document.getElementById('v156PulseRefreshBtn');
-    if (rb) rb.addEventListener('click', () => loadPulseData(true));
+  // --- v159: Restored Original Perp DEXs (Hyperliquid · Aster) + Live Client Fallbacks + Expansion ---
+  window.__v159PerpVenue = window.__v159PerpVenue || 'hyperliquid';
+  let _pdxOrigCache = null;
+  let _pdxOrigLoading = false;
+  let _pdxOrigError = '';
+  let _pdxLlamaFallback = null;
+  let _pdxLlamaTried = false;
+
+  function _pdxEsc(v) { return esc(v); }
+  function _pdxFmtUsd(n) {
+    const v = Number(n);
+    if (!Number.isFinite(v) || v <= 0) return '—';
+    if (v >= 1e9) return '$' + (v / 1e9).toFixed(2) + 'B';
+    if (v >= 1e6) return '$' + (v / 1e6).toFixed(1) + 'M';
+    if (v >= 1e3) return '$' + (v / 1e3).toFixed(0) + 'K';
+    return '$' + v.toFixed(0);
+  }
+  function _pdxFmtPx(n) {
+    const v = Number(n);
+    if (!Number.isFinite(v) || v <= 0) return '—';
+    if (v >= 1000) return '$' + v.toLocaleString('en-US', { maximumFractionDigits: 1 });
+    if (v >= 1) return '$' + v.toLocaleString('en-US', { maximumFractionDigits: 3 });
+    return '$' + v.toFixed(5);
+  }
+  function _pdxFmtFund(n) {
+    const v = Number(n);
+    if (!Number.isFinite(v)) return '—';
+    const pct = v * 100;
+    return (pct > 0 ? '+' : '') + pct.toFixed(4) + '%';
+  }
+  function _pdxFmtPct(n) {
+    const v = Number(n);
+    if (!Number.isFinite(v)) return '—';
+    return (v > 0 ? '+' : '') + v.toFixed(2) + '%';
+  }
+  function _pdxFundClass(n) {
+    const v = Number(n);
+    if (!Number.isFinite(v) || v === 0) return '';
+    return v > 0 ? 'pdx-pos' : 'pdx-neg';
+  }
+  function _pdxTimeLabel(ts) {
+    try {
+      const d = new Date(ts);
+      if (isNaN(d.getTime())) return 'Live';
+      return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+    } catch (_e) { return 'Live'; }
+  }
+  function _pdxArcPoint(cx, cy, r, frac) {
+    const f = Math.max(0, Math.min(1, Number.isFinite(frac) ? frac : 0.5));
+    const angle = Math.PI * (1 - f);
+    return { x: cx + r * Math.cos(angle), y: cy - r * Math.sin(angle) };
+  }
+  function _pdxBuildFundingGaugeSvg(uid, funding8h, isOk) {
+    const cx = 70, cy = 62, r = 48;
+    const pct = Number.isFinite(Number(funding8h)) ? Number(funding8h) * 100 : 0;
+    const norm = Math.max(0, Math.min(1, (pct + 0.03) / 0.08));
+    const pt = _pdxArcPoint(cx, cy, r, isOk ? norm : 0.5);
+    const gid = `pdxG_${uid}`;
+    return `
+      <svg class="pdx-gauge-svg" viewBox="0 0 140 72" aria-hidden="true">
+        <defs>
+          <linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#0ea584" />
+            <stop offset="48%" stop-color="#60969a" />
+            <stop offset="72%" stop-color="#d97706" />
+            <stop offset="100%" stop-color="#dc2626" />
+          </linearGradient>
+        </defs>
+        <path d="M 22 62 A 48 48 0 0 1 118 62" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="9" stroke-linecap="round" />
+        ${isOk ? `<path d="M 22 62 A 48 48 0 0 1 118 62" fill="none" stroke="url(#${gid})" stroke-width="9" stroke-linecap="round" />` : ''}
+        ${isOk ? `
+          <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="7.5" fill="rgba(255,255,255,0.95)" stroke="#d97706" stroke-width="2.5" />
+          <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="2.6" fill="#0f172a" />
+        ` : ''}
+      </svg>
+    `;
+  }
+  function _pdxBuildMiniShareArc(sharePct, color) {
+    const p = Math.max(0, Math.min(100, Number(sharePct) || 0));
+    const dash = 75.4;
+    const off = dash * (1 - p / 100);
+    return `
+      <svg width="58" height="34" viewBox="0 0 64 36" aria-hidden="true" style="display:block;flex-shrink:0;">
+        <path d="M 8 30 A 24 24 0 0 1 56 30" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="6.5" stroke-linecap="round" />
+        <path d="M 8 30 A 24 24 0 0 1 56 30" fill="none" stroke="${color}" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="${dash}" stroke-dashoffset="${off.toFixed(1)}" />
+      </svg>
+    `;
+  }
+  function _pdxFundBadge(v) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return { txt: 'No Data', cls: 'pdx-pill-flat' };
+    const pct = n * 100;
+    if (pct >= 0.015) return { txt: 'High Long', cls: 'pdx-pill-long' };
+    if (pct > 0.002) return { txt: 'Mild Long', cls: 'pdx-pill-long' };
+    if (pct <= -0.015) return { txt: 'High Short', cls: 'pdx-pill-short' };
+    if (pct < -0.002) return { txt: 'Mild Short', cls: 'pdx-pill-short' };
+    return { txt: 'Balanced', cls: 'pdx-pill-flat' };
+  }
+
+  function renderOriginalPerpDexsHtml() {
+    const data = _pdxOrigCache;
+    const hl = data && data.hyperliquid ? data.hyperliquid : null;
+    const as = data && data.aster ? data.aster : null;
+    const cmp = data && Array.isArray(data.compare) ? data.compare : [];
+    const activeVenue = window.__v159PerpVenue === 'aster' ? 'aster' : 'hyperliquid';
+    const topRows = ((activeVenue === 'aster' ? (as && as.topPairs) : (hl && hl.topPairs)) || []).slice(0, 6);
+    const updatedTxt = data && data.updatedAt ? _pdxTimeLabel(data.updatedAt) : (_pdxOrigLoading ? '...' : 'Live');
+
+    let bodyHtml = '';
+    if (!data && _pdxOrigLoading) {
+      bodyHtml = `
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="mp-gauge-card h-[168px] animate-pulse"></div>
+          <div class="mp-gauge-card h-[168px] animate-pulse"></div>
+        </div>
+        <div class="mp-etf-strip h-[92px] animate-pulse"></div>
+        <div class="mp-slim-pill mp-slim-pill-compact h-[38px] animate-pulse"></div>
+      `;
+    } else if (!data && _pdxOrigError) {
+      bodyHtml = `
+        <div class="mp-etf-strip text-center py-6" style="align-items:center !important;">
+          <div class="text-[12.5px] font-bold">Live Perp DEX data unavailable</div>
+          <div class="text-[10.5px] pdx-muted">${_pdxEsc(_pdxOrigError)}</div>
+          <button type="button" id="v159PdxRetryBtn" class="ios-press mf-glass-pill h-7 px-3.5 rounded-full text-[10.5px] font-bold">Retry</button>
+        </div>
+      `;
+    } else if (data) {
+      const hlOk = Boolean(hl && hl.ok);
+      const asOk = Boolean(as && as.ok);
+      const hlVol = hlOk ? Number(hl.totalVol24h || 0) : 0;
+      const asVol = asOk ? Number(as.totalVol24h || 0) : 0;
+      const totalVol = hlVol + asVol;
+      const hlShare = totalVol > 0 ? (hlVol / totalVol) * 100 : 0;
+      const asShare = totalVol > 0 ? (asVol / totalVol) * 100 : 0;
+      const hlBadge = _pdxFundBadge(hlOk ? hl.avgFunding8h : null);
+      const asBadge = _pdxFundBadge(asOk ? as.avgFunding8h : null);
+
+      const cmpMaxAbs = Math.max(0.00015, ...cmp.map(c => Math.max(
+        Math.abs((c.hyperliquid && c.hyperliquid.funding8h) || 0),
+        Math.abs((c.aster && c.aster.funding8h) || 0)
+      )));
+
+      const cmpBarsHtml = cmp.slice(0, 5).map(item => {
+        const hlF = item.hyperliquid && Number.isFinite(Number(item.hyperliquid.funding8h)) ? Number(item.hyperliquid.funding8h) : null;
+        const asF = item.aster && Number.isFinite(Number(item.aster.funding8h)) ? Number(item.aster.funding8h) : null;
+        const gap = Number.isFinite(Number(item.fundingGap8h)) ? Number(item.fundingGap8h) : null;
+        const barStyle = (val, posColor, negColor) => {
+          if (val === null || val === 0) return 'width:0;left:50%;';
+          const w = Math.min(48, Math.max(4, (Math.abs(val) / cmpMaxAbs) * 48));
+          const left = val >= 0 ? 50 : (50 - w);
+          return `width:${w.toFixed(1)}%;left:${left.toFixed(1)}%;background:${val >= 0 ? posColor : negColor};`;
+        };
+        return `
+          <div class="py-1.5 border-t border-slate-400/15 first:border-t-0">
+            <div class="flex items-center justify-between gap-2 text-[10.5px] mb-1">
+              <span class="font-extrabold">${_pdxEsc(item.symbol)}</span>
+              <span class="text-[9.5px] pdx-muted" style="font-variant-numeric:tabular-nums;">
+                HL <strong class="${_pdxFundClass(hlF)}">${_pdxFmtFund(hlF)}</strong>
+                · Aster <strong class="${_pdxFundClass(asF)}">${_pdxFmtFund(asF)}</strong>
+                ${gap !== null ? ` · Δ <strong class="${_pdxFundClass(gap)}">${_pdxFmtFund(gap)}</strong>` : ''}
+              </span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="pdx-fbar-track"><div class="pdx-fbar-mid"></div><div class="pdx-fbar-fill" style="${barStyle(hlF, '#10b981', '#ef4444')}"></div></div>
+              <div class="pdx-fbar-track"><div class="pdx-fbar-mid"></div><div class="pdx-fbar-fill" style="${barStyle(asF, '#f59e0b', '#ef4444')}"></div></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const maxTopVol = Math.max(1, ...topRows.map(r => Number(r.vol24h || 0)));
+      const topFillColor = activeVenue === 'aster'
+        ? 'linear-gradient(90deg, #f59e0b, #fbbf24)'
+        : 'linear-gradient(90deg, #059669, #10b981)';
+      const topRowsHtml = topRows.map(r => {
+        const w = Math.max(6, Math.min(100, (Number(r.vol24h || 0) / maxTopVol) * 100));
+        return `
+          <div class="pdx-mkt-item">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-[11.5px] font-extrabold truncate">${_pdxEsc(r.base || r.symbol)}</span>
+                <span class="text-[9.5px] pdx-muted">${_pdxFmtPx(r.markPx)}</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 text-[10.5px]" style="font-variant-numeric:tabular-nums;">
+                <span class="font-bold">${_pdxFmtUsd(r.vol24h)}</span>
+                <span class="font-bold ${_pdxFundClass(r.change24h)}">${_pdxFmtPct(r.change24h)}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="pdx-vbar-bg flex-1"><div class="pdx-vbar-fill" style="width:${w.toFixed(1)}%;background:${topFillColor};"></div></div>
+              <span class="text-[9.2px] font-semibold ${_pdxFundClass(r.funding8h)}" style="font-variant-numeric:tabular-nums;min-width:56px;text-align:right;">${_pdxFmtFund(r.funding8h)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      bodyHtml = `
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="mp-gauge-card pdx-gauge-card">
+            <div class="text-[11px] font-bold opacity-80">HL Funding (8h)</div>
+            ${_pdxBuildFundingGaugeSvg('hl', hlOk ? hl.avgFunding8h : null, hlOk)}
+            <div class="text-[17px] font-extrabold tracking-tight" style="font-variant-numeric:tabular-nums;">${hlOk ? _pdxFmtFund(hl.avgFunding8h) : '—'}</div>
+            <span class="pdx-pill ${hlBadge.cls}">${hlBadge.txt}</span>
+            <div class="text-[9.5px] pdx-muted">Hyperliquid</div>
+          </div>
+          <div class="mp-gauge-card pdx-gauge-card">
+            <div class="text-[11px] font-bold opacity-80">Aster Funding (8h)</div>
+            ${_pdxBuildFundingGaugeSvg('as', asOk ? as.avgFunding8h : null, asOk)}
+            <div class="text-[17px] font-extrabold tracking-tight" style="font-variant-numeric:tabular-nums;">${asOk ? _pdxFmtFund(as.avgFunding8h) : '—'}</div>
+            <span class="pdx-pill ${asBadge.cls}">${asBadge.txt}</span>
+            <div class="text-[9.5px] pdx-muted">Aster DEX</div>
+          </div>
+        </div>
+
+        <div class="mp-etf-strip" style="padding:12px 13px;">
+          <div class="pdx-vol-head">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 text-[11px] font-bold whitespace-nowrap">
+                <span>24h Volume Share</span>
+                <span class="w-1.5 h-1.5 rounded-full pdx-dot-hl shrink-0"></span><span class="text-[9.5px] pdx-muted">HL</span>
+                <span class="w-1.5 h-1.5 rounded-full pdx-dot-as shrink-0"></span><span class="text-[9.5px] pdx-muted">Aster</span>
+              </div>
+              <div class="text-[20px] font-extrabold tracking-tight leading-tight mt-0.5" style="font-variant-numeric:tabular-nums;">${totalVol > 0 ? _pdxFmtUsd(totalVol) : '—'}</div>
+            </div>
+            <div class="pdx-vol-sub pdx-muted">Combined 24h<br>Perp Volume</div>
+          </div>
+          <div class="pdx-share-track">
+            <div class="pdx-share-hl" style="width:${hlShare.toFixed(1)}%;"></div>
+            <div class="pdx-share-as" style="width:${asShare.toFixed(1)}%;"></div>
+          </div>
+          <div class="flex items-center justify-between text-[10px] font-bold" style="font-variant-numeric:tabular-nums;">
+            <span style="color:#10b981;">HL ${_pdxFmtUsd(hlVol)} (${hlShare.toFixed(1)}%)</span>
+            <span style="color:#d97706;">Aster ${_pdxFmtUsd(asVol)} (${asShare.toFixed(1)}%)</span>
+          </div>
+        </div>
+
+        <div class="mp-slim-pill mp-slim-pill-compact" style="padding:8px 12px;">
+          <div class="flex items-center gap-2.5 text-[10.5px] font-bold min-w-0 truncate" style="font-variant-numeric:tabular-nums;">
+            <span><span class="inline-block w-1.5 h-1.5 rounded-full pdx-dot-hl mr-1"></span>HL ${hlOk ? Number(hl.marketCount || 0) : '—'}</span>
+            <span><span class="inline-block w-1.5 h-1.5 rounded-full pdx-dot-as mr-1"></span>Aster ${asOk ? Number(as.marketCount || 0) : '—'}</span>
+          </div>
+          <span class="text-[10px] pdx-muted font-bold shrink-0">Active Markets</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="mp-mini-gauge-card" style="padding:11px 11px 10px;">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="text-[11px] font-extrabold">Hyperliquid</span>
+              ${_pdxBuildMiniShareArc(hlShare, '#10b981')}
+            </div>
+            <div class="text-[15.5px] font-extrabold tracking-tight" style="font-variant-numeric:tabular-nums;">${hlOk ? _pdxFmtUsd(hl.totalOiUsd) : '—'}</div>
+            <div class="text-[9.5px] pdx-muted font-semibold mt-0.5">Total Open Interest</div>
+          </div>
+          <div class="mp-mini-gauge-card" style="padding:11px 11px 10px;">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="text-[11px] font-extrabold">Aster</span>
+              ${_pdxBuildMiniShareArc(asShare, '#f59e0b')}
+            </div>
+            <div class="text-[15.5px] font-extrabold tracking-tight" style="font-variant-numeric:tabular-nums;">${asOk ? _pdxFmtUsd(as.totalOiUsd) : '—'}</div>
+            <div class="text-[9.5px] pdx-muted font-semibold mt-0.5">${as && as.oiCoveredCount ? 'Top ' + Number(as.oiCoveredCount) + ' Pairs OI' : 'Tracked OI'}</div>
+          </div>
+        </div>
+
+        ${cmp.length ? `
+          <div class="mp-etf-strip" style="padding:11px 12px;">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[11.5px] font-extrabold">8h Funding Spread</span>
+              <span class="text-[9.5px] pdx-muted font-semibold">Left: HL · Right: Aster</span>
+            </div>
+            ${cmpBarsHtml}
+          </div>
+        ` : ''}
+
+        <div class="mp-etf-strip" style="padding:11px 12px;">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-[11.5px] font-extrabold">Top Markets (24h)</span>
+            <div class="pdx-mini-seg" role="group" aria-label="Perp venue">
+              <button type="button" data-pdx-venue="hyperliquid" class="pdx-mini-btn ${activeVenue === 'hyperliquid' ? 'is-active' : ''}">HL</button>
+              <button type="button" data-pdx-venue="aster" class="pdx-mini-btn ${activeVenue === 'aster' ? 'is-active' : ''}">Aster</button>
+            </div>
+          </div>
+          ${topRows.length ? topRowsHtml : '<div class="text-[11px] pdx-muted py-3 text-center">No market data</div>'}
+        </div>
+      `;
+    }
+
+    return `
+      <div class="pdx-wrap space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="text-[13.5px] font-extrabold tracking-tight truncate">Perp DEXs</span>
+            <span class="text-[9.5px] pdx-muted font-semibold truncate">Hyperliquid · Aster</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="text-[9.5px] pdx-muted">${_pdxEsc(updatedTxt)}</span>
+            <button type="button" id="v159RefreshPerpDexBtn" ${_pdxOrigLoading ? 'disabled' : ''} title="Refresh Perp DEXs" class="ios-press mf-glass-pill w-7 h-7 rounded-full inline-flex items-center justify-center">
+              <svg class="w-3.5 h-3.5 ${_pdxOrigLoading ? 'animate-spin' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        ${bodyHtml}
+      </div>
+    `;
+  }
+
+  function ensurePerpHosts(el) {
+    let origHost = document.getElementById('v159OriginalPerpHost');
+    let expHost = document.getElementById('v159PerpExpansionHost');
+    if (!origHost || !expHost || origHost.parentElement !== el || expHost.parentElement !== el) {
+      el.innerHTML = '';
+      origHost = document.createElement('div');
+      origHost.id = 'v159OriginalPerpHost';
+      expHost = document.createElement('div');
+      expHost.id = 'v159PerpExpansionHost';
+      el.appendChild(origHost);
+      el.appendChild(expHost);
+    }
+    return { origHost, expHost };
   }
 
   function renderPerpPanel() {
     const el = document.getElementById('v156MkPerpPanel');
     if (!el) return;
-    if (_perpLoading && !_perpData) {
-      el.innerHTML = `<div class="v156-mk-card" style="text-align:center;padding:24px;color:#94a3b8;font-size:12px;">Loading live Perp. DEX data...</div>`;
-      return;
-    }
+    const { origHost, expHost } = ensurePerpHosts(el);
+
+    // 1. Render exact original Perp DEXs (Hyperliquid · Aster) dashboard on top
+    origHost.innerHTML = renderOriginalPerpDexsHtml();
+    const rbOrig = document.getElementById('v159RefreshPerpDexBtn');
+    if (rbOrig) rbOrig.addEventListener('click', () => loadPerpData(true));
+    const retryOrig = document.getElementById('v159PdxRetryBtn');
+    if (retryOrig) retryOrig.addEventListener('click', () => loadPerpData(true));
+    origHost.querySelectorAll('[data-pdx-venue]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.__v159PerpVenue = btn.getAttribute('data-pdx-venue') === 'aster' ? 'aster' : 'hyperliquid';
+        renderPerpPanel();
+      });
+    });
+
+    // 2. Render expansion cards cleanly BELOW (Comparison: HL/Aster/Lighter/edgeX/Variational + 0x Wallet Tracer)
     const d = _perpData || {};
-    const spreads = Array.isArray(d.spreads) ? d.spreads : [];
-    const venues = Array.isArray(d.venues) ? d.venues : [];
+    const workerVenues = Array.isArray(d.venues) ? d.venues : [];
+    const venues = workerVenues.length ? workerVenues : (Array.isArray(_pdxLlamaFallback) ? _pdxLlamaFallback : []);
     const wallets = Array.isArray(d.trackedWallets) ? d.trackedWallets : [];
 
-    const spreadHtml = spreads.map(s => `
-      <div class="v156-spread-box" data-mk-filter="${esc(s.coin)} funding spread hyperliquid aster">
-        <div style="font-size:11.5px;font-weight:800;">${esc(s.coin)}</div>
-        <div style="font-size:10px;color:#94a3b8;margin-top:2px;">HL ${fmtPct(s.hlAnnPct, true)}</div>
-        <div style="font-size:10px;color:#94a3b8;">Ast ${fmtPct(s.asterAnnPct, true)}</div>
-        <div class="v156-chg-badge ${chgClass(s.spreadAnnPct)}" style="margin-top:4px;">Δ ${fmtPct(s.spreadAnnPct, true)}</div>
-      </div>
-    `).join('');
-
-    const venuesHtml = venues.length ? venues.map(v => `
+    const venueRows = venues.map(v => `
       <div class="v156-row" data-mk-filter="${esc(v.name)} ${esc(v.key)} perp dex volume">
-        <div style="min-width:0;">
-          <div style="font-weight:800;">${esc(v.name)}</div>
-          <div style="font-size:10px;color:#94a3b8;">7d ${fmtUsdCompact(v.vol7dUsd)} · 30d ${fmtUsdCompact(v.vol30dUsd)}</div>
+        <div>
+          <div style="font-size:12px;font-weight:800;">${esc(v.name)}</div>
+          <div style="font-size:10px;color:#94a3b8;">7d ${fmtUsdCompact(v.total7d)} • 30d ${fmtUsdCompact(v.total30d)}</div>
         </div>
-        <div style="text-align:right;shrink:0;">
-          <div style="font-weight:800;font-variant-numeric:tabular-nums;">${fmtUsdCompact(v.vol24hUsd)}</div>
+        <div style="text-align:right;">
+          <div style="font-size:12px;font-weight:800;">${fmtUsdCompact(v.total24h)}</div>
           <span class="v156-chg-badge ${chgClass(v.change1dPct)}">${fmtPct(v.change1dPct, true)}</span>
         </div>
       </div>
-    `).join('') : '<div style="font-size:11.5px;color:#94a3b8;">No live venue overview returned.</div>';
-
-    const walletsHtml = wallets.length ? wallets.map(w => {
-      const posRows = (Array.isArray(w.positions) && w.positions.length)
-        ? w.positions.slice(0, 6).map(p => `
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 0;border-top:1px solid rgba(148,163,184,0.1);font-size:10.5px;">
-              <div style="display:flex;align-items:center;gap:5px;min-width:0;">
-                <span class="v156-side-pill ${p.side === 'Long' ? 'is-long' : 'is-short'}">${esc(p.side)}</span>
-                <strong>${esc(p.coin)}</strong>
-                <span style="color:#94a3b8;">${p.leverage != null ? esc(p.leverage) + 'x' : ''}</span>
-              </div>
-              <div style="text-align:right;font-variant-numeric:tabular-nums;">
-                <span>${p.positionValueUsd != null ? fmtUsdCompact(p.positionValueUsd) : '—'}</span>
-                <span style="margin-left:6px;font-weight:800;color:${Number(p.unrealizedPnlUsd) >= 0 ? '#10b981' : '#f43f5e'};">${p.unrealizedPnlUsd != null ? fmtUsdCompact(p.unrealizedPnlUsd) : '—'}</span>
-              </div>
-            </div>
-          `).join('')
-        : '<div style="font-size:10.5px;color:#94a3b8;padding-top:4px;">No open perpetual positions.</div>';
-
-      return `
-        <div class="v156-row" style="flex-direction:column;align-items:stretch;" data-mk-filter="${esc(w.label)} ${esc(w.address)} whale hyperliquid">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
-            <div style="min-width:0;">
-              <div style="font-weight:800;font-size:11.5px;">${esc(w.label)}</div>
-              <div style="font-size:9.5px;color:#94a3b8;font-family:ui-monospace,monospace;">${esc(w.address.slice(0,8))}…${esc(w.address.slice(-6))}</div>
-            </div>
-            <div style="text-align:right;">
-              <div style="font-size:9.5px;color:#94a3b8;">Equity</div>
-              <div style="font-weight:800;font-size:12px;">${fmtUsdCompact(w.accountValueUsd)}</div>
-            </div>
-          </div>
-          ${posRows}
-        </div>
-      `;
-    }).join('') : '<div style="font-size:11.5px;color:#94a3b8;">No tracked public wallets available right now.</div>';
+    `).join('');
 
     let traceHtml = '';
     if (_traceLoading) {
-      traceHtml = '<div style="font-size:11px;color:#94a3b8;margin-top:8px;">Tracing Hyperliquid address...</div>';
+      traceHtml = `<div style="font-size:11.5px;color:#94a3b8;padding:8px 0;">Querying Hyperliquid clearinghouse state...</div>`;
     } else if (_traceError) {
-      traceHtml = `<div style="font-size:11px;color:#fb7185;margin-top:8px;">${esc(_traceError)}</div>`;
-    } else if (_traceResult && _traceResult.ok) {
-      const tp = Array.isArray(_traceResult.positions) ? _traceResult.positions : [];
-      const tf = Array.isArray(_traceResult.recentFills) ? _traceResult.recentFills.slice(0, 8) : [];
+      traceHtml = `<div style="font-size:11.5px;color:#fb7185;padding:8px 0;">${esc(_traceError)}</div>`;
+    } else if (_traceResult) {
+      const trPos = Array.isArray(_traceResult.positions) ? _traceResult.positions : [];
+      const trFills = Array.isArray(_traceResult.recentFills) ? _traceResult.recentFills : [];
       traceHtml = `
-        <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(148,163,184,0.16);">
-          <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:6px;">
-            <span style="font-family:ui-monospace,monospace;color:#94a3b8;">${esc(_traceResult.address.slice(0,8))}…${esc(_traceResult.address.slice(-6))}</span>
-            <span>Equity: <strong>${fmtUsdCompact(_traceResult.accountValueUsd)}</strong></span>
+        <div style="margin-top:8px;padding:10px;border-radius:14px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.28);">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:6px;">
+            <span style="font-weight:800;">${shortAddr(_traceResult.address)}</span>
+            <span style="font-weight:800;">Equity: ${fmtUsdCompact(_traceResult.accountValueUsd)}</span>
           </div>
-          <div style="font-size:10px;font-weight:800;color:#94a3b8;margin-bottom:4px;">OPEN POSITIONS (${tp.length})</div>
-          ${tp.length ? tp.map(p => `
-            <div style="display:flex;justify-content:space-between;font-size:10.5px;padding:4px 0;border-top:1px solid rgba(148,163,184,0.08);">
-              <span><span class="v156-side-pill ${p.side === 'Long' ? 'is-long' : 'is-short'}">${esc(p.side)}</span> <strong>${esc(p.coin)}</strong> ${p.leverage ? p.leverage + 'x' : ''} @ ${fmtPrice(p.entryPx)}</span>
-              <span style="font-weight:800;color:${Number(p.unrealizedPnlUsd) >= 0 ? '#10b981' : '#f43f5e'};">${fmtUsdCompact(p.unrealizedPnlUsd)}</span>
+          ${trPos.length ? trPos.map(p => `
+            <div class="v156-row" style="padding:6px 8px;">
+              <div>
+                <span class="v156-side-pill ${p.side === 'Long' ? 'is-long' : 'is-short'}">${esc(p.side)}</span>
+                <strong style="margin-left:4px;">${esc(p.coin)}</strong>
+                <span style="font-size:10px;color:#94a3b8;"> ${p.leverage ? p.leverage + 'x' : ''} • Entry ${fmtPrice(p.entryPx)}</span>
+              </div>
+              <div style="text-align:right;font-size:10.5px;">
+                <div style="font-weight:800;color:${Number(p.unrealizedPnl) >= 0 ? '#10b981' : '#f43f5e'};">${fmtUsdCompact(p.unrealizedPnl)}</div>
+                <div style="font-size:9.5px;color:#94a3b8;">Liq ${p.liquidationPx != null ? fmtPrice(p.liquidationPx) : '—'}</div>
+              </div>
             </div>
-          `).join('') : '<div style="font-size:10.5px;color:#94a3b8;">No open positions.</div>'}
-          ${tf.length ? `
-            <div style="font-size:10px;font-weight:800;color:#94a3b8;margin:8px 0 4px;">RECENT FILLS (${tf.length})</div>
-            ${tf.map(f => `
-              <div style="display:flex;justify-content:space-between;font-size:10px;padding:3px 0;color:#cbd5e1;">
-                <span><strong>${esc(f.coin)}</strong> ${esc(f.dir || f.side)} ${f.sz != null ? f.sz : ''}</span>
-                <span>@ ${fmtPrice(f.px)}</span>
+          `).join('') : `<div style="font-size:11px;color:#94a3b8;">No open perpetual positions.</div>`}
+          ${trFills.length ? `
+            <div style="font-size:10px;font-weight:800;color:#94a3b8;margin-top:8px;margin-bottom:4px;">RECENT FILLS (${trFills.length})</div>
+            ${trFills.slice(0, 6).map(f => `
+              <div style="display:flex;justify-content:space-between;font-size:10px;color:#94a3b8;padding:2px 0;">
+                <span>${esc(f.coin)} • ${esc(f.side)} ${esc(f.size)}</span>
+                <span>@ ${fmtPrice(f.price)}</span>
               </div>
             `).join('')}
           ` : ''}
@@ -47035,62 +47658,60 @@ ${JSON.stringify(compactPayload)}`;
       `;
     }
 
-    el.innerHTML = `
-      <div class="v156-mk-head">
-        <div>
-          <div class="v156-mk-title">Perp. DEX</div>
-          <div class="v156-mk-sub">Cross-venue volumes, funding spreads &amp; Hyperliquid wallets</div>
+    const whaleCards = wallets.map(w => `
+      <div class="v156-row" style="flex-direction:column;align-items:stretch;" data-mk-filter="${esc(w.label)} ${esc(w.address)} whale hyperliquid">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <span style="font-size:11.5px;font-weight:800;">${esc(w.label)}</span>
+            <span style="font-size:10px;color:#94a3b8;margin-left:5px;">${shortAddr(w.address)}</span>
+          </div>
+          <span style="font-size:11.5px;font-weight:800;">${w.accountValueUsd != null ? fmtUsdCompact(w.accountValueUsd) : '—'}</span>
         </div>
-        <button type="button" id="v156PerpRefreshBtn" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-sky-300 shrink-0" aria-label="Refresh Perp DEX">
-          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-        </button>
+        ${Array.isArray(w.positions) && w.positions.length ? `
+          <div style="margin-top:5px;display:flex;flex-direction:column;gap:4px;">
+            ${w.positions.slice(0, 4).map(p => `
+              <div style="display:flex;justify-content:space-between;font-size:10.5px;">
+                <span><span class="v156-side-pill ${p.side === 'Long' ? 'is-long' : 'is-short'}">${esc(p.side)}</span> <strong>${esc(p.coin)}</strong> ${p.leverage ? p.leverage + 'x' : ''} @ ${fmtPrice(p.entryPx)}</span>
+                <span style="font-weight:700;color:${Number(p.unrealizedPnl) >= 0 ? '#10b981' : '#f43f5e'};">${fmtUsdCompact(p.unrealizedPnl)}</span>
+              </div>
+            `).join('')}
+          </div>
+        ` : `<div style="font-size:10px;color:#94a3b8;margin-top:3px;">${w.ok ? 'No open positions.' : 'Unavailable right now.'}</div>`}
       </div>
+    `).join('');
 
-      <!-- 1. Funding Spread Strip (HL - Aster) -->
+    expHost.innerHTML = `
       <div class="v156-mk-card">
         <div class="v156-mk-sec-label">
-          <span>Funding Spread Strip (HL − Aster)</span>
-          <span style="font-size:9.5px;font-weight:600;opacity:.75;">Annualized</span>
+          <span>PERP DEX COMPARISON (24H / 7D / 30D)</span>
+          <span>DEFILLAMA</span>
         </div>
-        <div class="v156-spread-grid">
-          ${spreadHtml || '<div style="font-size:11px;color:#94a3b8;">Unavailable</div>'}
-        </div>
+        ${venueRows || `<div style="font-size:11.5px;color:#94a3b8;">Loading venue volumes...</div>`}
       </div>
 
-      <!-- 2. Cross-Venue Comparison -->
       <div class="v156-mk-card">
         <div class="v156-mk-sec-label">
-          <span>Cross-Venue 24h Volume</span>
-          <span style="font-size:9.5px;font-weight:600;opacity:.75;">DefiLlama Live</span>
-        </div>
-        ${venuesHtml}
-      </div>
-
-      <!-- 3. 0x Wallet Tracer -->
-      <div class="v156-mk-card">
-        <div class="v156-mk-sec-label">
-          <span>Hyperliquid 0x Wallet Tracer</span>
-          <span style="font-size:9.5px;font-weight:600;opacity:.75;">On-Chain</span>
+          <span>HYPERLIQUID WALLET TRACER</span>
+          <span>0x...</span>
         </div>
         <div class="v156-tracer-row">
-          <input id="v156HlTracerInput" class="v156-tracer-input" type="text" placeholder="0x... Hyperliquid address" value="${esc(_traceResult && _traceResult.address ? _traceResult.address : '')}" autocomplete="off" spellcheck="false" />
+          <input id="v156HlTracerInput" class="v156-tracer-input" type="text" placeholder="Paste Hyperliquid 0x... address" value="${esc(_traceResult ? _traceResult.address : '')}" autocomplete="off" spellcheck="false" />
           <button type="button" id="v156HlTracerBtn" class="v156-tracer-btn ios-press">Trace</button>
         </div>
         ${traceHtml}
       </div>
 
-      <!-- 4. Tracked Public Hyperliquid Wallets -->
-      <div class="v156-mk-card">
-        <div class="v156-mk-sec-label">
-          <span>Hyperliquid Live Tracker</span>
-          <span style="font-size:9.5px;font-weight:600;opacity:.75;">Tracked Public Wallets</span>
+      ${whaleCards ? `
+        <div class="v156-mk-card">
+          <div class="v156-mk-sec-label">
+            <span>TRACKED PUBLIC WALLETS</span>
+            <span>HYPERLIQUID</span>
+          </div>
+          ${whaleCards}
         </div>
-        ${walletsHtml}
-      </div>
+      ` : ''}
     `;
 
-    const rb = document.getElementById('v156PerpRefreshBtn');
-    if (rb) rb.addEventListener('click', () => loadPerpData(true));
     const tb = document.getElementById('v156HlTracerBtn');
     const ti = document.getElementById('v156HlTracerInput');
     if (tb && ti) {
@@ -47100,17 +47721,138 @@ ${JSON.stringify(compactPayload)}`;
     }
   }
 
+  async function fetchDirectHyperliquidAndAster() {
+    const [hlRes, asPremRes, asTickRes] = await Promise.allSettled([
+      fetch('https://api.hyperliquid.xyz/info', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'metaAndAssetCtxs' })
+      }).then(r => r.ok ? r.json() : null),
+      fetch('https://fapi.asterdex.com/fapi/v1/premiumIndex').then(r => r.ok ? r.json() : null),
+      fetch('https://fapi.asterdex.com/fapi/v1/ticker/24hr').then(r => r.ok ? r.json() : null)
+    ]);
+
+    let hl = { ok: false };
+    if (hlRes.status === 'fulfilled' && Array.isArray(hlRes.value) && hlRes.value.length >= 2) {
+      const universe = (hlRes.value[0] && Array.isArray(hlRes.value[0].universe)) ? hlRes.value[0].universe : [];
+      const ctxs = Array.isArray(hlRes.value[1]) ? hlRes.value[1] : [];
+      let totalVol24h = 0, totalOiUsd = 0, fundSum = 0, fundCnt = 0;
+      const pairs = [];
+      for (let i = 0; i < Math.min(universe.length, ctxs.length); i++) {
+        const u = universe[i] || {};
+        const c = ctxs[i] || {};
+        const markPx = Number(c.markPx || c.midPx || 0);
+        const prevDayPx = Number(c.prevDayPx || 0);
+        const vol24h = Number(c.dayNtlVlm || 0);
+        const oi = Number(c.openInterest || 0);
+        const oiUsd = Number.isFinite(oi * markPx) ? oi * markPx : 0;
+        const f8h = Number(c.funding) * 8; // HL funding is 1h -> multiply by 8 for 8h comparison
+        if (Number.isFinite(vol24h)) totalVol24h += vol24h;
+        if (Number.isFinite(oiUsd)) totalOiUsd += oiUsd;
+        if (Number.isFinite(f8h) && vol24h > 100000) { fundSum += f8h; fundCnt++; }
+        const chg = (prevDayPx > 0 && markPx > 0) ? ((markPx - prevDayPx) / prevDayPx) * 100 : null;
+        pairs.push({ symbol: String(u.name || ''), base: String(u.name || ''), markPx, vol24h, oiUsd, funding8h: Number.isFinite(f8h) ? f8h : null, change24h: chg });
+      }
+      pairs.sort((a, b) => b.vol24h - a.vol24h);
+      hl = { ok: pairs.length > 0, marketCount: universe.length, totalVol24h, totalOiUsd, avgFunding8h: fundCnt > 0 ? fundSum / fundCnt : null, topPairs: pairs.slice(0, 12) };
+    }
+
+    let as = { ok: false };
+    const premArr = (asPremRes.status === 'fulfilled' && Array.isArray(asPremRes.value)) ? asPremRes.value : [];
+    const tickArr = (asTickRes.status === 'fulfilled' && Array.isArray(asTickRes.value)) ? asTickRes.value : [];
+    if (premArr.length || tickArr.length) {
+      const premMap = new Map();
+      let fSum = 0, fCnt = 0;
+      for (const p of premArr) {
+        const sym = String(p.symbol || '');
+        const f8 = Number(p.lastFundingRate);
+        const mp = Number(p.markPrice);
+        premMap.set(sym, { markPx: mp, funding8h: Number.isFinite(f8) ? f8 : null });
+      }
+      let totalVol24h = 0;
+      const pairs = [];
+      for (const t of tickArr) {
+        const sym = String(t.symbol || '');
+        if (!sym.endsWith('USDT')) continue;
+        const vol = Number(t.quoteVolume || 0);
+        const chg = Number(t.priceChangePercent);
+        const lastPx = Number(t.lastPrice || 0);
+        const pm = premMap.get(sym) || {};
+        const f8 = pm.funding8h != null ? pm.funding8h : null;
+        if (Number.isFinite(vol)) totalVol24h += vol;
+        if (f8 != null && Number.isFinite(f8) && vol > 100000) { fSum += f8; fCnt++; }
+        pairs.push({ symbol: sym, base: sym.replace(/USDT$/, ''), markPx: pm.markPx || lastPx, vol24h: vol, funding8h: f8, change24h: Number.isFinite(chg) ? chg : null });
+      }
+      pairs.sort((a, b) => b.vol24h - a.vol24h);
+      as = { ok: pairs.length > 0, marketCount: Math.max(premArr.length, tickArr.length), totalVol24h, totalOiUsd: 0, oiCoveredCount: 0, avgFunding8h: fCnt > 0 ? fSum / fCnt : null, topPairs: pairs.slice(0, 12) };
+    }
+
+    const majorSyms = ['BTC', 'ETH', 'SOL', 'XRP', 'DOGE'];
+    const compare = [];
+    for (const sym of majorSyms) {
+      const hItem = (hl.topPairs || []).find(p => p.base === sym) || null;
+      const aItem = (as.topPairs || []).find(p => p.base === sym) || null;
+      if (hItem || aItem) {
+        const hf = hItem && hItem.funding8h != null ? hItem.funding8h : null;
+        const af = aItem && aItem.funding8h != null ? aItem.funding8h : null;
+        compare.push({
+          symbol: sym,
+          hyperliquid: hItem,
+          aster: aItem,
+          fundingGap8h: (hf != null && af != null) ? (hf - af) : null
+        });
+      }
+    }
+
+    if (!hl.ok && !as.ok) return null;
+    return { ok: true, updatedAt: new Date().toISOString(), hyperliquid: hl, aster: as, compare };
+  }
+
+  async function loadLlamaPerpsFallback() {
+    if (_pdxLlamaTried) return;
+    _pdxLlamaTried = true;
+    try {
+      const resp = await fetch('https://api.llama.fi/overview/derivatives?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true');
+      if (!resp.ok) return;
+      const json = await resp.json();
+      const protocols = Array.isArray(json && json.protocols) ? json.protocols : [];
+      const wanted = ['hyperliquid', 'aster', 'lighter', 'edgex', 'variational'];
+      const found = [];
+      for (const p of protocols) {
+        const nm = String(p.name || p.displayName || '').toLowerCase();
+        const hit = wanted.find(w => nm.includes(w));
+        if (!hit) continue;
+        found.push({
+          key: hit,
+          name: p.displayName || p.name || hit,
+          total24h: Number(p.total24h) || 0,
+          total7d: Number(p.total7d) || 0,
+          total30d: Number(p.total30d) || 0,
+          change1dPct: Number.isFinite(Number(p.change_1d)) ? Number(p.change_1d) : null
+        });
+      }
+      found.sort((a, b) => b.total24h - a.total24h);
+      if (found.length) {
+        _pdxLlamaFallback = found.slice(0, 6);
+        renderPerpPanel();
+      }
+    } catch (_e) { /* silent fallback */ }
+  }
+
   async function loadPulseData(force) {
     if (_pulseLoading) return;
     _pulseLoading = true;
     renderPulsePanel();
     try {
       const base = getApiBase();
-      const url = `${base}/api/markets/pulse${force ? '?refresh=1' : ''}`;
-      const resp = await fetch(url);
+      const qs = force ? '?refresh=1' : '';
+      let resp = await fetch(`${base}/api/markets/pulse${qs}`);
+      if (!resp.ok && resp.status === 404) {
+        resp = await fetch(`${base}/api/market-pulse${qs}`);
+      }
       if (resp.ok) _pulseData = await resp.json();
     } catch (_e) {
-      // Keep last good or show dashes
+      // Keep last good or show Persian notice
     } finally {
       _pulseLoading = false;
       renderPulsePanel();
@@ -47118,21 +47860,50 @@ ${JSON.stringify(compactPayload)}`;
   }
 
   async function loadPerpData(force) {
-    if (_perpLoading) return;
+    if (_pdxOrigLoading && !force) return;
+    _pdxOrigLoading = true;
     _perpLoading = true;
+    _pdxOrigError = '';
     renderPerpPanel();
+
+    // Try Worker /api/perp-dex first + direct HL/Aster parallel fallback if needed
+    let workerOk = false;
     try {
       const base = getApiBase();
-      const url = `${base}/api/perp-dex${force ? '?refresh=1' : ''}`;
-      const resp = await fetch(url);
-      if (resp.ok) _perpData = await resp.json();
-    } catch (_e) {
-      // Keep last good or show dashes
-    } finally {
-      _perpLoading = false;
-      renderPerpPanel();
+      const resp = await fetch(`${base}/api/perp-dex${force ? '?refresh=1' : ''}`);
+      if (resp.ok) {
+        const j = await resp.json();
+        _perpData = j;
+        if (j && (j.hyperliquid || j.aster) && (j.hyperliquid?.ok || j.aster?.ok)) {
+          _pdxOrigCache = j;
+          workerOk = true;
+        }
+      }
+    } catch (_e) { /* fall through to direct fetch */ }
+
+    if (!workerOk) {
+      try {
+        const direct = await fetchDirectHyperliquidAndAster();
+        if (direct) {
+          _pdxOrigCache = direct;
+        } else if (!_pdxOrigCache) {
+          _pdxOrigError = 'Unable to reach Hyperliquid or Aster APIs right now.';
+        }
+      } catch (_e2) {
+        if (!_pdxOrigCache) _pdxOrigError = 'Network error loading live Perp DEX feeds.';
+      }
+    }
+
+    _pdxOrigLoading = false;
+    _perpLoading = false;
+    renderPerpPanel();
+
+    if (!_perpData || !Array.isArray(_perpData.venues) || !_perpData.venues.length) {
+      loadLlamaPerpsFallback();
     }
   }
+  window.loadPerpData = loadPerpData;
+  window.renderPerpPanel = renderPerpPanel;
 
   async function traceHlWallet(rawAddr) {
     const addr = String(rawAddr || '').trim();
@@ -47146,14 +47917,64 @@ ${JSON.stringify(compactPayload)}`;
     _traceLoading = true;
     renderPerpPanel();
     try {
-      const base = getApiBase();
-      const resp = await fetch(`${base}/api/perp-dex/wallet?address=${encodeURIComponent(addr)}`);
-      const json = await resp.json();
-      if (!resp.ok || !json.ok) {
-        _traceError = json && json.error ? json.error : 'Unable to fetch Hyperliquid wallet state.';
-        _traceResult = null;
-      } else {
-        _traceResult = json;
+      let ok = false;
+      try {
+        const base = getApiBase();
+        const resp = await fetch(`${base}/api/perp-dex/wallet?address=${encodeURIComponent(addr)}`);
+        if (resp.ok) {
+          const json = await resp.json();
+          if (json && json.ok) {
+            _traceResult = json;
+            ok = true;
+          }
+        }
+      } catch (_we) { /* fallback directly to Hyperliquid public API */ }
+
+      if (!ok) {
+        const [stRes, flRes] = await Promise.allSettled([
+          fetch('https://api.hyperliquid.xyz/info', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ type: 'clearinghouseState', user: addr })
+          }).then(r => r.ok ? r.json() : null),
+          fetch('https://api.hyperliquid.xyz/info', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ type: 'userFills', user: addr })
+          }).then(r => r.ok ? r.json() : null)
+        ]);
+        const st = stRes.status === 'fulfilled' ? stRes.value : null;
+        if (!st || !st.marginSummary) {
+          _traceError = 'Unable to fetch Hyperliquid wallet state.';
+          _traceResult = null;
+        } else {
+          const positions = (Array.isArray(st.assetPositions) ? st.assetPositions : [])
+            .map(ap => ap && ap.position)
+            .filter(p => p && Math.abs(Number(p.szi)) > 0)
+            .map(p => ({
+              coin: String(p.coin || ''),
+              side: Number(p.szi) >= 0 ? 'Long' : 'Short',
+              size: Math.abs(Number(p.szi)),
+              entryPx: Number(p.entryPx),
+              leverage: p.leverage && p.leverage.value ? Number(p.leverage.value) : null,
+              unrealizedPnl: Number(p.unrealizedPnl || 0),
+              liquidationPx: p.liquidationPx != null ? Number(p.liquidationPx) : null
+            }));
+          const rawFills = (flRes.status === 'fulfilled' && Array.isArray(flRes.value)) ? flRes.value : [];
+          const recentFills = rawFills.slice(0, 8).map(f => ({
+            coin: String(f.coin || ''),
+            side: f.side === 'B' ? 'Buy' : 'Sell',
+            size: f.sz,
+            price: Number(f.px)
+          }));
+          _traceResult = {
+            ok: true,
+            address: addr,
+            accountValueUsd: Number(st.marginSummary.accountValue || 0),
+            positions,
+            recentFills
+          };
+        }
       }
     } catch (_e) {
       _traceError = 'Network error while querying Hyperliquid wallet.';
@@ -47177,6 +47998,17 @@ ${JSON.stringify(compactPayload)}`;
     const xp = document.getElementById('v156MkPerpPanel');
     if (pp) pp.classList.toggle('hidden', isPerp);
     if (xp) xp.classList.toggle('hidden', !isPerp);
+    const ocSw = document.getElementById('onchainMetricsSection');
+    const _stSw = window.__mfState; if (ocSw && (!_stSw || (!_stSw.onlyBookmarks && _stSw.activeTab === 'markets'))) {
+      if (!isPerp) {
+        const pulseHost = document.getElementById('v158OriginalPulseHost');
+        if (pulseHost && ocSw.parentElement !== pulseHost) pulseHost.appendChild(ocSw);
+        ocSw.classList.remove('hidden');
+        if (typeof window.renderOnchainMetrics === 'function') window.renderOnchainMetrics();
+      } else {
+        ocSw.classList.add('hidden');
+      }
+    }
   }
 
   window.mountMarketsTab = function() {
@@ -47210,6 +48042,7 @@ ${JSON.stringify(compactPayload)}`;
       }
       renderPulsePanel();
       renderPerpPanel();
+      if (typeof window.fetchLiveOnchainStats === 'function') window.fetchLiveOnchainStats();
       loadPulseData(false);
     }
     syncMarketsSegUI();
