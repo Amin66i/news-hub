@@ -14922,6 +14922,236 @@
       border: 1px solid rgba(255, 255, 255, 0.09) !important;
     }
   </style>
+
+  <style id="mf-v142-styles">
+    /* v142: Radar toolbar bell badge */
+    .mf-scr-bell-btn { position: relative; }
+    .mf-scr-bell-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 15px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(99, 102, 241, 0.45);
+      pointer-events: none;
+    }
+    .mf-scr-bell-badge.is-zero {
+      background: rgba(100, 116, 139, 0.65);
+      box-shadow: none;
+    }
+
+    /* v142: Frosted Liquid Glass Radar Alerts Settings Modal */
+    .mf-ralert-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9940;
+      background: rgba(2, 6, 23, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px 12px max(14px, env(safe-area-inset-bottom));
+      transition: opacity 0.22s ease;
+    }
+    .mf-ralert-backdrop.hidden { display: none !important; }
+    @media (min-width: 640px) {
+      .mf-ralert-backdrop { align-items: center; }
+    }
+    .mf-ralert-sheet {
+      width: 100%;
+      max-width: 440px;
+      max-height: min(86vh, 720px);
+      display: flex;
+      flex-direction: column;
+      border-radius: 26px;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+    }
+    html[data-theme="light"] .mf-ralert-sheet {
+      background: rgba(255, 255, 255, 0.90);
+      border-color: rgba(15, 23, 42, 0.10);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+    }
+    .mf-ralert-head {
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    html[data-theme="light"] .mf-ralert-head {
+      border-bottom-color: rgba(15, 23, 42, 0.08);
+    }
+    .mf-ralert-body {
+      padding: 12px 14px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1 1 auto;
+    }
+    .mf-ralert-group {
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    html[data-theme="light"] .mf-ralert-group {
+      background: rgba(248, 250, 252, 0.92);
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+    .mf-ralert-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 11px;
+      padding: 11px 12px;
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+    .mf-ralert-row + .mf-ralert-row {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    html[data-theme="light"] .mf-ralert-row + .mf-ralert-row {
+      border-top-color: rgba(15, 23, 42, 0.06);
+    }
+    .mf-ralert-row:active {
+      background: rgba(255, 255, 255, 0.06);
+    }
+    html[data-theme="light"] .mf-ralert-row:active {
+      background: rgba(15, 23, 42, 0.04);
+    }
+    .mf-ralert-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      shrink: 0;
+      flex-shrink: 0;
+      background: var(--rc-bg);
+      color: var(--rc-fg);
+      border: 1px solid var(--rc-bd);
+    }
+    .mf-ralert-ico svg { width: 17px; height: 17px; }
+    .mf-ralert-switch {
+      position: relative;
+      width: 44px;
+      height: 26px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      background: rgba(148, 163, 184, 0.28);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      transition: background 0.22s ease, border-color 0.22s ease;
+    }
+    html[data-theme="light"] .mf-ralert-switch {
+      background: rgba(15, 23, 42, 0.14);
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+    .mf-ralert-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.26);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mf-ralert-row.is-on .mf-ralert-switch {
+      background: var(--rc-solid);
+      border-color: transparent;
+    }
+    .mf-ralert-row.is-on .mf-ralert-switch::after {
+      transform: translateX(18px);
+    }
+
+    /* Varied semantic palettes for all 8 Radar categories (Dark + Light) */
+    .mf-rc-movers { --rc-fg: #fb7185; --rc-bg: rgba(244, 63, 94, 0.16); --rc-bd: rgba(244, 63, 94, 0.28); --rc-solid: #f43f5e; }
+    .mf-rc-hunters { --rc-fg: #818cf8; --rc-bg: rgba(99, 102, 241, 0.18); --rc-bd: rgba(99, 102, 241, 0.32); --rc-solid: #6366f1; }
+    .mf-rc-gems { --rc-fg: #22d3ee; --rc-bg: rgba(6, 182, 212, 0.16); --rc-bd: rgba(6, 182, 212, 0.30); --rc-solid: #06b6d4; }
+    .mf-rc-whales { --rc-fg: #38bdf8; --rc-bg: rgba(2, 132, 199, 0.18); --rc-bd: rgba(56, 189, 248, 0.32); --rc-solid: #0284c7; }
+    .mf-rc-vol_spike { --rc-fg: #fbbf24; --rc-bg: rgba(245, 158, 11, 0.16); --rc-bd: rgba(245, 158, 11, 0.30); --rc-solid: #f59e0b; }
+    .mf-rc-liq_wall { --rc-fg: #c084fc; --rc-bg: rgba(147, 51, 234, 0.18); --rc-bd: rgba(192, 132, 252, 0.30); --rc-solid: #9333ea; }
+    .mf-rc-watchlist { --rc-fg: #facc15; --rc-bg: rgba(202, 138, 4, 0.18); --rc-bd: rgba(250, 204, 21, 0.30); --rc-solid: #ca8a04; }
+    .mf-rc-sentiment { --rc-fg: #f472b6; --rc-bg: rgba(219, 39, 119, 0.18); --rc-bd: rgba(244, 114, 182, 0.30); --rc-solid: #db2777; }
+
+    html[data-theme="light"] .mf-rc-movers { --rc-fg: #e11d48; --rc-bg: rgba(244, 63, 94, 0.11); --rc-bd: rgba(225, 29, 72, 0.22); }
+    html[data-theme="light"] .mf-rc-hunters { --rc-fg: #4f46e5; --rc-bg: rgba(99, 102, 241, 0.11); --rc-bd: rgba(79, 70, 229, 0.22); }
+    html[data-theme="light"] .mf-rc-gems { --rc-fg: #0891b2; --rc-bg: rgba(6, 182, 212, 0.11); --rc-bd: rgba(8, 145, 178, 0.22); }
+    html[data-theme="light"] .mf-rc-whales { --rc-fg: #0369a1; --rc-bg: rgba(2, 132, 199, 0.11); --rc-bd: rgba(3, 105, 161, 0.22); }
+    html[data-theme="light"] .mf-rc-vol_spike { --rc-fg: #d97706; --rc-bg: rgba(245, 158, 11, 0.12); --rc-bd: rgba(217, 119, 6, 0.24); }
+    html[data-theme="light"] .mf-rc-liq_wall { --rc-fg: #7e22ce; --rc-bg: rgba(147, 51, 234, 0.11); --rc-bd: rgba(126, 34, 206, 0.22); }
+    html[data-theme="light"] .mf-rc-watchlist { --rc-fg: #a16207; --rc-bg: rgba(202, 138, 4, 0.12); --rc-bd: rgba(161, 98, 7, 0.24); }
+    html[data-theme="light"] .mf-rc-sentiment { --rc-fg: #be185d; --rc-bg: rgba(219, 39, 119, 0.11); --rc-bd: rgba(190, 24, 93, 0.22); }
+
+    .mf-ralert-foot {
+      padding: 10px 14px 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    html[data-theme="light"] .mf-ralert-foot {
+      border-top-color: rgba(15, 23, 42, 0.08);
+    }
+
+    /* v142: Top Hunters buy/sell badges & filter chips */
+    .mf-hw-side-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+    .mf-hw-side-pill.is-buy {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+    .mf-hw-side-pill.is-sell {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fb7185;
+      border: 1px solid rgba(244, 63, 94, 0.28);
+    }
+    html[data-theme="light"] .mf-hw-side-pill.is-buy {
+      background: rgba(16, 185, 129, 0.12);
+      color: #059669;
+    }
+    html[data-theme="light"] .mf-hw-side-pill.is-sell {
+      background: rgba(244, 63, 94, 0.12);
+      color: #e11d48;
+    }
+    .mf-hunter-filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .mf-hunter-filter-bar::-webkit-scrollbar { display: none; }
+  </style>
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
   <section id="mfSplashOverlay" role="status" aria-live="polite" aria-label="myFeed.agency در حال دریافت آخرین اخبار">
@@ -20491,7 +20721,10 @@ function normalizePersianGlossaryTerms(rawText) {
 
           if (scrPreset === 'hunters') {
             scrFooterNote = 'داده‌های واقعی کیف‌های اسکن‌شده در D1 + فیلتر امنیتی GoPlus';
-            const hs = window.__mfHuntersState || { loading: false, error: '', items: [], pushStatus: '', pushBusy: false };
+            const hs = window.__mfHuntersState || { loading: false, error: '', items: [], filter: 'all', limit: 25 };
+            const curFilter = hs.filter || 'all';
+            const curLimit = Number(hs.limit) || 25;
+            const allItems = Array.isArray(hs.items) ? hs.items : [];
             const fmtHunterPnl = (v) => {
               if (v === null || v === undefined || !Number.isFinite(Number(v))) return '—';
               const n = Number(v);
@@ -20500,40 +20733,56 @@ function normalizePersianGlossaryTerms(rawText) {
               const core = abs >= 1e6 ? (abs / 1e6).toFixed(2) + 'M' : (abs >= 1e3 ? (abs / 1e3).toFixed(1) + 'K' : abs.toFixed(0));
               return `${sign}$${core}`;
             };
-            const radarCats = [
-              { k: 'radar_movers', lbl: 'رشد/ریزش شدید' },
-              { k: 'radar_hunters', lbl: 'خرید هانتر Fav' },
-              { k: 'radar_gems', lbl: 'جم‌های تاییدشده' },
-              { k: 'radar_whales', lbl: 'نهنگ ۲۵M$+' },
-              { k: 'radar_vol_spike', lbl: 'جهش حجم مشکوک' },
-              { k: 'radar_liq_wall', lbl: 'دیوار لیکوییدیشن' },
-              { k: 'radar_watchlist', lbl: 'نوسان واچ‌لیست' },
-              { k: 'radar_sentiment', lbl: 'احساسات شدید بازار' }
-            ];
-            let curPrefs = {};
-            try {
-              const rawP = localStorage.getItem('myfeed_push_categories_v1');
-              curPrefs = rawP ? JSON.parse(rawP) : {};
-            } catch (_e) {}
-            const radarPillsHtml = radarCats.map(rc => {
-              const on = curPrefs[rc.k] === undefined ? true : Boolean(curPrefs[rc.k]);
-              return `<button type="button" data-radar-push-cat="${rc.k}" aria-pressed="${on}" class="mf-radar-pill ${on ? 'is-on' : ''} ios-press"><span class="mf-radar-pill-dot"></span><span>${rc.lbl}</span></button>`;
-            }).join('');
+            const fmtHunterAgo = (ts) => {
+              const n = Number(ts);
+              if (!Number.isFinite(n) || n <= 0) return '';
+              const sec = Math.max(0, Math.floor((Date.now() - n) / 1000));
+              if (sec < 60) return `${toPersianDigits(sec)}ث پیش`;
+              if (sec < 3600) return `${toPersianDigits(Math.floor(sec / 60))}د پیش`;
+              if (sec < 86400) return `${toPersianDigits(Math.floor(sec / 3600))}س پیش`;
+              return `${toPersianDigits(Math.floor(sec / 86400))}ر پیش`;
+            };
+            const isFavItem = (h) => Boolean(h.isFavorite || (window.__mfIsHunterFav && window.__mfIsHunterFav(h.chain, h.address)));
+            const favCount = allItems.filter(isFavItem).length;
+            const totalBuys = allItems.reduce((acc, h) => acc + (Number(h.buys) || 0), 0);
+            const totalSells = allItems.reduce((acc, h) => acc + (Number(h.sells) || 0), 0);
 
-            const alertStripHtml = `<div class="mf-radar-alert-box space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="text-[11px] font-extrabold">اعلان‌های Lock Screen رادار</div>
-                  <div class="text-[9.5px] opacity-65">فقط خریدهای Safe از هانترهای Fav و نهنگ‌های بالای ۲۵M$</div>
+            const filteredItems = allItems.filter(h => {
+              if (curFilter === 'fav') return isFavItem(h);
+              if (curFilter === 'buys') return (Number(h.buys) > 0) || (Array.isArray(h.activity) && h.activity.some(a => a && a.side === 'buy'));
+              if (curFilter === 'sells') return (Number(h.sells) > 0) || (Array.isArray(h.activity) && h.activity.some(a => a && a.side === 'sell'));
+              return true;
+            });
+            const visibleItems = filteredItems.slice(0, curLimit);
+            const hasMore = filteredItems.length > visibleItems.length;
+
+            const filterBarHtml = `<div class="space-y-2">
+              <div class="grid grid-cols-3 gap-1.5 text-center">
+                <div class="mf-rx-card py-1.5 px-2">
+                  <div class="text-[8.5px] opacity-60">هانترهای فعال</div>
+                  <div class="text-[12px] font-black tabular-nums">${toPersianDigits(allItems.length)}</div>
                 </div>
-                <button type="button" id="mfHuntersPushEnableBtn" class="mf-scr-preset-pill is-active ios-press shrink-0" style="font-size:10px;padding:4px 10px;" ${hs.pushBusy ? 'disabled' : ''}>${hs.pushBusy ? 'در حال فعال‌سازی...' : 'فعال‌سازی اعلان'}</button>
+                <div class="mf-rx-card py-1.5 px-2">
+                  <div class="text-[8.5px] opacity-60">کیف‌های محبوب</div>
+                  <div class="text-[12px] font-black tabular-nums text-amber-400">${toPersianDigits(favCount)}</div>
+                </div>
+                <div class="mf-rx-card py-1.5 px-2">
+                  <div class="text-[8.5px] opacity-60">خرید / فروش</div>
+                  <div class="text-[11px] font-black tabular-nums" dir="ltr"><span class="mf-scr-pos-text">${totalBuys}</span> / <span class="mf-scr-neg-text">${totalSells}</span></div>
+                </div>
               </div>
-              <div class="mf-radar-pill-row" role="group" aria-label="دسته‌بندی‌های اعلان رادار">${radarPillsHtml}</div>
-              ${hs.pushStatus ? `<div class="text-[10px] opacity-85 pt-0.5">${escapeHtml(hs.pushStatus)}</div>` : ''}
+              <div class="mf-hunter-filter-bar" role="group" aria-label="فیلتر هانترها">
+                ${[
+                  { k: 'all', lbl: `همه (${toPersianDigits(allItems.length)})` },
+                  { k: 'fav', lbl: `محبوب‌ها (${toPersianDigits(favCount)})` },
+                  { k: 'buys', lbl: 'خریدهای اخیر' },
+                  { k: 'sells', lbl: 'فروش‌های اخیر' }
+                ].map(fc => `<button type="button" data-hunter-filter="${fc.k}" aria-pressed="${curFilter === fc.k}" class="mf-scr-sort-chip ios-press shrink-0 ${curFilter === fc.k ? 'is-active' : ''}">${fc.lbl}</button>`).join('')}
+              </div>
             </div>`;
 
             let cardsHtml = '';
-            if (hs.loading && !(hs.items && hs.items.length)) {
+            if (hs.loading && !allItems.length) {
               cardsHtml = `<div class="mf-rx-card py-10 flex flex-col items-center gap-2.5">
                 <span class="w-6 h-6 border-2 border-emerald-400/30 border-t-emerald-500 rounded-full animate-spin"></span>
                 <span class="text-xs font-bold opacity-75">در حال دریافت هانترهای واقعی از سرور...</span>
@@ -20543,24 +20792,29 @@ function normalizePersianGlossaryTerms(rawText) {
                 <p class="text-xs font-bold mf-scr-neg-text">${escapeHtml(hs.error)}</p>
                 <button type="button" id="mfHuntersRetryBtn" class="mf-rx-chip ios-press px-3 py-1 text-[11px] font-bold">تلاش مجدد</button>
               </div>`;
-            } else if (!hs.items || !hs.items.length) {
+            } else if (!visibleItems.length) {
               cardsHtml = `<div class="mf-rx-card text-center py-7 px-4 space-y-1.5">
-                <p class="text-xs font-extrabold">هنوز هانتر فعالی ثبت نشده است</p>
-                <p class="text-[10.5px] opacity-70 leading-relaxed">با باز کردن جزئیات توکن‌های اسکرینر و ستاره‌دار کردن کیف‌های برتر، لیست واقعی هانترها اینجا نمایش داده می‌شود.</p>
+                <p class="text-xs font-extrabold">${allItems.length ? 'موردی در این فیلتر پیدا نشد' : 'هنوز هانتر فعالی ثبت نشده است'}</p>
+                <p class="text-[10.5px] opacity-70 leading-relaxed">${allItems.length ? 'فیلتر دیگری انتخاب کنید یا لیست کامل را ببینید.' : 'در حال همگام‌سازی خودکار با توکن‌های برتر اسکرینر — کمی صبر کنید یا بروزرسانی را بزنید.'}</p>
                 <button type="button" id="mfHuntersRetryBtn" class="mf-rx-chip ios-press px-3 py-1 text-[10.5px] font-bold mt-1">بروزرسانی</button>
               </div>`;
             } else {
-              cardsHtml = `<div class="space-y-2">${hs.items.map(h => {
+              const listHtml = visibleItems.map(h => {
                 const addr = String(h.address || '').trim();
                 const ch = String(h.chain || '').toLowerCase();
                 const shortA = addr.length > 12 ? `${addr.slice(0, 6)}…${addr.slice(-4)}` : (addr || '—');
-                const isFav = Boolean(h.isFavorite || (window.__mfIsHunterFav && window.__mfIsHunterFav(ch, addr)));
+                const isFav = isFavItem(h);
                 const pnlVal = (h.realizedProfitUsd !== null && h.realizedProfitUsd !== undefined) ? h.realizedProfitUsd : h.pnl7dUsd;
                 const pnlNum = Number(pnlVal);
                 const pnlCls = (pnlVal !== null && pnlVal !== undefined && Number.isFinite(pnlNum)) ? (pnlNum >= 0 ? 'mf-scr-pos-text' : 'mf-scr-neg-text') : 'opacity-65';
-                const recentCnt = Array.isArray(h.recentBuys) ? h.recentBuys.length : (Number(h.buyCount) || 0);
-                const latestSym = (Array.isArray(h.recentBuys) && h.recentBuys[0] && h.recentBuys[0].symbol) ? h.recentBuys[0].symbol : '';
                 const wrTxt = (h.winRatePct !== null && h.winRatePct !== undefined && Number.isFinite(Number(h.winRatePct))) ? ` · WR ${Math.round(Number(h.winRatePct))}%` : '';
+                const buysCnt = (h.buys !== null && h.buys !== undefined) ? Number(h.buys) : null;
+                const sellsCnt = (h.sells !== null && h.sells !== undefined) ? Number(h.sells) : null;
+                const lastAct = h.lastActivity || (Array.isArray(h.activity) && h.activity.length ? h.activity[0] : null);
+                const latestSym = (lastAct && lastAct.symbol) || ((Array.isArray(h.recentBuys) && h.recentBuys[0] && h.recentBuys[0].symbol) || '');
+                const lastSide = lastAct ? (lastAct.side === 'sell' ? 'sell' : 'buy') : '';
+                const lastAmt = (lastAct && lastAct.amountUsd != null && Number.isFinite(Number(lastAct.amountUsd))) ? fmtHunterPnl(lastAct.amountUsd).replace(/^[+-]/, '') : '';
+                const lastAgo = (lastAct && lastAct.timestamp) ? fmtHunterAgo(lastAct.timestamp) : '';
                 return `<div class="mf-hunter-card" role="button" tabindex="0" data-open-hunter-wallet="1" data-hw-chain="${escapeHtml(ch)}" data-hw-addr="${escapeHtml(addr)}">
                   <div class="flex items-center gap-2.5 min-w-0 flex-1">
                     <button type="button" class="mf-hunter-fav-btn ios-press ${isFav ? 'is-fav' : ''}" data-toggle-hunter-fav="1" data-hf-chain="${escapeHtml(ch)}" data-hf-addr="${escapeHtml(addr)}" aria-label="علاقه‌مندی">★</button>
@@ -20570,17 +20824,25 @@ function normalizePersianGlossaryTerms(rawText) {
                         <span class="mf-gem-chain-pill" dir="ltr">${escapeHtml(ch.toUpperCase())}</span>
                         ${latestSym ? `<span class="mf-gem-cat-pill" dir="ltr">${escapeHtml(latestSym)}</span>` : ''}
                       </div>
-                      <div class="text-[9.5px] opacity-65 mt-0.5">${toPersianDigits(recentCnt)} خرید رصدشده${escapeHtml(wrTxt)}</div>
+                      <div class="flex items-center gap-1.5 flex-wrap mt-1">
+                        ${buysCnt !== null ? `<span class="mf-hw-side-pill is-buy" dir="ltr">B ${buysCnt}</span>` : ''}
+                        ${sellsCnt !== null ? `<span class="mf-hw-side-pill is-sell" dir="ltr">S ${sellsCnt}</span>` : ''}
+                        ${lastSide ? `<span class="text-[9.5px] opacity-75">آخرین: ${lastSide === 'sell' ? 'فروش' : 'خرید'}${lastAmt ? ` <span dir="ltr" class="tabular-nums font-bold">${escapeHtml(lastAmt)}</span>` : ''}${lastAgo ? ` · ${escapeHtml(lastAgo)}` : ''}</span>` : `<span class="text-[9.5px] opacity-65">${escapeHtml(wrTxt.replace(/^ · /, '') || 'در حال پایش')}</span>`}
+                      </div>
                     </div>
                   </div>
                   <div class="text-left shrink-0">
                     <div class="text-[12px] font-black tabular-nums ${pnlCls}" dir="ltr">${escapeHtml(fmtHunterPnl(pnlVal))}</div>
-                    <div class="text-[8.5px] opacity-55">PnL واقعی</div>
+                    <div class="text-[8.5px] opacity-55">PnL واقعی${escapeHtml(wrTxt)}</div>
                   </div>
                 </div>`;
-              }).join('')}</div>`;
+              }).join('');
+              const moreBtnHtml = hasMore
+                ? `<button type="button" id="mfHuntersLoadMoreBtn" class="mf-rx-chip ios-press w-full py-2 text-[11px] font-extrabold text-center">نمایش بیشتر (${toPersianDigits(filteredItems.length - visibleItems.length)} باقی‌مانده)</button>`
+                : '';
+              cardsHtml = `<div class="space-y-2">${listHtml}${moreBtnHtml}</div>`;
             }
-            scrContent = `<div class="space-y-2.5">${alertStripHtml}${cardsHtml}</div>`;
+            scrContent = `<div class="space-y-2.5">${filterBarHtml}${cardsHtml}</div>`;
           } else if (scrPreset === 'history7d') {
             scrFooterNote = 'آرشیو رصد ۷ روزه از ارزهای کشف‌شده در ۷ روز اخیر';
             const tfChips = [
@@ -20740,7 +21002,11 @@ function normalizePersianGlossaryTerms(rawText) {
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
           </button>` : ''}
-          ${isScreener ? `<button type="button" id="scrOpenSearchBtn" class="ios-press glass-refresh-btn mf-scr-hdr-btn" aria-label="جستجوی توکن" title="جستجوی توکن">
+          ${isScreener ? `<button type="button" id="scrRadarAlertsBtn" class="ios-press glass-refresh-btn mf-scr-hdr-btn mf-scr-bell-btn" aria-label="اعلان‌های هوشمند رادار" title="تنظیمات اعلان‌های رادار">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="scrRadarAlertsBadge" class="mf-scr-bell-badge">8</span>
+          </button>
+          <button type="button" id="scrOpenSearchBtn" class="ios-press glass-refresh-btn mf-scr-hdr-btn" aria-label="جستجوی توکن" title="جستجوی توکن">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           </button>
           <button type="button" id="scrOpenWatchlistBtn" class="ios-press glass-refresh-btn mf-scr-hdr-btn" aria-label="واچ‌لیست اسکرینر" title="واچ‌لیست اسکرینر">
@@ -21210,20 +21476,27 @@ function normalizePersianGlossaryTerms(rawText) {
         });
         const _hrBtn = host.querySelector('#mfHuntersRetryBtn');
         if (_hrBtn) _hrBtn.addEventListener('click', () => { if (typeof window.__mfFetchTopHunters === 'function') window.__mfFetchTopHunters(true); });
-        const _hpBtn = host.querySelector('#mfHuntersPushEnableBtn');
-        if (_hpBtn) _hpBtn.addEventListener('click', () => { if (typeof window.__mfEnableHuntersPush === 'function') window.__mfEnableHuntersPush(); });
-        host.querySelectorAll('[data-radar-push-cat]').forEach(rb => {
-          rb.addEventListener('click', () => {
-            const k = rb.getAttribute('data-radar-push-cat');
-            if (!k) return;
-            const mainBtn = document.querySelector(`[data-push-cat="${k}"]`);
-            if (mainBtn) {
-              mainBtn.click();
-              const on = mainBtn.classList.contains('is-on');
-              rb.classList.toggle('is-on', on);
-              rb.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (typeof window.__mfSyncRadarBellBadge === 'function') window.__mfSyncRadarBellBadge();
+        const _bellBtn = host.querySelector('#scrRadarAlertsBtn');
+        if (_bellBtn) _bellBtn.addEventListener('click', () => { if (typeof window.__mfOpenRadarAlertsModal === 'function') window.__mfOpenRadarAlertsModal(); });
+        host.querySelectorAll('[data-hunter-filter]').forEach(fb => {
+          fb.addEventListener('click', () => {
+            const f = fb.getAttribute('data-hunter-filter') || 'all';
+            if (window.__mfHuntersState) {
+              window.__mfHuntersState.filter = f;
+              window.__mfHuntersState.limit = 25;
             }
+            host.dataset.wlSig = '';
+            renderCryptoWatchlist();
           });
+        });
+        const _lmBtn = host.querySelector('#mfHuntersLoadMoreBtn');
+        if (_lmBtn) _lmBtn.addEventListener('click', () => {
+          if (window.__mfHuntersState) {
+            window.__mfHuntersState.limit = (Number(window.__mfHuntersState.limit) || 25) + 25;
+          }
+          host.dataset.wlSig = '';
+          renderCryptoWatchlist();
         });
         host.querySelectorAll('[data-copy-hunter-addr]').forEach(cb => {
           cb.addEventListener('click', (ev) => {
@@ -44962,30 +45235,121 @@ ${JSON.stringify(compactPayload)}`;
 
 
 
-  <!-- v138: Floating Wallet Detail Modal (respects iOS bottom safe-area blur fix) -->
+  <!-- v142: Professional Frosted Liquid Glass Radar Alerts Settings Modal -->
+  <div id="mfRadarAlertsBackdrop" class="mf-ralert-backdrop hidden" role="dialog" aria-modal="true" aria-label="اعلان‌های هوشمند رادار">
+    <div class="mf-ralert-sheet">
+      <div class="mf-ralert-head">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h3 class="text-[15px] font-black">اعلان‌های هوشمند رادار</h3>
+              <span id="mfRadarPushBadge" class="mf-hw-side-pill is-buy">آماده</span>
+            </div>
+            <p class="text-[10.5px] opacity-65 mt-0.5 leading-relaxed">هشدارهای فوری Lock Screen با فیلتر ضد‌اسپم و دسته‌بندی رنگی اختصاصی</p>
+          </div>
+          <button type="button" id="mfRadarAlertsCloseBtn" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-base leading-none shrink-0" aria-label="بستن">×</button>
+        </div>
+        <div class="mt-2.5 flex items-center gap-2">
+          <button type="button" id="mfHuntersPushEnableBtn" class="mf-scr-preset-pill is-active ios-press flex-1 justify-center text-center" style="font-size:11px;padding:7px 12px;">فعال‌سازی اعلان Lock Screen</button>
+        </div>
+      </div>
+      <div class="mf-ralert-body">
+        <div id="mfRadarAlertsGroup" class="mf-ralert-group" role="group" aria-label="دسته‌بندی‌های اعلان رادار"></div>
+      </div>
+      <div class="mf-ralert-foot">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="mfRadarEnableAllBtn" class="mf-rx-chip ios-press px-2.5 py-1 text-[10px] font-bold">فعال‌سازی همه</button>
+            <button type="button" id="mfRadarDisableAllBtn" class="mf-rx-chip ios-press px-2.5 py-1 text-[10px] font-bold">خاموش کردن همه</button>
+          </div>
+          <span id="mfRadarActiveCountLbl" class="text-[10px] font-bold opacity-70 tabular-nums">۸ از ۸ فعال</span>
+        </div>
+        <div id="mfRadarPushStatusNote" class="text-[10px] opacity-80 leading-relaxed hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- v142: Floating Wallet Detail Modal (Buy/Sell Activity Feed + Filters + Explorer Links) -->
   <div id="mfHunterWalletModal" class="mf-hunter-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="جزئیات کیف پول هانتر">
     <div class="mf-hunter-modal-sheet space-y-3">
       <div class="flex items-center justify-between gap-2">
         <div class="min-w-0">
-          <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1.5 flex-wrap">
             <span id="mfHwAddrLabel" class="text-sm font-black tabular-nums" dir="ltr">—</span>
             <span id="mfHwChainBadge" class="mf-gem-chain-pill" dir="ltr">—</span>
+            <a id="mfHwExplorerLink" href="#" target="_blank" rel="noopener noreferrer" class="text-[9.5px] font-bold text-sky-400 underline hidden" dir="ltr">Explorer ↗</a>
           </div>
-          <div class="text-[10px] opacity-65 mt-0.5">خریدهای رصدشده و نتیجه بررسی امنیتی GoPlus</div>
+          <div class="text-[10px] opacity-65 mt-0.5">تاریخچه خرید و فروش واقعی و نتیجه بررسی امنیتی GoPlus</div>
         </div>
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" id="mfHwFavBtn" class="mf-hunter-fav-btn ios-press" aria-label="علاقه‌مندی">★</button>
           <button type="button" id="mfHwCloseBtn" class="mf-scr-preset-pill ios-press" style="padding:4px 10px;">بستن</button>
         </div>
       </div>
       <div id="mfHwStatsRow" class="grid grid-cols-3 gap-2 text-center"></div>
-      <div id="mfHwBody" class="space-y-2"></div>
+      <div id="mfHwFilterRow" class="flex items-center gap-1.5" role="group" aria-label="فیلتر خرید و فروش">
+        <button type="button" data-hw-side="all" class="mf-scr-sort-chip is-active ios-press">همه</button>
+        <button type="button" data-hw-side="buy" class="mf-scr-sort-chip ios-press">خرید</button>
+        <button type="button" data-hw-side="sell" class="mf-scr-sort-chip ios-press">فروش</button>
+      </div>
+      <div id="mfHwBody" class="space-y-2 max-h-[50vh] overflow-y-auto"></div>
     </div>
   </div>
   <script>
   (function() {
-    window.__mfHuntersState = { loading: false, error: '', items: [], updatedAt: 0, pushStatus: '', pushBusy: false };
+    window.__mfHuntersState = { loading: false, error: '', items: [], updatedAt: 0, pushStatus: '', pushBusy: false, filter: 'all', limit: 25 };
     window.__mfHunterFavKeys = new Set();
+
+    const RADAR_CAT_META = [
+      {
+        k: 'radar_movers', cls: 'mf-rc-movers',
+        title: 'رشد / ریزش شدید',
+        desc: 'پامپ یا دامپ ناگهانی توکن‌های پرحجم اسکرینر',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>'
+      },
+      {
+        k: 'radar_hunters', cls: 'mf-rc-hunters',
+        title: 'خرید هانتر Fav',
+        desc: 'فقط ورود Safe توسط کیف‌پول‌های ستاره‌دار شما',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+      },
+      {
+        k: 'radar_gems', cls: 'mf-rc-gems',
+        title: 'جم‌های تاییدشده',
+        desc: 'ارزهای کم‌ارزش با نقدینگی سالم و مومنتوم بالا',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>'
+      },
+      {
+        k: 'radar_whales', cls: 'mf-rc-whales',
+        title: 'نهنگ بالای ۲۵M$',
+        desc: 'انتقال‌های سنگین ورودی یا خروجی صرافی‌ها',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-4 6-6 10-6 5 0 8 3 10 6-2 3-5 6-10 6-4 0-8-2-10-6Z"/><circle cx="15" cy="11" r="1.2"/></svg>'
+      },
+      {
+        k: 'radar_vol_spike', cls: 'mf-rc-vol_spike',
+        title: 'جهش حجم مشکوک',
+        desc: 'افزایش غیرعادی حجم معاملات در بازه کوتاه',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>'
+      },
+      {
+        k: 'radar_liq_wall', cls: 'mf-rc-liq_wall',
+        title: 'دیوار لیکوییدیشن',
+        desc: 'تشکیل یا شکست خوشه‌های سنگین LiqMap',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="13" height="4" rx="1"/><rect x="3" y="16" width="16" height="4" rx="1"/></svg>'
+      },
+      {
+        k: 'radar_watchlist', cls: 'mf-rc-watchlist',
+        title: 'نوسان واچ‌لیست',
+        desc: 'حرکت قیمتی تند در ارزهای واچ‌لیست اصلی',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'
+      },
+      {
+        k: 'radar_sentiment', cls: 'mf-rc-sentiment',
+        title: 'احساسات شدید بازار',
+        desc: 'ترس یا طمع افراطی و تغییر تند Funding Rate',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>'
+      }
+    ];
 
     function normKey(chain, addr) {
       const ch = String(chain || '').trim().toLowerCase();
@@ -45012,11 +45376,142 @@ ${JSON.stringify(compactPayload)}`;
       const core = abs >= 1e6 ? (abs / 1e6).toFixed(2) + 'M' : (abs >= 1e3 ? (abs / 1e3).toFixed(1) + 'K' : abs.toFixed(0));
       return sign + '$' + core;
     }
+    function fmtAgo(ts) {
+      const n = Number(ts);
+      if (!Number.isFinite(n) || n <= 0) return '';
+      const sec = Math.max(0, Math.floor((Date.now() - n) / 1000));
+      const p = (typeof toPersianDigits === 'function') ? toPersianDigits : function(x){ return String(x); };
+      if (sec < 60) return p(sec) + 'ث پیش';
+      if (sec < 3600) return p(Math.floor(sec / 60)) + 'د پیش';
+      if (sec < 86400) return p(Math.floor(sec / 3600)) + 'س پیش';
+      return p(Math.floor(sec / 86400)) + 'ر پیش';
+    }
+    function readPushPrefs() {
+      try {
+        const raw = localStorage.getItem('myfeed_push_categories_v1');
+        return raw ? JSON.parse(raw) : {};
+      } catch (_e) { return {}; }
+    }
+    function getRadarActiveCount() {
+      const prefs = readPushPrefs();
+      return RADAR_CAT_META.reduce(function(acc, c) {
+        return acc + ((prefs[c.k] === undefined ? true : Boolean(prefs[c.k])) ? 1 : 0);
+      }, 0);
+    }
+    function persistAndSyncRadarPrefs(prefsObj) {
+      try { localStorage.setItem('myfeed_push_categories_v1', JSON.stringify(prefsObj)); } catch (_e) {}
+      // Sync #manageDrawer pills visually
+      RADAR_CAT_META.forEach(function(c) {
+        const on = prefsObj[c.k] === undefined ? true : Boolean(prefsObj[c.k]);
+        const mainBtn = document.querySelector('#myfeedPushCatsGrid [data-push-cat="' + c.k + '"]');
+        if (mainBtn) {
+          mainBtn.classList.toggle('is-on', on);
+          mainBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+      });
+      // Sync with Worker /api/push/prefs when Push is subscribed
+      try {
+        if ('serviceWorker' in navigator && navigator.serviceWorker.ready) {
+          navigator.serviceWorker.ready.then(function(reg) {
+            return reg.pushManager.getSubscription();
+          }).then(function(sub) {
+            if (!sub || !sub.endpoint) return;
+            const headers = { 'Content-Type': 'application/json' };
+            try {
+              const cfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : null;
+              if (cfg && cfg.token) headers['x-myfeed-token'] = cfg.token;
+            } catch (_e) {}
+            fetch(workerUrl() + '/api/push/prefs', {
+              method: 'POST',
+              headers: headers,
+              body: JSON.stringify({ endpoint: sub.endpoint, notifyCategories: prefsObj })
+            }).catch(function(){});
+          }).catch(function(){});
+        }
+      } catch (_e) {}
+    }
     function refreshWl() {
       const host = document.getElementById('cryptoWatchlistSection') || document.querySelector('[data-wl-sig]');
       if (host) host.dataset.wlSig = '';
       if (typeof renderCryptoWatchlist === 'function') renderCryptoWatchlist();
     }
+
+    window.__mfSyncRadarBellBadge = function() {
+      const cnt = getRadarActiveCount();
+      const badge = document.getElementById('scrRadarAlertsBadge');
+      if (badge) {
+        badge.textContent = String(cnt);
+        badge.classList.toggle('is-zero', cnt === 0);
+      }
+      const lbl = document.getElementById('mfRadarActiveCountLbl');
+      const p = (typeof toPersianDigits === 'function') ? toPersianDigits : function(x){ return String(x); };
+      if (lbl) lbl.textContent = p(cnt) + ' از ' + p(RADAR_CAT_META.length) + ' فعال';
+    };
+
+    function renderRadarAlertsRows() {
+      const grp = document.getElementById('mfRadarAlertsGroup');
+      if (!grp) return;
+      const prefs = readPushPrefs();
+      grp.innerHTML = RADAR_CAT_META.map(function(c) {
+        const on = prefs[c.k] === undefined ? true : Boolean(prefs[c.k]);
+        return '<button type="button" data-ralert-toggle="' + c.k + '" aria-pressed="' + (on ? 'true' : 'false') + '" class="mf-ralert-row ' + c.cls + (on ? ' is-on' : '') + '">' +
+          '<div class="flex items-center gap-2.5 min-w-0 flex-1">' +
+            '<span class="mf-ralert-ico">' + c.svg + '</span>' +
+            '<div class="min-w-0 flex-1 text-right">' +
+              '<div class="text-[12.5px] font-extrabold leading-tight">' + esc(c.title) + '</div>' +
+              '<div class="text-[10px] opacity-65 mt-0.5 leading-snug truncate">' + esc(c.desc) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<span class="mf-ralert-switch" aria-hidden="true"></span>' +
+        '</button>';
+      }).join('');
+      grp.querySelectorAll('[data-ralert-toggle]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          const k = btn.getAttribute('data-ralert-toggle');
+          if (!k) return;
+          const next = Object.assign({}, readPushPrefs());
+          const curOn = next[k] === undefined ? true : Boolean(next[k]);
+          next[k] = !curOn;
+          btn.classList.toggle('is-on', next[k]);
+          btn.setAttribute('aria-pressed', next[k] ? 'true' : 'false');
+          persistAndSyncRadarPrefs(next);
+          window.__mfSyncRadarBellBadge();
+        });
+      });
+      window.__mfSyncRadarBellBadge();
+    }
+
+    function updateRadarPushStatusUI() {
+      const st = window.__mfHuntersState;
+      const badge = document.getElementById('mfRadarPushBadge');
+      const note = document.getElementById('mfRadarPushStatusNote');
+      const enableBtn = document.getElementById('mfHuntersPushEnableBtn');
+      const granted = (typeof Notification !== 'undefined' && Notification.permission === 'granted');
+      if (badge) {
+        badge.textContent = granted ? 'فعال' : 'آماده';
+        badge.className = 'mf-hw-side-pill ' + (granted ? 'is-buy' : 'is-sell');
+      }
+      if (enableBtn) {
+        enableBtn.disabled = Boolean(st.pushBusy);
+        enableBtn.textContent = st.pushBusy ? 'در حال فعال‌سازی...' : (granted ? 'همگام‌سازی اعلان Lock Screen' : 'فعال‌سازی اعلان Lock Screen');
+      }
+      if (note) {
+        if (st.pushStatus) {
+          note.textContent = st.pushStatus;
+          note.classList.remove('hidden');
+        } else {
+          note.classList.add('hidden');
+        }
+      }
+    }
+
+    window.__mfOpenRadarAlertsModal = function() {
+      const bd = document.getElementById('mfRadarAlertsBackdrop');
+      if (!bd) return;
+      renderRadarAlertsRows();
+      updateRadarPushStatusUI();
+      bd.classList.remove('hidden');
+    };
 
     window.__mfIsHunterFav = function(chain, addr) {
       return window.__mfHunterFavKeys.has(normKey(chain, addr));
@@ -45058,7 +45553,6 @@ ${JSON.stringify(compactPayload)}`;
       if (nextFav) window.__mfHunterFavKeys.add(k);
       else window.__mfHunterFavKeys.delete(k);
       if (btnEl) btnEl.classList.toggle('is-fav', nextFav);
-      // Sync all matching star buttons on screen
       document.querySelectorAll('[data-toggle-hunter-fav]').forEach(function(el) {
         if (normKey(el.getAttribute('data-hf-chain'), el.getAttribute('data-hf-addr')) === k) {
           el.classList.toggle('is-fav', nextFav);
@@ -45090,23 +45584,75 @@ ${JSON.stringify(compactPayload)}`;
       }
     };
 
+    let hwActivityCache = [];
+    let hwSafetyMap = {};
+    let hwSideFilter = 'all';
+
+    function renderHwActivityBody() {
+      const bodyEl = document.getElementById('mfHwBody');
+      if (!bodyEl) return;
+      const filtered = hwActivityCache.filter(function(item) {
+        if (hwSideFilter === 'buy') return item.side === 'buy';
+        if (hwSideFilter === 'sell') return item.side === 'sell';
+        return true;
+      });
+      if (!filtered.length) {
+        bodyEl.innerHTML = '<div class="py-5 text-center text-xs opacity-65">فعالیتی در این فیلتر برای این کیف پول ثبت نشده است.</div>';
+        return;
+      }
+      bodyEl.innerHTML = filtered.map(function(a) {
+        const side = a.side === 'sell' ? 'sell' : 'buy';
+        const sf = hwSafetyMap[(a.chain + ':' + a.address).toLowerCase()] || a.safety || { status: 'unknown', reasons: [] };
+        const sfCls = sf.status === 'safe' ? 'is-safe' : (sf.status === 'risk' ? 'is-risk' : 'is-unknown');
+        const sfLbl = sf.status === 'safe' ? 'Safe' : (sf.status === 'risk' ? 'Risk' : 'Unknown');
+        const txLink = a.explorerUrl ? ('<a href="' + esc(a.explorerUrl) + '" target="_blank" rel="noopener noreferrer" class="text-[9px] font-bold text-sky-400 underline" dir="ltr">' + (a.txHash ? 'TX ↗' : 'Explorer ↗') + '</a>') : '';
+        const amtTxt = (a.amountUsd != null && Number.isFinite(Number(a.amountUsd))) ? fmtPnl(a.amountUsd).replace(/^[+-]/, '') : '—';
+        const agoTxt = a.timestamp ? fmtAgo(a.timestamp) : '';
+        const rsn = (Array.isArray(sf.reasons) && sf.reasons.length) ? ('<div class="text-[9px] opacity-65 mt-0.5">' + esc(sf.reasons.join(' · ')) + '</div>') : '';
+        return '<div class="mf-rx-card p-2.5 flex items-center justify-between gap-2">' +
+          '<div class="min-w-0">' +
+            '<div class="flex items-center gap-1.5 flex-wrap">' +
+              '<span class="mf-hw-side-pill ' + (side === 'sell' ? 'is-sell' : 'is-buy') + '">' + (side === 'sell' ? 'فروش' : 'خرید') + '</span>' +
+              '<span class="text-xs font-black" dir="ltr">' + esc(a.symbol || (a.address || '').slice(0, 8)) + '</span>' +
+              '<span class="mf-safety-pill ' + sfCls + '" dir="ltr">' + sfLbl + '</span>' +
+              txLink +
+            '</div>' +
+            '<div class="text-[9.5px] opacity-65 mt-0.5">' + (a.txCount ? (esc(String(a.txCount)) + ' تراکنش') : 'تراکنش رصدشده') + (agoTxt ? (' · ' + esc(agoTxt)) : '') + '</div>' +
+            rsn +
+          '</div>' +
+          '<div class="text-left shrink-0">' +
+            '<div class="text-[11px] font-black tabular-nums" dir="ltr">' + esc(amtTxt) + '</div>' +
+            '<div class="text-[8.5px] opacity-55">حجم</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
     window.__mfOpenHunterWalletModal = async function(chain, addr) {
       const modal = document.getElementById('mfHunterWalletModal');
       if (!modal) return;
       const addrEl = document.getElementById('mfHwAddrLabel');
       const chEl = document.getElementById('mfHwChainBadge');
+      const expEl = document.getElementById('mfHwExplorerLink');
       const favBtn = document.getElementById('mfHwFavBtn');
       const statsEl = document.getElementById('mfHwStatsRow');
       const bodyEl = document.getElementById('mfHwBody');
       const shortA = addr.length > 14 ? (addr.slice(0, 7) + '…' + addr.slice(-5)) : addr;
       if (addrEl) addrEl.textContent = shortA;
       if (chEl) chEl.textContent = String(chain || '').toUpperCase();
+      if (expEl) { expEl.classList.add('hidden'); expEl.href = '#'; }
       if (favBtn) {
         favBtn.classList.toggle('is-fav', window.__mfIsHunterFav(chain, addr));
         favBtn.onclick = function() { window.__mfToggleHunterFav(chain, addr, favBtn); };
       }
+      hwSideFilter = 'all';
+      hwActivityCache = [];
+      hwSafetyMap = {};
+      document.querySelectorAll('#mfHwFilterRow [data-hw-side]').forEach(function(b) {
+        b.classList.toggle('is-active', b.getAttribute('data-hw-side') === 'all');
+      });
       if (statsEl) statsEl.innerHTML = '';
-      if (bodyEl) bodyEl.innerHTML = '<div class="py-6 text-center text-xs opacity-70">در حال بررسی خریدها و امنیت GoPlus...</div>';
+      if (bodyEl) bodyEl.innerHTML = '<div class="py-6 text-center text-xs opacity-70">در حال بررسی خرید و فروش و امنیت GoPlus...</div>';
       modal.classList.remove('hidden');
 
       try {
@@ -45114,6 +45660,10 @@ ${JSON.stringify(compactPayload)}`;
         const res = await fetch(workerUrl() + '/api/hunters/wallet?' + qs.toString(), { cache: 'no-store' });
         const data = await res.json().catch(() => null);
         if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || 'خطای دریافت اطلاعات');
+        if (expEl && data.explorerUrl) {
+          expEl.href = data.explorerUrl;
+          expEl.classList.remove('hidden');
+        }
         const st = data.stats || {};
         if (statsEl) {
           statsEl.innerHTML =
@@ -45122,30 +45672,30 @@ ${JSON.stringify(compactPayload)}`;
             '<div class="mf-rx-card p-2"><div class="text-[9px] opacity-60">خرید / فروش</div><div class="text-xs font-black" dir="ltr">' + (st.buys != null ? st.buys : '—') + ' / ' + (st.sells != null ? st.sells : '—') + '</div></div>';
         }
         const buys = Array.isArray(data.observedBuys) ? data.observedBuys : [];
-        if (bodyEl) {
-          if (!buys.length) {
-            bodyEl.innerHTML = '<div class="py-5 text-center text-xs opacity-65">هنوز خرید رصدشده‌ای برای این کیف پول در اسکن فعلی موجود نیست.</div>';
-          } else {
-            bodyEl.innerHTML = buys.map(function(b) {
-              const sf = b.safety || { status: 'unknown', reasons: [] };
-              const sfCls = sf.status === 'safe' ? 'is-safe' : (sf.status === 'risk' ? 'is-risk' : 'is-unknown');
-              const sfLbl = sf.status === 'safe' ? 'Safe' : (sf.status === 'risk' ? 'Risk' : 'Unknown');
-              const rsn = (Array.isArray(sf.reasons) && sf.reasons.length) ? ('<div class="text-[9px] opacity-65 mt-0.5">' + esc(sf.reasons.join(' · ')) + '</div>') : '';
-              return '<div class="mf-rx-card p-2.5 flex items-center justify-between gap-2">' +
-                '<div class="min-w-0">' +
-                  '<div class="flex items-center gap-1.5">' +
-                    '<span class="text-xs font-black" dir="ltr">' + esc(b.symbol || (b.address || '').slice(0, 8)) + '</span>' +
-                    '<span class="mf-safety-pill ' + sfCls + '" dir="ltr">' + sfLbl + '</span>' +
-                  '</div>' + rsn +
-                '</div>' +
-                '<div class="text-left shrink-0">' +
-                  '<div class="text-[11px] font-black tabular-nums" dir="ltr">' + esc(fmtPnl(b.realizedProfitUsd)) + '</div>' +
-                  '<div class="text-[8.5px] opacity-55">PnL</div>' +
-                '</div>' +
-              '</div>';
-            }).join('');
+        buys.forEach(function(b) {
+          if (b && b.address && b.safety) {
+            hwSafetyMap[((b.chain || chain) + ':' + b.address).toLowerCase()] = b.safety;
           }
+        });
+        if (Array.isArray(data.activity) && data.activity.length) {
+          hwActivityCache = data.activity;
+        } else {
+          hwActivityCache = buys.map(function(b) {
+            return {
+              side: 'buy',
+              symbol: b.symbol,
+              chain: b.chain || chain,
+              address: b.address,
+              txCount: b.buys || 0,
+              amountUsd: b.buyVolumeUsd != null ? b.buyVolumeUsd : b.realizedProfitUsd,
+              timestamp: b.observedAt || null,
+              txHash: b.txHash || '',
+              explorerUrl: b.explorerUrl || '',
+              safety: b.safety || null
+            };
+          });
         }
+        renderHwActivityBody();
       } catch (err) {
         if (bodyEl) bodyEl.innerHTML = '<div class="py-5 text-center text-xs mf-scr-neg-text">' + esc((err && err.message) || 'خطای ارتباط با سرور') + '</div>';
       }
@@ -45155,7 +45705,7 @@ ${JSON.stringify(compactPayload)}`;
       const st = window.__mfHuntersState;
       st.pushBusy = true;
       st.pushStatus = 'در حال بررسی مجوز اعلان...';
-      refreshWl();
+      updateRadarPushStatusUI();
       try {
         if (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window)) {
           throw new Error('مرورگر شما از اعلان Lock Screen پشتیبانی نمی‌کند (روی iOS اپ را به Home Screen اضافه کنید).');
@@ -45176,8 +45726,7 @@ ${JSON.stringify(compactPayload)}`;
         for (let i = 0; i < bin.length; i++) keyBytes[i] = bin.charCodeAt(i);
         const existingSub = await reg.pushManager.getSubscription().catch(() => null);
         const sub = existingSub || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes });
-        let prefs = {};
-        try { prefs = JSON.parse(localStorage.getItem('myfeed_push_categories_v1') || '{}'); } catch (_e) {}
+        const prefs = readPushPrefs();
         const headers = { 'Content-Type': 'application/json' };
         try {
           const cfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : null;
@@ -45190,19 +45739,51 @@ ${JSON.stringify(compactPayload)}`;
         });
         const subData = await subRes.json().catch(() => null);
         if (!subRes.ok || !subData || !subData.ok) throw new Error((subData && subData.error) || 'ثبت اشتراک روی Worker ناموفق بود.');
-        st.pushStatus = 'اعلان‌های Lock Screen رادار با موفقیت فعال شدند ✓';
+        st.pushStatus = 'اعلان‌های هوشمند رادار با موفقیت فعال شدند ✓';
       } catch (err) {
         st.pushStatus = 'خطا: ' + String((err && err.message) || 'فعالسازی ناموفق بود.');
       } finally {
         st.pushBusy = false;
-        refreshWl();
+        updateRadarPushStatusUI();
       }
     };
 
+    // Modal bindings
     const modalEl = document.getElementById('mfHunterWalletModal');
     const closeEl = document.getElementById('mfHwCloseBtn');
     if (closeEl && modalEl) closeEl.addEventListener('click', function() { modalEl.classList.add('hidden'); });
     if (modalEl) modalEl.addEventListener('click', function(ev) { if (ev.target === modalEl) modalEl.classList.add('hidden'); });
+    document.querySelectorAll('#mfHwFilterRow [data-hw-side]').forEach(function(b) {
+      b.addEventListener('click', function() {
+        hwSideFilter = b.getAttribute('data-hw-side') || 'all';
+        document.querySelectorAll('#mfHwFilterRow [data-hw-side]').forEach(function(x) {
+          x.classList.toggle('is-active', x === b);
+        });
+        renderHwActivityBody();
+      });
+    });
+
+    const rBd = document.getElementById('mfRadarAlertsBackdrop');
+    const rClose = document.getElementById('mfRadarAlertsCloseBtn');
+    if (rClose && rBd) rClose.addEventListener('click', function() { rBd.classList.add('hidden'); });
+    if (rBd) rBd.addEventListener('click', function(ev) { if (ev.target === rBd) rBd.classList.add('hidden'); });
+    const rEnBtn = document.getElementById('mfHuntersPushEnableBtn');
+    if (rEnBtn) rEnBtn.addEventListener('click', function() { window.__mfEnableHuntersPush(); });
+    const rAllOn = document.getElementById('mfRadarEnableAllBtn');
+    if (rAllOn) rAllOn.addEventListener('click', function() {
+      const next = Object.assign({}, readPushPrefs());
+      RADAR_CAT_META.forEach(function(c) { next[c.k] = true; });
+      persistAndSyncRadarPrefs(next);
+      renderRadarAlertsRows();
+    });
+    const rAllOff = document.getElementById('mfRadarDisableAllBtn');
+    if (rAllOff) rAllOff.addEventListener('click', function() {
+      const next = Object.assign({}, readPushPrefs());
+      RADAR_CAT_META.forEach(function(c) { next[c.k] = false; });
+      persistAndSyncRadarPrefs(next);
+      renderRadarAlertsRows();
+    });
+    window.__mfSyncRadarBellBadge();
   })();
   </script>
 </body>
