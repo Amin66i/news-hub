@@ -20374,7 +20374,7 @@ function normalizePersianGlossaryTerms(rawText) {
               const top5ExBurn = Number.isFinite(_t5Num) ? _t5Num : null;
               const blocks = [];
               if (data.warning) {
-                blocks.push(`<div class="text-[10px] opacity-70 leading-relaxed">${escapeHtml(data.warning)}</div>`);
+                blocks.push(`<div dir="rtl" style="text-align:right;unicode-bidi:plaintext;" class="text-[10px] opacity-70 leading-relaxed">${escapeHtml(data.warning)}</div>`);
               }
               const chgBadge = (chg24Val !== null && Number.isFinite(chg24Val))
                 ? `<span dir="ltr" class="text-[9.5px] font-extrabold ${chg24Val >= 0 ? 'text-emerald-500' : 'text-rose-500'}">${chg24Val >= 0 ? '+' : ''}${chg24Val.toFixed(1)}%</span>`
