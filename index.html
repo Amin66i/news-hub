@@ -15179,6 +15179,24 @@
       opacity: 0.16 !important;
     }
   </style>
+  <style id="mf-v147-drawer-fix">
+    /* v147: Guarantee hamburger drawer X button & backdrop always receive taps on iOS Safari & desktop */
+    #closeDesktopMenuBtn {
+      position: relative;
+      z-index: 5;
+      pointer-events: auto !important;
+      touch-action: manipulation !important;
+      cursor: pointer;
+    }
+    #desktopDrawerBackdrop.open {
+      pointer-events: auto !important;
+      cursor: pointer;
+    }
+    #desktopDrawerBackdrop:not(.open),
+    #desktopMenuDrawer:not(.open) {
+      pointer-events: none !important;
+    }
+  </style>
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
   <section id="mfSplashOverlay" role="status" aria-live="polite" aria-label="myFeed.agency در حال دریافت آخرین اخبار">
@@ -33532,7 +33550,7 @@ ${JSON.stringify(compactPayload)}`;
           drawer.classList.remove('is-closing');
           backdrop.classList.remove('is-closing');
         }, 480);
-        if (typeof syncBodyScrollLock === 'function') syncBodyScrollLock();
+        try { if (typeof syncBodyScrollLock === 'function') syncBodyScrollLock(); } catch (_err) {}
       }
 
       window.__myFeedScrollSync = () => { if (typeof syncBodyScrollLock === "function") syncBodyScrollLock(); };
@@ -33768,6 +33786,44 @@ ${JSON.stringify(compactPayload)}`;
             closeDesktopMenu();
           }
         });
+      }
+      // v147: Document-level capture delegation prevents timing bugs (script executes before drawer DOM exists)
+      // and guarantees iOS Safari taps on X button & backdrop always dismiss immediately.
+      if (!document.documentElement.dataset.mfDrawerDelegated) {
+        document.documentElement.dataset.mfDrawerDelegated = '1';
+        let _lastBackdropCloseTs = 0;
+        const _shouldDismissOnTarget = (target) => {
+          if (!target || typeof target.closest !== 'function') return false;
+          if (target.closest('#closeDesktopMenuBtn')) return true;
+          const bd = document.getElementById('desktopDrawerBackdrop');
+          const dr = document.getElementById('desktopMenuDrawer');
+          if (bd && dr && (target === bd || (bd.contains(target) && !dr.contains(target)))) {
+            return dr.classList.contains('open') || bd.classList.contains('open');
+          }
+          return false;
+        };
+        document.addEventListener('click', (ev) => {
+          if (_shouldDismissOnTarget(ev.target)) {
+            ev.stopPropagation();
+            closeDesktopMenu();
+          }
+        }, true);
+        document.addEventListener('touchend', (ev) => {
+          const bd = document.getElementById('desktopDrawerBackdrop');
+          const target = ev.target;
+          if (!bd || !target) return;
+          if (target === bd || (typeof target.closest === 'function' && target.closest('#closeDesktopMenuBtn'))) {
+            const dr = document.getElementById('desktopMenuDrawer');
+            const isOpen = (dr && dr.classList.contains('open')) || bd.classList.contains('open');
+            if (!isOpen) return;
+            const now = Date.now();
+            if (now - _lastBackdropCloseTs < 350) return;
+            _lastBackdropCloseTs = now;
+            if (ev.cancelable) ev.preventDefault();
+            ev.stopPropagation();
+            closeDesktopMenu();
+          }
+        }, { capture: true, passive: false });
       }
       bindDesktopDrawerControls();
       if (document.readyState === 'loading') {
@@ -39954,6 +40010,7 @@ ${JSON.stringify(compactPayload)}`;
           ev.stopPropagation();
           const act = btn.getAttribute('data-v86-action');
           if (window.__mfV86Bridge && window.__mfV86Bridge.closeDrawer) window.__mfV86Bridge.closeDrawer();
+          else if (typeof window.__mfCloseDesktopMenu === 'function') window.__mfCloseDesktopMenu();
           const runAction = () => {
             if (act === 'tab-ai') { if (typeof window.switchToTab === 'function') window.switchToTab('ai'); }
             else if (act === 'visual-glossary') openInlineSection('glossary');
