@@ -15152,6 +15152,24 @@
     }
     .mf-hunter-filter-bar::-webkit-scrollbar { display: none; }
   </style>
+  <style id="mf-v143-liqmap-polish">
+    /* v143: CoinGlass-style sleek diagonal wedge histogram slider (Light Mode airiness) */
+    #liqMapTabSection #v96LmHistWrap .v96-hist-track,
+    #v86LiqMapModal #v96LmHistWrap .v96-hist-track {
+      height: 28px;
+      gap: 1.5px;
+      padding: 0 2px;
+    }
+    #liqMapTabSection #v96LmHistWrap .v96-hist-bar,
+    #v86LiqMapModal #v96LmHistWrap .v96-hist-bar {
+      min-width: 1px;
+      border-radius: 1.5px 1.5px 0 0;
+    }
+    html[data-theme="light"] #liqMapTabSection #v96LmHistWrap .v96-hist-bar.is-dimmed,
+    html[data-theme="light"] #v86LiqMapModal #v96LmHistWrap .v96-hist-bar.is-dimmed {
+      opacity: 0.16 !important;
+    }
+  </style>
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
   <section id="mfSplashOverlay" role="status" aria-live="polite" aria-label="myFeed.agency در حال دریافت آخرین اخبار">
@@ -40998,8 +41016,8 @@ ${JSON.stringify(compactPayload)}`;
     const LM_PRICE_MODES = ['Line', 'Candles', 'Hidden'];
     const LM_PALETTES = {
       'Magma': {
-        swatch: 'linear-gradient(90deg,#FEF3C7,#FDBA74,#E5736E,#7E2E68,#1E1038)',
-        stops: [[254,243,199],[253,186,116],[229,115,110],[126,46,104],[30,16,56]],
+        swatch: 'linear-gradient(90deg,#fbf5d6,#f9e7b2,#f5d39b,#f1b68f,#e58d7a,#cb5a6a,#a33b5b,#6a2155,#340a36)',
+        stops: [[251,245,214],[249,231,178],[245,211,155],[241,182,143],[229,141,122],[203,90,106],[163,59,91],[106,33,85],[52,10,54]],
         bgLight: '#FFFFFF', bgDark: '#0F1219', isDefault: true
       },
       'Viridis': {
@@ -41475,12 +41493,13 @@ ${JSON.stringify(compactPayload)}`;
       }
       if (barsEl) {
         const pal = LM_PALETTES[lmState.palette] || LM_PALETTES['Magma'];
-        const barCount = 24;
+        const barCount = 36;
         const out = [];
         for (let i = 0; i < barCount; i++) {
-          const pct = (i / (barCount - 1)) * 100;
-          const hPct = Math.round(16 + Math.pow(i / (barCount - 1), 1.35) * 84);
-          const rgb = lerpColor(pal.stops, i / (barCount - 1));
+          const frac = i / (barCount - 1);
+          const pct = frac * 100;
+          const hPct = Math.round(8 + Math.pow(frac, 1.08) * 92);
+          const rgb = lerpColor(pal.stops, frac);
           const dimmed = pct < minPct || pct > maxPct;
           out.push(`<span class="v96-hist-bar ${dimmed ? 'is-dimmed' : ''}" style="height:${hPct}%;background:rgb(${rgb[0]},${rgb[1]},${rgb[2]});"></span>`);
         }
@@ -42697,11 +42716,17 @@ ${JSON.stringify(compactPayload)}`;
       // v132: Shared calibrated CoinGlass scale (p95/p98 + gamma 0.75 + continuous ramp) for Bands & Tooltip 3x3
       let _v132RefMax = 0;
       const _v132Lerp = (a, b, t) => Math.round(a + (b - a) * t);
+      // v143: Exact CoinGlass Light-Mode palette (calm pale cream -> peach -> rose -> deep plum outliers)
       const _v132StopsLight = [
-        [0.00, [252, 236, 184]], // #fcecb8 pale butter-cream
-        [0.35, [242, 185, 126]], // #f2b97e warm apricot/peach
-        [0.68, [217, 100, 114]], // #d96472 dusty coral/rose
-        [1.00, [61, 20, 72]]     // #3d1448 deep ink-plum
+        [0.00, [251, 245, 214]], // #fbf5d6 ultra-pale warm cream
+        [0.18, [249, 231, 178]], // #f9e7b2 soft butter-yellow
+        [0.35, [245, 211, 155]], // #f5d39b warm butter-cream
+        [0.50, [241, 182, 143]], // #f1b68f gentle soft peach
+        [0.65, [229, 141, 122]], // #e58d7a muted apricot-salmon
+        [0.76, [203, 90, 106]],  // #cb5a6a refined dusty rose
+        [0.85, [163, 59, 91]],   // #a33b5b muted coral-crimson
+        [0.93, [106, 33, 85]],   // #6a2155 deep plum
+        [1.00, [52, 10, 54]]     // #340a36 dark aubergine
       ];
       const _v132StopsDark = [
         [0.00, [61, 20, 72]],    // #3d1448 deep ink-plum
@@ -42729,11 +42754,15 @@ ${JSON.stringify(compactPayload)}`;
         const rgb = _v132RampRgb(t, isLt);
         return `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
       };
-      const _v135NoiseFloor = 0.30; // v137: skip weakest 30% of buckets for crisp CoinGlass breathing gaps
-      const _v132ScaleNorm = (usd, refMax) => {
+      // v143: Light Mode uses gentle CoinGlass power curve (t^1.95) so ~75-85% stays calm cream/peach; Dark Mode stays crisp (t^0.75)
+      const _v135NoiseFloor = 0.30;
+      const _v143NoiseFloorLight = 0.28;
+      const _v143GammaLight = 1.95;
+      const _v132ScaleNorm = (usd, refMax, isLt = true) => {
         const raw = Math.max(0, Math.min(1, (Number(usd) || 0) / Math.max(1, refMax)));
-        if (raw < _v135NoiseFloor) return 0;
-        return Math.pow(raw, 0.75);
+        const floor = isLt ? _v143NoiseFloorLight : _v135NoiseFloor;
+        if (raw < floor) return 0;
+        return Math.pow(raw, isLt ? _v143GammaLight : 0.75);
       };
       const _v132CellTextColor = (rgb) => {
         const lum = (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
@@ -42818,7 +42847,7 @@ ${JSON.stringify(compactPayload)}`;
             const _v128BandsColor = (inten) => _v132RampCss(inten, lightMode);
 
             // Quiet low-liquidity bins left completely blank (#FFFFFF Light / #0f1219 Dark)
-            const bandFloor = Math.max(minCut, 0.18);
+            const bandFloor = lightMode ? Math.max(minCut, 0.04) : Math.max(minCut, 0.18);
             const activeRuns = new Map();
             const finishedRuns = [];
 
@@ -42861,8 +42890,8 @@ ${JSON.stringify(compactPayload)}`;
 
               bMap.forEach((b, r) => {
                 const inten = Number.isFinite(b.intensity) && b.totalUsd <= 0
-                  ? (Math.max(0, Math.min(1, b.intensity)) < _v135NoiseFloor ? 0 : Math.pow(Math.max(0, Math.min(1, b.intensity)), 0.75))
-                  : _v132ScaleNorm(b.totalUsd, _v132RefMax);
+                  ? (Math.max(0, Math.min(1, b.intensity)) < (lightMode ? _v143NoiseFloorLight : _v135NoiseFloor) ? 0 : Math.pow(Math.max(0, Math.min(1, b.intensity)), lightMode ? _v143GammaLight : 0.75))
+                  : _v132ScaleNorm(b.totalUsd, _v132RefMax, lightMode);
                 if (inten <= 0 || inten < bandFloor || inten > maxCut) return;
 
                 seenRows.add(r);
@@ -42873,6 +42902,7 @@ ${JSON.stringify(compactPayload)}`;
                   existing.intenSum += inten;
                   existing.maxInten = Math.max(existing.maxInten, inten);
                   existing.count += 1;
+                  existing.lastColIdx = ci;
                 } else {
                   if (existing) flushRun(r);
                   activeRuns.set(r, {
@@ -42882,7 +42912,8 @@ ${JSON.stringify(compactPayload)}`;
                     endX: rawX1,
                     intenSum: inten,
                     maxInten: inten,
-                    count: 1
+                    count: 1,
+                    lastColIdx: ci
                   });
                 }
               });
@@ -42899,9 +42930,15 @@ ${JSON.stringify(compactPayload)}`;
 
             ctx.save();
             ctx.globalCompositeOperation = 'source-over';
-            const crispBarH = Math.max(3.2, Math.min(4.2, Math.round(Math.max(3.2, rowH * 0.86) * dpr) / dpr));
+            // v143: Thin delicate CoinGlass-style ribbons in Light Mode (~50% thinner than v142); crisp balanced Dark Mode
+            const crispBarH = lightMode
+              ? Math.max(1.4, Math.min(2.1, Math.round(Math.max(1.4, rowH * 0.42) * dpr) / dpr))
+              : Math.max(3.2, Math.min(4.2, Math.round(Math.max(3.2, rowH * 0.86) * dpr) / dpr));
             for (let ri = 0; ri < finishedRuns.length; ri++) {
               const run = finishedRuns[ri];
+              const avgInten = Math.max(0, Math.min(1, (run.intenSum / run.count) * (lightMode ? 0.78 : 0.65) + run.maxInten * (lightMode ? 0.22 : 0.35)));
+              // Suppress tiny isolated weak 1-column specks in empty space (Light Mode only; keep live right-edge & strong magnets)
+              if (lightMode && run.count === 1 && run.lastColIdx < histCols.length - 2 && avgInten < 0.42) continue;
               const yCenter = padT + (rowCount - 1 - run.r + 0.5) * rowH;
               const yTop = Math.round((yCenter - crispBarH * 0.5) * dpr) / dpr;
               if (yTop + crispBarH < padT || yTop > padT + plotH) continue;
@@ -42911,7 +42948,6 @@ ${JSON.stringify(compactPayload)}`;
               const rw = rxEnd - rx;
               if (rw <= 0) continue;
 
-              const avgInten = Math.max(0, Math.min(1, (run.intenSum / run.count) * 0.65 + run.maxInten * 0.35));
               ctx.globalAlpha = Math.max(0, Math.min(1, alphaAnim));
               ctx.fillStyle = _v128BandsColor(avgInten);
               ctx.fillRect(rx, yTop, rw, crispBarH);
@@ -43004,8 +43040,8 @@ ${JSON.stringify(compactPayload)}`;
           });
         } else {
           ctx.save();
-          ctx.strokeStyle = lightMode ? '#111827' : '#FFFFFF';
-          ctx.lineWidth = 1.15;
+          ctx.strokeStyle = lightMode ? '#0f172a' : '#FFFFFF';
+          ctx.lineWidth = lightMode ? 1.12 : 1.15;
           ctx.shadowColor = 'transparent';
           ctx.shadowBlur = 0;
           ctx.lineJoin = 'round';
@@ -43318,7 +43354,7 @@ ${JSON.stringify(compactPayload)}`;
                 const val = match ? match.totalUsd : 0;
                 const mSide = match ? match.side : rp.side;
                 const ciRef = _v132RefMax > 0 ? _v132RefMax : globalHistMaxUsd;
-                const ciInten = val > 0 ? _v132ScaleNorm(val, ciRef) : 0;
+                const ciInten = val > 0 ? _v132ScaleNorm(val, ciRef, lightMode) : 0;
                 const ciRgb = (val > 0 && ciInten > 0) ? _v132RampRgb(ciInten, lightMode) : null;
                 const bg = ciRgb ? `rgb(${ciRgb[0]},${ciRgb[1]},${ciRgb[2]})` : (lightMode ? '#F8FAFC' : 'rgba(255,255,255,0.04)');
                 const txtCol = ciRgb ? _v132CellTextColor(ciRgb) : (lightMode ? '#94A3B8' : '#64748B');
