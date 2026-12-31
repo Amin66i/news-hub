@@ -14634,12 +14634,13 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       will-change: transform, opacity;
-      animation: mfSlabBackDrift 4.4s cubic-bezier(0.42, 0, 0.58, 1) infinite alternate;
+      animation: mfSlabBackDrift 5.2s ease-in-out infinite alternate;
       pointer-events: none;
     }
     @keyframes mfSlabBackDrift {
-      0%   { transform: translate3d(-10px, 9px, -7px) rotate(-3.0deg) scale(0.99); }
-      100% { transform: translate3d(-30px, 28px, -28px) rotate(-9.2deg) scale(0.95); }
+      0%   { transform: translate3d(-22px, 20px, -24px) rotate(-6.8deg) scale(0.96); opacity: 0.88; }
+      50%  { transform: translate3d(-32px, 30px, -30px) rotate(-9.6deg) scale(0.99); opacity: 1; }
+      100% { transform: translate3d(-18px, 14px, -20px) rotate(-5.8deg) scale(0.95); opacity: 0.92; }
     }
 
     #mfSplashOverlay .mf-layer-secondary {
@@ -14655,12 +14656,13 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       will-change: transform, opacity;
-      animation: mfSlabSecDrift 4.0s cubic-bezier(0.42, 0, 0.58, 1) infinite alternate;
+      animation: mfSlabSecDrift 4.6s ease-in-out -1.4s infinite alternate;
       pointer-events: none;
     }
     @keyframes mfSlabSecDrift {
-      0%   { transform: translate3d(10px, -8px, -4px) rotate(2.4deg) scale(1.00); }
-      100% { transform: translate3d(30px, -26px, -14px) rotate(7.6deg) scale(0.96); }
+      0%   { transform: translate3d(20px, -18px, -12px) rotate(5.6deg) scale(0.97); opacity: 0.90; }
+      50%  { transform: translate3d(34px, -29px, -18px) rotate(8.8deg) scale(1.00); opacity: 1; }
+      100% { transform: translate3d(16px, -12px, -10px) rotate(4.8deg) scale(0.955); opacity: 0.93; }
     }
 
     #mfSplashOverlay .mf-layer-mid {
@@ -14680,11 +14682,18 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       will-change: transform, opacity;
-      animation: mfMidFloat 4.2s cubic-bezier(0.42, 0, 0.58, 1) infinite alternate;
+      animation: mfMidFloat 6.0s ease-in-out -0.8s infinite alternate;
     }
     @keyframes mfMidFloat {
-      0%   { transform: translate3d(0, 7px, 0) scale(0.985); }
-      100% { transform: translate3d(0, -8px, 16px) scale(1.02); }
+      0%   { transform: translate3d(-2px, 3px, 0) rotate(-0.5deg) scale(0.996); }
+      50%  { transform: translate3d(2px, -4px, 6px) rotate(0.6deg) scale(1.004); }
+      100% { transform: translate3d(0, 2px, 2px) rotate(-0.2deg) scale(0.998); }
+    }
+    #mfSplashOverlay.is-dismissing .mf-layer-back,
+    #mfSplashOverlay.is-dismissing .mf-layer-secondary,
+    #mfSplashOverlay.is-dismissing .mf-layer-mid {
+      animation-play-state: paused;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
     }
     #mfSplashOverlay .mf-layer-mid::before {
       content: "";
@@ -20613,6 +20622,7 @@ function normalizePersianGlossaryTerms(rawText) {
         }
       }
 
+      window.renderCryptoWatchlist = renderCryptoWatchlist;
       function renderCryptoWatchlist() {
         const host = document.getElementById('cryptoWatchlistSection');
         if (!host) return;
@@ -20656,7 +20666,7 @@ function normalizePersianGlossaryTerms(rawText) {
           : (isRadar
               ? `tt|${ttIsAdmin()?1:0}|${ttFormOpen?1:0}|${ttFormChain}|${ttTokens.length}|${ttAdminStatus?JSON.stringify(ttAdminStatus):''}|${ttTokens.map(t => `${t.id}:${(ttDataMap[t.id]&&ttDataMap[t.id].loading)?1:0}:${(ttDataMap[t.id]&&ttDataMap[t.id].data&&ttDataMap[t.id].data.updatedAt)||0}`).join(',')}`
               : (isScreener
-                  ? `scr|${scrPreset}|${scrHistTf}|${scrHistSort}|${scrLoading?1:0}|${scrHistLoading?1:0}|${scrError}|${scrHistError}|${scrUpdatedAt}|${scrHistUpdatedAt}|${scrRows.length}|${scrHistItems.length}|${scrSource}|${scrStale?1:0}|${whaleItems.length}`
+                  ? (function(){ const _hs = window.__mfHuntersState || {}; return `scr|${scrPreset}|${scrHistTf}|${scrHistSort}|${scrLoading?1:0}|${scrHistLoading?1:0}|${scrError}|${scrHistError}|${scrUpdatedAt}|${scrHistUpdatedAt}|${scrRows.length}|${scrHistItems.length}|${scrSource}|${scrStale?1:0}|${whaleItems.length}|h:${_hs.loading?1:0}:${_hs.error||''}:${Array.isArray(_hs.items)?_hs.items.length:0}:${_hs.updatedAt||0}:${_hs.filter||''}:${_hs.limit||''}`; })()
                   : `mine|${watchlistEditMode ? 1 : 0}|${fetchedAt || 0}|${watchlistLoading ? 1 : 0}|${coins.length}|${coins.map(c => `${c.id}:${c.symbol}:${c.price}:${c.change24h}`).join(',')}`));
         if (host.dataset.wlSig === wlSig && host.querySelector('.wl-mode-seg')) {
           return;
@@ -45469,7 +45479,8 @@ ${JSON.stringify(compactPayload)}`;
     function refreshWl() {
       const host = document.getElementById('cryptoWatchlistSection') || document.querySelector('[data-wl-sig]');
       if (host) host.dataset.wlSig = '';
-      if (typeof renderCryptoWatchlist === 'function') renderCryptoWatchlist();
+      if (typeof window.renderCryptoWatchlist === 'function') window.renderCryptoWatchlist();
+      else if (typeof renderCryptoWatchlist === 'function') renderCryptoWatchlist();
     }
 
     window.__mfSyncRadarBellBadge = function() {
