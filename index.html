@@ -1,7 +1,66 @@
 <!DOCTYPE html>
-<!-- myFeed v135 -->
+<!-- myFeed v164 -->
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
+  <script id="mf-v164-swr-cache">
+    /* === myFeed v164 Unified Safe SWR Local Cache === */
+    (function () {
+      'use strict';
+      if (window.__mfSwrCache) return;
+      function _readRaw(key) {
+        try {
+          var raw = localStorage.getItem(key);
+          if (!raw) return null;
+          var obj = JSON.parse(raw);
+          if (obj && typeof obj === 'object' && Object.prototype.hasOwnProperty.call(obj, 'data')) {
+            return { ts: Number(obj.ts) || 0, data: obj.data };
+          }
+          return { ts: 0, data: obj };
+        } catch (_e) { return null; }
+      }
+      function _getEntry(key, fallbackKeys) {
+        var entry = _readRaw(key);
+        if (entry && entry.data != null) return entry;
+        if (Array.isArray(fallbackKeys)) {
+          for (var i = 0; i < fallbackKeys.length; i++) {
+            var fb = _readRaw(fallbackKeys[i]);
+            if (fb && fb.data != null) return fb;
+          }
+        }
+        return null;
+      }
+      window.__mfSwrCache = {
+        getEntry: _getEntry,
+        getData: function (key, fallbackKeys) {
+          var e = _getEntry(key, fallbackKeys);
+          return e ? e.data : null;
+        },
+        getTs: function (key, fallbackKeys) {
+          var e = _getEntry(key, fallbackKeys);
+          return e ? (Number(e.ts) || 0) : 0;
+        },
+        set: function (key, data) {
+          if (data === undefined || data === null) return false;
+          var payload = JSON.stringify({ ts: Date.now(), data: data });
+          try {
+            localStorage.setItem(key, payload);
+            return true;
+          } catch (_e) {
+            try {
+              var evictKeys = ['mf_v160_llama_perp_v1', 'mf_v163_llama_perp_v1', 'mf_v163_screener_hist_v1'];
+              for (var i = 0; i < evictKeys.length; i++) {
+                if (evictKeys[i] !== key) localStorage.removeItem(evictKeys[i]);
+              }
+              localStorage.setItem(key, payload);
+              return true;
+            } catch (_e2) {
+              return false;
+            }
+          }
+        }
+      };
+    })();
+  </script>
   <style id="v129InstantBg">
     html { background-color: #f7f8fc; }
     @media (prefers-color-scheme: dark) {
@@ -19859,21 +19918,49 @@ function normalizePersianGlossaryTerms(rawText) {
         }
       }
 
-      // === v77: Explosive Low-Cap Gems Radar State (DexScreener Keyless Multi-Chain) ===
+      // === v164: Explosive Low-Cap Gems Radar State (Persistent SWR Cache) ===
+      const SCR_CACHE_KEY = 'mf_v163_screener_rows_v1';
+      const SCR_TABS_CACHE_KEY = 'mf_v163_screener_tabs_v1';
+      const SCR_HIST_CACHE_KEY = 'mf_v163_screener_hist_v1';
+      const _scrInitCache = (window.__mfSwrCache && window.__mfSwrCache.getEntry(SCR_CACHE_KEY)) || null;
+      const _scrInitData = (_scrInitCache && _scrInitCache.data && Array.isArray(_scrInitCache.data.rows)) ? _scrInitCache.data : null;
       let scrPreset = 'top'; // 'top' | 'hotcoin' | 'meme' | 'inflow' | 'outflow'
-      let scrRows = [];
+      let scrRows = _scrInitData ? _scrInitData.rows : [];
       let scrLoading = false;
       let scrError = '';
-      let scrUpdatedAt = 0;
-      let scrSource = '';
-      let scrStale = false;
-      // v87: 7-day Screener Archive («رصد ۷ روزه») state
+      let scrUpdatedAt = _scrInitData ? (Number(_scrInitData.updatedAt) || Number(_scrInitCache.ts) || 0) : 0;
+      let scrSource = _scrInitData ? String(_scrInitData.source || '') : '';
+      let scrStale = Boolean(_scrInitData && _scrInitData.rows.length > 0);
+      let scrHasFetchedLive = false;
+      let scrTabsCache = (window.__mfSwrCache && window.__mfSwrCache.getData(SCR_TABS_CACHE_KEY)) || {};
+      function _scrPersistRowsAndTabs() {
+        try {
+          if (!window.__mfSwrCache || !Array.isArray(scrRows) || !scrRows.length) return;
+          window.__mfSwrCache.set(SCR_CACHE_KEY, { rows: scrRows, source: scrSource, updatedAt: scrUpdatedAt || Date.now() });
+          if (typeof scrApplyPreset === 'function') {
+            const presets = ['top', 'hotcoin', 'meme', 'inflow', 'outflow'];
+            const nextTabs = {};
+            presets.forEach(pk => {
+              try {
+                const sliced = scrApplyPreset(scrRows, pk);
+                nextTabs[pk] = Array.isArray(sliced) ? sliced.slice(0, 25) : [];
+              } catch (_pe) {}
+            });
+            scrTabsCache = nextTabs;
+            window.__mfSwrCache.set(SCR_TABS_CACHE_KEY, nextTabs);
+          }
+        } catch (_e) {}
+      }
+      // v87/v164: 7-day Screener Archive («رصد ۷ روزه») state with SWR cache
       let scrHistTf = 'all'; // 'all' | '1h' | '4h' | '24h' | '7d'
       let scrHistSort = 'newest'; // 'newest' | 'gain' | 'peak'
-      let scrHistItems = [];
+      let scrHistCacheMap = (window.__mfSwrCache && window.__mfSwrCache.getData(SCR_HIST_CACHE_KEY)) || {};
+      const _scrHistInitKey = `${scrHistTf}|${scrHistSort}`;
+      const _scrHistInitEntry = scrHistCacheMap && scrHistCacheMap[_scrHistInitKey];
+      let scrHistItems = (_scrHistInitEntry && Array.isArray(_scrHistInitEntry.items)) ? _scrHistInitEntry.items : [];
       let scrHistLoading = false;
       let scrHistError = '';
-      let scrHistUpdatedAt = 0;
+      let scrHistUpdatedAt = _scrHistInitEntry ? (Number(_scrHistInitEntry.updatedAt) || 0) : 0;
 
       const RX_CHAIN_LABELS = {
         all: 'همه شبکه‌ها',
@@ -20570,19 +20657,31 @@ function normalizePersianGlossaryTerms(rawText) {
       }
       async function fetchRxScreener(force = false) {
         if (scrLoading) return;
-        if (!force && scrRows.length && Date.now() - scrUpdatedAt < 60000) return;
+        if (!force && scrHasFetchedLive && scrRows.length && Date.now() - scrUpdatedAt < 60000) return;
         scrLoading = true;
         scrError = '';
         const host = document.getElementById('cryptoWatchlistSection');
         if (host) { host.dataset.wlSig = ''; renderCryptoWatchlist(); }
+        const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
         try {
           const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://api.myfeed.agency' };
-          const res = await fetch(`${wCfg.url}/api/screener`, { cache: 'no-store' });
+          const baseUrl = String((wCfg && wCfg.url) || 'https://api.myfeed.agency').replace(/\/+$/, '');
+          const fOpts = { cache: 'no-store' };
+          if (ctrl) fOpts.signal = ctrl.signal;
+          const res = await fetch(`${baseUrl}/api/screener`, fOpts);
           if (res.status === 404) {
-            scrRows = [];
-            scrSource = '';
-            scrStale = false;
-            scrError = 'اندپوینت /api/screener هنوز روی کلودفلر دیپلوی نشده است.';
+            if (!scrRows.length) {
+              scrError = 'اندپوینت /api/screener هنوز روی کلودفلر دیپلوی نشده است.';
+            } else {
+              scrStale = true;
+            }
+          } else if (!res.ok) {
+            if (!scrRows.length) {
+              scrError = 'خطا در دریافت داده اسکرینر از سرور.';
+            } else {
+              scrStale = true;
+            }
           } else {
             const json = await res.json();
             if (json && json.ok && Array.isArray(json.rows) && json.rows.length > 0) {
@@ -20590,21 +20689,24 @@ function normalizePersianGlossaryTerms(rawText) {
               scrSource = String(json.source || 'geckoterminal');
               scrStale = Boolean(json.stale);
               scrUpdatedAt = Date.now();
+              scrHasFetchedLive = true;
               scrError = '';
+              _scrPersistRowsAndTabs();
               if (typeof window.__mfSetStaleFlag === 'function') window.__mfSetStaleFlag('screener', scrStale);
-            } else {
-              scrRows = [];
-              scrSource = '';
-              scrStale = false;
+            } else if (!scrRows.length) {
               scrError = (json && json.error) || 'داده اسکرینر در دسترس نیست.';
+            } else {
+              scrStale = true;
             }
           }
-        } catch {
-          scrRows = [];
-          scrSource = '';
-          scrStale = false;
-          scrError = 'خطا در دریافت داده اسکرینر از سرور.';
+        } catch (_scrErr) {
+          if (!scrRows.length) {
+            scrError = 'خطا در دریافت داده اسکرینر از سرور.';
+          } else {
+            scrStale = true;
+          }
         } finally {
+          if (timer) clearTimeout(timer);
           scrLoading = false;
           if (host) { host.dataset.wlSig = ''; renderCryptoWatchlist(); }
         }
@@ -20651,36 +20753,47 @@ function normalizePersianGlossaryTerms(rawText) {
         if (scrHistLoading) return;
         const tf = scrHistTf || 'all';
         const sort = scrHistSort || 'newest';
+        const hKey = `${tf}|${sort}`;
+        const cachedH = (scrHistCacheMap && scrHistCacheMap[hKey]) || null;
+        if (cachedH && Array.isArray(cachedH.items) && cachedH.items.length > 0 && !scrHistItems.length) {
+          scrHistItems = cachedH.items;
+          scrHistUpdatedAt = Number(cachedH.updatedAt) || 0;
+        }
         if (!force && scrHistUpdatedAt > 0 && Date.now() - scrHistUpdatedAt < 45000 && scrHistItems.length > 0) return;
         scrHistLoading = true;
         scrHistError = '';
         const host = document.getElementById('cryptoWatchlistSection');
         if (host) { host.dataset.wlSig = ''; renderCryptoWatchlist(); }
+        const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
         try {
           const wCfg = typeof getMyFeedWorkerConfig === 'function' ? getMyFeedWorkerConfig() : { url: 'https://api.myfeed.agency' };
-          const baseUrl = (wCfg && wCfg.url) ? wCfg.url : 'https://api.myfeed.agency';
-          const res = await fetch(`${baseUrl}/api/screener/history?tf=${encodeURIComponent(tf)}&sort=${encodeURIComponent(sort)}`, { cache: 'no-store' });
+          const baseUrl = String((wCfg && wCfg.url) || 'https://api.myfeed.agency').replace(/\/+$/, '');
+          const fOpts = { cache: 'no-store' };
+          if (ctrl) fOpts.signal = ctrl.signal;
+          const res = await fetch(`${baseUrl}/api/screener/history?tf=${encodeURIComponent(tf)}&sort=${encodeURIComponent(sort)}`, fOpts);
           if (res.status === 404) {
-            scrHistItems = [];
-            scrHistError = 'NOT_DEPLOYED';
+            if (!scrHistItems.length) scrHistError = 'NOT_DEPLOYED';
           } else if (!res.ok) {
-            scrHistItems = [];
-            scrHistError = 'خطا در دریافت آرشیو رصد ۷ روزه.';
+            if (!scrHistItems.length) scrHistError = 'خطا در دریافت آرشیو رصد ۷ روزه.';
           } else {
             const json = await res.json();
             if (json && json.ok && Array.isArray(json.items)) {
               scrHistItems = json.items;
               scrHistUpdatedAt = Date.now();
               scrHistError = '';
-            } else {
-              scrHistItems = [];
+              if (scrHistCacheMap && typeof scrHistCacheMap === 'object') {
+                scrHistCacheMap[hKey] = { items: json.items.slice(0, 60), updatedAt: scrHistUpdatedAt };
+                if (window.__mfSwrCache) window.__mfSwrCache.set(SCR_HIST_CACHE_KEY, scrHistCacheMap);
+              }
+            } else if (!scrHistItems.length) {
               scrHistError = (json && json.error) || 'آرشیو رصد ۷ روزه در دسترس نیست.';
             }
           }
-        } catch {
-          scrHistItems = [];
-          scrHistError = 'خطا در اتصال به سرور برای دریافت آرشیو رصد ۷ روزه.';
+        } catch (_he) {
+          if (!scrHistItems.length) scrHistError = 'خطا در اتصال به سرور برای دریافت آرشیو رصد ۷ روزه.';
         } finally {
+          if (timer) clearTimeout(timer);
           scrHistLoading = false;
           if (host) { host.dataset.wlSig = ''; renderCryptoWatchlist(); }
         }
@@ -21210,21 +21323,24 @@ function normalizePersianGlossaryTerms(rawText) {
         return `<div class="space-y-2.5">${statusStripHtml}${headerActionHtml}${addBarHtml}${cardsHtml}</div>`;
       }
 
-      // === v69: Live Whale Alert State & Helpers (connected to /api/whales, zero mock data) ===
-      let whaleItems = [];
+      // === v164: Live Whale Alert State & Helpers (Persistent SWR Cache -> /api/whales) ===
+      const WHALES_CACHE_KEY = 'mf_v163_whales_v1';
+      const _whInitEntry = (window.__mfSwrCache && window.__mfSwrCache.getEntry(WHALES_CACHE_KEY)) || null;
+      const _whInitData = (_whInitEntry && _whInitEntry.data && Array.isArray(_whInitEntry.data.items)) ? _whInitEntry.data : null;
+      let whaleItems = _whInitData ? _whInitData.items : [];
       window.__myfeedWhaleItems = whaleItems;
       window.__myfeedOpenWlChart = openWatchlistChartSheet;
       window.__myfeedGetWlCoins = getMergedWatchlistCoins;
       window.__myfeedGetWlDisplayData = getWatchlistDisplayData;
       let whaleLoading = false;
       let whaleError = '';
-      let whaleUpdatedAt = 0;
-      let whaleStale = false;
-      let whaleFilteredCount = 0;
+      let whaleUpdatedAt = _whInitData ? (Number(_whInitData.updatedAt) || Number(_whInitEntry.ts) || 0) : 0;
+      let whaleStale = Boolean(_whInitData && _whInitData.items.length > 0);
+      let whaleFilteredCount = _whInitData ? (Number(_whInitData.filteredCount) || 0) : 0;
       let whaleFilter = 'all'; // 'all' | 'dump_risk' | 'accumulation'
-      let whaleSource = '';
-      let whaleHasFetched = false;
-      let whaleSummary48h = null;
+      let whaleSource = _whInitData ? String(_whInitData.source || '') : '';
+      let whaleHasFetched = false; // always revalidate in background once per session
+      let whaleSummary48h = (_whInitData && _whInitData.summary48h && typeof _whInitData.summary48h === 'object') ? _whInitData.summary48h : null;
 
       function formatWhaleUsdCompact(val) {
         const n = Number(val);
@@ -21461,20 +21577,33 @@ function normalizePersianGlossaryTerms(rawText) {
         try {
           const wCfg = (typeof getMyFeedWorkerConfig === 'function') ? getMyFeedWorkerConfig() : { url: 'https://api.myfeed.agency' };
           const base = String((wCfg && wCfg.url) || 'https://api.myfeed.agency').trim().replace(/\/+$/, '');
-          const resp = await fetch(`${base}/api/whales${force ? '?refresh=1' : ''}`, { signal: ctrl.signal });
+          const resp = await fetch(`${base}/api/whales${force ? '?refresh=1' : ''}`, { signal: ctrl.signal, cache: 'no-store' });
           if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
           const data = await resp.json();
           if (!data || !data.ok || !Array.isArray(data.items)) {
             throw new Error('فرمت پاسخ نامعتبر است');
           }
-          whaleItems = data.items;
-          window.__myfeedWhaleItems = whaleItems;
-          whaleSummary48h = (data.summary48h && typeof data.summary48h === 'object') ? data.summary48h : null;
-          whaleFilteredCount = Number(data.filteredCount) || 0;
+          if (data.items.length > 0 || !whaleItems.length) {
+            whaleItems = data.items;
+            window.__myfeedWhaleItems = whaleItems;
+          }
+          if (data.summary48h && typeof data.summary48h === 'object') {
+            whaleSummary48h = data.summary48h;
+          }
+          whaleFilteredCount = Number(data.filteredCount) || whaleFilteredCount;
           whaleUpdatedAt = Number(data.updatedAt) || Date.now();
           whaleStale = Boolean(data.stale);
-          whaleSource = String(data.source || '');
+          whaleSource = String(data.source || whaleSource || '');
           whaleHasFetched = true;
+          if (window.__mfSwrCache && whaleItems.length > 0) {
+            window.__mfSwrCache.set(WHALES_CACHE_KEY, {
+              items: whaleItems,
+              summary48h: whaleSummary48h,
+              filteredCount: whaleFilteredCount,
+              updatedAt: whaleUpdatedAt,
+              source: whaleSource
+            });
+          }
         } catch (_err) {
           if (!whaleItems.length) {
             whaleError = 'دریافت هشدار نهنگ‌ها ناموفق بود. دوباره تلاش کنید.';
@@ -21830,8 +21959,11 @@ function normalizePersianGlossaryTerms(rawText) {
               }).join('')}</div>`;
             }
           } else {
-            const sorted = scrApplyPreset(scrRows, scrPreset);
-            if (scrLoading && !scrRows.length) {
+            const _liveSorted = scrApplyPreset(scrRows, scrPreset);
+            const sorted = (Array.isArray(_liveSorted) && _liveSorted.length)
+              ? _liveSorted
+              : (Array.isArray(scrTabsCache && scrTabsCache[scrPreset]) ? scrTabsCache[scrPreset] : []);
+            if (scrLoading && !sorted.length && !scrRows.length) {
               scrContent = `<div class="mf-rx-card py-10 flex flex-col items-center gap-2.5">
                 <span class="w-6 h-6 border-2 border-emerald-400/30 border-t-emerald-500 rounded-full animate-spin"></span>
                 <span class="text-xs font-bold opacity-75">در حال اسکن توکن‌های کم‌کپ DEX...</span>
@@ -22977,7 +23109,7 @@ function normalizePersianGlossaryTerms(rawText) {
 
         briefingAutoAttemptedDate = todayKey;
         briefingGenerating = true;
-        briefingStatusMsg = 'در حال تحلیل فیدها و داده‌های زنده اقتصاد کلان با Gemini...';
+        briefingStatusMsg = 'در حال دریافت داده‌های زنده';
         renderMacroBriefing();
 
         try {
@@ -22989,7 +23121,7 @@ function normalizePersianGlossaryTerms(rawText) {
             usedSearch = true;
           } catch (searchErr) {
             // 2) Fallback: synthesize from live economic RSS & fundamental feed headlines
-            briefingStatusMsg = 'در حال تجمیع فیدهای زنده اقتصادی و تولید بریفینگ فارسی...';
+            briefingStatusMsg = 'در حال دریافت داده‌های زنده';
             renderMacroBriefing();
             const headlines = await collectLiveMacroHeadlinesForBriefing();
             parsed = await callGeminiMacroBriefing(geminiKey, false, headlines);
@@ -26190,10 +26322,18 @@ function normalizePersianGlossaryTerms(rawText) {
           if (wlElM) wlElM.classList.add('hidden');
           const mbElM = document.getElementById('macroBriefingSection');
           if (mbElM) mbElM.classList.add('hidden');
-          if (typeof window.mountMarketsTab === 'function') window.mountMarketsTab();
+          try {
+            if (typeof window.mountMarketsTab === 'function') window.mountMarketsTab();
+          } catch (_mkErr) {
+            console.warn('[v164 mountMarketsTab]', _mkErr);
+          }
           const ocElM = document.getElementById('onchainMetricsSection');
           if (ocElM) ocElM.classList.toggle('hidden', window.__v156MarketsView === 'perp');
-          if (typeof renderOnchainMetrics === 'function') renderOnchainMetrics();
+          try {
+            if (typeof renderOnchainMetrics === 'function') renderOnchainMetrics();
+          } catch (_ocmErr) {
+            console.warn('[v164 renderOnchainMetrics]', _ocmErr);
+          }
           return;
         }
         if (isLiqTab) {
@@ -27311,7 +27451,12 @@ function normalizePersianGlossaryTerms(rawText) {
             console.warn('[v134 renderFeed]', _rfErr);
             if (feedContainer) {
               feedContainer.classList.remove('hidden');
-              feedContainer.innerHTML = '<div class="glass-surface rounded-3xl p-8 text-center space-y-2"><h3 class="text-sm font-bold text-white">خطا در نمایش برخی از خبرها</h3><p class="text-xs text-slate-400">لطفاً دکمه بروزرسانی را بزنید یا صفحه را مجدد باز کنید.</p></div>';
+              if (!state.onlyBookmarks && state.activeTab === 'markets') {
+                feedContainer.classList.add('hidden');
+                feedContainer.innerHTML = '';
+              } else {
+                feedContainer.innerHTML = '<div class="glass-surface rounded-3xl p-8 text-center space-y-2"><h3 class="text-sm font-bold text-white">خطا در نمایش برخی از خبرها</h3><p class="text-xs text-slate-400">لطفاً دکمه بروزرسانی را بزنید یا صفحه را مجدد باز کنید.</p></div>';
+              }
             }
           }
         } else {
@@ -40815,14 +40960,14 @@ ${JSON.stringify(compactPayload)}`;
     </div>
     <div class="v86-modal-body space-y-3 text-[12.5px] leading-relaxed">
       <div class="v86-kpi-card space-y-1.5">
-        <div class="text-base font-black" dir="ltr">myFeed <span class="mf-v86-drawer-tag" dir="rtl">ورژن ۳</span></div>
+        <div class="text-base font-black" dir="ltr">myFeed <span class="mf-v86-drawer-tag" dir="rtl">ورژن ۳ · v164</span></div>
         <p class="opacity-80">مای‌فید؛ مرجع یکپارچه رصد و تحلیل بازار رمزارز، اقتصاد کلان و هوش مصنوعی به زبان فارسی. تازه‌ترین اخبار، تحلیل‌های تخصصی و ابزارهای پیشرفته پایش بازار، برای تصمیم‌گیری دقیق‌تر و آگاهانه‌تر.</p>
         <p class="font-bold opacity-95 mt-1">مای‌فید؛ دید دقیق‌، تصمیم آگاهانه‌.</p>
       </div>
       <div class="v86-kpi-grid">
         <div class="v86-kpi-card">
           <div class="v86-kpi-lbl">نسخه فرانت‌اند</div>
-          <div class="v86-kpi-val" dir="rtl">ورژن ۳</div>
+          <div class="v86-kpi-val" dir="ltr">v164</div>
         </div>
         <div class="v86-kpi-card">
           <div class="v86-kpi-lbl">ایده و طراحی</div>
@@ -46449,7 +46594,12 @@ ${JSON.stringify(compactPayload)}`;
   </div>
   <script>
   (function() {
-    window.__mfHuntersState = { loading: false, error: '', items: [], updatedAt: 0, pushStatus: '', pushBusy: false, filter: 'all', limit: 25 };
+    (function() {
+      const _hc = (window.__mfSwrCache && window.__mfSwrCache.getData('mf_v163_hunters_v1')) || null;
+      const _hItems = (_hc && Array.isArray(_hc.items)) ? _hc.items : [];
+      const _hTs = (_hc && Number(_hc.updatedAt)) || 0;
+      window.__mfHuntersState = { loading: false, error: '', items: _hItems, updatedAt: _hTs, pushStatus: '', pushBusy: false, filter: 'all', limit: 25, hasLive: false };
+    })();
     window.__mfHunterFavKeys = new Set();
 
     const RADAR_CAT_META = [
@@ -46673,7 +46823,7 @@ ${JSON.stringify(compactPayload)}`;
     window.__mfFetchTopHunters = async function(force) {
       const st = window.__mfHuntersState;
       if (st.loading) return;
-      if (!force && st.items.length > 0 && (Date.now() - st.updatedAt < 45000)) return;
+      if (!force && st.hasLive && st.items.length > 0 && (Date.now() - st.updatedAt < 45000)) return;
       st.loading = true;
       st.error = '';
       refreshWl();
@@ -46683,14 +46833,23 @@ ${JSON.stringify(compactPayload)}`;
         if (!res.ok || !data || !data.ok) {
           throw new Error((data && data.error) || ('خطای سرور (HTTP ' + res.status + ')'));
         }
-        st.items = Array.isArray(data.hunters) ? data.hunters : [];
+        const nextItems = Array.isArray(data.hunters) ? data.hunters : [];
+        if (nextItems.length > 0 || !st.items.length) {
+          st.items = nextItems;
+        }
         st.updatedAt = Date.now();
+        st.hasLive = true;
         window.__mfHunterFavKeys.clear();
         st.items.forEach(function(h) {
           if (h && h.isFavorite) window.__mfHunterFavKeys.add(normKey(h.chain, h.address));
         });
+        if (window.__mfSwrCache && st.items.length > 0) {
+          window.__mfSwrCache.set('mf_v163_hunters_v1', { items: st.items, updatedAt: st.updatedAt });
+        }
       } catch (err) {
-        st.error = String((err && err.message) || 'دریافت لیست هانترها ناموفق بود.');
+        if (!st.items.length) {
+          st.error = String((err && err.message) || 'دریافت لیست هانترها ناموفق بود.');
+        }
       } finally {
         st.loading = false;
         refreshWl();
@@ -46941,7 +47100,7 @@ ${JSON.stringify(compactPayload)}`;
   </script>
 
 <script>
-/* === v156: News/Analysis 2-Segment Hub + Markets Tab (Market Pulse & Perp. DEX) === */
+/* === v164: News/Analysis 2-Segment Hub + Markets Tab (Market Pulse & Perp. DEX) === */
 (function() {
   'use strict';
 
@@ -46960,19 +47119,30 @@ ${JSON.stringify(compactPayload)}`;
     return V156_WORKER_BASE;
   }
 
-  function _v160ReadCache(key, maxAgeMs) {
+  function shortAddr(addr) {
+    const s = String(addr || '').trim();
+    if (s.length <= 12) return s || '—';
+    return s.slice(0, 6) + '…' + s.slice(-4);
+  }
+  function _v160ReadCache(key, _maxAgeMs, fallbackKeys) {
     try {
+      if (window.__mfSwrCache) {
+        return window.__mfSwrCache.getData(key, fallbackKeys);
+      }
       const raw = localStorage.getItem(key);
       if (!raw) return null;
       const obj = JSON.parse(raw);
       if (!obj || !obj.data) return null;
-      if (maxAgeMs && obj.ts && (Date.now() - Number(obj.ts)) > maxAgeMs) return null;
       return obj.data;
     } catch (_e) { return null; }
   }
   function _v160WriteCache(key, data) {
     try {
       if (data == null) return;
+      if (window.__mfSwrCache) {
+        window.__mfSwrCache.set(key, data);
+        return;
+      }
       localStorage.setItem(key, JSON.stringify({ ts: Date.now(), data }));
     } catch (_e) {}
   }
@@ -47113,15 +47283,15 @@ ${JSON.stringify(compactPayload)}`;
   // --- 2. MARKETS TAB (Market Pulse | Perp. DEX) ---
   window.__v156MarketsView = 'pulse';
   let _mkMounted = false;
-  let _pulseData = _v160ReadCache('mf_v160_pulse_cache_v1', 30 * 60 * 1000);
-  let _perpData = _v160ReadCache('mf_v160_perp_data_v1', 15 * 60 * 1000);
+  let _pulseData = _v160ReadCache('mf_v163_pulse_cache_v1', 0, ['mf_v160_pulse_cache_v1']);
+  let _perpData = _v160ReadCache('mf_v163_perp_data_v1', 0, ['mf_v160_perp_data_v1']);
   let _pulseLoading = false;
   let _perpLoading = false;
   let _traceResult = null;
   let _traceLoading = false;
   let _traceError = '';
 
-  let _v158StblFallback = _v160ReadCache('mf_v160_stbl_cache_v1', 60 * 60 * 1000);
+  let _v158StblFallback = _v160ReadCache('mf_v163_stbl_cache_v1', 0, ['mf_v160_stbl_cache_v1']);
   let _v158StblFallbackTried = false;
 
   async function loadStablecoinFallback() {
@@ -47155,7 +47325,7 @@ ${JSON.stringify(compactPayload)}`;
         change7dPct: totalPrevWeek > 0 ? ((totalNow - totalPrevWeek) / totalPrevWeek) * 100 : null,
         top: scored.slice(0, 4)
       };
-      _v160WriteCache('mf_v160_stbl_cache_v1', _v158StblFallback);
+      _v160WriteCache('mf_v163_stbl_cache_v1', _v158StblFallback);
       renderPulsePanel();
     } catch (_e) {
       // silent best-effort fallback
@@ -47188,9 +47358,7 @@ ${JSON.stringify(compactPayload)}`;
     const el = document.getElementById('v156MkPulsePanel');
     if (!el) return;
     const { expHost } = ensurePulseHosts(el);
-    if (typeof window.renderOnchainMetrics === 'function') {
-      window.renderOnchainMetrics();
-    }
+    try { if (typeof window.renderOnchainMetrics === 'function') window.renderOnchainMetrics(); } catch (_ocErr) { console.warn('[v164 onchain]', _ocErr); }
 
     const d = _pulseData || {};
     const comms = Array.isArray(d.commodities) ? d.commodities : [];
@@ -47237,7 +47405,7 @@ ${JSON.stringify(compactPayload)}`;
         }).join('')}</div>`
       : (_pulseLoading
           ? `<div class="v158-worker-note">در حال دریافت دیتای زنده کالاها و فلزات کلان...</div>`
-          : `<div class="v158-worker-note">پس از آپدیت ورکر به v115، دیتای زنده کالاها و استیبل‌کوین‌ها فعال می‌شود.</div>`);
+          : `<div class="v158-worker-note">در حال حاضر دیتای زنده کالاها و فلزات کلان در دسترس نیست. لطفاً مجدداً تلاش کنید.</div>`);
 
     const topStablesHtml = Array.isArray(stb.top) && stb.top.length
       ? stb.top.map(s => `<span style="font-size:10.5px;color:#94a3b8;white-space:nowrap;direction:ltr;unicode-bidi:isolate;"><strong>${esc(s.symbol)}</strong> ${fmtUsdCompact(s.mcapUsd)}</span>`).join('<span style="opacity:.35;">•</span>')
@@ -47258,7 +47426,7 @@ ${JSON.stringify(compactPayload)}`;
         ${topStablesHtml ? `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:${hasBreadth ? '10px' : '0'};direction:ltr;justify-content:flex-start;">${topStablesHtml}</div>` : ''}
       `
       : (!hasWorkerPulse && !_pulseLoading
-          ? `<div class="v158-worker-note">پس از آپدیت ورکر به v115، دیتای زنده کالاها و استیبل‌کوین‌ها فعال می‌شود.</div>`
+          ? `<div class="v158-worker-note">در حال حاضر دیتای زنده جریان استیبل‌کوین‌ها در دسترس نیست. لطفاً مجدداً تلاش کنید.</div>`
           : `<div class="v158-worker-note">در حال دریافت جریان استیبل‌کوین‌ها...</div>`);
 
     const breadthBlock = hasBreadth
@@ -47294,12 +47462,12 @@ ${JSON.stringify(compactPayload)}`;
     `;
   }
 
-  // --- v159: Restored Original Perp DEXs (Hyperliquid · Aster) + Live Client Fallbacks + Expansion ---
+  // --- v164: Restored Original Perp DEXs (Hyperliquid · Aster) + Live Client Fallbacks + Expansion ---
   window.__v159PerpVenue = window.__v159PerpVenue || 'hyperliquid';
-  let _pdxOrigCache = _v160ReadCache('mf_v162_pdx_orig_v1', 15 * 60 * 1000);
+  let _pdxOrigCache = _v160ReadCache('mf_v163_pdx_orig_v1', 0, ['mf_v162_pdx_orig_v1']);
   let _pdxOrigLoading = false;
   let _pdxOrigError = '';
-  let _pdxLlamaFallback = _v160ReadCache('mf_v160_llama_perp_v1', 60 * 60 * 1000);
+  let _pdxLlamaFallback = _v160ReadCache('mf_v163_llama_perp_v1', 0, ['mf_v160_llama_perp_v1']);
   let _pdxLlamaTried = false;
 
   function _pdxEsc(v) { return esc(v); }
@@ -47869,7 +48037,7 @@ ${JSON.stringify(compactPayload)}`;
       found.sort((a, b) => b.total24h - a.total24h);
       if (found.length) {
         _pdxLlamaFallback = found.slice(0, 6);
-        _v160WriteCache('mf_v160_llama_perp_v1', _pdxLlamaFallback);
+        _v160WriteCache('mf_v163_llama_perp_v1', _pdxLlamaFallback);
         renderPerpPanel();
       }
     } catch (_e) { /* silent fallback */ }
@@ -47882,16 +48050,27 @@ ${JSON.stringify(compactPayload)}`;
     try {
       const base = getApiBase();
       const qs = force ? '?refresh=1' : '';
-      let resp = await _v160FetchWithTimeout(`${base}/api/markets/pulse${qs}`, null, 5000);
+      let resp = await _v160FetchWithTimeout(`${base}/api/markets/pulse${qs}`, { cache: 'no-store' }, 12000);
       if (!resp.ok && resp.status === 404) {
-        resp = await _v160FetchWithTimeout(`${base}/api/market-pulse${qs}`, null, 5000);
+        resp = await _v160FetchWithTimeout(`${base}/api/market-pulse${qs}`, { cache: 'no-store' }, 12000);
       }
       if (resp.ok) {
-        _pulseData = await resp.json();
-        _v160WriteCache('mf_v160_pulse_cache_v1', _pulseData);
+        const fresh = await resp.json();
+        if (fresh && typeof fresh === 'object') {
+          const prev = _pulseData && typeof _pulseData === 'object' ? _pulseData : {};
+          const merged = Object.assign({}, prev, fresh);
+          if ((!Array.isArray(fresh.commodities) || !fresh.commodities.length) && Array.isArray(prev.commodities) && prev.commodities.length) {
+            merged.commodities = prev.commodities;
+          }
+          if ((!fresh.stablecoins || fresh.stablecoins.totalUsd == null) && prev.stablecoins && prev.stablecoins.totalUsd != null) {
+            merged.stablecoins = prev.stablecoins;
+          }
+          _pulseData = merged;
+          _v160WriteCache('mf_v163_pulse_cache_v1', _pulseData);
+        }
       }
     } catch (_e) {
-      // Keep last good or show Persian notice
+      // Keep last good cached pulse data
     } finally {
       _pulseLoading = false;
       renderPulsePanel();
@@ -47907,12 +48086,28 @@ ${JSON.stringify(compactPayload)}`;
 
     // Fire Worker /api/perp-dex and direct HL/Aster IN PARALLEL for instant loading
     const base = getApiBase();
+    const _wReq = _v160FetchWithTimeout(`${base}/api/perp-dex${force ? '?refresh=1' : ''}`, { cache: 'no-store' }, 10000)
+      .then(r => r.ok ? r.json() : null)
+      .then(wJson => {
+        if (wJson) {
+          _perpData = wJson;
+          _v160WriteCache('mf_v163_perp_data_v1', wJson);
+          const early = _v164MergePerp(wJson, null);
+          if (early) {
+            _pdxOrigCache = early;
+            _v160WriteCache('mf_v163_pdx_orig_v1', early);
+            renderPerpPanel();
+          }
+        }
+        return wJson;
+      })
+      .catch(() => null);
     const [wRes, dRes] = await Promise.allSettled([
-      _v160FetchWithTimeout(`${base}/api/perp-dex${force ? '?refresh=1' : ''}`, null, 4500).then(r => r.ok ? r.json() : null),
+      _wReq,
       fetchDirectHyperliquidAndAster()
     ]);
 
-    function _v162NormalizeVenue(raw, isHl) {
+    function _v164NormalizeVenue(raw, isHl) {
       if (!raw || typeof raw !== 'object') return { ok: false, topPairs: [] };
       const totalVol24h = Number(raw.totalVol24h ?? raw.totalVol24hUsd ?? 0) || 0;
       const totalOiUsd = Number(raw.totalOiUsd ?? 0) || 0;
@@ -47955,11 +48150,11 @@ ${JSON.stringify(compactPayload)}`;
       };
     }
 
-    function _v162MergePerp(workerRaw, directRaw) {
-      const wHl = _v162NormalizeVenue(workerRaw && workerRaw.hyperliquid, true);
-      const wAs = _v162NormalizeVenue(workerRaw && workerRaw.aster, false);
-      const dHl = _v162NormalizeVenue(directRaw && directRaw.hyperliquid, true);
-      const dAs = _v162NormalizeVenue(directRaw && directRaw.aster, false);
+    function _v164MergePerp(workerRaw, directRaw) {
+      const wHl = _v164NormalizeVenue(workerRaw && workerRaw.hyperliquid, true);
+      const wAs = _v164NormalizeVenue(workerRaw && workerRaw.aster, false);
+      const dHl = _v164NormalizeVenue(directRaw && directRaw.hyperliquid, true);
+      const dAs = _v164NormalizeVenue(directRaw && directRaw.aster, false);
 
       const pickVenue = (w, d) => {
         if (w.ok && w.topPairs.length && w.totalVol24h > 0 && w.avgFunding8h !== null) return w;
@@ -48009,12 +48204,12 @@ ${JSON.stringify(compactPayload)}`;
     const dVal = dRes.status === 'fulfilled' ? dRes.value : null;
     if (wVal) {
       _perpData = wVal;
-      _v160WriteCache('mf_v160_perp_data_v1', wVal);
+      _v160WriteCache('mf_v163_perp_data_v1', wVal);
     }
-    const merged = _v162MergePerp(wVal, dVal);
+    const merged = _v164MergePerp(wVal, dVal);
     if (merged) {
       _pdxOrigCache = merged;
-      _v160WriteCache('mf_v162_pdx_orig_v1', merged);
+      _v160WriteCache('mf_v163_pdx_orig_v1', merged);
     } else if (!_pdxOrigCache) {
       _pdxOrigError = 'Unable to reach Hyperliquid or Aster APIs right now.';
     }
@@ -48161,14 +48356,15 @@ ${JSON.stringify(compactPayload)}`;
           if (!btn) return;
           window.__v156MarketsView = btn.dataset.mkView === 'perp' ? 'perp' : 'pulse';
           syncMarketsSegUI();
-          if (window.__v156MarketsView === 'perp' && !_perpData) loadPerpData(false);
-          else if (window.__v156MarketsView === 'pulse' && !_pulseData) loadPulseData(false);
+          if (window.__v156MarketsView === 'perp') loadPerpData(false);
+          else if (window.__v156MarketsView === 'pulse') loadPulseData(false);
         });
       }
       renderPulsePanel();
       renderPerpPanel();
       if (typeof window.fetchLiveOnchainStats === 'function') window.fetchLiveOnchainStats();
       loadPulseData(false);
+      loadPerpData(false);
     }
     syncMarketsSegUI();
   };
