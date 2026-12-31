@@ -20519,7 +20519,7 @@ function normalizePersianGlossaryTerms(rawText) {
           summaryBannerHtml = `<div class="mf-wh-summary-banner" id="whSummary48hBanner">
             <div class="mf-wh-sum-head">
               <div class="mf-wh-sum-title-row">
-                <span class="mf-wh-sum-title">سنتیمنت ۴۸ ساعته نهنگ‌ها</span>
+                <span class="mf-wh-sum-title">سنتیمنت ۷۲ ساعته نهنگ‌ها</span>
                 <span class="mf-wh-smart-badge ${ovCls}">${ovLbl}</span>
               </div>
               <span class="mf-wh-sum-counts">${toPersianDigits(totalCount)} انتقال · ${toPersianDigits(bullCount)} صعودی · ${toPersianDigits(bearCount)} نزولی · ${toPersianDigits(neuCount)} خنثی</span>
@@ -20568,7 +20568,7 @@ function normalizePersianGlossaryTerms(rawText) {
           rowsHtml = `<div class="mf-wh-row" style="text-align:center;opacity:0.78;padding:18px 12px;font-size:11px;">${escapeHtml(whaleError)}</div>`;
         } else if (!filtered.length) {
           const emptyMsg = whaleHasFetched
-            ? (whaleFilter === 'all' ? 'فعلاً انتقال بزرگ تأییدشده‌ای (>= ۲۵ میلیون دلار) ثبت نشده است.' : 'موردی با این فیلتر یافت نشد.')
+            ? (whaleFilter === 'all' ? 'فعلاً انتقال بزرگ تأییدشده‌ای (>= ۱۰ میلیون دلار) ثبت نشده است.' : 'موردی با این فیلتر یافت نشد.')
             : 'در انتظار دریافت داده زنده...';
           rowsHtml = `<div class="mf-wh-row" style="text-align:center;opacity:0.68;padding:18px 12px;font-size:11px;">${emptyMsg}</div>`;
         } else {
@@ -20582,14 +20582,49 @@ function normalizePersianGlossaryTerms(rawText) {
             const cardCls = tone === 'emerald' ? 'is-acc-card' : (tone === 'rose' ? 'is-dump-card' : (tone === 'amber' ? 'is-neutral-card' : 'is-slate-card'));
             const sym = escapeHtml(symRaw);
             const usdText = formatWhaleUsdCompact(it.amountUsd);
-            const venue = (it.direction === 'inflow') ? (it.toLabel || '') : ((it.direction === 'outflow') ? (it.fromLabel || '') : '');
-            const venueShort = (venue && venue !== 'کیف‌پول ناشناس' && venue !== 'لیکوییدیشن' && venue !== 'پوزیشن‌های لانگ' && venue !== 'پوزیشن‌های شورت')
-              ? ` · ${escapeHtml(venue)}`
-              : '';
+            const normWhParty = (raw) => {
+              const s = String(raw || '').replace(/\u200c/g, ' ').trim();
+              if (!s) return 'Unknown Whale';
+              const low = s.toLowerCase();
+              if (low === 'unknown' || low === 'نامشخص' || low === 'کیف پول ناشناس' || low === 'نهنگ ناشناس' || /^unknown\s+(wallet|whale)(\s*#?\d+)?$/i.test(low)) {
+                return 'Unknown Whale';
+              }
+              return s;
+            };
+            const cleanFromLbl = normWhParty(it.fromLabel);
+            const cleanToLbl = normWhParty(it.toLabel);
+            const rawVenue = (it.direction === 'inflow') ? cleanToLbl : ((it.direction === 'outflow') ? cleanFromLbl : '');
+            const venue = rawVenue ? normWhParty(rawVenue) : '';
+            const seenTagKeys = new Set();
+            const tags = [];
+            if (Array.isArray(it.confirmTags)) {
+              for (const t of it.confirmTags) {
+                const nt = normWhParty(t);
+                const key = nt.toLowerCase();
+                if (nt && !seenTagKeys.has(key)) {
+                  seenTagKeys.add(key);
+                  tags.push(nt);
+                }
+              }
+            }
+            const safeTags = tags.slice(0, 3);
+            const routeText = `${cleanFromLbl} → ${cleanToLbl}`;
+            const usingFallbackRoute = safeTags.length === 0;
+            const shownLowTokens = new Set();
+            if (usingFallbackRoute) {
+              shownLowTokens.add(cleanFromLbl.toLowerCase());
+              shownLowTokens.add(cleanToLbl.toLowerCase());
+            } else {
+              safeTags.forEach(tg => shownLowTokens.add(String(tg).toLowerCase()));
+            }
+            const venueLow = venue.toLowerCase();
+            const venueIsDup = !venue || venue === 'Unknown Whale' || venue === 'لیکوییدیشن' || venue === 'پوزیشن‌های لانگ' || venue === 'پوزیشن‌های شورت'
+              || shownLowTokens.has(venueLow)
+              || Array.from(shownLowTokens).some(tok => tok && (tok.includes(venueLow) || (venueLow.length >= 4 && venueLow.includes(tok))));
+            const venueShort = !venueIsDup ? ` · ${escapeHtml(venue)}` : '';
             const relTime = formatWhaleRelTime(it.timestamp);
-            const tags = Array.isArray(it.confirmTags) ? it.confirmTags.filter(Boolean).slice(0, 3) : [];
-            const line2Parts = tags.map(t => `<span class="mf-wh-tag">${escapeHtml(String(t))}</span>`).join('');
-            const routeFallback = `<span class="mf-wh-tag">${escapeHtml(it.fromLabel || 'کیف‌پول ناشناس')} ← ${escapeHtml(it.toLabel || 'کیف‌پول ناشناس')}</span>`;
+            const line2Parts = safeTags.map(t => `<span class="mf-wh-tag" dir="ltr">${escapeHtml(t)}</span>`).join('');
+            const routeFallback = `<span class="mf-wh-tag" dir="ltr">${escapeHtml(routeText)}</span>`;
             const rowIdx = whaleItems.indexOf(it);
             const wlMatch = (typeof getMergedWatchlistCoins === 'function')
               ? getMergedWatchlistCoins().find(c => String(c.symbol || '').toUpperCase() === symRaw)
@@ -20615,7 +20650,7 @@ function normalizePersianGlossaryTerms(rawText) {
                 <span class="mf-wh-smart-badge is-${escapeHtml(tone)}"><span class="mf-wh-badge-dot" aria-hidden="true"></span>${escapeHtml(badgeText)}</span>
               </div>
               <div class="mf-wh-card-row">
-                <span class="mf-wh-route">${line2Parts || routeFallback}${venueShort ? `<span class="mf-wh-venue">${venueShort}</span>` : ''}</span>
+                <span class="mf-wh-route" dir="ltr">${line2Parts || routeFallback}${venueShort ? `<span class="mf-wh-venue">${venueShort}</span>` : ''}</span>
                 <span class="mf-wh-time">${escapeHtml(relTime)}</span>
               </div>
             </button>`;
@@ -39350,8 +39385,15 @@ ${JSON.stringify(compactPayload)}`;
       var amtTok = Number(item.amountToken != null ? item.amountToken : item.amount) || 0;
       var tokStr = amtTok > 0 ? (amtTok >= 1e6 ? (amtTok / 1e6).toFixed(2) + 'M ' + sym : Math.round(amtTok).toLocaleString() + ' ' + sym) : '—';
       var usdStr = amtUsd >= 1e9 ? ('$' + (amtUsd / 1e9).toFixed(2) + 'B') : (amtUsd >= 1e6 ? ('$' + (amtUsd / 1e6).toFixed(1) + 'M') : ('$' + Math.round(amtUsd).toLocaleString()));
-      var fromTxt = String(item.fromLabel || 'کیف‌پول ناشناس');
-      var toTxt = String(item.toLabel || 'کیف‌پول ناشناس');
+      var _normWhLbl = function (v) {
+        var s = String(v || '').replace(/\u200c/g, ' ').trim();
+        if (!s) return 'Unknown Whale';
+        var l = s.toLowerCase();
+        if (l === 'unknown' || l === 'نامشخص' || l === 'کیف پول ناشناس' || l === 'نهنگ ناشناس' || /^unknown\s+(wallet|whale)(\s*#?\d+)?$/i.test(l)) return 'Unknown Whale';
+        return s;
+      };
+      var fromTxt = _normWhLbl(item.fromLabel);
+      var toTxt = _normWhLbl(item.toLabel);
       var shamsiStr = (typeof formatFullPersianDateTime === 'function' && item.timestamp) ? formatFullPersianDateTime(item.timestamp) : '';
       var wlCoins = (typeof window.__myfeedGetWlCoins === 'function') ? window.__myfeedGetWlCoins() : [];
       var wlDisplay = (typeof window.__myfeedGetWlDisplayData === 'function') ? window.__myfeedGetWlDisplayData() : { coins: [] };
