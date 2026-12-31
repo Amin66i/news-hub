@@ -559,8 +559,9 @@
       min-height: 0;
     }
     /* v116: Merged Heatmap 2-segment switcher — full-width 50/50 flex split (ID specificity overrides .wl-mode-seg 4-col grid) */
-    #v115HeatmapSeg.v115-hm-seg {
-      display: flex !important;
+    #v115HeatmapSeg.wl-mode-seg.v115-hm-seg {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
       width: 100% !important;
       position: relative !important;
       gap: 4px !important;
@@ -607,24 +608,29 @@
         padding: 8px 5px !important;
       }
     }
-    .v115-hm-panel.hidden {
-      display: none !important;
-    }
-    /* v156: Tab 1 (News / Analysis) 2-segment liquid-glass pill switcher (LTR: News left default, Analysis right) */
-    #v156HomeSubTabSegWrap.hidden {
-      display: none !important;
-    }
-    #v156HomeSubTabSeg.v156-home-seg {
-      display: flex !important;
+
+    /* === v157: News & Markets 2-Segment Glass Pill Switchers (strict 50/50 grid, overrides .wl-mode-seg 4-col grid) === */
+    #v156NewsSeg.wl-mode-seg.v156-seg-wrap,
+    #v156MarketsSeg.wl-mode-seg.v156-seg-wrap,
+    .wl-mode-seg.v156-seg-wrap {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
       width: 100% !important;
       position: relative !important;
       gap: 4px !important;
       padding: 4px !important;
-      margin-bottom: 2px !important;
+      margin: 6px 0 8px !important;
       box-sizing: border-box !important;
       direction: ltr !important;
     }
-    #v156HomeSubTabSeg #v156HomeSubSegSlider {
+    #v156NewsSeg.wl-mode-seg.v156-seg-wrap.hidden,
+    #v156MarketsSeg.wl-mode-seg.v156-seg-wrap.hidden,
+    .wl-mode-seg.v156-seg-wrap.hidden {
+      display: none !important;
+    }
+    #v156NewsSeg.v156-seg-wrap .v156-seg-slider,
+    #v156MarketsSeg.v156-seg-wrap .v156-seg-slider,
+    .wl-mode-seg.v156-seg-wrap .v156-seg-slider {
       position: absolute !important;
       top: 4px !important;
       bottom: 4px !important;
@@ -634,8 +640,15 @@
       transform: translate3d(0, 0, 0);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
-    #v156HomeSubTabSeg .wl-mode-seg-btn {
-      flex: 1 1 0 !important;
+    #v156NewsSeg.v156-seg-wrap[data-seg-idx="1"] .v156-seg-slider,
+    #v156MarketsSeg.v156-seg-wrap[data-seg-idx="1"] .v156-seg-slider,
+    .wl-mode-seg.v156-seg-wrap[data-seg-idx="1"] .v156-seg-slider {
+      transform: translate3d(calc(100% + 4px), 0, 0);
+    }
+    #v156NewsSeg.v156-seg-wrap .wl-mode-seg-btn,
+    #v156MarketsSeg.v156-seg-wrap .wl-mode-seg-btn,
+    .wl-mode-seg.v156-seg-wrap .wl-mode-seg-btn {
+      width: 100% !important;
       min-width: 0 !important;
       flex-direction: row !important;
       min-height: 40px !important;
@@ -649,28 +662,362 @@
       justify-content: center !important;
       align-items: center !important;
       white-space: nowrap !important;
+      box-sizing: border-box !important;
     }
-    #v156HomeSubTabSeg .wl-mode-seg-btn .wl-tab-lbl {
+    #v156NewsSeg.v156-seg-wrap .wl-mode-seg-btn .wl-tab-lbl,
+    #v156MarketsSeg.v156-seg-wrap .wl-mode-seg-btn .wl-tab-lbl,
+    .wl-mode-seg.v156-seg-wrap .wl-mode-seg-btn .wl-tab-lbl {
       direction: ltr;
       white-space: nowrap;
       line-height: 1.2;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    @media (max-width: 390px) {
-      #v156HomeSubTabSeg .wl-mode-seg-btn {
-        font-size: 11.5px !important;
-        padding: 8px 6px !important;
-      }
+    #v156NewsSegOuter {
+      padding: 4px 16px 0;
     }
-    /* v156: Full-width spacious Market Pulse on standalone Analysis (تحلیل) tab */
-    @media (min-width: 1024px) {
-      #desktopMainGrid.is-full-width #onchainMetricsSection {
-        max-width: 1080px;
-        margin-left: auto;
-        margin-right: auto;
-        padding-top: 12px;
-      }
+    #v156NewsSegOuter.hidden {
+      display: none !important;
+    }
+
+    /* Markets Tab Surface */
+    #marketsTabSection {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Plus Jakarta Sans', 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    }
+    .v156-mk-panel.hidden {
+      display: none !important;
+    }
+    .v156-mk-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 2px 0 10px;
+    }
+    .v156-mk-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #f8fafc;
+    }
+    html[data-theme="light"] .v156-mk-title {
+      color: #0f172a;
+    }
+    .v156-mk-sub {
+      font-size: 10.5px;
+      color: #94a3b8;
+      margin-top: 1px;
+    }
+    html[data-theme="light"] .v156-mk-sub {
+      color: #64748b;
+    }
+    .v156-mk-card {
+      border-radius: 18px;
+      padding: 12px;
+      background: rgba(15, 23, 42, 0.56);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      margin-bottom: 10px;
+      direction: ltr;
+      text-align: left;
+    }
+    html[data-theme="light"] .v156-mk-card {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+    .v156-mk-sec-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    html[data-theme="light"] .v156-mk-sec-label {
+      color: #475569;
+    }
+    .v156-regime-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .v156-regime-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(148, 163, 184, 0.14);
+      color: #e2e8f0;
+    }
+    html[data-theme="light"] .v156-regime-pill { color: #1e293b; }
+    .v156-regime-pill.is-on { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.42); color: #34d399; }
+    html[data-theme="light"] .v156-regime-pill.is-on { color: #047857; }
+    .v156-regime-pill.is-off { background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.42); color: #fb7185; }
+    html[data-theme="light"] .v156-regime-pill.is-off { color: #be123c; }
+    .v156-regime-pill.is-rotation { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.42); color: #38bdf8; }
+    html[data-theme="light"] .v156-regime-pill.is-rotation { color: #0369a1; }
+
+    .v156-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .v156-kpi-box {
+      border-radius: 12px;
+      padding: 7px 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      text-align: center;
+      min-width: 0;
+    }
+    html[data-theme="light"] .v156-kpi-box {
+      background: rgba(15, 23, 42, 0.03);
+      border-color: rgba(15, 23, 42, 0.07);
+    }
+    .v156-kpi-lbl {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    html[data-theme="light"] .v156-kpi-lbl { color: #64748b; }
+    .v156-kpi-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    html[data-theme="light"] .v156-kpi-val { color: #0f172a; }
+    .v156-kpi-sub {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Commodities 2-col grid */
+    .v156-comm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .v156-comm-card {
+      border-radius: 14px;
+      padding: 10px 10px 9px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      direction: ltr;
+      text-align: left;
+    }
+    html[data-theme="light"] .v156-comm-card {
+      background: rgba(248, 250, 252, 0.85);
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+    .v156-comm-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .v156-comm-sym {
+      font-size: 11px;
+      font-weight: 800;
+      color: #e2e8f0;
+      letter-spacing: 0.02em;
+    }
+    html[data-theme="light"] .v156-comm-sym { color: #0f172a; }
+    .v156-comm-name {
+      font-size: 10px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    html[data-theme="light"] .v156-comm-name { color: #64748b; }
+    .v156-comm-bot {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .v156-comm-price {
+      font-size: 14px;
+      font-weight: 800;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    html[data-theme="light"] .v156-comm-price { color: #0f172a; }
+    .v156-chg-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+    }
+    html[data-theme="light"] .v156-chg-badge { color: #475569; }
+    .v156-chg-badge.is-pos { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+    html[data-theme="light"] .v156-chg-badge.is-pos { color: #047857; }
+    .v156-chg-badge.is-neg { background: rgba(244, 63, 94, 0.16); color: #fb7185; }
+    html[data-theme="light"] .v156-chg-badge.is-neg { color: #be123c; }
+    .v156-spark-svg {
+      width: 48px;
+      height: 18px;
+      shrink: 0;
+      display: block;
+    }
+
+    /* Breadth Bar */
+    .v156-breadth-track {
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(244, 63, 94, 0.35);
+      display: flex;
+      margin: 6px 0 5px;
+    }
+    .v156-breadth-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      transition: width 0.35s ease;
+    }
+
+    /* Perp DEX rows & tables */
+    .v156-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 9px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(148, 163, 184, 0.11);
+      margin-bottom: 6px;
+      font-size: 11.5px;
+      color: #e2e8f0;
+      direction: ltr;
+      text-align: left;
+    }
+    .v156-row:last-child { margin-bottom: 0; }
+    html[data-theme="light"] .v156-row {
+      background: rgba(248, 250, 252, 0.85);
+      border-color: rgba(15, 23, 42, 0.07);
+      color: #0f172a;
+    }
+    .v156-spread-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .v156-spread-box {
+      border-radius: 12px;
+      padding: 8px 6px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      text-align: center;
+      min-width: 0;
+    }
+    html[data-theme="light"] .v156-spread-box {
+      background: rgba(248, 250, 252, 0.9);
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+    .v156-side-pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .v156-side-pill.is-long { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+    html[data-theme="light"] .v156-side-pill.is-long { color: #047857; }
+    .v156-side-pill.is-short { background: rgba(244, 63, 94, 0.18); color: #fb7185; }
+    html[data-theme="light"] .v156-side-pill.is-short { color: #be123c; }
+    .v156-tracer-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .v156-tracer-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 36px;
+      border-radius: 12px;
+      padding: 0 11px;
+      font-size: 11.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #f8fafc;
+      direction: ltr;
+      outline: none;
+    }
+    .v156-tracer-input:focus { border-color: rgba(56, 189, 248, 0.65); }
+    html[data-theme="light"] .v156-tracer-input {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(15, 23, 42, 0.16);
+      color: #0f172a;
+    }
+    .v156-tracer-btn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: rgba(14, 165, 233, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #38bdf8;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    html[data-theme="light"] .v156-tracer-btn {
+      background: rgba(14, 165, 233, 0.14);
+      color: #0369a1;
+    }
+    .brand-badge-glass[data-badge-tab="markets"] {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(99, 102, 241, 0.20));
+      border-color: rgba(56, 189, 248, 0.38);
+    }
+    html[data-theme="light"] .brand-badge-glass[data-badge-tab="markets"] {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(99, 102, 241, 0.12));
+      border-color: rgba(14, 165, 233, 0.28);
+    }
+
+    .v115-hm-panel.hidden {
+      display: none !important;
     }
     .v115-hm-market-head {
       display: flex;
@@ -15640,14 +15987,14 @@
 
     <div id="desktopMainGrid" class="desktop-v4-grid">
     <div class="desktop-v4-feed-col">
-    <!-- v156: Home Tab 2-Segment Switcher (LTR: News left default, Analysis right) -->
-    <div id="v156HomeSubTabSegWrap" class="px-4 pt-1.5 pb-1">
-      <div id="v156HomeSubTabSeg" class="wl-mode-seg v156-home-seg" role="tablist" aria-label="انتخاب بخش خبر یا تحلیل" dir="ltr">
-        <span class="wl-seg-slider" id="v156HomeSubSegSlider" aria-hidden="true"></span>
-        <button type="button" role="tab" id="v156HomeSubTabNews" data-home-subtab="news" aria-selected="true" class="wl-mode-seg-btn is-active">
+    <!-- v156: News Hub 2-segment glass pill switcher (Left: News, Right: Analysis) -->
+    <div id="v156NewsSegOuter" class="relative z-20">
+      <div id="v156NewsSeg" class="wl-mode-seg v156-seg-wrap" dir="ltr" role="tablist" aria-label="News or Analysis" data-seg-idx="0">
+        <span class="wl-seg-slider v156-seg-slider" id="v156NewsSegSlider" aria-hidden="true"></span>
+        <button type="button" role="tab" id="v156NewsTabNews" data-news-view="news" aria-selected="true" class="wl-mode-seg-btn is-active">
           <span class="wl-tab-lbl">News</span>
         </button>
-        <button type="button" role="tab" id="v156HomeSubTabAnalysis" data-home-subtab="analysis" aria-selected="false" class="wl-mode-seg-btn">
+        <button type="button" role="tab" id="v156NewsTabAnalysis" data-news-view="analysis" aria-selected="false" class="wl-mode-seg-btn">
           <span class="wl-tab-lbl">Analysis</span>
         </button>
       </div>
@@ -15695,6 +16042,7 @@
     <section id="cryptoWatchlistSection" aria-label="واچ‌لیست قیمت زنده کریپتو" class="hidden px-4 pt-3.5 pb-4 flex-1"></section>
     <section id="macroBriefingSection" aria-label="بریفینگ جامع اقتصاد کلان" class="hidden px-4 pt-3.5"></section>
     <section id="liqMapTabSection" aria-label="هیت‌مپ لیکوییدیشن زنده" class="hidden px-3 pt-3 pb-4 flex-1"></section>
+    <section id="marketsTabSection" aria-label="بازارها و مشتقات" class="hidden px-3.5 pt-2 pb-4 flex-1"></section>
     <section id="inlineToolSection" aria-label="ابزار و مرجع myFeed" class="hidden px-3 pt-3 pb-4 flex-1"></section>
     <main id="feedContainer" class="px-4 pt-3.5 pb-3 space-y-3.5 flex-1"></main>
     </div>
@@ -15731,12 +16079,17 @@
           <span class="text-[8.5px] opacity-75 leading-tight mt-0.5 whitespace-nowrap ltr-inline" lang="en">News</span>
         </button>
 
-        <button type="button" data-tab="analysts" class="tab-btn ios-press min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-[18px] transition-all">
-          <svg class="w-[18px] h-[18px] mb-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l5-5 4 4 9-9M15 7h6v6" />
+        <button type="button" data-tab="markets" class="tab-btn ios-press min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-[18px] transition-all">
+          <svg class="w-[18px] h-[18px] mb-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 17v-5M5 8V6M5 19v-2" />
+            <rect x="3.5" y="8" width="3" height="4" rx="0.8" />
+            <path d="M12 19v-4M12 7V4" />
+            <rect x="10.5" y="7" width="3" height="8" rx="0.8" />
+            <path d="M19 16v-3M19 9V6" />
+            <rect x="17.5" y="9" width="3" height="4" rx="0.8" />
           </svg>
-          <span class="text-[10px] font-bold leading-tight whitespace-nowrap">تحلیل</span>
-          <span class="text-[8.5px] opacity-75 leading-tight mt-0.5 whitespace-nowrap ltr-inline" lang="en">Analysis</span>
+          <span class="text-[10px] font-bold leading-tight whitespace-nowrap">بازارها</span>
+          <span class="text-[8.5px] opacity-75 leading-tight mt-0.5 whitespace-nowrap ltr-inline" lang="en">Markets</span>
         </button>
 
 
@@ -22438,7 +22791,6 @@ function normalizePersianGlossaryTerms(rawText) {
         activeBriefingId: (_mfSafeInitialBriefings[0] && _mfSafeInitialBriefings[0].id) ? _mfSafeInitialBriefings[0].id : '',
         briefingExpanded: false,
         activeTab: 'crypto',
-        homeSubTab: 'news',
         onlyBookmarks: false,
         onlyUnread: false,
         onlyBreaking: false,
@@ -23399,11 +23751,10 @@ function normalizePersianGlossaryTerms(rawText) {
               if (_isUntranslatedEn && !item.translated) return false;
               if (_isUntranslatedEn && !_hasFaVisible) return false;
             }
-            const _effTab = (typeof getEffectiveFeedTab === 'function') ? getEffectiveFeedTab() : state.activeTab;
             if (state.onlyBookmarks) {
               if (!state.bookmarks.has(item.id)) return false;
-            } else if (_effTab === 'crypto') {
-              // Home > News shows Crypto RSS + Telegram + X/Twitter posts assigned to crypto (not analysts/fundamental/ai or On-Chain)
+            } else if (state.activeTab === 'crypto') {
+              // Home tab shows Crypto RSS + Telegram + X/Twitter posts assigned to crypto (not analysts/fundamental/ai or On-Chain)
               const _isTg = typeof isTelegramPostItem === 'function' && isTelegramPostItem(item);
               const _isTw = typeof isSocialTwitterItem === 'function' && isSocialTwitterItem(item);
               const _dest = item.targetTab || '';
@@ -23414,18 +23765,18 @@ function normalizePersianGlossaryTerms(rawText) {
               const _isAssignedOther = _isAnalystTg || (_dest && _dest !== 'crypto') || item.category === 'analysts' || item.category === 'fundamental' || item.category === 'ai';
               const _isHomeSocial = (item.category === 'social' || _isTg || _isTw) && !_isAssignedOther;
               if (!_isHomeSocial && (item.category !== 'crypto' || isOnchainItem(item) || _isAssignedOther)) return false;
-            } else if (_effTab === 'analysts') {
-              // Home > Analysis shows all Analysts + all On-Chain / Glassnode / CryptoQuant items
+            } else if (state.activeTab === 'analysts') {
+              // Route all Analysts + all On-Chain / Glassnode / CryptoQuant items to Analysts tab
               if (item.category !== 'analysts' && item.targetTab !== 'analysts' && !isOnchainItem(item)) return false;
               if (_filterAnalystNoiseEnabled && !isOnchainItem(item) && isAnalystPostOffTopic(item)) {
                 _lastFilteredNoiseCount++;
                 if (!_showFilteredAnalystNoise) return false;
               }
             } else {
-              if (item.category !== _effTab && item.targetTab !== _effTab) return false;
+              if (item.category !== state.activeTab && item.targetTab !== state.activeTab) return false;
             }
 
-            if (!state.onlyBookmarks && _effTab === 'analysts' && state.analystGroup !== 'all') {
+            if (!state.onlyBookmarks && state.activeTab === 'analysts' && state.analystGroup !== 'all') {
               if (state.activeFilter === 'All') {
                 const tagLow = `${item.tag || ''} ${item.title || ''}`.toLowerCase();
                 if (state.analystGroup === 'onchain' && !(isOnchainItem(item) || /on-?chain/i.test(tagLow))) return false;
@@ -23437,14 +23788,14 @@ function normalizePersianGlossaryTerms(rawText) {
             if (!state.onlyBookmarks && state.onlyUnread && !isItemUnread(item, state.seenIds)) {
               return false;
             }
-            if (!state.onlyBookmarks && state.onlyBreaking && !isStrictBreakingItem(item, _effTab)) {
+            if (!state.onlyBookmarks && state.onlyBreaking && !isStrictBreakingItem(item, state.activeTab)) {
               return false;
             }
             if (!state.onlyBookmarks && state.activeSource && state.activeSource !== 'all') {
               if (!matchesSelectedSource(item, state.activeSource)) return false;
             }
 
-            if (!state.onlyBookmarks && _effTab === 'analysts' && state.activeOnchainMetric && state.activeOnchainMetric !== 'all') {
+            if (!state.onlyBookmarks && state.activeTab === 'analysts' && state.activeOnchainMetric && state.activeOnchainMetric !== 'all') {
               const ocMeta = ONCHAIN_INDICATORS.find(m => m.key === state.activeOnchainMetric);
               if (ocMeta) {
                 const ocHay = getOnchainSearchHaystack(item);
@@ -23457,7 +23808,7 @@ function normalizePersianGlossaryTerms(rawText) {
               const hayLower = hay.toLowerCase();
               const fLower = state.activeFilter.toLowerCase();
               if (state.activeFilter === 'Breaking') {
-                const isBreak = isStrictBreakingItem(item, _effTab);
+                const isBreak = isStrictBreakingItem(item, state.activeTab);
                 if (!isBreak) return false;
               } else if (TOPIC_MATCHERS[state.activeFilter]) {
                 const matched = hayLower.includes(fLower) || TOPIC_MATCHERS[state.activeFilter].test(hay);
@@ -23484,55 +23835,6 @@ function normalizePersianGlossaryTerms(rawText) {
         });
 
         return filtered.map(x => x.item);
-      }
-
-      function getEffectiveFeedTab() {
-        if (state.activeTab === 'crypto') {
-          return state.homeSubTab === 'analysis' ? 'analysts' : 'crypto';
-        }
-        return state.activeTab;
-      }
-
-      function renderHomeSubTabSeg() {
-        const wrap = document.getElementById('v156HomeSubTabSegWrap');
-        const seg = document.getElementById('v156HomeSubTabSeg');
-        if (!wrap || !seg) return;
-        const hasInline = Boolean(window.__mfActiveInlineSection);
-        const show = !hasInline && !state.onlyBookmarks && state.activeTab === 'crypto';
-        wrap.classList.toggle('hidden', !show);
-        if (!show) return;
-
-        const isAnalysis = state.homeSubTab === 'analysis';
-        const btnNews = document.getElementById('v156HomeSubTabNews');
-        const btnAnalysis = document.getElementById('v156HomeSubTabAnalysis');
-        const slider = document.getElementById('v156HomeSubSegSlider');
-        if (btnNews) {
-          btnNews.classList.toggle('is-active', !isAnalysis);
-          btnNews.setAttribute('aria-selected', String(!isAnalysis));
-        }
-        if (btnAnalysis) {
-          btnAnalysis.classList.toggle('is-active', isAnalysis);
-          btnAnalysis.setAttribute('aria-selected', String(isAnalysis));
-        }
-        if (slider) {
-          slider.style.transform = isAnalysis ? 'translate3d(calc(100% + 4px), 0, 0)' : 'translate3d(0, 0, 0)';
-        }
-      }
-
-      function setHomeSubTab(nextSubTab) {
-        const next = nextSubTab === 'analysis' ? 'analysis' : 'news';
-        if (state.homeSubTab === next) return;
-        state.homeSubTab = next;
-        state.activeFilter = 'All';
-        state.activeSource = 'all';
-        state.activeOnchainMetric = 'all';
-        renderHomeSubTabSeg();
-        try { renderQuickFilters(); } catch (_rqErr) {}
-        try { renderSourceFilters(); } catch (_rsErr) {}
-        try { renderFeed(); } catch (_rfErr) {}
-        if (typeof triggerMfPanelEnter === 'function') {
-          triggerMfPanelEnter(document.getElementById('feedContainer'));
-        }
       }
 
       const TAB_BADGE_STYLES = {
@@ -23616,6 +23918,7 @@ function normalizePersianGlossaryTerms(rawText) {
         fundamental: { bg: 'rgba(16, 185, 129, 0.20)', border: 'rgba(52, 211, 153, 0.34)' },
         ai: { bg: 'rgba(168, 85, 247, 0.20)', border: 'rgba(192, 132, 252, 0.34)' },
         liqmap: { bg: 'rgba(155, 50, 97, 0.20)', border: 'rgba(227, 107, 91, 0.38)' },
+        markets: { bg: 'rgba(56, 189, 248, 0.20)', border: 'rgba(56, 189, 248, 0.38)' },
         watchlist: { bg: 'rgba(45, 212, 191, 0.20)', border: 'rgba(45, 212, 191, 0.34)' }
       };
 
@@ -23626,7 +23929,8 @@ function normalizePersianGlossaryTerms(rawText) {
           tabActivePill.style.opacity = '0';
           return;
         }
-        const activeBtn = bottomTabBarEl.querySelector(`.tab-btn[data-tab="${state.activeTab}"]`);
+        const _pillTab = (state.activeTab === 'analysts') ? 'crypto' : state.activeTab;
+        const activeBtn = bottomTabBarEl.querySelector(`.tab-btn[data-tab="${_pillTab}"]`);
         if (!activeBtn) {
           tabActivePill.style.opacity = '0';
           return;
@@ -23674,7 +23978,7 @@ function normalizePersianGlossaryTerms(rawText) {
       }
 
       function renderQuickFilters() {
-        if (!state.onlyBookmarks && getEffectiveFeedTab() === 'analysts') {
+        if (!state.onlyBookmarks && state.activeTab === 'analysts') {
           const groupKeys = ['all', 'onchain', 'ta', 'macro'];
           const activeManagedX = (typeof _managedSocialCache !== 'undefined' && Array.isArray(_managedSocialCache.x))
             ? _managedSocialCache.x
@@ -24116,14 +24420,13 @@ function normalizePersianGlossaryTerms(rawText) {
 
       function renderSourceFilters() {
         if (!sourceFilterRowWrap || !sourceFilterRow) return;
-        if (state.onlyBookmarks || state.activeTab === 'watchlist' || state.activeTab === 'liqmap' || state.activeTab === 'analysts') {
+        if (state.onlyBookmarks || state.activeTab === 'watchlist' || state.activeTab === 'liqmap') {
           sourceFilterRowWrap.classList.add('hidden');
           return;
         }
 
-        const _effSourceTab = getEffectiveFeedTab();
-        const sources = getTabSourceOptions(_effSourceTab, state.items, loadCustomRssSources());
-        const tabKeyNow = String(_effSourceTab || '').toLowerCase();
+        const sources = getTabSourceOptions(state.activeTab, state.items, loadCustomRssSources());
+        const tabKeyNow = String(state.activeTab || '').toLowerCase();
         const tgTabAccounts = (typeof _managedSocialCache !== 'undefined' && Array.isArray(_managedSocialCache.tg))
           ? _managedSocialCache.tg.filter(t => t && t.channel && String(t.targetTab || 'crypto').toLowerCase() === tabKeyNow)
           : [];
@@ -24955,7 +25258,6 @@ function normalizePersianGlossaryTerms(rawText) {
       function getCurrentFeedFilterKey() {
         return JSON.stringify([
           state.activeTab || '',
-          state.homeSubTab || 'news',
           state.activeFilter || '',
           state.activeSource || 'all',
           state.analystGroup || 'all',
@@ -25155,7 +25457,7 @@ function normalizePersianGlossaryTerms(rawText) {
           const sentiment = SENTIMENT_META[_effectiveSentKey] || SENTIMENT_META.neutral;
           const _isAiCard = state.activeTab === 'ai' || item.category === 'ai';
           const _hideAiSentiment = _isAiCard && _effectiveSentKey !== 'important';
-          const hideBreakingPill = _hideAiSentiment || (_effectiveSentKey === 'important' && (getEffectiveFeedTab() === 'analysts' || item.category === 'analysts'));
+          const hideBreakingPill = _hideAiSentiment || (_effectiveSentKey === 'important' && (state.activeTab === 'analysts' || item.category === 'analysts'));
           const hasMetrics = Array.isArray(item.metrics) && item.metrics.length > 0;
           const hasPoints = Array.isArray(item.keyPoints) && item.keyPoints.length > 0;
           const catLabelMap = { analysts: 'تحلیلگران', social: 'Social Media', crypto: 'کریپتو', fundamental: 'فاندامنتال', ai: 'هوش مصنوعی (AI)' };
@@ -25545,6 +25847,10 @@ function normalizePersianGlossaryTerms(rawText) {
         if (hasInline) {
           const liqTabEl0 = document.getElementById('liqMapTabSection');
           if (liqTabEl0) liqTabEl0.classList.add('hidden');
+          const mkTabEl0 = document.getElementById('marketsTabSection');
+          if (mkTabEl0) mkTabEl0.classList.add('hidden');
+          const nsOuter0 = document.getElementById('v156NewsSegOuter');
+          if (nsOuter0) nsOuter0.classList.add('hidden');
           const ffbEl0 = document.getElementById('floatingFilterBar');
           if (ffbEl0) ffbEl0.classList.add('hidden');
           const wlEl0 = document.getElementById('cryptoWatchlistSection');
@@ -25553,21 +25859,49 @@ function normalizePersianGlossaryTerms(rawText) {
           if (mbEl0) mbEl0.classList.add('hidden');
           const ocEl0 = document.getElementById('onchainMetricsSection');
           if (ocEl0) ocEl0.classList.add('hidden');
-          const hsEl0 = document.getElementById('v156HomeSubTabSegWrap');
-          if (hsEl0) hsEl0.classList.add('hidden');
           detachFeedObserver();
           if (feedContainer) feedContainer.classList.add('hidden');
           const sentinelEl0 = document.getElementById('feedSentinel');
           if (sentinelEl0) sentinelEl0.classList.add('hidden');
           return;
         }
+        const _isNewsHubTab = !state.onlyBookmarks && (state.activeTab === 'crypto' || state.activeTab === 'analysts');
+        const _newsSegOuter = document.getElementById('v156NewsSegOuter');
+        if (_newsSegOuter) _newsSegOuter.classList.toggle('hidden', !_isNewsHubTab);
+        if (typeof window.__v156SyncNewsSegUI === 'function') window.__v156SyncNewsSegUI();
+
+        const marketsTabEl = document.getElementById('marketsTabSection');
+        const isMarketsTab = !state.onlyBookmarks && state.activeTab === 'markets';
+        if (marketsTabEl) marketsTabEl.classList.toggle('hidden', !isMarketsTab);
+
         const liqTabEl = document.getElementById('liqMapTabSection');
         const isLiqTab = !state.onlyBookmarks && state.activeTab === 'liqmap';
         if (liqTabEl) liqTabEl.classList.toggle('hidden', !isLiqTab);
-        const isAnalystsDashboardTab = !state.onlyBookmarks && state.activeTab === 'analysts';
         const ffbEl = document.getElementById('floatingFilterBar');
-        if (ffbEl) ffbEl.classList.toggle('hidden', isLiqTab || isAnalystsDashboardTab);
-        renderHomeSubTabSeg();
+        if (ffbEl) ffbEl.classList.toggle('hidden', isLiqTab || isMarketsTab || (!state.onlyBookmarks && state.activeTab === 'watchlist'));
+        // Scope Breaking pill strictly to News (hide inside Analysis)
+        const _brkBtnScope = document.getElementById('breakingToggleBtn');
+        if (_brkBtnScope) _brkBtnScope.classList.toggle('hidden', !state.onlyBookmarks && state.activeTab === 'analysts');
+
+        if (isMarketsTab) {
+          if (window.__mfHeroCarouselTimer) {
+            clearInterval(window.__mfHeroCarouselTimer);
+            window.__mfHeroCarouselTimer = null;
+          }
+          detachFeedObserver();
+          feedContainer.innerHTML = '';
+          feedContainer.classList.add('hidden');
+          const sentinelElM = document.getElementById('feedSentinel');
+          if (sentinelElM) sentinelElM.classList.add('hidden');
+          const wlElM = document.getElementById('cryptoWatchlistSection');
+          if (wlElM) wlElM.classList.add('hidden');
+          const mbElM = document.getElementById('macroBriefingSection');
+          if (mbElM) mbElM.classList.add('hidden');
+          const ocElM = document.getElementById('onchainMetricsSection');
+          if (ocElM) ocElM.classList.add('hidden');
+          if (typeof window.mountMarketsTab === 'function') window.mountMarketsTab();
+          return;
+        }
         if (isLiqTab) {
           if (window.__mfHeroCarouselTimer) {
             clearInterval(window.__mfHeroCarouselTimer);
@@ -25585,7 +25919,7 @@ function normalizePersianGlossaryTerms(rawText) {
           if (typeof window.mountLiqMapInline === 'function') window.mountLiqMapInline();
           return;
         }
-        if (!state.onlyBookmarks && (state.activeTab === 'watchlist' || state.activeTab === 'analysts')) {
+        if (!state.onlyBookmarks && state.activeTab === 'watchlist') {
           if (window.__mfHeroCarouselTimer) {
             clearInterval(window.__mfHeroCarouselTimer);
             window.__mfHeroCarouselTimer = null;
@@ -25595,12 +25929,6 @@ function normalizePersianGlossaryTerms(rawText) {
           feedContainer.classList.add('hidden');
           const sentinelEl = document.getElementById('feedSentinel');
           if (sentinelEl) sentinelEl.classList.add('hidden');
-          if (state.activeTab === 'analysts') {
-            const mbEl = document.getElementById('macroBriefingSection');
-            if (mbEl) mbEl.classList.add('hidden');
-            const wlEl = document.getElementById('cryptoWatchlistSection');
-            if (wlEl) wlEl.classList.add('hidden');
-          }
           return;
         }
         feedContainer.classList.remove('hidden');
@@ -25645,7 +25973,7 @@ function normalizePersianGlossaryTerms(rawText) {
         }
 
         const isDesktopHero = (window.innerWidth >= 1024)
-          && getEffectiveFeedTab() === 'crypto'
+          && state.activeTab === 'crypto'
           && !state.onlyBookmarks
           && (!state.activeFilter || String(state.activeFilter).toLowerCase() === 'all')
           && !String(state.searchQuery || '').trim();
@@ -26479,18 +26807,18 @@ function normalizePersianGlossaryTerms(rawText) {
       window.syncOnchainMetricsPlacement = syncOnchainMetricsPlacement;
 
       function renderOnchainMetrics() {
-        if ((state.activeTab === 'analysts' || (typeof window !== 'undefined' && window.innerWidth >= 1024)) && !state.onchainExpanded) {
+        if (typeof window !== 'undefined' && window.innerWidth >= 1024 && !state.onchainExpanded) {
           state.onchainExpanded = true;
         }
         if (!onchainMetricsSection) return;
         const isDesktopV4 = (typeof window !== 'undefined') && window.innerWidth >= 1024;
-        syncOnchainMetricsPlacement(isDesktopV4 && state.activeTab !== 'analysts');
+        syncOnchainMetricsPlacement(isDesktopV4);
         const show = isDesktopV4
           ? (state.activeTab !== 'watchlist' && state.activeTab !== 'liqmap')
           : (!state.onlyBookmarks && state.activeTab === 'analysts');
         onchainMetricsSection.classList.toggle('hidden', !show);
         const _dg = document.getElementById('desktopMainGrid');
-        if (_dg) _dg.classList.toggle('is-full-width', isDesktopV4 && (state.activeTab === 'watchlist' || state.activeTab === 'liqmap' || state.activeTab === 'analysts'));
+        if (_dg) _dg.classList.toggle('is-full-width', isDesktopV4 && (state.activeTab === 'watchlist' || state.activeTab === 'liqmap'));
         if (!show) return;
 
         const cached = safeGetStorage(STORAGE_KEY_ONCHAIN, null);
@@ -26667,7 +26995,6 @@ function normalizePersianGlossaryTerms(rawText) {
       }
       function renderAll() {
         try { renderTabs(); } catch (_rtErr) { console.warn('[v134 renderTabs]', _rtErr); }
-        try { renderHomeSubTabSeg(); } catch (_rhsErr) { console.warn('[v156 renderHomeSubTabSeg]', _rhsErr); }
         try { renderQuickFilters(); } catch (_rqErr) { console.warn('[v134 renderQuickFilters]', _rqErr); }
         try { renderSourceFilters(); } catch (_rsErr) { console.warn('[v134 renderSourceFilters]', _rsErr); }
         try { renderCryptoWatchlist(); } catch (_rwErr) { console.warn('[v134 renderCryptoWatchlist]', _rwErr); }
@@ -26843,15 +27170,6 @@ function normalizePersianGlossaryTerms(rawText) {
       }});
 
       // --- Event Listeners ---
-      const v156HomeSubSegEl = document.getElementById('v156HomeSubTabSeg');
-      if (v156HomeSubSegEl) {
-        v156HomeSubSegEl.addEventListener('click', (e) => {
-          const b = e.target.closest('[data-home-subtab]');
-          if (!b) return;
-          setHomeSubTab(b.getAttribute('data-home-subtab') || 'news');
-        });
-      }
-
       tabButtons.forEach(btn => {
         btn.addEventListener('click', () => {
           const nextTab = btn.dataset.tab;
@@ -26868,7 +27186,11 @@ function normalizePersianGlossaryTerms(rawText) {
           }
           window.__mfCurrentActiveTab = nextTab;
           state.onlyBookmarks = false;
-          state.activeTab = nextTab;
+          if (nextTab === 'crypto' && window.__v156NewsView === 'analysis') {
+            state.activeTab = 'analysts';
+          } else {
+            state.activeTab = nextTab;
+          }
           state.activeFilter = 'All';
           if (typeof window.__mfSyncCollapsedDockIcon === 'function') window.__mfSyncCollapsedDockIcon();
           state.activeSource = 'all';
@@ -26882,8 +27204,8 @@ function normalizePersianGlossaryTerms(rawText) {
             triggerMfPanelEnter(document.getElementById('cryptoWatchlistSection'));
           } else if (state.activeTab === 'liqmap') {
             triggerMfPanelEnter(document.getElementById('liqMapTabSection'));
-          } else if (state.activeTab === 'analysts') {
-            triggerMfPanelEnter(document.getElementById('onchainMetricsSection'));
+          } else if (state.activeTab === 'markets') {
+            triggerMfPanelEnter(document.getElementById('marketsTabSection'));
           } else {
             triggerMfPanelEnter(document.getElementById('feedContainer'));
           }
@@ -26957,6 +27279,10 @@ function normalizePersianGlossaryTerms(rawText) {
           _radarSearchTimer = setTimeout(() => applyRadarInlineSearch(state.searchQuery), 140);
           return;
         }
+        if (state.activeTab === 'markets') {
+          if (typeof window.__v156ApplyMarketsSearch === 'function') window.__v156ApplyMarketsSearch(state.searchQuery);
+          return;
+        }
         renderFeed();
       });
 
@@ -26967,6 +27293,11 @@ function normalizePersianGlossaryTerms(rawText) {
         clearSearchBtn.classList.remove('flex');
         if (state.activeTab === 'watchlist') {
           applyRadarInlineSearch('');
+          searchInput.focus();
+          return;
+        }
+        if (state.activeTab === 'markets') {
+          if (typeof window.__v156ApplyMarketsSearch === 'function') window.__v156ApplyMarketsSearch('');
           searchInput.focus();
           return;
         }
@@ -26986,7 +27317,7 @@ function normalizePersianGlossaryTerms(rawText) {
         const pill = e.target.closest('.filter-pill');
         if (!pill) return;
         const nextFilter = pill.dataset.filter;
-        if (!state.onlyBookmarks && getEffectiveFeedTab() === 'analysts' && state.activeFilter === nextFilter) {
+        if (!state.onlyBookmarks && state.activeTab === 'analysts' && state.activeFilter === nextFilter) {
           state.activeFilter = 'All';
         } else {
           state.activeFilter = nextFilter;
@@ -29835,7 +30166,8 @@ ${JSON.stringify(compactPayload)}`;
       }
 
       const TAB_READING_ORDER = ['crypto', 'analysts', 'social', 'fundamental', 'ai'];
-      const TAB_FA_NAMES = { crypto: 'کریپتو', analysts: 'تحلیل', social: 'Social Media', fundamental: 'فاندامنتال', ai: 'هوش مصنوعی' };
+      const TAB_FA_NAMES = { crypto: 'کریپتو', analysts: 'تحلیل',
+        markets: 'بازارها', social: 'Social Media', fundamental: 'فاندامنتال', ai: 'هوش مصنوعی' };
       function getTranslationTabPriority(card) {
         if (!card) return 99;
         if (card.category === state.activeTab) return 0;
@@ -31228,6 +31560,7 @@ ${JSON.stringify(compactPayload)}`;
       const TARGET_TAB_FA_MAP = {
         crypto: 'کریپتو',
         analysts: 'تحلیل',
+        markets: 'بازارها',
         fundamental: 'فاندامنتال',
         ai: 'تکنولوژی'
       };
@@ -34500,7 +34833,8 @@ ${JSON.stringify(compactPayload)}`;
       window.shouldDropTelegramAsDuplicate = shouldDropTelegramAsDuplicate;
 
       const ALLOWED_TARGET_TABS_CLIENT = new Set(['crypto', 'analysts', 'fundamental', 'ai']);
-      const TARGET_TAB_LABELS_FA = { crypto: 'کریپتو', analysts: 'تحلیل', fundamental: 'فاندامنتال', ai: 'تکنولوژی' };
+      const TARGET_TAB_LABELS_FA = { crypto: 'کریپتو', analysts: 'تحلیل',
+        markets: 'بازارها', fundamental: 'فاندامنتال', ai: 'تکنولوژی' };
       function normalizeTargetTabClient(raw) {
         const val = String(raw || '').trim().toLowerCase();
         return ALLOWED_TARGET_TABS_CLIENT.has(val) ? val : 'crypto';
@@ -37492,6 +37826,7 @@ ${JSON.stringify(compactPayload)}`;
       const CAT_LABELS_FA = {
         crypto: 'کریپتو',
         analysts: 'تحلیل',
+        markets: 'بازارها',
         fundamental: 'اقتصاد و کلان',
         ai: 'تکنولوژی',
         social: 'شبکه‌های اجتماعی',
@@ -38684,6 +39019,7 @@ ${JSON.stringify(compactPayload)}`;
     const TAB_LABELS_FA = {
       crypto: 'کریپتو',
       analysts: 'تحلیل',
+        markets: 'بازارها',
       fundamental: 'فاندامنتال',
       ai: 'تکنولوژی',
       liqmap: 'هیت‌مپ',
@@ -39225,6 +39561,7 @@ ${JSON.stringify(compactPayload)}`;
     const TAB_LABELS = {
       crypto: 'کریپتو',
       analysts: 'تحلیل',
+        markets: 'بازارها',
       fundamental: 'فاندامنتال',
       ai: 'تکنولوژی',
       liqmap: 'هیت‌مپ',
@@ -40445,7 +40782,7 @@ ${JSON.stringify(compactPayload)}`;
       if (typeof window.__mfSyncCollapsedDockIcon === 'function') window.__mfSyncCollapsedDockIcon();
 
       // Hide other middle-frame views
-      ['floatingFilterBar', 'feedContainer', 'feedSentinel', 'cryptoWatchlistSection', 'macroBriefingSection', 'liqMapTabSection', 'onchainMetricsSection'].forEach(id => {
+      ['floatingFilterBar', 'feedContainer', 'feedSentinel', 'cryptoWatchlistSection', 'macroBriefingSection', 'liqMapTabSection', 'marketsTabSection', 'v156NewsSegOuter', 'onchainMetricsSection'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
       });
@@ -46298,5 +46635,605 @@ ${JSON.stringify(compactPayload)}`;
     window.__mfSyncRadarBellBadge();
   })();
   </script>
+
+<script>
+/* === v156: News/Analysis 2-Segment Hub + Markets Tab (Market Pulse & Perp. DEX) === */
+(function() {
+  'use strict';
+
+  const V156_WORKER_BASE = (typeof window.MYFEED_WORKER_BASE === 'string' && window.MYFEED_WORKER_BASE)
+    ? window.MYFEED_WORKER_BASE.replace(/\/+$/, '')
+    : (window.location.hostname.includes('workers.dev') || window.location.hostname.includes('myfeed') ? window.location.origin : '');
+
+  function getApiBase() {
+    try {
+      if (typeof WORKER_BASE_URL === 'string' && WORKER_BASE_URL) return WORKER_BASE_URL.replace(/\/+$/, '');
+      if (typeof API_BASE === 'string' && API_BASE) return API_BASE.replace(/\/+$/, '');
+      if (typeof window.MYFEED_API_BASE === 'string' && window.MYFEED_API_BASE) return window.MYFEED_API_BASE.replace(/\/+$/, '');
+      const ls = localStorage.getItem('myfeed_worker_url') || localStorage.getItem('mf_worker_url') || '';
+      if (ls && /^https?:\/\//i.test(ls)) return ls.replace(/\/+$/, '');
+    } catch (_e) {}
+    return V156_WORKER_BASE;
+  }
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function fmtUsdCompact(v) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return '—';
+    const abs = Math.abs(n);
+    const sign = n < 0 ? '-' : '';
+    if (abs >= 1e12) return `${sign}$${(abs / 1e12).toFixed(2)}T`;
+    if (abs >= 1e9) return `${sign}$${(abs / 1e9).toFixed(2)}B`;
+    if (abs >= 1e6) return `${sign}$${(abs / 1e6).toFixed(2)}M`;
+    if (abs >= 1e3) return `${sign}$${(abs / 1e3).toFixed(1)}K`;
+    return `${sign}$${abs.toFixed(abs >= 100 ? 0 : 2)}`;
+  }
+
+  function fmtPrice(v) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return '—';
+    if (n >= 1000) return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (n >= 10) return n.toFixed(2);
+    return n.toFixed(3);
+  }
+
+  function fmtPct(v, showPlus) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return '—';
+    const p = (showPlus && n > 0) ? '+' : '';
+    return `${p}${n.toFixed(2)}%`;
+  }
+
+  function chgClass(v) {
+    const n = Number(v);
+    if (!Number.isFinite(n) || n === 0) return '';
+    return n > 0 ? 'is-pos' : 'is-neg';
+  }
+
+  function buildSparkSvg(points, isPos) {
+    if (!Array.isArray(points) || points.length < 2) {
+      return '<svg class="v156-spark-svg" viewBox="0 0 48 18" aria-hidden="true"></svg>';
+    }
+    const nums = points.map(Number).filter(Number.isFinite);
+    if (nums.length < 2) return '<svg class="v156-spark-svg" viewBox="0 0 48 18" aria-hidden="true"></svg>';
+    const min = Math.min(...nums);
+    const max = Math.max(...nums);
+    const range = (max - min) || 1;
+    const coords = nums.map((val, i) => {
+      const x = (i / (nums.length - 1)) * 46 + 1;
+      const y = 16 - ((val - min) / range) * 14;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(' ');
+    const stroke = isPos === true ? '#10b981' : (isPos === false ? '#f43f5e' : '#94a3b8');
+    return `<svg class="v156-spark-svg" viewBox="0 0 48 18" fill="none" aria-hidden="true"><polyline points="${coords}" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  }
+
+  // --- 1. NEWS / ANALYSIS 2-SEGMENT SWITCHER ---
+  window.__v156NewsView = 'news';
+  window.__v156NewsScroll = { news: 0, analysis: 0 };
+
+  window.__v156SyncNewsSegUI = function() {
+    const seg = document.getElementById('v156NewsSeg');
+    if (!seg) return;
+    const curTab = (typeof state !== 'undefined' && state.activeTab) ? state.activeTab : 'crypto';
+    const isAnalysis = curTab === 'analysts';
+    window.__v156NewsView = isAnalysis ? 'analysis' : 'news';
+    seg.setAttribute('data-seg-idx', isAnalysis ? '1' : '0');
+    const bNews = document.getElementById('v156NewsTabNews');
+    const bAnal = document.getElementById('v156NewsTabAnalysis');
+    if (bNews) {
+      bNews.classList.toggle('is-active', !isAnalysis);
+      bNews.setAttribute('aria-selected', String(!isAnalysis));
+    }
+    if (bAnal) {
+      bAnal.classList.toggle('is-active', isAnalysis);
+      bAnal.setAttribute('aria-selected', String(isAnalysis));
+    }
+  };
+
+  function bindNewsSeg() {
+    const seg = document.getElementById('v156NewsSeg');
+    if (!seg || seg.dataset.v156Bound) return;
+    seg.dataset.v156Bound = '1';
+    seg.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-news-view]');
+      if (!btn) return;
+      const view = btn.dataset.newsView === 'analysis' ? 'analysis' : 'news';
+      const targetTab = view === 'analysis' ? 'analysts' : 'crypto';
+      if (typeof state === 'undefined' || state.activeTab === targetTab) return;
+
+      // Save independent scroll position for leaving segment
+      const leavingKey = state.activeTab === 'analysts' ? 'analysis' : 'news';
+      window.__v156NewsScroll[leavingKey] = Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0);
+
+      window.__v156NewsView = view;
+      state.onlyBookmarks = false;
+      state.activeTab = targetTab;
+      state.activeFilter = 'All';
+      state.activeSource = 'all';
+      state.activeOnchainMetric = 'all';
+      if (typeof renderAll === 'function') renderAll();
+      if (typeof window.__v156SyncNewsSegUI === 'function') window.__v156SyncNewsSegUI();
+      if (targetTab === 'analysts') {
+        if (typeof fetchLiveOnchainStats === 'function') fetchLiveOnchainStats(false);
+        if (typeof window.ensureMarketPulseLoaded === 'function') window.ensureMarketPulseLoaded(false);
+      }
+      // Restore independent scroll position for target segment
+      const restoreY = Number(window.__v156NewsScroll[view] || 0);
+      requestAnimationFrame(() => window.scrollTo({ top: restoreY, behavior: 'auto' }));
+    });
+  }
+
+  // --- 2. MARKETS TAB (Market Pulse | Perp. DEX) ---
+  window.__v156MarketsView = 'pulse';
+  let _mkMounted = false;
+  let _pulseData = null;
+  let _perpData = null;
+  let _pulseLoading = false;
+  let _perpLoading = false;
+  let _traceResult = null;
+  let _traceLoading = false;
+  let _traceError = '';
+
+  function renderPulsePanel() {
+    const el = document.getElementById('v156MkPulsePanel');
+    if (!el) return;
+    if (_pulseLoading && !_pulseData) {
+      el.innerHTML = `<div class="v156-mk-card" style="text-align:center;padding:24px;color:#94a3b8;font-size:12px;">Loading live Market Pulse...</div>`;
+      return;
+    }
+    const d = _pulseData || {};
+    const reg = d.regime || { label: '—', tone: 'neutral', signals: [] };
+    const fg = d.fearGreed || {};
+    const dom = d.dominance || {};
+    const comms = Array.isArray(d.commodities) ? d.commodities : [];
+    const stb = d.stablecoins || {};
+    const br = d.breadth || {};
+    const dh = d.derivativesHeat || {};
+
+    const toneCls = reg.tone === 'on' ? 'is-on' : (reg.tone === 'off' ? 'is-off' : (reg.tone === 'rotation' ? 'is-rotation' : ''));
+    const greenW = Number.isFinite(Number(br.greenPct)) ? Math.max(0, Math.min(100, Number(br.greenPct))) : 50;
+
+    const commCards = comms.map(c => {
+      const ch = Number(c.changePct);
+      const isPos = Number.isFinite(ch) ? ch >= 0 : null;
+      return `
+        <div class="v156-comm-card" data-mk-filter="${esc((c.displaySymbol || '') + ' ' + (c.name || '') + ' ' + (c.symbol || ''))}">
+          <div class="v156-comm-top">
+            <span class="v156-comm-sym">${esc(c.displaySymbol || c.symbol || '—')}</span>
+            <span class="v156-chg-badge ${chgClass(c.changePct)}">${fmtPct(c.changePct, true)}</span>
+          </div>
+          <div class="v156-comm-name">${esc(c.name || '')}</div>
+          <div class="v156-comm-bot">
+            <span class="v156-comm-price">${c.price != null ? fmtPrice(c.price) : '—'}</span>
+            ${buildSparkSvg(c.spark, isPos)}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const topStablesHtml = Array.isArray(stb.top) && stb.top.length
+      ? stb.top.map(s => `<span style="font-size:10.5px;color:#94a3b8;white-space:nowrap;"><strong>${esc(s.symbol)}</strong> ${fmtUsdCompact(s.mcapUsd)}</span>`).join('<span style="opacity:.35;">•</span>')
+      : '';
+
+    el.innerHTML = `
+      <div class="v156-mk-head">
+        <div>
+          <div class="v156-mk-title">Market Pulse</div>
+          <div class="v156-mk-sub">Multi-asset regime, commodities, stablecoins &amp; derivatives</div>
+        </div>
+        <button type="button" id="v156PulseRefreshBtn" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-sky-300 shrink-0" aria-label="Refresh Market Pulse">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+        </button>
+      </div>
+
+      <!-- 1. Market Regime & Macro Strip -->
+      <div class="v156-mk-card" data-mk-filter="regime fear greed btc eth usdt dominance">
+        <div class="v156-mk-sec-label">
+          <span>Market Regime &amp; Macro Strip</span>
+          <span style="font-size:9.5px;font-weight:600;opacity:.75;">${d.updatedAt ? esc(new Date(d.updatedAt).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})) : '—'}</span>
+        </div>
+        <div class="v156-regime-row">
+          <span class="v156-regime-pill ${toneCls}">${esc(reg.label || '—')}</span>
+          <span style="font-size:10.5px;color:#94a3b8;">${Array.isArray(reg.signals) ? esc(reg.signals.join(' · ')) : ''}</span>
+        </div>
+        <div class="v156-kpi-strip">
+          <div class="v156-kpi-box">
+            <div class="v156-kpi-lbl">Fear &amp; Greed</div>
+            <div class="v156-kpi-val">${fg.value != null ? esc(fg.value) : '—'}</div>
+            <div class="v156-kpi-sub">${esc(fg.classification || '—')}</div>
+          </div>
+          <div class="v156-kpi-box">
+            <div class="v156-kpi-lbl">BTC.D</div>
+            <div class="v156-kpi-val">${dom.btc != null ? Number(dom.btc).toFixed(1) + '%' : '—'}</div>
+            <div class="v156-kpi-sub">Share</div>
+          </div>
+          <div class="v156-kpi-box">
+            <div class="v156-kpi-lbl">ETH.D</div>
+            <div class="v156-kpi-val">${dom.eth != null ? Number(dom.eth).toFixed(1) + '%' : '—'}</div>
+            <div class="v156-kpi-sub">Share</div>
+          </div>
+          <div class="v156-kpi-box">
+            <div class="v156-kpi-lbl">USDT.D</div>
+            <div class="v156-kpi-val">${dom.usdt != null ? Number(dom.usdt).toFixed(1) + '%' : '—'}</div>
+            <div class="v156-kpi-sub">Share</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Commodities & Macro Metals -->
+      <div class="v156-mk-card">
+        <div class="v156-mk-sec-label">
+          <span>Commodities &amp; Macro Metals</span>
+          <span style="font-size:9.5px;font-weight:600;opacity:.75;">Yahoo 1D</span>
+        </div>
+        <div class="v156-comm-grid">
+          ${commCards || '<div style="font-size:11.5px;color:#94a3b8;">No live commodity data available.</div>'}
+        </div>
+      </div>
+
+      <!-- 3. Capital Flow & Market Breadth -->
+      <div class="v156-mk-card" data-mk-filter="stablecoins usdt usdc liquidity breadth">
+        <div class="v156-mk-sec-label">
+          <span>Capital Flow &amp; Breadth</span>
+          <span style="font-size:9.5px;font-weight:600;opacity:.75;">DefiLlama · Top 100</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:10px;color:#94a3b8;font-weight:700;">Stablecoin Total Market Cap</div>
+            <div style="font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;">${stb.totalUsd != null ? fmtUsdCompact(stb.totalUsd) : '—'}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <span class="v156-chg-badge ${chgClass(stb.change24hPct)}">24h ${fmtPct(stb.change24hPct, true)}</span>
+            <span class="v156-chg-badge ${chgClass(stb.change7dPct)}">7d ${fmtPct(stb.change7dPct, true)}</span>
+          </div>
+        </div>
+        ${topStablesHtml ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:7px;">${topStablesHtml}</div>` : ''}
+        <div style="margin-top:11px;">
+          <div style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;">
+            <span style="color:#10b981;">Advancers: ${br.advancers != null ? br.advancers : '—'}</span>
+            <span style="color:#94a3b8;">${br.greenPct != null ? br.greenPct.toFixed(1) + '% Green' : '—'}</span>
+            <span style="color:#f43f5e;">Decliners: ${br.decliners != null ? br.decliners : '—'}</span>
+          </div>
+          <div class="v156-breadth-track"><div class="v156-breadth-fill" style="width:${greenW}%;"></div></div>
+        </div>
+      </div>
+
+      <!-- 4. Derivatives Heat Summary -->
+      <div class="v156-mk-card" data-mk-filter="derivatives funding open interest hyperliquid aster">
+        <div class="v156-mk-sec-label">
+          <span>Derivatives Heat Summary</span>
+          <span style="font-size:9.5px;font-weight:600;opacity:.75;">Perp DEX Live</span>
+        </div>
+        <div class="v156-kpi-strip" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:2px;">
+          <div class="v156-kpi-box">
+            <div class="v156-kpi-lbl">Avg Funding (Ann.)</div>
+            <div class="v156-kpi-val" style="color:${Number(dh.avgFundingAnnPct) > 0 ? '#10b981' : (Number(dh.avgFundingAnnPct) < 0 ? '#f43f5e' : 'inherit')};">${fmtPct(dh.avgFundingAnnPct, true)}</div>
+          </div>
+          <div class="v156-kpi-box">
+            <div class="v156-kpi-lbl">HL Open Interest</div>
+            <div class="v156-kpi-val">${fmtUsdCompact(dh.totalTrackedOiUsd)}</div>
+          </div>
+          <div class="v156-kpi-box">
+            <div class="v156-kpi-lbl">HL / Aster 24h Vol</div>
+            <div class="v156-kpi-val" style="font-size:11.5px;">${fmtUsdCompact(dh.hlVol24hUsd)} / ${fmtUsdCompact(dh.asterVol24hUsd)}</div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const rb = document.getElementById('v156PulseRefreshBtn');
+    if (rb) rb.addEventListener('click', () => loadPulseData(true));
+  }
+
+  function renderPerpPanel() {
+    const el = document.getElementById('v156MkPerpPanel');
+    if (!el) return;
+    if (_perpLoading && !_perpData) {
+      el.innerHTML = `<div class="v156-mk-card" style="text-align:center;padding:24px;color:#94a3b8;font-size:12px;">Loading live Perp. DEX data...</div>`;
+      return;
+    }
+    const d = _perpData || {};
+    const spreads = Array.isArray(d.spreads) ? d.spreads : [];
+    const venues = Array.isArray(d.venues) ? d.venues : [];
+    const wallets = Array.isArray(d.trackedWallets) ? d.trackedWallets : [];
+
+    const spreadHtml = spreads.map(s => `
+      <div class="v156-spread-box" data-mk-filter="${esc(s.coin)} funding spread hyperliquid aster">
+        <div style="font-size:11.5px;font-weight:800;">${esc(s.coin)}</div>
+        <div style="font-size:10px;color:#94a3b8;margin-top:2px;">HL ${fmtPct(s.hlAnnPct, true)}</div>
+        <div style="font-size:10px;color:#94a3b8;">Ast ${fmtPct(s.asterAnnPct, true)}</div>
+        <div class="v156-chg-badge ${chgClass(s.spreadAnnPct)}" style="margin-top:4px;">Δ ${fmtPct(s.spreadAnnPct, true)}</div>
+      </div>
+    `).join('');
+
+    const venuesHtml = venues.length ? venues.map(v => `
+      <div class="v156-row" data-mk-filter="${esc(v.name)} ${esc(v.key)} perp dex volume">
+        <div style="min-width:0;">
+          <div style="font-weight:800;">${esc(v.name)}</div>
+          <div style="font-size:10px;color:#94a3b8;">7d ${fmtUsdCompact(v.vol7dUsd)} · 30d ${fmtUsdCompact(v.vol30dUsd)}</div>
+        </div>
+        <div style="text-align:right;shrink:0;">
+          <div style="font-weight:800;font-variant-numeric:tabular-nums;">${fmtUsdCompact(v.vol24hUsd)}</div>
+          <span class="v156-chg-badge ${chgClass(v.change1dPct)}">${fmtPct(v.change1dPct, true)}</span>
+        </div>
+      </div>
+    `).join('') : '<div style="font-size:11.5px;color:#94a3b8;">No live venue overview returned.</div>';
+
+    const walletsHtml = wallets.length ? wallets.map(w => {
+      const posRows = (Array.isArray(w.positions) && w.positions.length)
+        ? w.positions.slice(0, 6).map(p => `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 0;border-top:1px solid rgba(148,163,184,0.1);font-size:10.5px;">
+              <div style="display:flex;align-items:center;gap:5px;min-width:0;">
+                <span class="v156-side-pill ${p.side === 'Long' ? 'is-long' : 'is-short'}">${esc(p.side)}</span>
+                <strong>${esc(p.coin)}</strong>
+                <span style="color:#94a3b8;">${p.leverage != null ? esc(p.leverage) + 'x' : ''}</span>
+              </div>
+              <div style="text-align:right;font-variant-numeric:tabular-nums;">
+                <span>${p.positionValueUsd != null ? fmtUsdCompact(p.positionValueUsd) : '—'}</span>
+                <span style="margin-left:6px;font-weight:800;color:${Number(p.unrealizedPnlUsd) >= 0 ? '#10b981' : '#f43f5e'};">${p.unrealizedPnlUsd != null ? fmtUsdCompact(p.unrealizedPnlUsd) : '—'}</span>
+              </div>
+            </div>
+          `).join('')
+        : '<div style="font-size:10.5px;color:#94a3b8;padding-top:4px;">No open perpetual positions.</div>';
+
+      return `
+        <div class="v156-row" style="flex-direction:column;align-items:stretch;" data-mk-filter="${esc(w.label)} ${esc(w.address)} whale hyperliquid">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+            <div style="min-width:0;">
+              <div style="font-weight:800;font-size:11.5px;">${esc(w.label)}</div>
+              <div style="font-size:9.5px;color:#94a3b8;font-family:ui-monospace,monospace;">${esc(w.address.slice(0,8))}…${esc(w.address.slice(-6))}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:9.5px;color:#94a3b8;">Equity</div>
+              <div style="font-weight:800;font-size:12px;">${fmtUsdCompact(w.accountValueUsd)}</div>
+            </div>
+          </div>
+          ${posRows}
+        </div>
+      `;
+    }).join('') : '<div style="font-size:11.5px;color:#94a3b8;">No tracked public wallets available right now.</div>';
+
+    let traceHtml = '';
+    if (_traceLoading) {
+      traceHtml = '<div style="font-size:11px;color:#94a3b8;margin-top:8px;">Tracing Hyperliquid address...</div>';
+    } else if (_traceError) {
+      traceHtml = `<div style="font-size:11px;color:#fb7185;margin-top:8px;">${esc(_traceError)}</div>`;
+    } else if (_traceResult && _traceResult.ok) {
+      const tp = Array.isArray(_traceResult.positions) ? _traceResult.positions : [];
+      const tf = Array.isArray(_traceResult.recentFills) ? _traceResult.recentFills.slice(0, 8) : [];
+      traceHtml = `
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(148,163,184,0.16);">
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:6px;">
+            <span style="font-family:ui-monospace,monospace;color:#94a3b8;">${esc(_traceResult.address.slice(0,8))}…${esc(_traceResult.address.slice(-6))}</span>
+            <span>Equity: <strong>${fmtUsdCompact(_traceResult.accountValueUsd)}</strong></span>
+          </div>
+          <div style="font-size:10px;font-weight:800;color:#94a3b8;margin-bottom:4px;">OPEN POSITIONS (${tp.length})</div>
+          ${tp.length ? tp.map(p => `
+            <div style="display:flex;justify-content:space-between;font-size:10.5px;padding:4px 0;border-top:1px solid rgba(148,163,184,0.08);">
+              <span><span class="v156-side-pill ${p.side === 'Long' ? 'is-long' : 'is-short'}">${esc(p.side)}</span> <strong>${esc(p.coin)}</strong> ${p.leverage ? p.leverage + 'x' : ''} @ ${fmtPrice(p.entryPx)}</span>
+              <span style="font-weight:800;color:${Number(p.unrealizedPnlUsd) >= 0 ? '#10b981' : '#f43f5e'};">${fmtUsdCompact(p.unrealizedPnlUsd)}</span>
+            </div>
+          `).join('') : '<div style="font-size:10.5px;color:#94a3b8;">No open positions.</div>'}
+          ${tf.length ? `
+            <div style="font-size:10px;font-weight:800;color:#94a3b8;margin:8px 0 4px;">RECENT FILLS (${tf.length})</div>
+            ${tf.map(f => `
+              <div style="display:flex;justify-content:space-between;font-size:10px;padding:3px 0;color:#cbd5e1;">
+                <span><strong>${esc(f.coin)}</strong> ${esc(f.dir || f.side)} ${f.sz != null ? f.sz : ''}</span>
+                <span>@ ${fmtPrice(f.px)}</span>
+              </div>
+            `).join('')}
+          ` : ''}
+        </div>
+      `;
+    }
+
+    el.innerHTML = `
+      <div class="v156-mk-head">
+        <div>
+          <div class="v156-mk-title">Perp. DEX</div>
+          <div class="v156-mk-sub">Cross-venue volumes, funding spreads &amp; Hyperliquid wallets</div>
+        </div>
+        <button type="button" id="v156PerpRefreshBtn" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-sky-300 shrink-0" aria-label="Refresh Perp DEX">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+        </button>
+      </div>
+
+      <!-- 1. Funding Spread Strip (HL - Aster) -->
+      <div class="v156-mk-card">
+        <div class="v156-mk-sec-label">
+          <span>Funding Spread Strip (HL − Aster)</span>
+          <span style="font-size:9.5px;font-weight:600;opacity:.75;">Annualized</span>
+        </div>
+        <div class="v156-spread-grid">
+          ${spreadHtml || '<div style="font-size:11px;color:#94a3b8;">Unavailable</div>'}
+        </div>
+      </div>
+
+      <!-- 2. Cross-Venue Comparison -->
+      <div class="v156-mk-card">
+        <div class="v156-mk-sec-label">
+          <span>Cross-Venue 24h Volume</span>
+          <span style="font-size:9.5px;font-weight:600;opacity:.75;">DefiLlama Live</span>
+        </div>
+        ${venuesHtml}
+      </div>
+
+      <!-- 3. 0x Wallet Tracer -->
+      <div class="v156-mk-card">
+        <div class="v156-mk-sec-label">
+          <span>Hyperliquid 0x Wallet Tracer</span>
+          <span style="font-size:9.5px;font-weight:600;opacity:.75;">On-Chain</span>
+        </div>
+        <div class="v156-tracer-row">
+          <input id="v156HlTracerInput" class="v156-tracer-input" type="text" placeholder="0x... Hyperliquid address" value="${esc(_traceResult && _traceResult.address ? _traceResult.address : '')}" autocomplete="off" spellcheck="false" />
+          <button type="button" id="v156HlTracerBtn" class="v156-tracer-btn ios-press">Trace</button>
+        </div>
+        ${traceHtml}
+      </div>
+
+      <!-- 4. Tracked Public Hyperliquid Wallets -->
+      <div class="v156-mk-card">
+        <div class="v156-mk-sec-label">
+          <span>Hyperliquid Live Tracker</span>
+          <span style="font-size:9.5px;font-weight:600;opacity:.75;">Tracked Public Wallets</span>
+        </div>
+        ${walletsHtml}
+      </div>
+    `;
+
+    const rb = document.getElementById('v156PerpRefreshBtn');
+    if (rb) rb.addEventListener('click', () => loadPerpData(true));
+    const tb = document.getElementById('v156HlTracerBtn');
+    const ti = document.getElementById('v156HlTracerInput');
+    if (tb && ti) {
+      const doTrace = () => traceHlWallet(ti.value);
+      tb.addEventListener('click', doTrace);
+      ti.addEventListener('keydown', (e) => { if (e.key === 'Enter') doTrace(); });
+    }
+  }
+
+  async function loadPulseData(force) {
+    if (_pulseLoading) return;
+    _pulseLoading = true;
+    renderPulsePanel();
+    try {
+      const base = getApiBase();
+      const url = `${base}/api/markets/pulse${force ? '?refresh=1' : ''}`;
+      const resp = await fetch(url);
+      if (resp.ok) _pulseData = await resp.json();
+    } catch (_e) {
+      // Keep last good or show dashes
+    } finally {
+      _pulseLoading = false;
+      renderPulsePanel();
+    }
+  }
+
+  async function loadPerpData(force) {
+    if (_perpLoading) return;
+    _perpLoading = true;
+    renderPerpPanel();
+    try {
+      const base = getApiBase();
+      const url = `${base}/api/perp-dex${force ? '?refresh=1' : ''}`;
+      const resp = await fetch(url);
+      if (resp.ok) _perpData = await resp.json();
+    } catch (_e) {
+      // Keep last good or show dashes
+    } finally {
+      _perpLoading = false;
+      renderPerpPanel();
+    }
+  }
+
+  async function traceHlWallet(rawAddr) {
+    const addr = String(rawAddr || '').trim();
+    if (!/^0x[0-9a-fA-F]{40}$/.test(addr)) {
+      _traceError = 'Please enter a valid 0x EVM address (42 characters).';
+      _traceResult = null;
+      renderPerpPanel();
+      return;
+    }
+    _traceError = '';
+    _traceLoading = true;
+    renderPerpPanel();
+    try {
+      const base = getApiBase();
+      const resp = await fetch(`${base}/api/perp-dex/wallet?address=${encodeURIComponent(addr)}`);
+      const json = await resp.json();
+      if (!resp.ok || !json.ok) {
+        _traceError = json && json.error ? json.error : 'Unable to fetch Hyperliquid wallet state.';
+        _traceResult = null;
+      } else {
+        _traceResult = json;
+      }
+    } catch (_e) {
+      _traceError = 'Network error while querying Hyperliquid wallet.';
+      _traceResult = null;
+    } finally {
+      _traceLoading = false;
+      renderPerpPanel();
+    }
+  }
+
+  function syncMarketsSegUI() {
+    const seg = document.getElementById('v156MarketsSeg');
+    if (!seg) return;
+    const isPerp = window.__v156MarketsView === 'perp';
+    seg.setAttribute('data-seg-idx', isPerp ? '1' : '0');
+    const bp = document.getElementById('v156MkTabPulse');
+    const bx = document.getElementById('v156MkTabPerp');
+    if (bp) { bp.classList.toggle('is-active', !isPerp); bp.setAttribute('aria-selected', String(!isPerp)); }
+    if (bx) { bx.classList.toggle('is-active', isPerp); bx.setAttribute('aria-selected', String(isPerp)); }
+    const pp = document.getElementById('v156MkPulsePanel');
+    const xp = document.getElementById('v156MkPerpPanel');
+    if (pp) pp.classList.toggle('hidden', isPerp);
+    if (xp) xp.classList.toggle('hidden', !isPerp);
+  }
+
+  window.mountMarketsTab = function() {
+    const host = document.getElementById('marketsTabSection');
+    if (!host) return;
+    if (!_mkMounted) {
+      _mkMounted = true;
+      host.innerHTML = `
+        <div id="v156MarketsSeg" class="wl-mode-seg v156-seg-wrap" dir="ltr" role="tablist" aria-label="Market Pulse or Perp. DEX" data-seg-idx="0">
+          <span class="wl-seg-slider v156-seg-slider" id="v156MarketsSegSlider" aria-hidden="true"></span>
+          <button type="button" role="tab" id="v156MkTabPulse" data-mk-view="pulse" aria-selected="true" class="wl-mode-seg-btn is-active">
+            <span class="wl-tab-lbl">Market Pulse</span>
+          </button>
+          <button type="button" role="tab" id="v156MkTabPerp" data-mk-view="perp" aria-selected="false" class="wl-mode-seg-btn">
+            <span class="wl-tab-lbl">Perp. DEX</span>
+          </button>
+        </div>
+        <div id="v156MkPulsePanel" class="v156-mk-panel"></div>
+        <div id="v156MkPerpPanel" class="v156-mk-panel hidden"></div>
+      `;
+      const seg = document.getElementById('v156MarketsSeg');
+      if (seg) {
+        seg.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-mk-view]');
+          if (!btn) return;
+          window.__v156MarketsView = btn.dataset.mkView === 'perp' ? 'perp' : 'pulse';
+          syncMarketsSegUI();
+          if (window.__v156MarketsView === 'perp' && !_perpData) loadPerpData(false);
+          else if (window.__v156MarketsView === 'pulse' && !_pulseData) loadPulseData(false);
+        });
+      }
+      renderPulsePanel();
+      renderPerpPanel();
+      loadPulseData(false);
+    }
+    syncMarketsSegUI();
+  };
+
+  window.__v156ApplyMarketsSearch = function(rawQuery) {
+    const q = String(rawQuery || '').trim().toLowerCase();
+    const host = document.getElementById('marketsTabSection');
+    if (!host) return;
+    host.querySelectorAll('[data-mk-filter]').forEach(el => {
+      if (!q) { el.style.removeProperty('display'); return; }
+      const hay = String(el.getAttribute('data-mk-filter') || '').toLowerCase();
+      el.style.display = hay.includes(q) ? '' : 'none';
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => { bindNewsSeg(); window.__v156SyncNewsSegUI(); });
+  } else {
+    bindNewsSeg();
+    window.__v156SyncNewsSegUI();
+  }
+})();
+</script>
+
 </body>
 </html>
