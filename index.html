@@ -610,32 +610,36 @@
     .v115-hm-panel.hidden {
       display: none !important;
     }
-    /* v156: Market Pulse / Perp DEXs 2-segment switcher — identical to #v115HeatmapSeg */
-    #mpModeSeg.v156-mp-seg {
+    /* v156: Tab 1 (News / Analysis) 2-segment liquid-glass pill switcher (LTR: News left default, Analysis right) */
+    #v156HomeSubTabSegWrap.hidden {
+      display: none !important;
+    }
+    #v156HomeSubTabSeg.v156-home-seg {
       display: flex !important;
       width: 100% !important;
       position: relative !important;
       gap: 4px !important;
       padding: 4px !important;
-      margin-bottom: 10px !important;
+      margin-bottom: 2px !important;
       box-sizing: border-box !important;
-      direction: rtl !important;
+      direction: ltr !important;
     }
-    #mpModeSeg #mpModeSegSlider {
+    #v156HomeSubTabSeg #v156HomeSubSegSlider {
       position: absolute !important;
       top: 4px !important;
       bottom: 4px !important;
-      right: 4px !important;
-      left: auto !important;
+      left: 4px !important;
+      right: auto !important;
       width: calc((100% - 12px) / 2) !important;
-      transform: translate3d(calc(-100% - 4px), 0, 0);
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
-    #mpModeSeg .wl-mode-seg-btn {
+    #v156HomeSubTabSeg .wl-mode-seg-btn {
       flex: 1 1 0 !important;
       min-width: 0 !important;
       flex-direction: row !important;
       min-height: 40px !important;
-      padding: 8px 8px !important;
+      padding: 8px 10px !important;
       gap: 6px !important;
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
       font-size: 12px !important;
@@ -646,7 +650,7 @@
       align-items: center !important;
       white-space: nowrap !important;
     }
-    #mpModeSeg .wl-mode-seg-btn .wl-tab-lbl {
+    #v156HomeSubTabSeg .wl-mode-seg-btn .wl-tab-lbl {
       direction: ltr;
       white-space: nowrap;
       line-height: 1.2;
@@ -654,196 +658,18 @@
       text-overflow: ellipsis;
     }
     @media (max-width: 390px) {
-      #mpModeSeg .wl-mode-seg-btn {
-        font-size: 11.4px !important;
-        padding: 8px 5px !important;
+      #v156HomeSubTabSeg .wl-mode-seg-btn {
+        font-size: 11.5px !important;
+        padding: 8px 6px !important;
       }
     }
-    .pdx-wrap {
-      direction: ltr;
-      text-align: left;
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    }
-    .pdx-gauge-card {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 10px 11px !important;
-      gap: 4px;
-    }
-    .pdx-gauge-svg {
-      width: 100%;
-      max-width: 138px;
-      height: 76px;
-      overflow: visible;
-      display: block;
-      margin: 2px auto 0;
-    }
-    .pdx-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 9.8px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-    .pdx-pill-long { background: rgba(245, 158, 11, 0.16); color: #d97706; }
-    .pdx-pill-short { background: rgba(16, 185, 129, 0.16); color: #059669; }
-    .pdx-pill-flat { background: rgba(148, 163, 184, 0.18); color: #64748b; }
-    html[data-theme="dark"] .pdx-pill-long { color: #fbbf24; }
-    html[data-theme="dark"] .pdx-pill-short { color: #34d399; }
-    html[data-theme="dark"] .pdx-pill-flat { color: #cbd5e1; }
-    .pdx-share-track {
-      width: 100%;
-      height: 9px;
-      border-radius: 999px;
-      overflow: hidden;
-      display: flex;
-      background: rgba(148, 163, 184, 0.16);
-      padding: 1px;
-      gap: 2px;
-    }
-    .pdx-share-hl {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #059669, #10b981);
-      transition: width 0.35s ease;
-    }
-    .pdx-share-as {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #f59e0b, #fbbf24);
-      transition: width 0.35s ease;
-    }
-    .pdx-fbar-track {
-      position: relative;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.16);
-      overflow: hidden;
-    }
-    .pdx-fbar-mid {
-      position: absolute;
-      left: 50%;
-      top: 0;
-      bottom: 0;
-      width: 1px;
-      background: rgba(148, 163, 184, 0.45);
-    }
-    .pdx-fbar-fill {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      border-radius: 999px;
-      transition: width 0.3s ease, left 0.3s ease;
-    }
-    .pdx-vbar-bg {
-      height: 5px;
-      width: 100%;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.14);
-      overflow: hidden;
-    }
-    .pdx-vbar-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-    .pdx-mkt-item {
-      padding: 7px 0;
-      border-top: 1px solid rgba(148, 163, 184, 0.14);
-    }
-    .pdx-mkt-item:first-child {
-      border-top: 0;
-      padding-top: 2px;
-    }
-    .pdx-venue-card {
-      border-radius: 16px;
-      padding: 11px 11px 10px;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      background: rgba(255, 255, 255, 0.04);
-      min-width: 0;
-    }
-    html[data-theme="light"] .pdx-venue-card {
-      background: rgba(255, 255, 255, 0.72);
-      border-color: rgba(15, 23, 42, 0.08);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
-    }
-    .pdx-sub-card {
-      border-radius: 16px;
-      padding: 10px 11px;
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      background: rgba(255, 255, 255, 0.03);
-    }
-    html[data-theme="light"] .pdx-sub-card {
-      background: rgba(255, 255, 255, 0.68);
-      border-color: rgba(15, 23, 42, 0.08);
-    }
-    .pdx-dot-hl { background: #10b981; }
-    .pdx-dot-as { background: #f59e0b; }
-    .pdx-mini-seg {
-      display: inline-flex;
-      gap: 2px;
-      padding: 2px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.14);
-    }
-    .pdx-mini-btn {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 0;
-      background: transparent;
-      color: inherit;
-      opacity: 0.68;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    .pdx-mini-btn.is-active {
-      opacity: 1;
-      background: rgba(255, 255, 255, 0.92);
-      color: #0f172a;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
-    }
-    html[data-theme="dark"] .pdx-mini-btn.is-active {
-      background: rgba(255, 255, 255, 0.16);
-      color: #f8fafc;
-    }
-    .pdx-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 0.85fr);
-      gap: 6px;
-      align-items: center;
-      padding: 6px 0;
-      border-top: 1px solid rgba(148, 163, 184, 0.14);
-      font-size: 11px;
-      font-variant-numeric: tabular-nums;
-    }
-    .pdx-row.pdx-head {
-      border-top: 0;
-      padding: 0 0 5px;
-      font-size: 9.5px;
-      font-weight: 700;
-      opacity: 0.58;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-    }
-    .pdx-pos { color: #10b981; }
-    .pdx-neg { color: #ef4444; }
-    .pdx-muted { opacity: 0.62; }
-    .pdx-table-scroll {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-    @media (max-width: 390px) {
-      .pdx-row {
-        font-size: 10.2px;
-        gap: 4px;
+    /* v156: Full-width spacious Market Pulse on standalone Analysis (تحلیل) tab */
+    @media (min-width: 1024px) {
+      #desktopMainGrid.is-full-width #onchainMetricsSection {
+        max-width: 1080px;
+        margin-left: auto;
+        margin-right: auto;
+        padding-top: 12px;
       }
     }
     .v115-hm-market-head {
@@ -15814,6 +15640,18 @@
 
     <div id="desktopMainGrid" class="desktop-v4-grid">
     <div class="desktop-v4-feed-col">
+    <!-- v156: Home Tab 2-Segment Switcher (LTR: News left default, Analysis right) -->
+    <div id="v156HomeSubTabSegWrap" class="px-4 pt-1.5 pb-1">
+      <div id="v156HomeSubTabSeg" class="wl-mode-seg v156-home-seg" role="tablist" aria-label="انتخاب بخش خبر یا تحلیل" dir="ltr">
+        <span class="wl-seg-slider" id="v156HomeSubSegSlider" aria-hidden="true"></span>
+        <button type="button" role="tab" id="v156HomeSubTabNews" data-home-subtab="news" aria-selected="true" class="wl-mode-seg-btn is-active">
+          <span class="wl-tab-lbl">News</span>
+        </button>
+        <button type="button" role="tab" id="v156HomeSubTabAnalysis" data-home-subtab="analysis" aria-selected="false" class="wl-mode-seg-btn">
+          <span class="wl-tab-lbl">Analysis</span>
+        </button>
+      </div>
+    </div>
     <!-- Airy Floating Filter Bar (outside capsule header so sunlit backdrop breathes cleanly) -->
     <div id="floatingFilterBar" class="relative z-20 px-4 pt-1 pb-0.5 flex items-center justify-between gap-1.5">
       <div class="flex items-center gap-1.5 min-w-0 flex-nowrap">
@@ -22600,6 +22438,7 @@ function normalizePersianGlossaryTerms(rawText) {
         activeBriefingId: (_mfSafeInitialBriefings[0] && _mfSafeInitialBriefings[0].id) ? _mfSafeInitialBriefings[0].id : '',
         briefingExpanded: false,
         activeTab: 'crypto',
+        homeSubTab: 'news',
         onlyBookmarks: false,
         onlyUnread: false,
         onlyBreaking: false,
@@ -23560,10 +23399,11 @@ function normalizePersianGlossaryTerms(rawText) {
               if (_isUntranslatedEn && !item.translated) return false;
               if (_isUntranslatedEn && !_hasFaVisible) return false;
             }
+            const _effTab = (typeof getEffectiveFeedTab === 'function') ? getEffectiveFeedTab() : state.activeTab;
             if (state.onlyBookmarks) {
               if (!state.bookmarks.has(item.id)) return false;
-            } else if (state.activeTab === 'crypto') {
-              // Home tab shows Crypto RSS + Telegram + X/Twitter posts assigned to crypto (not analysts/fundamental/ai or On-Chain)
+            } else if (_effTab === 'crypto') {
+              // Home > News shows Crypto RSS + Telegram + X/Twitter posts assigned to crypto (not analysts/fundamental/ai or On-Chain)
               const _isTg = typeof isTelegramPostItem === 'function' && isTelegramPostItem(item);
               const _isTw = typeof isSocialTwitterItem === 'function' && isSocialTwitterItem(item);
               const _dest = item.targetTab || '';
@@ -23574,18 +23414,18 @@ function normalizePersianGlossaryTerms(rawText) {
               const _isAssignedOther = _isAnalystTg || (_dest && _dest !== 'crypto') || item.category === 'analysts' || item.category === 'fundamental' || item.category === 'ai';
               const _isHomeSocial = (item.category === 'social' || _isTg || _isTw) && !_isAssignedOther;
               if (!_isHomeSocial && (item.category !== 'crypto' || isOnchainItem(item) || _isAssignedOther)) return false;
-            } else if (state.activeTab === 'analysts') {
-              // Route all Analysts + all On-Chain / Glassnode / CryptoQuant items to Analysts tab
+            } else if (_effTab === 'analysts') {
+              // Home > Analysis shows all Analysts + all On-Chain / Glassnode / CryptoQuant items
               if (item.category !== 'analysts' && item.targetTab !== 'analysts' && !isOnchainItem(item)) return false;
               if (_filterAnalystNoiseEnabled && !isOnchainItem(item) && isAnalystPostOffTopic(item)) {
                 _lastFilteredNoiseCount++;
                 if (!_showFilteredAnalystNoise) return false;
               }
             } else {
-              if (item.category !== state.activeTab && item.targetTab !== state.activeTab) return false;
+              if (item.category !== _effTab && item.targetTab !== _effTab) return false;
             }
 
-            if (!state.onlyBookmarks && state.activeTab === 'analysts' && state.analystGroup !== 'all') {
+            if (!state.onlyBookmarks && _effTab === 'analysts' && state.analystGroup !== 'all') {
               if (state.activeFilter === 'All') {
                 const tagLow = `${item.tag || ''} ${item.title || ''}`.toLowerCase();
                 if (state.analystGroup === 'onchain' && !(isOnchainItem(item) || /on-?chain/i.test(tagLow))) return false;
@@ -23597,14 +23437,14 @@ function normalizePersianGlossaryTerms(rawText) {
             if (!state.onlyBookmarks && state.onlyUnread && !isItemUnread(item, state.seenIds)) {
               return false;
             }
-            if (!state.onlyBookmarks && state.onlyBreaking && !isStrictBreakingItem(item, state.activeTab)) {
+            if (!state.onlyBookmarks && state.onlyBreaking && !isStrictBreakingItem(item, _effTab)) {
               return false;
             }
             if (!state.onlyBookmarks && state.activeSource && state.activeSource !== 'all') {
               if (!matchesSelectedSource(item, state.activeSource)) return false;
             }
 
-            if (!state.onlyBookmarks && state.activeTab === 'analysts' && state.activeOnchainMetric && state.activeOnchainMetric !== 'all') {
+            if (!state.onlyBookmarks && _effTab === 'analysts' && state.activeOnchainMetric && state.activeOnchainMetric !== 'all') {
               const ocMeta = ONCHAIN_INDICATORS.find(m => m.key === state.activeOnchainMetric);
               if (ocMeta) {
                 const ocHay = getOnchainSearchHaystack(item);
@@ -23617,7 +23457,7 @@ function normalizePersianGlossaryTerms(rawText) {
               const hayLower = hay.toLowerCase();
               const fLower = state.activeFilter.toLowerCase();
               if (state.activeFilter === 'Breaking') {
-                const isBreak = isStrictBreakingItem(item, state.activeTab);
+                const isBreak = isStrictBreakingItem(item, _effTab);
                 if (!isBreak) return false;
               } else if (TOPIC_MATCHERS[state.activeFilter]) {
                 const matched = hayLower.includes(fLower) || TOPIC_MATCHERS[state.activeFilter].test(hay);
@@ -23644,6 +23484,55 @@ function normalizePersianGlossaryTerms(rawText) {
         });
 
         return filtered.map(x => x.item);
+      }
+
+      function getEffectiveFeedTab() {
+        if (state.activeTab === 'crypto') {
+          return state.homeSubTab === 'analysis' ? 'analysts' : 'crypto';
+        }
+        return state.activeTab;
+      }
+
+      function renderHomeSubTabSeg() {
+        const wrap = document.getElementById('v156HomeSubTabSegWrap');
+        const seg = document.getElementById('v156HomeSubTabSeg');
+        if (!wrap || !seg) return;
+        const hasInline = Boolean(window.__mfActiveInlineSection);
+        const show = !hasInline && !state.onlyBookmarks && state.activeTab === 'crypto';
+        wrap.classList.toggle('hidden', !show);
+        if (!show) return;
+
+        const isAnalysis = state.homeSubTab === 'analysis';
+        const btnNews = document.getElementById('v156HomeSubTabNews');
+        const btnAnalysis = document.getElementById('v156HomeSubTabAnalysis');
+        const slider = document.getElementById('v156HomeSubSegSlider');
+        if (btnNews) {
+          btnNews.classList.toggle('is-active', !isAnalysis);
+          btnNews.setAttribute('aria-selected', String(!isAnalysis));
+        }
+        if (btnAnalysis) {
+          btnAnalysis.classList.toggle('is-active', isAnalysis);
+          btnAnalysis.setAttribute('aria-selected', String(isAnalysis));
+        }
+        if (slider) {
+          slider.style.transform = isAnalysis ? 'translate3d(calc(100% + 4px), 0, 0)' : 'translate3d(0, 0, 0)';
+        }
+      }
+
+      function setHomeSubTab(nextSubTab) {
+        const next = nextSubTab === 'analysis' ? 'analysis' : 'news';
+        if (state.homeSubTab === next) return;
+        state.homeSubTab = next;
+        state.activeFilter = 'All';
+        state.activeSource = 'all';
+        state.activeOnchainMetric = 'all';
+        renderHomeSubTabSeg();
+        try { renderQuickFilters(); } catch (_rqErr) {}
+        try { renderSourceFilters(); } catch (_rsErr) {}
+        try { renderFeed(); } catch (_rfErr) {}
+        if (typeof triggerMfPanelEnter === 'function') {
+          triggerMfPanelEnter(document.getElementById('feedContainer'));
+        }
       }
 
       const TAB_BADGE_STYLES = {
@@ -23785,7 +23674,7 @@ function normalizePersianGlossaryTerms(rawText) {
       }
 
       function renderQuickFilters() {
-        if (!state.onlyBookmarks && state.activeTab === 'analysts') {
+        if (!state.onlyBookmarks && getEffectiveFeedTab() === 'analysts') {
           const groupKeys = ['all', 'onchain', 'ta', 'macro'];
           const activeManagedX = (typeof _managedSocialCache !== 'undefined' && Array.isArray(_managedSocialCache.x))
             ? _managedSocialCache.x
@@ -24227,13 +24116,14 @@ function normalizePersianGlossaryTerms(rawText) {
 
       function renderSourceFilters() {
         if (!sourceFilterRowWrap || !sourceFilterRow) return;
-        if (state.onlyBookmarks || state.activeTab === 'watchlist' || state.activeTab === 'liqmap') {
+        if (state.onlyBookmarks || state.activeTab === 'watchlist' || state.activeTab === 'liqmap' || state.activeTab === 'analysts') {
           sourceFilterRowWrap.classList.add('hidden');
           return;
         }
 
-        const sources = getTabSourceOptions(state.activeTab, state.items, loadCustomRssSources());
-        const tabKeyNow = String(state.activeTab || '').toLowerCase();
+        const _effSourceTab = getEffectiveFeedTab();
+        const sources = getTabSourceOptions(_effSourceTab, state.items, loadCustomRssSources());
+        const tabKeyNow = String(_effSourceTab || '').toLowerCase();
         const tgTabAccounts = (typeof _managedSocialCache !== 'undefined' && Array.isArray(_managedSocialCache.tg))
           ? _managedSocialCache.tg.filter(t => t && t.channel && String(t.targetTab || 'crypto').toLowerCase() === tabKeyNow)
           : [];
@@ -25065,6 +24955,7 @@ function normalizePersianGlossaryTerms(rawText) {
       function getCurrentFeedFilterKey() {
         return JSON.stringify([
           state.activeTab || '',
+          state.homeSubTab || 'news',
           state.activeFilter || '',
           state.activeSource || 'all',
           state.analystGroup || 'all',
@@ -25264,7 +25155,7 @@ function normalizePersianGlossaryTerms(rawText) {
           const sentiment = SENTIMENT_META[_effectiveSentKey] || SENTIMENT_META.neutral;
           const _isAiCard = state.activeTab === 'ai' || item.category === 'ai';
           const _hideAiSentiment = _isAiCard && _effectiveSentKey !== 'important';
-          const hideBreakingPill = _hideAiSentiment || (_effectiveSentKey === 'important' && (state.activeTab === 'analysts' || item.category === 'analysts'));
+          const hideBreakingPill = _hideAiSentiment || (_effectiveSentKey === 'important' && (getEffectiveFeedTab() === 'analysts' || item.category === 'analysts'));
           const hasMetrics = Array.isArray(item.metrics) && item.metrics.length > 0;
           const hasPoints = Array.isArray(item.keyPoints) && item.keyPoints.length > 0;
           const catLabelMap = { analysts: 'تحلیلگران', social: 'Social Media', crypto: 'کریپتو', fundamental: 'فاندامنتال', ai: 'هوش مصنوعی (AI)' };
@@ -25662,6 +25553,8 @@ function normalizePersianGlossaryTerms(rawText) {
           if (mbEl0) mbEl0.classList.add('hidden');
           const ocEl0 = document.getElementById('onchainMetricsSection');
           if (ocEl0) ocEl0.classList.add('hidden');
+          const hsEl0 = document.getElementById('v156HomeSubTabSegWrap');
+          if (hsEl0) hsEl0.classList.add('hidden');
           detachFeedObserver();
           if (feedContainer) feedContainer.classList.add('hidden');
           const sentinelEl0 = document.getElementById('feedSentinel');
@@ -25671,8 +25564,10 @@ function normalizePersianGlossaryTerms(rawText) {
         const liqTabEl = document.getElementById('liqMapTabSection');
         const isLiqTab = !state.onlyBookmarks && state.activeTab === 'liqmap';
         if (liqTabEl) liqTabEl.classList.toggle('hidden', !isLiqTab);
+        const isAnalystsDashboardTab = !state.onlyBookmarks && state.activeTab === 'analysts';
         const ffbEl = document.getElementById('floatingFilterBar');
-        if (ffbEl) ffbEl.classList.toggle('hidden', isLiqTab);
+        if (ffbEl) ffbEl.classList.toggle('hidden', isLiqTab || isAnalystsDashboardTab);
+        renderHomeSubTabSeg();
         if (isLiqTab) {
           if (window.__mfHeroCarouselTimer) {
             clearInterval(window.__mfHeroCarouselTimer);
@@ -25690,7 +25585,7 @@ function normalizePersianGlossaryTerms(rawText) {
           if (typeof window.mountLiqMapInline === 'function') window.mountLiqMapInline();
           return;
         }
-        if (!state.onlyBookmarks && state.activeTab === 'watchlist') {
+        if (!state.onlyBookmarks && (state.activeTab === 'watchlist' || state.activeTab === 'analysts')) {
           if (window.__mfHeroCarouselTimer) {
             clearInterval(window.__mfHeroCarouselTimer);
             window.__mfHeroCarouselTimer = null;
@@ -25700,6 +25595,12 @@ function normalizePersianGlossaryTerms(rawText) {
           feedContainer.classList.add('hidden');
           const sentinelEl = document.getElementById('feedSentinel');
           if (sentinelEl) sentinelEl.classList.add('hidden');
+          if (state.activeTab === 'analysts') {
+            const mbEl = document.getElementById('macroBriefingSection');
+            if (mbEl) mbEl.classList.add('hidden');
+            const wlEl = document.getElementById('cryptoWatchlistSection');
+            if (wlEl) wlEl.classList.add('hidden');
+          }
           return;
         }
         feedContainer.classList.remove('hidden');
@@ -25744,7 +25645,7 @@ function normalizePersianGlossaryTerms(rawText) {
         }
 
         const isDesktopHero = (window.innerWidth >= 1024)
-          && state.activeTab === 'crypto'
+          && getEffectiveFeedTab() === 'crypto'
           && !state.onlyBookmarks
           && (!state.activeFilter || String(state.activeFilter).toLowerCase() === 'all')
           && !String(state.searchQuery || '').trim();
@@ -26578,18 +26479,18 @@ function normalizePersianGlossaryTerms(rawText) {
       window.syncOnchainMetricsPlacement = syncOnchainMetricsPlacement;
 
       function renderOnchainMetrics() {
-        if (typeof window !== 'undefined' && window.innerWidth >= 1024 && !state.onchainExpanded) {
+        if ((state.activeTab === 'analysts' || (typeof window !== 'undefined' && window.innerWidth >= 1024)) && !state.onchainExpanded) {
           state.onchainExpanded = true;
         }
         if (!onchainMetricsSection) return;
         const isDesktopV4 = (typeof window !== 'undefined') && window.innerWidth >= 1024;
-        syncOnchainMetricsPlacement(isDesktopV4);
+        syncOnchainMetricsPlacement(isDesktopV4 && state.activeTab !== 'analysts');
         const show = isDesktopV4
           ? (state.activeTab !== 'watchlist' && state.activeTab !== 'liqmap')
           : (!state.onlyBookmarks && state.activeTab === 'analysts');
         onchainMetricsSection.classList.toggle('hidden', !show);
         const _dg = document.getElementById('desktopMainGrid');
-        if (_dg) _dg.classList.toggle('is-full-width', isDesktopV4 && (state.activeTab === 'watchlist' || state.activeTab === 'liqmap'));
+        if (_dg) _dg.classList.toggle('is-full-width', isDesktopV4 && (state.activeTab === 'watchlist' || state.activeTab === 'liqmap' || state.activeTab === 'analysts'));
         if (!show) return;
 
         const cached = safeGetStorage(STORAGE_KEY_ONCHAIN, null);
@@ -26648,17 +26549,7 @@ function normalizePersianGlossaryTerms(rawText) {
           : '';
 
         onchainMetricsSection.innerHTML = `
-          <div id="mpModeSeg" class="wl-mode-seg v156-mp-seg" role="tablist" aria-label="انتخاب بخش تحلیل بازار">
-            <span class="wl-seg-slider" id="mpModeSegSlider" aria-hidden="true" style="transform: ${(window.__v156MpView === 'perp') ? 'translate3d(0, 0, 0)' : 'translate3d(calc(-100% - 4px), 0, 0)'};"></span>
-            <button type="button" role="tab" id="mpModeTabPerp" data-mp-view="perp" aria-selected="${window.__v156MpView === 'perp' ? 'true' : 'false'}" aria-controls="mpPerpDexPanel" class="wl-mode-seg-btn ${window.__v156MpView === 'perp' ? 'is-active' : ''}">
-              <span class="wl-tab-lbl">Perp DEXs</span>
-            </button>
-            <button type="button" role="tab" id="mpModeTabPulse" data-mp-view="pulse" aria-selected="${window.__v156MpView !== 'perp' ? 'true' : 'false'}" aria-controls="mpPulsePanel" class="wl-mode-seg-btn ${window.__v156MpView !== 'perp' ? 'is-active' : ''}">
-              <span class="wl-tab-lbl">Market Pulse</span>
-            </button>
-          </div>
-
-          <div id="mpPulsePanel" role="tabpanel" aria-labelledby="mpModeTabPulse" class="glass-surface rounded-[22px] p-3 space-y-2.5 ${window.__v156MpView === 'perp' ? 'hidden' : ''}">
+          <div class="glass-surface rounded-[22px] p-3 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5 min-w-0">
                 <span class="text-[13.5px] font-bold tracking-tight truncate">نبض بازار</span>
@@ -26682,37 +26573,7 @@ function normalizePersianGlossaryTerms(rawText) {
               ${activeReportsHtml}
             ` : ''}
           </div>
-
-          <div id="mpPerpDexPanel" role="tabpanel" aria-labelledby="mpModeTabPerp" class="glass-surface rounded-[22px] p-3 space-y-2.5 ${window.__v156MpView === 'perp' ? '' : 'hidden'}">
-            ${(() => { try { return typeof window.renderPerpDexsPanelHtml === 'function' ? window.renderPerpDexsPanelHtml() : '<div class="pdx-wrap text-xs pdx-muted py-4 text-center">Loading Perp DEXs...</div>'; } catch (_pe) { return ''; } })()}
-          </div>
         `;
-
-        if (typeof window.__v156MpView !== 'string') window.__v156MpView = 'pulse';
-        const mpSeg = document.getElementById('mpModeSeg');
-        if (mpSeg) {
-          mpSeg.querySelectorAll('[data-mp-view]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              const next = btn.getAttribute('data-mp-view') === 'perp' ? 'perp' : 'pulse';
-              window.__v156MpView = next;
-              const isPerp = next === 'perp';
-              const tabPerp = document.getElementById('mpModeTabPerp');
-              const tabPulse = document.getElementById('mpModeTabPulse');
-              const slider = document.getElementById('mpModeSegSlider');
-              const pPanel = document.getElementById('mpPulsePanel');
-              const dPanel = document.getElementById('mpPerpDexPanel');
-              if (tabPerp) { tabPerp.classList.toggle('is-active', isPerp); tabPerp.setAttribute('aria-selected', String(isPerp)); }
-              if (tabPulse) { tabPulse.classList.toggle('is-active', !isPerp); tabPulse.setAttribute('aria-selected', String(!isPerp)); }
-              if (slider) slider.style.transform = isPerp ? 'translate3d(0, 0, 0)' : 'translate3d(calc(-100% - 4px), 0, 0)';
-              if (pPanel) pPanel.classList.toggle('hidden', isPerp);
-              if (dPanel) dPanel.classList.toggle('hidden', !isPerp);
-              if (isPerp && typeof window.ensurePerpDexsLoaded === 'function') {
-                window.ensurePerpDexsLoaded(false);
-              }
-            });
-          });
-        }
-        if (typeof window.bindPerpDexPanelEvents === 'function') window.bindPerpDexPanelEvents();
 
         const refBtn = document.getElementById('refreshOnchainBtn');
         if (refBtn) refBtn.addEventListener('click', () => { fetchLiveOnchainStats(true); if (typeof window.ensureMarketPulseLoaded === 'function') window.ensureMarketPulseLoaded(true); });
@@ -26806,6 +26667,7 @@ function normalizePersianGlossaryTerms(rawText) {
       }
       function renderAll() {
         try { renderTabs(); } catch (_rtErr) { console.warn('[v134 renderTabs]', _rtErr); }
+        try { renderHomeSubTabSeg(); } catch (_rhsErr) { console.warn('[v156 renderHomeSubTabSeg]', _rhsErr); }
         try { renderQuickFilters(); } catch (_rqErr) { console.warn('[v134 renderQuickFilters]', _rqErr); }
         try { renderSourceFilters(); } catch (_rsErr) { console.warn('[v134 renderSourceFilters]', _rsErr); }
         try { renderCryptoWatchlist(); } catch (_rwErr) { console.warn('[v134 renderCryptoWatchlist]', _rwErr); }
@@ -26981,6 +26843,15 @@ function normalizePersianGlossaryTerms(rawText) {
       }});
 
       // --- Event Listeners ---
+      const v156HomeSubSegEl = document.getElementById('v156HomeSubTabSeg');
+      if (v156HomeSubSegEl) {
+        v156HomeSubSegEl.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-home-subtab]');
+          if (!b) return;
+          setHomeSubTab(b.getAttribute('data-home-subtab') || 'news');
+        });
+      }
+
       tabButtons.forEach(btn => {
         btn.addEventListener('click', () => {
           const nextTab = btn.dataset.tab;
@@ -27011,6 +26882,8 @@ function normalizePersianGlossaryTerms(rawText) {
             triggerMfPanelEnter(document.getElementById('cryptoWatchlistSection'));
           } else if (state.activeTab === 'liqmap') {
             triggerMfPanelEnter(document.getElementById('liqMapTabSection'));
+          } else if (state.activeTab === 'analysts') {
+            triggerMfPanelEnter(document.getElementById('onchainMetricsSection'));
           } else {
             triggerMfPanelEnter(document.getElementById('feedContainer'));
           }
@@ -27113,7 +26986,7 @@ function normalizePersianGlossaryTerms(rawText) {
         const pill = e.target.closest('.filter-pill');
         if (!pill) return;
         const nextFilter = pill.dataset.filter;
-        if (!state.onlyBookmarks && state.activeTab === 'analysts' && state.activeFilter === nextFilter) {
+        if (!state.onlyBookmarks && getEffectiveFeedTab() === 'analysts' && state.activeFilter === nextFilter) {
           state.activeFilter = 'All';
         } else {
           state.activeFilter = nextFilter;
@@ -36346,374 +36219,6 @@ ${JSON.stringify(compactPayload)}`;
     }
   }
   window.ensureMarketPulseLoaded = ensureMarketPulseLoaded;
-
-  // v156: Live Perp DEXs module (Hyperliquid + Aster via Worker /api/perp-dexs, zero mock data)
-  let _perpDexCache = null;
-  let _perpDexFetchedAt = 0;
-  let _perpDexLoading = false;
-  let _perpDexError = '';
-  if (typeof window.__v156PerpVenue !== 'string') window.__v156PerpVenue = 'hyperliquid';
-
-  function _pdxFmtUsd(v) {
-    const n = Number(v);
-    if (!Number.isFinite(n) || n <= 0) return '—';
-    if (n >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B';
-    if (n >= 1e6) return '$' + (n / 1e6).toFixed(1) + 'M';
-    if (n >= 1e3) return '$' + (n / 1e3).toFixed(0) + 'K';
-    return '$' + n.toFixed(0);
-  }
-  function _pdxFmtPx(v) {
-    const n = Number(v);
-    if (!Number.isFinite(n) || n <= 0) return '—';
-    if (n >= 1000) return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 1 });
-    if (n >= 1) return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 3 });
-    return '$' + n.toFixed(4);
-  }
-  function _pdxFmtFund(v) {
-    const n = Number(v);
-    if (!Number.isFinite(n)) return '—';
-    const pct = n * 100;
-    const sign = pct > 0 ? '+' : '';
-    return `${sign}${pct.toFixed(4)}%`;
-  }
-  function _pdxFmtPct(v) {
-    const n = Number(v);
-    if (!Number.isFinite(n)) return '—';
-    const sign = n > 0 ? '+' : '';
-    return `${sign}${n.toFixed(2)}%`;
-  }
-  function _pdxEsc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[ch]));
-  }
-  function _pdxFundClass(v) {
-    const n = Number(v);
-    if (!Number.isFinite(n) || n === 0) return 'pdx-muted';
-    return n > 0 ? 'pdx-pos' : 'pdx-neg';
-  }
-  function _pdxTimeLabel(iso) {
-    if (!iso) return '';
-    try {
-      const d = new Date(iso);
-      return d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
-    } catch (_e) { return ''; }
-  }
-
-  function _pdxArcPoint(cx, cy, r, frac) {
-    const f = Math.max(0, Math.min(1, Number.isFinite(frac) ? frac : 0.5));
-    const angle = Math.PI * (1 - f);
-    return {
-      x: cx + r * Math.cos(angle),
-      y: cy - r * Math.sin(angle)
-    };
-  }
-  function _pdxBuildFundingGaugeSvg(uid, funding8h, isOk) {
-    const cx = 70, cy = 62, r = 48;
-    // Map -0.03% .. +0.05% (8h) cleanly onto 0..1
-    const pct = Number.isFinite(Number(funding8h)) ? Number(funding8h) * 100 : 0;
-    const norm = Math.max(0, Math.min(1, (pct + 0.03) / 0.08));
-    const pt = _pdxArcPoint(cx, cy, r, isOk ? norm : 0.5);
-    const gid = `pdxG_${uid}`;
-    return `
-      <svg class="pdx-gauge-svg" viewBox="0 0 140 72" aria-hidden="true">
-        <defs>
-          <linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#0ea584" />
-            <stop offset="48%" stop-color="#60969a" />
-            <stop offset="72%" stop-color="#d97706" />
-            <stop offset="100%" stop-color="#dc2626" />
-          </linearGradient>
-        </defs>
-        <path d="M 22 62 A 48 48 0 0 1 118 62" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="9" stroke-linecap="round" />
-        ${isOk ? `<path d="M 22 62 A 48 48 0 0 1 118 62" fill="none" stroke="url(#${gid})" stroke-width="9" stroke-linecap="round" />` : ''}
-        ${isOk ? `
-          <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="7.5" fill="rgba(255,255,255,0.95)" stroke="#d97706" stroke-width="2.5" />
-          <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="2.6" fill="#0f172a" />
-        ` : ''}
-      </svg>
-    `;
-  }
-  function _pdxBuildMiniShareArc(sharePct, color) {
-    const p = Math.max(0, Math.min(100, Number(sharePct) || 0));
-    const dash = 75.4;
-    const off = dash * (1 - p / 100);
-    return `
-      <svg width="58" height="34" viewBox="0 0 64 36" aria-hidden="true" style="display:block;">
-        <path d="M 8 30 A 24 24 0 0 1 56 30" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="6.5" stroke-linecap="round" />
-        <path d="M 8 30 A 24 24 0 0 1 56 30" fill="none" stroke="${color}" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="${dash}" stroke-dashoffset="${off.toFixed(1)}" />
-      </svg>
-    `;
-  }
-  function _pdxFundBadge(v) {
-    const n = Number(v);
-    if (!Number.isFinite(n)) return { txt: 'No Data', cls: 'pdx-pill-flat' };
-    const pct = n * 100;
-    if (pct >= 0.015) return { txt: 'High Long', cls: 'pdx-pill-long' };
-    if (pct > 0.002) return { txt: 'Mild Long', cls: 'pdx-pill-long' };
-    if (pct <= -0.015) return { txt: 'High Short', cls: 'pdx-pill-short' };
-    if (pct < -0.002) return { txt: 'Mild Short', cls: 'pdx-pill-short' };
-    return { txt: 'Balanced', cls: 'pdx-pill-flat' };
-  }
-
-  function renderPerpDexsPanelHtml() {
-    const data = _perpDexCache;
-    const hl = data && data.hyperliquid ? data.hyperliquid : null;
-    const as = data && data.aster ? data.aster : null;
-    const cmp = data && Array.isArray(data.compare) ? data.compare : [];
-    const activeVenue = window.__v156PerpVenue === 'aster' ? 'aster' : 'hyperliquid';
-    const topRows = ((activeVenue === 'aster' ? (as && as.topPairs) : (hl && hl.topPairs)) || []).slice(0, 6);
-    const updatedTxt = data && data.updatedAt ? _pdxTimeLabel(data.updatedAt) : (_perpDexLoading ? '...' : 'Live');
-
-    let bodyHtml = '';
-    if (!data && _perpDexLoading) {
-      bodyHtml = `
-        <div class="grid grid-cols-2 gap-2.5">
-          <div class="mp-gauge-card h-[168px] animate-pulse"></div>
-          <div class="mp-gauge-card h-[168px] animate-pulse"></div>
-        </div>
-        <div class="mp-etf-strip h-[88px] animate-pulse"></div>
-        <div class="mp-slim-pill h-[36px] animate-pulse"></div>
-      `;
-    } else if (!data && _perpDexError) {
-      bodyHtml = `
-        <div class="mp-etf-strip text-center py-6 space-y-2">
-          <div class="text-[12.5px] font-bold">Live Perp DEX data unavailable</div>
-          <div class="text-[10.5px] pdx-muted">${_pdxEsc(_perpDexError)}</div>
-          <button type="button" id="pdxRetryBtn" class="ios-press mf-glass-pill h-7 px-3.5 rounded-full text-[10.5px] font-bold">Retry</button>
-        </div>
-      `;
-    } else if (data) {
-      const hlOk = Boolean(hl && hl.ok);
-      const asOk = Boolean(as && as.ok);
-      const hlVol = hlOk ? Number(hl.totalVol24h || 0) : 0;
-      const asVol = asOk ? Number(as.totalVol24h || 0) : 0;
-      const totalVol = hlVol + asVol;
-      const hlShare = totalVol > 0 ? (hlVol / totalVol) * 100 : 0;
-      const asShare = totalVol > 0 ? (asVol / totalVol) * 100 : 0;
-
-      const hlBadge = _pdxFundBadge(hlOk ? hl.avgFunding8h : null);
-      const asBadge = _pdxFundBadge(asOk ? as.avgFunding8h : null);
-
-      const cmpMaxAbs = Math.max(0.00015, ...cmp.map(c => Math.max(
-        Math.abs((c.hyperliquid && c.hyperliquid.funding8h) || 0),
-        Math.abs((c.aster && c.aster.funding8h) || 0)
-      )));
-
-      const cmpBarsHtml = cmp.slice(0, 5).map(item => {
-        const hlF = item.hyperliquid && Number.isFinite(Number(item.hyperliquid.funding8h)) ? Number(item.hyperliquid.funding8h) : null;
-        const asF = item.aster && Number.isFinite(Number(item.aster.funding8h)) ? Number(item.aster.funding8h) : null;
-        const gap = Number.isFinite(Number(item.fundingGap8h)) ? Number(item.fundingGap8h) : null;
-        const barStyle = (val, posColor, negColor) => {
-          if (val === null || val === 0) return 'width:0;left:50%;';
-          const w = Math.min(48, Math.max(4, (Math.abs(val) / cmpMaxAbs) * 48));
-          const left = val >= 0 ? 50 : (50 - w);
-          return `width:${w.toFixed(1)}%;left:${left.toFixed(1)}%;background:${val >= 0 ? posColor : negColor};`;
-        };
-        return `
-          <div class="py-1.5 border-t border-slate-400/15 first:border-t-0">
-            <div class="flex items-center justify-between gap-2 text-[10.5px] mb-1">
-              <span class="font-extrabold">${_pdxEsc(item.symbol)}</span>
-              <span class="text-[9.5px] pdx-muted" style="font-variant-numeric:tabular-nums;">
-                HL <strong class="${_pdxFundClass(hlF)}">${_pdxFmtFund(hlF)}</strong>
-                · Aster <strong class="${_pdxFundClass(asF)}">${_pdxFmtFund(asF)}</strong>
-                ${gap !== null ? ` · Δ <strong class="${_pdxFundClass(gap)}">${_pdxFmtFund(gap)}</strong>` : ''}
-              </span>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <div class="pdx-fbar-track"><div class="pdx-fbar-mid"></div><div class="pdx-fbar-fill" style="${barStyle(hlF, '#10b981', '#ef4444')}"></div></div>
-              <div class="pdx-fbar-track"><div class="pdx-fbar-mid"></div><div class="pdx-fbar-fill" style="${barStyle(asF, '#f59e0b', '#ef4444')}"></div></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      const maxTopVol = Math.max(1, ...topRows.map(r => Number(r.vol24h || 0)));
-      const topFillColor = activeVenue === 'aster'
-        ? 'linear-gradient(90deg, #f59e0b, #fbbf24)'
-        : 'linear-gradient(90deg, #059669, #10b981)';
-      const topRowsHtml = topRows.map(r => {
-        const w = Math.max(6, Math.min(100, (Number(r.vol24h || 0) / maxTopVol) * 100));
-        return `
-          <div class="pdx-mkt-item">
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <div class="flex items-center gap-1.5 min-w-0">
-                <span class="text-[11.5px] font-extrabold truncate">${_pdxEsc(r.base || r.symbol)}</span>
-                <span class="text-[9.5px] pdx-muted">${_pdxFmtPx(r.markPx)}</span>
-              </div>
-              <div class="flex items-center gap-2 shrink-0 text-[10.5px]" style="font-variant-numeric:tabular-nums;">
-                <span class="font-bold">${_pdxFmtUsd(r.vol24h)}</span>
-                <span class="font-bold ${_pdxFundClass(r.change24h)}">${_pdxFmtPct(r.change24h)}</span>
-              </div>
-            </div>
-            <div class="flex items-center gap-2">
-              <div class="pdx-vbar-bg flex-1"><div class="pdx-vbar-fill" style="width:${w.toFixed(1)}%;background:${topFillColor};"></div></div>
-              <span class="text-[9.2px] font-semibold ${_pdxFundClass(r.funding8h)}" style="font-variant-numeric:tabular-nums;min-width:56px;text-align:right;">${_pdxFmtFund(r.funding8h)}</span>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      bodyHtml = `
-        <div class="grid grid-cols-2 gap-2.5">
-          <div class="mp-gauge-card pdx-gauge-card">
-            <div class="text-[11px] font-bold opacity-80">HL Funding (8h)</div>
-            ${_pdxBuildFundingGaugeSvg('hl', hlOk ? hl.avgFunding8h : null, hlOk)}
-            <div class="text-[17px] font-extrabold tracking-tight" style="font-variant-numeric:tabular-nums;">${hlOk ? _pdxFmtFund(hl.avgFunding8h) : '—'}</div>
-            <span class="pdx-pill ${hlBadge.cls}">${hlBadge.txt}</span>
-            <div class="text-[9.5px] pdx-muted">Hyperliquid</div>
-          </div>
-          <div class="mp-gauge-card pdx-gauge-card">
-            <div class="text-[11px] font-bold opacity-80">Aster Funding (8h)</div>
-            ${_pdxBuildFundingGaugeSvg('as', asOk ? as.avgFunding8h : null, asOk)}
-            <div class="text-[17px] font-extrabold tracking-tight" style="font-variant-numeric:tabular-nums;">${asOk ? _pdxFmtFund(as.avgFunding8h) : '—'}</div>
-            <span class="pdx-pill ${asBadge.cls}">${asBadge.txt}</span>
-            <div class="text-[9.5px] pdx-muted">Aster DEX</div>
-          </div>
-        </div>
-
-        <div class="mp-etf-strip space-y-2" style="padding:12px 13px;">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <div class="flex items-center gap-1.5 text-[11px] font-bold">
-                <span>24h Volume Share</span>
-                <span class="w-1.5 h-1.5 rounded-full pdx-dot-hl"></span><span class="text-[9.5px] pdx-muted">HL</span>
-                <span class="w-1.5 h-1.5 rounded-full pdx-dot-as"></span><span class="text-[9.5px] pdx-muted">Aster</span>
-              </div>
-              <div class="text-[20px] font-extrabold tracking-tight leading-tight mt-0.5" style="font-variant-numeric:tabular-nums;">${totalVol > 0 ? _pdxFmtUsd(totalVol) : '—'}</div>
-            </div>
-            <div class="text-right text-[9.5px] pdx-muted">Combined 24h<br>Perp Volume</div>
-          </div>
-          <div class="pdx-share-track">
-            <div class="pdx-share-hl" style="width:${hlShare.toFixed(1)}%;"></div>
-            <div class="pdx-share-as" style="width:${asShare.toFixed(1)}%;"></div>
-          </div>
-          <div class="flex items-center justify-between text-[10px] font-bold" style="font-variant-numeric:tabular-nums;">
-            <span style="color:#10b981;">HL ${_pdxFmtUsd(hlVol)} (${hlShare.toFixed(1)}%)</span>
-            <span style="color:#d97706;">Aster ${_pdxFmtUsd(asVol)} (${asShare.toFixed(1)}%)</span>
-          </div>
-        </div>
-
-        <div class="mp-slim-pill mp-slim-pill-compact" style="justify-content:space-between;padding:8px 12px;">
-          <div class="flex items-center gap-2.5 text-[10.5px] font-bold min-w-0 truncate" style="font-variant-numeric:tabular-nums;">
-            <span><span class="inline-block w-1.5 h-1.5 rounded-full pdx-dot-hl mr-1"></span>HL ${hlOk ? Number(hl.marketCount || 0) : '—'}</span>
-            <span><span class="inline-block w-1.5 h-1.5 rounded-full pdx-dot-as mr-1"></span>Aster ${asOk ? Number(as.marketCount || 0) : '—'}</span>
-          </div>
-          <span class="text-[10px] pdx-muted font-bold shrink-0">Active Markets</span>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <div class="mp-mini-gauge-card" style="padding:11px 11px 10px;">
-            <div class="flex items-center justify-between gap-1 mb-1">
-              <span class="text-[11px] font-extrabold">Hyperliquid</span>
-              ${_pdxBuildMiniShareArc(hlShare, '#10b981')}
-            </div>
-            <div class="text-[15.5px] font-extrabold tracking-tight" style="font-variant-numeric:tabular-nums;">${hlOk ? _pdxFmtUsd(hl.totalOiUsd) : '—'}</div>
-            <div class="text-[9.5px] pdx-muted font-semibold mt-0.5">Total Open Interest</div>
-          </div>
-          <div class="mp-mini-gauge-card" style="padding:11px 11px 10px;">
-            <div class="flex items-center justify-between gap-1 mb-1">
-              <span class="text-[11px] font-extrabold">Aster</span>
-              ${_pdxBuildMiniShareArc(asShare, '#f59e0b')}
-            </div>
-            <div class="text-[15.5px] font-extrabold tracking-tight" style="font-variant-numeric:tabular-nums;">${asOk ? _pdxFmtUsd(as.totalOiUsd) : '—'}</div>
-            <div class="text-[9.5px] pdx-muted font-semibold mt-0.5">Top ${Number((as && as.oiCoveredCount) || 0)} Pairs OI</div>
-          </div>
-        </div>
-
-        ${cmp.length ? `
-          <div class="mp-etf-strip" style="padding:11px 12px;">
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="text-[11.5px] font-extrabold">8h Funding Spread</span>
-              <span class="text-[9.5px] pdx-muted font-semibold">Left: HL · Right: Aster</span>
-            </div>
-            ${cmpBarsHtml}
-          </div>
-        ` : ''}
-
-        <div class="mp-etf-strip" style="padding:11px 12px;">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="text-[11.5px] font-extrabold">Top Markets (24h)</span>
-            <div class="pdx-mini-seg" role="group" aria-label="Perp venue">
-              <button type="button" data-pdx-venue="hyperliquid" class="pdx-mini-btn ${activeVenue === 'hyperliquid' ? 'is-active' : ''}">HL</button>
-              <button type="button" data-pdx-venue="aster" class="pdx-mini-btn ${activeVenue === 'aster' ? 'is-active' : ''}">Aster</button>
-            </div>
-          </div>
-          ${topRows.length ? topRowsHtml : '<div class="text-[11px] pdx-muted py-3 text-center">No market data</div>'}
-        </div>
-      `;
-    }
-
-    return `
-      <div class="pdx-wrap space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5 min-w-0">
-            <span class="text-[13.5px] font-extrabold tracking-tight truncate">Perp DEXs</span>
-            <span class="text-[9.5px] pdx-muted font-semibold truncate">Hyperliquid · Aster</span>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <span class="text-[9.5px] pdx-muted">${_pdxEsc(updatedTxt)}</span>
-            <button type="button" id="refreshPerpDexBtn" ${_perpDexLoading ? 'disabled' : ''} title="Refresh Perp DEXs" class="ios-press mf-glass-pill w-7 h-7 rounded-full inline-flex items-center justify-center">
-              <svg class="w-3.5 h-3.5 ${_perpDexLoading ? 'animate-spin' : ''}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-              </svg>
-            </button>
-          </div>
-        </div>
-        ${bodyHtml}
-      </div>
-    `;
-  }
-
-  function _rerenderPerpDexPanelOnly() {
-    const el = document.getElementById('mpPerpDexPanel');
-    if (!el) return;
-    el.innerHTML = renderPerpDexsPanelHtml();
-    bindPerpDexPanelEvents();
-  }
-
-  function bindPerpDexPanelEvents() {
-    const refBtn = document.getElementById('refreshPerpDexBtn');
-    if (refBtn) refBtn.addEventListener('click', () => ensurePerpDexsLoaded(true));
-    const retryBtn = document.getElementById('pdxRetryBtn');
-    if (retryBtn) retryBtn.addEventListener('click', () => ensurePerpDexsLoaded(true));
-    document.querySelectorAll('[data-pdx-venue]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        window.__v156PerpVenue = btn.getAttribute('data-pdx-venue') === 'aster' ? 'aster' : 'hyperliquid';
-        _rerenderPerpDexPanelOnly();
-      });
-    });
-  }
-
-  async function ensurePerpDexsLoaded(force = false) {
-    const now = Date.now();
-    if (_perpDexLoading) return;
-    if (!force && _perpDexCache && (now - _perpDexFetchedAt < 60000)) {
-      _rerenderPerpDexPanelOnly();
-      return;
-    }
-    _perpDexLoading = true;
-    _perpDexError = '';
-    _rerenderPerpDexPanelOnly();
-    try {
-      const qs = force ? '?force=1' : '';
-      const d = await _mpFetchJsonWithRetry(`${WORKER_BASE}/api/perp-dexs${qs}`, 8000, 1);
-      if (d && typeof d === 'object' && d.ok) {
-        _perpDexCache = d;
-        _perpDexFetchedAt = Date.now();
-        _perpDexError = '';
-      } else {
-        _perpDexError = (d && d.error) || 'Empty response';
-      }
-    } catch (err) {
-      _perpDexError = (err && err.message) || 'Network error';
-    } finally {
-      _perpDexLoading = false;
-      _rerenderPerpDexPanelOnly();
-    }
-  }
-
-  window.renderPerpDexsPanelHtml = renderPerpDexsPanelHtml;
-  window.bindPerpDexPanelEvents = bindPerpDexPanelEvents;
-  window.ensurePerpDexsLoaded = ensurePerpDexsLoaded;
   document.addEventListener('keydown', (ev) => {
     if (ev.key === 'Escape' && currentSheetKind) closeSheet();
   });
@@ -44660,10 +44165,10 @@ ${JSON.stringify(compactPayload)}`;
       segWrap.innerHTML = `
         <span class="wl-seg-slider" id="v115HmSegSlider" aria-hidden="true"></span>
         <button type="button" role="tab" id="v115HmTabMarket" data-hm-view="market" aria-selected="false" aria-controls="v115HmMarketPanel" class="wl-mode-seg-btn">
-          <span class="wl-tab-lbl">Market Heatmap</span>
+          <span class="wl-tab-lbl">Market Heat Map</span>
         </button>
         <button type="button" role="tab" id="v115HmTabLiq" data-hm-view="liq" aria-selected="true" aria-controls="v115HmLiqPanel" class="wl-mode-seg-btn is-active">
-          <span class="wl-tab-lbl">Liquidity Heatmap</span>
+          <span class="wl-tab-lbl">Liquidity Heat Map</span>
         </button>
       `;
 
