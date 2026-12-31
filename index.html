@@ -42999,11 +42999,11 @@ ${JSON.stringify(compactPayload)}`;
         const rgb = _v132RampRgb(t, isLt);
         return `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
       };
-      // v152: CoinGlass-calibrated scale — reveals active near-spot 50x-100x bands cleanly without white-hole clipping
-      const _v135NoiseFloor = 0.12;
-      const _v143NoiseFloorLight = 0.09;
-      const _v144GammaLight = 0.82;
-      const _v152GammaDark = 0.72;
+      // v153: CoinGlass-faithful scale — airy clean background, rich continuous near-spot bands
+      const _v135NoiseFloor = 0.14;
+      const _v143NoiseFloorLight = 0.14;
+      const _v144GammaLight = 0.96;
+      const _v152GammaDark = 0.74;
       const _v132ScaleNorm = (usd, refMax, isLt = true) => {
         const raw = Math.max(0, Math.min(1, (Number(usd) || 0) / Math.max(1, refMax)));
         const floor = isLt ? _v143NoiseFloorLight : _v135NoiseFloor;
@@ -43053,15 +43053,23 @@ ${JSON.stringify(compactPayload)}`;
           for (let ci = 0; ci < histCols.length; ci++) {
             const lvls = histCols[ci].levels;
             const bMap = new Map();
+            const colSpotRef = Number(histCols[ci].spot) > 0 ? Number(histCols[ci].spot) : curPrice;
+            const applyDistWt = (lvPrice, rawUsd) => {
+              if (!(colSpotRef > 0)) return rawUsd;
+              const dAbs = Math.abs(((lvPrice - colSpotRef) / colSpotRef) * 100);
+              const wt = dAbs <= 3.0 ? 1.0 : Math.max(0.28, Math.exp(-(dAbs - 3.0) / 5.2));
+              return rawUsd * wt;
+            };
             for (let li = 0; li < lvls.length; li++) {
               const lv = lvls[li];
               if (lv.price < minP || lv.price > maxP) continue;
+              const calUsd = applyDistWt(lv.price, lv.totalUsd);
               const r = Math.max(0, Math.min(rowCount - 1, Math.floor((lv.price - minP) / rowStepP)));
               const cur = bMap.get(r);
               if (!cur) {
-                bMap.set(r, { totalUsd: lv.totalUsd, intensity: lv.intensity, side: lv.side });
-              } else if (lv.totalUsd >= cur.totalUsd) {
-                cur.totalUsd = lv.totalUsd;
+                bMap.set(r, { totalUsd: calUsd, intensity: lv.intensity, side: lv.side });
+              } else if (calUsd >= cur.totalUsd) {
+                cur.totalUsd = calUsd;
                 cur.intensity = lv.intensity;
                 cur.side = lv.side;
               }
@@ -43114,8 +43122,8 @@ ${JSON.stringify(compactPayload)}`;
               // Bridge short real gaps between recorded snapshots within recorded right-hand window (never before first snapshot)
               const gapPrev = prevColT !== null ? (col.t - prevColT) : Infinity;
               const gapNext = nextCol ? (nextCol.t - col.t) : Infinity;
-              const canMergePrev = gapPrev > 0 && gapPrev <= COL_STEP_MS * 2.5;
-              const canMergeNext = gapNext > 0 && gapNext <= COL_STEP_MS * 2.5;
+              const canMergePrev = gapPrev > 0 && gapPrev <= COL_STEP_MS * 3.5;
+              const canMergeNext = gapNext > 0 && gapNext <= COL_STEP_MS * 3.5;
               const rawX0 = xOfTs(col.t);
               const rawX1 = canMergeNext ? xOfTs(nextCol.t) : (ci === histCols.length - 1 ? (padL + plotW) : xOfTs(col.t + COL_STEP_MS));
 
@@ -43145,7 +43153,7 @@ ${JSON.stringify(compactPayload)}`;
                 seenRows.add(r);
                 const tier = Math.min(11, Math.floor(inten * 12));
                 const existing = activeRuns.get(r);
-                if (existing && canMergePrev && Math.abs(existing.tier - tier) <= 2) {
+                if (existing && canMergePrev && Math.abs(existing.tier - tier) <= 4) {
                   existing.endX = rawX1;
                   existing.intenSum += inten;
                   existing.maxInten = Math.max(existing.maxInten, inten);
@@ -43186,7 +43194,7 @@ ${JSON.stringify(compactPayload)}`;
               const run = finishedRuns[ri];
               const avgInten = Math.max(0, Math.min(1, (run.intenSum / run.count) * (lightMode ? 0.72 : 0.65) + run.maxInten * (lightMode ? 0.28 : 0.35)));
               // Suppress tiny isolated weak 1-column specks in empty space (Light Mode only; keep live right-edge & strong magnets)
-              if (lightMode && run.count === 1 && run.lastColIdx < histCols.length - 2 && avgInten < 0.16) continue;
+              if (lightMode && run.count === 1 && run.lastColIdx < histCols.length - 2 && avgInten < 0.24) continue;
               const yCenter = padT + (rowCount - 1 - run.r + 0.5) * rowH;
               const yTop = Math.round((yCenter - crispBarH * 0.5) * dpr) / dpr;
               if (yTop + crispBarH < padT || yTop > padT + plotH) continue;
