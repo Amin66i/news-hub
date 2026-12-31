@@ -21453,7 +21453,7 @@ function normalizePersianGlossaryTerms(rawText) {
           rowsHtml = `<div class="mf-wh-row" style="text-align:center;opacity:0.78;padding:18px 12px;font-size:11px;">${escapeHtml(whaleError)}</div>`;
         } else if (!filtered.length) {
           const emptyMsg = whaleHasFetched
-            ? (whaleFilter === 'all' ? 'فعلاً انتقال بزرگ تأییدشده‌ای (>= ۱۰ میلیون دلار) ثبت نشده است.' : 'موردی با این فیلتر یافت نشد.')
+            ? (whaleFilter === 'all' ? 'فعلاً انتقال بزرگ تأییدشده‌ای (>= ۲۵ میلیون دلار) ثبت نشده است.' : 'موردی با این فیلتر یافت نشد.')
             : 'در انتظار دریافت داده زنده...';
           rowsHtml = `<div class="mf-wh-row" style="text-align:center;opacity:0.68;padding:18px 12px;font-size:11px;">${emptyMsg}</div>`;
         } else {
