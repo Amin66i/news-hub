@@ -479,6 +479,18 @@
       display: flex;
       flex-direction: column;
     }
+    #scrSearchBackdrop {
+      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.32s !important;
+    }
+    #scrSearchBackdrop.open {
+      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s !important;
+    }
+    #scrSearchBackdrop.is-closing {
+      opacity: 0 !important;
+      visibility: visible !important;
+      pointer-events: none !important;
+      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.32s !important;
+    }
     #scrSearchSheet {
       top: calc(env(safe-area-inset-top, 0px) + 64px) !important;
       bottom: 0 !important;
@@ -488,6 +500,29 @@
       padding: 12px 16px calc(env(safe-area-inset-bottom, 0px) + 18px) !important;
       direction: ltr !important;
       text-align: left !important;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.34s !important;
+    }
+    #scrSearchSheet.open {
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s !important;
+    }
+    #scrSearchSheet.is-closing {
+      opacity: 0 !important;
+      visibility: visible !important;
+      pointer-events: none !important;
+      transform: translate3d(-50%, 104%, 0) !important;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.34s !important;
+    }
+    @media (min-width: 900px) {
+      #scrSearchSheet {
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, visibility 0s linear 0.28s !important;
+      }
+      #scrSearchSheet.open {
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, visibility 0s linear 0s !important;
+      }
+      #scrSearchSheet.is-closing {
+        transform: translate3d(-50%, 54%, 0) scale(0.96) !important;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, visibility 0s linear 0.28s !important;
+      }
     }
     #scrSearchSheet .mf-v90-chip-row {
       display: flex !important;
@@ -11306,7 +11341,8 @@
       flex-direction: column;
       gap: 9px !important;
       width: 100%;
-      text-align: right;
+      direction: ltr;
+      text-align: left;
       border-radius: 18px !important;
       padding: 14px 16px !important;
       background: rgba(255, 255, 255, 0.80) !important;
@@ -15240,6 +15276,19 @@
       pointer-events: none !important;
     }
   </style>
+  <style id="mf-v152-ltr-card-polish">
+    .mf-v90-row, .mf-gem-row, .mf-tt-card, .mf-tt-acc-head, .mf-wh-row {
+      direction: ltr;
+      text-align: left;
+    }
+    .mf-wh-card-row {
+      direction: ltr;
+    }
+    .mf-v90-row .mf-scr-card-price {
+      align-items: flex-end;
+      text-align: right;
+    }
+  </style>
 </head>
 <body class="selection:bg-sky-500/30 selection:text-sky-100">
   <section id="mfSplashOverlay" role="status" aria-live="polite" aria-label="myFeed.agency در حال دریافت آخرین اخبار">
@@ -16203,19 +16252,19 @@
   <div id="scrSearchSheet" class="wl-chart-sheet mf-v90-sheet" dir="ltr" lang="en" role="dialog" aria-modal="true" aria-labelledby="scrSearchTitle">
     <div class="pt-1 shrink-0" dir="ltr">
       <div class="w-10 h-1 rounded-full bg-slate-400/45 mx-auto mb-3"></div>
-      <div class="flex items-center justify-between gap-2 mb-3">
+      <div class="flex items-center justify-between gap-2" style="margin-bottom:12px;">
         <div class="min-w-0 text-left">
           <h3 id="scrSearchTitle" class="text-[15.5px] font-black truncate">Screener Token Search</h3>
-          <p class="text-[11px] opacity-65 mt-0.5 truncate">Anti-fake filter with real on-chain liquidity &amp; 24h volume</p>
+          <p class="text-[11px] opacity-65 mt-0.5 truncate" style="margin-bottom:4px;">Anti-fake filter with real on-chain liquidity &amp; 24h volume</p>
         </div>
         <button type="button" id="scrSearchCloseBtn" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-base leading-none shrink-0" aria-label="Close">×</button>
       </div>
-      <form id="scrSearchForm" class="mf-v90-search-box mb-3" dir="ltr" autocomplete="off">
+      <form id="scrSearchForm" class="mf-v90-search-box" style="margin-top:10px;margin-bottom:14px;" dir="ltr" autocomplete="off">
         <svg class="w-4 h-4 opacity-60 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input id="scrSearchInput" type="search" class="mf-v90-search-input" dir="ltr" lang="en" placeholder="Ticker, name or contract (e.g. 2027)..." aria-label="Search token" />
         <button type="submit" id="scrSearchSubmitBtn" class="mf-v90-chip is-active ios-press shrink-0" style="padding:5px 13px;">Search</button>
       </form>
-      <div class="space-y-2.5 mb-3 pb-2.5 border-b border-black/5 dark:border-white/10" dir="ltr">
+      <div class="space-y-2.5" style="margin-bottom:10px;padding-bottom:14px;border-bottom:none;" dir="ltr">
         <div id="scrSearchChainRow" class="mf-v90-chip-row" dir="ltr">
           <span class="mf-v90-chip-lbl">Network:</span>
           <button type="button" data-s-chain="all" class="mf-v90-chip is-active ios-press">All</button>
@@ -20406,8 +20455,8 @@ function normalizePersianGlossaryTerms(rawText) {
             try { openMap = JSON.parse(localStorage.getItem('myfeed_tt_open_v1') || '{}') || {}; } catch (_e) {}
             const isOpen = openMap[tok.id] !== undefined ? Boolean(openMap[tok.id]) : (ttTokens.length <= 1);
             return `
-              <div class="mf-tt-card space-y-2 ${isOpen ? 'is-open' : ''}" data-tt-card="${escapeHtml(tok.id)}">
-                <button type="button" class="mf-tt-acc-head" dir="rtl" data-tt-acc-toggle="${escapeHtml(tok.id)}" aria-expanded="${isOpen ? 'true' : 'false'}">
+              <div class="mf-tt-card space-y-2 ${isOpen ? 'is-open' : ''}" dir="ltr" data-tt-card="${escapeHtml(tok.id)}">
+                <button type="button" class="mf-tt-acc-head" dir="ltr" data-tt-acc-toggle="${escapeHtml(tok.id)}" aria-expanded="${isOpen ? 'true' : 'false'}">
                   <div class="flex items-center gap-2 min-w-0">
                     ${ttLogoHtml}
                     <span class="text-xs font-black truncate" dir="ltr">${escapeHtml(displaySym)}</span>
@@ -20638,7 +20687,7 @@ function normalizePersianGlossaryTerms(rawText) {
               || coincapFbUrl;
             const whMono = escapeHtml(symRaw.slice(0, 2) || '•');
             const whLogoHtml = `<span class="mf-wh-logo-wrap" aria-hidden="true"><img src="${escapeHtml(logoSrcRaw)}" data-fb="${escapeHtml(coincapFbUrl)}" alt="" width="36" height="36" loading="lazy" referrerpolicy="no-referrer" onerror="if(!this.dataset.triedFb&&this.dataset.fb){this.dataset.triedFb='1';this.src=this.dataset.fb;}else{var _p=this.parentNode;this.remove();if(_p)_p.textContent='${whMono}';}" /></span>`;
-            return `<button type="button" data-wh-detail-idx="${rowIdx}" class="mf-wh-row ${cardCls} ios-press">
+            return `<button type="button" data-wh-detail-idx="${rowIdx}" dir="ltr" class="mf-wh-row ${cardCls} ios-press">
               <div class="mf-wh-card-row">
                 <div class="mf-wh-head-left">
                   ${whLogoHtml}
@@ -21031,7 +21080,7 @@ function normalizePersianGlossaryTerms(rawText) {
                 const logoItem = Object.assign({}, it, { imageUrl: it.logo || it.imageUrl || '' });
                 const dpText = rxFmtPrice(it.discoveredPrice);
                 const cpText = rxFmtPrice(it.currentPrice);
-                return `<div class="mf-gem-row ios-press" role="button" tabindex="0" data-scr-hist-idx="${idx}">
+                return `<div class="mf-gem-row ios-press" dir="ltr" role="button" tabindex="0" data-scr-hist-idx="${idx}">
                   <div class="flex items-center gap-2.5 min-w-0 flex-1">
                     ${scrBuildLogoHtml(logoItem, 34)}
                     <div class="min-w-0 flex-1">
@@ -21094,7 +21143,7 @@ function normalizePersianGlossaryTerms(rawText) {
                 if (mc > 0) statParts.push(`MCap ${rxFmtUsdCompact(mc)}`);
                 statParts.push(`Vol ${rxFmtUsdCompact(r.volumeH24)}`);
                 if (liq > 0) statParts.push(`Liq ${rxFmtUsdCompact(liq)}`);
-                return `<div class="mf-gem-row ios-press" role="button" tabindex="0" data-scr-open-addr="${escapeHtml(r.address)}">
+                return `<div class="mf-gem-row ios-press" dir="ltr" role="button" tabindex="0" data-scr-open-addr="${escapeHtml(r.address)}">
                   <div class="flex items-center gap-2.5 min-w-0 flex-1">
                     ${scrBuildLogoHtml(r, 34)}
                     <div class="min-w-0 flex-1">
@@ -42950,15 +42999,16 @@ ${JSON.stringify(compactPayload)}`;
         const rgb = _v132RampRgb(t, isLt);
         return `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
       };
-      // v144: Calibrated CoinGlass sweet spot — Light Mode gamma 1.30 for warm peach/salmon mid-bands; Dark Mode stays crisp (t^0.75)
-      const _v135NoiseFloor = 0.30;
-      const _v143NoiseFloorLight = 0.28;
-      const _v144GammaLight = 1.30;
+      // v152: CoinGlass-calibrated scale — reveals active near-spot 50x-100x bands cleanly without white-hole clipping
+      const _v135NoiseFloor = 0.12;
+      const _v143NoiseFloorLight = 0.09;
+      const _v144GammaLight = 0.82;
+      const _v152GammaDark = 0.72;
       const _v132ScaleNorm = (usd, refMax, isLt = true) => {
         const raw = Math.max(0, Math.min(1, (Number(usd) || 0) / Math.max(1, refMax)));
         const floor = isLt ? _v143NoiseFloorLight : _v135NoiseFloor;
         if (raw < floor) return 0;
-        return Math.pow(raw, isLt ? _v144GammaLight : 0.75);
+        return Math.pow(raw, isLt ? _v144GammaLight : _v152GammaDark);
       };
       const _v132CellTextColor = (rgb) => {
         const lum = (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
@@ -43033,9 +43083,11 @@ ${JSON.stringify(compactPayload)}`;
             const idx = Math.min(arr.length - 1, Math.max(0, Math.floor((arr.length - 1) * p)));
             return Math.max(1, arr[idx]);
           };
-          const _v132P95 = _v132AllUsd.length >= 10 ? _v132Pct(_v132AllUsd, 0.95) : globalBucketMaxUsd;
-          const _v132P98 = _v132AllUsd.length >= 10 ? _v132Pct(_v132AllUsd, 0.98) : globalBucketMaxUsd;
-          _v132RefMax = Math.max(1, _v132P95 * 0.5 + _v132P98 * 0.5);
+          const _v152P85 = _v132AllUsd.length >= 10 ? _v132Pct(_v132AllUsd, 0.85) : globalBucketMaxUsd;
+          const _v132P95 = _v132AllUsd.length >= 10 ? _v132Pct(_v132AllUsd, 0.90) : globalBucketMaxUsd;
+          const _v132P98 = _v132AllUsd.length >= 10 ? _v132Pct(_v132AllUsd, 0.96) : globalBucketMaxUsd;
+          const _v152BlendedMax = _v132P95 * 0.55 + _v132P98 * 0.45;
+          _v132RefMax = Math.max(1, _v132AllUsd.length >= 10 ? Math.min(_v152BlendedMax, _v152P85 * 2.6) : _v152BlendedMax);
 
           if (lmState.lens === 'Bands') {
             // v128/v132: Exact CoinGlass flat, razor-sharp horizontal ribbons (fillRect, NO blur, NO gradient feathering, NO 'screen').
@@ -43086,7 +43138,7 @@ ${JSON.stringify(compactPayload)}`;
 
               bMap.forEach((b, r) => {
                 const inten = Number.isFinite(b.intensity) && b.totalUsd <= 0
-                  ? (Math.max(0, Math.min(1, b.intensity)) < (lightMode ? _v143NoiseFloorLight : _v135NoiseFloor) ? 0 : Math.pow(Math.max(0, Math.min(1, b.intensity)), lightMode ? _v144GammaLight : 0.75))
+                  ? (Math.max(0, Math.min(1, b.intensity)) < (lightMode ? _v143NoiseFloorLight : _v135NoiseFloor) ? 0 : Math.pow(Math.max(0, Math.min(1, b.intensity)), lightMode ? _v144GammaLight : _v152GammaDark))
                   : _v132ScaleNorm(b.totalUsd, _v132RefMax, lightMode);
                 if (inten <= 0 || inten < bandFloor || inten > maxCut) return;
 
@@ -43134,7 +43186,7 @@ ${JSON.stringify(compactPayload)}`;
               const run = finishedRuns[ri];
               const avgInten = Math.max(0, Math.min(1, (run.intenSum / run.count) * (lightMode ? 0.72 : 0.65) + run.maxInten * (lightMode ? 0.28 : 0.35)));
               // Suppress tiny isolated weak 1-column specks in empty space (Light Mode only; keep live right-edge & strong magnets)
-              if (lightMode && run.count === 1 && run.lastColIdx < histCols.length - 2 && avgInten < 0.42) continue;
+              if (lightMode && run.count === 1 && run.lastColIdx < histCols.length - 2 && avgInten < 0.16) continue;
               const yCenter = padT + (rowCount - 1 - run.r + 0.5) * rowH;
               const yTop = Math.round((yCenter - crispBarH * 0.5) * dpr) / dpr;
               if (yTop + crispBarH < padT || yTop > padT + plotH) continue;
@@ -44787,7 +44839,7 @@ ${JSON.stringify(compactPayload)}`;
           if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(_scrSheetOpenRafs[sheetId]);
           delete _scrSheetOpenRafs[sheetId];
         }
-        if (sheetId === 'scrWatchlistSheet') {
+        if (sheetId === 'scrWatchlistSheet' || sheetId === 'scrSearchSheet') {
           if (bd) bd.classList.remove('hidden', 'is-closing');
           if (sh) sh.classList.remove('hidden', 'is-closing');
           if (sh) void sh.offsetWidth;
@@ -44798,7 +44850,7 @@ ${JSON.stringify(compactPayload)}`;
             if (sh) sh.classList.add('open');
             if (typeof window.__v122SyncModalSafeArea === 'function') window.__v122SyncModalSafeArea();
             syncBodyLock();
-            startWatchlistLiveRefresh();
+            if (sheetId === 'scrWatchlistSheet') startWatchlistLiveRefresh();
           };
           if (typeof requestAnimationFrame === 'function') {
             _scrSheetOpenRafs[sheetId] = requestAnimationFrame(applyOpen);
@@ -44824,8 +44876,8 @@ ${JSON.stringify(compactPayload)}`;
           if (typeof cancelAnimationFrame === 'function') cancelAnimationFrame(_scrSheetOpenRafs[sheetId]);
           delete _scrSheetOpenRafs[sheetId];
         }
-        if (sheetId === 'scrWatchlistSheet') {
-          stopWatchlistLiveRefresh();
+        if (sheetId === 'scrWatchlistSheet' || sheetId === 'scrSearchSheet') {
+          if (sheetId === 'scrWatchlistSheet') stopWatchlistLiveRefresh();
           if (sh) {
             sh.classList.remove('open');
             sh.classList.add('is-closing');
@@ -44836,17 +44888,18 @@ ${JSON.stringify(compactPayload)}`;
           }
           if (typeof window.__v122SyncModalSafeArea === 'function') window.__v122SyncModalSafeArea();
           syncBodyLock();
+          const closeDelayMs = sheetId === 'scrSearchSheet' ? 350 : 230;
           _scrSheetCloseTimers[sheetId] = setTimeout(() => {
             delete _scrSheetCloseTimers[sheetId];
             if (sh && !sh.classList.contains('open')) {
               sh.classList.remove('is-closing');
-              sh.classList.add('hidden');
+              if (sheetId === 'scrWatchlistSheet') sh.classList.add('hidden');
             }
             if (bd && !bd.classList.contains('open')) {
               bd.classList.remove('is-closing');
-              bd.classList.add('hidden');
+              if (sheetId === 'scrWatchlistSheet') bd.classList.add('hidden');
             }
-          }, 230);
+          }, closeDelayMs);
           return;
         }
         if (sh) sh.classList.remove('open');
@@ -44916,7 +44969,7 @@ ${JSON.stringify(compactPayload)}`;
         if (Number(item.liquidityUsd) > 0) stats.push('Liq ' + fmtCompact(item.liquidityUsd));
         if (Number(item.mcapUsd) > 0) stats.push('MCap ' + fmtCompact(item.mcapUsd));
         if (Number(item.volume24hUsd) > 0) stats.push('Vol ' + fmtCompact(item.volume24hUsd));
-        return `<div class="mf-v90-row ios-press" data-v90-card="1" data-ch-chain="${esc(ch)}" data-ch-addr="${esc(addr)}" data-ch-sym="${esc(sym)}" data-ch-name="${esc(name)}" data-ch-logo="${esc(item.logo || '')}" data-ch-price="${esc(String(item.priceUsd ?? ''))}" data-ch-pct="${esc(String(pct ?? ''))}" data-ch-liq="${esc(String(item.liquidityUsd ?? ''))}" data-ch-mc="${esc(String(item.mcapUsd ?? ''))}" data-ch-vol="${esc(String(item.volume24hUsd ?? ''))}">
+        return `<div class="mf-v90-row ios-press" dir="ltr" data-v90-card="1" data-ch-chain="${esc(ch)}" data-ch-addr="${esc(addr)}" data-ch-sym="${esc(sym)}" data-ch-name="${esc(name)}" data-ch-logo="${esc(item.logo || '')}" data-ch-price="${esc(String(item.priceUsd ?? ''))}" data-ch-pct="${esc(String(pct ?? ''))}" data-ch-liq="${esc(String(item.liquidityUsd ?? ''))}" data-ch-mc="${esc(String(item.mcapUsd ?? ''))}" data-ch-vol="${esc(String(item.volume24hUsd ?? ''))}">
           <div class="flex items-center gap-2.5 min-w-0 flex-1">
             ${logoHtml(item.logo || '', sym, 34)}
             <div class="min-w-0 flex-1">
@@ -44985,43 +45038,59 @@ ${JSON.stringify(compactPayload)}`;
           return;
         }
         const reqSeq = ++_scrSearchReqSeq;
-        box.innerHTML = '<div class="py-12 flex flex-col items-center gap-2.5"><span class="w-6 h-6 border-2 rounded-full animate-spin mf-v90-spin"></span><span class="text-[11.5px] font-bold opacity-70">Searching on-chain tokens...</span></div>';
-        try {
-          const url = `${API_BASE}/api/screener/search?q=${encodeURIComponent(q)}&chain=${encodeURIComponent(state.searchChain)}&minLiq=${encodeURIComponent(state.searchMinLiq)}&minVol=${encodeURIComponent(state.searchMinVol)}`;
-          const res = await fetch(url);
+        box.innerHTML = '<div class="py-12 flex flex-col items-center gap-2.5"><span class="w-6 h-6 border-2 rounded-full animate-spin mf-v90-spin"></span><span class="text-[11.5px] font-bold opacity-70">Searching…</span></div>';
+        const url = `${API_BASE}/api/screener/search?q=${encodeURIComponent(q)}&chain=${encodeURIComponent(state.searchChain)}&minLiq=${encodeURIComponent(state.searchMinLiq)}&minVol=${encodeURIComponent(state.searchMinVol)}`;
+        const retryDelays = [900, 1600];
+        let finalData = null;
+        let lastFailed = false;
+        for (let attempt = 0; attempt <= retryDelays.length; attempt++) {
           if (reqSeq !== _scrSearchReqSeq) return;
-          if (res.status === 429 && !isRetry) {
-            box.innerHTML = '<div class="py-10 px-4 flex flex-col items-center gap-2 text-center"><span class="text-[12px] font-bold opacity-80">Rate-limited by DexScreener (HTTP 429). Retrying...</span></div>';
-            await new Promise(r => setTimeout(r, 1200));
-            if (reqSeq === _scrSearchReqSeq) return runSearch(true);
-            return;
+          try {
+            const res = await fetch(url);
+            if (reqSeq !== _scrSearchReqSeq) return;
+            const isTransient = res.status === 429 || (res.status >= 500 && res.status <= 599);
+            if (isTransient && attempt < retryDelays.length) {
+              await new Promise(r => setTimeout(r, retryDelays[attempt]));
+              continue;
+            }
+            const data = await res.json().catch(() => null);
+            if (reqSeq !== _scrSearchReqSeq) return;
+            if (!res.ok || !data || !data.ok) {
+              if (attempt < retryDelays.length && isTransient) {
+                await new Promise(r => setTimeout(r, retryDelays[attempt]));
+                continue;
+              }
+              lastFailed = true;
+              break;
+            }
+            finalData = data;
+            lastFailed = false;
+            break;
+          } catch (_err) {
+            if (reqSeq !== _scrSearchReqSeq) return;
+            if (attempt < retryDelays.length) {
+              await new Promise(r => setTimeout(r, retryDelays[attempt]));
+              continue;
+            }
+            lastFailed = true;
           }
-          const data = await res.json().catch(() => null);
-          if (reqSeq !== _scrSearchReqSeq) return;
-          if (!res.ok || !data || !data.ok) {
-            const msg = res.status === 429
-              ? 'DexScreener search is temporarily rate-limited (HTTP 429). Please retry in a few seconds.'
-              : String((data && data.error) || `Search failed (HTTP ${res.status}).`);
-            box.innerHTML = `<div class="text-center py-10 px-4 space-y-3"><div class="text-[12px] font-bold mf-v90-neg">${esc(msg)}</div><button type="button" id="scrSearchRetryBtn" class="mf-v90-chip is-active ios-press px-4 py-1.5">Retry</button></div>`;
-            const rb = document.getElementById('scrSearchRetryBtn');
-            if (rb) rb.addEventListener('click', () => runSearch(true));
-            return;
-          }
-          const items = Array.isArray(data.items) ? data.items : [];
-          _scrSearchClientCache.set(cacheKey, { ts: Date.now(), items });
-          state.searchItems = items;
-          if (!items.length) {
-            box.innerHTML = '<div class="text-center py-10 px-4 text-[12px] opacity-70 leading-relaxed">No verified tokens matched these filters. Try lowering Min Liquidity or Min 24h Vol.</div>';
-            return;
-          }
-          box.innerHTML = items.map(it => renderTokenCard(it, { wl: false })).join('');
-          syncUI();
-        } catch (_err) {
-          if (reqSeq !== _scrSearchReqSeq) return;
-          box.innerHTML = '<div class="text-center py-10 px-4 space-y-3"><div class="text-[12px] font-bold mf-v90-neg">Could not reach the search service. Please check your connection.</div><button type="button" id="scrSearchRetryBtn" class="mf-v90-chip is-active ios-press px-4 py-1.5">Retry</button></div>';
+        }
+        if (reqSeq !== _scrSearchReqSeq) return;
+        if (lastFailed || !finalData) {
+          box.innerHTML = '<div class="text-center py-10 px-4 space-y-3"><div class="text-[12px] font-bold opacity-80">Search is temporarily busy. Please try again in a moment.</div><button type="button" id="scrSearchRetryBtn" class="mf-v90-chip is-active ios-press px-4 py-1.5">Retry</button></div>';
           const rb = document.getElementById('scrSearchRetryBtn');
           if (rb) rb.addEventListener('click', () => runSearch(true));
+          return;
         }
+        const items = Array.isArray(finalData.items) ? finalData.items : [];
+        _scrSearchClientCache.set(cacheKey, { ts: Date.now(), items });
+        state.searchItems = items;
+        if (!items.length) {
+          box.innerHTML = '<div class="text-center py-10 px-4 text-[12px] opacity-70 leading-relaxed">No verified tokens matched these filters. Try lowering Min Liquidity or Min 24h Vol.</div>';
+          return;
+        }
+        box.innerHTML = items.map(it => renderTokenCard(it, { wl: false })).join('');
+        syncUI();
       }
       const _scrInpEl = document.getElementById('scrSearchInput');
       if (_scrInpEl && !_scrInpEl.dataset.mfDebounced) {
