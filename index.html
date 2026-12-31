@@ -16370,18 +16370,15 @@
             <path d="M16.4 7.5h2.4a2.7 2.7 0 012.7 2.7v6.9a3.4 3.4 0 01-3.4 3.4h-1.9a1.4 1.4 0 01-1.4-1.4V9.1a1.6 1.6 0 011.6-1.6z" opacity="0.72" />
             <rect x="2.5" y="3.5" width="15.5" height="17" rx="3.4" ry="3.4" mask="url(#mfNewsCutout)" />
           </svg>
-          <span class="text-[10px] font-bold leading-tight whitespace-nowrap">کریپتو</span>
-          <span class="text-[8.5px] opacity-75 leading-tight mt-0.5 whitespace-nowrap ltr-inline" lang="en">News</span>
+          <span class="text-[9.5px] font-bold leading-tight whitespace-nowrap">اخبار و تحلیل</span>
+          <span class="text-[7.2px] opacity-75 leading-tight mt-0.5 whitespace-nowrap ltr-inline tracking-tight" lang="en">News &amp; Analysis</span>
         </button>
 
         <button type="button" data-tab="markets" class="tab-btn ios-press min-w-0 flex flex-col items-center justify-center py-1.5 px-0.5 rounded-[18px] transition-all">
           <svg class="w-[18px] h-[18px] mb-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 17v-5M5 8V6M5 19v-2" />
-            <rect x="3.5" y="8" width="3" height="4" rx="0.8" />
-            <path d="M12 19v-4M12 7V4" />
-            <rect x="10.5" y="7" width="3" height="8" rx="0.8" />
-            <path d="M19 16v-3M19 9V6" />
-            <rect x="17.5" y="9" width="3" height="4" rx="0.8" />
+            <path d="M3 17l5-5 4 4 9-9" />
+            <path d="M15 7h6v6" />
+            <path d="M3 20h18" opacity="0.45" />
           </svg>
           <span class="text-[10px] font-bold leading-tight whitespace-nowrap">بازارها</span>
           <span class="text-[8.5px] opacity-75 leading-tight mt-0.5 whitespace-nowrap ltr-inline" lang="en">Markets</span>
@@ -16400,7 +16397,7 @@
           <svg class="w-[18px] h-[18px] mb-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 16v-4m4 4V8m4 8v-6m4 6V5" />
           </svg>
-          <span class="text-[10px] font-bold leading-tight whitespace-nowrap">هیت‌مپ</span>
+          <span class="text-[10px] font-bold leading-tight whitespace-nowrap">نقدینگی</span>
           <span class="text-[8.5px] opacity-75 leading-tight mt-0.5 whitespace-nowrap ltr-inline" lang="en">LiqMap</span>
         </button>
 
@@ -27108,6 +27105,7 @@ function normalizePersianGlossaryTerms(rawText) {
         }
       }
       window.__mfState = state;
+      window.__mfRenderAll = (typeof renderAll === 'function' ? renderAll : null);
       window.syncOnchainMetricsPlacement = syncOnchainMetricsPlacement;
 
       function renderOnchainMetrics() {
@@ -46948,17 +46946,45 @@ ${JSON.stringify(compactPayload)}`;
 
   const V156_WORKER_BASE = (typeof window.MYFEED_WORKER_BASE === 'string' && window.MYFEED_WORKER_BASE)
     ? window.MYFEED_WORKER_BASE.replace(/\/+$/, '')
-    : (window.location.hostname.includes('workers.dev') || window.location.hostname.includes('myfeed') ? window.location.origin : '');
+    : 'https://api.myfeed.agency';
 
   function getApiBase() {
     try {
       if (typeof WORKER_BASE_URL === 'string' && WORKER_BASE_URL) return WORKER_BASE_URL.replace(/\/+$/, '');
       if (typeof API_BASE === 'string' && API_BASE) return API_BASE.replace(/\/+$/, '');
       if (typeof window.MYFEED_API_BASE === 'string' && window.MYFEED_API_BASE) return window.MYFEED_API_BASE.replace(/\/+$/, '');
-      const ls = localStorage.getItem('myfeed_worker_url') || localStorage.getItem('mf_worker_url') || '';
+      const ls = localStorage.getItem('myfeed_worker_url') || localStorage.getItem('mf_worker_url') || localStorage.getItem('persian_news_hub_worker_url_v1') || '';
       if (ls && /^https?:\/\//i.test(ls)) return ls.replace(/\/+$/, '');
     } catch (_e) {}
     return V156_WORKER_BASE;
+  }
+
+  function _v160ReadCache(key, maxAgeMs) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      if (!obj || !obj.data) return null;
+      if (maxAgeMs && obj.ts && (Date.now() - Number(obj.ts)) > maxAgeMs) return null;
+      return obj.data;
+    } catch (_e) { return null; }
+  }
+  function _v160WriteCache(key, data) {
+    try {
+      if (data == null) return;
+      localStorage.setItem(key, JSON.stringify({ ts: Date.now(), data }));
+    } catch (_e) {}
+  }
+  async function _v160FetchWithTimeout(url, opts, timeoutMs) {
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    const t = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs || 5000) : null;
+    try {
+      const fOpts = Object.assign({}, opts || {});
+      if (ctrl) fOpts.signal = ctrl.signal;
+      return await fetch(url, fOpts);
+    } finally {
+      if (t) clearTimeout(t);
+    }
   }
 
   function esc(str) {
@@ -47027,7 +47053,8 @@ ${JSON.stringify(compactPayload)}`;
   window.__v156SyncNewsSegUI = function() {
     const seg = document.getElementById('v156NewsSeg');
     if (!seg) return;
-    const curTab = (typeof state !== 'undefined' && state.activeTab) ? state.activeTab : 'crypto';
+    const _st = window.__mfState || (typeof state !== 'undefined' ? state : null);
+    const curTab = (_st && _st.activeTab) ? _st.activeTab : (window.__v156NewsView === 'analysis' ? 'analysts' : 'crypto');
     const isAnalysis = curTab === 'analysts';
     window.__v156NewsView = isAnalysis ? 'analysis' : 'news';
     seg.setAttribute('data-seg-idx', isAnalysis ? '1' : '0');
@@ -47052,22 +47079,28 @@ ${JSON.stringify(compactPayload)}`;
       if (!btn) return;
       const view = btn.dataset.newsView === 'analysis' ? 'analysis' : 'news';
       const targetTab = view === 'analysis' ? 'analysts' : 'crypto';
-      if (typeof state === 'undefined' || state.activeTab === targetTab) return;
+      const _st = window.__mfState || (typeof state !== 'undefined' ? state : null);
+      if (!_st) {
+        // Fallback: click hidden/bottom tab trigger if state isn't attached yet
+        return;
+      }
+      if (_st.activeTab === targetTab && !_st.onlyBookmarks) return;
 
       // Save independent scroll position for leaving segment
-      const leavingKey = state.activeTab === 'analysts' ? 'analysis' : 'news';
+      const leavingKey = _st.activeTab === 'analysts' ? 'analysis' : 'news';
       window.__v156NewsScroll[leavingKey] = Math.max(window.scrollY || 0, document.documentElement.scrollTop || 0);
 
       window.__v156NewsView = view;
-      state.onlyBookmarks = false;
-      state.activeTab = targetTab;
-      state.activeFilter = 'All';
-      state.activeSource = 'all';
-      state.activeOnchainMetric = 'all';
-      if (typeof renderAll === 'function') renderAll();
+      _st.onlyBookmarks = false;
+      _st.activeTab = targetTab;
+      _st.activeFilter = 'All';
+      _st.activeSource = 'all';
+      _st.activeOnchainMetric = 'all';
+      const _rAll = window.__mfRenderAll || (typeof renderAll === 'function' ? renderAll : null);
+      if (typeof _rAll === 'function') _rAll();
       if (typeof window.__v156SyncNewsSegUI === 'function') window.__v156SyncNewsSegUI();
       if (targetTab === 'analysts') {
-        if (typeof fetchLiveOnchainStats === 'function') fetchLiveOnchainStats(false);
+        if (typeof window.fetchLiveOnchainStats === 'function') window.fetchLiveOnchainStats(false);
         if (typeof window.ensureMarketPulseLoaded === 'function') window.ensureMarketPulseLoaded(false);
       }
       // Restore independent scroll position for target segment
@@ -47079,15 +47112,15 @@ ${JSON.stringify(compactPayload)}`;
   // --- 2. MARKETS TAB (Market Pulse | Perp. DEX) ---
   window.__v156MarketsView = 'pulse';
   let _mkMounted = false;
-  let _pulseData = null;
-  let _perpData = null;
+  let _pulseData = _v160ReadCache('mf_v160_pulse_cache_v1', 30 * 60 * 1000);
+  let _perpData = _v160ReadCache('mf_v160_perp_data_v1', 15 * 60 * 1000);
   let _pulseLoading = false;
   let _perpLoading = false;
   let _traceResult = null;
   let _traceLoading = false;
   let _traceError = '';
 
-  let _v158StblFallback = null;
+  let _v158StblFallback = _v160ReadCache('mf_v160_stbl_cache_v1', 60 * 60 * 1000);
   let _v158StblFallbackTried = false;
 
   async function loadStablecoinFallback() {
@@ -47121,6 +47154,7 @@ ${JSON.stringify(compactPayload)}`;
         change7dPct: totalPrevWeek > 0 ? ((totalNow - totalPrevWeek) / totalPrevWeek) * 100 : null,
         top: scored.slice(0, 4)
       };
+      _v160WriteCache('mf_v160_stbl_cache_v1', _v158StblFallback);
       renderPulsePanel();
     } catch (_e) {
       // silent best-effort fallback
@@ -47261,10 +47295,10 @@ ${JSON.stringify(compactPayload)}`;
 
   // --- v159: Restored Original Perp DEXs (Hyperliquid · Aster) + Live Client Fallbacks + Expansion ---
   window.__v159PerpVenue = window.__v159PerpVenue || 'hyperliquid';
-  let _pdxOrigCache = null;
+  let _pdxOrigCache = _v160ReadCache('mf_v160_pdx_orig_v1', 15 * 60 * 1000);
   let _pdxOrigLoading = false;
   let _pdxOrigError = '';
-  let _pdxLlamaFallback = null;
+  let _pdxLlamaFallback = _v160ReadCache('mf_v160_llama_perp_v1', 60 * 60 * 1000);
   let _pdxLlamaTried = false;
 
   function _pdxEsc(v) { return esc(v); }
@@ -47834,6 +47868,7 @@ ${JSON.stringify(compactPayload)}`;
       found.sort((a, b) => b.total24h - a.total24h);
       if (found.length) {
         _pdxLlamaFallback = found.slice(0, 6);
+        _v160WriteCache('mf_v160_llama_perp_v1', _pdxLlamaFallback);
         renderPerpPanel();
       }
     } catch (_e) { /* silent fallback */ }
@@ -47846,11 +47881,14 @@ ${JSON.stringify(compactPayload)}`;
     try {
       const base = getApiBase();
       const qs = force ? '?refresh=1' : '';
-      let resp = await fetch(`${base}/api/markets/pulse${qs}`);
+      let resp = await _v160FetchWithTimeout(`${base}/api/markets/pulse${qs}`, null, 5000);
       if (!resp.ok && resp.status === 404) {
-        resp = await fetch(`${base}/api/market-pulse${qs}`);
+        resp = await _v160FetchWithTimeout(`${base}/api/market-pulse${qs}`, null, 5000);
       }
-      if (resp.ok) _pulseData = await resp.json();
+      if (resp.ok) {
+        _pulseData = await resp.json();
+        _v160WriteCache('mf_v160_pulse_cache_v1', _pulseData);
+      }
     } catch (_e) {
       // Keep last good or show Persian notice
     } finally {
@@ -47866,32 +47904,31 @@ ${JSON.stringify(compactPayload)}`;
     _pdxOrigError = '';
     renderPerpPanel();
 
-    // Try Worker /api/perp-dex first + direct HL/Aster parallel fallback if needed
-    let workerOk = false;
-    try {
-      const base = getApiBase();
-      const resp = await fetch(`${base}/api/perp-dex${force ? '?refresh=1' : ''}`);
-      if (resp.ok) {
-        const j = await resp.json();
-        _perpData = j;
-        if (j && (j.hyperliquid || j.aster) && (j.hyperliquid?.ok || j.aster?.ok)) {
-          _pdxOrigCache = j;
-          workerOk = true;
-        }
-      }
-    } catch (_e) { /* fall through to direct fetch */ }
+    // Fire Worker /api/perp-dex and direct HL/Aster IN PARALLEL for instant loading
+    const base = getApiBase();
+    const [wRes, dRes] = await Promise.allSettled([
+      _v160FetchWithTimeout(`${base}/api/perp-dex${force ? '?refresh=1' : ''}`, null, 4500).then(r => r.ok ? r.json() : null),
+      fetchDirectHyperliquidAndAster()
+    ]);
 
-    if (!workerOk) {
-      try {
-        const direct = await fetchDirectHyperliquidAndAster();
-        if (direct) {
-          _pdxOrigCache = direct;
-        } else if (!_pdxOrigCache) {
-          _pdxOrigError = 'Unable to reach Hyperliquid or Aster APIs right now.';
-        }
-      } catch (_e2) {
-        if (!_pdxOrigCache) _pdxOrigError = 'Network error loading live Perp DEX feeds.';
+    let loaded = false;
+    if (wRes.status === 'fulfilled' && wRes.value) {
+      const j = wRes.value;
+      _perpData = j;
+      _v160WriteCache('mf_v160_perp_data_v1', j);
+      if ((j.hyperliquid && j.hyperliquid.ok) || (j.aster && j.aster.ok)) {
+        _pdxOrigCache = j;
+        _v160WriteCache('mf_v160_pdx_orig_v1', j);
+        loaded = true;
       }
+    }
+    if (!loaded && dRes.status === 'fulfilled' && dRes.value) {
+      _pdxOrigCache = dRes.value;
+      _v160WriteCache('mf_v160_pdx_orig_v1', dRes.value);
+      loaded = true;
+    }
+    if (!loaded && !_pdxOrigCache) {
+      _pdxOrigError = 'Unable to reach Hyperliquid or Aster APIs right now.';
     }
 
     _pdxOrigLoading = false;
