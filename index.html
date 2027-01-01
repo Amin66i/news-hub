@@ -21565,7 +21565,7 @@ function normalizePersianGlossaryTerms(rawText) {
         if (wlChartLoading) wlChartLoading.classList.remove('hidden');
         const ctrl = new AbortController();
         wlChartAbortCtrl = ctrl;
-        const timer = setTimeout(() => { try { ctrl.abort(); } catch (_e) {} }, 10000);
+        const timer = setTimeout(() => { try { ctrl.abort(); } catch (_e) {} }, 15000);
 
         const withProviderTimeout = (runner, ms = 3500) => {
           const pCtrl = new AbortController();
@@ -21595,11 +21595,19 @@ function normalizePersianGlossaryTerms(rawText) {
           try {
             const store = safeGetStorage(STORAGE_KEY_WATCHLIST, null);
             const row = (store && Array.isArray(store.coins)) ? store.coins.find(c => c && c.id === coinId) : null;
-            const prices = (row && row.sparkline_in_7d && Array.isArray(row.sparkline_in_7d.price))
+            let prices = (row && row.sparkline_in_7d && Array.isArray(row.sparkline_in_7d.price))
               ? row.sparkline_in_7d.price.map(Number).filter(n => Number.isFinite(n) && n > 0)
               : [];
+            let endTs = Number(store && store.fetchedAt) || Date.now();
+            if (prices.length < 2 && typeof getWatchlistDisplayData === 'function') {
+              const disp = getWatchlistDisplayData();
+              const liveRow = (disp && Array.isArray(disp.coins)) ? disp.coins.find(c => c && c.id === coinId) : null;
+              if (liveRow && Array.isArray(liveRow.spark)) {
+                prices = liveRow.spark.map(Number).filter(n => Number.isFinite(n) && n > 0);
+                if (disp.fetchedAt) endTs = Number(disp.fetchedAt) || endTs;
+              }
+            }
             if (prices.length < 2) return null;
-            const endTs = Number(store.fetchedAt) || Date.now();
             const spanMs = 7 * 24 * 60 * 60 * 1000;
             const stepMs = spanMs / Math.max(1, prices.length - 1);
             const series = prices.map((p, i) => [Math.round(endTs - spanMs + i * stepMs), p]);
@@ -21650,14 +21658,14 @@ function normalizePersianGlossaryTerms(rawText) {
                   sourceLabel: j.source || 'chart',
                   stale: Boolean(j.stale)
                 };
-              }, 6000);
+              }, 8500);
               res = acceptIfMatched(wRes);
             }
           } catch (_wChartErr) { res = null; }
 
           // 1) Client-side fallback ONLY if Worker endpoint is unreachable
           if (!res && reqId === wlChartState.activeReqId && !ctrl.signal.aborted) {
-            const cgTask = withProviderTimeout(sig => fetchWlFromCoinGecko(coinId, tf, mode, sig), 3500)
+            const cgTask = withProviderTimeout(sig => fetchWlFromCoinGecko(coinId, tf, mode, sig), 5500)
               .then(acceptIfMatched)
               .catch(() => null);
             const binTask = spotSym
@@ -24159,10 +24167,23 @@ function normalizePersianGlossaryTerms(rawText) {
                 const pctText = !hasCh ? '--' : (Math.abs(chVal) < 0.005 ? '0.0%' : (Math.abs(chVal) < 0.05 ? `${chVal > 0 ? '+' : ''}${chVal.toFixed(2)}%` : `${chVal > 0 ? '+' : ''}${chVal.toFixed(1)}%`));
                 const pctCls = isFlat ? 'opacity-60 text-slate-400' : (isPos ? 'wl-pos' : 'wl-neg');
                 const fallbackLetter = c.symbol === 'LIT' ? 'L' : c.symbol.slice(0, 2);
-                const capSym = (c.symbol === 'GRAM' ? 'ton' : c.symbol).toLowerCase();
+                const symUpper = String(c.symbol || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+                const capSym = (symUpper === 'GRAM' ? 'ton' : symUpper).toLowerCase();
                 const capFallback = `https://assets.coincap.io/assets/icons/${capSym}@2x.png`;
-                const primaryImg = c.image || capFallback;
-                const iconHtml = `<img decoding="async" src="${escapeHtml(primaryImg)}" alt="${escapeHtml(c.symbol)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-contain rounded-full" data-fb="${escapeHtml(capFallback)}" data-img-fallback="try-fb" /><span class="hidden w-full h-full ${c.fallbackBg} flex items-center justify-center rounded-full">${escapeHtml(fallbackLetter)}</span>`;
+                const tvSymMap = { POL: 'POLYG' };
+                const tvSym = tvSymMap[symUpper] || symUpper;
+                const tvLogoUrl = tvSym ? `https://s3-symbol-logo.tradingview.com/crypto/XTVC${encodeURIComponent(tvSym)}--big.svg` : '';
+                const lighterOfficialDataUri = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230a0b0d'/%3E%3Cg transform='translate(5 5) scale(0.9167)' fill='%23ffffff'%3E%3Cpath d='M5.2 6.8L10.2 2v14.8l-5 4.8V6.8z'/%3E%3Cpath d='M13.3 13.8l5-4.8v8.2l-5 4.8v-8.2z'/%3E%3C/g%3E%3C/svg%3E";
+                const isLighterToken = symUpper === 'LIT' || String(c.id || '').toLowerCase() === 'lighter';
+                const primaryImg = isLighterToken ? lighterOfficialDataUri : (tvLogoUrl || c.image || capFallback);
+                const fb1 = (c.image && c.image !== primaryImg) ? c.image : capFallback;
+                const fb2 = (fb1 !== capFallback) ? capFallback : '';
+                const onErrChain = fb2
+                  ? `if(!this.dataset.fbStep){this.dataset.fbStep='1';this.src=this.dataset.fb;}else if(this.dataset.fbStep==='1'&&this.dataset.fb2){this.dataset.fbStep='2';this.src=this.dataset.fb2;}else{this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.classList.remove('hidden');}`
+                  : '';
+                const iconHtml = fb2
+                  ? `<img decoding="async" src="${escapeHtml(primaryImg)}" alt="${escapeHtml(c.symbol)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-contain rounded-full" data-fb="${escapeHtml(fb1)}" data-fb2="${escapeHtml(fb2)}" onerror="${onErrChain}" /><span class="hidden w-full h-full ${c.fallbackBg} flex items-center justify-center rounded-full">${escapeHtml(fallbackLetter)}</span>`
+                  : `<img decoding="async" src="${escapeHtml(primaryImg)}" alt="${escapeHtml(c.symbol)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-contain rounded-full" data-fb="${escapeHtml(fb1)}" data-img-fallback="try-fb" /><span class="hidden w-full h-full ${c.fallbackBg} flex items-center justify-center rounded-full">${escapeHtml(fallbackLetter)}</span>`;
                 const removeBtnHtml = `<button type="button" class="v189-svg-close-btn wl-custom-remove-btn" data-wl-remove="${escapeHtml(c.id)}" title="حذف ${escapeHtml(c.symbol)}" aria-label="حذف ${escapeHtml(c.symbol)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M18 6 6 18M6 6l12 12"/></svg></button>`;
                 return `
                   <div class="watchlist-card ios-press flex items-center justify-between gap-1.5" role="button" tabindex="0" data-wl-id="${escapeHtml(c.id)}" data-wl-symbol="${escapeHtml(String(c.symbol || '').toUpperCase())}" dir="ltr" lang="en">
@@ -42533,7 +42554,7 @@ ${JSON.stringify(compactPayload)}`;
 <script id="myfeed-sw-anticache">
   (function () {
     if (!('serviceWorker' in navigator)) return;
-    var SW_URL = './sw.js?v=38-swr-instant-20270101';
+    var SW_URL = './sw.js?v=39-swr-instant-20270101';
     var swRegPromise = null;
 
     function ensureSW() {
@@ -50721,21 +50742,6 @@ ${JSON.stringify(compactPayload)}`;
         <div class="v182-pdx-cmp-list">${venueRows || `<div style="font-size:11.5px;color:#94a3b8;">Loading venue volumes...</div>`}</div>
       </div>
 
-      ${wallets.length ? `
-        <div class="v156-mk-card">
-          <div class="v156-mk-sec-label">
-            <span>TRACKED PUBLIC WALLETS</span>
-            <span class="v175-num v187-latin-num" dir="ltr">${wallets.length} LIVE</span>
-          </div>
-          <div class="v175-filter-bar" role="tablist" aria-label="فیلتر صرافی">
-            <button type="button" class="v175-filter-pill ${_wFilter === 'all' ? 'active' : ''}" data-v175-wf="all"><span>همه</span><span class="v175-filter-count v187-latin-num" dir="ltr">${wallets.length}</span></button>
-            <button type="button" class="v175-filter-pill ${_wFilter === 'hyperliquid' ? 'active' : ''}" data-v175-wf="hyperliquid">${window.__v179ExMarkSvg('hyperliquid', true)}<span>Hyperliquid</span><span class="v175-filter-count v187-latin-num" dir="ltr">${_hlCount}</span></button>
-            <button type="button" class="v175-filter-pill ${_wFilter === 'lighter' ? 'active' : ''}" data-v175-wf="lighter">${window.__v179ExMarkSvg('lighter', true)}<span>Lighter</span><span class="v175-filter-count v187-latin-num" dir="ltr">${_ltCount}</span></button>
-          </div>
-          <div class="v175-wallets-stack">${whaleCards || `<div style="font-size:11px;color:var(--lpv-text-tertiary);padding:8px 0;">کیف پولی در این فیلتر یافت نشد.</div>`}</div>
-        </div>
-      ` : ''}
-
       <div class="v187-tracer-card" id="v187HlTracerCard">
         <div class="v187-tracer-head">
           <div class="v187-tracer-mark">${window.__v179ExMarkSvg('hyperliquid', false)}</div>
@@ -50757,6 +50763,21 @@ ${JSON.stringify(compactPayload)}`;
         </div>
         ${traceHtml}
       </div>
+
+      ${wallets.length ? `
+        <div class="v156-mk-card">
+          <div class="v156-mk-sec-label">
+            <span>TRACKED PUBLIC WALLETS</span>
+            <span class="v175-num v187-latin-num" dir="ltr">${wallets.length} LIVE</span>
+          </div>
+          <div class="v175-filter-bar" role="tablist" aria-label="فیلتر صرافی">
+            <button type="button" class="v175-filter-pill ${_wFilter === 'all' ? 'active' : ''}" data-v175-wf="all"><span>همه</span><span class="v175-filter-count v187-latin-num" dir="ltr">${wallets.length}</span></button>
+            <button type="button" class="v175-filter-pill ${_wFilter === 'hyperliquid' ? 'active' : ''}" data-v175-wf="hyperliquid">${window.__v179ExMarkSvg('hyperliquid', true)}<span>Hyperliquid</span><span class="v175-filter-count v187-latin-num" dir="ltr">${_hlCount}</span></button>
+            <button type="button" class="v175-filter-pill ${_wFilter === 'lighter' ? 'active' : ''}" data-v175-wf="lighter">${window.__v179ExMarkSvg('lighter', true)}<span>Lighter</span><span class="v175-filter-count v187-latin-num" dir="ltr">${_ltCount}</span></button>
+          </div>
+          <div class="v175-wallets-stack">${whaleCards || `<div style="font-size:11px;color:var(--lpv-text-tertiary);padding:8px 0;">کیف پولی در این فیلتر یافت نشد.</div>`}</div>
+        </div>
+      ` : ''}
     `;
 
     const tb = document.getElementById('v156HlTracerBtn');

@@ -1,6 +1,6 @@
 /* myFeed Service Worker v38 — True SWR Instant Shell (Strict Same-Version Cache) + Logo Cache + Web Push */
-const CACHE_NAME = 'myfeed-v38-swr-instant-20270101';
-const LOGO_CACHE_NAME = 'myfeed-v38-logos-20270101';
+const CACHE_NAME = 'myfeed-v39-swr-instant-20270101';
+const LOGO_CACHE_NAME = 'myfeed-v39-logos-20270101';
 const APP_URL = 'https://myfeed.agency/';
 const DEFAULT_ICON = 'https://myfeed.agency/icon.jpg';
 const API_HOST = 'myfeed-api.aminmhr87.workers.dev';
