@@ -12,7 +12,7 @@
           ? saved
           : ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
         root.setAttribute('data-theme', theme);
-        var bg = theme === 'dark' ? '#0c0f17' : '#f8fafc';
+        var bg = theme === 'dark' ? '#090d16' : '#f8fafc';
         root.style.backgroundColor = bg;
         root.classList.add('mf-splash-lock');
         var meta = document.getElementById('themeColorMeta');
@@ -20,6 +20,7 @@
       } catch (_) {}
     })();
   </script>
+  <style id="v192InstantBg">html,body{background:#f8fafc;margin:0;}html[data-theme="dark"],html[data-theme="dark"] body{background:#090d16;}</style>
   <style id="mfCriticalSplashV2Css">
     /* ===== v170 CRITICAL SPLASH V2 CSS (Instant Frame-1 Paint, Faithful Upgraded V1) ===== */
     html.mf-splash-lock,
@@ -18461,8 +18462,8 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
         var t0 = Date.now();
         var dismissed = false;
         var revealDone = false;
-        var HOLD_MS = 1200;
-        var FADE_MS = 400;
+        var HOLD_MS = 2000;
+        var FADE_MS = 450;
 
         try {
           if (!root.getAttribute('data-theme')) {
@@ -18576,10 +18577,10 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
         window.__mfDismissSplash = requestDismiss;
         window.__mfSplashBootedAt = t0;
 
-        // Fast 1200ms hold timer (fail-safe: exits cleanly even if API calls hang or throw)
+        // Smooth 2000ms hold timer (fail-safe: exits cleanly even if API calls hang or throw)
         setTimeout(function () { requestDismiss(true); }, HOLD_MS);
-        // Belt-and-suspenders safety net in case rAF or transition is throttled
-        setTimeout(finishCleanup, HOLD_MS + FADE_MS + 600);
+        // Belt-and-suspenders safety net in case rAF or transition is throttled (3200ms)
+        setTimeout(finishCleanup, HOLD_MS + FADE_MS + 750);
       } catch (_) {
         try {
           document.documentElement.classList.remove('mf-splash-lock');
@@ -23972,15 +23973,82 @@ function normalizePersianGlossaryTerms(rawText) {
       }
 
       window.renderCryptoWatchlist = renderCryptoWatchlist;
+      function _mfHidePanelSync(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('hidden');
+        el.style.setProperty('display', 'none', 'important');
+      }
+      function _mfShowPanelSync(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        el.style.removeProperty('display');
+      }
+      window.__v192SyncTabPanels = function () {
+        const hasInline = Boolean(window.__mfActiveInlineSection);
+        const isBookmarks = Boolean(state && state.onlyBookmarks);
+        const tab = (state && state.activeTab) || 'crypto';
+        const isFundamental = hasInline || (!isBookmarks && tab === 'fundamental');
+        const isWatchlistTab = !isFundamental && !isBookmarks && tab === 'watchlist';
+        const isMarketsTab = !isFundamental && !isBookmarks && tab === 'markets';
+        const isLiqTab = !isFundamental && !isBookmarks && tab === 'liqmap';
+        const isNewsHubTab = !isFundamental && (isBookmarks || tab === 'crypto' || tab === 'analysts');
+        const isAnalystsTab = !isFundamental && !isBookmarks && tab === 'analysts';
+
+        // Always hide non-active panels cleanly first
+        if (!isFundamental) _mfHidePanelSync('inlineToolSection');
+        if (!isNewsHubTab || isBookmarks) _mfHidePanelSync('v156NewsSegOuter');
+        if (!isWatchlistTab) {
+          _mfHidePanelSync('cryptoWatchlistSection');
+          _mfHidePanelSync('macroBriefingSection');
+        }
+        if (!isMarketsTab) _mfHidePanelSync('marketsTabSection');
+        if (!isLiqTab) _mfHidePanelSync('liqMapTabSection');
+        if (isFundamental || isWatchlistTab || isMarketsTab || isLiqTab) {
+          _mfHidePanelSync('floatingFilterBar');
+          _mfHidePanelSync('feedContainer');
+          _mfHidePanelSync('feedSentinel');
+        }
+        if (!isAnalystsTab && !(isMarketsTab && window.__v156MarketsView !== 'perp')) {
+          _mfHidePanelSync('onchainMetricsSection');
+        }
+
+        // Reveal strictly active panel(s) — ALWAYS clearing inline display:none!
+        if (isFundamental) {
+          _mfShowPanelSync('inlineToolSection');
+        } else if (isWatchlistTab) {
+          _mfShowPanelSync('cryptoWatchlistSection');
+        } else if (isMarketsTab) {
+          _mfShowPanelSync('marketsTabSection');
+          if (window.__v156MarketsView !== 'perp') _mfShowPanelSync('onchainMetricsSection');
+        } else if (isLiqTab) {
+          _mfShowPanelSync('liqMapTabSection');
+        } else {
+          if (!isBookmarks) _mfShowPanelSync('v156NewsSegOuter');
+          _mfShowPanelSync('floatingFilterBar');
+          _mfShowPanelSync('feedContainer');
+          if (isAnalystsTab) _mfShowPanelSync('onchainMetricsSection');
+        }
+        const _brkBtn = document.getElementById('breakingToggleBtn');
+        if (_brkBtn) _brkBtn.classList.toggle('hidden', isAnalystsTab || isWatchlistTab || isMarketsTab || isLiqTab || isFundamental);
+        if (typeof window.__v156SyncNewsSegUI === 'function') window.__v156SyncNewsSegUI();
+      };
+
       function renderCryptoWatchlist() {
         const host = document.getElementById('cryptoWatchlistSection');
         if (!host) return;
-        const isWatchlistTab = !state.onlyBookmarks && state.activeTab === 'watchlist';
-        host.classList.toggle('hidden', !isWatchlistTab);
-        feedContainer.classList.toggle('hidden', isWatchlistTab);
+        const isWatchlistTab = !window.__mfActiveInlineSection && !state.onlyBookmarks && state.activeTab === 'watchlist';
+        if (typeof window.__v192SyncTabPanels === 'function') {
+          window.__v192SyncTabPanels();
+        } else {
+          host.classList.toggle('hidden', !isWatchlistTab);
+          if (isWatchlistTab) host.style.removeProperty('display');
+        }
         const isLiqMapNow = !state.onlyBookmarks && state.activeTab === 'liqmap';
+        const isMarketsNow = !state.onlyBookmarks && state.activeTab === 'markets';
         const qfWrap = quickFilterRow && quickFilterRow.parentElement;
-        if (qfWrap) qfWrap.classList.toggle('hidden', isWatchlistTab || isLiqMapNow);
+        if (qfWrap) qfWrap.classList.toggle('hidden', isWatchlistTab || isLiqMapNow || isMarketsNow || Boolean(window.__mfActiveInlineSection));
         const sentinelEl = document.getElementById('feedSentinel');
         const srcBarEl = document.getElementById('sourceActionBar');
         if (isWatchlistTab) {
@@ -23994,7 +24062,7 @@ function normalizePersianGlossaryTerms(rawText) {
           if (sentinelEl) sentinelEl.classList.add('hidden');
           if (srcBarEl) srcBarEl.classList.add('hidden');
         } else {
-          if (sentinelEl) sentinelEl.classList.remove('hidden');
+          if (sentinelEl) sentinelEl.classList.toggle('hidden', Boolean(window.__mfActiveInlineSection) || (!state.onlyBookmarks && (state.activeTab === 'markets' || state.activeTab === 'liqmap' || state.activeTab === 'fundamental')));
           return;
         }
 
@@ -28654,58 +28722,10 @@ function normalizePersianGlossaryTerms(rawText) {
           if (sentinelEl0) sentinelEl0.classList.add('hidden');
           return;
         }
-        // v191: Strict synchronous mutual exclusion — hide ALL non-active tab panels BEFORE revealing target panel
-        const _isNewsHubTab = !state.onlyBookmarks && (state.activeTab === 'crypto' || state.activeTab === 'analysts');
+        // v192: Unified synchronous mutual exclusion across all 6 tabs
         const isMarketsTab = !state.onlyBookmarks && state.activeTab === 'markets';
         const isLiqTab = !state.onlyBookmarks && state.activeTab === 'liqmap';
-        const isWatchlistTab = !state.onlyBookmarks && state.activeTab === 'watchlist';
-        const _hidePanelSync = (id) => {
-          const el = document.getElementById(id);
-          if (!el) return;
-          el.classList.add('hidden');
-          el.style.setProperty('display', 'none', 'important');
-        };
-        const _showPanelSync = (id) => {
-          const el = document.getElementById(id);
-          if (!el) return;
-          el.classList.remove('hidden');
-          el.style.removeProperty('display');
-        };
-
-        // Immediately hide non-active panels synchronously before mounting/revealing target
-        if (!_isNewsHubTab) _hidePanelSync('v156NewsSegOuter');
-        if (!isMarketsTab) _hidePanelSync('marketsTabSection');
-        if (!isLiqTab) _hidePanelSync('liqMapTabSection');
-        if (!isWatchlistTab) {
-          _hidePanelSync('cryptoWatchlistSection');
-          _hidePanelSync('macroBriefingSection');
-        }
-        if (isLiqTab || isMarketsTab || isWatchlistTab) {
-          _hidePanelSync('floatingFilterBar');
-          _hidePanelSync('feedContainer');
-          _hidePanelSync('feedSentinel');
-        }
-        if (!isMarketsTab && !(_isNewsHubTab && state.activeTab === 'analysts')) {
-          _hidePanelSync('onchainMetricsSection');
-        }
-
-        // Reveal strictly the active panel(s)
-        if (_isNewsHubTab) _showPanelSync('v156NewsSegOuter');
-        if (typeof window.__v156SyncNewsSegUI === 'function') window.__v156SyncNewsSegUI();
-
-        const marketsTabEl = document.getElementById('marketsTabSection');
-        if (isMarketsTab) _showPanelSync('marketsTabSection');
-
-        const liqTabEl = document.getElementById('liqMapTabSection');
-        if (isLiqTab) _showPanelSync('liqMapTabSection');
-
-        if (isWatchlistTab) _showPanelSync('cryptoWatchlistSection');
-
-        const ffbEl = document.getElementById('floatingFilterBar');
-        if (!isLiqTab && !isMarketsTab && !isWatchlistTab) _showPanelSync('floatingFilterBar');
-        // Scope Breaking pill strictly to News (hide inside Analysis)
-        const _brkBtnScope = document.getElementById('breakingToggleBtn');
-        if (_brkBtnScope) _brkBtnScope.classList.toggle('hidden', !state.onlyBookmarks && state.activeTab === 'analysts');
+        if (typeof window.__v192SyncTabPanels === 'function') window.__v192SyncTabPanels();
 
         if (isMarketsTab) {
           if (window.__mfHeroCarouselTimer) {
@@ -29844,6 +29864,9 @@ function normalizePersianGlossaryTerms(rawText) {
         try { renderCryptoWatchlist(); } catch (_rwErr) { console.warn('[v134 renderCryptoWatchlist]', _rwErr); }
         try { renderMacroBriefing(); } catch (_rmErr) { console.warn('[v134 renderMacroBriefing]', _rmErr); }
         try { renderOnchainMetrics(); } catch (_ocErr) { console.warn('[onchain]', _ocErr); }
+        if (typeof window.__v192SyncTabPanels === 'function') {
+          try { window.__v192SyncTabPanels(); } catch (_spErr) { console.warn('[v192 syncTabPanels]', _spErr); }
+        }
         if (state.onlyBookmarks || state.activeTab !== 'watchlist') {
           try {
             renderFeed();
@@ -42459,7 +42482,7 @@ ${JSON.stringify(compactPayload)}`;
 <script id="myfeed-sw-anticache">
   (function () {
     if (!('serviceWorker' in navigator)) return;
-    var SW_URL = './sw.js?v=35-swr-instant-20270101';
+    var SW_URL = './sw.js?v=36-swr-instant-20270101';
     var swRegPromise = null;
 
     function ensureSW() {

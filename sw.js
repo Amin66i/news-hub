@@ -1,22 +1,30 @@
-/* myFeed Service Worker v35 — True SWR Instant Shell + Logo Cache + Cache Purge + Web Push (iOS 16.4+, Android, Desktop) */
-const CACHE_NAME = 'myfeed-v35-swr-instant-20270101';
-const LOGO_CACHE_NAME = 'myfeed-v35-logos-20270101';
+/* myFeed Service Worker v36 — True SWR Instant Shell (Cross-Version Fallback) + Logo Cache + Web Push */
+const CACHE_NAME = 'myfeed-v36-swr-instant-20270101';
+const LOGO_CACHE_NAME = 'myfeed-v36-logos-20270101';
 const APP_URL = 'https://myfeed.agency/';
 const DEFAULT_ICON = 'https://myfeed.agency/icon.jpg';
 const API_HOST = 'myfeed-api.aminmhr87.workers.dev';
+
+async function pruneOldHtmlCaches() {
+  try {
+    const keys = await caches.keys();
+    await Promise.all(
+      keys.map((key) => {
+        if (key === CACHE_NAME || key === LOGO_CACHE_NAME) return null;
+        return caches.delete(key);
+      })
+    );
+  } catch (_e) {}
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(
-        keys.map((key) => ((key !== CACHE_NAME && key !== LOGO_CACHE_NAME) ? caches.delete(key) : null))
-      ))
-      .then(() => self.clients.claim())
-  );
+  // v36: Claim clients immediately; defer deleting prior HTML caches until new HTML is cached
+  // so cold-start immediately after deploy never hits an empty cache.
+  event.waitUntil(self.clients.claim());
 });
 
 self.addEventListener('fetch', (event) => {
@@ -59,14 +67,22 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
-      const cached = (await cache.match(request)) || (await cache.match('./'));
+      let cached = (await cache.match(request)) || (await cache.match('./'));
+      if (!cached) {
+        // Cross-version fallback to previous HTML cache so cold-start right after deploy stays instant
+        try {
+          cached = (await caches.match(request)) || (await caches.match('./'));
+        } catch (_e) {}
+      }
+
       const networkPromise = fetch(request, { cache: 'no-store' })
-        .then((networkResponse) => {
+        .then(async (networkResponse) => {
           if (networkResponse && networkResponse.ok && networkResponse.type === 'basic') {
-            cache.put(request, networkResponse.clone()).catch(() => {});
+            await cache.put(request, networkResponse.clone()).catch(() => {});
             if (url.pathname === '/' || url.pathname.endsWith('/index.html')) {
-              cache.put('./', networkResponse.clone()).catch(() => {});
+              await cache.put('./', networkResponse.clone()).catch(() => {});
             }
+            pruneOldHtmlCaches();
           }
           return networkResponse;
         })
