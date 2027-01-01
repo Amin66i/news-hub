@@ -2282,16 +2282,25 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
     html[data-theme="dark"] .v191-stat-val.neg { color: #fb7185; }
 
     /* === v202: Unified Horizontal Sub-tab Swipe Transition (GPU-only) === */
+    /* === v205: True Two-Panel Carousel Swipe + Live Finger-Tracking Pill === */
     @keyframes mfSwipeEnterLeft {
-      0%   { opacity: 0; transform: translate3d(-42px, 0, 0); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+      0%   { opacity: 0.25; transform: translate3d(-36%, 0, 0); }
+      100% { opacity: 1;    transform: translate3d(0, 0, 0); }
     }
     @keyframes mfSwipeEnterRight {
-      0%   { opacity: 0; transform: translate3d(42px, 0, 0); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+      0%   { opacity: 0.25; transform: translate3d(36%, 0, 0); }
+      100% { opacity: 1;    transform: translate3d(0, 0, 0); }
     }
-    .mf-swipe-enter-left  { animation: mfSwipeEnterLeft 280ms cubic-bezier(0.22, 1, 0.36, 1) both; will-change: transform, opacity; }
-    .mf-swipe-enter-right { animation: mfSwipeEnterRight 280ms cubic-bezier(0.22, 1, 0.36, 1) both; will-change: transform, opacity; }
+    .mf-swipe-enter-left  { animation: mfSwipeEnterLeft 300ms cubic-bezier(0.22, 1, 0.36, 1) both; will-change: transform, opacity; }
+    .mf-swipe-enter-right { animation: mfSwipeEnterRight 300ms cubic-bezier(0.22, 1, 0.36, 1) both; will-change: transform, opacity; }
+    .mf-carousel-ghost {
+      pointer-events: none !important;
+      position: fixed !important;
+      z-index: 40;
+      margin: 0 !important;
+      overflow: hidden !important;
+      will-change: transform, opacity;
+    }
     @media (prefers-reduced-motion: reduce) {
       .mf-swipe-enter-left, .mf-swipe-enter-right { animation: none !important; }
     }
@@ -7268,6 +7277,23 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
       background-color: #FFFFFF;
     }
 
+    /* === v205: Strictly Circular Source Favicon in مشاهده منبع Footer === */
+    .mf-globe-glass {
+      border-radius: 9999px !important;
+      overflow: hidden !important;
+      padding: 0 !important;
+      line-height: 0;
+    }
+    .mf-globe-glass img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      display: block !important;
+      border-radius: 9999px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      margin: 0 !important;
+    }
     .mf-globe-glass {
       background: rgba(255, 250, 244, 0.075) !important;
       border: 1px solid rgba(255, 250, 244, 0.14) !important;
@@ -28625,7 +28651,7 @@ function normalizePersianGlossaryTerms(rawText) {
                   <div class="mf-source-bar mt-2.5 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2">
                     <button type="button" data-action="open-source-profile" data-card-id="${escapeHtml(item.id)}" class="sp-trigger-btn flex items-center gap-1.5 min-w-0 p-0 bg-transparent border-0 text-right cursor-pointer" aria-label="پروفایل منبع ${escapeHtml(web.domain)}">
                       <span class="mf-globe-glass w-5 h-5 rounded-full flex items-center justify-center shrink-0 overflow-hidden">
-                        ${favDomain ? `<img decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(favDomain)}&sz=64" alt="" class="w-3.5 h-3.5 rounded-sm object-contain" data-img-fallback="hide-show-next" /><svg class="hidden w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">${iconSvg}</svg>` : `<svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">${iconSvg}</svg>`}
+                        ${favDomain ? `<img decoding="async" loading="lazy" referrerpolicy="no-referrer" src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(favDomain)}&sz=64" alt="" class="w-full h-full rounded-full object-cover block" data-img-fallback="hide-show-next" /><svg class="hidden w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">${iconSvg}</svg>` : `<svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">${iconSvg}</svg>`}
                       </span>
                       <span class="text-[11px] font-bold text-slate-200 ltr-inline truncate">${escapeHtml(web.domain)}</span>
                       <span class="text-[9.5px] text-slate-400 shrink-0 hidden sm:inline">• ${escapeHtml(web.badge)}</span>
@@ -42690,7 +42716,7 @@ ${JSON.stringify(compactPayload)}`;
 <script id="myfeed-sw-anticache">
   (function () {
     if (!('serviceWorker' in navigator)) return;
-    var SW_URL = './sw.js?v=48-audit-polish-20270101';
+    var SW_URL = './sw.js?v=49-carousel-20270101';
     var swRegPromise = null;
 
     function ensureSW() {
@@ -53630,7 +53656,7 @@ ${JSON.stringify(compactPayload)}`;
 </script>
 
 <script id="mf-v201-unified-tab-swipe">
-/* === v201: Unified Horizontal Swipe Controller for ALL 4 Multi-Subtab Sections === */
+/* === v205: Unified Two-Panel Carousel Swipe + Live Finger-Tracking Pill Slider === */
 (function () {
   'use strict';
   if (window.__mfUnifiedTabSwipe) return;
@@ -53639,6 +53665,9 @@ ${JSON.stringify(compactPayload)}`;
   const SWIPE_THRESHOLD_PX = 52;
   const FLICK_MIN_PX = 28;
   const FLICK_VELOCITY = 0.35; // px/ms
+  const CAROUSEL_MS = 300;
+  const SNAP_MS = 220;
+  const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
   const EXCLUDED_SELECTOR = [
     'canvas',
@@ -53721,6 +53750,20 @@ ${JSON.stringify(compactPayload)}`;
       .sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
   }
 
+  function getSliderEl(seg) {
+    if (!seg) return null;
+    return seg.querySelector('.v156-seg-slider, .wl-seg-slider');
+  }
+
+  function computePillDragOffsetPx(segRect, sliderRect, baseLeftPx, dx, tabCount, curIdx) {
+    if (!segRect || !sliderRect || tabCount < 2) return 0;
+    const maxTravel = Math.max(0, segRect.width - 8 - sliderRect.width);
+    const stepPx = maxTravel / (tabCount - 1);
+    const progress = -dx / Math.max(120, Math.min(280, window.innerWidth || 390) * 0.55);
+    const targetLeft = baseLeftPx + progress * stepPx;
+    return Math.max(0, Math.min(maxTravel, targetLeft));
+  }
+
   function computeNextTabIndex(curIdx, len, dx, dtMs) {
     if (len < 2 || curIdx < 0) return -1;
     const absDx = Math.abs(dx);
@@ -53731,15 +53774,89 @@ ${JSON.stringify(compactPayload)}`;
     return (nextIdx >= 0 && nextIdx < len) ? nextIdx : -1;
   }
 
+  const prefersReducedMotion = () => {
+    try { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_e) { return false; }
+  };
+
+  function clearPanelDragStyles(panel) {
+    if (!panel) return;
+    panel.style.transform = '';
+    panel.style.transition = '';
+    panel.style.opacity = '';
+    panel.style.willChange = '';
+  }
+
+  function clearSliderDragStyles(slider) {
+    if (!slider) return;
+    slider.style.transform = '';
+    slider.style.transition = '';
+    slider.style.willChange = '';
+  }
+
+  function snapBackPanelAndSlider(panel, slider, baseLeftPx) {
+    if (snapTimer) { clearTimeout(snapTimer); snapTimer = null; }
+    if (prefersReducedMotion()) {
+      clearPanelDragStyles(panel);
+      clearSliderDragStyles(slider);
+      return;
+    }
+    if (panel) {
+      panel.style.transition = `transform ${SNAP_MS}ms ${EASE}, opacity ${SNAP_MS}ms ${EASE}`;
+      panel.style.transform = 'translate3d(0px, 0, 0)';
+      panel.style.opacity = '1';
+    }
+    if (slider && typeof baseLeftPx === 'number') {
+      slider.style.transition = `transform ${SNAP_MS}ms ${EASE}`;
+      slider.style.transform = `translate3d(${baseLeftPx.toFixed(1)}px, 0, 0)`;
+    }
+    snapTimer = setTimeout(() => {
+      clearPanelDragStyles(panel);
+      clearSliderDragStyles(slider);
+      snapTimer = null;
+    }, SNAP_MS + 20);
+  }
+
+  function spawnOutgoingGhost(prevPanel, dirSign) {
+    if (!prevPanel || prefersReducedMotion()) return;
+    try {
+      const rect = prevPanel.getBoundingClientRect();
+      if (!rect || rect.width < 20 || rect.height < 20) return;
+      const ghost = prevPanel.cloneNode(true);
+      ghost.removeAttribute('id');
+      ghost.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+      ghost.classList.add('mf-carousel-ghost');
+      ghost.style.left = rect.left + 'px';
+      ghost.style.top = rect.top + 'px';
+      ghost.style.width = rect.width + 'px';
+      ghost.style.height = Math.min(rect.height, (window.innerHeight || 844) - Math.max(0, rect.top)) + 'px';
+      ghost.style.transform = 'translate3d(0, 0, 0)';
+      ghost.style.opacity = '0.92';
+      ghost.style.transition = 'none';
+      document.body.appendChild(ghost);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          ghost.style.transition = `transform ${CAROUSEL_MS}ms ${EASE}, opacity ${CAROUSEL_MS}ms ${EASE}`;
+          ghost.style.transform = `translate3d(${(dirSign * -28)}%, 0, 0)`;
+          ghost.style.opacity = '0.15';
+        });
+      });
+      setTimeout(() => {
+        try { if (ghost.parentNode) ghost.parentNode.removeChild(ghost); } catch (_e) {}
+      }, CAROUSEL_MS + 40);
+    } catch (_e) {}
+  }
+
   function triggerPanelAnim(panel, dirClass) {
     if (!panel || prefersReducedMotion()) return;
     panel.classList.remove('mf-swipe-enter-left', 'mf-swipe-enter-right');
-    // double-rAF so iOS Safari always commits display:none -> visible before playing animation
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         void panel.offsetWidth;
         panel.classList.add(dirClass);
-        setTimeout(() => panel.classList.remove(dirClass), 320);
+        setTimeout(() => {
+          panel.classList.remove(dirClass);
+          clearPanelDragStyles(panel);
+        }, CAROUSEL_MS + 40);
       });
     });
   }
@@ -53751,39 +53868,20 @@ ${JSON.stringify(compactPayload)}`;
   let locked = '';
   let activeCfg = null;
   let dragPanel = null;
+  let dragSlider = null;
+  let dragBaseLeftPx = 0;
+  let dragSegRect = null;
+  let dragSliderRect = null;
+  let dragTabCount = 0;
+  let dragCurIdx = -1;
   let snapTimer = null;
-
-  const prefersReducedMotion = () => {
-    try { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_e) { return false; }
-  };
-
-  function clearPanelDragStyles(panel) {
-    if (!panel) return;
-    panel.style.transform = '';
-    panel.style.transition = '';
-    panel.style.willChange = '';
-  }
-
-  function snapBackPanel(panel) {
-    if (!panel) return;
-    if (snapTimer) { clearTimeout(snapTimer); snapTimer = null; }
-    if (prefersReducedMotion()) {
-      clearPanelDragStyles(panel);
-      return;
-    }
-    panel.style.transition = 'transform 200ms cubic-bezier(0.22, 1, 0.36, 1)';
-    panel.style.transform = 'translate3d(0px, 0, 0)';
-    snapTimer = setTimeout(() => {
-      clearPanelDragStyles(panel);
-      snapTimer = null;
-    }, 220);
-  }
 
   const clampDragOffset = (dx) => Math.max(-90, Math.min(90, dx * 0.25));
 
   document.addEventListener('touchstart', (e) => {
     if (snapTimer) { clearTimeout(snapTimer); snapTimer = null; }
     if (dragPanel) { clearPanelDragStyles(dragPanel); dragPanel = null; }
+    if (dragSlider) { clearSliderDragStyles(dragSlider); dragSlider = null; }
     active = false;
     locked = '';
     activeCfg = null;
@@ -53807,6 +53905,20 @@ ${JSON.stringify(compactPayload)}`;
     active = true;
     activeCfg = cfg;
     dragPanel = cfg.panelGetter();
+    dragSlider = getSliderEl(cfg.seg);
+    const ordered = getVisualTabOrder(cfg.seg);
+    dragTabCount = ordered.length;
+    dragCurIdx = ordered.findIndex((b) => b.classList.contains('is-active') || b.getAttribute('aria-selected') === 'true');
+    if (dragSlider && dragTabCount >= 2 && dragCurIdx >= 0) {
+      dragSegRect = cfg.seg.getBoundingClientRect();
+      dragSliderRect = dragSlider.getBoundingClientRect();
+      const maxTravel = Math.max(0, dragSegRect.width - 8 - dragSliderRect.width);
+      dragBaseLeftPx = (dragCurIdx / (dragTabCount - 1)) * maxTravel;
+    } else {
+      dragSegRect = null;
+      dragSliderRect = null;
+      dragBaseLeftPx = 0;
+    }
     startX = t.clientX;
     startY = t.clientY;
     startT = Date.now();
@@ -53822,42 +53934,62 @@ ${JSON.stringify(compactPayload)}`;
         locked = 'y';
         active = false;
         if (dragPanel) { clearPanelDragStyles(dragPanel); dragPanel = null; }
+        if (dragSlider) { clearSliderDragStyles(dragSlider); dragSlider = null; }
         return;
       } else if (Math.abs(dx) >= 10 && Math.abs(dx) > Math.abs(dy)) {
         locked = 'x';
-        if (dragPanel && !prefersReducedMotion()) {
-          dragPanel.style.transition = 'none';
-          dragPanel.style.willChange = 'transform';
+        if (!prefersReducedMotion()) {
+          if (dragPanel) {
+            dragPanel.style.transition = 'none';
+            dragPanel.style.willChange = 'transform, opacity';
+          }
+          if (dragSlider) {
+            dragSlider.style.transition = 'none';
+            dragSlider.style.willChange = 'transform';
+          }
         }
       }
     }
-    if (locked === 'x' && dragPanel && !prefersReducedMotion()) {
-      const tx = clampDragOffset(dx);
-      dragPanel.style.transform = `translate3d(${tx.toFixed(1)}px, 0, 0)`;
+    if (locked === 'x' && !prefersReducedMotion()) {
+      if (dragPanel) {
+        const tx = clampDragOffset(dx);
+        dragPanel.style.transform = `translate3d(${tx.toFixed(1)}px, 0, 0)`;
+        dragPanel.style.opacity = String(Math.max(0.75, 1 - Math.abs(tx) / 360).toFixed(3));
+      }
+      if (dragSlider && dragSegRect && dragSliderRect && dragTabCount >= 2) {
+        const px = computePillDragOffsetPx(dragSegRect, dragSliderRect, dragBaseLeftPx, dx, dragTabCount, dragCurIdx);
+        dragSlider.style.transform = `translate3d(${px.toFixed(1)}px, 0, 0)`;
+      }
     }
   }, { passive: true });
 
   document.addEventListener('touchcancel', () => {
     const p = dragPanel;
+    const s = dragSlider;
+    const b = dragBaseLeftPx;
     active = false;
     locked = '';
     activeCfg = null;
     dragPanel = null;
-    if (p) snapBackPanel(p);
+    dragSlider = null;
+    if (p || s) snapBackPanelAndSlider(p, s, b);
   }, { passive: true });
 
   document.addEventListener('touchend', (e) => {
     const prevPanel = dragPanel;
+    const prevSlider = dragSlider;
+    const basePx = dragBaseLeftPx;
     dragPanel = null;
+    dragSlider = null;
     if (!active || locked === 'y' || !activeCfg) {
       active = false;
-      if (prevPanel) snapBackPanel(prevPanel);
+      if (prevPanel || prevSlider) snapBackPanelAndSlider(prevPanel, prevSlider, basePx);
       return;
     }
     const ch = e.changedTouches && e.changedTouches[0];
     if (!ch) {
       active = false;
-      if (prevPanel) snapBackPanel(prevPanel);
+      if (prevPanel || prevSlider) snapBackPanelAndSlider(prevPanel, prevSlider, basePx);
       return;
     }
     const dx = ch.clientX - startX;
@@ -53865,7 +53997,7 @@ ${JSON.stringify(compactPayload)}`;
     const dt = Date.now() - startT;
     active = false;
     if (Math.abs(dy) >= Math.abs(dx)) {
-      if (prevPanel) snapBackPanel(prevPanel);
+      if (prevPanel || prevSlider) snapBackPanelAndSlider(prevPanel, prevSlider, basePx);
       return;
     }
 
@@ -53873,11 +54005,16 @@ ${JSON.stringify(compactPayload)}`;
     const curIdx = ordered.findIndex((b) => b.classList.contains('is-active') || b.getAttribute('aria-selected') === 'true');
     const nextIdx = computeNextTabIndex(curIdx, ordered.length, dx, dt);
     if (nextIdx === -1) {
-      if (prevPanel) snapBackPanel(prevPanel);
+      if (prevPanel || prevSlider) snapBackPanelAndSlider(prevPanel, prevSlider, basePx);
       return;
     }
 
-    if (prevPanel) clearPanelDragStyles(prevPanel);
+    if (prevSlider) clearSliderDragStyles(prevSlider);
+    const dirSign = dx < 0 ? 1 : -1; // swiped left -> outgoing moves left (-28%), incoming enters from right (+36%)
+    if (prevPanel) {
+      clearPanelDragStyles(prevPanel);
+      spawnOutgoingGhost(prevPanel, dirSign);
+    }
     const targetBtn = ordered[nextIdx];
     const dirClass = dx < 0 ? 'mf-swipe-enter-right' : 'mf-swipe-enter-left';
     if (targetBtn && typeof targetBtn.click === 'function') {
@@ -53891,9 +54028,12 @@ ${JSON.stringify(compactPayload)}`;
     SWIPE_THRESHOLD_PX,
     FLICK_MIN_PX,
     FLICK_VELOCITY,
+    CAROUSEL_MS,
+    SNAP_MS,
     EXCLUDED_SELECTOR,
     computeNextTabIndex,
-    clampDragOffset
+    clampDragOffset,
+    computePillDragOffsetPx
   };
 })();
 </script>
