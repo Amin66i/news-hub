@@ -1,5 +1,5 @@
-/* myFeed Service Worker v50 — Strict SWR HTML Shell + Persistent Logo (300 FIFO) & News Image (400 FIFO) Caches + Hardened Web Push */
-const CACHE_NAME = 'myfeed-v50-clean-swipe-20270101';
+/* myFeed Service Worker v52 — Instant Swipe + Strict SWR HTML Shell + Persistent Logo (300 FIFO) & News Image (400 FIFO) Caches + Hardened Web Push */
+const CACHE_NAME = 'myfeed-v52-instant-swipe-20270101';
 const LOGO_CACHE_NAME = 'myfeed-logos-persistent-v1';
 const LOGO_MAX_ENTRIES = 300;
 const NEWS_IMG_CACHE_NAME = 'myfeed-news-img-persistent-v1';

@@ -2281,20 +2281,11 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
     html[data-theme="dark"] .v191-stat-val.pos { color: #34d399; }
     html[data-theme="dark"] .v191-stat-val.neg { color: #fb7185; }
 
-    /* === v202: Unified Horizontal Sub-tab Swipe Transition (GPU-only) === */
-    /* === v206: Crisp Zero-Shadow Single-Panel Swipe + Live Finger-Tracking Pill === */
-    @keyframes mfSwipeEnterLeft {
-      0%   { opacity: 0.45; transform: translate3d(-26px, 0, 0); }
-      100% { opacity: 1;    transform: translate3d(0, 0, 0); }
-    }
-    @keyframes mfSwipeEnterRight {
-      0%   { opacity: 0.45; transform: translate3d(26px, 0, 0); }
-      100% { opacity: 1;    transform: translate3d(0, 0, 0); }
-    }
-    .mf-swipe-enter-left  { animation: mfSwipeEnterLeft 210ms cubic-bezier(0.22, 1, 0.36, 1) both; will-change: transform, opacity; }
-    .mf-swipe-enter-right { animation: mfSwipeEnterRight 210ms cubic-bezier(0.22, 1, 0.36, 1) both; will-change: transform, opacity; }
-    @media (prefers-reduced-motion: reduce) {
-      .mf-swipe-enter-left, .mf-swipe-enter-right { animation: none !important; }
+    /* === v208: Instant 0ms Sub-tab & Pill Switching (Zero Swipe/Tab Animations) === */
+    .v156-seg-slider,
+    .wl-seg-slider {
+      transition: none !important;
+      will-change: auto !important;
     }
   </style>
   <script id="mf-v164-swr-cache">
@@ -3088,7 +3079,7 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
       right: auto !important;
       width: calc((100% - 12px) / 2) !important;
       transform: translate3d(0, 0, 0);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      transition: none !important;
     }
     #v156NewsSeg.v156-seg-wrap[data-seg-idx="1"] .v156-seg-slider,
     #v156MarketsSeg.v156-seg-wrap[data-seg-idx="1"] .v156-seg-slider,
@@ -10340,8 +10331,7 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.20);
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      will-change: transform;
-      transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: none !important;
     }
     html[data-theme="light"] .wl-seg-slider {
       background: rgba(255, 255, 255, 0.88);
@@ -24746,15 +24736,8 @@ function normalizePersianGlossaryTerms(rawText) {
         // Glide persistent sliding frosted active pill smoothly on GPU (never destroyed!)
         const _sliderEl = host.querySelector('.wl-seg-slider');
         if (_sliderEl) {
-          if (!_shellExists && _wlPrevSubViewIdx !== _curWlIdx) {
-            requestAnimationFrame(() => {
-              requestAnimationFrame(() => {
-                _sliderEl.style.transform = wlSliderTransform(_curWlIdx);
-              });
-            });
-          } else {
-            _sliderEl.style.transform = wlSliderTransform(_curWlIdx);
-          }
+          _sliderEl.style.transition = 'none';
+          _sliderEl.style.transform = wlSliderTransform(_curWlIdx);
         }
         _wlPrevSubViewIdx = _curWlIdx;
 
@@ -42708,7 +42691,7 @@ ${JSON.stringify(compactPayload)}`;
 <script id="myfeed-sw-anticache">
   (function () {
     if (!('serviceWorker' in navigator)) return;
-    var SW_URL = './sw.js?v=50-clean-swipe-20270101';
+    var SW_URL = './sw.js?v=52-instant-swipe-20270101';
     var swRegPromise = null;
 
     function ensureSW() {
@@ -53648,7 +53631,7 @@ ${JSON.stringify(compactPayload)}`;
 </script>
 
 <script id="mf-v201-unified-tab-swipe">
-/* === v206: Crisp Zero-Shadow Single-Panel Swipe + Live Finger-Tracking Pill Slider === */
+/* === v208: Instant 0ms Unified Horizontal Sub-tab Swipe (Zero Lag, Zero Animations) === */
 (function () {
   'use strict';
   if (window.__mfUnifiedTabSwipe) return;
@@ -53657,9 +53640,6 @@ ${JSON.stringify(compactPayload)}`;
   const SWIPE_THRESHOLD_PX = 52;
   const FLICK_MIN_PX = 28;
   const FLICK_VELOCITY = 0.35; // px/ms
-  const SLIDE_MS = 210;
-  const SNAP_MS = 200;
-  const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
   const EXCLUDED_SELECTOR = [
     'canvas',
@@ -53742,20 +53722,6 @@ ${JSON.stringify(compactPayload)}`;
       .sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
   }
 
-  function getSliderEl(seg) {
-    if (!seg) return null;
-    return seg.querySelector('.v156-seg-slider, .wl-seg-slider');
-  }
-
-  function computePillDragOffsetPx(segRect, sliderRect, baseLeftPx, dx, tabCount) {
-    if (!segRect || !sliderRect || tabCount < 2) return 0;
-    const maxTravel = Math.max(0, segRect.width - 8 - sliderRect.width);
-    const stepPx = maxTravel / (tabCount - 1);
-    const progress = -dx / Math.max(120, Math.min(280, window.innerWidth || 390) * 0.55);
-    const targetLeft = baseLeftPx + progress * stepPx;
-    return Math.max(0, Math.min(maxTravel, targetLeft));
-  }
-
   function computeNextTabIndex(curIdx, len, dx, dtMs) {
     if (len < 2 || curIdx < 0) return -1;
     const absDx = Math.abs(dx);
@@ -53766,106 +53732,14 @@ ${JSON.stringify(compactPayload)}`;
     return (nextIdx >= 0 && nextIdx < len) ? nextIdx : -1;
   }
 
-  const prefersReducedMotion = () => {
-    try { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_e) { return false; }
-  };
-
-  function clearPanelDragStyles(panel) {
-    if (!panel) return;
-    panel.style.transform = '';
-    panel.style.transition = '';
-    panel.style.opacity = '';
-    panel.style.willChange = '';
-  }
-
-  function clearSliderDragStyles(slider) {
-    if (!slider) return;
-    slider.style.transform = '';
-    slider.style.transition = '';
-    slider.style.willChange = '';
-  }
-
-  function snapBackPanelAndSlider(panel, slider, baseLeftPx) {
-    if (snapTimer) { clearTimeout(snapTimer); snapTimer = null; }
-    if (prefersReducedMotion()) {
-      clearPanelDragStyles(panel);
-      clearSliderDragStyles(slider);
-      return;
-    }
-    if (panel) {
-      panel.style.transition = `transform ${SNAP_MS}ms ${EASE}, opacity ${SNAP_MS}ms ${EASE}`;
-      panel.style.transform = 'translate3d(0px, 0, 0)';
-      panel.style.opacity = '1';
-    }
-    if (slider && typeof baseLeftPx === 'number') {
-      slider.style.transition = `transform ${SNAP_MS}ms ${EASE}`;
-      slider.style.transform = `translate3d(${baseLeftPx.toFixed(1)}px, 0, 0)`;
-    }
-    snapTimer = setTimeout(() => {
-      clearPanelDragStyles(panel);
-      clearSliderDragStyles(slider);
-      snapTimer = null;
-    }, SNAP_MS + 25);
-  }
-
-  function triggerPanelAnim(panel, dirSign) {
-    if (!panel || prefersReducedMotion()) return;
-    if (slideTimer) { clearTimeout(slideTimer); slideTimer = null; }
-    clearPanelDragStyles(panel);
-    panel.classList.remove('mf-swipe-enter-left', 'mf-swipe-enter-right');
-
-    const startX = dirSign > 0 ? 26 : -26;
-    panel.style.transition = 'none';
-    panel.style.willChange = 'transform, opacity';
-    panel.style.opacity = '0.45';
-    panel.style.transform = `translate3d(${startX}px, 0, 0)`;
-
-    let cleaned = false;
-    const cleanup = () => {
-      if (cleaned) return;
-      cleaned = true;
-      if (slideTimer) { clearTimeout(slideTimer); slideTimer = null; }
-      panel.removeEventListener('transitionend', onEnd);
-      clearPanelDragStyles(panel);
-    };
-    const onEnd = (ev) => {
-      if (!ev || ev.target === panel) cleanup();
-    };
-    panel.addEventListener('transitionend', onEnd);
-
-    // double-rAF ensures iOS Safari commits starting offset before animating
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        panel.style.transition = `transform ${SLIDE_MS}ms ${EASE}, opacity ${SLIDE_MS}ms ${EASE}`;
-        panel.style.opacity = '1';
-        panel.style.transform = 'translate3d(0, 0, 0)';
-        slideTimer = setTimeout(cleanup, SLIDE_MS + 80);
-      });
-    });
-  }
-
   let startX = 0;
   let startY = 0;
   let startT = 0;
   let active = false;
   let locked = '';
   let activeCfg = null;
-  let dragPanel = null;
-  let dragSlider = null;
-  let dragBaseLeftPx = 0;
-  let dragSegRect = null;
-  let dragSliderRect = null;
-  let dragTabCount = 0;
-  let dragCurIdx = -1;
-  let snapTimer = null;
-  let slideTimer = null;
-
-  const clampDragOffset = (dx) => Math.max(-72, Math.min(72, dx * 0.22));
 
   document.addEventListener('touchstart', (e) => {
-    if (snapTimer) { clearTimeout(snapTimer); snapTimer = null; }
-    if (dragPanel) { clearPanelDragStyles(dragPanel); dragPanel = null; }
-    if (dragSlider) { clearSliderDragStyles(dragSlider); dragSlider = null; }
     active = false;
     locked = '';
     activeCfg = null;
@@ -53888,21 +53762,6 @@ ${JSON.stringify(compactPayload)}`;
     if (!inAllowedZone) return;
     active = true;
     activeCfg = cfg;
-    dragPanel = cfg.panelGetter();
-    dragSlider = getSliderEl(cfg.seg);
-    const ordered = getVisualTabOrder(cfg.seg);
-    dragTabCount = ordered.length;
-    dragCurIdx = ordered.findIndex((b) => b.classList.contains('is-active') || b.getAttribute('aria-selected') === 'true');
-    if (dragSlider && dragTabCount >= 2 && dragCurIdx >= 0) {
-      dragSegRect = cfg.seg.getBoundingClientRect();
-      dragSliderRect = dragSlider.getBoundingClientRect();
-      const maxTravel = Math.max(0, dragSegRect.width - 8 - dragSliderRect.width);
-      dragBaseLeftPx = (dragCurIdx / (dragTabCount - 1)) * maxTravel;
-    } else {
-      dragSegRect = null;
-      dragSliderRect = null;
-      dragBaseLeftPx = 0;
-    }
     startX = t.clientX;
     startY = t.clientY;
     startT = Date.now();
@@ -53917,90 +53776,42 @@ ${JSON.stringify(compactPayload)}`;
       if (Math.abs(dy) >= 10 && Math.abs(dy) >= Math.abs(dx)) {
         locked = 'y';
         active = false;
-        if (dragPanel) { clearPanelDragStyles(dragPanel); dragPanel = null; }
-        if (dragSlider) { clearSliderDragStyles(dragSlider); dragSlider = null; }
-        return;
       } else if (Math.abs(dx) >= 10 && Math.abs(dx) > Math.abs(dy)) {
         locked = 'x';
-        if (!prefersReducedMotion()) {
-          if (dragPanel) {
-            dragPanel.style.transition = 'none';
-            dragPanel.style.willChange = 'transform, opacity';
-          }
-          if (dragSlider) {
-            dragSlider.style.transition = 'none';
-            dragSlider.style.willChange = 'transform';
-          }
-        }
-      }
-    }
-    if (locked === 'x' && !prefersReducedMotion()) {
-      if (dragPanel) {
-        const tx = clampDragOffset(dx);
-        dragPanel.style.transform = `translate3d(${tx.toFixed(1)}px, 0, 0)`;
-        dragPanel.style.opacity = String(Math.max(0.82, 1 - Math.abs(tx) / 420).toFixed(3));
-      }
-      if (dragSlider && dragSegRect && dragSliderRect && dragTabCount >= 2) {
-        const px = computePillDragOffsetPx(dragSegRect, dragSliderRect, dragBaseLeftPx, dx, dragTabCount);
-        dragSlider.style.transform = `translate3d(${px.toFixed(1)}px, 0, 0)`;
       }
     }
   }, { passive: true });
 
   document.addEventListener('touchcancel', () => {
-    const p = dragPanel;
-    const s = dragSlider;
-    const b = dragBaseLeftPx;
     active = false;
     locked = '';
     activeCfg = null;
-    dragPanel = null;
-    dragSlider = null;
-    if (p || s) snapBackPanelAndSlider(p, s, b);
   }, { passive: true });
 
   document.addEventListener('touchend', (e) => {
-    const prevPanel = dragPanel;
-    const prevSlider = dragSlider;
-    const basePx = dragBaseLeftPx;
-    dragPanel = null;
-    dragSlider = null;
     if (!active || locked === 'y' || !activeCfg) {
       active = false;
-      if (prevPanel || prevSlider) snapBackPanelAndSlider(prevPanel, prevSlider, basePx);
       return;
     }
     const ch = e.changedTouches && e.changedTouches[0];
     if (!ch) {
       active = false;
-      if (prevPanel || prevSlider) snapBackPanelAndSlider(prevPanel, prevSlider, basePx);
       return;
     }
     const dx = ch.clientX - startX;
     const dy = ch.clientY - startY;
     const dt = Date.now() - startT;
     active = false;
-    if (Math.abs(dy) >= Math.abs(dx)) {
-      if (prevPanel || prevSlider) snapBackPanelAndSlider(prevPanel, prevSlider, basePx);
-      return;
-    }
+    if (Math.abs(dy) >= Math.abs(dx)) return;
 
     const ordered = getVisualTabOrder(activeCfg.seg);
     const curIdx = ordered.findIndex((b) => b.classList.contains('is-active') || b.getAttribute('aria-selected') === 'true');
     const nextIdx = computeNextTabIndex(curIdx, ordered.length, dx, dt);
-    if (nextIdx === -1) {
-      if (prevPanel || prevSlider) snapBackPanelAndSlider(prevPanel, prevSlider, basePx);
-      return;
-    }
-
-    if (prevSlider) clearSliderDragStyles(prevSlider);
-    if (prevPanel) clearPanelDragStyles(prevPanel);
+    if (nextIdx === -1) return;
 
     const targetBtn = ordered[nextIdx];
-    const dirSign = dx < 0 ? 1 : -1;
     if (targetBtn && typeof targetBtn.click === 'function') {
       targetBtn.click();
-      triggerPanelAnim(activeCfg.panelGetter(), dirSign);
     }
   }, { passive: true });
 
@@ -54009,12 +53820,8 @@ ${JSON.stringify(compactPayload)}`;
     SWIPE_THRESHOLD_PX,
     FLICK_MIN_PX,
     FLICK_VELOCITY,
-    SLIDE_MS,
-    SNAP_MS,
     EXCLUDED_SELECTOR,
-    computeNextTabIndex,
-    clampDragOffset,
-    computePillDragOffsetPx
+    computeNextTabIndex
   };
 })();
 </script>
