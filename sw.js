@@ -1,6 +1,7 @@
-/* myFeed Service Worker v47 — Strict SWR HTML Shell + Persistent Logo & News Image Caches (400-entry FIFO) + Web Push */
-const CACHE_NAME = 'myfeed-v47-wl-livesheet-20270101';
+/* myFeed Service Worker v48 — Strict SWR HTML Shell + Persistent Logo (300 FIFO) & News Image (400 FIFO) Caches + Hardened Web Push */
+const CACHE_NAME = 'myfeed-v48-audit-polish-20270101';
 const LOGO_CACHE_NAME = 'myfeed-logos-persistent-v1';
+const LOGO_MAX_ENTRIES = 300;
 const NEWS_IMG_CACHE_NAME = 'myfeed-news-img-persistent-v1';
 const NEWS_IMG_MAX_ENTRIES = 400;
 const APP_URL = 'https://myfeed.agency/';
@@ -9,6 +10,9 @@ const API_HOST = 'myfeed-api.aminmhr87.workers.dev';
 
 const LOGO_HOST_RE = /(?:^|\.)(?:google\.com|gstatic\.com|t\.me|tradingview\.com|coincap\.io|coingecko\.com|dexscreener\.com|geckoterminal\.com)$/i;
 const IMAGE_EXT_RE = /\.(?:png|jpe?g|webp|svg|ico|gif|avif)(?:$|\?)/i;
+
+// Per-cache serialization map so concurrent writes never race inside trimCache()
+const _trimLocks = new Map();
 
 function isLogoRequest(url) {
   const host = url.hostname.toLowerCase();
@@ -26,20 +30,37 @@ function isLogoRequest(url) {
   return false;
 }
 
+// #S2: Strict exact pathname match for /api/tg-img (never .includes())
 function isTgProxiedImage(url) {
-  return url.pathname.includes('/api/tg-img');
+  return url.pathname === '/api/tg-img';
 }
 
-async function trimCache(cacheName, maxEntries) {
+function sanitizeNotificationUrl(rawUrl, fallback = APP_URL) {
   try {
-    const cache = await caches.open(cacheName);
-    const keys = await cache.keys();
-    if (keys.length <= maxEntries) return;
-    const excess = keys.length - maxEntries;
-    for (let i = 0; i < excess; i++) {
-      await cache.delete(keys[i]);
-    }
-  } catch (_e) {}
+    const u = new URL(String(rawUrl || ''), APP_URL);
+    if (u.protocol !== 'https:') return fallback;
+    return u.toString();
+  } catch (_e) {
+    return fallback;
+  }
+}
+
+// #S3: Serialized FIFO cache trim
+function trimCache(cacheName, maxEntries) {
+  const prev = _trimLocks.get(cacheName) || Promise.resolve();
+  const next = prev.then(async () => {
+    try {
+      const cache = await caches.open(cacheName);
+      const keys = await cache.keys();
+      if (keys.length <= maxEntries) return;
+      const excess = keys.length - maxEntries;
+      for (let i = 0; i < excess; i++) {
+        await cache.delete(keys[i]);
+      }
+    } catch (_e) {}
+  });
+  _trimLocks.set(cacheName, next.catch(() => {}));
+  return next;
 }
 
 async function pruneOldHtmlCaches() {
@@ -78,14 +99,14 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Allow /api/tg-img to flow into persistent NEWS_IMG_CACHE_NAME; skip all other API paths
+  // Allow strictly /api/tg-img to flow into persistent NEWS_IMG_CACHE_NAME; skip all other API paths
   const tgProxyImg = isTgProxiedImage(url);
   if (!tgProxyImg && (url.hostname === API_HOST || url.pathname.includes('/api/'))) return;
   if (url.pathname.endsWith('/sw.js') || url.pathname.endsWith('/manifest.json')) return;
 
   const isImageAsset = request.destination === 'image' || IMAGE_EXT_RE.test(url.pathname) || tgProxyImg;
 
-  // 1) Persistent Cache-First for ALL logos (DEX, favicons, source logos, token icons)
+  // 1) Persistent Cache-First for ALL logos (300-entry serialized FIFO trim)
   if (isImageAsset && isLogoRequest(url)) {
     event.respondWith(
       caches.open(LOGO_CACHE_NAME).then(async (cache) => {
@@ -93,7 +114,10 @@ self.addEventListener('fetch', (event) => {
         if (cached) return cached;
         const fresh = await fetch(request);
         if (fresh && (fresh.ok || fresh.type === 'opaque')) {
-          cache.put(request, fresh.clone()).catch(() => {});
+          const putAndTrim = cache.put(request, fresh.clone())
+            .then(() => trimCache(LOGO_CACHE_NAME, LOGO_MAX_ENTRIES))
+            .catch(() => {});
+          event.waitUntil(putAndTrim);
         }
         return fresh;
       }).catch(() => fetch(request))
@@ -101,7 +125,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2) Persistent Cache-First for news photos & /api/tg-img with 400-entry FIFO trim
+  // 2) Persistent Cache-First for news photos & /api/tg-img (400-entry serialized FIFO trim)
   if (isImageAsset) {
     event.respondWith(
       caches.open(NEWS_IMG_CACHE_NAME).then(async (cache) => {
@@ -109,7 +133,10 @@ self.addEventListener('fetch', (event) => {
         if (cached) return cached;
         const fresh = await fetch(request);
         if (fresh && (fresh.ok || fresh.type === 'opaque')) {
-          cache.put(request, fresh.clone()).then(() => trimCache(NEWS_IMG_CACHE_NAME, NEWS_IMG_MAX_ENTRIES)).catch(() => {});
+          const putAndTrim = cache.put(request, fresh.clone())
+            .then(() => trimCache(NEWS_IMG_CACHE_NAME, NEWS_IMG_MAX_ENTRIES))
+            .catch(() => {});
+          event.waitUntil(putAndTrim);
         }
         return fresh;
       }).catch(() => fetch(request))
@@ -175,22 +202,15 @@ self.addEventListener('push', (event) => {
 
   const title = String(payload.title || 'myFeed • خبر فوری بازار');
   const body = String(payload.body || 'یک خبر مهم کریپتو یا اقتصاد کلان منتشر شد.');
-  function sanitizeNotificationUrl(rawUrl) {
-    try {
-      const u = new URL(String(rawUrl || ''), APP_URL);
-      if (u.protocol !== 'https:') return APP_URL;
-      return u.toString();
-    } catch (_e) {
-      return APP_URL;
-    }
-  }
-  const targetUrl = sanitizeNotificationUrl(payload.url);
+  const targetUrl = sanitizeNotificationUrl(payload.url, APP_URL);
+  // #S1: Validate payload.icon strictly via sanitizeNotificationUrl (fallback DEFAULT_ICON)
+  const safeIcon = sanitizeNotificationUrl(payload.icon, DEFAULT_ICON);
   const tag = String(payload.tag || ('myfeed-' + Date.now()));
 
   event.waitUntil(
     self.registration.showNotification(title, {
       body,
-      icon: payload.icon || DEFAULT_ICON,
+      icon: safeIcon,
       tag,
       data: { url: targetUrl }
     })
@@ -203,11 +223,7 @@ self.addEventListener('notificationclick', (event) => {
 
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windowClients) => {
-      let safeTarget = APP_URL;
-      try {
-        const parsed = new URL(String(targetUrl || ''), APP_URL);
-        if (parsed.protocol === 'https:') safeTarget = parsed.toString();
-      } catch (_e) {}
+      const safeTarget = sanitizeNotificationUrl(targetUrl, APP_URL);
       for (const client of windowClients) {
         if (client.url && client.url.startsWith(APP_URL) && 'focus' in client) {
           if (typeof client.navigate === 'function' && client.url !== safeTarget) {

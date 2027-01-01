@@ -2283,15 +2283,15 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
 
     /* === v202: Unified Horizontal Sub-tab Swipe Transition (GPU-only) === */
     @keyframes mfSwipeEnterLeft {
-      0%   { opacity: 0; transform: translate3d(-40px, 0, 0); }
+      0%   { opacity: 0; transform: translate3d(-42px, 0, 0); }
       100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
     @keyframes mfSwipeEnterRight {
-      0%   { opacity: 0; transform: translate3d(40px, 0, 0); }
+      0%   { opacity: 0; transform: translate3d(42px, 0, 0); }
       100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
-    .mf-swipe-enter-left  { animation: mfSwipeEnterLeft 260ms cubic-bezier(0.22, 1, 0.36, 1); will-change: transform, opacity; }
-    .mf-swipe-enter-right { animation: mfSwipeEnterRight 260ms cubic-bezier(0.22, 1, 0.36, 1); will-change: transform, opacity; }
+    .mf-swipe-enter-left  { animation: mfSwipeEnterLeft 280ms cubic-bezier(0.22, 1, 0.36, 1) both; will-change: transform, opacity; }
+    .mf-swipe-enter-right { animation: mfSwipeEnterRight 280ms cubic-bezier(0.22, 1, 0.36, 1) both; will-change: transform, opacity; }
     @media (prefers-reduced-motion: reduce) {
       .mf-swipe-enter-left, .mf-swipe-enter-right { animation: none !important; }
     }
@@ -11428,11 +11428,17 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
       border-bottom: 0;
       box-shadow: 0 -16px 48px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.96);
       color: #0f172a;
-      transform: translate3d(0, 104%, 0);
-      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(0, 24px, 0) scale(0.98);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
       font-family: 'Inter', 'Vazirmatn', system-ui, -apple-system, sans-serif;
     }
-    .v185-slv-sheet.open { transform: translate3d(0, 0, 0); }
+    .v185-slv-sheet.open {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
     html[data-theme="dark"] .v185-slv-sheet {
       background: rgba(18, 20, 26, 0.92);
       border-color: rgba(255, 255, 255, 0.10);
@@ -11486,6 +11492,23 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
       0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
       70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
       100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .v185-slv-act-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 4px;
+      direction: rtl;
+    }
+    .v185-slv-act-btn.is-primary {
+      background: rgba(14, 165, 233, 0.10);
+      border-color: rgba(14, 165, 233, 0.25);
+      color: #0369a1;
+    }
+    html[data-theme="dark"] .v185-slv-act-btn.is-primary {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.30);
+      color: #bae6fd;
     }
     .v185-slv-act-btn {
       display: inline-flex;
@@ -41892,7 +41915,7 @@ ${JSON.stringify(compactPayload)}`;
           : (item.time || '—');
 
         if (sourceLinkEl) {
-          sourceLinkEl.href = articleUrl;
+          sourceLinkEl.href = (typeof sanitizeWebUrl === 'function' ? sanitizeWebUrl(articleUrl) : (/^https?:\/\//i.test(String(articleUrl || '')) ? articleUrl : '#'));
           sourceLinkEl.hidden = false;
         }
 
@@ -42667,7 +42690,7 @@ ${JSON.stringify(compactPayload)}`;
 <script id="myfeed-sw-anticache">
   (function () {
     if (!('serviceWorker' in navigator)) return;
-    var SW_URL = './sw.js?v=47-wl-livesheet-20270101';
+    var SW_URL = './sw.js?v=48-audit-polish-20270101';
     var swRegPromise = null;
 
     function ensureSW() {
@@ -49260,14 +49283,38 @@ ${JSON.stringify(compactPayload)}`;
         const liq = numOrNull(merged.liquidityUsd !== undefined && merged.liquidityUsd !== '' ? merged.liquidityUsd : merged.liquidity);
         const mc = numOrNull(merged.marketCapUsd !== undefined && merged.marketCapUsd !== '' ? merged.marketCapUsd : (merged.mcapUsd !== undefined && merged.mcapUsd !== '' ? merged.mcapUsd : merged.fdvUsd));
         const vol = numOrNull(merged.volumeH24 !== undefined && merged.volumeH24 !== '' ? merged.volumeH24 : merged.volume24hUsd);
-        const img = String(merged.logo || merged.image || '').trim();
-        return Object.assign({}, merged, {
+        let liveScrRow = null;
+        try {
+          const allLive = [];
+          if (typeof window.__v188GetScreenerRows === 'function') {
+            const lr = window.__v188GetScreenerRows();
+            if (Array.isArray(lr)) allLive.push(...lr);
+          }
+          if (typeof window.__v188GetScreenerTabsCache === 'function') {
+            const tc = window.__v188GetScreenerTabsCache();
+            if (tc && typeof tc === 'object') {
+              Object.values(tc).forEach(arr => { if (Array.isArray(arr)) allLive.push(...arr); });
+            }
+          }
+          liveScrRow = allLive.find(x => x && tokenKey(x.chain, x.address) === key) || null;
+        } catch (_e) {}
+        const img = String(merged.imageUrl || merged.logo || merged.image || (liveScrRow && (liveScrRow.imageUrl || liveScrRow.logo || liveScrRow.image)) || '').trim();
+        const gtScoreVal = (merged.gtScore !== undefined && merged.gtScore !== null && merged.gtScore !== '')
+          ? numOrNull(merged.gtScore)
+          : (liveScrRow ? numOrNull(liveScrRow.gtScore) : null);
+        const gtCheckedVal = (merged.gtScoreCheckedAt !== undefined && merged.gtScoreCheckedAt !== null && merged.gtScoreCheckedAt !== '')
+          ? numOrNull(merged.gtScoreCheckedAt)
+          : (liveScrRow ? numOrNull(liveScrRow.gtScoreCheckedAt) : null);
+        return Object.assign({}, liveScrRow || {}, merged, {
           address: String(merged.address || '').trim(),
           chain: normalizeChain(merged.chain),
           symbol: String(merged.symbol || '').toUpperCase(),
           name: String(merged.name || merged.symbol || ''),
           logo: img,
           image: img,
+          imageUrl: img,
+          gtScore: gtScoreVal,
+          gtScoreCheckedAt: gtCheckedVal,
           pairAddress: String(merged.pairAddress || '').trim(),
           priceUsd: px,
           priceChange24h: chg24,
@@ -49292,6 +49339,7 @@ ${JSON.stringify(compactPayload)}`;
           symbol: el.getAttribute(`data-${prefix}-sym`) || '',
           name: el.getAttribute(`data-${prefix}-name`) || '',
           logo: el.getAttribute(`data-${prefix}-logo`) || '',
+          imageUrl: el.getAttribute(`data-${prefix}-logo`) || '',
           priceUsd: el.getAttribute(`data-${prefix}-price`),
           priceChange24h: el.getAttribute(`data-${prefix}-pct`),
           liquidityUsd: el.getAttribute(`data-${prefix}-liq`),
@@ -49942,7 +49990,7 @@ ${JSON.stringify(compactPayload)}`;
         const data = await res.json().catch(() => null);
         if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || 'خطای دریافت اطلاعات');
         if (expEl && data.explorerUrl) {
-          expEl.href = data.explorerUrl;
+          expEl.href = (typeof sanitizeWebUrl === 'function' ? sanitizeWebUrl(data.explorerUrl) : (/^https?:\/\//i.test(String(data.explorerUrl || '')) ? data.explorerUrl : '#'));
           expEl.classList.remove('hidden');
         }
         const st = data.stats || {};
@@ -52270,7 +52318,7 @@ ${JSON.stringify(compactPayload)}`;
       if (tradeBtn) {
         tradeBtn.style.display = 'inline-flex';
         tradeBtn.className = 'v175-lpv-ext';
-        tradeBtn.href = p.tradeUrl || ('https://app.hyperliquid.xyz/trade/' + coinSlug);
+        tradeBtn.href = (function(u){ return typeof sanitizeWebUrl === 'function' ? (sanitizeWebUrl(u) || '#') : (/^https?:\/\//i.test(String(u || '')) ? u : '#'); })(p.tradeUrl || ('https://app.hyperliquid.xyz/trade/' + coinSlug));
         tradeLbl.textContent = 'Trade ' + String(p.coin || 'BTC') + ' ↗';
         var tradeIco = document.getElementById('v175LpvTradeIco');
         if (tradeIco && markFn) {
@@ -52278,7 +52326,7 @@ ${JSON.stringify(compactPayload)}`;
         }
       }
       extBtn.className = 'v175-lpv-ext v179-ext-secondary';
-      extBtn.href = w.explorerUrl || ('https://app.hyperliquid.xyz/explorer/address/' + (w.address || ''));
+      extBtn.href = (function(u){ return typeof sanitizeWebUrl === 'function' ? (sanitizeWebUrl(u) || '#') : (/^https?:\/\//i.test(String(u || '')) ? u : '#'); })(w.explorerUrl || ('https://app.hyperliquid.xyz/explorer/address/' + (w.address || '')));
       extLbl.textContent = 'Explorer ↗';
     }
     var extIco = document.getElementById('v175LpvExtIco');
@@ -52917,13 +52965,13 @@ ${JSON.stringify(compactPayload)}`;
         var base = arr.length === 1 ? arr[0] : 1;
         arr = [base * 0.996, base * 0.999, base * 1.001, base];
       }
-      var W = 320, H = 56, padY = 6;
+      var W = 320, H = 128, padY = 12;
       var min = Math.min.apply(null, arr);
       var max = Math.max.apply(null, arr);
       var span = (max - min) || (min * 0.01) || 1;
       var pts = arr.map(function (v, i) {
         return {
-          x: (i / (arr.length - 1)) * W,
+          x: (i / (arr.length - 1)) * (W - 6) + 2,
           y: H - padY - ((v - min) / span) * (H - padY * 2)
         };
       });
@@ -52940,15 +52988,17 @@ ${JSON.stringify(compactPayload)}`;
         d += ' C ' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ', ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ', ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
       }
       var stroke = isPositive ? '#10b981' : '#f43f5e';
-      var fillD = d + ' L ' + W + ' ' + H + ' L 0 ' + H + ' Z';
-      return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="w-full h-14 block overflow-visible" preserveAspectRatio="none" aria-hidden="true">' +
+      var lastPt = pts[pts.length - 1];
+      var fillD = d + ' L ' + lastPt.x.toFixed(1) + ' ' + H + ' L ' + pts[0].x.toFixed(1) + ' ' + H + ' Z';
+      return '<svg viewBox="0 0 ' + W + ' ' + H + '" height="128" class="w-full block" style="height:128px;overflow:visible;" preserveAspectRatio="none" aria-hidden="true">' +
         '<defs><linearGradient id="v185SlvGrad" x1="0" y1="0" x2="0" y2="1">' +
-          '<stop offset="0%" stop-color="' + stroke + '" stop-opacity="0.24"/>' +
-          '<stop offset="100%" stop-color="' + stroke + '" stop-opacity="0"/>' +
+          '<stop offset="0%" stop-color="' + stroke + '" stop-opacity="0.28"/>' +
+          '<stop offset="100%" stop-color="' + stroke + '" stop-opacity="0.01"/>' +
         '</linearGradient></defs>' +
         '<path d="' + fillD + '" fill="url(#v185SlvGrad)"/>' +
-        '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<circle cx="' + pts[pts.length - 1].x.toFixed(1) + '" cy="' + pts[pts.length - 1].y.toFixed(1) + '" r="3.4" fill="' + stroke + '"/>' +
+        '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<circle cx="' + lastPt.x.toFixed(1) + '" cy="' + lastPt.y.toFixed(1) + '" r="6.5" fill="' + stroke + '" fill-opacity="0.20"/>' +
+        '<circle cx="' + lastPt.x.toFixed(1) + '" cy="' + lastPt.y.toFixed(1) + '" r="3.6" fill="' + stroke + '"/>' +
       '</svg>';
     }
 
@@ -52995,7 +53045,8 @@ ${JSON.stringify(compactPayload)}`;
       var chShort = shortChainLabel(row.chain);
       var chSlug = gmgnChainSlug(row.chain);
       var addr = String(row.address || '');
-      var imgUrl = (typeof row.imageUrl === 'string' && /^https:\/\//i.test(row.imageUrl)) ? row.imageUrl : '';
+      var rawImgCandidate = String(row.imageUrl || row.logo || row.image || '').trim();
+      var imgUrl = /^https:\/\//i.test(rawImgCandidate) ? rawImgCandidate : '';
       var isReal = window.mfIsRealGemCandidate(row);
       var isEarly = !isReal && window.mfIsEarlyMemeCandidate(row);
 
@@ -53099,11 +53150,11 @@ ${JSON.stringify(compactPayload)}`;
           '<div class="v185-slv-tile"><div class="text-[9.5px] font-bold uppercase opacity-55">Pair Age</div><div class="v185-slv-num text-[12.5px] font-black mt-0.5">' + esc(fmtPairAgeEn(row.pairCreatedAt)) + '</div></div>' +
         '</div>' +
 
-        '<div class="grid grid-cols-4 gap-1.5 pt-1">' +
+        '<div class="v185-slv-act-grid">' +
+          '<button type="button" id="mfScrLiveChartBtn" class="v185-slv-act-btn is-primary ios-press">نمودار</button>' +
           '<button type="button" id="mfScrLiveCopyBtn" class="v185-slv-act-btn ios-press">کپی آدرس</button>' +
           '<a href="' + esc(dsUrl) + '" target="_blank" rel="noopener noreferrer" class="v185-slv-act-btn ios-press v185-slv-num">DexScreener ↗</a>' +
           '<a href="' + esc(gmgnUrl) + '" target="_blank" rel="noopener noreferrer" class="v185-slv-act-btn ios-press v185-slv-num">GMGN ↗</a>' +
-          '<button type="button" id="mfScrLiveChartBtn" class="v185-slv-act-btn ios-press">نمودار</button>' +
         '</div>';
 
       var copyBtn = document.getElementById('mfScrLiveCopyBtn');
@@ -53681,11 +53732,16 @@ ${JSON.stringify(compactPayload)}`;
   }
 
   function triggerPanelAnim(panel, dirClass) {
-    if (!panel) return;
+    if (!panel || prefersReducedMotion()) return;
     panel.classList.remove('mf-swipe-enter-left', 'mf-swipe-enter-right');
-    void panel.offsetWidth;
-    panel.classList.add(dirClass);
-    setTimeout(() => panel.classList.remove(dirClass), 300);
+    // double-rAF so iOS Safari always commits display:none -> visible before playing animation
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        void panel.offsetWidth;
+        panel.classList.add(dirClass);
+        setTimeout(() => panel.classList.remove(dirClass), 320);
+      });
+    });
   }
 
   let startX = 0;
@@ -53826,7 +53882,7 @@ ${JSON.stringify(compactPayload)}`;
     const dirClass = dx < 0 ? 'mf-swipe-enter-right' : 'mf-swipe-enter-left';
     if (targetBtn && typeof targetBtn.click === 'function') {
       targetBtn.click();
-      requestAnimationFrame(() => triggerPanelAnim(activeCfg.panelGetter(), dirClass));
+      triggerPanelAnim(activeCfg.panelGetter(), dirClass);
     }
   }, { passive: true });
 
