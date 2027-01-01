@@ -1,47 +1,9 @@
-/* myFeed Service Worker v21 — Instant SWR HTML + Safe Opaque Logo Cache + Web Push (iOS 16.4+, Android, Desktop) */
-const CACHE_NAME = 'myfeed-v21-swr-20270101';
-const LOGO_CACHE = 'myfeed-logos-v1';
-const MAX_LOGO_ENTRIES = 150;
-const LOGO_CDN_HOSTS = new Set([
-  'assets.coingecko.com',
-  'coin-images.coingecko.com',
-  'bin.bnbstatic.com',
-  'assets.coincap.io'
-]);
+/* myFeed Service Worker v22 — SWR Instant Shell + Logo Cache + Cache Purge + Web Push (iOS 16.4+, Android, Desktop) */
+const CACHE_NAME = 'myfeed-v22-swr-instant-20270101';
+const LOGO_CACHE_NAME = 'myfeed-v22-logos-20270101';
 const APP_URL = 'https://myfeed.agency/';
-const DEFAULT_ICON = 'https://amin66i.github.io/news-hub/icon.jpg';
-const API_HOST = 'api.myfeed.agency';
-
-function isLogoCdnRequest(url) {
-  return Boolean(url && url.protocol === 'https:' && LOGO_CDN_HOSTS.has(url.hostname));
-}
-
-async function trimLogoCache(cache, maxEntries = MAX_LOGO_ENTRIES) {
-  try {
-    const keys = await cache.keys();
-    if (keys.length <= maxEntries) return 0;
-    const excess = keys.length - maxEntries;
-    let deleted = 0;
-    for (let i = 0; i < excess; i++) {
-      const ok = await cache.delete(keys[i]);
-      if (ok) deleted++;
-    }
-    return deleted;
-  } catch (_e) {
-    return 0;
-  }
-}
-
-async function fetchAndCacheLogo(requestUrl, cache) {
-  const networkRes = await fetch(requestUrl, { mode: 'no-cors', credentials: 'omit' });
-  if (networkRes && (networkRes.ok || networkRes.type === 'opaque')) {
-    try {
-      await cache.put(requestUrl, networkRes.clone());
-      await trimLogoCache(cache, MAX_LOGO_ENTRIES);
-    } catch (_e) {}
-  }
-  return networkRes;
-}
+const DEFAULT_ICON = 'https://myfeed.agency/icon.jpg';
+const API_HOST = 'myfeed-api.aminmhr87.workers.dev';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(self.skipWaiting());
@@ -50,7 +12,9 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.map((key) => ((key !== CACHE_NAME && key !== LOGO_CACHE) ? caches.delete(key) : null))))
+      .then((keys) => Promise.all(
+        keys.map((key) => ((key !== CACHE_NAME && key !== LOGO_CACHE_NAME) ? caches.delete(key) : null))
+      ))
       .then(() => self.clients.claim())
   );
 });
@@ -70,61 +34,51 @@ self.addEventListener('fetch', (event) => {
   if (url.hostname === API_HOST || url.pathname.includes('/api/')) return;
   if (url.pathname.endsWith('/sw.js') || url.pathname.endsWith('/manifest.json')) return;
 
-  // Dedicated Cache-First + background revalidate for trusted coin logo CDN hosts (opaque-safe for iOS Safari/PWA)
-  if (isLogoCdnRequest(url)) {
-    const cacheKey = url.toString();
-    event.respondWith((async () => {
-      try {
-        const cache = await caches.open(LOGO_CACHE);
-        const cached = await cache.match(cacheKey);
-        if (cached) {
-          event.waitUntil(fetchAndCacheLogo(cacheKey, cache).catch(() => {}));
-          return cached;
+  // Cache-First for token/exchange logo images (immutable visual assets)
+  const isImageAsset = request.destination === 'image' || /\.(?:png|jpe?g|webp|svg|ico)$/i.test(url.pathname);
+  if (isImageAsset && url.origin === self.location.origin) {
+    event.respondWith(
+      caches.open(LOGO_CACHE_NAME).then(async (cache) => {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        const fresh = await fetch(request);
+        if (fresh && fresh.ok && (fresh.type === 'basic' || fresh.type === 'cors')) {
+          cache.put(request, fresh.clone()).catch(() => {});
         }
-        return await fetchAndCacheLogo(cacheKey, cache);
-      } catch (_e) {
-        return fetch(request);
-      }
-    })());
+        return fresh;
+      }).catch(() => fetch(request))
+    );
     return;
   }
 
-  // Only handle same-origin navigation / HTML document requests (Stale-While-Revalidate for instant Frame-1 launch)
+  // Same-origin HTML navigation requests: Network-First on fresh deploy/hard refresh with SWR fallback
   if (url.origin !== self.location.origin) return;
   const accept = request.headers.get('accept') || '';
   const isHtmlNav = request.mode === 'navigate' || accept.includes('text/html') || url.pathname.endsWith('/') || url.pathname.endsWith('.html');
   if (!isHtmlNav) return;
 
-  event.respondWith((async () => {
-    const cache = await caches.open(CACHE_NAME);
-    const cached = (await cache.match(request)) || (url.pathname === '/' ? await cache.match('./') : undefined);
-
-    const networkPromise = fetch(request, { cache: 'no-store' })
+  event.respondWith(
+    fetch(request, { cache: 'no-store' })
       .then((networkResponse) => {
         if (networkResponse && networkResponse.ok && networkResponse.type === 'basic') {
           const responseClone = networkResponse.clone();
-          cache.put(request, responseClone).catch(() => {});
+          caches.open(CACHE_NAME)
+            .then((cache) => cache.put(request, responseClone))
+            .catch(() => {});
         }
         return networkResponse;
-      });
-
-    if (cached) {
-      // Return cached HTML immediately for instant Frame-1 paint, refresh cache in background for next launch
-      event.waitUntil(networkPromise.catch(() => {}));
-      return cached;
-    }
-
-    try {
-      return await networkPromise;
-    } catch (_err) {
-      const rootCached = await cache.match('./');
-      if (rootCached) return rootCached;
-      return new Response('<!DOCTYPE html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>myFeed</title><body style="font-family:sans-serif;text-align:center;padding:3rem"><h3>اتصال اینترنت برقرار نیست</h3><p>لطفاً پس از اتصال دوباره تلاش کنید.</p></body></html>', {
-        status: 503,
-        headers: { 'Content-Type': 'text/html; charset=utf-8' }
-      });
-    }
-  })());
+      })
+      .catch(async () => {
+        const cached = await caches.match(request);
+        if (cached) return cached;
+        const rootCached = await caches.match('./');
+        if (rootCached) return rootCached;
+        return new Response('<!DOCTYPE html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>myFeed</title><body style="font-family:sans-serif;text-align:center;padding:3rem"><h3>اتصال اینترنت برقرار نیست</h3><p>لطفاً پس از اتصال دوباره تلاش کنید.</p></body></html>', {
+          status: 503,
+          headers: { 'Content-Type': 'text/html; charset=utf-8' }
+        });
+      })
+  );
 });
 
 self.addEventListener('push', (event) => {
