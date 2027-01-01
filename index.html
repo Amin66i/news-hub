@@ -289,7 +289,7 @@
       animation-play-state: paused !important;
     }
     @keyframes mfStageEnterV2 {
-      0%   { opacity: 0; transform: scale(0.96) translate3d(0, 10px, 0); }
+      0%   { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
       100% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
     }
     #mfSplashOverlay .mf-glass-stage {
@@ -302,8 +302,8 @@
       height: 238px;
       perspective: 1000px;
       transform-style: preserve-3d;
-      opacity: 0;
-      transform: scale(0.96) translate3d(0, 10px, 0);
+      opacity: 1;
+      transform: scale(1) translate3d(0, 0, 0);
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       will-change: transform, opacity;
@@ -4064,11 +4064,17 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
     html body #scrChartSheet { z-index: 10005 !important; }
     /* v189: Global pixel-perfect centering for circular SVG close buttons */
     .v189-svg-close-btn {
-      display: inline-flex !important;
+      display: inline-flex;
       align-items: center !important;
       justify-content: center !important;
       padding: 0 !important;
       line-height: 0 !important;
+    }
+    .v189-svg-close-btn.hidden {
+      display: none !important;
+    }
+    .watchlist-grid:not(.is-edit-mode) .wl-custom-remove-btn {
+      display: none !important;
     }
     .v189-svg-close-btn svg {
       display: block !important;
@@ -15894,15 +15900,23 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
       min-width: 160px;
       border-radius: 13px;
       padding: 9px 11px;
-      background: var(--v86-surface);
-      border: 1px solid var(--v86-border);
-      box-shadow: var(--v86-shadow);
-      color: var(--v86-text);
+      background: rgba(15, 23, 42, 0.94);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      backdrop-filter: blur(18px) saturate(1.4);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 32px rgba(2, 6, 23, 0.32);
+      color: #f8fafc;
       font-size: 11px;
       line-height: 1.55;
       opacity: 0;
       transform: translate3d(0, 4px, 0);
       transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+    html[data-theme="light"] .v86-tm-tooltip {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      color: #0f172a;
     }
     .v86-tm-tooltip.is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
 
@@ -18462,7 +18476,7 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
         var t0 = Date.now();
         var dismissed = false;
         var revealDone = false;
-        var HOLD_MS = 2000;
+        var HOLD_MS = 6000;
         var FADE_MS = 450;
 
         try {
@@ -18577,10 +18591,10 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
         window.__mfDismissSplash = requestDismiss;
         window.__mfSplashBootedAt = t0;
 
-        // Smooth 2000ms hold timer (fail-safe: exits cleanly even if API calls hang or throw)
+        // Full 6000ms hold timer (fail-safe: exits cleanly even if API calls hang or throw)
         setTimeout(function () { requestDismiss(true); }, HOLD_MS);
-        // Belt-and-suspenders safety net in case rAF or transition is throttled (3200ms)
-        setTimeout(finishCleanup, HOLD_MS + FADE_MS + 750);
+        // Belt-and-suspenders safety net in case rAF or transition is throttled (7000ms)
+        setTimeout(finishCleanup, HOLD_MS + FADE_MS + 550);
       } catch (_) {
         try {
           document.documentElement.classList.remove('mf-splash-lock');
@@ -23985,7 +23999,28 @@ function normalizePersianGlossaryTerms(rawText) {
         el.classList.remove('hidden');
         el.style.removeProperty('display');
       }
+      window.__v194HideTmTooltip = function () {
+        const tipEl = document.getElementById('v86TmTooltip');
+        if (tipEl) tipEl.classList.remove('is-visible');
+      };
+      if (!window.__v194TmTipBound) {
+        window.__v194TmTipBound = true;
+        window.addEventListener('scroll', () => {
+          if (typeof window.__v194HideTmTooltip === 'function') window.__v194HideTmTooltip();
+        }, { passive: true, capture: true });
+        document.addEventListener('pointerdown', (ev) => {
+          if (!ev.target || !ev.target.closest || !ev.target.closest('[data-tm-id]')) {
+            if (typeof window.__v194HideTmTooltip === 'function') window.__v194HideTmTooltip();
+          }
+        }, { passive: true });
+        document.addEventListener('click', (ev) => {
+          if (!ev.target || !ev.target.closest || !ev.target.closest('[data-tm-id]')) {
+            if (typeof window.__v194HideTmTooltip === 'function') window.__v194HideTmTooltip();
+          }
+        }, { passive: true });
+      }
       window.__v192SyncTabPanels = function () {
+        if (typeof window.__v194HideTmTooltip === 'function') window.__v194HideTmTooltip();
         const hasInline = Boolean(window.__mfActiveInlineSection);
         const isBookmarks = Boolean(state && state.onlyBookmarks);
         const tab = (state && state.activeTab) || 'crypto';
@@ -30111,6 +30146,7 @@ function normalizePersianGlossaryTerms(rawText) {
       });
 
       window.switchToTab = function(nextTab) {
+        if (typeof window.__v194HideTmTooltip === "function") window.__v194HideTmTooltip();
         if (typeof window.__v120CloseLmSettings === "function") window.__v120CloseLmSettings();
         if (!nextTab) return;
         window.__mfActiveInlineSection = null; document.body.classList.remove('is-inline-tool-tab');
@@ -42497,7 +42533,7 @@ ${JSON.stringify(compactPayload)}`;
 <script id="myfeed-sw-anticache">
   (function () {
     if (!('serviceWorker' in navigator)) return;
-    var SW_URL = './sw.js?v=37-swr-instant-20270101';
+    var SW_URL = './sw.js?v=38-swr-instant-20270101';
     var swRegPromise = null;
 
     function ensureSW() {
@@ -52544,15 +52580,15 @@ ${JSON.stringify(compactPayload)}`;
         '<div class="flex items-center justify-between gap-2.5 w-full min-w-0" dir="ltr">' +
           '<div class="flex items-center gap-2.5 min-w-0 flex-1">' +
             logoHtml +
-            '<div class="min-w-0 text-left">' +
+            '<div class="flex flex-col justify-center min-w-0 flex-1 text-left">' +
               '<div class="flex items-center gap-1.5 flex-wrap">' +
-                '<h3 id="mfScrLiveTitle" class="text-[15.5px] font-black tracking-tight truncate">' + esc(sym) + '</h3>' +
+                '<h3 id="mfScrLiveTitle" class="text-[15.5px] font-black tracking-tight truncate leading-tight">' + esc(sym) + '</h3>' +
                 '<span class="mf-gem-chain-pill">' + esc(chShort) + '</span>' +
                 '<span class="inline-flex items-center gap-1 text-[9.5px] font-bold tracking-wider opacity-75 v185-slv-num"><span class="v185-slv-live-dot"></span>LIVE</span>' +
                 (window.mfGtScoreBadgeHtml ? window.mfGtScoreBadgeHtml(row) : '') +
                 badgeHtml +
               '</div>' +
-              '<div class="text-[10.5px] opacity-65 truncate mt-0.5">' + esc(row.name || sym) + '</div>' +
+              '<div class="text-[10.5px] font-semibold opacity-65 truncate leading-tight mt-0.5">' + esc(row.name || sym) + '</div>' +
             '</div>' +
           '</div>' +
           '<button type="button" id="mfScrLiveCloseBtn" class="v189-svg-close-btn ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center shrink-0" aria-label="بستن"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M18 6 6 18M6 6l12 12"/></svg></button>' +
@@ -52595,9 +52631,9 @@ ${JSON.stringify(compactPayload)}`;
               '<div class="text-[10px] font-bold uppercase tracking-wider opacity-55">Live Price (2s)</div>' +
               '<div id="mfScrLivePrice" class="v185-slv-num v182-num-flash text-[28px] font-black leading-tight tracking-tight">' + esc(fmtPriceEn(px)) + '</div>' +
             '</div>' +
-            '<div class="flex flex-col items-end gap-1 pt-0.5">' +
-              '<span id="mfScrLiveChg24" class="mf-scr-pct-pill v185-slv-num ' + (h24 === null ? 'is-flat' : (h24 >= 0 ? 'is-pos' : 'is-neg')) + '" style="font-size:10.5px;padding:2px 8px;">24h ' + esc(fmtPctEn(h24)) + '</span>' +
-              '<span id="mfScrLiveChg1" class="mf-scr-pct-pill v185-slv-num ' + (h1 === null ? 'is-flat' : (h1 >= 0 ? 'is-pos' : 'is-neg')) + '" style="font-size:9.5px;padding:1px 7px;">1h ' + esc(fmtPctEn(h1)) + '</span>' +
+            '<div class="flex flex-row items-center justify-end gap-1.5 flex-nowrap shrink-0 pt-1">' +
+              '<span id="mfScrLiveChg24" class="mf-scr-pct-pill v185-slv-num ' + (h24 === null ? 'is-flat hidden' : (h24 >= 0 ? 'is-pos' : 'is-neg')) + '" style="font-size:10px;padding:2px 8px;white-space:nowrap;">24h ' + esc(fmtPctEn(h24)) + '</span>' +
+              '<span id="mfScrLiveChg1" class="mf-scr-pct-pill v185-slv-num ' + (h1 === null ? 'is-flat' : (h1 >= 0 ? 'is-pos' : 'is-neg')) + '" style="font-size:10px;padding:2px 8px;white-space:nowrap;">1h ' + esc(fmtPctEn(h1)) + '</span>' +
             '</div>' +
           '</div>' +
           '<div id="mfScrLiveSpark">' + buildCatmullRomSparklineSvg(slvPriceHistory, pos) + '</div>' +
@@ -52614,9 +52650,9 @@ ${JSON.stringify(compactPayload)}`;
             '<span>فشار خرید / فروش</span>' +
             '<span class="v185-slv-num ' + (bPct >= 55 ? 'text-emerald-500' : (bPct <= 45 ? 'text-rose-500' : 'opacity-75')) + '">Buy ' + bPct + '%</span>' +
           '</div>' +
-          '<div dir="ltr" class="w-full h-2.5 rounded-full overflow-hidden flex flex-row flex-nowrap">' +
-            '<div style="order:1;width:' + bPct + '%;" class="h-full bg-emerald-500 transition-all duration-300 shrink-0"></div>' +
-            '<div style="order:2;width:' + (100 - bPct) + '%;" class="h-full bg-rose-500/85 transition-all duration-300 shrink-0"></div>' +
+          '<div dir="ltr" class="w-full h-2.5 rounded-full overflow-hidden flex flex-row flex-nowrap" style="background:rgba(244,63,94,0.22);">' +
+            '<div style="order:1;width:' + bPct + '%;background:#10b981;" class="h-full transition-all duration-300 shrink-0"></div>' +
+            '<div style="order:2;width:' + (100 - bPct) + '%;background:#f43f5e;" class="h-full transition-all duration-300 shrink-0"></div>' +
           '</div>' +
           '<div dir="ltr" class="flex items-center justify-between text-[10px] font-bold v185-slv-num">' +
             '<span class="text-emerald-600 dark:text-emerald-400">Buys: ' + buys.toLocaleString('en-US') + '</span>' +
@@ -52705,6 +52741,15 @@ ${JSON.stringify(compactPayload)}`;
           if (liqEl) liqEl.textContent = fmtCompactEn(slvActiveRow.liquidityUsd);
           var volEl = document.getElementById('mfScrLiveVol');
           if (volEl) volEl.textContent = fmtCompactEn(slvActiveRow.volumeH24);
+          var c24El = document.getElementById('mfScrLiveChg24');
+          if (c24El) {
+            var nextH24 = finiteOrNull(slvActiveRow.changeH24);
+            c24El.classList.toggle('hidden', nextH24 === null);
+            if (nextH24 !== null) {
+              c24El.className = 'mf-scr-pct-pill v185-slv-num ' + (nextH24 >= 0 ? 'is-pos' : 'is-neg');
+              c24El.textContent = '24h ' + fmtPctEn(nextH24);
+            }
+          }
           if (prevPx !== null && nextPx !== prevPx) {
             triggerTickFlash(nextPx > prevPx ? 1 : -1);
           }
