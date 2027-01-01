@@ -1,5 +1,5 @@
-/* myFeed Service Worker v20 — Anti-Cache (Network-First HTML) + Safe Opaque Logo Cache + Web Push (iOS 16.4+, Android, Desktop) */
-const CACHE_NAME = 'myfeed-v20-nocache-20270101';
+/* myFeed Service Worker v21 — Instant SWR HTML + Safe Opaque Logo Cache + Web Push (iOS 16.4+, Android, Desktop) */
+const CACHE_NAME = 'myfeed-v21-swr-20270101';
 const LOGO_CACHE = 'myfeed-logos-v1';
 const MAX_LOGO_ENTRIES = 150;
 const LOGO_CDN_HOSTS = new Set([
@@ -89,34 +89,42 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Only handle same-origin navigation / HTML document requests (Network-First, bypassing HTTP cache)
+  // Only handle same-origin navigation / HTML document requests (Stale-While-Revalidate for instant Frame-1 launch)
   if (url.origin !== self.location.origin) return;
   const accept = request.headers.get('accept') || '';
   const isHtmlNav = request.mode === 'navigate' || accept.includes('text/html') || url.pathname.endsWith('/') || url.pathname.endsWith('.html');
   if (!isHtmlNav) return;
 
-  event.respondWith(
-    fetch(request, { cache: 'no-store' })
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = (await cache.match(request)) || (url.pathname === '/' ? await cache.match('./') : undefined);
+
+    const networkPromise = fetch(request, { cache: 'no-store' })
       .then((networkResponse) => {
         if (networkResponse && networkResponse.ok && networkResponse.type === 'basic') {
           const responseClone = networkResponse.clone();
-          caches.open(CACHE_NAME)
-            .then((cache) => cache.put(request, responseClone))
-            .catch(() => {});
+          cache.put(request, responseClone).catch(() => {});
         }
         return networkResponse;
-      })
-      .catch(async () => {
-        const cached = await caches.match(request);
-        if (cached) return cached;
-        const rootCached = await caches.match('./');
-        if (rootCached) return rootCached;
-        return new Response('<!DOCTYPE html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>myFeed</title><body style="font-family:sans-serif;text-align:center;padding:3rem"><h3>اتصال اینترنت برقرار نیست</h3><p>لطفاً پس از اتصال دوباره تلاش کنید.</p></body></html>', {
-          status: 503,
-          headers: { 'Content-Type': 'text/html; charset=utf-8' }
-        });
-      })
-  );
+      });
+
+    if (cached) {
+      // Return cached HTML immediately for instant Frame-1 paint, refresh cache in background for next launch
+      event.waitUntil(networkPromise.catch(() => {}));
+      return cached;
+    }
+
+    try {
+      return await networkPromise;
+    } catch (_err) {
+      const rootCached = await cache.match('./');
+      if (rootCached) return rootCached;
+      return new Response('<!DOCTYPE html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>myFeed</title><body style="font-family:sans-serif;text-align:center;padding:3rem"><h3>اتصال اینترنت برقرار نیست</h3><p>لطفاً پس از اتصال دوباره تلاش کنید.</p></body></html>', {
+        status: 503,
+        headers: { 'Content-Type': 'text/html; charset=utf-8' }
+      });
+    }
+  })());
 });
 
 self.addEventListener('push', (event) => {
