@@ -1,8 +1,47 @@
-/* myFeed Service Worker v18 — Anti-Cache (Network-First HTML) + Web Push (iOS 16.4+, Android, Desktop) */
-const CACHE_NAME = 'myfeed-v18-nocache-20261225';
+/* myFeed Service Worker v19 — Anti-Cache (Network-First HTML) + Safe Opaque Logo Cache + Web Push (iOS 16.4+, Android, Desktop) */
+const CACHE_NAME = 'myfeed-v19-nocache-20270101';
+const LOGO_CACHE = 'myfeed-logos-v1';
+const MAX_LOGO_ENTRIES = 150;
+const LOGO_CDN_HOSTS = new Set([
+  'assets.coingecko.com',
+  'coin-images.coingecko.com',
+  'bin.bnbstatic.com',
+  'assets.coincap.io'
+]);
 const APP_URL = 'https://amin66i.github.io/news-hub/';
 const DEFAULT_ICON = 'https://amin66i.github.io/news-hub/icon.jpg';
 const API_HOST = 'api.myfeed.agency';
+
+function isLogoCdnRequest(url) {
+  return Boolean(url && url.protocol === 'https:' && LOGO_CDN_HOSTS.has(url.hostname));
+}
+
+async function trimLogoCache(cache, maxEntries = MAX_LOGO_ENTRIES) {
+  try {
+    const keys = await cache.keys();
+    if (keys.length <= maxEntries) return 0;
+    const excess = keys.length - maxEntries;
+    let deleted = 0;
+    for (let i = 0; i < excess; i++) {
+      const ok = await cache.delete(keys[i]);
+      if (ok) deleted++;
+    }
+    return deleted;
+  } catch (_e) {
+    return 0;
+  }
+}
+
+async function fetchAndCacheLogo(requestUrl, cache) {
+  const networkRes = await fetch(requestUrl, { mode: 'no-cors', credentials: 'omit' });
+  if (networkRes && (networkRes.ok || networkRes.type === 'opaque')) {
+    try {
+      await cache.put(requestUrl, networkRes.clone());
+      await trimLogoCache(cache, MAX_LOGO_ENTRIES);
+    } catch (_e) {}
+  }
+  return networkRes;
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(self.skipWaiting());
@@ -11,7 +50,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.map((key) => (key !== CACHE_NAME ? caches.delete(key) : null))))
+      .then((keys) => Promise.all(keys.map((key) => ((key !== CACHE_NAME && key !== LOGO_CACHE) ? caches.delete(key) : null))))
       .then(() => self.clients.claim())
   );
 });
@@ -30,6 +69,25 @@ self.addEventListener('fetch', (event) => {
   // Never intercept or cache Worker API, any /api/ path, sw.js itself, or manifest.json
   if (url.hostname === API_HOST || url.pathname.includes('/api/')) return;
   if (url.pathname.endsWith('/sw.js') || url.pathname.endsWith('/manifest.json')) return;
+
+  // Dedicated Cache-First + background revalidate for trusted coin logo CDN hosts (opaque-safe for iOS Safari/PWA)
+  if (isLogoCdnRequest(url)) {
+    const cacheKey = url.toString();
+    event.respondWith((async () => {
+      try {
+        const cache = await caches.open(LOGO_CACHE);
+        const cached = await cache.match(cacheKey);
+        if (cached) {
+          event.waitUntil(fetchAndCacheLogo(cacheKey, cache).catch(() => {}));
+          return cached;
+        }
+        return await fetchAndCacheLogo(cacheKey, cache);
+      } catch (_e) {
+        return fetch(request);
+      }
+    })());
+    return;
+  }
 
   // Only handle same-origin navigation / HTML document requests (Network-First, bypassing HTTP cache)
   if (url.origin !== self.location.origin) return;

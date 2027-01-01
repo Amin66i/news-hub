@@ -3,7 +3,7 @@
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
   <script id="mf-v164-swr-cache">
-    /* === myFeed v164 Unified Safe SWR Local Cache === */
+    /* === myFeed v166 Unified Safe SWR Local Cache (keeps v164 keys intact for zero data loss) === */
     (function () {
       'use strict';
       if (window.__mfSwrCache) return;
@@ -18006,7 +18006,7 @@ function normalizePersianGlossaryTerms(rawText) {
       const STORAGE_KEY_WATCHLIST_CUSTOM = 'persian_news_hub_watchlist_custom_v1';
       const STORAGE_KEY_WATCHLIST_HIDDEN = 'persian_news_hub_watchlist_hidden_v1';
       const STORAGE_KEY_WATCHLIST_SERVER = 'persian_news_hub_watchlist_server_v1';
-      const WATCHLIST_CACHE_TTL_MS = 3 * 60 * 1000;
+      const WATCHLIST_CACHE_TTL_MS = 60 * 1000; // v166: lowered from 3m to 60s for snappier open/resume
       function triggerMfPanelEnter(el) {
         if (!el || !el.classList) return;
         try {
@@ -34491,20 +34491,54 @@ ${JSON.stringify(compactPayload)}`;
           _autoFeedRefreshInFlight = false;
         }
       }
+      // v166: Unified visibility-aware resume refresh helper (anti-double-fire guard >= 10s, respects existing locks)
+      let _v166LastResumeRefreshAt = 0;
+      function refreshActiveSectionOnResume(isBfcache = false) {
+        const now = Date.now();
+        if (!isBfcache && _v166LastResumeRefreshAt > 0 && (now - _v166LastResumeRefreshAt) < 10000) {
+          return false;
+        }
+        _v166LastResumeRefreshAt = now;
+        try { maybeAutoRefreshFeeds(isBfcache ? 0 : 15000); } catch (_e) {}
+        try {
+          if (typeof window.fetchBriefingMarketTickers === 'function') window.fetchBriefingMarketTickers();
+        } catch (_e) {}
+        const tab = (typeof state === 'object' && state && state.activeTab) ? state.activeTab : '';
+        try {
+          if (tab === 'watchlist') {
+            const sub = (typeof watchlistSubView === 'string') ? watchlistSubView : 'mine';
+            if (sub === 'whales' && typeof fetchWhaleAlerts === 'function') fetchWhaleAlerts(Boolean(isBfcache));
+            else if (sub === 'screener' && typeof fetchRxScreener === 'function') fetchRxScreener(Boolean(isBfcache));
+            else if (sub === 'radar' && typeof ttRefreshAllTokens === 'function') ttRefreshAllTokens(Boolean(isBfcache));
+            else if (typeof fetchCryptoWatchlist === 'function') fetchCryptoWatchlist(Boolean(isBfcache));
+          } else if (tab === 'markets') {
+            if (window.__v156MarketsView === 'perp' && typeof window.__v166RefreshPerpData === 'function') {
+              window.__v166RefreshPerpData(Boolean(isBfcache));
+            } else if (typeof window.__v166RefreshPulseData === 'function') {
+              window.__v166RefreshPulseData(Boolean(isBfcache));
+            }
+          } else if (tab === 'liqmap') {
+            if (typeof window.__v166RefreshLiqMap === 'function') window.__v166RefreshLiqMap(Boolean(isBfcache));
+          }
+        } catch (_e) {}
+        return true;
+      }
+      window.__v166RefreshActiveSectionOnResume = refreshActiveSectionOnResume;
+
       setTimeout(() => { maybeAutoRefreshFeeds(0); }, _needsSafeLiveRefresh ? 180 : 450);
       // Server-only mode: feeds arrive pre-translated from GET /api/feed-snapshot.
       // Single-card on-demand translation button remains available via POST /api/translate.
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
-          maybeAutoRefreshFeeds(60000);
+          refreshActiveSectionOnResume(false);
         }
       });
       window.addEventListener('online', () => {
-        maybeAutoRefreshFeeds(60000);
+        refreshActiveSectionOnResume(false);
       });
       window.addEventListener('pageshow', (ev) => {
         if (ev && ev.persisted) {
-          maybeAutoRefreshFeeds(0);
+          refreshActiveSectionOnResume(true);
           if (typeof hydrateTranslationsFromWorkerCache === 'function') hydrateTranslationsFromWorkerCache(state.items);
         }
       });
@@ -39936,7 +39970,7 @@ ${JSON.stringify(compactPayload)}`;
 <script id="myfeed-sw-anticache">
   (function () {
     if (!('serviceWorker' in navigator)) return;
-    var SW_URL = './sw.js?v=18-20261225';
+    var SW_URL = './sw.js?v=19-logos-20270101';
     var SW_GUARD_KEY = 'myfeed_sw_reloaded_v18';
     var swRegPromise = null;
     var hasTriggeredReload = false;
@@ -42462,6 +42496,7 @@ ${JSON.stringify(compactPayload)}`;
       populateLmSymbols(searchEl ? searchEl.value : '');
     }
 
+    window.__v166RefreshLiqMap = (f) => fetchLiqMap(Boolean(f));
     async function fetchLiqMap(force) {
       const sym = lmState.symbol;
       const reqSeq = (lmState._reqSeq = (lmState._reqSeq || 0) + 1);
@@ -48089,6 +48124,8 @@ ${JSON.stringify(compactPayload)}`;
     }
   }
 
+  window.__v166RefreshPulseData = (f) => loadPulseData(Boolean(f));
+  window.__v166RefreshPerpData = (f) => loadPerpData(Boolean(f));
   async function loadPerpData(force) {
     if (_pdxOrigLoading && !force) return;
     _pdxOrigLoading = true;
