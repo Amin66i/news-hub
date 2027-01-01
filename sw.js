@@ -1,17 +1,56 @@
-/* myFeed Service Worker v45 — True SWR Instant Shell (Strict Same-Version Cache) + Logo Cache + Web Push */
-const CACHE_NAME = 'myfeed-v45-swipe-20270101';
-const LOGO_CACHE_NAME = 'myfeed-v45-logos-20270101';
+/* myFeed Service Worker v47 — Strict SWR HTML Shell + Persistent Logo & News Image Caches (400-entry FIFO) + Web Push */
+const CACHE_NAME = 'myfeed-v47-wl-livesheet-20270101';
+const LOGO_CACHE_NAME = 'myfeed-logos-persistent-v1';
+const NEWS_IMG_CACHE_NAME = 'myfeed-news-img-persistent-v1';
+const NEWS_IMG_MAX_ENTRIES = 400;
 const APP_URL = 'https://myfeed.agency/';
 const DEFAULT_ICON = 'https://myfeed.agency/icon.jpg';
 const API_HOST = 'myfeed-api.aminmhr87.workers.dev';
+
+const LOGO_HOST_RE = /(?:^|\.)(?:google\.com|gstatic\.com|t\.me|tradingview\.com|coincap\.io|coingecko\.com|dexscreener\.com|geckoterminal\.com)$/i;
+const IMAGE_EXT_RE = /\.(?:png|jpe?g|webp|svg|ico|gif|avif)(?:$|\?)/i;
+
+function isLogoRequest(url) {
+  const host = url.hostname.toLowerCase();
+  const path = url.pathname.toLowerCase();
+  if (host === 'google.com' || host === 'www.google.com') {
+    return path.startsWith('/s2/favicons');
+  }
+  if (host === 's3-symbol-logo.tradingview.com') return true;
+  if (host === 'assets.coincap.io') return true;
+  if (host === 'coin-images.coingecko.com' || host === 'assets.coingecko.com') return true;
+  if (host === 'dd.dexscreener.com' || host.endsWith('.dexscreener.com')) return true;
+  if (host.endsWith('.geckoterminal.com')) return true;
+  if (host === 't.me' || host.endsWith('.t.me')) return true;
+  if (LOGO_HOST_RE.test(host) && /logo|icon|favicon|avatar|coin|symbol/i.test(path)) return true;
+  return false;
+}
+
+function isTgProxiedImage(url) {
+  return url.pathname.includes('/api/tg-img');
+}
+
+async function trimCache(cacheName, maxEntries) {
+  try {
+    const cache = await caches.open(cacheName);
+    const keys = await cache.keys();
+    if (keys.length <= maxEntries) return;
+    const excess = keys.length - maxEntries;
+    for (let i = 0; i < excess; i++) {
+      await cache.delete(keys[i]);
+    }
+  } catch (_e) {}
+}
 
 async function pruneOldHtmlCaches() {
   try {
     const keys = await caches.keys();
     await Promise.all(
       keys.map((key) => {
-        if (key === CACHE_NAME || key === LOGO_CACHE_NAME) return null;
-        return caches.delete(key);
+        // Strictly preserve current shell cache and persistent logo/news image caches
+        if (key === CACHE_NAME || key === LOGO_CACHE_NAME || key === NEWS_IMG_CACHE_NAME) return null;
+        if (key.startsWith('myfeed-v')) return caches.delete(key);
+        return null;
       })
     );
   } catch (_e) {}
@@ -22,8 +61,6 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  // v37: Delete stale prior HTML caches immediately before claiming clients
-  // so old broken shells can never be served after a release deploy.
   event.waitUntil((async () => {
     await pruneOldHtmlCaches();
     await self.clients.claim();
@@ -41,19 +78,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Never intercept or cache Worker API, any /api/ path, sw.js itself, or manifest.json
-  if (url.hostname === API_HOST || url.pathname.includes('/api/')) return;
+  // Allow /api/tg-img to flow into persistent NEWS_IMG_CACHE_NAME; skip all other API paths
+  const tgProxyImg = isTgProxiedImage(url);
+  if (!tgProxyImg && (url.hostname === API_HOST || url.pathname.includes('/api/'))) return;
   if (url.pathname.endsWith('/sw.js') || url.pathname.endsWith('/manifest.json')) return;
 
-  // Cache-First for token/exchange logo images (immutable visual assets)
-  const isImageAsset = request.destination === 'image' || /\.(?:png|jpe?g|webp|svg|ico)$/i.test(url.pathname);
-  if (isImageAsset && url.origin === self.location.origin) {
+  const isImageAsset = request.destination === 'image' || IMAGE_EXT_RE.test(url.pathname) || tgProxyImg;
+
+  // 1) Persistent Cache-First for ALL logos (DEX, favicons, source logos, token icons)
+  if (isImageAsset && isLogoRequest(url)) {
     event.respondWith(
       caches.open(LOGO_CACHE_NAME).then(async (cache) => {
         const cached = await cache.match(request);
         if (cached) return cached;
         const fresh = await fetch(request);
-        if (fresh && fresh.ok && (fresh.type === 'basic' || fresh.type === 'cors')) {
+        if (fresh && (fresh.ok || fresh.type === 'opaque')) {
           cache.put(request, fresh.clone()).catch(() => {});
         }
         return fresh;
@@ -62,7 +101,23 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin HTML navigation requests: True Stale-While-Revalidate (instant cached shell + silent background refresh)
+  // 2) Persistent Cache-First for news photos & /api/tg-img with 400-entry FIFO trim
+  if (isImageAsset) {
+    event.respondWith(
+      caches.open(NEWS_IMG_CACHE_NAME).then(async (cache) => {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        const fresh = await fetch(request);
+        if (fresh && (fresh.ok || fresh.type === 'opaque')) {
+          cache.put(request, fresh.clone()).then(() => trimCache(NEWS_IMG_CACHE_NAME, NEWS_IMG_MAX_ENTRIES)).catch(() => {});
+        }
+        return fresh;
+      }).catch(() => fetch(request))
+    );
+    return;
+  }
+
+  // 3) Same-origin HTML navigation requests: Strict same-version True SWR
   if (url.origin !== self.location.origin) return;
   const accept = request.headers.get('accept') || '';
   const isHtmlNav = request.mode === 'navigate' || accept.includes('text/html') || url.pathname.endsWith('/') || url.pathname.endsWith('.html');
@@ -70,7 +125,6 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
-      // v37: Match strictly current CACHE_NAME (no cross-version fallback to stale HTML caches)
       const cached = (await cache.match(request)) || (await cache.match('./'));
 
       const networkPromise = fetch(request, { cache: 'no-store' })

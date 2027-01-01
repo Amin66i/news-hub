@@ -1007,6 +1007,8 @@
       border: 1px solid var(--lpv-glass-border);
       box-shadow: var(--lpv-glass-shadow);
       color: var(--lpv-text-primary);
+      content-visibility: auto;
+      contain-intrinsic-size: 0 320px;
       transition: transform 0.28s var(--lpv-ease-spring), box-shadow 0.28s var(--lpv-ease-spring);
     }
     .v175-wallet-head {
@@ -2245,9 +2247,7 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
       gap: 6px;
       padding: 8px 10px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.86);
       border: 1px solid rgba(15, 23, 42, 0.10);
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
@@ -2281,14 +2281,14 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
     html[data-theme="dark"] .v191-stat-val.pos { color: #34d399; }
     html[data-theme="dark"] .v191-stat-val.neg { color: #fb7185; }
 
-    /* === v201: Unified Horizontal Sub-tab Swipe Transition === */
+    /* === v202: Unified Horizontal Sub-tab Swipe Transition (GPU-only) === */
     @keyframes mfSwipeEnterLeft {
-      0%   { opacity: 0.72; transform: translate3d(-18px, 0, 0); }
-      100% { opacity: 1;    transform: translate3d(0, 0, 0); }
+      0%   { opacity: 0; transform: translate3d(-40px, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
     @keyframes mfSwipeEnterRight {
-      0%   { opacity: 0.72; transform: translate3d(18px, 0, 0); }
-      100% { opacity: 1;    transform: translate3d(0, 0, 0); }
+      0%   { opacity: 0; transform: translate3d(40px, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
     .mf-swipe-enter-left  { animation: mfSwipeEnterLeft 260ms cubic-bezier(0.22, 1, 0.36, 1); will-change: transform, opacity; }
     .mf-swipe-enter-right { animation: mfSwipeEnterRight 260ms cubic-bezier(0.22, 1, 0.36, 1); will-change: transform, opacity; }
@@ -19594,7 +19594,7 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
       </div>
     </div>
     <div class="px-5 pb-1.5 shrink-0 h-[104px]" dir="ltr">
-      <div id="scrChartDelta" class="h-5 leading-5 text-[13px] font-bold tabular-nums mf-v90-pos">&nbsp;</div>
+      <div id="scrChartDelta" class="h-5 leading-5 text-[13px] font-bold tabular-nums">&nbsp;</div>
       <div class="flex items-baseline gap-1.5 mt-0.5 h-9">
         <span id="scrChartPrice" class="inline-block h-9 leading-9 text-[30px] font-extrabold tracking-tight tabular-nums">--</span>
         <span class="text-xs font-bold opacity-60">USD</span>
@@ -42667,7 +42667,7 @@ ${JSON.stringify(compactPayload)}`;
 <script id="myfeed-sw-anticache">
   (function () {
     if (!('serviceWorker' in navigator)) return;
-    var SW_URL = './sw.js?v=45-swipe-20270101';
+    var SW_URL = './sw.js?v=47-wl-livesheet-20270101';
     var swRegPromise = null;
 
     function ensureSW() {
@@ -48877,18 +48877,24 @@ ${JSON.stringify(compactPayload)}`;
           const lastClose = cs[cs.length - 1].close;
           const hi = cs.reduce((m, x) => Math.max(m, x.high), cs[0].high);
           const lo = cs.reduce((m, x) => Math.min(m, x.low), cs[0].low);
-          const pct = firstOpen > 0 ? ((lastClose - firstOpen) / firstOpen) * 100 : 0;
+          const hasLivePx = tok.priceUsd != null && Number.isFinite(Number(tok.priceUsd)) && Number(tok.priceUsd) > 0;
+          const displayPx = hasLivePx ? Number(tok.priceUsd) : lastClose;
+          const hasLivePct = tok.priceChange24h != null && Number.isFinite(Number(tok.priceChange24h));
+          const pct = hasLivePct ? Number(tok.priceChange24h) : (firstOpen > 0 ? ((displayPx - firstOpen) / firstOpen) * 100 : 0);
           const isUp = pct >= 0;
-          if (priceEl) priceEl.textContent = fmtPrice(lastClose);
+          if (priceEl) priceEl.textContent = fmtPrice(displayPx);
           if (deltaEl) {
             deltaEl.textContent = `${isUp ? '+' : ''}${pct.toFixed(2)}%`;
-            deltaEl.style.color = isUp ? c.up : c.down;
+            deltaEl.classList.toggle('mf-v90-pos', isUp);
+            deltaEl.classList.toggle('mf-v90-neg', !isUp);
+            deltaEl.style.color = isUp ? c.up : '#f43f5e';
           }
           if (hlEl) hlEl.textContent = `H ${fmtPrice(hi)}  ·  L ${fmtPrice(lo)}`;
         } else {
           if (priceEl) priceEl.textContent = fmtPrice(tok.priceUsd);
           if (deltaEl) {
             deltaEl.innerHTML = '&nbsp;';
+            deltaEl.classList.remove('mf-v90-pos', 'mf-v90-neg');
             deltaEl.style.color = '';
           }
           if (hlEl) hlEl.innerHTML = '&nbsp;';
@@ -49170,7 +49176,13 @@ ${JSON.stringify(compactPayload)}`;
             }
           }
           if (seq !== _scrChartLiveSeq || !pairs.length || !state.chartToken || state.chartToken.address !== tok.address) return;
-          const best = pairs[0];
+          const DEX_CHAIN_MAP = { sol: 'solana', solana: 'solana', bsc: 'bsc', bnb: 'bsc', eth: 'ethereum', ethereum: 'ethereum', base: 'base', arb: 'arbitrum', arbitrum: 'arbitrum', pol: 'polygon', matic: 'polygon', polygon: 'polygon', avax: 'avalanche', avalanche: 'avalanche', op: 'optimism', optimism: 'optimism', near: 'near' };
+          const wantChain = DEX_CHAIN_MAP[String(tok.chain || '').toLowerCase()] || '';
+          const wantPair = String(tok.pairAddress || '').trim().toLowerCase();
+          const chainPairs = wantChain ? pairs.filter((p) => String((p && p.chainId) || '').toLowerCase() === wantChain) : [];
+          const poolCandidates = chainPairs.length ? chainPairs : pairs;
+          const exactPair = wantPair ? poolCandidates.find((p) => String((p && p.pairAddress) || '').toLowerCase() === wantPair) : null;
+          const best = exactPair || poolCandidates.slice().sort((a, b) => Number((b && b.liquidity && b.liquidity.usd) || 0) - Number((a && a.liquidity && a.liquidity.usd) || 0))[0];
           const nextPx = best && Number(best.priceUsd);
           if (!Number.isFinite(nextPx) || nextPx <= 0) return;
           const nextChg = (best.priceChange && Number.isFinite(Number(best.priceChange.h24))) ? Number(best.priceChange.h24) : null;
@@ -49229,6 +49241,48 @@ ${JSON.stringify(compactPayload)}`;
         openSheet('scrChartSheet', 'scrChartBackdrop');
         loadChartData(state.chartTf);
         startChartLivePolling();
+      }
+      window.__mfOpenScrChart = openChart;
+
+      function buildLiveRowForWatchlist(tok) {
+        const wlList = readWatchlist();
+        const key = tokenKey(tok.chain, tok.address);
+        const saved = wlList.find(x => tokenKey(x.chain, x.address) === key) || {};
+        const merged = Object.assign({}, saved, tok);
+        const numOrNull = (v) => {
+          if (v === null || v === undefined || v === '') return null;
+          const n = Number(v);
+          return Number.isFinite(n) ? n : null;
+        };
+        const px = numOrNull(merged.priceUsd);
+        const chg24 = numOrNull(merged.priceChange24h !== undefined && merged.priceChange24h !== '' ? merged.priceChange24h : merged.changeH24);
+        const chg1 = numOrNull(merged.changeH1);
+        const liq = numOrNull(merged.liquidityUsd !== undefined && merged.liquidityUsd !== '' ? merged.liquidityUsd : merged.liquidity);
+        const mc = numOrNull(merged.marketCapUsd !== undefined && merged.marketCapUsd !== '' ? merged.marketCapUsd : (merged.mcapUsd !== undefined && merged.mcapUsd !== '' ? merged.mcapUsd : merged.fdvUsd));
+        const vol = numOrNull(merged.volumeH24 !== undefined && merged.volumeH24 !== '' ? merged.volumeH24 : merged.volume24hUsd);
+        const img = String(merged.logo || merged.image || '').trim();
+        return Object.assign({}, merged, {
+          address: String(merged.address || '').trim(),
+          chain: normalizeChain(merged.chain),
+          symbol: String(merged.symbol || '').toUpperCase(),
+          name: String(merged.name || merged.symbol || ''),
+          logo: img,
+          image: img,
+          pairAddress: String(merged.pairAddress || '').trim(),
+          priceUsd: px,
+          priceChange24h: chg24,
+          changeH24: chg24,
+          changeH1: chg1,
+          liquidityUsd: liq,
+          liquidity: liq,
+          marketCapUsd: mc,
+          mcapUsd: mc,
+          fdvUsd: numOrNull(merged.fdvUsd) ?? mc,
+          volumeH24: vol,
+          volume24hUsd: vol,
+          buysH24: numOrNull(merged.buysH24) ?? numOrNull(merged.buys) ?? 0,
+          sellsH24: numOrNull(merged.sellsH24) ?? numOrNull(merged.sells) ?? 0
+        });
       }
 
       function tokenFromEl(el, prefix) {
@@ -49291,18 +49345,28 @@ ${JSON.stringify(compactPayload)}`;
           if (state.chartToken) toggleStar(state.chartToken);
           return;
         }
-        // Token name/ticker trigger -> open Token Price Chart
+        // Token name/ticker trigger -> open Live Viewer in Screener Watchlist, otherwise Chart
         const chartTrig = target.closest('[data-scr-open-chart="1"]');
         if (chartTrig) {
           ev.preventDefault();
           ev.stopPropagation();
-          openChart(tokenFromEl(chartTrig, 'ch'));
+          const tok = tokenFromEl(chartTrig, 'ch');
+          if (chartTrig.closest('#scrWatchlistBody') && typeof window.openScreenerLiveViewer === 'function') {
+            window.openScreenerLiveViewer(buildLiveRowForWatchlist(tok));
+          } else {
+            openChart(tok);
+          }
           return;
         }
-        // Card body inside Search / Screener Watchlist -> open Chart
+        // Card body inside Screener Watchlist -> open Live Viewer; Search -> open Chart
         const v90Card = target.closest('[data-v90-card="1"]');
         if (v90Card) {
-          openChart(tokenFromEl(v90Card, 'ch'));
+          const tok = tokenFromEl(v90Card, 'ch');
+          if (v90Card.closest('#scrWatchlistBody') && typeof window.openScreenerLiveViewer === 'function') {
+            window.openScreenerLiveViewer(buildLiveRowForWatchlist(tok));
+          } else {
+            openChart(tok);
+          }
           return;
         }
         // Close buttons & backdrops
@@ -50175,6 +50239,14 @@ ${JSON.stringify(compactPayload)}`;
       const _rAll = window.__mfRenderAll || (typeof renderAll === 'function' ? renderAll : null);
       if (typeof _rAll === 'function') _rAll();
       if (typeof window.__v156SyncNewsSegUI === 'function') window.__v156SyncNewsSegUI();
+      // v202: Throttled TG image backfill on Analysis tab (max once per 5 min, non-blocking)
+      if (view === 'analysis' && typeof window.fetchTelegramSocialPosts === 'function') {
+        const _nowTg = Date.now();
+        if (_nowTg - (Number(window.__v202LastTgBackfillAt) || 0) >= 300000) {
+          window.__v202LastTgBackfillAt = _nowTg;
+          setTimeout(() => { try { window.fetchTelegramSocialPosts().catch(() => {}); } catch (_e) {} }, 120);
+        }
+      }
       // v199: Do not eagerly fetch/render Market Pulse when switching to Analysis tab
       // Restore independent scroll position for target segment
       const restoreY = Number(window.__v156NewsScroll[view] || 0);
@@ -51648,10 +51720,20 @@ ${JSON.stringify(compactPayload)}`;
       clearPendingFlashes();
     }
 
+    let wsStartTimer = null;
     function syncPollingState() {
       if (isPerpTabActive()) {
-        if (!hlWs) connectHlWs();
+        if (!hlWs && !wsStartTimer) {
+          wsStartTimer = setTimeout(() => {
+            wsStartTimer = null;
+            if (isPerpTabActive() && !hlWs) connectHlWs();
+          }, 300);
+        }
       } else {
+        if (wsStartTimer) {
+          clearTimeout(wsStartTimer);
+          wsStartTimer = null;
+        }
         stopPolling();
       }
     }
@@ -52982,7 +53064,7 @@ ${JSON.stringify(compactPayload)}`;
               '<div id="mfScrLivePrice" class="v185-slv-num v182-num-flash text-[28px] font-black leading-tight tracking-tight">' + esc(fmtPriceEn(px)) + '</div>' +
             '</div>' +
             '<div class="flex flex-row items-center justify-end gap-1.5 flex-nowrap shrink-0 pt-1">' +
-              '<span id="mfScrLiveChg24" class="mf-scr-pct-pill v185-slv-num ' + (h24 === null ? 'is-flat hidden' : (h24 >= 0 ? 'is-pos' : 'is-neg')) + '" style="font-size:10px;padding:2px 8px;white-space:nowrap;">24h ' + esc(fmtPctEn(h24)) + '</span>' +
+              '<span id="mfScrLiveChg24" class="mf-scr-pct-pill v185-slv-num ' + (h24 === null ? 'is-flat hidden' : (h24 >= 0 ? 'is-pos' : 'is-neg')) + '" style="font-size:10px;padding:2px 8px;white-space:nowrap;' + (h24 === null ? 'display:none;' : '') + '">24h ' + esc(fmtPctEn(h24)) + '</span>' +
               '<span id="mfScrLiveChg1" class="mf-scr-pct-pill v185-slv-num ' + (h1 === null ? 'is-flat' : (h1 >= 0 ? 'is-pos' : 'is-neg')) + '" style="font-size:10px;padding:2px 8px;white-space:nowrap;">1h ' + esc(fmtPctEn(h1)) + '</span>' +
             '</div>' +
           '</div>' +
@@ -53040,7 +53122,22 @@ ${JSON.stringify(compactPayload)}`;
         chartBtn.addEventListener('click', function () {
           var targetRow = slvActiveRow;
           window.closeScreenerLiveViewer();
-          if (targetRow && typeof openScreenerDetailSheet === 'function') {
+          if (!targetRow) return;
+          if (typeof window.__mfOpenScrChart === 'function') {
+            window.__mfOpenScrChart({
+              chain: targetRow.chain || '',
+              address: targetRow.address || targetRow.tokenAddress || '',
+              symbol: targetRow.symbol || '',
+              name: targetRow.name || targetRow.symbol || '',
+              logo: targetRow.logo || targetRow.image || '',
+              pairAddress: targetRow.pairAddress || '',
+              priceUsd: targetRow.priceUsd,
+              priceChange24h: (targetRow.changeH24 !== null && targetRow.changeH24 !== undefined) ? targetRow.changeH24 : targetRow.priceChange24h,
+              liquidityUsd: targetRow.liquidityUsd || targetRow.liquidity,
+              mcapUsd: targetRow.marketCapUsd || targetRow.mcapUsd || targetRow.fdvUsd,
+              volume24hUsd: targetRow.volumeH24 || targetRow.volume24hUsd
+            });
+          } else if (typeof openScreenerDetailSheet === 'function') {
             openScreenerDetailSheet(targetRow);
           }
         });
@@ -53142,6 +53239,7 @@ ${JSON.stringify(compactPayload)}`;
           if (c24El) {
             var nextH24 = finiteOrNull(slvActiveRow.changeH24);
             c24El.classList.toggle('hidden', nextH24 === null);
+            c24El.style.display = nextH24 === null ? 'none' : 'inline-flex';
             if (nextH24 !== null) {
               c24El.className = 'mf-scr-pct-pill v185-slv-num ' + (nextH24 >= 0 ? 'is-pos' : 'is-neg');
               c24El.textContent = '24h ' + fmtPctEn(nextH24);
@@ -53596,8 +53694,40 @@ ${JSON.stringify(compactPayload)}`;
   let active = false;
   let locked = '';
   let activeCfg = null;
+  let dragPanel = null;
+  let snapTimer = null;
+
+  const prefersReducedMotion = () => {
+    try { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_e) { return false; }
+  };
+
+  function clearPanelDragStyles(panel) {
+    if (!panel) return;
+    panel.style.transform = '';
+    panel.style.transition = '';
+    panel.style.willChange = '';
+  }
+
+  function snapBackPanel(panel) {
+    if (!panel) return;
+    if (snapTimer) { clearTimeout(snapTimer); snapTimer = null; }
+    if (prefersReducedMotion()) {
+      clearPanelDragStyles(panel);
+      return;
+    }
+    panel.style.transition = 'transform 200ms cubic-bezier(0.22, 1, 0.36, 1)';
+    panel.style.transform = 'translate3d(0px, 0, 0)';
+    snapTimer = setTimeout(() => {
+      clearPanelDragStyles(panel);
+      snapTimer = null;
+    }, 220);
+  }
+
+  const clampDragOffset = (dx) => Math.max(-90, Math.min(90, dx * 0.25));
 
   document.addEventListener('touchstart', (e) => {
+    if (snapTimer) { clearTimeout(snapTimer); snapTimer = null; }
+    if (dragPanel) { clearPanelDragStyles(dragPanel); dragPanel = null; }
     active = false;
     locked = '';
     activeCfg = null;
@@ -53620,6 +53750,7 @@ ${JSON.stringify(compactPayload)}`;
     if (!inAllowedZone) return;
     active = true;
     activeCfg = cfg;
+    dragPanel = cfg.panelGetter();
     startX = t.clientX;
     startY = t.clientY;
     startT = Date.now();
@@ -53634,33 +53765,63 @@ ${JSON.stringify(compactPayload)}`;
       if (Math.abs(dy) >= 10 && Math.abs(dy) >= Math.abs(dx)) {
         locked = 'y';
         active = false;
+        if (dragPanel) { clearPanelDragStyles(dragPanel); dragPanel = null; }
+        return;
       } else if (Math.abs(dx) >= 10 && Math.abs(dx) > Math.abs(dy)) {
         locked = 'x';
+        if (dragPanel && !prefersReducedMotion()) {
+          dragPanel.style.transition = 'none';
+          dragPanel.style.willChange = 'transform';
+        }
       }
+    }
+    if (locked === 'x' && dragPanel && !prefersReducedMotion()) {
+      const tx = clampDragOffset(dx);
+      dragPanel.style.transform = `translate3d(${tx.toFixed(1)}px, 0, 0)`;
     }
   }, { passive: true });
 
+  document.addEventListener('touchcancel', () => {
+    const p = dragPanel;
+    active = false;
+    locked = '';
+    activeCfg = null;
+    dragPanel = null;
+    if (p) snapBackPanel(p);
+  }, { passive: true });
+
   document.addEventListener('touchend', (e) => {
+    const prevPanel = dragPanel;
+    dragPanel = null;
     if (!active || locked === 'y' || !activeCfg) {
       active = false;
+      if (prevPanel) snapBackPanel(prevPanel);
       return;
     }
     const ch = e.changedTouches && e.changedTouches[0];
     if (!ch) {
       active = false;
+      if (prevPanel) snapBackPanel(prevPanel);
       return;
     }
     const dx = ch.clientX - startX;
     const dy = ch.clientY - startY;
     const dt = Date.now() - startT;
     active = false;
-    if (Math.abs(dy) >= Math.abs(dx)) return;
+    if (Math.abs(dy) >= Math.abs(dx)) {
+      if (prevPanel) snapBackPanel(prevPanel);
+      return;
+    }
 
     const ordered = getVisualTabOrder(activeCfg.seg);
     const curIdx = ordered.findIndex((b) => b.classList.contains('is-active') || b.getAttribute('aria-selected') === 'true');
     const nextIdx = computeNextTabIndex(curIdx, ordered.length, dx, dt);
-    if (nextIdx === -1) return;
+    if (nextIdx === -1) {
+      if (prevPanel) snapBackPanel(prevPanel);
+      return;
+    }
 
+    if (prevPanel) clearPanelDragStyles(prevPanel);
     const targetBtn = ordered[nextIdx];
     const dirClass = dx < 0 ? 'mf-swipe-enter-right' : 'mf-swipe-enter-left';
     if (targetBtn && typeof targetBtn.click === 'function') {
@@ -53675,7 +53836,8 @@ ${JSON.stringify(compactPayload)}`;
     FLICK_MIN_PX,
     FLICK_VELOCITY,
     EXCLUDED_SELECTOR,
-    computeNextTabIndex
+    computeNextTabIndex,
+    clampDragOffset
   };
 })();
 </script>
