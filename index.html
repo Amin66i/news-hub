@@ -981,7 +981,7 @@
     .v175-wallet-head {
       padding: 13px 14px 11px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
       border-bottom: 1px solid var(--lpv-glass-hairline);
@@ -1343,6 +1343,202 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
 .v175-lpv-ext.v179-ext-secondary:hover {
   background: var(--lpv-pill-hover);
 }
+
+
+    /* === v182 Polish: Global iOS-safe body scroll lock, Perp DEX Liquid Glass pills, Logo tints, Tick Flash === */
+    body.mf-scroll-locked {
+      position: fixed !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
+    }
+    html.mf-scroll-locked {
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
+    }
+    .v175-lpv-body {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    /* Custom Exchange Mark Tints */
+    .v179-ex-ico-var { color: #6366f1; }
+    .v179-ex-ico-edgex { color: #0ea5e9; }
+    html[data-theme="dark"] .v179-ex-ico-var,
+    html.dark .v179-ex-ico-var,
+    body.dark .v179-ex-ico-var { color: #a5b4fc; }
+    html[data-theme="dark"] .v179-ex-ico-edgex,
+    html.dark .v179-ex-ico-edgex,
+    body.dark .v179-ex-ico-edgex { color: #38bdf8; }
+
+    /* Redesigned PERP DEX COMPARISON — Cool Liquid Glass Pill Cards */
+    .v182-pdx-cmp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 6px;
+    }
+    .v182-pdx-cmp-pill {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 13px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      border: 1px solid rgba(15, 23, 42, 0.065);
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      transition: transform 0.22s var(--lpv-ease-spring), box-shadow 0.22s var(--lpv-ease-spring);
+    }
+    .v182-pdx-cmp-pill:active {
+      transform: scale(0.992);
+    }
+    html[data-theme="dark"] .v182-pdx-cmp-pill,
+    html.dark .v182-pdx-cmp-pill,
+    body.dark .v182-pdx-cmp-pill {
+      background: rgba(255, 255, 255, 0.048);
+      border: 1px solid rgba(255, 255, 255, 0.095);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .v182-pdx-cmp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .v182-pdx-cmp-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .v182-pdx-cmp-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: rgba(241, 245, 249, 0.92);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .v182-pdx-cmp-logo .v178-ex-ico,
+    .v182-pdx-cmp-logo .v178-ex-ico svg {
+      width: 18px;
+      height: 18px;
+    }
+    html[data-theme="dark"] .v182-pdx-cmp-logo,
+    html.dark .v182-pdx-cmp-logo,
+    body.dark .v182-pdx-cmp-logo {
+      background: rgba(255, 255, 255, 0.065);
+      border-color: rgba(255, 255, 255, 0.11);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .v182-pdx-cmp-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .v182-pdx-cmp-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--lpv-text-primary);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      direction: ltr;
+      text-align: left;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-feature-settings: "ss01" 0, "locl" 0 !important;
+    }
+    .v182-pdx-cmp-sub {
+      font-size: 10.5px;
+      color: var(--lpv-text-tertiary);
+      direction: ltr;
+      text-align: left;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums !important;
+      font-feature-settings: "ss01" 0, "locl" 0 !important;
+    }
+    .v182-pdx-cmp-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      flex-shrink: 0;
+      direction: ltr;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums !important;
+      font-feature-settings: "ss01" 0, "locl" 0 !important;
+    }
+    .v182-pdx-cmp-vol {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--lpv-text-primary);
+      letter-spacing: -0.015em;
+    }
+    .v182-pdx-cmp-bar-track {
+      height: 5px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.055);
+      overflow: hidden;
+    }
+    html[data-theme="dark"] .v182-pdx-cmp-bar-track,
+    html.dark .v182-pdx-cmp-bar-track,
+    body.dark .v182-pdx-cmp-bar-track {
+      background: rgba(255, 255, 255, 0.075);
+    }
+    .v182-pdx-cmp-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .v182-pdx-cmp-bar-fill.hl { background: linear-gradient(90deg, #10b981, #34d399); }
+    .v182-pdx-cmp-bar-fill.aster { background: linear-gradient(90deg, #d97706, #fbbf24); }
+    .v182-pdx-cmp-bar-fill.lt { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+    .v182-pdx-cmp-bar-fill.var { background: linear-gradient(90deg, #6366f1, #818cf8); }
+    .v182-pdx-cmp-bar-fill.edgex { background: linear-gradient(90deg, #0ea5e9, #38bdf8); }
+    .v182-pdx-cmp-bar-fill.other { background: linear-gradient(90deg, #64748b, #94a3b8); }
+
+    /* Neutral/hidden liquidation thumb when liquidationPx is null */
+    .v175-lpv-liq-marker.is-neutral {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    /* Soft Emerald / Rose Tick Pulse Glow (~1000ms) for Live Position Viewer */
+    @keyframes v182TickUpHero {
+      0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.0); }
+      22%  { box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22), 0 8px 24px rgba(16, 185, 129, 0.16); background-color: rgba(16, 185, 129, 0.10); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.0); }
+    }
+    @keyframes v182TickDownHero {
+      0%   { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.0); }
+      22%  { box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.22), 0 8px 24px rgba(244, 63, 94, 0.16); background-color: rgba(244, 63, 94, 0.10); }
+      100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.0); }
+    }
+    @keyframes v182TickUpText {
+      0%   { text-shadow: none; }
+      24%  { text-shadow: 0 0 14px rgba(16, 185, 129, 0.55); filter: brightness(1.08); }
+      100% { text-shadow: none; filter: none; }
+    }
+    @keyframes v182TickDownText {
+      0%   { text-shadow: none; }
+      24%  { text-shadow: 0 0 14px rgba(244, 63, 94, 0.55); filter: brightness(1.08); }
+      100% { text-shadow: none; filter: none; }
+    }
+    .v175-lpv-hero.v182-tick-up { animation: v182TickUpHero 1000ms ease-out; }
+    .v175-lpv-hero.v182-tick-down { animation: v182TickDownHero 1000ms ease-out; }
+    .v182-num-flash.v182-tick-up { animation: v182TickUpText 1000ms ease-out; }
+    .v182-num-flash.v182-tick-down { animation: v182TickDownText 1000ms ease-out; }
 
     /* v180: Crisp, balanced iPhone typography for Top Markets (24h) & 8h Funding Spread */
     .v180-pdx-px {
@@ -2131,6 +2327,12 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
         var savedBodyPaddingRight = '';
         var savedBodyOverscroll = '';
         var savedHtmlOverscroll = '';
+        var savedScrollY = 0;
+        var savedBodyPosition = '';
+        var savedBodyTop = '';
+        var savedBodyLeft = '';
+        var savedBodyRight = '';
+        var savedBodyWidth = '';
         var lockedBackdrop = null;
         var SCROLLABLE_OVERLAY_SELECTOR = [
           '.mp-sheet-body',
@@ -2142,7 +2344,15 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
           '#manageScrollBody',
           '.wl-chart-scroll',
           '.glossary-scroll',
-          '#notifCenterSheet .notif-scroll'
+          '#notifCenterSheet .notif-scroll',
+          '#v175LpvBody',
+          '.v175-lpv-body',
+          '.v175-lpv-sheet',
+          '#scrDetailSheet .scr-sheet-body',
+          '#scrSearchSheet .scr-sheet-body',
+          '#scrWatchlistSheet .scr-sheet-body',
+          '#scrChartSheet .scr-sheet-body',
+          '#whDetailSheet .wh-sheet-body'
         ].join(',');
         function findScrollableParent(el) {
           while (el && el !== document.body && el !== document.documentElement) {
@@ -2177,11 +2387,17 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
         function applyLock() {
           var root = document.documentElement;
           var body = document.body;
+          savedScrollY = window.scrollY || window.pageYOffset || (root && root.scrollTop) || 0;
           savedHtmlOverflow = root ? root.style.overflow : '';
           savedHtmlOverscroll = root ? root.style.overscrollBehavior : '';
           savedBodyOverflow = body ? body.style.overflow : '';
           savedBodyOverscroll = body ? body.style.overscrollBehavior : '';
           savedBodyPaddingRight = body ? body.style.paddingRight : '';
+          savedBodyPosition = body ? body.style.position : '';
+          savedBodyTop = body ? body.style.top : '';
+          savedBodyLeft = body ? body.style.left : '';
+          savedBodyRight = body ? body.style.right : '';
+          savedBodyWidth = body ? body.style.width : '';
           var sbw = root ? (window.innerWidth - root.clientWidth) : 0;
           if (root) {
             root.classList.add('mf-scroll-locked');
@@ -2189,6 +2405,12 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
             root.style.overscrollBehavior = 'none';
           }
           if (body) {
+            body.classList.add('mf-scroll-locked');
+            body.style.position = 'fixed';
+            body.style.top = (-savedScrollY) + 'px';
+            body.style.left = '0';
+            body.style.right = '0';
+            body.style.width = '100%';
             body.style.overflow = 'hidden';
             body.style.overscrollBehavior = 'none';
             if (sbw > 0 && window.innerWidth >= 1024) {
@@ -2213,10 +2435,23 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
             root.style.overscrollBehavior = savedHtmlOverscroll || '';
           }
           if (body) {
+            body.classList.remove('mf-scroll-locked');
+            body.style.position = savedBodyPosition || '';
+            body.style.top = savedBodyTop || '';
+            body.style.left = savedBodyLeft || '';
+            body.style.right = savedBodyRight || '';
+            body.style.width = savedBodyWidth || '';
             body.style.overflow = savedBodyOverflow || '';
             body.style.overscrollBehavior = savedBodyOverscroll || '';
             body.style.paddingRight = savedBodyPaddingRight || '';
           }
+          var restoreY = savedScrollY || 0;
+          savedScrollY = 0;
+          savedBodyPosition = '';
+          savedBodyTop = '';
+          savedBodyLeft = '';
+          savedBodyRight = '';
+          savedBodyWidth = '';
           savedHtmlOverflow = '';
           savedHtmlOverscroll = '';
           savedBodyOverflow = '';
@@ -2229,6 +2464,9 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
           }
           window.removeEventListener('wheel', preventBgWheel, { capture: true });
           window.removeEventListener('touchmove', preventBgTouchMove, { capture: true });
+          if (typeof window.scrollTo === 'function') {
+            try { window.scrollTo(0, restoreY); } catch (_e) {}
+          }
         }
         window.__mfScrollLock = {
           lock: function (key) {
@@ -2249,7 +2487,14 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
             if (lockCount === 0) releaseLock();
           },
           isLocked: function () { return lockCount > 0; },
-          count: function () { return lockCount; }
+          count: function () { return lockCount; },
+          keys: function () { return Object.keys(activeKeys); }
+        };
+        window.__mfScrollLockAcquire = function (key) {
+          window.__mfScrollLock.lock(key || 'overlay');
+        };
+        window.__mfScrollLockRelease = function (key) {
+          window.__mfScrollLock.unlock(key || 'overlay');
         };
       })();
       (function () {
@@ -28957,6 +29202,7 @@ function normalizePersianGlossaryTerms(rawText) {
           hasOpen('v86LmSettingsDrawer', 'open') ||
           hasOpen('v86TradeToolModal', 'open') ||
           hasOpen('whDetailSheet', 'open') ||
+          hasOpen('v175LpvSheet', 'open') ||
           hasOpen('v86AboutModal', 'open')
         );
         if (anyOpen && !_isBodyScrollLocked) {
@@ -41504,7 +41750,7 @@ ${JSON.stringify(compactPayload)}`;
 <script id="myfeed-sw-anticache">
   (function () {
     if (!('serviceWorker' in navigator)) return;
-    var SW_URL = './sw.js?v=25-swr-instant-20270101';
+    var SW_URL = './sw.js?v=26-swr-instant-20270101';
     var SW_GUARD_KEY = 'myfeed_sw_reloaded_v18';
     var swRegPromise = null;
     var hasTriggeredReload = false;
@@ -49361,8 +49607,8 @@ ${JSON.stringify(compactPayload)}`;
   var svg = '';
   if (k.indexOf('hyperliquid') !== -1 || k === 'hl') {
     if (tinted) cls += ' v179-ex-ico-hl';
-    /* Hyperliquid asymmetric twin-lobe fluid wave H-mark */
-    svg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.9 4.5c-2.8 0-4.4 2.1-5.4 4.2-.8 1.6-1.4 2.5-2.6 2.5-1.1 0-1.6-.9-2.2-2.2-.8-1.8-1.8-3.4-3.7-3.4C1.2 5.6 0 7.6 0 11.4c0 3.9 1.6 7.1 4.6 7.1 2.4 0 3.7-1.8 4.7-3.8.8-1.6 1.5-2.6 2.7-2.6 1.2 0 1.8 1.1 2.5 2.7.9 2.1 2.2 4.7 4.9 4.7 3 0 4.6-3.1 4.6-7.6 0-4.6-2.4-7.4-7.1-7.4z"/></svg>';
+    /* Official smooth asymmetric Hyperliquid silhouette: smaller rounded left lobe, sleek smooth waist, larger taller rounded right lobe */
+    svg = '<svg viewBox="0 0 36 24" fill="currentColor" aria-hidden="true"><path d="M25.8 2.2C21.2 2.2 18.6 5.8 16.5 8.5C15.1 10.3 13.9 10.6 12.6 10.6C11.1 10.6 10.1 9.5 8.8 7.8C7.6 6.2 6.3 5.2 4.6 5.2C1.9 5.2 0.8 7.9 0.8 12.1C0.8 16.3 2.3 18.9 5.1 18.9C7.3 18.9 8.7 17.3 10.0 15.6C11.2 14.0 12.4 13.6 13.8 13.6C15.3 13.6 16.4 14.3 17.9 16.3C19.8 18.9 22.0 21.8 26.2 21.8C31.6 21.8 35.2 17.9 35.2 12.0C35.2 6.0 31.4 2.2 25.8 2.2Z"/></svg>';
   } else if (k.indexOf('lighter') !== -1 || k === 'lt') {
     if (tinted) cls += ' v179-ex-ico-lt';
     /* Lighter crisp geometric diamond-lightning mark */
@@ -49371,6 +49617,14 @@ ${JSON.stringify(compactPayload)}`;
     if (tinted) cls += ' v179-ex-ico-aster';
     /* Aster crisp 6-point prism star mark */
     svg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8l2.1 6.7 6.9-1.5-4.7 5 4.7 5-6.9-1.5L12 22.2l-2.1-6.7-6.9 1.5 4.7-5-4.7-5 6.9 1.5L12 1.8z"/></svg>';
+  } else if (k.indexOf('variational') !== -1 || k.indexOf('omni') !== -1) {
+    if (tinted) cls += ' v179-ex-ico-var';
+    /* Variational Omni sleek geometric orbital V-ring mark */
+    svg = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.5" ry="5.5" transform="rotate(-24 12 12)" stroke="currentColor" stroke-width="1.9" stroke-opacity="0.85"/><path d="M6.8 6.8L12 18.6L17.2 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="18.6" r="1.5" fill="currentColor"/></svg>';
+  } else if (k.indexOf('edgex') !== -1 || k.indexOf('edge') !== -1) {
+    if (tinted) cls += ' v179-ex-ico-edgex';
+    /* edgeX crisp angular X/prism mark */
+    svg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.2 4.2h4.4l4.4 5.9 4.4-5.9h4.4l-6.6 7.8 6.6 7.8h-4.4L12 13.9l-4.4 5.9H3.2L9.8 12 3.2 4.2z"/></svg>';
   } else {
     if (tinted) cls += ' v179-ex-ico-other';
     /* Minimal globe fallback */
@@ -49403,26 +49657,43 @@ ${JSON.stringify(compactPayload)}`;
     const venues = workerVenues.length ? workerVenues : (Array.isArray(_pdxLlamaFallback) ? _pdxLlamaFallback : []);
     const wallets = Array.isArray(d.trackedWallets) ? d.trackedWallets : [];
 
+    const _maxVenueVol = Math.max(1, ...venues.map(v => Number(v.vol24hUsd ?? v.total24h ?? 0) || 0));
     const venueRows = venues.map(v => {
       const v24 = v.vol24hUsd ?? v.total24h;
       const vOi = v.oiUsd ?? v.totalOiUsd;
       const v7 = v.vol7dUsd ?? v.total7d;
       const v30 = v.vol30dUsd ?? v.total30d;
+      const _vk = String(v.key || v.name || '').toLowerCase();
+      const _barCls = _vk.includes('hyperliquid') ? 'hl'
+        : (_vk.includes('aster') ? 'aster'
+        : (_vk.includes('lighter') ? 'lt'
+        : (_vk.includes('variational') || _vk.includes('omni') ? 'var'
+        : (_vk.includes('edgex') || _vk.includes('edge') ? 'edgex' : 'other'))));
+      const _volNum = Math.max(0, Number(v24) || 0);
+      const _barPct = _volNum > 0 ? Math.max(5, Math.min(100, (_volNum / _maxVenueVol) * 100)) : 0;
       const subText = (v7 != null || v30 != null)
         ? `7d ${fmtUsdCompact(v7)} • 30d ${fmtUsdCompact(v30)}`
         : `OI ${vOi != null ? fmtUsdCompact(vOi) : '—'}${v.perpPairs ? ' • ' + v.perpPairs + ' pairs' : ''}`;
       const rightSub = (v.change1dPct != null)
         ? `<span class="v156-chg-badge ${chgClass(v.change1dPct)}">${fmtPct(v.change1dPct, true)}</span>`
-        : `<span style="font-size:9.5px;color:#94a3b8;">24h Vol</span>`;
+        : `<span style="font-size:9.5px;color:var(--lpv-text-tertiary);font-weight:600;">24h Vol</span>`;
       return `
-      <div class="v156-row" data-mk-filter="${esc(v.name)} ${esc(v.key)} perp dex volume">
-        <div>
-          <div class="v179-ex-name-row" style="font-size:12px;font-weight:800;">${window.__v179ExMarkSvg(v.key || v.name, true)}<span>${esc(v.name)}</span></div>
-          <div style="font-size:10px;color:#94a3b8;">${subText}</div>
+      <div class="v182-pdx-cmp-pill" data-mk-filter="${esc(v.name)} ${esc(v.key)} perp dex volume">
+        <div class="v182-pdx-cmp-top">
+          <div class="v182-pdx-cmp-left">
+            <div class="v182-pdx-cmp-logo">${window.__v179ExMarkSvg(v.key || v.name, true)}</div>
+            <div class="v182-pdx-cmp-info">
+              <div class="v182-pdx-cmp-name">${esc(v.name)}</div>
+              <div class="v182-pdx-cmp-sub">${subText}</div>
+            </div>
+          </div>
+          <div class="v182-pdx-cmp-right">
+            <div class="v182-pdx-cmp-vol">${fmtUsdCompact(v24)}</div>
+            ${rightSub}
+          </div>
         </div>
-        <div style="text-align:right;">
-          <div style="font-size:12px;font-weight:800;">${fmtUsdCompact(v24)}</div>
-          ${rightSub}
+        <div class="v182-pdx-cmp-bar-track" aria-hidden="true">
+          <div class="v182-pdx-cmp-bar-fill ${_barCls}" style="width:${_barPct.toFixed(1)}%;"></div>
         </div>
       </div>
     `;
@@ -49519,7 +49790,6 @@ ${JSON.stringify(compactPayload)}`;
       <article class="v175-wallet-card" data-mk-filter="${esc(w.label)} ${esc(w.address || '')} ${esc(_exLabel)} whale perp">
         <div class="v175-wallet-head">
           <div class="v175-wallet-id">
-            <div class="v175-wallet-avatar ${_exCls}">${esc(_shortTag)}</div>
             <div class="v175-wallet-meta">
               <div class="v175-wallet-name-row">
                 <span class="v175-wallet-name">${esc(w.label)}</span>
@@ -49542,6 +49812,7 @@ ${JSON.stringify(compactPayload)}`;
             </div>
           </div>
           <div class="v175-wallet-right">
+            <div class="v175-wallet-avatar ${_exCls}">${esc(_shortTag)}</div>
             ${_totPnl != null ? `<span class="v175-wallet-pnl ${_totPnl >= 0 ? 'pos' : 'neg'}" dir="ltr">${_fmtSignedUsdCompact(_totPnl)}</span>` : ''}
             <a href="${esc(_expUrl)}" target="_blank" rel="noopener noreferrer" class="v175-wallet-link">اکسپلورر ↗</a>
           </div>
@@ -49581,18 +49852,8 @@ ${JSON.stringify(compactPayload)}`;
       <div class="v156-mk-card">
         <div class="v156-mk-sec-label">
           <span>PERP DEX COMPARISON (24H VOL / OI)</span>
-          <span>${(() => {
-            const _vs = String(d.venuesSource || (venues[0] && venues[0].source) || '').toLowerCase();
-            if (_vs === 'native') return 'NATIVE API';
-            if (_vs === 'native+coingecko') return 'LIVE API';
-            if (_vs === 'coingecko') return 'COINGECKO';
-            if (_vs === 'defillama-pro') return 'DEFILLAMA PRO';
-            if (_vs === 'd1-stale') return 'CACHED';
-            if (_vs === 'unavailable' || !_vs) return venues.length ? 'LIVE API' : 'UNAVAILABLE';
-            return _vs.toUpperCase().replace(/[^A-Z0-9+-]/g, ' ');
-          })()}</span>
         </div>
-        ${venueRows || `<div style="font-size:11.5px;color:#94a3b8;">Loading venue volumes...</div>`}
+        <div class="v182-pdx-cmp-list">${venueRows || `<div style="font-size:11.5px;color:#94a3b8;">Loading venue volumes...</div>`}</div>
       </div>
 
       <div class="v156-mk-card">
@@ -50539,13 +50800,13 @@ ${JSON.stringify(compactPayload)}`;
         '<div id="v175LpvHero" class="v175-lpv-hero ' + (isPos ? 'is-pos' : 'is-neg') + '">',
         '  <div class="v175-lpv-hero-label">',
         '    <span>سود/زیان لحظه‌ای (uPnL)</span>',
-        '    <span id="v175LpvTickAge" class="v175-lpv-tick-age" dir="ltr">· Live 6s</span>',
+        '    <span id="v175LpvTickAge" class="v175-lpv-tick-age" dir="ltr">· Live 10s</span>',
         '  </div>',
-        '  <div id="v175LpvUpnl" class="v175-lpv-hero-upnl ' + (isPos ? 'is-up' : 'is-down') + '" dir="ltr">—</div>',
+        '  <div id="v175LpvUpnl" class="v175-lpv-hero-upnl v182-num-flash ' + (isPos ? 'is-up' : 'is-down') + '" dir="ltr">—</div>',
         '  <div id="v175LpvRoe" class="v175-lpv-hero-roe ' + (isPos ? 'is-up' : 'is-down') + '" dir="ltr">—</div>',
         '  <div class="v175-lpv-spark-box">',
         '    <div class="v175-lpv-spark-meta">',
-        '      <span>روند قیمت Mark (تیک زنده 6 ثانیه‌ای)</span>',
+        '      <span>روند قیمت Mark (تیک زنده 10 ثانیه‌ای)</span>',
         '      <span id="v175LpvSparkRange" class="v175-lpv-spark-range" dir="ltr">—</span>',
         '    </div>',
         '    <svg id="v175LpvSparkSvg" class="v175-lpv-spark-svg" viewBox="0 0 360 54" preserveAspectRatio="none" aria-label="نمودار روند لحظه‌ای قیمت"></svg>',
@@ -50553,23 +50814,23 @@ ${JSON.stringify(compactPayload)}`;
         '</div>',
         '<div class="v175-lpv-price-strip">',
         '  <div class="v175-lpv-price-cell"><div class="lbl">Entry Price</div><div id="v175LpvEntry" class="val" dir="ltr">—</div></div>',
-        '  <div class="v175-lpv-price-cell"><div class="lbl">Mark Price</div><div id="v175LpvMark" class="val" dir="ltr">—</div></div>',
+        '  <div class="v175-lpv-price-cell"><div class="lbl">Mark Price</div><div id="v175LpvMark" class="val v182-num-flash" dir="ltr">—</div></div>',
         '  <div class="v175-lpv-price-cell liq"><div class="lbl">Liq Price</div><div id="v175LpvLiq" class="val" dir="ltr">—</div></div>',
         '</div>',
         '<div class="v175-lpv-liq-card">',
         '  <div class="v175-lpv-liq-top">',
         '    <strong>فاصله تا لیکویید شدن</strong>',
-        '    <span id="v175LpvDist" class="v175-lpv-liq-pill safe" dir="ltr">—</span>',
+        '    <span id="v175LpvDist" class="v175-lpv-liq-pill safe" dir="rtl">—</span>',
         '  </div>',
-        '  <div class="v175-lpv-liq-track"><div id="v175LpvMarker" class="v175-lpv-liq-marker" style="left:72%;"></div></div>',
-        '  <div class="v175-lpv-liq-axis">',
-        '    <span>پرخطر (نزدیک Liq)</span>',
-        '    <span>محدوده امن</span>',
+        '  <div class="v175-lpv-liq-track"><div id="v175LpvMarker" class="v175-lpv-liq-marker is-neutral" style="left:50%;"></div></div>',
+        '  <div class="v175-lpv-liq-axis" dir="ltr">',
+        '    <span dir="rtl">پرخطر (نزدیک Liq)</span>',
+        '    <span dir="rtl">محدوده امن</span>',
         '  </div>',
         '</div>',
         '<div class="v175-lpv-stats-grid">',
         '  <div class="v175-lpv-stat-item"><span class="k">حجم پوزیشن (Size / Notional)</span><span id="v175LpvSize" class="v" dir="ltr">—</span></div>',
-        '  <div class="v175-lpv-stat-item"><span class="k">مارجین / فاندینگ</span><span id="v175LpvMargin" class="v" dir="ltr">—</span></div>',
+        '  <div class="v175-lpv-stat-item"><span class="k">مارجین (Margin)</span><span id="v175LpvMargin" class="v" dir="ltr">—</span></div>',
         '  <div class="v175-lpv-stat-item"><span class="k">فاندینگ (Funding)</span><span id="v175LpvFunding" class="v" dir="ltr">—</span></div>',
         '  <div class="v175-lpv-stat-item"><span class="k">کیف‌پول / حساب</span><span id="v175LpvWallet" class="v" dir="ltr">—</span></div>',
         '</div>',
@@ -50582,12 +50843,56 @@ ${JSON.stringify(compactPayload)}`;
     var heroEl = document.getElementById('v175LpvHero');
     if (heroEl) heroEl.className = 'v175-lpv-hero ' + (isPos ? 'is-pos' : 'is-neg');
     var tickEl = document.getElementById('v175LpvTickAge');
-    if (tickEl) tickEl.textContent = state.tickCount > 0 ? ('· Tick #' + state.tickCount) : '· Live 6s';
+    if (tickEl) {
+      if (state.tickCount > 0) {
+        var srcTag = state.lastSource ? (' · ' + state.lastSource) : '';
+        tickEl.textContent = '· Tick #' + state.tickCount + srcTag;
+      } else if (state.pollError) {
+        tickEl.textContent = '· Retrying 10s';
+      } else {
+        tickEl.textContent = '· Live 10s';
+      }
+    }
+
+    function _triggerTickFlash(node, dirCls) {
+      if (!node || !dirCls) return;
+      node.classList.remove('v182-tick-up', 'v182-tick-down');
+      if (typeof node.offsetWidth === 'number') { void node.offsetWidth; }
+      node.classList.add(dirCls);
+      var tKey = node.id || '_flash';
+      state.flashTimers = state.flashTimers || {};
+      if (state.flashTimers[tKey]) clearTimeout(state.flashTimers[tKey]);
+      state.flashTimers[tKey] = setTimeout(function () {
+        node.classList.remove('v182-tick-up', 'v182-tick-down');
+      }, 1050);
+    }
+
+    var upnlEl = document.getElementById('v175LpvUpnl');
+    var markEl = document.getElementById('v175LpvMark');
+    if (isTickUpdate) {
+      var pnlDir = '';
+      if (upnl !== null && state.prevUpnl !== undefined && state.prevUpnl !== null && Math.abs(upnl - state.prevUpnl) > 1e-6) {
+        pnlDir = upnl > state.prevUpnl ? 'v182-tick-up' : 'v182-tick-down';
+      }
+      if (pnlDir) {
+        _triggerTickFlash(heroEl, pnlDir);
+        _triggerTickFlash(upnlEl, pnlDir);
+      }
+      var markDir = '';
+      if (markPx !== null && state.prevMarkPx !== undefined && state.prevMarkPx !== null && Math.abs(markPx - state.prevMarkPx) > 1e-9) {
+        markDir = markPx > state.prevMarkPx ? 'v182-tick-up' : 'v182-tick-down';
+      }
+      if (markDir) {
+        _triggerTickFlash(markEl, markDir);
+      }
+    }
+    state.prevUpnl = upnl;
+    state.prevMarkPx = markPx;
 
     // Silky smooth rAF cubic-eased numeric interpolation (strictly LTR Latin digits)
-    tweenNumber('upnl', document.getElementById('v175LpvUpnl'), upnl, 760, function (v) { return fmtUsd(v, true); }, true);
+    tweenNumber('upnl', upnlEl, upnl, 720, function (v) { return fmtUsd(v, true); }, true);
     tweenNumber('roe', document.getElementById('v175LpvRoe'), roe, 720, function (v) { return fmtPct(v, true) + ' ROE'; }, true);
-    tweenNumber('mark', document.getElementById('v175LpvMark'), markPx, 700, fmtPx, false);
+    tweenNumber('mark', markEl, markPx, 720, fmtPx, false);
 
     var entryEl = document.getElementById('v175LpvEntry');
     if (entryEl) entryEl.textContent = fmtPx(entryPx);
@@ -50598,17 +50903,25 @@ ${JSON.stringify(compactPayload)}`;
     var markerEl = document.getElementById('v175LpvMarker');
     if (distPct !== null) {
       if (distEl) {
+        distEl.setAttribute('dir', 'ltr');
         distEl.className = 'v175-lpv-liq-pill ' + (distPct >= 10 ? 'safe' : (distPct >= 5 ? 'mid' : 'danger'));
       }
-      tweenNumber('dist', distEl, distPct, 750, function (v) { return v.toFixed(1) + '%'; }, false);
+      tweenNumber('dist', distEl, distPct, 720, function (v) { return v.toFixed(1) + '%'; }, false);
       var pctPos = Math.min(96, Math.max(4, (distPct / 22) * 100));
-      if (markerEl) markerEl.style.left = pctPos.toFixed(1) + '%';
+      if (markerEl) {
+        markerEl.classList.remove('is-neutral');
+        markerEl.style.left = pctPos.toFixed(1) + '%';
+      }
     } else {
       if (distEl) {
+        distEl.setAttribute('dir', 'rtl');
         distEl.className = 'v175-lpv-liq-pill safe';
-        distEl.textContent = 'Cross / N/A';
+        distEl.textContent = 'Cross · بدون Liq نزدیک';
       }
-      if (markerEl) markerEl.style.left = '80%';
+      if (markerEl) {
+        markerEl.classList.add('is-neutral');
+        markerEl.style.left = '50%';
+      }
     }
 
     var sz = safeNum(p.size);
@@ -50622,7 +50935,7 @@ ${JSON.stringify(compactPayload)}`;
     var mg = safeNum(p.marginUsed != null ? p.marginUsed : p.marginUsedUsd);
     var fn = safeNum(p.funding);
     var mgEl = document.getElementById('v175LpvMargin');
-    if (mgEl) mgEl.textContent = fmtUsd(mg, false) + ' / ' + fmtUsd(fn, true);
+    if (mgEl) mgEl.textContent = mg !== null ? fmtUsd(mg, false) : '—';
 
     var fnEl = document.getElementById('v175LpvFunding');
     if (fnEl) {
@@ -50636,29 +50949,111 @@ ${JSON.stringify(compactPayload)}`;
     renderSparkline(state.spark, isPos, p.coin);
   }
 
+  function _getWorkerApiBase() {
+    try {
+      if (typeof window.getApiBase === 'function') return String(window.getApiBase() || '').replace(/\/+$/, '');
+      if (typeof WORKER_BASE_URL === 'string' && WORKER_BASE_URL) return WORKER_BASE_URL.replace(/\/+$/, '');
+      if (typeof window.MYFEED_API_BASE === 'string' && window.MYFEED_API_BASE) return window.MYFEED_API_BASE.replace(/\/+$/, '');
+    } catch (_e) {}
+    return 'https://api.myfeed.agency';
+  }
+
+  function _fetchJsonWithTimeout(url, opts, timeoutMs) {
+    var ac = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ac ? setTimeout(function () { try { ac.abort(); } catch (_e) {} }, timeoutMs || 6500) : null;
+    var merged = Object.assign({}, opts || {});
+    if (ac) merged.signal = ac.signal;
+    return fetch(url, merged)
+      .then(function (r) { return r && r.ok ? r.json() : null; })
+      .finally(function () { if (timer) clearTimeout(timer); });
+  }
+
+  function _applyLiveTick(nextPos, sourceLabel) {
+    if (!state.open || !nextPos) return;
+    state.pos = nextPos;
+    state.tickCount++;
+    state.lastSource = sourceLabel || '';
+    state.pollError = '';
+    var mark = safeNum(nextPos.markPx);
+    if (mark !== null && mark > 0) {
+      state.spark.push(mark);
+      if (state.spark.length > 24) state.spark.shift();
+    }
+    renderBody(true);
+  }
+
+  function _pollWorkerFallback(w, coin, ex) {
+    var base = _getWorkerApiBase();
+    return _fetchJsonWithTimeout(base + '/api/perp-dex?refresh=1', { cache: 'no-store' }, 8000)
+      .then(function (json) {
+        if (!state.open || !json || !Array.isArray(json.trackedWallets)) return false;
+        var targetAddr = String(w.address || '').toLowerCase();
+        var targetIdx = w.accountIndex != null ? String(w.accountIndex) : '';
+        var matchW = null;
+        for (var i = 0; i < json.trackedWallets.length; i++) {
+          var tw = json.trackedWallets[i];
+          if (!tw) continue;
+          if (ex === 'lighter' && targetIdx && String(tw.accountIndex || '') === targetIdx) { matchW = tw; break; }
+          if (ex !== 'lighter' && targetAddr && String(tw.address || '').toLowerCase() === targetAddr) { matchW = tw; break; }
+        }
+        if (!matchW || !Array.isArray(matchW.positions)) return false;
+        var matchP = null;
+        var coinUpper = String(coin || '').toUpperCase();
+        for (var j = 0; j < matchW.positions.length; j++) {
+          var tp = matchW.positions[j];
+          if (tp && String(tp.coin || tp.symbol || '').toUpperCase() === coinUpper) { matchP = tp; break; }
+        }
+        if (!matchP) return false;
+        _applyLiveTick({
+          coin: matchP.coin || coin,
+          side: String(matchP.side || state.pos.side || 'LONG').toUpperCase(),
+          size: safeNum(matchP.size),
+          notionalUsd: safeNum(matchP.notionalUsd != null ? matchP.notionalUsd : matchP.positionValueUsd),
+          entryPx: safeNum(matchP.entryPx),
+          markPx: safeNum(matchP.markPx),
+          liquidationPx: safeNum(matchP.liquidationPx != null ? matchP.liquidationPx : matchP.liqPx),
+          leverage: safeNum(matchP.leverage),
+          marginUsed: safeNum(matchP.marginUsed != null ? matchP.marginUsed : matchP.marginUsedUsd),
+          unrealizedPnl: safeNum(matchP.unrealizedPnl != null ? matchP.unrealizedPnl : matchP.unrealizedPnlUsd),
+          roe: safeNum(matchP.roe != null ? matchP.roe : matchP.roePct),
+          funding: safeNum(matchP.funding),
+          tradeUrl: matchP.tradeUrl || state.pos.tradeUrl
+        }, 'Edge');
+        return true;
+      })
+      .catch(function (err) {
+        state.pollError = (err && err.message) ? err.message : 'fallback_error';
+        return false;
+      });
+  }
+
   function pollOnce() {
-    if (!state.open || document.hidden || !state.wallet || !state.pos) return;
+    if (!state.open || document.hidden || !state.wallet || !state.pos || state.pollInFlight) return;
+    state.pollInFlight = true;
     var w = state.wallet;
     var coin = String(state.pos.coin || '');
+    var coinUpper = coin.toUpperCase();
     var ex = String(w.exchange || 'hyperliquid').toLowerCase();
 
+    var done = function () { state.pollInFlight = false; };
+
     if (ex === 'hyperliquid' && w.address) {
-      fetch('https://api.hyperliquid.xyz/info', {
+      _fetchJsonWithTimeout('https://api.hyperliquid.xyz/info', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: 'clearinghouseState', user: w.address })
-      })
-        .then(function (r) { return r.ok ? r.json() : null; })
+      }, 6000)
         .then(function (json) {
-          if (!state.open || !json || !Array.isArray(json.assetPositions)) return;
+          if (!state.open) return false;
+          if (!json || !Array.isArray(json.assetPositions)) return false;
           for (var i = 0; i < json.assetPositions.length; i++) {
             var p = json.assetPositions[i] && json.assetPositions[i].position;
-            if (p && String(p.coin) === coin) {
+            if (p && String(p.coin || '').toUpperCase() === coinUpper) {
               var szi = safeNum(p.szi) || 0;
               var pv = Math.abs(safeNum(p.positionValue) || 0);
               var mark = Math.abs(szi) > 0 ? (pv / Math.abs(szi)) : safeNum(p.entryPx);
-              state.pos = {
-                coin: coin,
+              _applyLiveTick({
+                coin: String(p.coin || coin),
                 side: szi >= 0 ? 'LONG' : 'SHORT',
                 size: Math.abs(szi),
                 notionalUsd: pv,
@@ -50671,37 +51066,45 @@ ${JSON.stringify(compactPayload)}`;
                 roe: safeNum(p.returnOnEquity) !== null ? safeNum(p.returnOnEquity) * 100 : null,
                 funding: p.cumFunding && safeNum(p.cumFunding.sinceOpen),
                 tradeUrl: state.pos.tradeUrl
-              };
-              state.tickCount++;
-              if (mark !== null) {
-                state.spark.push(mark);
-                if (state.spark.length > 24) state.spark.shift();
-              }
-              renderBody(true);
-              break;
+              }, 'HL');
+              return true;
             }
           }
+          return false;
+        })
+        .then(function (ok) {
+          if (!ok && state.open) return _pollWorkerFallback(w, coin, ex);
+          return ok;
         })
         .catch(function (err) {
-          console.warn('[v177-lpv-poll] HL error:', err && err.message ? err.message : String(err));
+          console.warn('[v182-lpv-poll] HL direct failed, trying Edge fallback:', err && err.message ? err.message : String(err));
+          if (state.open) return _pollWorkerFallback(w, coin, ex);
+        })
+        .finally(function () {
+          if (!state.open) return done();
+          if (state.pollError) {
+            var tEl = document.getElementById('v175LpvTickAge');
+            if (tEl && state.tickCount === 0) tEl.textContent = '· Retrying 10s';
+          }
+          done();
         });
     } else if (ex === 'lighter' && w.accountIndex != null) {
-      fetch('https://mainnet.zklighter.elliot.ai/api/v1/account?by=index&value=' + encodeURIComponent(String(w.accountIndex)))
-        .then(function (r) { return r.ok ? r.json() : null; })
+      _fetchJsonWithTimeout('https://mainnet.zklighter.elliot.ai/api/v1/account?by=index&value=' + encodeURIComponent(String(w.accountIndex)), {}, 6000)
         .then(function (json) {
-          if (!state.open || !json || !Array.isArray(json.accounts) || !json.accounts[0]) return;
+          if (!state.open) return false;
+          if (!json || !Array.isArray(json.accounts) || !json.accounts[0]) return false;
           var arr = json.accounts[0].positions || [];
           for (var i = 0; i < arr.length; i++) {
             var p = arr[i];
-            if (p && String(p.symbol) === coin) {
+            if (p && String(p.symbol || '').toUpperCase() === coinUpper) {
               var sz = Math.abs(safeNum(p.position) || 0);
               var pv = Math.abs(safeNum(p.position_value) || 0);
               var mark = sz > 0 ? (pv / sz) : safeNum(p.avg_entry_price);
               var imf = safeNum(p.initial_margin_fraction);
               var mg = (imf && imf > 0) ? (pv * imf) / 100 : null;
               var up = safeNum(p.unrealized_pnl);
-              state.pos = {
-                coin: coin,
+              _applyLiveTick({
+                coin: String(p.symbol || coin),
                 side: Number(p.sign || 1) >= 0 ? 'LONG' : 'SHORT',
                 size: sz,
                 notionalUsd: pv,
@@ -50714,27 +51117,30 @@ ${JSON.stringify(compactPayload)}`;
                 roe: (up !== null && mg && mg > 0) ? (up / mg) * 100 : null,
                 funding: safeNum(p.total_funding_paid_out),
                 tradeUrl: state.pos.tradeUrl
-              };
-              state.tickCount++;
-              if (mark !== null) {
-                state.spark.push(mark);
-                if (state.spark.length > 24) state.spark.shift();
-              }
-              renderBody(true);
-              break;
+              }, 'Lighter');
+              return true;
             }
           }
+          return false;
+        })
+        .then(function (ok) {
+          if (!ok && state.open) return _pollWorkerFallback(w, coin, ex);
+          return ok;
         })
         .catch(function (err) {
-          console.warn('[v177-lpv-poll] Lighter error:', err && err.message ? err.message : String(err));
-        });
+          console.warn('[v182-lpv-poll] Lighter direct failed, trying Edge fallback:', err && err.message ? err.message : String(err));
+          if (state.open) return _pollWorkerFallback(w, coin, ex);
+        })
+        .finally(done);
+    } else {
+      _pollWorkerFallback(w, coin, ex).finally(done);
     }
   }
 
   function startPolling() {
     stopPolling();
     pollOnce();
-    state.pollTimer = setInterval(pollOnce, 6000);
+    state.pollTimer = setInterval(pollOnce, 10000);
   }
 
   function stopPolling() {
@@ -50742,17 +51148,27 @@ ${JSON.stringify(compactPayload)}`;
       clearInterval(state.pollTimer);
       state.pollTimer = null;
     }
+    state.pollInFlight = false;
   }
 
   function closeViewer() {
     state.open = false;
     stopPolling();
     cancelAllTweens();
+    if (state.flashTimers) {
+      Object.keys(state.flashTimers).forEach(function (k) { clearTimeout(state.flashTimers[k]); });
+      state.flashTimers = {};
+    }
     var bd = document.getElementById('v175LpvBackdrop');
     var sh = document.getElementById('v175LpvSheet');
     if (sh) sh.classList.remove('open');
     if (bd) bd.classList.remove('open');
+    if (typeof window.__mfScrollLockRelease === 'function') window.__mfScrollLockRelease('v175-lpv');
+    else if (window.__mfScrollLock && typeof window.__mfScrollLock.unlock === 'function') window.__mfScrollLock.unlock('v175-lpv');
   }
+
+  window.__v182LpvPollOnce = pollOnce;
+  window.__v182LpvApplyTick = _applyLiveTick;
 
   window.v175OpenLivePositionViewer = function (wallet, pos) {
     var bd = ensureModalDom();
@@ -50762,12 +51178,19 @@ ${JSON.stringify(compactPayload)}`;
     state.mode = 'live';
     state.embedTarget = 'explorer';
     state.shownVals = {};
+    state.prevUpnl = safeNum(pos && (pos.unrealizedPnl != null ? pos.unrealizedPnl : pos.unrealizedPnlUsd));
+    state.prevMarkPx = safeNum(pos && (pos.markPx != null ? pos.markPx : pos.entryPx));
     state.tickCount = 0;
+    state.lastSource = '';
+    state.pollError = '';
+    state.pollInFlight = false;
     var seedPx = safeNum(pos && (pos.markPx != null ? pos.markPx : pos.entryPx));
     var entryPx = safeNum(pos && pos.entryPx);
     state.spark = seedSparkline(seedPx, entryPx, String((wallet && wallet.label) || '') + ':' + String((pos && pos.coin) || ''));
     state.open = true;
     renderBody(false);
+    if (typeof window.__mfScrollLockAcquire === 'function') window.__mfScrollLockAcquire('v175-lpv');
+    else if (window.__mfScrollLock && typeof window.__mfScrollLock.lock === 'function') window.__mfScrollLock.lock('v175-lpv');
     requestAnimationFrame(function () {
       bd.classList.add('open');
       sh.classList.add('open');
