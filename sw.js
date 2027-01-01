@@ -1,5 +1,5 @@
-/* myFeed Service Worker v19 — Anti-Cache (Network-First HTML) + Safe Opaque Logo Cache + Web Push (iOS 16.4+, Android, Desktop) */
-const CACHE_NAME = 'myfeed-v19-nocache-20270101';
+/* myFeed Service Worker v20 — Anti-Cache (Network-First HTML) + Safe Opaque Logo Cache + Web Push (iOS 16.4+, Android, Desktop) */
+const CACHE_NAME = 'myfeed-v20-nocache-20270101';
 const LOGO_CACHE = 'myfeed-logos-v1';
 const MAX_LOGO_ENTRIES = 150;
 const LOGO_CDN_HOSTS = new Set([
@@ -8,7 +8,7 @@ const LOGO_CDN_HOSTS = new Set([
   'bin.bnbstatic.com',
   'assets.coincap.io'
 ]);
-const APP_URL = 'https://amin66i.github.io/news-hub/';
+const APP_URL = 'https://myfeed.agency/';
 const DEFAULT_ICON = 'https://amin66i.github.io/news-hub/icon.jpg';
 const API_HOST = 'api.myfeed.agency';
 

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<!-- myFeed v168 -->
+<!-- myFeed v169 -->
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
   <script id="mf-v164-swr-cache">
-    /* === myFeed v168 Unified Safe SWR Local Cache (keeps v164 keys intact for zero data loss) === */
+    /* === myFeed v169 Unified Safe SWR Local Cache (keeps v164 keys intact for zero data loss) === */
     (function () {
       'use strict';
       if (window.__mfSwrCache) return;
@@ -40054,7 +40054,7 @@ ${JSON.stringify(compactPayload)}`;
 <script id="myfeed-sw-anticache">
   (function () {
     if (!('serviceWorker' in navigator)) return;
-    var SW_URL = './sw.js?v=19-logos-20270101';
+    var SW_URL = './sw.js?v=20-logos-push-20270101';
     var SW_GUARD_KEY = 'myfeed_sw_reloaded_v18';
     var swRegPromise = null;
     var hasTriggeredReload = false;
@@ -47818,9 +47818,9 @@ ${JSON.stringify(compactPayload)}`;
         </div>
 
         <div class="mp-slim-pill mp-slim-pill-compact" style="padding:8px 12px;">
-          <div class="flex items-center gap-2.5 text-[10.5px] font-bold min-w-0 truncate" style="font-variant-numeric:tabular-nums;">
-            <span><span class="inline-block w-1.5 h-1.5 rounded-full pdx-dot-hl mr-1"></span>HL ${hlOk ? Number(hl.marketCount || 0) : '—'}</span>
-            <span><span class="inline-block w-1.5 h-1.5 rounded-full pdx-dot-as mr-1"></span>Aster ${asOk ? Number(as.marketCount || 0) : '—'}</span>
+          <div class="flex items-center gap-3.5 text-[10.5px] font-bold min-w-0 truncate" style="font-variant-numeric:tabular-nums;">
+            <span class="inline-flex items-center" style="gap:6px;"><span class="inline-block w-1.5 h-1.5 rounded-full pdx-dot-hl shrink-0"></span><span>HL ${hlOk ? Number(hl.marketCount || 0) : '—'}</span></span>
+            <span class="inline-flex items-center" style="gap:6px;"><span class="inline-block w-1.5 h-1.5 rounded-full pdx-dot-as shrink-0"></span><span>Aster ${asOk ? Number(as.marketCount || 0) : '—'}</span></span>
           </div>
           <span class="text-[10px] pdx-muted font-bold shrink-0">Active Markets</span>
         </div>
@@ -48018,7 +48018,16 @@ ${JSON.stringify(compactPayload)}`;
       <div class="v156-mk-card">
         <div class="v156-mk-sec-label">
           <span>PERP DEX COMPARISON (24H VOL / OI)</span>
-          <span>${String(d.venuesSource || (venues[0] && venues[0].source) || 'coingecko').toUpperCase().replace(/[^A-Z0-9-]/g, '')}</span>
+          <span>${(() => {
+            const _vs = String(d.venuesSource || (venues[0] && venues[0].source) || '').toLowerCase();
+            if (_vs === 'native') return 'NATIVE API';
+            if (_vs === 'native+coingecko') return 'LIVE API';
+            if (_vs === 'coingecko') return 'COINGECKO';
+            if (_vs === 'defillama-pro') return 'DEFILLAMA PRO';
+            if (_vs === 'd1-stale') return 'CACHED';
+            if (_vs === 'unavailable' || !_vs) return venues.length ? 'LIVE API' : 'UNAVAILABLE';
+            return _vs.toUpperCase().replace(/[^A-Z0-9+-]/g, ' ');
+          })()}</span>
         </div>
         ${venueRows || `<div style="font-size:11.5px;color:#94a3b8;">Loading venue volumes...</div>`}
       </div>
