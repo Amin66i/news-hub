@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<!-- myFeed v164 -->
+<!-- myFeed v168 -->
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
   <script id="mf-v164-swr-cache">
-    /* === myFeed v166 Unified Safe SWR Local Cache (keeps v164 keys intact for zero data loss) === */
+    /* === myFeed v168 Unified Safe SWR Local Cache (keeps v164 keys intact for zero data loss) === */
     (function () {
       'use strict';
       if (window.__mfSwrCache) return;
@@ -16334,7 +16334,7 @@
         <input id="searchInput" type="search" placeholder="جستجو در تیتر، تحلیلگر، نماد (BTC، ETH) یا منبع..." class="glass-search w-full h-10 pr-10 pl-9 rounded-2xl text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-sky-400/60 transition-colors" />
         <div id="searchRefreshOverlay" aria-live="polite" class="hidden absolute inset-0 pr-10 pl-9 flex items-center justify-center gap-2 text-[11px] sm:text-xs font-bold truncate">
           <span class="search-refresh-spinner w-3.5 h-3.5 border-2 rounded-full animate-spin shrink-0"></span>
-          <span id="searchRefreshText" class="truncate">در حال دریافت خبرها...</span>
+          <span id="searchRefreshText" class="truncate">در حال بروزرسانی خبر و داده‌ها</span>
         </div>
         <button id="clearSearchBtn" type="button" aria-label="پاک کردن جستجو" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/10 text-slate-300 items-center justify-center text-xs hover:bg-white/20 z-10">✕</button>
       </div>
@@ -16710,7 +16710,6 @@
                   <option value="crypto">ذخیره در کریپتو</option>
                   <option value="analysts">ذخیره در تحلیل</option>
                   <option value="fundamental">ذخیره در فاندامنتال</option>
-                  <option value="ai">ذخیره در تکنولوژی</option>
                 </select>
                 <button id="unifiedSourceAddBtn" type="button" class="mf-btn-sunset ios-press h-10 px-4 rounded-xl text-[11.5px] font-extrabold shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-1.5">
                   <span id="unifiedSourceSpinner" class="hidden w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
@@ -16870,7 +16869,6 @@
                   <option value="analysts">تحلیلگران (Analysts)</option>
                   <option value="crypto">کریپتو (نبض بازار)</option>
                   <option value="fundamental">فاندامنتال (اقتصاد کلان)</option>
-                  <option value="ai">هوش مصنوعی (AI)</option>
                 </select>
               </div>
               <div>
@@ -26204,11 +26202,11 @@ function normalizePersianGlossaryTerms(rawText) {
                 <div class="flex items-center gap-1 flex-nowrap shrink-0">
                   ${/^https:\/\//i.test(String(item.link || '').trim()) ? `
                     <button type="button" data-action="open-reader" data-id="${escapeHtml(item.id)}" ${(window.__mfArticleLen && window.__mfArticleLen.isBlocked(item)) ? 'disabled aria-disabled="true"' : ''} class="ios-press mf-glass-pill h-[30px] sm:h-8 px-2 sm:px-2.5 rounded-2xl text-[10.5px] sm:text-[11px] font-semibold whitespace-nowrap shrink-0 inline-flex items-center transition-all ${(window.__mfArticleLen && window.__mfArticleLen.isBlocked(item)) ? 'opacity-55 cursor-default' : ''}">
-                      <span>${window.__mfArticleLen ? window.__mfArticleLen.labelFor(item, state.activeTab) : (String(item.category || state.activeTab || '').toLowerCase() === 'analysis' ? 'مطالعه تحلیل' : 'مطالعه خبر')}</span>
+                      <span>${window.__mfArticleLen ? window.__mfArticleLen.labelFor(item, state.activeTab) : ((['analysts', 'analysis'].includes(String(item.category || state.activeTab || '').toLowerCase())) ? 'مطالعه تحلیل' : 'مطالعه خبر')}</span>
                     </button>
                   ` : ''}
                   <button type="button" data-action="toggle-analysis" data-id="${escapeHtml(item.id)}" class="ios-press h-[30px] sm:h-8 px-2 sm:px-2.5 rounded-2xl text-[10.5px] sm:text-[11px] font-semibold whitespace-nowrap shrink-0 inline-flex items-center transition-all ${isExpanded ? 'mf-sem-info' : 'mf-translate-btn'}">
-                    <span>${isExpanded ? 'بستن تحلیل' : (String(item.category || state.activeTab || '').toLowerCase() === 'analysis' ? 'تحلیل جامع' : 'تحلیل خبر')}</span>
+                    <span>${isExpanded ? 'بستن تحلیل' : ((['analysts', 'analysis'].includes(String(item.category || state.activeTab || '').toLowerCase())) ? 'تحلیل جامع' : 'تحلیل خبر')}</span>
                   </button>
                 </div>
 
@@ -27541,9 +27539,12 @@ function normalizePersianGlossaryTerms(rawText) {
 
       function openManageModal(initialSheetTab = 'rss') {
         state.sheetTab = initialSheetTab;
-        const formCat = state.activeTab === 'watchlist' ? 'crypto' : state.activeTab;
-        document.getElementById('inputCategory').value = formCat;
-        rssTargetCategory.value = (formCat === 'analysts') ? 'crypto' : formCat;
+        const _allowedCats = new Set(['crypto', 'analysts', 'fundamental']);
+        const _rawCat = (state.activeTab === 'analysts' || (state.activeTab === 'crypto' && window.__v156NewsView === 'analysis')) ? 'analysts' : String(state.activeTab || '').toLowerCase();
+        const formCat = _allowedCats.has(_rawCat) ? _rawCat : 'crypto';
+        const _inputCatEl = document.getElementById('inputCategory');
+        if (_inputCatEl) _inputCatEl.value = formCat;
+        if (rssTargetCategory) rssTargetCategory.value = formCat;
         if (resetConfirmRow) resetConfirmRow.classList.add('hidden');
         if (typeof window.syncAdminSourcesCardVisibility === 'function') window.syncAdminSourcesCardVisibility();
         renderSheetUI();
@@ -33178,7 +33179,7 @@ ${JSON.stringify(compactPayload)}`;
       const searchRefreshOverlay = document.getElementById('searchRefreshOverlay');
       const searchRefreshText = document.getElementById('searchRefreshText');
       let _searchOverlayActive = false;
-      let _searchOverlayMessage = 'در حال دریافت جدیدترین اخبار...';
+      let _searchOverlayMessage = 'در حال بروزرسانی خبر و داده‌ها';
 
       function syncSearchRefreshOverlay() {
         if (!searchRefreshOverlay || !searchInput) return;
@@ -33746,7 +33747,7 @@ ${JSON.stringify(compactPayload)}`;
           }
           if (ptrTxt) ptrTxt.textContent = msg;
         } else if (m === 'loading' || m === 'refreshing') {
-          const msg = customText || 'در حال دریافت خبرها...';
+          const msg = customText || 'در حال بروزرسانی خبر و داده‌ها';
           setSearchRefreshStatus(true, msg);
           if (ptrEl) {
             ptrEl.classList.remove('dragging');
@@ -34079,8 +34080,9 @@ ${JSON.stringify(compactPayload)}`;
         isRefreshingFeeds = true;
 
         const _refreshShownAt = Date.now();
-        if (typeof setTopRefreshIndicator === 'function') setTopRefreshIndicator('loading', 'در حال دریافت خبرها...');
-        else setSearchRefreshStatus(true, 'در حال دریافت خبرها...');
+        const _v167Msg = 'در حال بروزرسانی خبر و داده‌ها';
+        if (typeof setTopRefreshIndicator === 'function') setTopRefreshIndicator('loading', _v167Msg);
+        else setSearchRefreshStatus(true, _v167Msg);
         if (manualRefreshBtn) manualRefreshBtn.disabled = true;
         if (manualRefreshIcon) manualRefreshIcon.classList.add('animate-spin');
 
@@ -34173,20 +34175,23 @@ ${JSON.stringify(compactPayload)}`;
           }
           return { succeededFeeds: 0, usedSnapshot: false, reason: 'error' };
         } finally {
+          const _seqOwned = Boolean(typeof _seqSyncRunning !== 'undefined' && _seqSyncRunning);
           const _elapsedMs = Date.now() - _refreshShownAt;
-          if (_elapsedMs < 500) {
-            await new Promise(resolve => setTimeout(resolve, 500 - _elapsedMs));
+          if (!_seqOwned && _elapsedMs < 1200) {
+            await new Promise(resolve => setTimeout(resolve, 1200 - _elapsedMs));
           }
           isRefreshingFeeds = false;
-          if (typeof setTopRefreshIndicator === 'function') setTopRefreshIndicator('hide');
-          else setSearchRefreshStatus(false);
+          if (!_seqOwned) {
+            if (typeof setTopRefreshIndicator === 'function') setTopRefreshIndicator('hide');
+            else setSearchRefreshStatus(false);
+            if (manualRefreshBtn) manualRefreshBtn.disabled = false;
+            if (manualRefreshIcon) manualRefreshIcon.classList.remove('animate-spin');
+          }
           if (updateBtn) {
             updateBtn.disabled = false;
             updateBtn.classList.remove('is-updating');
           }
           if (updateDot) updateDot.classList.add('hidden');
-          if (manualRefreshBtn) manualRefreshBtn.disabled = false;
-          if (manualRefreshIcon) manualRefreshIcon.classList.remove('animate-spin');
         }
       }
 
@@ -34491,54 +34496,133 @@ ${JSON.stringify(compactPayload)}`;
           _autoFeedRefreshInFlight = false;
         }
       }
-      // v166: Unified visibility-aware resume refresh helper (anti-double-fire guard >= 10s, respects existing locks)
-      let _v166LastResumeRefreshAt = 0;
-      function refreshActiveSectionOnResume(isBfcache = false) {
+      // v167: Sequential Startup & Resume Sync Orchestrator (Tab 1 News -> Tab 2 Markets -> Tab 3 Fundamental -> Tab 4 LiqMap -> Tab 5 Radar)
+      const V167_SYNC_LABEL = 'در حال بروزرسانی خبر و داده‌ها';
+      const V167_MIN_BANNER_MS = 1200;
+      const V167_RESUME_COOLDOWN_MS = 15000;
+      const V167_STEP_YIELD_MS = 120;
+      const V167_STEP_TIMEOUT_MS = 12000;
+      let _seqSyncRunning = false;
+      let _seqSyncLastFinishedAt = 0;
+
+      function _v167Sleep(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
+
+      async function _v167RunStep(fn, timeoutMs = V167_STEP_TIMEOUT_MS) {
+        if (typeof fn !== 'function') return;
+        try {
+          let timerId = null;
+          const work = Promise.resolve().then(() => fn());
+          const guard = new Promise((resolve) => {
+            timerId = setTimeout(resolve, timeoutMs);
+          });
+          await Promise.race([work.catch(() => {}), guard]);
+          if (timerId) clearTimeout(timerId);
+        } catch (_e) {}
+      }
+
+      async function runSequentialSiteSync(reason = 'startup', force = false) {
         const now = Date.now();
-        if (!isBfcache && _v166LastResumeRefreshAt > 0 && (now - _v166LastResumeRefreshAt) < 10000) {
+        if (_seqSyncRunning) return false;
+        if (!force && _seqSyncLastFinishedAt > 0 && (now - _seqSyncLastFinishedAt) < V167_RESUME_COOLDOWN_MS) {
           return false;
         }
-        _v166LastResumeRefreshAt = now;
-        try { maybeAutoRefreshFeeds(isBfcache ? 0 : 15000); } catch (_e) {}
+        _seqSyncRunning = true;
+        const startedAt = Date.now();
         try {
-          if (typeof window.fetchBriefingMarketTickers === 'function') window.fetchBriefingMarketTickers();
-        } catch (_e) {}
-        const tab = (typeof state === 'object' && state && state.activeTab) ? state.activeTab : '';
-        try {
-          if (tab === 'watchlist') {
-            const sub = (typeof watchlistSubView === 'string') ? watchlistSubView : 'mine';
-            if (sub === 'whales' && typeof fetchWhaleAlerts === 'function') fetchWhaleAlerts(Boolean(isBfcache));
-            else if (sub === 'screener' && typeof fetchRxScreener === 'function') fetchRxScreener(Boolean(isBfcache));
-            else if (sub === 'radar' && typeof ttRefreshAllTokens === 'function') ttRefreshAllTokens(Boolean(isBfcache));
-            else if (typeof fetchCryptoWatchlist === 'function') fetchCryptoWatchlist(Boolean(isBfcache));
-          } else if (tab === 'markets') {
-            if (window.__v156MarketsView === 'perp' && typeof window.__v166RefreshPerpData === 'function') {
-              window.__v166RefreshPerpData(Boolean(isBfcache));
-            } else if (typeof window.__v166RefreshPulseData === 'function') {
-              window.__v166RefreshPulseData(Boolean(isBfcache));
+          if (typeof setTopRefreshIndicator === 'function') setTopRefreshIndicator('loading', V167_SYNC_LABEL);
+          else if (typeof setSearchRefreshStatus === 'function') setSearchRefreshStatus(true, V167_SYNC_LABEL);
+          if (typeof manualRefreshBtn !== 'undefined' && manualRefreshBtn) manualRefreshBtn.disabled = true;
+          if (typeof manualRefreshIcon !== 'undefined' && manualRefreshIcon) manualRefreshIcon.classList.add('animate-spin');
+
+          // Tab 1: News & Analysis (اخبار و تحلیل)
+          await _v167RunStep(async () => {
+            if (typeof refreshAllLiveFeeds === 'function') {
+              const syncRes = await refreshAllLiveFeeds({ reason });
+              const succeeded = (syncRes && typeof syncRes.succeededFeeds === 'number')
+                ? syncRes.succeededFeeds
+                : (Number(window._lastRefreshSucceededFeeds) || 0);
+              if (succeeded > 0) {
+                try {
+                  localStorage.setItem(STORAGE_KEY_FEED_REPAIR_V1, '1');
+                  localStorage.setItem(STORAGE_KEY_LAST_FEED_SYNC, String(Date.now()));
+                } catch (_e) {}
+                _needsSafeLiveRefresh = false;
+              }
             }
-          } else if (tab === 'liqmap') {
-            if (typeof window.__v166RefreshLiqMap === 'function') window.__v166RefreshLiqMap(Boolean(isBfcache));
+          }, 15000);
+          await _v167Sleep(V167_STEP_YIELD_MS);
+
+          // Tab 2: Markets (بازارها — Market Pulse & Perp DEX)
+          await _v167RunStep(() => {
+            if (typeof window.__v166RefreshPulseData === 'function') return window.__v166RefreshPulseData(Boolean(force));
+          });
+          await _v167RunStep(() => {
+            if (typeof window.__v166RefreshPerpData === 'function') return window.__v166RefreshPerpData(Boolean(force));
+          });
+          await _v167Sleep(V167_STEP_YIELD_MS);
+
+          // Tab 3: Fundamental (فاندامنتال)
+          await _v167RunStep(() => {
+            if (typeof window.fetchBriefingMarketTickers === 'function') return window.fetchBriefingMarketTickers();
+          });
+          await _v167Sleep(V167_STEP_YIELD_MS);
+
+          // Tab 4: LiqMap (نقدینگی)
+          await _v167RunStep(() => {
+            if (typeof window.__v166RefreshLiqMap === 'function') return window.__v166RefreshLiqMap(Boolean(force));
+          });
+          await _v167Sleep(V167_STEP_YIELD_MS);
+
+          // Tab 5: Radar (رادار — Watchlist, Whale Alert, Screener, Token Terminal)
+          await _v167RunStep(() => {
+            if (typeof fetchCryptoWatchlist === 'function') return fetchCryptoWatchlist(Boolean(force));
+          });
+          await _v167RunStep(() => {
+            if (typeof fetchWhaleAlerts === 'function') return fetchWhaleAlerts(Boolean(force));
+          });
+          await _v167RunStep(() => {
+            if (typeof fetchRxScreener === 'function') return fetchRxScreener(Boolean(force));
+          });
+          await _v167RunStep(() => {
+            if (typeof ttRefreshAllTokens === 'function') return ttRefreshAllTokens(Boolean(force));
+          });
+        } finally {
+          const elapsed = Date.now() - startedAt;
+          if (elapsed < V167_MIN_BANNER_MS) {
+            await _v167Sleep(V167_MIN_BANNER_MS - elapsed);
           }
-        } catch (_e) {}
+          _seqSyncRunning = false;
+          _seqSyncLastFinishedAt = Date.now();
+          if (typeof setTopRefreshIndicator === 'function') setTopRefreshIndicator('hide');
+          else if (typeof setSearchRefreshStatus === 'function') setSearchRefreshStatus(false);
+          if (typeof manualRefreshBtn !== 'undefined' && manualRefreshBtn) manualRefreshBtn.disabled = false;
+          if (typeof manualRefreshIcon !== 'undefined' && manualRefreshIcon) manualRefreshIcon.classList.remove('animate-spin');
+        }
         return true;
       }
+
+      function refreshActiveSectionOnResume(isBfcache = false) {
+        return runSequentialSiteSync(isBfcache ? 'bfcache' : 'resume', Boolean(isBfcache));
+      }
+      window.__v167RunSequentialSiteSync = runSequentialSiteSync;
       window.__v166RefreshActiveSectionOnResume = refreshActiveSectionOnResume;
 
-      setTimeout(() => { maybeAutoRefreshFeeds(0); }, _needsSafeLiveRefresh ? 180 : 450);
+      setTimeout(() => { runSequentialSiteSync('startup', true); }, _needsSafeLiveRefresh ? 180 : 450);
       // Server-only mode: feeds arrive pre-translated from GET /api/feed-snapshot.
       // Single-card on-demand translation button remains available via POST /api/translate.
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') {
-          refreshActiveSectionOnResume(false);
+        if (!document.hidden && document.visibilityState === 'visible') {
+          runSequentialSiteSync('resume', false);
         }
       });
       window.addEventListener('online', () => {
-        refreshActiveSectionOnResume(false);
+        runSequentialSiteSync('online', false);
       });
       window.addEventListener('pageshow', (ev) => {
         if (ev && ev.persisted) {
-          refreshActiveSectionOnResume(true);
+          runSequentialSiteSync('bfcache', true);
           if (typeof hydrateTranslationsFromWorkerCache === 'function') hydrateTranslationsFromWorkerCache(state.items);
         }
       });
@@ -35425,7 +35509,7 @@ ${JSON.stringify(compactPayload)}`;
         const rawVal = rawOverride !== undefined ? String(rawOverride) : (input ? input.value : '');
         const ch = normalizeTelegramChannelClient(rawVal);
         if (!ch) {
-          setSocialStatus('آدرس یا نام کاربری تلگرام معتبر نیست (مثال: @DecryptNews یا https://t.me/glassnode).', true);
+          setSocialStatus('لینک کانال تلگرام معتبر نیست. لطفاً با t.me/ وارد کنید (مثال: https://t.me/glassnode یا t.me/CryptoQuant).', true);
           return;
         }
         const targetTab = getSharedSourceTargetTab();
@@ -35849,7 +35933,7 @@ ${JSON.stringify(compactPayload)}`;
         const rawVal = rawOverride !== undefined ? String(rawOverride) : (input ? input.value : '');
         const handle = normalizeXHandleClient(rawVal);
         if (!handle) {
-          setSocialStatus('آدرس یا نام کاربری ایکس معتبر نیست (مثال: @handle یا https://x.com/handle).', true);
+          setSocialStatus('لینک اکانت X معتبر نیست. لطفاً با x.com/ وارد کنید (مثال: https://x.com/handle یا x.com/handle).', true);
           return;
         }
         const targetTab = getSharedSourceTargetTab();
