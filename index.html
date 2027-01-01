@@ -2282,25 +2282,17 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
     html[data-theme="dark"] .v191-stat-val.neg { color: #fb7185; }
 
     /* === v202: Unified Horizontal Sub-tab Swipe Transition (GPU-only) === */
-    /* === v205: True Two-Panel Carousel Swipe + Live Finger-Tracking Pill === */
+    /* === v206: Crisp Zero-Shadow Single-Panel Swipe + Live Finger-Tracking Pill === */
     @keyframes mfSwipeEnterLeft {
-      0%   { opacity: 0.25; transform: translate3d(-36%, 0, 0); }
+      0%   { opacity: 0.45; transform: translate3d(-26px, 0, 0); }
       100% { opacity: 1;    transform: translate3d(0, 0, 0); }
     }
     @keyframes mfSwipeEnterRight {
-      0%   { opacity: 0.25; transform: translate3d(36%, 0, 0); }
+      0%   { opacity: 0.45; transform: translate3d(26px, 0, 0); }
       100% { opacity: 1;    transform: translate3d(0, 0, 0); }
     }
-    .mf-swipe-enter-left  { animation: mfSwipeEnterLeft 300ms cubic-bezier(0.22, 1, 0.36, 1) both; will-change: transform, opacity; }
-    .mf-swipe-enter-right { animation: mfSwipeEnterRight 300ms cubic-bezier(0.22, 1, 0.36, 1) both; will-change: transform, opacity; }
-    .mf-carousel-ghost {
-      pointer-events: none !important;
-      position: fixed !important;
-      z-index: 40;
-      margin: 0 !important;
-      overflow: hidden !important;
-      will-change: transform, opacity;
-    }
+    .mf-swipe-enter-left  { animation: mfSwipeEnterLeft 210ms cubic-bezier(0.22, 1, 0.36, 1) both; will-change: transform, opacity; }
+    .mf-swipe-enter-right { animation: mfSwipeEnterRight 210ms cubic-bezier(0.22, 1, 0.36, 1) both; will-change: transform, opacity; }
     @media (prefers-reduced-motion: reduce) {
       .mf-swipe-enter-left, .mf-swipe-enter-right { animation: none !important; }
     }
@@ -42716,7 +42708,7 @@ ${JSON.stringify(compactPayload)}`;
 <script id="myfeed-sw-anticache">
   (function () {
     if (!('serviceWorker' in navigator)) return;
-    var SW_URL = './sw.js?v=49-carousel-20270101';
+    var SW_URL = './sw.js?v=50-clean-swipe-20270101';
     var swRegPromise = null;
 
     function ensureSW() {
@@ -53656,7 +53648,7 @@ ${JSON.stringify(compactPayload)}`;
 </script>
 
 <script id="mf-v201-unified-tab-swipe">
-/* === v205: Unified Two-Panel Carousel Swipe + Live Finger-Tracking Pill Slider === */
+/* === v206: Crisp Zero-Shadow Single-Panel Swipe + Live Finger-Tracking Pill Slider === */
 (function () {
   'use strict';
   if (window.__mfUnifiedTabSwipe) return;
@@ -53665,8 +53657,8 @@ ${JSON.stringify(compactPayload)}`;
   const SWIPE_THRESHOLD_PX = 52;
   const FLICK_MIN_PX = 28;
   const FLICK_VELOCITY = 0.35; // px/ms
-  const CAROUSEL_MS = 300;
-  const SNAP_MS = 220;
+  const SLIDE_MS = 210;
+  const SNAP_MS = 200;
   const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
   const EXCLUDED_SELECTOR = [
@@ -53755,7 +53747,7 @@ ${JSON.stringify(compactPayload)}`;
     return seg.querySelector('.v156-seg-slider, .wl-seg-slider');
   }
 
-  function computePillDragOffsetPx(segRect, sliderRect, baseLeftPx, dx, tabCount, curIdx) {
+  function computePillDragOffsetPx(segRect, sliderRect, baseLeftPx, dx, tabCount) {
     if (!segRect || !sliderRect || tabCount < 2) return 0;
     const maxTravel = Math.max(0, segRect.width - 8 - sliderRect.width);
     const stepPx = maxTravel / (tabCount - 1);
@@ -53813,50 +53805,41 @@ ${JSON.stringify(compactPayload)}`;
       clearPanelDragStyles(panel);
       clearSliderDragStyles(slider);
       snapTimer = null;
-    }, SNAP_MS + 20);
+    }, SNAP_MS + 25);
   }
 
-  function spawnOutgoingGhost(prevPanel, dirSign) {
-    if (!prevPanel || prefersReducedMotion()) return;
-    try {
-      const rect = prevPanel.getBoundingClientRect();
-      if (!rect || rect.width < 20 || rect.height < 20) return;
-      const ghost = prevPanel.cloneNode(true);
-      ghost.removeAttribute('id');
-      ghost.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
-      ghost.classList.add('mf-carousel-ghost');
-      ghost.style.left = rect.left + 'px';
-      ghost.style.top = rect.top + 'px';
-      ghost.style.width = rect.width + 'px';
-      ghost.style.height = Math.min(rect.height, (window.innerHeight || 844) - Math.max(0, rect.top)) + 'px';
-      ghost.style.transform = 'translate3d(0, 0, 0)';
-      ghost.style.opacity = '0.92';
-      ghost.style.transition = 'none';
-      document.body.appendChild(ghost);
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          ghost.style.transition = `transform ${CAROUSEL_MS}ms ${EASE}, opacity ${CAROUSEL_MS}ms ${EASE}`;
-          ghost.style.transform = `translate3d(${(dirSign * -28)}%, 0, 0)`;
-          ghost.style.opacity = '0.15';
-        });
-      });
-      setTimeout(() => {
-        try { if (ghost.parentNode) ghost.parentNode.removeChild(ghost); } catch (_e) {}
-      }, CAROUSEL_MS + 40);
-    } catch (_e) {}
-  }
-
-  function triggerPanelAnim(panel, dirClass) {
+  function triggerPanelAnim(panel, dirSign) {
     if (!panel || prefersReducedMotion()) return;
+    if (slideTimer) { clearTimeout(slideTimer); slideTimer = null; }
+    clearPanelDragStyles(panel);
     panel.classList.remove('mf-swipe-enter-left', 'mf-swipe-enter-right');
+
+    const startX = dirSign > 0 ? 26 : -26;
+    panel.style.transition = 'none';
+    panel.style.willChange = 'transform, opacity';
+    panel.style.opacity = '0.45';
+    panel.style.transform = `translate3d(${startX}px, 0, 0)`;
+
+    let cleaned = false;
+    const cleanup = () => {
+      if (cleaned) return;
+      cleaned = true;
+      if (slideTimer) { clearTimeout(slideTimer); slideTimer = null; }
+      panel.removeEventListener('transitionend', onEnd);
+      clearPanelDragStyles(panel);
+    };
+    const onEnd = (ev) => {
+      if (!ev || ev.target === panel) cleanup();
+    };
+    panel.addEventListener('transitionend', onEnd);
+
+    // double-rAF ensures iOS Safari commits starting offset before animating
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        void panel.offsetWidth;
-        panel.classList.add(dirClass);
-        setTimeout(() => {
-          panel.classList.remove(dirClass);
-          clearPanelDragStyles(panel);
-        }, CAROUSEL_MS + 40);
+        panel.style.transition = `transform ${SLIDE_MS}ms ${EASE}, opacity ${SLIDE_MS}ms ${EASE}`;
+        panel.style.opacity = '1';
+        panel.style.transform = 'translate3d(0, 0, 0)';
+        slideTimer = setTimeout(cleanup, SLIDE_MS + 80);
       });
     });
   }
@@ -53875,8 +53858,9 @@ ${JSON.stringify(compactPayload)}`;
   let dragTabCount = 0;
   let dragCurIdx = -1;
   let snapTimer = null;
+  let slideTimer = null;
 
-  const clampDragOffset = (dx) => Math.max(-90, Math.min(90, dx * 0.25));
+  const clampDragOffset = (dx) => Math.max(-72, Math.min(72, dx * 0.22));
 
   document.addEventListener('touchstart', (e) => {
     if (snapTimer) { clearTimeout(snapTimer); snapTimer = null; }
@@ -53954,10 +53938,10 @@ ${JSON.stringify(compactPayload)}`;
       if (dragPanel) {
         const tx = clampDragOffset(dx);
         dragPanel.style.transform = `translate3d(${tx.toFixed(1)}px, 0, 0)`;
-        dragPanel.style.opacity = String(Math.max(0.75, 1 - Math.abs(tx) / 360).toFixed(3));
+        dragPanel.style.opacity = String(Math.max(0.82, 1 - Math.abs(tx) / 420).toFixed(3));
       }
       if (dragSlider && dragSegRect && dragSliderRect && dragTabCount >= 2) {
-        const px = computePillDragOffsetPx(dragSegRect, dragSliderRect, dragBaseLeftPx, dx, dragTabCount, dragCurIdx);
+        const px = computePillDragOffsetPx(dragSegRect, dragSliderRect, dragBaseLeftPx, dx, dragTabCount);
         dragSlider.style.transform = `translate3d(${px.toFixed(1)}px, 0, 0)`;
       }
     }
@@ -54010,16 +53994,13 @@ ${JSON.stringify(compactPayload)}`;
     }
 
     if (prevSlider) clearSliderDragStyles(prevSlider);
-    const dirSign = dx < 0 ? 1 : -1; // swiped left -> outgoing moves left (-28%), incoming enters from right (+36%)
-    if (prevPanel) {
-      clearPanelDragStyles(prevPanel);
-      spawnOutgoingGhost(prevPanel, dirSign);
-    }
+    if (prevPanel) clearPanelDragStyles(prevPanel);
+
     const targetBtn = ordered[nextIdx];
-    const dirClass = dx < 0 ? 'mf-swipe-enter-right' : 'mf-swipe-enter-left';
+    const dirSign = dx < 0 ? 1 : -1;
     if (targetBtn && typeof targetBtn.click === 'function') {
       targetBtn.click();
-      triggerPanelAnim(activeCfg.panelGetter(), dirClass);
+      triggerPanelAnim(activeCfg.panelGetter(), dirSign);
     }
   }, { passive: true });
 
@@ -54028,7 +54009,7 @@ ${JSON.stringify(compactPayload)}`;
     SWIPE_THRESHOLD_PX,
     FLICK_MIN_PX,
     FLICK_VELOCITY,
-    CAROUSEL_MS,
+    SLIDE_MS,
     SNAP_MS,
     EXCLUDED_SELECTOR,
     computeNextTabIndex,
