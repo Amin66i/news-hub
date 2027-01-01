@@ -10110,7 +10110,7 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
       color: #e2e8f0;
     }
     html[data-theme="light"] .mf-scr-filter-toggle {
-      background: rgba(255, 253, 249, 0.85);
+      background: rgba(255, 255, 255, 0.80);
       border-color: rgba(15, 23, 42, 0.10);
       color: #334155;
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
@@ -10152,7 +10152,7 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
       max-width: 100%;
     }
     html[data-theme="light"] .mf-scr-filter-panel {
-      background: rgba(255, 253, 249, 0.86);
+      background: rgba(255, 255, 255, 0.82);
       border-color: rgba(15, 23, 42, 0.085);
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04), inset 0 1px 0 #ffffff;
     }
@@ -10244,9 +10244,12 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
       max-width: 100%;
     }
     html[data-theme="light"] .mf-scr-card {
-      background: rgba(255, 253, 249, 0.88);
-      border-color: rgba(15, 23, 42, 0.075);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04), inset 0 1px 0 #ffffff;
+      background: rgba(255, 255, 255, 0.80);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      backdrop-filter: blur(18px) saturate(165%);
+      border-color: rgba(15, 23, 42, 0.08);
+      color: #0f172a;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.94);
     }
     @media (hover: hover) {
       .mf-scr-card:hover {
@@ -10254,9 +10257,9 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
         background: rgba(255, 255, 255, 0.075);
       }
       html[data-theme="light"] .mf-scr-card:hover {
-        border-color: rgba(2, 132, 199, 0.28);
-        background: rgba(255, 254, 251, 0.96);
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
+        border-color: rgba(15, 23, 42, 0.14);
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
       }
     }
     html.is-android .mf-scr-card { background: #1c202a !important; }
@@ -10698,15 +10701,18 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
     }
     html[data-theme="light"] .mf-scr-preset-pill {
-      background: rgba(255, 255, 255, 0.50);
+      background: rgba(255, 255, 255, 0.72);
+      -webkit-backdrop-filter: blur(14px) saturate(155%);
+      backdrop-filter: blur(14px) saturate(155%);
       border-color: rgba(15, 23, 42, 0.08);
       color: #475569;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88);
     }
     html[data-theme="light"] .mf-scr-preset-pill.is-active {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.94);
       color: #0f172a;
-      border-color: rgba(15, 23, 42, 0.10);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07);
+      border-color: rgba(15, 23, 42, 0.12);
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.07), inset 0 1px 0 #ffffff;
     }
     .mf-scr-sig-badge {
       display: inline-flex;
@@ -10803,9 +10809,12 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
       min-width: 0;
     }
     html[data-theme="light"] .mf-gem-row {
-      background: rgba(255, 253, 249, 0.88);
-      border-color: rgba(15, 23, 42, 0.075);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04), inset 0 1px 0 #ffffff;
+      background: rgba(255, 255, 255, 0.80);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      backdrop-filter: blur(18px) saturate(165%);
+      border-color: rgba(15, 23, 42, 0.08);
+      color: #0f172a;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.94);
     }
     html.is-android .mf-gem-row { background: #1c202a !important; }
     html.is-android[data-theme="light"] .mf-gem-row { background: #ffffff !important; }
@@ -10833,9 +10842,198 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
     .mf-gem-mono-fb { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 11px; font-weight: 900; letter-spacing: 0.02em; direction: ltr; unicode-bidi: isolate; }
     .mf-gem-chain-mini { position: absolute; right: -2px; bottom: -2px; width: 13px; height: 13px; border-radius: 999px; object-fit: cover; border: 1.5px solid #f4f5f7; background: #fff; }
     html[data-theme="dark"] .mf-gem-chain-mini { border-color: #16181f; background: #1e222d; }
-    .mf-gem-diamond-ico { display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; color: #0E9266; flex-shrink: 0; }
-    html[data-theme="dark"] .mf-gem-diamond-ico { color: #4BB892; }
-    .mf-gem-diamond-ico svg { width: 13px; height: 13px; }
+    /* v185: Monochrome 3-piece geometric diamond (+20% larger, #0f172a Light / #f8fafc Dark) */
+    .mf-gem-diamond-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 20px;
+      padding: 0 4px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(15, 23, 42, 0.11);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      color: #0f172a;
+      flex-shrink: 0;
+    }
+    html[data-theme="dark"] .mf-gem-diamond-ico {
+      background: rgba(248, 250, 252, 0.10);
+      border-color: rgba(248, 250, 252, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+    }
+    .mf-gem-diamond-ico svg { width: 16px; height: 16px; display: block; }
+    .mf-scr-real-gem-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 9999px;
+      font-size: 9.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      color: #0f172a;
+    }
+    html[data-theme="dark"] .mf-scr-real-gem-pill {
+      background: rgba(248, 250, 252, 0.10);
+      border-color: rgba(248, 250, 252, 0.20);
+      color: #f8fafc;
+    }
+    .mf-scr-real-gem-pill svg { width: 16px; height: 16px; display: block; flex-shrink: 0; }
+    .mf-scr-early-meme-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 9999px;
+      font-size: 9.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: rgba(14, 165, 233, 0.09);
+      border: 1px solid rgba(14, 165, 233, 0.22);
+      color: #0369a1;
+    }
+    html[data-theme="dark"] .mf-scr-early-meme-pill {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.26);
+      color: #bae6fd;
+    }
+    .mf-scr-early-meme-pill svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+      flex-shrink: 0;
+      color: #0f172a;
+    }
+    html[data-theme="dark"] .mf-scr-early-meme-pill svg {
+      color: #f8fafc;
+    }
+
+    /* v185: Liquid Glass Screener Live Viewer Modal */
+    .v185-slv-bd {
+      position: fixed;
+      inset: 0;
+      z-index: 9400;
+      background: rgba(15, 23, 42, 0.34);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+    }
+    .v185-slv-bd.open { opacity: 1; pointer-events: auto; }
+    html[data-theme="dark"] .v185-slv-bd { background: rgba(0, 0, 0, 0.58); }
+
+    .v185-slv-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 9410;
+      max-width: 520px;
+      margin: 0 auto;
+      max-height: 90vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 10px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+      border-radius: 28px 28px 0 0;
+      background: rgba(255, 255, 255, 0.88);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-bottom: 0;
+      box-shadow: 0 -16px 48px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      color: #0f172a;
+      transform: translate3d(0, 104%, 0);
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      font-family: 'Inter', 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    }
+    .v185-slv-sheet.open { transform: translate3d(0, 0, 0); }
+    html[data-theme="dark"] .v185-slv-sheet {
+      background: rgba(18, 20, 26, 0.92);
+      border-color: rgba(255, 255, 255, 0.10);
+      box-shadow: 0 -18px 54px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      color: #f8fafc;
+    }
+    .v185-slv-num {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-feature-settings: "ss01" 0, "tnum" 1;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .v185-slv-hero {
+      border-radius: 20px;
+      padding: 14px 14px 10px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(15, 23, 42, 0.075);
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04), inset 0 1px 0 #ffffff;
+    }
+    html[data-theme="dark"] .v185-slv-hero {
+      background: rgba(255, 255, 255, 0.045);
+      border-color: rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .v185-slv-hero.v182-tick-up { animation: v182TickUpHero 1000ms ease-out; }
+    .v185-slv-hero.v182-tick-down { animation: v182TickDownHero 1000ms ease-out; }
+    .v185-slv-tile {
+      border-radius: 14px;
+      padding: 10px 10px;
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      min-width: 0;
+    }
+    html[data-theme="dark"] .v185-slv-tile {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    .v185-slv-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #10b981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+      animation: v185SlvPulse 1.8s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes v185SlvPulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .v185-slv-act-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.80);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      color: #0f172a;
+      box-shadow: inset 0 1px 0 #ffffff;
+    }
+    html[data-theme="dark"] .v185-slv-act-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
     .mf-gem-logo img {
       width: 100%;
       height: 100%;
@@ -10982,7 +11180,7 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
       --liq-long: #D13853;
       --liq-short: #0E9266;
       --liq-bar-track: rgba(15, 23, 42, 0.08);
-      --liq-kpi-bg: rgba(255, 253, 249, 0.72);
+      --liq-kpi-bg: rgba(255, 255, 255, 0.74);
       --liq-kpi-border: rgba(15, 23, 42, 0.08);
       --liq-pill-bg: rgba(15, 23, 42, 0.055);
       --liq-pill-active-bg: rgba(15, 23, 42, 0.90);
@@ -11276,7 +11474,7 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
     html[data-theme="light"] .mp-gauge-card {
       border-color: rgba(15,23,42,0.055);
       border-top-color: rgba(255,255,255,0.92);
-      background: linear-gradient(180deg, rgba(255,255,255,0.84) 0%, rgba(255,253,249,0.78) 100%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.84) 0%, rgba(255, 255, 255,0.78) 100%);
       box-shadow: 0 5px 16px rgba(15,23,42,0.045), inset 0 1px 0 rgba(255,255,255,0.94);
       color: #18181B;
     }
@@ -11319,7 +11517,7 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
     html[data-theme="light"] .mp-metric-row {
       border-color: rgba(15,23,42,0.055);
       border-top-color: rgba(255,255,255,0.92);
-      background: linear-gradient(180deg, rgba(255,255,255,0.84) 0%, rgba(255,253,249,0.78) 100%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.84) 0%, rgba(255, 255, 255,0.78) 100%);
       box-shadow: 0 4px 14px rgba(15,23,42,0.04), inset 0 1px 0 rgba(255,255,255,0.92);
       color: #18181B;
     }
@@ -11410,7 +11608,7 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
     html[data-theme="light"] .mp-mini-gauge-card {
       border-color: rgba(15,23,42,0.055);
       border-top-color: rgba(255,255,255,0.92);
-      background: linear-gradient(180deg, rgba(255,255,255,0.84) 0%, rgba(255,253,249,0.78) 100%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.84) 0%, rgba(255, 255, 255,0.78) 100%);
       box-shadow: 0 5px 16px rgba(15,23,42,0.045), inset 0 1px 0 rgba(255,255,255,0.94);
       color: #18181B;
     }
@@ -23647,7 +23845,8 @@ function normalizePersianGlossaryTerms(rawText) {
                 const gain = rxFiniteOrNull(it.gainPct);
                 const gainPos = gain !== null && gain >= 0;
                 const peakMult = rxFiniteOrNull(it.peakMultiple);
-                const hasDiamond = (Number(it.inflowScore) || 0) >= 70 || (Number(it.smartMoneyCount) || 0) >= 2 || (Number(it.sniperCount) || 0) >= 3 || (peakMult !== null && peakMult >= 2);
+                const isRealGemRow = window.mfIsRealGemCandidate ? window.mfIsRealGemCandidate(it) : false;
+                const isEarlyMemeRow = !isRealGemRow && window.mfIsEarlyMemeCandidate ? window.mfIsEarlyMemeCandidate(it) : false;
                 const logoItem = Object.assign({}, it, { imageUrl: it.logo || it.imageUrl || '' });
                 const dpText = rxFmtPrice(it.discoveredPrice);
                 const cpText = rxFmtPrice(it.currentPrice);
@@ -23657,7 +23856,7 @@ function normalizePersianGlossaryTerms(rawText) {
                     <div class="min-w-0 flex-1">
                       <div class="flex items-center gap-1.5 min-w-0">
                         <span class="text-[12.5px] font-black truncate mf-scr-sym-trigger" dir="ltr" data-scr-open-chart="1" data-ch-chain="${escapeHtml(scrShortChain(it.chain).toLowerCase())}" data-ch-addr="${escapeHtml(it.address || '')}" data-ch-sym="${escapeHtml(it.symbol || '')}" data-ch-name="${escapeHtml(it.name || it.symbol || '')}" data-ch-logo="${escapeHtml(it.logo || it.imageUrl || '')}" data-ch-price="${escapeHtml(String(it.currentPrice ?? ''))}" data-ch-pct="${escapeHtml(String(it.gainPct ?? ''))}" data-ch-liq="${escapeHtml(String(it.liquidityUsd ?? ''))}" data-ch-mc="${escapeHtml(String(it.marketCapUsd ?? ''))}" data-ch-vol="${escapeHtml(String(it.volumeH24 ?? ''))}">${escapeHtml(it.symbol || '')}</span>
-                        ${hasDiamond ? '<span class="mf-gem-diamond-ico" title="جم داغ / امتیاز بالا" aria-label="جم داغ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/><path d="M12 21 8.5 9 12 3l3.5 6L12 21z"/></svg></span>' : ''}
+                        ${isRealGemRow ? `<span class="mf-gem-diamond-ico" title="جم واقعی" aria-label="جم واقعی">${window.mfGemDiamondSvgHtml ? window.mfGemDiamondSvgHtml(16) : ''}</span>` : (isEarlyMemeRow ? `<span class="mf-scr-early-meme-pill" title="موج تازه میم" aria-label="موج تازه میم">${window.mfEarlyMemeDogeSvgHtml ? window.mfEarlyMemeDogeSvgHtml(16) : ''}<span>موج تازه میم</span></span>` : '')}
                         <span class="mf-gem-chain-pill" dir="ltr">${escapeHtml(scrShortChain(it.chain))}</span>
                         <span class="text-[9.5px] opacity-60 truncate">${escapeHtml(scrHistRelTimeFa(it.discoveredAtMs || it.discoveredAt))}</span>
                       </div>
@@ -23723,7 +23922,7 @@ function normalizePersianGlossaryTerms(rawText) {
                     <div class="min-w-0 flex-1">
                       <div class="flex items-center gap-1.5 min-w-0">
                         <span class="text-[12.5px] font-black truncate mf-scr-sym-trigger" dir="ltr" data-scr-open-chart="1" data-ch-chain="${escapeHtml(scrShortChain(r.chain).toLowerCase())}" data-ch-addr="${escapeHtml(r.address || '')}" data-ch-sym="${escapeHtml(r.symbol || '')}" data-ch-name="${escapeHtml(r.name || r.symbol || '')}" data-ch-logo="${escapeHtml(r.imageUrl || '')}" data-ch-price="${escapeHtml(String(r.priceUsd ?? ''))}" data-ch-pct="${ch !== null ? escapeHtml(String(ch)) : ''}" data-ch-liq="${escapeHtml(String(liq))}" data-ch-mc="${escapeHtml(String(mc))}" data-ch-vol="${escapeHtml(String(r.volumeH24 ?? ''))}">${escapeHtml(r.symbol)}</span>
-                        ${((Number(r.inflowScore) || 0) >= 70 || (Number(r.smartMoneyCount) || 0) >= 2 || (Number(r.sniperCount) || 0) >= 3) ? '<span class="mf-gem-diamond-ico" title="جم داغ / امتیاز بالا" aria-label="جم داغ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/><path d="M12 21 8.5 9 12 3l3.5 6L12 21z"/></svg></span>' : ''}
+                        ${(window.mfIsRealGemCandidate && window.mfIsRealGemCandidate(r)) ? `<span class="mf-gem-diamond-ico" title="جم واقعی" aria-label="جم واقعی">${window.mfGemDiamondSvgHtml ? window.mfGemDiamondSvgHtml(16) : ''}</span>` : ((window.mfIsEarlyMemeCandidate && window.mfIsEarlyMemeCandidate(r)) ? `<span class="mf-scr-early-meme-pill" title="موج تازه میم" aria-label="موج تازه میم">${window.mfEarlyMemeDogeSvgHtml ? window.mfEarlyMemeDogeSvgHtml(16) : ''}<span>موج تازه میم</span></span>` : '')}
                         <span class="mf-gem-chain-pill" dir="ltr">${escapeHtml(scrShortChain(r.chain))}</span>
                         <span class="mf-gem-cat-pill" dir="ltr" lang="en">${escapeHtml(catLabel)}</span>
                         ${topSig ? `<span class="mf-scr-sig-badge ${topSig.cls}">${escapeHtml(topSig.label)}</span>` : ''}
@@ -24317,7 +24516,13 @@ function normalizePersianGlossaryTerms(rawText) {
             const rowMatch = Array.isArray(scrRows)
               ? scrRows.find(r => r && String(r.address || '').toLowerCase() === addr.toLowerCase())
               : null;
-            if (rowMatch) openScreenerDetailSheet(rowMatch);
+            if (rowMatch) {
+              if (typeof window.openScreenerLiveViewer === 'function') {
+                window.openScreenerLiveViewer(rowMatch);
+              } else {
+                openScreenerDetailSheet(rowMatch);
+              }
+            }
           });
         });
         const scrCloseBtn = document.getElementById('scrDetailCloseBtn');
@@ -41780,7 +41985,7 @@ ${JSON.stringify(compactPayload)}`;
 <script id="myfeed-sw-anticache">
   (function () {
     if (!('serviceWorker' in navigator)) return;
-    var SW_URL = './sw.js?v=28-swr-instant-20270101';
+    var SW_URL = './sw.js?v=30-swr-instant-20270101';
     var SW_GUARD_KEY = 'myfeed_sw_reloaded_v18';
     var swRegPromise = null;
     var hasTriggeredReload = false;
@@ -51229,6 +51434,517 @@ ${JSON.stringify(compactPayload)}`;
   };
 })();
 </script>
+
+
+  <!-- v185: Liquid Glass Screener Live Viewer Modal -->
+  <div id="mfScrLiveBackdrop" class="v185-slv-bd" aria-hidden="true"></div>
+  <div id="mfScrLiveSheet" class="v185-slv-sheet" role="dialog" aria-modal="true" aria-labelledby="mfScrLiveTitle">
+    <div class="w-10 h-1 rounded-full bg-slate-400/45 mx-auto mb-3"></div>
+    <div id="mfScrLiveHeader" class="flex items-center justify-between gap-2.5 mb-3"></div>
+    <div id="mfScrLiveBody" class="space-y-2.5"></div>
+  </div>
+
+  <script id="myfeed-v185-screener-live">
+  (function () {
+    'use strict';
+
+    var POLL_MS = 10000;
+    var FETCH_TIMEOUT_MS = 6000;
+    var slvTimer = null;
+    var slvRafId = 0;
+    var slvActiveRow = null;
+    var slvPriceHistory = [];
+    var slvLastPrice = null;
+    var slvLockHeld = false;
+
+    function finiteOrNull(v) {
+      if (v === null || v === undefined || v === '') return null;
+      var n = Number(v);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function ageWithinHours(pairCreatedAt, maxHours) {
+      var ts = Number(pairCreatedAt);
+      if (!Number.isFinite(ts) || ts <= 0) return true;
+      var ms = ts > 1e12 ? ts : (ts > 1e9 ? ts * 1000 : NaN);
+      if (!Number.isFinite(ms) || ms <= 0) return true;
+      return (Date.now() - ms) <= (maxHours * 3600 * 1000);
+    }
+
+    // Strict monochrome 3-piece geometric diamond SVG (IMG_7361.jpeg: crown trapezoid-arch, rounded inverted triangle core, bottom V-chevron pavilion)
+    window.mfGemDiamondSvgHtml = function (sizePx) {
+      var sz = Number(sizePx) || 16;
+      return '<svg viewBox="0 0 24 24" width="' + sz + '" height="' + sz + '" fill="currentColor" aria-hidden="true">' +
+        '<path d="M5.4 3.5h13.2l2.9 4.7a1 1 0 0 1-.85 1.52H3.35a1 1 0 0 1-.85-1.52L5.4 3.5z"/>' +
+        '<path d="M8.6 11.4h6.8a.9.9 0 0 1 .76 1.38l-3.4 5.3a.9.9 0 0 1-1.52 0l-3.4-5.3a.9.9 0 0 1 .76-1.38z"/>' +
+        '<path d="M3.2 12.1h2.5l5.1 7.9a1.45 1.45 0 0 0 2.4 0l5.1-7.9h2.5l-7.2 9.45a2.02 2.02 0 0 1-3.2 0L3.2 12.1z"/>' +
+      '</svg>';
+    };
+
+    // v186: Crisp monochrome inline SVG Doge / Kabosu icon (pointed Shiba ears, plump cheeks, sideways glance eyes, rounded nose, subtle smirk)
+    window.mfEarlyMemeDogeSvgHtml = function (sizePx) {
+      var sz = Number(sizePx) || 16;
+      return '<svg viewBox="0 0 24 24" width="' + sz + '" height="' + sz + '" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" aria-hidden="true">' +
+        '<path d="M5.1 2.9c1-.25 2.55 1.15 3.85 2.85 1-.3 2.02-.45 3.05-.45s2.05.15 3.05.45c1.3-1.7 2.85-3.1 3.85-2.85 1.15.3 1.55 3.3 1.1 6.15 1.18 1.55 1.8 3.32 1.58 5.2-.36 3.55-3.82 6.65-9.58 6.65s-9.22-3.1-9.58-6.65c-.22-1.88.4-3.65 1.58-5.2-.45-2.85-.05-5.85 1.1-6.15zm.72 2.4c-.32.88-.42 2.12-.2 3.32l2.18-1.98c-.82-.82-1.48-1.48-1.98-1.34zm12.36 0c-.5-.14-1.16.52-1.98 1.34l2.18 1.98c.22-1.2.12-2.44-.2-3.32zM12 7.15c-4.35 0-7.72 2.82-7.5 6.72.2 3 3.12 5.2 7.5 5.2s7.3-2.2 7.5-5.2c.22-3.9-3.15-6.72-7.5-6.72z"/>' +
+        '<path d="M6.8 9.25c.65-.45 1.55-.52 2.25-.2a.55.55 0 0 1-.45 1c-.45-.2-1-.16-1.32.1a.55.55 0 0 1-.48-.9zm8.15-.2c.7-.32 1.6-.25 2.25.2a.55.55 0 0 1-.48.9c-.32-.26-.87-.3-1.32-.1a.55.55 0 0 1-.45-1z"/>' +
+        '<path d="M8.35 10.5a1.35 1.15 0 1 1 0 2.3 1.35 1.15 0 0 1 0-2.3zm.52.28a.48.48 0 1 0 0 .96.48.48 0 0 0 0-.96z"/>' +
+        '<path d="M15.55 10.5a1.35 1.15 0 1 1 0 2.3 1.35 1.15 0 0 1 0-2.3zm.52.28a.48.48 0 1 0 0 .96.48.48 0 0 0 0-.96z"/>' +
+        '<ellipse cx="12" cy="14.0" rx="1.65" ry="1.15"/>' +
+        '<path d="M9.65 16.02c.82.78 1.62.82 2.35.12.8.75 1.72.72 2.65-.22a.5.5 0 0 1 .7.7c-1.15 1.15-2.4 1.3-3.35.58-.9.68-2.02.58-3.05-.42a.5.5 0 0 1 .7-.76z"/>' +
+      '</svg>';
+    };
+
+    // Unified Real Gem classifier (identical to Myfeed_Worker_v124.js; NO standalone sniperCount trigger)
+    window.mfIsRealGemCandidate = function (row) {
+      if (!row || typeof row !== 'object') return false;
+      if (typeof row.isRealGem === 'boolean') return row.isRealGem;
+      if (row.safe === false) return false;
+      if (row.safety && typeof row.safety === 'object' && row.safety.status && row.safety.status !== 'safe') return false;
+      var sec = (row.security && typeof row.security === 'object') ? row.security : null;
+      if (sec && (sec.isHoneypot === true || sec.isHoneypot === 1)) return false;
+      var rugRaw = (sec && sec.rugRatio !== undefined && sec.rugRatio !== null)
+        ? sec.rugRatio
+        : (row.rugRatio !== undefined && row.rugRatio !== null ? row.rugRatio : null);
+      if (rugRaw !== null && Number.isFinite(Number(rugRaw)) && Number(rugRaw) > 0.25) return false;
+      var top10Raw = (sec && sec.top10HolderRate !== undefined && sec.top10HolderRate !== null)
+        ? sec.top10HolderRate
+        : (row.top10HolderRate !== undefined && row.top10HolderRate !== null ? row.top10HolderRate : null);
+      if (top10Raw !== null && Number.isFinite(Number(top10Raw)) && Number(top10Raw) > 0.45) return false;
+
+      var sm = Number(row.smartMoneyCount) || 0;
+      var th = Number(row.topHuntersCount) || 0;
+      if (!(sm >= 2 || th >= 1)) return false;
+
+      var mcap = finiteOrNull(row.mcap !== undefined ? row.mcap : (row.marketCapUsd !== undefined ? row.marketCapUsd : row.fdvUsd));
+      if (mcap === null || mcap < 50000 || mcap > 5000000) return false;
+      if (!ageWithinHours(row.pairCreatedAt, 72)) return false;
+
+      var liq = Number(row.liquidityUsd) || 0;
+      var vol = Number(row.volumeH24 !== undefined ? row.volumeH24 : row.volume24hUsd) || 0;
+      var score = Number(row.inflowScore) || 0;
+      return liq >= 20000 && vol >= 30000 && score >= 75;
+    };
+
+    // Unified Early-Wave Meme classifier (strictly separate from Real Gem)
+    window.mfIsEarlyMemeCandidate = function (row) {
+      if (!row || typeof row !== 'object') return false;
+      if (window.mfIsRealGemCandidate(row)) return false;
+      if (typeof row.isEarlyMeme === 'boolean') return row.isEarlyMeme;
+      if (row.safe === false) return false;
+      if (row.safety && typeof row.safety === 'object' && row.safety.status && row.safety.status !== 'safe') return false;
+      var sec = (row.security && typeof row.security === 'object') ? row.security : null;
+      if (sec && (sec.isHoneypot === true || sec.isHoneypot === 1)) return false;
+      var rugRaw = (sec && sec.rugRatio !== undefined && sec.rugRatio !== null)
+        ? sec.rugRatio
+        : (row.rugRatio !== undefined && row.rugRatio !== null ? row.rugRatio : null);
+      if (rugRaw !== null && Number.isFinite(Number(rugRaw)) && Number(rugRaw) > 0.35) return false;
+      if (!ageWithinHours(row.pairCreatedAt, 48)) return false;
+
+      var mcap = finiteOrNull(row.mcap !== undefined ? row.mcap : (row.marketCapUsd !== undefined ? row.marketCapUsd : row.fdvUsd));
+      if (mcap === null || mcap < 25000 || mcap > 5000000) return false;
+      var liq = Number(row.liquidityUsd) || 0;
+      var vol = Number(row.volumeH24 !== undefined ? row.volumeH24 : row.volume24hUsd) || 0;
+      if (liq < 15000 || vol < 20000) return false;
+
+      var br = finiteOrNull(row.buyRatio);
+      var vl = finiteOrNull(row.vlRatio);
+      if (vl === null) vl = liq > 0 ? vol / liq : 0;
+      if (!((br !== null && br >= 0.56) || vl >= 1.5)) return false;
+
+      var h1 = finiteOrNull(row.changeH1);
+      var h24 = finiteOrNull(row.changeH24);
+      if (h24 !== null && h24 > 250) return false;
+      return (h1 !== null && h1 >= 8) || (h24 !== null && h24 >= 15);
+    };
+
+    function fmtPriceEn(p) {
+      var n = Number(p);
+      if (!Number.isFinite(n) || n <= 0) return '$—';
+      if (n >= 1000) return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      if (n >= 1) return '$' + n.toFixed(4);
+      if (n >= 0.01) return '$' + n.toFixed(5);
+      if (n >= 0.0001) return '$' + n.toFixed(6);
+      return '$' + n.toPrecision(4);
+    }
+
+    function fmtCompactEn(v) {
+      var n = Number(v);
+      if (!Number.isFinite(n) || n <= 0) return '—';
+      if (n >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B';
+      if (n >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M';
+      if (n >= 1e3) return '$' + (n / 1e3).toFixed(1) + 'K';
+      return '$' + Math.round(n);
+    }
+
+    function fmtPctEn(v) {
+      var n = finiteOrNull(v);
+      if (n === null) return '—';
+      var sign = n >= 0 ? '+' : '';
+      return sign + (Math.abs(n) < 10 ? n.toFixed(2) : n.toFixed(1)) + '%';
+    }
+
+    function fmtPairAgeEn(pairCreatedAt) {
+      var ts = Number(pairCreatedAt);
+      if (!Number.isFinite(ts) || ts <= 0) return '—';
+      var ms = ts > 1e12 ? ts : (ts > 1e9 ? ts * 1000 : NaN);
+      if (!Number.isFinite(ms) || ms <= 0) return '—';
+      var mins = Math.max(0, Math.floor((Date.now() - ms) / 60000));
+      if (mins < 60) return mins + 'm';
+      var hrs = Math.floor(mins / 60);
+      if (hrs < 48) return hrs + 'h';
+      return Math.floor(hrs / 24) + 'd';
+    }
+
+    function esc(s) {
+      return String(s === null || s === undefined ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function shortChainLabel(c) {
+      var s = String(c || '').trim().toLowerCase();
+      if (s === 'solana' || s === 'sol') return 'SOL';
+      if (s === 'ethereum' || s === 'eth') return 'ETH';
+      if (s === 'bsc' || s === 'bnb') return 'BSC';
+      if (s === 'base') return 'BASE';
+      return s ? s.toUpperCase().slice(0, 6) : 'DEX';
+    }
+
+    function gmgnChainSlug(c) {
+      var s = String(c || '').trim().toLowerCase();
+      if (s === 'solana' || s === 'sol') return 'sol';
+      if (s === 'ethereum' || s === 'eth') return 'eth';
+      if (s === 'bsc' || s === 'bnb') return 'bsc';
+      if (s === 'base') return 'base';
+      return s || 'sol';
+    }
+
+    // Smooth Catmull-Rom cubic Bezier sparkline
+    function buildCatmullRomSparklineSvg(values, isPositive) {
+      var arr = (Array.isArray(values) ? values : []).filter(function (x) { return Number.isFinite(Number(x)) && Number(x) > 0; });
+      if (arr.length < 2) {
+        var base = arr.length === 1 ? arr[0] : 1;
+        arr = [base * 0.996, base * 0.999, base * 1.001, base];
+      }
+      var W = 320, H = 56, padY = 6;
+      var min = Math.min.apply(null, arr);
+      var max = Math.max.apply(null, arr);
+      var span = (max - min) || (min * 0.01) || 1;
+      var pts = arr.map(function (v, i) {
+        return {
+          x: (i / (arr.length - 1)) * W,
+          y: H - padY - ((v - min) / span) * (H - padY * 2)
+        };
+      });
+      var d = 'M ' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+      for (var i = 0; i < pts.length - 1; i++) {
+        var p0 = pts[i > 0 ? i - 1 : i];
+        var p1 = pts[i];
+        var p2 = pts[i + 1];
+        var p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+        var c1x = p1.x + (p2.x - p0.x) / 6;
+        var c1y = p1.y + (p2.y - p0.y) / 6;
+        var c2x = p2.x - (p3.x - p1.x) / 6;
+        var c2y = p2.y - (p3.y - p1.y) / 6;
+        d += ' C ' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ', ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ', ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+      }
+      var stroke = isPositive ? '#10b981' : '#f43f5e';
+      var fillD = d + ' L ' + W + ' ' + H + ' L 0 ' + H + ' Z';
+      return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="w-full h-14 block overflow-visible" preserveAspectRatio="none" aria-hidden="true">' +
+        '<defs><linearGradient id="v185SlvGrad" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="' + stroke + '" stop-opacity="0.24"/>' +
+          '<stop offset="100%" stop-color="' + stroke + '" stop-opacity="0"/>' +
+        '</linearGradient></defs>' +
+        '<path d="' + fillD + '" fill="url(#v185SlvGrad)"/>' +
+        '<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<circle cx="' + pts[pts.length - 1].x.toFixed(1) + '" cy="' + pts[pts.length - 1].y.toFixed(1) + '" r="3.4" fill="' + stroke + '"/>' +
+      '</svg>';
+    }
+
+    function animatePriceValue(el, fromVal, toVal) {
+      if (!el) return;
+      if (slvRafId && typeof cancelAnimationFrame === 'function') {
+        cancelAnimationFrame(slvRafId);
+        slvRafId = 0;
+      }
+      if (!Number.isFinite(fromVal) || !Number.isFinite(toVal) || fromVal <= 0 || toVal <= 0 || fromVal === toVal || typeof requestAnimationFrame !== 'function') {
+        el.textContent = fmtPriceEn(toVal);
+        return;
+      }
+      var start = performance.now();
+      var dur = 720;
+      function step(now) {
+        var t = Math.min(1, (now - start) / dur);
+        var eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = fmtPriceEn(fromVal + (toVal - fromVal) * eased);
+        if (t < 1) slvRafId = requestAnimationFrame(step);
+        else slvRafId = 0;
+      }
+      slvRafId = requestAnimationFrame(step);
+    }
+
+    function triggerTickFlash(dir) {
+      var hero = document.getElementById('mfScrLiveHero');
+      var pxEl = document.getElementById('mfScrLivePrice');
+      var cls = dir > 0 ? 'v182-tick-up' : 'v182-tick-down';
+      [hero, pxEl].forEach(function (node) {
+        if (!node) return;
+        node.classList.remove('v182-tick-up', 'v182-tick-down');
+        void node.offsetWidth;
+        node.classList.add(cls);
+      });
+    }
+
+    function renderSlvContent(row) {
+      var hdr = document.getElementById('mfScrLiveHeader');
+      var body = document.getElementById('mfScrLiveBody');
+      if (!hdr || !body || !row) return;
+
+      var sym = String(row.symbol || '').toUpperCase();
+      var chShort = shortChainLabel(row.chain);
+      var chSlug = gmgnChainSlug(row.chain);
+      var addr = String(row.address || '');
+      var imgUrl = (typeof row.imageUrl === 'string' && /^https:\/\//i.test(row.imageUrl)) ? row.imageUrl : '';
+      var isReal = window.mfIsRealGemCandidate(row);
+      var isEarly = !isReal && window.mfIsEarlyMemeCandidate(row);
+
+      var badgeHtml = isReal
+        ? '<span class="mf-scr-real-gem-pill">' + window.mfGemDiamondSvgHtml(16) + '<span>جم واقعی</span></span>'
+        : (isEarly ? '<span class="mf-scr-early-meme-pill" title="موج تازه میم" aria-label="موج تازه میم">' + window.mfEarlyMemeDogeSvgHtml(16) + '<span>موج تازه میم</span></span>' : '');
+
+      var logoHtml = imgUrl
+        ? '<img src="' + esc(imgUrl) + '" alt="' + esc(sym) + '" class="w-9 h-9 rounded-full object-cover border border-slate-300/40 shrink-0" referrerpolicy="no-referrer"/>'
+        : '<div class="mf-gem-logo" style="width:36px;height:36px;font-size:11px;">' + esc(sym.slice(0, 2)) + '</div>';
+
+      hdr.innerHTML =
+        '<div class="flex items-center gap-2.5 min-w-0" dir="ltr">' +
+          logoHtml +
+          '<div class="min-w-0">' +
+            '<div class="flex items-center gap-1.5 flex-wrap">' +
+              '<h3 id="mfScrLiveTitle" class="text-[15.5px] font-black tracking-tight truncate">' + esc(sym) + '</h3>' +
+              '<span class="mf-gem-chain-pill">' + esc(chShort) + '</span>' +
+              badgeHtml +
+            '</div>' +
+            '<div class="flex items-center gap-1.5 mt-0.5 text-[10.5px] opacity-70">' +
+              '<span class="v185-slv-live-dot"></span>' +
+              '<span class="v185-slv-num font-bold tracking-wider">LIVE</span>' +
+              '<span class="truncate">' + esc(row.name || sym) + '</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<button type="button" id="mfScrLiveCloseBtn" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-base leading-none shrink-0" aria-label="بستن">×</button>';
+
+      var closeBtn = document.getElementById('mfScrLiveCloseBtn');
+      if (closeBtn) closeBtn.addEventListener('click', window.closeScreenerLiveViewer);
+
+      var px = finiteOrNull(row.priceUsd);
+      var h24 = finiteOrNull(row.changeH24);
+      var h1 = finiteOrNull(row.changeH1);
+      var pos = (h24 !== null ? h24 : (h1 !== null ? h1 : 0)) >= 0;
+      var mc = finiteOrNull(row.marketCapUsd) || finiteOrNull(row.fdvUsd) || 0;
+      var liq = finiteOrNull(row.liquidityUsd) || 0;
+      var vol = finiteOrNull(row.volumeH24) || 0;
+      var vl = finiteOrNull(row.vlRatio);
+      if (vl === null) vl = liq > 0 ? vol / liq : 0;
+
+      var buys = Number(row.buysH24) || 0;
+      var sells = Number(row.sellsH24) || 0;
+      var br = finiteOrNull(row.buyRatio);
+      if (br === null && (buys + sells) > 0) br = buys / (buys + sells);
+      var bPct = br !== null ? Math.max(0, Math.min(100, Math.round(br * 100))) : 50;
+
+      var sm = Number(row.smartMoneyCount) || 0;
+      var th = Number(row.topHuntersCount) || 0;
+      var sec = (row.security && typeof row.security === 'object') ? row.security : {};
+      var rugPct = (sec.rugRatio !== null && sec.rugRatio !== undefined && Number.isFinite(Number(sec.rugRatio))) ? Math.round(Number(sec.rugRatio) * 100) + '%' : '—';
+      var top10Pct = (sec.top10HolderRate !== null && sec.top10HolderRate !== undefined && Number.isFinite(Number(sec.top10HolderRate))) ? Math.round(Number(sec.top10HolderRate) * 100) + '%' : '—';
+      var safetyOk = row.safe !== false && (!row.safety || row.safety.status === 'safe');
+      var safetyLabel = (row.safety && row.safety.source ? String(row.safety.source).toUpperCase() : 'GoPlus/GMGN') + ' · ' + (safetyOk ? 'Safe' : 'Risk');
+
+      var dsUrl = String(row.pairUrl && /^https:\/\/dexscreener\.com/i.test(row.pairUrl) ? row.pairUrl : ('https://dexscreener.com/' + encodeURIComponent(chSlug === 'sol' ? 'solana' : (chSlug === 'eth' ? 'ethereum' : chSlug)) + '/' + encodeURIComponent(addr)));
+      var gmgnUrl = 'https://gmgn.ai/' + encodeURIComponent(chSlug) + '/token/' + encodeURIComponent(addr);
+
+      body.innerHTML =
+        '<div id="mfScrLiveHero" class="v185-slv-hero space-y-2">' +
+          '<div class="flex items-start justify-between gap-2" dir="ltr">' +
+            '<div>' +
+              '<div class="text-[10px] font-bold uppercase tracking-wider opacity-55">Live Price (10s)</div>' +
+              '<div id="mfScrLivePrice" class="v185-slv-num v182-num-flash text-[28px] font-black leading-tight tracking-tight">' + esc(fmtPriceEn(px)) + '</div>' +
+            '</div>' +
+            '<div class="flex flex-col items-end gap-1 pt-0.5">' +
+              '<span id="mfScrLiveChg24" class="mf-scr-pct-pill v185-slv-num ' + (h24 === null ? 'is-flat' : (h24 >= 0 ? 'is-pos' : 'is-neg')) + '" style="font-size:10.5px;padding:2px 8px;">24h ' + esc(fmtPctEn(h24)) + '</span>' +
+              '<span id="mfScrLiveChg1" class="mf-scr-pct-pill v185-slv-num ' + (h1 === null ? 'is-flat' : (h1 >= 0 ? 'is-pos' : 'is-neg')) + '" style="font-size:9.5px;padding:1px 7px;">1h ' + esc(fmtPctEn(h1)) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div id="mfScrLiveSpark">' + buildCatmullRomSparklineSvg(slvPriceHistory, pos) + '</div>' +
+        '</div>' +
+
+        '<div class="grid grid-cols-3 gap-2" dir="ltr">' +
+          '<div class="v185-slv-tile"><div class="text-[9.5px] font-bold uppercase opacity-55">MCap</div><div id="mfScrLiveMc" class="v185-slv-num text-[13.5px] font-black mt-0.5">' + esc(fmtCompactEn(mc)) + '</div></div>' +
+          '<div class="v185-slv-tile"><div class="text-[9.5px] font-bold uppercase opacity-55">Liquidity</div><div id="mfScrLiveLiq" class="v185-slv-num text-[13.5px] font-black mt-0.5">' + esc(fmtCompactEn(liq)) + '</div></div>' +
+          '<div class="v185-slv-tile"><div class="text-[9.5px] font-bold uppercase opacity-55">Vol 24h</div><div id="mfScrLiveVol" class="v185-slv-num text-[13.5px] font-black mt-0.5">' + esc(fmtCompactEn(vol)) + '</div></div>' +
+        '</div>' +
+
+        '<div class="v185-slv-tile space-y-1.5">' +
+          '<div class="flex items-center justify-between text-[10.5px] font-extrabold">' +
+            '<span>فشار خرید / فروش</span>' +
+            '<span class="v185-slv-num ' + (bPct >= 55 ? 'text-emerald-500' : (bPct <= 45 ? 'text-rose-500' : 'opacity-75')) + '">Buy ' + bPct + '%</span>' +
+          '</div>' +
+          '<div class="w-full h-2.5 rounded-full overflow-hidden flex bg-rose-500/80">' +
+            '<div style="width:' + bPct + '%;" class="h-full bg-emerald-500 transition-all duration-300"></div>' +
+          '</div>' +
+          '<div class="flex items-center justify-between text-[10px] font-bold v185-slv-num">' +
+            '<span class="text-emerald-600 dark:text-emerald-400">Buys: ' + buys.toLocaleString('en-US') + '</span>' +
+            '<span class="text-rose-600 dark:text-rose-400">Sells: ' + sells.toLocaleString('en-US') + '</span>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="grid grid-cols-2 gap-2" dir="ltr">' +
+          '<div class="v185-slv-tile"><div class="text-[9.5px] font-bold uppercase opacity-55">Smart Money / Hunters</div><div class="v185-slv-num text-[12px] font-black mt-0.5">SM ' + sm + ' · TH ' + th + '</div></div>' +
+          '<div class="v185-slv-tile"><div class="text-[9.5px] font-bold uppercase opacity-55">Safety</div><div class="v185-slv-num text-[11px] font-black mt-0.5 ' + (safetyOk ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500') + '">' + esc(safetyLabel) + '</div><div class="v185-slv-num text-[9.5px] opacity-65 mt-0.5">Rug ' + esc(rugPct) + ' · Top10 ' + esc(top10Pct) + '</div></div>' +
+          '<div class="v185-slv-tile"><div class="text-[9.5px] font-bold uppercase opacity-55">V/L Ratio</div><div class="v185-slv-num text-[12.5px] font-black mt-0.5">' + (vl > 0 ? vl.toFixed(2) + 'x' : '—') + '</div></div>' +
+          '<div class="v185-slv-tile"><div class="text-[9.5px] font-bold uppercase opacity-55">Pair Age</div><div class="v185-slv-num text-[12.5px] font-black mt-0.5">' + esc(fmtPairAgeEn(row.pairCreatedAt)) + '</div></div>' +
+        '</div>' +
+
+        '<div class="grid grid-cols-4 gap-1.5 pt-1">' +
+          '<button type="button" id="mfScrLiveCopyBtn" class="v185-slv-act-btn ios-press">کپی آدرس</button>' +
+          '<a href="' + esc(dsUrl) + '" target="_blank" rel="noopener noreferrer" class="v185-slv-act-btn ios-press v185-slv-num">DexScreener ↗</a>' +
+          '<a href="' + esc(gmgnUrl) + '" target="_blank" rel="noopener noreferrer" class="v185-slv-act-btn ios-press v185-slv-num">GMGN ↗</a>' +
+          '<button type="button" id="mfScrLiveChartBtn" class="v185-slv-act-btn ios-press">نمودار</button>' +
+        '</div>';
+
+      var copyBtn = document.getElementById('mfScrLiveCopyBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          if (!addr) return;
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(addr).catch(function () {});
+          }
+          copyBtn.textContent = 'کپی شد ✓';
+          setTimeout(function () { if (copyBtn) copyBtn.textContent = 'کپی آدرس'; }, 1500);
+        });
+      }
+      var chartBtn = document.getElementById('mfScrLiveChartBtn');
+      if (chartBtn) {
+        chartBtn.addEventListener('click', function () {
+          var targetRow = slvActiveRow;
+          window.closeScreenerLiveViewer();
+          if (targetRow && typeof openScreenerDetailSheet === 'function') {
+            openScreenerDetailSheet(targetRow);
+          }
+        });
+      }
+    }
+
+    async function pollDexScreenerLive(addr) {
+      if (!addr || !slvActiveRow) return;
+      var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      var tid = ctrl ? setTimeout(function () { ctrl.abort(); }, FETCH_TIMEOUT_MS) : null;
+      try {
+        var res = await fetch('https://api.dexscreener.com/latest/dex/tokens/' + encodeURIComponent(addr), ctrl ? { signal: ctrl.signal } : undefined);
+        if (!res || !res.ok) return;
+        var json = await res.json();
+        var pairs = (json && Array.isArray(json.pairs)) ? json.pairs : [];
+        if (!pairs.length) return;
+        pairs.sort(function (a, b) {
+          var la = (a && a.liquidity && Number(a.liquidity.usd)) || 0;
+          var lb = (b && b.liquidity && Number(b.liquidity.usd)) || 0;
+          return lb - la;
+        });
+        var best = pairs[0];
+        if (!best || !slvActiveRow) return;
+        var nextPx = finiteOrNull(best.priceUsd);
+        if (nextPx !== null && nextPx > 0) {
+          var prevPx = slvLastPrice;
+          slvLastPrice = nextPx;
+          slvPriceHistory.push(nextPx);
+          if (slvPriceHistory.length > 24) slvPriceHistory.shift();
+          slvActiveRow = Object.assign({}, slvActiveRow, {
+            priceUsd: nextPx,
+            changeH24: (best.priceChange && finiteOrNull(best.priceChange.h24) !== null) ? Number(best.priceChange.h24) : slvActiveRow.changeH24,
+            changeH1: (best.priceChange && finiteOrNull(best.priceChange.h1) !== null) ? Number(best.priceChange.h1) : slvActiveRow.changeH1,
+            liquidityUsd: (best.liquidity && finiteOrNull(best.liquidity.usd) !== null) ? Number(best.liquidity.usd) : slvActiveRow.liquidityUsd,
+            volumeH24: (best.volume && finiteOrNull(best.volume.h24) !== null) ? Number(best.volume.h24) : slvActiveRow.volumeH24,
+            marketCapUsd: finiteOrNull(best.marketCap) !== null ? Number(best.marketCap) : slvActiveRow.marketCapUsd
+          });
+          var pxEl = document.getElementById('mfScrLivePrice');
+          if (pxEl) animatePriceValue(pxEl, prevPx, nextPx);
+          var sparkEl = document.getElementById('mfScrLiveSpark');
+          if (sparkEl) {
+            var pos = (finiteOrNull(slvActiveRow.changeH24) !== null ? slvActiveRow.changeH24 : 0) >= 0;
+            sparkEl.innerHTML = buildCatmullRomSparklineSvg(slvPriceHistory, pos);
+          }
+          var mcEl = document.getElementById('mfScrLiveMc');
+          if (mcEl) mcEl.textContent = fmtCompactEn(slvActiveRow.marketCapUsd || slvActiveRow.fdvUsd);
+          var liqEl = document.getElementById('mfScrLiveLiq');
+          if (liqEl) liqEl.textContent = fmtCompactEn(slvActiveRow.liquidityUsd);
+          var volEl = document.getElementById('mfScrLiveVol');
+          if (volEl) volEl.textContent = fmtCompactEn(slvActiveRow.volumeH24);
+          if (prevPx !== null && nextPx !== prevPx) {
+            triggerTickFlash(nextPx > prevPx ? 1 : -1);
+          }
+        }
+      } catch (_e) {
+        // Silent fallback: keep last known values on timeout/network failure
+      } finally {
+        if (tid) clearTimeout(tid);
+      }
+    }
+
+    window.openScreenerLiveViewer = function (row) {
+      var sheet = document.getElementById('mfScrLiveSheet');
+      var bd = document.getElementById('mfScrLiveBackdrop');
+      if (!sheet || !bd || !row) return;
+
+      slvActiveRow = Object.assign({}, row);
+      var initPx = finiteOrNull(row.priceUsd);
+      slvLastPrice = initPx;
+      slvPriceHistory = (initPx !== null && initPx > 0) ? [initPx * 0.992, initPx * 0.997, initPx] : [];
+
+      renderSlvContent(slvActiveRow);
+      bd.classList.add('open');
+      sheet.classList.add('open');
+      bd.setAttribute('aria-hidden', 'false');
+
+      if (!slvLockHeld && typeof window.__mfScrollLockAcquire === 'function') {
+        window.__mfScrollLockAcquire('scr-live-viewer');
+        slvLockHeld = true;
+      }
+
+      if (slvTimer) clearInterval(slvTimer);
+      var addr = String(row.address || '').trim();
+      if (addr) {
+        pollDexScreenerLive(addr);
+        slvTimer = setInterval(function () { pollDexScreenerLive(addr); }, POLL_MS);
+      }
+    };
+
+    window.closeScreenerLiveViewer = function () {
+      var sheet = document.getElementById('mfScrLiveSheet');
+      var bd = document.getElementById('mfScrLiveBackdrop');
+      if (sheet) sheet.classList.remove('open');
+      if (bd) {
+        bd.classList.remove('open');
+        bd.setAttribute('aria-hidden', 'true');
+      }
+      if (slvTimer) {
+        clearInterval(slvTimer);
+        slvTimer = null;
+      }
+      if (slvRafId && typeof cancelAnimationFrame === 'function') {
+        cancelAnimationFrame(slvRafId);
+        slvRafId = 0;
+      }
+      slvActiveRow = null;
+      if (slvLockHeld && typeof window.__mfScrollLockRelease === 'function') {
+        window.__mfScrollLockRelease('scr-live-viewer');
+        slvLockHeld = false;
+      }
+    };
+
+    var bdEl = document.getElementById('mfScrLiveBackdrop');
+    if (bdEl) bdEl.addEventListener('click', window.closeScreenerLiveViewer);
+  })();
+  </script>
 
 </body>
 </html>
