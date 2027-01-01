@@ -47808,18 +47808,30 @@ ${JSON.stringify(compactPayload)}`;
     const venues = workerVenues.length ? workerVenues : (Array.isArray(_pdxLlamaFallback) ? _pdxLlamaFallback : []);
     const wallets = Array.isArray(d.trackedWallets) ? d.trackedWallets : [];
 
-    const venueRows = venues.map(v => `
+    const venueRows = venues.map(v => {
+      const v24 = v.vol24hUsd ?? v.total24h;
+      const vOi = v.oiUsd ?? v.totalOiUsd;
+      const v7 = v.vol7dUsd ?? v.total7d;
+      const v30 = v.vol30dUsd ?? v.total30d;
+      const subText = (v7 != null || v30 != null)
+        ? `7d ${fmtUsdCompact(v7)} • 30d ${fmtUsdCompact(v30)}`
+        : `OI ${vOi != null ? fmtUsdCompact(vOi) : '—'}${v.perpPairs ? ' • ' + v.perpPairs + ' pairs' : ''}`;
+      const rightSub = (v.change1dPct != null)
+        ? `<span class="v156-chg-badge ${chgClass(v.change1dPct)}">${fmtPct(v.change1dPct, true)}</span>`
+        : `<span style="font-size:9.5px;color:#94a3b8;">24h Vol</span>`;
+      return `
       <div class="v156-row" data-mk-filter="${esc(v.name)} ${esc(v.key)} perp dex volume">
         <div>
           <div style="font-size:12px;font-weight:800;">${esc(v.name)}</div>
-          <div style="font-size:10px;color:#94a3b8;">7d ${fmtUsdCompact(v.total7d)} • 30d ${fmtUsdCompact(v.total30d)}</div>
+          <div style="font-size:10px;color:#94a3b8;">${subText}</div>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:12px;font-weight:800;">${fmtUsdCompact(v.total24h)}</div>
-          <span class="v156-chg-badge ${chgClass(v.change1dPct)}">${fmtPct(v.change1dPct, true)}</span>
+          <div style="font-size:12px;font-weight:800;">${fmtUsdCompact(v24)}</div>
+          ${rightSub}
         </div>
       </div>
-    `).join('');
+    `;
+    }).join('');
 
     let traceHtml = '';
     if (_traceLoading) {
@@ -47843,8 +47855,8 @@ ${JSON.stringify(compactPayload)}`;
                 <span style="font-size:10px;color:#94a3b8;"> ${p.leverage ? p.leverage + 'x' : ''} • Entry ${fmtPrice(p.entryPx)}</span>
               </div>
               <div style="text-align:right;font-size:10.5px;">
-                <div style="font-weight:800;color:${Number(p.unrealizedPnl) >= 0 ? '#10b981' : '#f43f5e'};">${fmtUsdCompact(p.unrealizedPnl)}</div>
-                <div style="font-size:9.5px;color:#94a3b8;">Liq ${p.liquidationPx != null ? fmtPrice(p.liquidationPx) : '—'}</div>
+                <div style="font-weight:800;color:${(() => { const _up = p.unrealizedPnlUsd ?? p.unrealizedPnl; return (_up != null && Number(_up) >= 0) ? '#10b981' : '#f43f5e'; })()};">${fmtUsdCompact(p.unrealizedPnlUsd ?? p.unrealizedPnl)}</div>
+                <div style="font-size:9.5px;color:#94a3b8;">Liq ${(p.liqPx ?? p.liquidationPx) != null ? fmtPrice(p.liqPx ?? p.liquidationPx) : '—'}</div>
               </div>
             </div>
           `).join('') : `<div style="font-size:11px;color:#94a3b8;">No open perpetual positions.</div>`}
@@ -47875,19 +47887,19 @@ ${JSON.stringify(compactPayload)}`;
             ${w.positions.slice(0, 4).map(p => `
               <div style="display:flex;justify-content:space-between;font-size:10.5px;">
                 <span><span class="v156-side-pill ${p.side === 'Long' ? 'is-long' : 'is-short'}">${esc(p.side)}</span> <strong>${esc(p.coin)}</strong> ${p.leverage ? p.leverage + 'x' : ''} @ ${fmtPrice(p.entryPx)}</span>
-                <span style="font-weight:700;color:${Number(p.unrealizedPnl) >= 0 ? '#10b981' : '#f43f5e'};">${fmtUsdCompact(p.unrealizedPnl)}</span>
+                <span style="font-weight:700;color:${(() => { const _up = p.unrealizedPnlUsd ?? p.unrealizedPnl; return (_up != null && Number(_up) >= 0) ? '#10b981' : '#f43f5e'; })()};">${fmtUsdCompact(p.unrealizedPnlUsd ?? p.unrealizedPnl)}</span>
               </div>
             `).join('')}
           </div>
-        ` : `<div style="font-size:10px;color:#94a3b8;margin-top:3px;">${w.ok ? 'No open positions.' : 'Unavailable right now.'}</div>`}
+        ` : `<div style="font-size:10px;color:#94a3b8;margin-top:3px;">${(w.ok === true || (w.ok === undefined && w.accountValueUsd != null)) ? 'No open positions.' : 'Unavailable right now.'}</div>`}
       </div>
     `).join('');
 
     expHost.innerHTML = `
       <div class="v156-mk-card">
         <div class="v156-mk-sec-label">
-          <span>PERP DEX COMPARISON (24H / 7D / 30D)</span>
-          <span>DEFILLAMA</span>
+          <span>PERP DEX COMPARISON (24H VOL / OI)</span>
+          <span>${String(d.venuesSource || (venues[0] && venues[0].source) || 'coingecko').toUpperCase().replace(/[^A-Z0-9-]/g, '')}</span>
         </div>
         ${venueRows || `<div style="font-size:11.5px;color:#94a3b8;">Loading venue volumes...</div>`}
       </div>
@@ -48124,7 +48136,7 @@ ${JSON.stringify(compactPayload)}`;
             vol24h: Number(item.vol24h ?? item.volume24hUsd ?? 0) || 0,
             oiUsd: Number(item.oiUsd ?? item.openInterestUsd ?? 0) || 0,
             funding8h: Number.isFinite(f8) ? f8 : null,
-            change24h: Number.isFinite(Number(item.change24h ?? item.change24hPct)) ? Number(item.change24h ?? item.change24hPct) : null
+            change24h: (() => { const _cv = item.change24h ?? item.change24hPct; return (_cv !== null && _cv !== undefined && _cv !== '' && Number.isFinite(Number(_cv))) ? Number(_cv) : null; })()
           };
         });
       }
@@ -48152,7 +48164,12 @@ ${JSON.stringify(compactPayload)}`;
 
     function _v164MergePerp(workerRaw, directRaw) {
       const wHl = _v164NormalizeVenue(workerRaw && workerRaw.hyperliquid, true);
-      const wAs = _v164NormalizeVenue(workerRaw && workerRaw.aster, false);
+      const _asRaw = workerRaw && workerRaw.aster ? Object.assign({}, workerRaw.aster) : null;
+      if (_asRaw && !Number(_asRaw.totalOiUsd || 0) && workerRaw && Array.isArray(workerRaw.venues)) {
+        const _asCg = workerRaw.venues.find(v => v && v.key === 'aster');
+        if (_asCg && Number(_asCg.oiUsd ?? _asCg.totalOiUsd) > 0) _asRaw.totalOiUsd = Number(_asCg.oiUsd ?? _asCg.totalOiUsd);
+      }
+      const wAs = _v164NormalizeVenue(_asRaw, false);
       const dHl = _v164NormalizeVenue(directRaw && directRaw.hyperliquid, true);
       const dAs = _v164NormalizeVenue(directRaw && directRaw.aster, false);
 
@@ -48277,7 +48294,7 @@ ${JSON.stringify(compactPayload)}`;
               size: Math.abs(Number(p.szi)),
               entryPx: Number(p.entryPx),
               leverage: p.leverage && p.leverage.value ? Number(p.leverage.value) : null,
-              unrealizedPnl: Number(p.unrealizedPnl || 0),
+              unrealizedPnl: Number(p.unrealizedPnlUsd ?? p.unrealizedPnl ?? 0),
               liquidationPx: p.liquidationPx != null ? Number(p.liquidationPx) : null
             }));
           const rawFills = (flRes.status === 'fulfilled' && Array.isArray(flRes.value)) ? flRes.value : [];
