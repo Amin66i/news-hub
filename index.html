@@ -1178,17 +1178,24 @@ body.dark .v178-pnl90-badge {
     .v175-wallet-link {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
       font-size: 10.5px;
       font-weight: 600;
       color: var(--lpv-text-secondary);
       text-decoration: none;
-      padding: 2px 7px;
+      padding: 3px 8px;
       border-radius: var(--lpv-radius-pill);
       border: 1px solid var(--lpv-glass-hairline);
       background: var(--lpv-glass-bg-soft);
       white-space: nowrap;
+      flex-shrink: 0;
       transition: all 0.2s;
+    }
+    .v175-wallet-link svg {
+      width: 12px;
+      height: 12px;
+      display: block;
+      flex-shrink: 0;
     }
     .v175-wallet-link:hover {
       color: var(--lpv-text-primary);
@@ -1559,19 +1566,32 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
       100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.0); }
     }
     @keyframes v182TickUpText {
-      0%   { text-shadow: none; }
-      24%  { text-shadow: 0 0 14px rgba(16, 185, 129, 0.55); filter: brightness(1.08); }
-      100% { text-shadow: none; filter: none; }
+      0%   { background-color: rgba(16, 185, 129, 0); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); text-shadow: none; }
+      18%  { background-color: rgba(16, 185, 129, 0.16); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16); text-shadow: 0 0 10px rgba(16, 185, 129, 0.35); }
+      100% { background-color: rgba(16, 185, 129, 0); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); text-shadow: none; }
     }
     @keyframes v182TickDownText {
-      0%   { text-shadow: none; }
-      24%  { text-shadow: 0 0 14px rgba(244, 63, 94, 0.55); filter: brightness(1.08); }
-      100% { text-shadow: none; filter: none; }
+      0%   { background-color: rgba(244, 63, 94, 0); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); text-shadow: none; }
+      18%  { background-color: rgba(244, 63, 94, 0.16); box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.16); text-shadow: 0 0 10px rgba(244, 63, 94, 0.35); }
+      100% { background-color: rgba(244, 63, 94, 0); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); text-shadow: none; }
     }
+    @keyframes v182TickUpTextDark {
+      0%   { background-color: rgba(16, 185, 129, 0); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); text-shadow: none; }
+      18%  { background-color: rgba(16, 185, 129, 0.22); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22); text-shadow: 0 0 12px rgba(52, 211, 153, 0.45); }
+      100% { background-color: rgba(16, 185, 129, 0); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); text-shadow: none; }
+    }
+    @keyframes v182TickDownTextDark {
+      0%   { background-color: rgba(244, 63, 94, 0); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); text-shadow: none; }
+      18%  { background-color: rgba(244, 63, 94, 0.22); box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.22); text-shadow: 0 0 12px rgba(251, 113, 133, 0.45); }
+      100% { background-color: rgba(244, 63, 94, 0); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); text-shadow: none; }
+    }
+    .v182-num-flash { border-radius: 6px; }
     .v175-lpv-hero.v182-tick-up { animation: v182TickUpHero 1000ms ease-out; }
     .v175-lpv-hero.v182-tick-down { animation: v182TickDownHero 1000ms ease-out; }
-    .v182-num-flash.v182-tick-up { animation: v182TickUpText 1000ms ease-out; }
-    .v182-num-flash.v182-tick-down { animation: v182TickDownText 1000ms ease-out; }
+    .v182-num-flash.v182-tick-up { animation: v182TickUpText 700ms ease-out; }
+    .v182-num-flash.v182-tick-down { animation: v182TickDownText 700ms ease-out; }
+    html[data-theme="dark"] .v182-num-flash.v182-tick-up { animation: v182TickUpTextDark 700ms ease-out; }
+    html[data-theme="dark"] .v182-num-flash.v182-tick-down { animation: v182TickDownTextDark 700ms ease-out; }
 
     /* v180: Crisp, balanced iPhone typography for Top Markets (24h) & 8h Funding Spread */
     .v180-pdx-px {
@@ -2189,6 +2209,7 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
       display: flex;
       flex-direction: column;
       gap: 10px;
+      padding: 13px 14px 0;
       margin-bottom: 10px;
     }
     .v191-wallet-row1 {
@@ -2223,9 +2244,12 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
       padding: 8px 10px;
-      border-radius: 14px;
-      background: rgba(15, 23, 42, 0.035);
-      border: 1px solid rgba(15, 23, 42, 0.06);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
     html[data-theme="dark"] .v191-wallet-stat-grid {
       background: rgba(255, 255, 255, 0.04);
@@ -24029,9 +24053,18 @@ function normalizePersianGlossaryTerms(rawText) {
           }
         }, { passive: true });
       }
+      // v199: Single source of truth for Market Pulse (#onchainMetricsSection) visibility across all tabs
+      window.__mfShouldShowOnchainMetrics = function () {
+        const hasInline = Boolean(window.__mfActiveInlineSection);
+        const isBookmarks = Boolean(typeof state !== 'undefined' && state && state.onlyBookmarks);
+        const tab = (typeof state !== 'undefined' && state && state.activeTab) || 'crypto';
+        return !hasInline && !isBookmarks && tab === 'markets' && window.__v156MarketsView !== 'perp';
+      };
       window.__v192SyncTabPanels = function () {
         if (typeof window.__v194HideTmTooltip === 'function') window.__v194HideTmTooltip();
-        if (typeof state !== 'undefined' && state && state.activeTab === 'fundamental' && typeof window.__v196FetchPublicMacroBriefing === 'function') { setTimeout(() => { window.__v196FetchPublicMacroBriefing(); }, 80); }
+        if (typeof state !== 'undefined' && state && state.activeTab === 'fundamental' && typeof window.__v196FetchPublicMacroBriefing === 'function') {
+          window.__v196FetchPublicMacroBriefing();
+        }
         const hasInline = Boolean(window.__mfActiveInlineSection);
         const isBookmarks = Boolean(state && state.onlyBookmarks);
         const tab = (state && state.activeTab) || 'crypto';
@@ -24041,6 +24074,7 @@ function normalizePersianGlossaryTerms(rawText) {
         const isLiqTab = !hasInline && !isBookmarks && tab === 'liqmap';
         const isNewsHubTab = !hasInline && (isBookmarks || tab === 'crypto' || tab === 'analysts');
         const isAnalystsTab = !hasInline && !isBookmarks && tab === 'analysts';
+        const showOnchainMetrics = window.__mfShouldShowOnchainMetrics();
         const hideHeaderSearch = hasInline || isWatchlistTab || isMarketsTab || isLiqTab;
 
         // Always hide non-active panels cleanly first
@@ -24059,7 +24093,7 @@ function normalizePersianGlossaryTerms(rawText) {
         } else {
           _mfShowPanelSync('headerSearchWrap');
         }
-        if (!isAnalystsTab && !(isMarketsTab && window.__v156MarketsView !== 'perp')) {
+        if (!showOnchainMetrics) {
           _mfHidePanelSync('onchainMetricsSection');
         }
 
@@ -24070,7 +24104,7 @@ function normalizePersianGlossaryTerms(rawText) {
           _mfShowPanelSync('cryptoWatchlistSection');
         } else if (isMarketsTab) {
           _mfShowPanelSync('marketsTabSection');
-          if (window.__v156MarketsView !== 'perp') _mfShowPanelSync('onchainMetricsSection');
+          if (showOnchainMetrics) _mfShowPanelSync('onchainMetricsSection');
         } else if (isLiqTab) {
           _mfShowPanelSync('liqMapTabSection');
         } else if (isFundamentalTab) {
@@ -24081,7 +24115,6 @@ function normalizePersianGlossaryTerms(rawText) {
           if (!isBookmarks) _mfShowPanelSync('v156NewsSegOuter');
           _mfShowPanelSync('floatingFilterBar');
           _mfShowPanelSync('feedContainer');
-          if (isAnalystsTab) _mfShowPanelSync('onchainMetricsSection');
         }
         const _brkBtn = document.getElementById('breakingToggleBtn');
         if (_brkBtn) _brkBtn.classList.toggle('hidden', isAnalystsTab || isWatchlistTab || isMarketsTab || isLiqTab || isFundamentalTab || hasInline);
@@ -25380,8 +25413,13 @@ function normalizePersianGlossaryTerms(rawText) {
         const wBase = String((wCfg && wCfg.url) || 'https://api.myfeed.agency').trim().replace(/\/+$/, '');
         if (!wBase) return false;
         _v196PublicBriefingInFlight = true;
+        if (typeof renderMacroBriefing === 'function' && (!Array.isArray(state.briefings) || state.briefings.length === 0)) {
+          renderMacroBriefing();
+        }
+        const ctrl = (typeof AbortController === 'function') ? new AbortController() : null;
+        const tid = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
         try {
-          const r = await fetch(`${wBase}/api/macro-briefing`, { cache: 'no-store' });
+          const r = await fetch(`${wBase}/api/macro-briefing`, ctrl ? { signal: ctrl.signal } : undefined);
           if (!r || !r.ok) return false;
           const j = await r.json().catch(() => null);
           const br = j && j.briefing && j.briefing.title ? j.briefing : null;
@@ -25399,7 +25437,11 @@ function normalizePersianGlossaryTerms(rawText) {
         } catch (_e) {
           return false;
         } finally {
+          if (tid) clearTimeout(tid);
           _v196PublicBriefingInFlight = false;
+          if (typeof renderMacroBriefing === 'function' && (!Array.isArray(state.briefings) || state.briefings.length === 0)) {
+            renderMacroBriefing();
+          }
         }
       }
       window.__v196FetchPublicMacroBriefing = fetchPublicDailyMacroBriefing;
@@ -26791,7 +26833,7 @@ function normalizePersianGlossaryTerms(rawText) {
         document.body.classList.toggle('is-liqmap-tab', _isLqTabNow);
         document.body.classList.toggle('is-inline-tool-tab', _hasInlineTabNow);
         const _isDesktopV4Tabs = (typeof window !== 'undefined') && window.innerWidth >= 1024;
-        if ((_isDesktopV4Tabs && state.activeTab !== 'watchlist') || (!state.onlyBookmarks && (state.activeTab === 'analysts' || state.activeTab === 'markets'))) {
+        if (!state.onlyBookmarks && state.activeTab === 'markets') {
           if (typeof window.ensureMarketPulseLoaded === 'function') window.ensureMarketPulseLoaded(false);
           if (typeof fetchLiveOnchainStats === 'function') fetchLiveOnchainStats(false);
         }
@@ -27492,7 +27534,24 @@ function normalizePersianGlossaryTerms(rawText) {
         }
         let current = state.briefings.find(b => b.id === state.activeBriefingId) || state.briefings[0];
         if (!current) {
-          macroBriefingSection.innerHTML = '';
+          if (_v196PublicBriefingInFlight || briefingGenerating) {
+            macroBriefingSection.innerHTML = `
+              <div class="briefing-card glass-surface rounded-[22px] p-4 animate-pulse" aria-busy="true" aria-label="در حال دریافت بریفینگ اقتصاد کلان">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <div class="h-4 w-36 rounded-full bg-slate-400/20"></div>
+                  <div class="h-5 w-28 rounded-full bg-sky-400/20"></div>
+                </div>
+                <div class="h-5 w-4/5 rounded-lg bg-slate-400/25 mb-2"></div>
+                <div class="h-3.5 w-3/5 rounded-lg bg-slate-400/15 mb-3"></div>
+                <div class="flex items-center gap-2 overflow-hidden">
+                  <div class="h-6 w-24 rounded-full bg-slate-400/15 shrink-0"></div>
+                  <div class="h-6 w-24 rounded-full bg-slate-400/15 shrink-0"></div>
+                  <div class="h-6 w-20 rounded-full bg-slate-400/15 shrink-0"></div>
+                </div>
+              </div>`;
+          } else {
+            macroBriefingSection.innerHTML = '';
+          }
           return;
         }
         state.activeBriefingId = current.id;
@@ -29725,10 +29784,9 @@ function normalizePersianGlossaryTerms(rawText) {
         if (!onchainMetricsSection) return;
         const isDesktopV4 = (typeof window !== 'undefined') && window.innerWidth >= 1024;
         syncOnchainMetricsPlacement(isDesktopV4);
-        const isMarketsPulse = !state.onlyBookmarks && state.activeTab === 'markets' && window.__v156MarketsView !== 'perp';
-        const show = isDesktopV4
-          ? (state.activeTab !== 'watchlist' && state.activeTab !== 'liqmap' && !(state.activeTab === 'markets' && window.__v156MarketsView === 'perp'))
-          : isMarketsPulse;
+        const show = (typeof window.__mfShouldShowOnchainMetrics === 'function')
+          ? window.__mfShouldShowOnchainMetrics()
+          : (!window.__mfActiveInlineSection && !state.onlyBookmarks && state.activeTab === 'markets' && window.__v156MarketsView !== 'perp');
         onchainMetricsSection.classList.toggle('hidden', !show);
         const _dg = document.getElementById('desktopMainGrid');
         if (_dg) _dg.classList.toggle('is-full-width', isDesktopV4 && (state.activeTab === 'watchlist' || state.activeTab === 'liqmap'));
@@ -30141,7 +30199,7 @@ function normalizePersianGlossaryTerms(rawText) {
           } else if (state.activeTab === 'fundamental') {
             generateDailyMacroBriefing({ force: false, silent: true });
           }
-          if (((typeof window !== 'undefined') && window.innerWidth >= 1024 && state.activeTab !== 'watchlist') || (!state.onlyBookmarks && (state.activeTab === 'analysts' || state.activeTab === 'markets'))) {
+          if (!state.onlyBookmarks && state.activeTab === 'markets') {
             if (typeof fetchLiveOnchainStats === 'function') fetchLiveOnchainStats(false);
             if (typeof window.ensureMarketPulseLoaded === 'function') window.ensureMarketPulseLoaded(false);
           }
@@ -38106,11 +38164,16 @@ ${JSON.stringify(compactPayload)}`;
           const freshImages = Array.isArray(p.images) ? p.images.filter(u => /^https:\/\//i.test(String(u || ''))) : [];
           if (existingSet.has(pid)) {
             const ex = existingById.get(pid);
-            const hasExistingImg = ex && ((typeof ex.image === 'string' && ex.image.trim()) || (Array.isArray(ex.images) && ex.images.length > 0));
-            if (ex && !hasExistingImg && freshImages.length > 0) {
-              ex.images = freshImages;
-              ex.image = freshImages[0];
-              backfilledImagesCount++;
+            if (ex) {
+              const prevArr = Array.isArray(ex.images)
+                ? ex.images.filter(u => /^https:\/\//i.test(String(u || '')))
+                : (typeof ex.image === 'string' && /^https:\/\//i.test(ex.image.trim()) ? [ex.image.trim()] : []);
+              const changed = prevArr.length !== freshImages.length || prevArr.some((u, idx) => u !== freshImages[idx]);
+              if (changed) {
+                ex.images = freshImages;
+                ex.image = freshImages[0] || '';
+                backfilledImagesCount++;
+              }
             }
             continue;
           }
@@ -42559,7 +42622,7 @@ ${JSON.stringify(compactPayload)}`;
 <script id="myfeed-sw-anticache">
   (function () {
     if (!('serviceWorker' in navigator)) return;
-    var SW_URL = './sw.js?v=42-swr-instant-20270101';
+    var SW_URL = './sw.js?v=44-perpui-20270101';
     var swRegPromise = null;
 
     function ensureSW() {
@@ -49972,10 +50035,7 @@ ${JSON.stringify(compactPayload)}`;
       const _rAll = window.__mfRenderAll || (typeof renderAll === 'function' ? renderAll : null);
       if (typeof _rAll === 'function') _rAll();
       if (typeof window.__v156SyncNewsSegUI === 'function') window.__v156SyncNewsSegUI();
-      if (targetTab === 'analysts') {
-        if (typeof window.fetchLiveOnchainStats === 'function') window.fetchLiveOnchainStats(false);
-        if (typeof window.ensureMarketPulseLoaded === 'function') window.ensureMarketPulseLoaded(false);
-      }
+      // v199: Do not eagerly fetch/render Market Pulse when switching to Analysis tab
       // Restore independent scroll position for target segment
       const restoreY = Number(window.__v156NewsScroll[view] || 0);
       requestAnimationFrame(() => window.scrollTo({ top: restoreY, behavior: 'auto' }));
@@ -50693,7 +50753,7 @@ ${JSON.stringify(compactPayload)}`;
                 </div>
               </div>
             </div>
-            <a href="${esc(_expUrl)}" target="_blank" rel="noopener noreferrer" class="v175-wallet-link shrink-0" dir="rtl">اکسپلورر ↗</a>
+            <a href="${esc(_expUrl)}" target="_blank" rel="noopener noreferrer" class="v175-wallet-link shrink-0" dir="ltr" style="white-space:nowrap;flex-shrink:0;">${window.__v179ExMarkSvg(_ex, true)}<span>${_exLabel} ↗</span></a>
           </div>
           <div class="v191-wallet-stat-grid" dir="rtl">
             <div class="v191-wallet-stat-cell">
@@ -50775,7 +50835,7 @@ ${JSON.stringify(compactPayload)}`;
         <div class="v156-mk-card">
           <div class="v156-mk-sec-label">
             <span>TRACKED PUBLIC WALLETS</span>
-            <span class="v175-num v187-latin-num" dir="ltr">${wallets.length} LIVE</span>
+            <span class="v175-num v187-latin-num" dir="ltr" style="display:inline-flex;align-items:center;gap:6px;"><span class="v175-lpv-dot" aria-hidden="true"></span><span>${wallets.length} LIVE</span></span>
           </div>
           <div class="v175-filter-bar" role="tablist" aria-label="فیلتر صرافی">
             <button type="button" class="v175-filter-pill ${_wFilter === 'all' ? 'active' : ''}" data-v175-wf="all"><span>همه</span><span class="v175-filter-count v187-latin-num" dir="ltr">${wallets.length}</span></button>
