@@ -736,21 +736,21 @@
       --lpv-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
       --lpv-ease-sheet: cubic-bezier(0.18, 0.9, 0.24, 1);
 
-      /* Warm Ivory (Light) — exact Preview tokens */
-      --lpv-glass-bg: rgba(255, 252, 246, 0.72);
-      --lpv-glass-bg-strong: rgba(255, 253, 249, 0.86);
-      --lpv-glass-bg-soft: rgba(244, 237, 226, 0.65);
-      --lpv-glass-border: rgba(255, 255, 255, 0.88);
-      --lpv-glass-hairline: rgba(45, 36, 26, 0.08);
-      --lpv-glass-shadow: 0 18px 42px -18px rgba(48, 36, 22, 0.16), 0 2px 10px -2px rgba(48, 36, 22, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-      --lpv-glass-shadow-sm: 0 8px 20px -10px rgba(48, 36, 22, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-      --lpv-sheet-bg: rgba(251, 248, 242, 0.92);
-      --lpv-backdrop-bg: rgba(28, 22, 16, 0.42);
-      --lpv-text-primary: #1c1712;
-      --lpv-text-secondary: #685e52;
-      --lpv-text-tertiary: #8d8274;
-      --lpv-accent-ink: #171411;
-      --lpv-accent-ink-fg: #fdfaf5;
+      /* Cool Pure-White Liquid Glass (Light) — v179 header-matched tokens */
+      --lpv-glass-bg: rgba(255, 255, 255, 0.68);
+      --lpv-glass-bg-strong: rgba(255, 255, 255, 0.90);
+      --lpv-glass-bg-soft: rgba(241, 245, 249, 0.64);
+      --lpv-glass-border: rgba(255, 255, 255, 0.92);
+      --lpv-glass-hairline: rgba(15, 23, 42, 0.075);
+      --lpv-glass-shadow: 0 18px 42px -18px rgba(15, 23, 42, 0.12), 0 2px 10px -2px rgba(15, 23, 42, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      --lpv-glass-shadow-sm: 0 8px 20px -10px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --lpv-sheet-bg: rgba(255, 255, 255, 0.88);
+      --lpv-backdrop-bg: rgba(15, 23, 42, 0.36);
+      --lpv-text-primary: #0f172a;
+      --lpv-text-secondary: #475569;
+      --lpv-text-tertiary: #64748b;
+      --lpv-accent-ink: #0f172a;
+      --lpv-accent-ink-fg: #ffffff;
       --lpv-long: #047857;
       --lpv-long-bright: #059669;
       --lpv-long-bg: rgba(16, 185, 129, 0.13);
@@ -759,17 +759,17 @@
       --lpv-short-bright: #e11d48;
       --lpv-short-bg: rgba(244, 63, 94, 0.12);
       --lpv-short-border: rgba(244, 63, 94, 0.26);
-      --lpv-hl-color: #0d9488;
-      --lpv-hl-bg: rgba(13, 148, 136, 0.12);
-      --lpv-hl-border: rgba(13, 148, 136, 0.26);
+      --lpv-hl-color: #059669;
+      --lpv-hl-bg: rgba(16, 185, 129, 0.11);
+      --lpv-hl-border: rgba(16, 185, 129, 0.28);
       --lpv-lt-color: #2563eb;
       --lpv-lt-bg: rgba(37, 99, 235, 0.11);
       --lpv-lt-border: rgba(37, 99, 235, 0.25);
       --lpv-warn-text: #92400e;
-      --lpv-warn-bg: rgba(245, 158, 11, 0.13);
-      --lpv-warn-border: rgba(245, 158, 11, 0.28);
-      --lpv-pill-hover: rgba(45, 36, 26, 0.05);
-      --lpv-modal-frame-bg: #f1ebe0;
+      --lpv-warn-bg: rgba(245, 158, 11, 0.12);
+      --lpv-warn-border: rgba(245, 158, 11, 0.26);
+      --lpv-pill-hover: rgba(15, 23, 42, 0.045);
+      --lpv-modal-frame-bg: #f1f5f9;
     }
 
     /* Obsidian (Dark) — exact Preview tokens mapped to myFeed dark selectors */
@@ -798,9 +798,9 @@
       --lpv-short-bright: #f43f5e;
       --lpv-short-bg: rgba(244, 63, 94, 0.15);
       --lpv-short-border: rgba(251, 113, 133, 0.28);
-      --lpv-hl-color: #2dd4bf;
-      --lpv-hl-bg: rgba(45, 212, 191, 0.14);
-      --lpv-hl-border: rgba(45, 212, 191, 0.28);
+      --lpv-hl-color: #34d399;
+      --lpv-hl-bg: rgba(52, 211, 153, 0.14);
+      --lpv-hl-border: rgba(52, 211, 153, 0.30);
       --lpv-lt-color: #60a5fa;
       --lpv-lt-bg: rgba(96, 165, 250, 0.14);
       --lpv-lt-border: rgba(96, 165, 250, 0.28);
@@ -840,60 +840,125 @@
       unicode-bidi: isolate !important;
     }
 
-    /* Filter bar pill strip */
+    /* v179: Exact Header-Matching Frosted White Liquid Glass Segmented Pill Bar */
     .v175-filter-bar {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       padding: 4px;
       margin: 8px 0 12px;
-      border-radius: var(--lpv-radius-pill);
-      background: var(--lpv-glass-bg-soft);
-      border: 1px solid var(--lpv-glass-hairline);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.36);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    html[data-theme="dark"] .v175-filter-bar,
+    html.dark .v175-filter-bar,
+    body.dark .v175-filter-bar {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 6px 18px rgba(0, 0, 0, 0.22);
     }
     .v175-filter-pill {
       flex: 1;
+      min-width: 0;
       appearance: none;
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
-      color: var(--lpv-text-secondary);
+      color: #475569;
       font-family: var(--lpv-font-fa);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 8px 10px;
-      border-radius: var(--lpv-radius-pill);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 8px 8px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: all 0.25s var(--lpv-ease-spring);
+      transition: background 0.24s var(--lpv-ease-spring), color 0.2s ease, box-shadow 0.24s var(--lpv-ease-spring), border-color 0.2s ease, transform 0.16s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
       white-space: nowrap;
     }
+    html[data-theme="dark"] .v175-filter-pill,
+    html.dark .v175-filter-pill,
+    body.dark .v175-filter-pill {
+      color: #94a3b8;
+    }
     .v175-filter-pill:hover {
-      color: var(--lpv-text-primary);
-      background: var(--lpv-pill-hover);
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.40);
+    }
+    html[data-theme="dark"] .v175-filter-pill:hover,
+    html.dark .v175-filter-pill:hover,
+    body.dark .v175-filter-pill:hover {
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.08);
     }
     .v175-filter-pill:active { transform: scale(0.97); }
     .v175-filter-pill.active {
-      background: var(--lpv-accent-ink);
-      color: var(--lpv-accent-ink-fg);
-      box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.35);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff;
+    }
+    .v175-filter-pill.active[data-v175-wf="hyperliquid"] {
+      color: var(--lpv-hl-color);
+    }
+    .v175-filter-pill.active[data-v175-wf="lighter"] {
+      color: var(--lpv-lt-color);
+    }
+    html[data-theme="dark"] .v175-filter-pill.active,
+    html.dark .v175-filter-pill.active,
+    body.dark .v175-filter-pill.active {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      color: #f8fafc;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    html[data-theme="dark"] .v175-filter-pill.active[data-v175-wf="hyperliquid"],
+    html.dark .v175-filter-pill.active[data-v175-wf="hyperliquid"],
+    body.dark .v175-filter-pill.active[data-v175-wf="hyperliquid"] {
+      color: var(--lpv-hl-color);
+    }
+    html[data-theme="dark"] .v175-filter-pill.active[data-v175-wf="lighter"],
+    html.dark .v175-filter-pill.active[data-v175-wf="lighter"],
+    body.dark .v175-filter-pill.active[data-v175-wf="lighter"] {
+      color: var(--lpv-lt-color);
     }
     .v175-filter-count {
       font-size: 10px;
       font-weight: 700;
       padding: 1px 6px;
       border-radius: 999px;
-      background: rgba(128, 128, 128, 0.16);
+      background: rgba(15, 23, 42, 0.065);
+      color: #475569;
       line-height: 1.4;
     }
     .v175-filter-pill.active .v175-filter-count {
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(15, 23, 42, 0.08);
+      color: #0f172a;
+    }
+    .v175-filter-pill.active[data-v175-wf="hyperliquid"] .v175-filter-count {
+      background: var(--lpv-hl-bg);
+      color: var(--lpv-hl-color);
+    }
+    .v175-filter-pill.active[data-v175-wf="lighter"] .v175-filter-count {
+      background: var(--lpv-lt-bg);
+      color: var(--lpv-lt-color);
+    }
+    html[data-theme="dark"] .v175-filter-count,
+    html.dark .v175-filter-count,
+    body.dark .v175-filter-count {
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
     }
     html[data-theme="dark"] .v175-filter-pill.active .v175-filter-count,
-    html.dark .v175-filter-pill.active .v175-filter-count {
-      background: rgba(0, 0, 0, 0.14);
+    html.dark .v175-filter-pill.active .v175-filter-count,
+    body.dark .v175-filter-pill.active .v175-filter-count {
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
     }
 
     /* Wallet Cards Stack */
@@ -1061,9 +1126,9 @@
   unicode-bidi: isolate !important;
   font-variant-numeric: tabular-nums !important;
   font-feature-settings: "ss01" 0, "locl" 0 !important;
-  color: var(--lpv-pos, #0d9488);
-  background: rgba(13, 148, 136, 0.11);
-  border: 1px solid rgba(13, 148, 136, 0.24);
+  color: var(--lpv-hl-color, #059669);
+  background: rgba(16, 185, 129, 0.11);
+  border: 1px solid rgba(16, 185, 129, 0.26);
   white-space: nowrap;
 }
 html[data-theme="dark"] .v178-pnl90-badge,
@@ -1212,17 +1277,71 @@ body.dark .v178-pnl90-badge {
 }
 .v178-ex-ico {
   flex: 0 0 auto;
-  width: 13px;
-  height: 13px;
+  width: 15px;
+  height: 15px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  opacity: 0.92;
+  opacity: 0.96;
+  vertical-align: middle;
 }
 .v178-ex-ico svg {
-  width: 13px;
-  height: 13px;
+  width: 15px;
+  height: 15px;
   display: block;
+}
+.v179-ex-name-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.v179-ex-name-row .v178-ex-ico {
+  width: 16px;
+  height: 16px;
+}
+.v179-ex-name-row .v178-ex-ico svg {
+  width: 16px;
+  height: 16px;
+}
+.v179-ex-ico-hl { color: var(--lpv-hl-color); }
+.v179-ex-ico-lt { color: var(--lpv-lt-color); }
+.v179-ex-ico-aster { color: #d97706; }
+html[data-theme="dark"] .v179-ex-ico-aster,
+html.dark .v179-ex-ico-aster,
+body.dark .v179-ex-ico-aster { color: #fbbf24; }
+.v179-ex-ico-other { color: var(--lpv-text-secondary); }
+.v175-view-btn .v178-ex-ico,
+.v175-lpv-ext .v178-ex-ico {
+  width: 14px;
+  height: 14px;
+}
+.v175-view-btn .v178-ex-ico svg,
+.v175-lpv-ext .v178-ex-ico svg {
+  width: 14px;
+  height: 14px;
+}
+.v175-ex-badge .v178-ex-ico {
+  width: 12px;
+  height: 12px;
+}
+.v175-ex-badge .v178-ex-ico svg {
+  width: 12px;
+  height: 12px;
+}
+.v175-lpv-foot {
+  flex-wrap: nowrap;
+}
+.v175-lpv-ext.v179-ext-secondary {
+  flex: 0.82;
+  background: var(--lpv-glass-bg-soft);
+  color: var(--lpv-text-primary);
+  border: 1px solid var(--lpv-glass-hairline);
+  box-shadow: none;
+  font-size: 12px;
+  padding: 12px 12px;
+}
+.v175-lpv-ext.v179-ext-secondary:hover {
+  background: var(--lpv-pill-hover);
 }
 
     /* Modal Backdrop & Bottom Sheet — Exact Preview Port */
@@ -41360,7 +41479,7 @@ ${JSON.stringify(compactPayload)}`;
 <script id="myfeed-sw-anticache">
   (function () {
     if (!('serviceWorker' in navigator)) return;
-    var SW_URL = './sw.js?v=22-swr-instant-20270101';
+    var SW_URL = './sw.js?v=23-swr-instant-20270101';
     var SW_GUARD_KEY = 'myfeed_sw_reloaded_v18';
     var swRegPromise = null;
     var hasTriggeredReload = false;
@@ -49249,7 +49368,7 @@ ${JSON.stringify(compactPayload)}`;
       return `
       <div class="v156-row" data-mk-filter="${esc(v.name)} ${esc(v.key)} perp dex volume">
         <div>
-          <div style="font-size:12px;font-weight:800;">${esc(v.name)}</div>
+          <div class="v179-ex-name-row" style="font-size:12px;font-weight:800;">${window.__v179ExMarkSvg(v.key || v.name, true)}<span>${esc(v.name)}</span></div>
           <div style="font-size:10px;color:#94a3b8;">${subText}</div>
         </div>
         <div style="text-align:right;">
@@ -49333,16 +49452,28 @@ ${JSON.stringify(compactPayload)}`;
       if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
       return s.slice(0, 2).toUpperCase() || (ex === 'lighter' ? 'LT' : 'HL');
     };
-    window.__v178ExMarkSvg = function(ex) {
+    window.__v179ExMarkSvg = window.__v178ExMarkSvg = function(ex, tinted) {
   var k = String(ex || '').toLowerCase();
-  var svg = k.indexOf('lighter') !== -1
-    ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.6 2.2c.4 3.2-1.8 5.2-3.5 7.4C7.7 11.4 6.5 13.4 6.5 15.6c0 3.3 2.5 6.2 5.5 6.2 3.1 0 5.5-2.6 5.5-6.1 0-2.6-1.4-4.7-2.6-6.2-.2 1.7-.9 2.9-1.9 3.6.3-3.1-.1-7.4-.4-10.9z"/></svg>'
-    : (k.indexOf('aster') !== -1
-      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5v19M4.2 7.2l15.6 9.6M19.8 7.2L4.2 16.8"/></svg>'
-      : (k.indexOf('hyperliquid') !== -1 || k === 'hl'
-        ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.2 6.8c-2.5 0-3.9 1.6-5.2 3.4-1.3-1.8-2.7-3.4-5.2-3.4C3.6 6.8 1.5 9.1 1.5 12s2.1 5.2 5.3 5.2c2.5 0 3.9-1.6 5.2-3.4 1.3 1.8 2.7 3.4 5.2 3.4 3.2 0 5.3-2.3 5.3-5.2s-2.1-5.2-5.3-5.2z"/></svg>'
-        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'));
-  return '<span class="v178-ex-ico">' + svg + '</span>';
+  var cls = 'v178-ex-ico';
+  var svg = '';
+  if (k.indexOf('hyperliquid') !== -1 || k === 'hl') {
+    if (tinted) cls += ' v179-ex-ico-hl';
+    /* Hyperliquid asymmetric twin-lobe fluid wave H-mark */
+    svg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.9 4.5c-2.8 0-4.4 2.1-5.4 4.2-.8 1.6-1.4 2.5-2.6 2.5-1.1 0-1.6-.9-2.2-2.2-.8-1.8-1.8-3.4-3.7-3.4C1.2 5.6 0 7.6 0 11.4c0 3.9 1.6 7.1 4.6 7.1 2.4 0 3.7-1.8 4.7-3.8.8-1.6 1.5-2.6 2.7-2.6 1.2 0 1.8 1.1 2.5 2.7.9 2.1 2.2 4.7 4.9 4.7 3 0 4.6-3.1 4.6-7.6 0-4.6-2.4-7.4-7.1-7.4z"/></svg>';
+  } else if (k.indexOf('lighter') !== -1 || k === 'lt') {
+    if (tinted) cls += ' v179-ex-ico-lt';
+    /* Lighter crisp geometric diamond-lightning mark */
+    svg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2L4.5 13.1h5.8L9.6 22l9.9-11.6h-6.1L13.2 2z"/></svg>';
+  } else if (k.indexOf('aster') !== -1) {
+    if (tinted) cls += ' v179-ex-ico-aster';
+    /* Aster crisp 6-point prism star mark */
+    svg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8l2.1 6.7 6.9-1.5-4.7 5 4.7 5-6.9-1.5L12 22.2l-2.1-6.7-6.9 1.5 4.7-5-4.7-5 6.9 1.5L12 1.8z"/></svg>';
+  } else {
+    if (tinted) cls += ' v179-ex-ico-other';
+    /* Minimal globe fallback */
+    svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
+  }
+  return '<span class="' + cls + '">' + svg + '</span>';
 };
     const whaleCards = _filteredWallets.map((w) => {
       const _origIdx = wallets.indexOf(w);
@@ -49366,7 +49497,7 @@ ${JSON.stringify(compactPayload)}`;
             <div class="v175-wallet-meta">
               <div class="v175-wallet-name-row">
                 <span class="v175-wallet-name">${esc(w.label)}</span>
-                <span class="v175-ex-badge ${_exCls}">${_exLabel}</span>
+                <span class="v175-ex-badge ${_exCls}">${window.__v179ExMarkSvg(_ex, false)}<span>${_exLabel}</span></span>
                 ${(w.pushEligible === true && w.isVault !== true && w.pnl90dVerified === true && w.pnl90dUsd != null && Number(w.pnl90dUsd) > 0)
                   ? `<span class="v178-pnl90-badge v175-num" dir="ltr">90d ${_fmtSignedUsdCompact(Number(w.pnl90dUsd))}${w.roi90dPct != null && Number.isFinite(Number(w.roi90dPct)) ? ` (${Number(w.roi90dPct) >= 0 ? '+' : ''}${Number(w.roi90dPct).toFixed(0)}%)` : ''}</span>`
                   : ((w.pushEligible === true && w.isVault !== true && w.pnl30dUsd != null && Number(w.pnl30dUsd) > 0)
@@ -49458,8 +49589,8 @@ ${JSON.stringify(compactPayload)}`;
           </div>
           <div class="v175-filter-bar" role="tablist" aria-label="فیلتر صرافی">
             <button type="button" class="v175-filter-pill ${_wFilter === 'all' ? 'active' : ''}" data-v175-wf="all"><span>همه</span><span class="v175-filter-count" dir="ltr">${wallets.length}</span></button>
-            <button type="button" class="v175-filter-pill ${_wFilter === 'hyperliquid' ? 'active' : ''}" data-v175-wf="hyperliquid"><span>Hyperliquid</span><span class="v175-filter-count" dir="ltr">${_hlCount}</span></button>
-            <button type="button" class="v175-filter-pill ${_wFilter === 'lighter' ? 'active' : ''}" data-v175-wf="lighter"><span>Lighter</span><span class="v175-filter-count" dir="ltr">${_ltCount}</span></button>
+            <button type="button" class="v175-filter-pill ${_wFilter === 'hyperliquid' ? 'active' : ''}" data-v175-wf="hyperliquid">${window.__v179ExMarkSvg('hyperliquid', true)}<span>Hyperliquid</span><span class="v175-filter-count" dir="ltr">${_hlCount}</span></button>
+            <button type="button" class="v175-filter-pill ${_wFilter === 'lighter' ? 'active' : ''}" data-v175-wf="lighter">${window.__v179ExMarkSvg('lighter', true)}<span>Lighter</span><span class="v175-filter-count" dir="ltr">${_ltCount}</span></button>
           </div>
           <div class="v175-wallets-stack">${whaleCards || `<div style="font-size:11px;color:var(--lpv-text-tertiary);padding:8px 0;">کیف پولی در این فیلتر یافت نشد.</div>`}</div>
         </div>
@@ -50274,21 +50405,10 @@ ${JSON.stringify(compactPayload)}`;
       '      <button type="button" id="v175LpvClose" class="v175-lpv-close" aria-label="بستن پنجره">×</button>',
       '    </div>',
       '  </div>',
-      '  <div id="v175LpvTabsWrap" class="v175-lpv-tabs-wrap">',
-      '    <div class="v175-lpv-tabs" role="tablist">',
-      '      <button type="button" class="v175-lpv-tab active" data-v175-mode="live">',
-      '        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
-      '        <span>نمای زنده</span>',
-      '      </button>',
-      '      <button type="button" class="v175-lpv-tab" data-v175-mode="embed">',
-      '        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>',
-      '        <span>پنجره سایت</span>',
-      '      </button>',
-      '    </div>',
-      '  </div>',
       '  <div id="v175LpvBody" class="v175-lpv-body"></div>',
       '  <div class="v175-lpv-foot">',
-      '    <a id="v175LpvExtBtn" href="#" target="_blank" rel="noopener noreferrer" class="v175-lpv-ext"><span id="v175LpvExtIco" class="v178-ex-ico"></span><span id="v175LpvExtLbl">باز کردن در صرافی ↗</span></a>',
+      '    <a id="v175LpvTradeBtn" href="#" target="_blank" rel="noopener noreferrer" class="v175-lpv-ext" style="display:none;"><span id="v175LpvTradeIco" class="v178-ex-ico"></span><span id="v175LpvTradeLbl">Trade ↗</span></a>',
+      '    <a id="v175LpvExtBtn" href="#" target="_blank" rel="noopener noreferrer" class="v175-lpv-ext"><span id="v175LpvExtIco" class="v178-ex-ico"></span><span id="v175LpvExtLbl">Explorer ↗</span></a>',
       '    <button type="button" id="v175LpvCopyBtn" class="v175-lpv-copy">کپی آدرس</button>',
       '  </div>',
       '</div>'
@@ -50297,12 +50417,6 @@ ${JSON.stringify(compactPayload)}`;
 
     bd.addEventListener('click', closeViewer);
     document.getElementById('v175LpvClose').addEventListener('click', closeViewer);
-    shell.querySelectorAll('[data-v175-mode]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        state.mode = btn.getAttribute('data-v175-mode') || 'live';
-        renderBody(false);
-      });
-    });
     document.getElementById('v175LpvCopyBtn').addEventListener('click', function () {
       var w = state.wallet || {};
       var ex = String(w.exchange || 'hyperliquid').toLowerCase();
@@ -50334,8 +50448,8 @@ ${JSON.stringify(compactPayload)}`;
     var w = state.wallet || {};
     var p = state.pos || {};
     var ex = String(w.exchange || 'hyperliquid').toLowerCase();
-    var canEmbed = ex === 'hyperliquid' && w.canEmbed !== false;
     var isLong = String(p.side || '').toUpperCase() === 'LONG';
+    state.mode = 'live';
 
     document.getElementById('v175LpvCoin').textContent = String(p.coin || '—');
     var sideEl = document.getElementById('v175LpvSide');
@@ -50345,27 +50459,41 @@ ${JSON.stringify(compactPayload)}`;
     levEl.textContent = p.leverage ? (Number(p.leverage) + 'x') : '';
     levEl.style.display = p.leverage ? 'inline-flex' : 'none';
     var exEl = document.getElementById('v175LpvEx');
-    exEl.textContent = ex === 'lighter' ? 'Lighter' : 'Hyperliquid';
+    var exLabelTxt = ex === 'lighter' ? 'Lighter' : 'Hyperliquid';
     exEl.className = 'v175-ex-badge ' + (ex === 'lighter' ? 'lt' : 'hl');
+    exEl.innerHTML = (typeof window.__v179ExMarkSvg === 'function' ? window.__v179ExMarkSvg(ex, false) : '') + '<span>' + exLabelTxt + '</span>';
 
-    var tabsWrap = document.getElementById('v175LpvTabsWrap');
-    tabsWrap.style.display = canEmbed ? 'block' : 'none';
-    if (!canEmbed) state.mode = 'live';
-    tabsWrap.querySelectorAll('[data-v175-mode]').forEach(function (btn) {
-      btn.classList.toggle('active', btn.getAttribute('data-v175-mode') === state.mode);
-    });
-
+    var tradeBtn = document.getElementById('v175LpvTradeBtn');
+    var tradeLbl = document.getElementById('v175LpvTradeLbl');
     var extBtn = document.getElementById('v175LpvExtBtn');
     var extLbl = document.getElementById('v175LpvExtLbl');
-    var extUrl = (ex === 'lighter')
-      ? (w.explorerUrl || ('https://app.lighter.xyz/explorer/accounts/' + encodeURIComponent(String(w.accountIndex || ''))))
-      : (p.tradeUrl || w.explorerUrl || ('https://app.hyperliquid.xyz/explorer/address/' + (w.address || '')));
-    extBtn.href = extUrl;
-    var extIco = document.getElementById('v175LpvExtIco');
-    if (extIco && typeof window.__v178ExMarkSvg === 'function') {
-      extIco.outerHTML = window.__v178ExMarkSvg(ex).replace('class="v178-ex-ico"', 'id="v175LpvExtIco" class="v178-ex-ico"');
+    var coinSlug = encodeURIComponent(String(p.coin || 'BTC'));
+    var markFn = typeof window.__v179ExMarkSvg === 'function' ? window.__v179ExMarkSvg : window.__v178ExMarkSvg;
+
+    if (ex === 'lighter') {
+      if (tradeBtn) tradeBtn.style.display = 'none';
+      extBtn.className = 'v175-lpv-ext';
+      extBtn.href = w.explorerUrl || ('https://app.lighter.xyz/explorer/accounts/' + encodeURIComponent(String(w.accountIndex || '')));
+      extLbl.textContent = 'باز کردن در Lighter ↗';
+    } else {
+      if (tradeBtn) {
+        tradeBtn.style.display = 'inline-flex';
+        tradeBtn.className = 'v175-lpv-ext';
+        tradeBtn.href = p.tradeUrl || ('https://app.hyperliquid.xyz/trade/' + coinSlug);
+        tradeLbl.textContent = 'Trade ' + String(p.coin || 'BTC') + ' ↗';
+        var tradeIco = document.getElementById('v175LpvTradeIco');
+        if (tradeIco && markFn) {
+          tradeIco.outerHTML = markFn(ex, false).replace('class="v178-ex-ico"', 'id="v175LpvTradeIco" class="v178-ex-ico"');
+        }
+      }
+      extBtn.className = 'v175-lpv-ext v179-ext-secondary';
+      extBtn.href = w.explorerUrl || ('https://app.hyperliquid.xyz/explorer/address/' + (w.address || ''));
+      extLbl.textContent = 'Explorer ↗';
     }
-    extLbl.textContent = ex === 'lighter' ? 'باز کردن در Lighter ↗' : 'باز کردن در Hyperliquid ↗';
+    var extIco = document.getElementById('v175LpvExtIco');
+    if (extIco && markFn) {
+      extIco.outerHTML = markFn(ex, ex !== 'lighter').replace('class="v178-ex-ico"', 'id="v175LpvExtIco" class="v178-ex-ico"');
+    }
 
     var copyBtn = document.getElementById('v175LpvCopyBtn');
     if (copyBtn) copyBtn.textContent = ex === 'lighter' ? 'کپی شماره حساب' : 'کپی آدرس';
@@ -50378,36 +50506,6 @@ ${JSON.stringify(compactPayload)}`;
     var liqPx = safeNum(p.liquidationPx != null ? p.liquidationPx : p.liqPx);
     var distPct = computeLiqDistPct(p);
     var isPos = upnl === null || upnl >= 0;
-
-    if (state.mode === 'embed' && canEmbed) {
-      var addr = w.address || '';
-      var expUrl = w.explorerUrl || ('https://app.hyperliquid.xyz/explorer/address/' + addr);
-      var trUrl = p.tradeUrl || ('https://app.hyperliquid.xyz/trade/' + encodeURIComponent(String(p.coin || 'BTC')));
-      var frameUrl = state.embedTarget === 'trade' ? trUrl : expUrl;
-      body.innerHTML = [
-        '<div class="v175-lpv-embed-controls">',
-        '  <div class="v175-lpv-embed-switch">',
-        '    <button type="button" class="v175-lpv-embed-switch-btn ' + (state.embedTarget === 'explorer' ? 'active' : '') + '" data-v175-et="explorer">Explorer</button>',
-        '    <button type="button" class="v175-lpv-embed-switch-btn ' + (state.embedTarget === 'trade' ? 'active' : '') + '" data-v175-et="trade">Trade ' + String(p.coin || '') + '</button>',
-        '  </div>',
-        '  <span class="v175-lpv-embed-url" dir="ltr">' + frameUrl.replace(/^https?:\/\//, '') + '</span>',
-        '</div>',
-        '<div class="v175-lpv-frame-wrap">',
-        '  <iframe src="' + frameUrl + '" sandbox="allow-scripts allow-same-origin allow-popups" referrerpolicy="no-referrer" loading="lazy" title="Hyperliquid Live View"></iframe>',
-        '</div>',
-        '<div class="v175-lpv-iframe-fallback">',
-        '  <span>در برخی WebViewهای موبایل ممکن است نمایش مستقیم سایت مسدود شود. اگر صفحه بارگذاری نشد، از دکمه باز کردن در مرورگر استفاده کنید.</span>',
-        '  <a class="v175-lpv-mini-open" href="' + frameUrl + '" target="_blank" rel="noopener noreferrer">باز کردن ↗</a>',
-        '</div>'
-      ].join('');
-      body.querySelectorAll('[data-v175-et]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          state.embedTarget = b.getAttribute('data-v175-et') || 'explorer';
-          renderBody(false);
-        });
-      });
-      return;
-    }
 
     // Native Live Card — build skeleton once so rAF tweens glide smoothly without DOM flicker
     if (!isTickUpdate || !document.getElementById('v175LpvUpnl')) {
