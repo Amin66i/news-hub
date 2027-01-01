@@ -22,8 +22,10 @@
   </script>
   <style id="mfCriticalSplashV2Css">
     /* ===== v170 CRITICAL SPLASH V2 CSS (Instant Frame-1 Paint, Faithful Upgraded V1) ===== */
-    html.mf-splash-lock {
+    html.mf-splash-lock,
+    html.mf-splash-lock body {
       overflow: hidden !important;
+      overscroll-behavior: none !important;
     }
     html.mf-splash-lock .app-shell {
       opacity: 0;
@@ -121,23 +123,24 @@
       --mf-mp-coral: rgba(196, 194, 242, 0.28);
 
       position: fixed;
-      top: -80px;
-      bottom: -120px;
-      left: -20px;
-      right: -20px;
-      min-height: 100lvh;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 100svh;
+      overscroll-behavior: none;
+      contain: layout style paint;
       z-index: 2147483647 !important;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 80px 20px 120px;
+      padding: 0 20px;
       background:
         radial-gradient(circle at 86% 14%, var(--mf-glow-a) 0%, transparent 48%),
         radial-gradient(circle at 14% 52%, var(--mf-glow-b) 0%, transparent 52%),
         radial-gradient(circle at 76% 84%, var(--mf-glow-c) 0%, transparent 48%),
         var(--mf-bg-base);
       opacity: 1;
-      transform: scale(1) translateZ(0);
+      transform: translate3d(0, 0, 0) scale(1);
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       transition:
@@ -145,7 +148,7 @@
         transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       overflow: hidden;
       will-change: opacity, transform;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
     }
 
     html[data-theme="dark"] #mfSplashOverlay {
@@ -198,12 +201,17 @@
 
     #mfSplashOverlay.is-dismissing {
       opacity: 0;
-      transform: scale(1.03) translateZ(0);
+      transform: translate3d(0, 0, 0) scale(1.03);
       pointer-events: none;
     }
     #mfSplashOverlay.is-hidden {
       display: none !important;
       pointer-events: none !important;
+      will-change: auto !important;
+    }
+    #mfSplashOverlay.is-hidden * {
+      will-change: auto !important;
+      animation: none !important;
     }
 
     #mfSplashOverlay .mf-pulse-field {
@@ -299,6 +307,18 @@
       -webkit-backface-visibility: hidden;
       will-change: transform, opacity;
     }
+    #mfSplashOverlay.mf-splash-ready .mf-mp-orb,
+    #mfSplashOverlay.mf-splash-ready .mf-ripple,
+    #mfSplashOverlay.mf-splash-ready .mf-glass-halo,
+    #mfSplashOverlay.mf-splash-ready .mf-layer-back,
+    #mfSplashOverlay.mf-splash-ready .mf-layer-secondary,
+    #mfSplashOverlay.mf-splash-ready .mf-layer-mid,
+    #mfSplashOverlay.mf-splash-ready .mf-layer-front::after,
+    #mfSplashOverlay.mf-splash-ready .mf-char,
+    #mfSplashOverlay.mf-splash-ready .mf-powered-by {
+      animation-play-state: running;
+      animation-fill-mode: both;
+    }
     #mfSplashOverlay.mf-splash-ready .mf-glass-stage {
       animation: mfStageEnterV2 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
@@ -311,20 +331,20 @@
       height: 168px;
       border-radius: 48px;
       border: 1px solid var(--mf-ripple-border);
-      transform: translate(-50%, -50%) scale(0.94);
+      transform: translate3d(-50%, -50%, 0) scale(0.94);
       opacity: 0;
       pointer-events: none;
       will-change: transform, opacity;
-      animation: mfRippleBeat 4.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: mfRippleBeat 4.0s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
     }
     #mfSplashOverlay .mf-ripple.r2 {
       border-color: var(--mf-ripple-border-2);
       animation-delay: 0.72s;
     }
     @keyframes mfRippleBeat {
-      0%   { transform: translate(-50%, -50%) scale(0.93); opacity: 0; }
+      0%   { transform: translate3d(-50%, -50%, 0) scale(0.93); opacity: 0; }
       28%  { opacity: 0.62; }
-      100% { transform: translate(-50%, -50%) scale(1.42); opacity: 0; }
+      100% { transform: translate3d(-50%, -50%, 0) scale(1.42); opacity: 0; }
     }
 
     #mfSplashOverlay .mf-glass-halo {
@@ -344,8 +364,8 @@
       animation: mfHaloPulse 4.2s ease-in-out infinite;
     }
     @keyframes mfHaloPulse {
-      0%, 100% { transform: scale(0.96); opacity: 0.68; }
-      50%      { transform: scale(1.07); opacity: 0.96; }
+      0%, 100% { transform: translate3d(0, 0, 0) scale(0.96); opacity: 0.68; }
+      50%      { transform: translate3d(0, 0, 0) scale(1.07); opacity: 0.96; }
     }
 
     #mfSplashOverlay .mf-layer-back {
@@ -558,7 +578,10 @@
         0 14px 30px rgba(15, 23, 42, 0.32),
         0 4px 12px rgba(15, 23, 42, 0.16),
         0 0 0 1px rgba(255, 255, 255, 0.12);
-      transform: translateZ(0);
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: transform;
     }
     #mfSplashOverlay .mf-splash-logo-img {
       display: block;
@@ -578,12 +601,17 @@
       justify-content: center;
       direction: ltr;
       unicode-bidi: isolate;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+      font-variant-ligatures: none;
       font-size: 28px;
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.18;
       white-space: nowrap;
       padding: 4px 0 2px;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
     }
     #mfSplashOverlay .mf-char {
       display: inline-block;
@@ -631,8 +659,8 @@
     #mfSplashOverlay .mf-powered-by {
       position: absolute;
       left: 50%;
-      bottom: calc(120px + 62px + env(safe-area-inset-bottom, 0px));
-      transform: translateX(-50%) translate3d(0, 6px, 0);
+      bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+      transform: translate3d(-50%, 6px, 0);
       z-index: 5;
       display: inline-flex;
       align-items: center;
@@ -643,8 +671,10 @@
       pointer-events: none;
       white-space: nowrap;
       opacity: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       will-change: opacity, transform;
-      animation: mfPoweredFadeIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.50s forwards;
+      animation: mfPoweredFadeIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.50s both;
     }
     #mfSplashOverlay.is-dismissing .mf-powered-by {
       opacity: 0 !important;
@@ -652,7 +682,7 @@
       animation: none !important;
     }
     #mfSplashOverlay .mf-powered-label {
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
       font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.025em;
@@ -691,8 +721,8 @@
       flex-shrink: 0;
     }
     @keyframes mfPoweredFadeIn {
-      0%   { opacity: 0; transform: translateX(-50%) translate3d(0, 6px, 0); }
-      100% { opacity: 0.88; transform: translateX(-50%) translate3d(0, 0, 0); }
+      0%   { opacity: 0; transform: translate3d(-50%, 6px, 0); }
+      100% { opacity: 0.88; transform: translate3d(-50%, 0, 0); }
     }
     @media (prefers-reduced-motion: reduce) {
       #mfSplashOverlay .mf-powered-by {
@@ -41750,7 +41780,7 @@ ${JSON.stringify(compactPayload)}`;
 <script id="myfeed-sw-anticache">
   (function () {
     if (!('serviceWorker' in navigator)) return;
-    var SW_URL = './sw.js?v=26-swr-instant-20270101';
+    var SW_URL = './sw.js?v=27-swr-instant-20270101';
     var SW_GUARD_KEY = 'myfeed_sw_reloaded_v18';
     var swRegPromise = null;
     var hasTriggeredReload = false;
