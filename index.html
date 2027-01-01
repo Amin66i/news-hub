@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- myFeed v173 -->
+<!-- myFeed v174 -->
 <html lang="fa" dir="rtl" data-theme="light">
 <head>
   <script id="mfInstantThemePaint">
@@ -40,6 +40,32 @@
         opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
         transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    /* ===== v174: Lock bottom navigation bar completely hidden until splash exit begins ===== */
+    html.mf-splash-lock #bottomNavWrap,
+    html.mf-splash-lock .bottom-nav-wrap,
+    html.mf-splash-lock #bottomTabBar,
+    html.mf-splash-lock .glass-tabbar,
+    html.mf-splash-lock .liquid-nav-shell,
+    html.mf-splash-lock #liquidNavCollapsed,
+    html.mf-splash-lock .liquid-nav-collapsed,
+    html.mf-splash-lock #v89LmGlassDock,
+    html.mf-splash-lock .v89-lm-glass-dock {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transform: translate3d(0, 24px, 0) !important;
+    }
+    html.mf-splash-revealing #bottomNavWrap,
+    html.mf-splash-revealing .bottom-nav-wrap {
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: translate3d(0, 0, 0) !important;
+      transition:
+        opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 420ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
     html:not(.mf-splash-lock):not(.mf-splash-revealing) .app-shell {
       opacity: 1 !important;
       visibility: visible !important;
@@ -100,7 +126,7 @@
       left: -20px;
       right: -20px;
       min-height: 100lvh;
-      z-index: 99999;
+      z-index: 2147483647 !important;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -700,7 +726,7 @@
     }
   </style>
   <script id="mf-v164-swr-cache">
-    /* === myFeed v173 Unified Safe SWR Local Cache (keeps v164 keys intact for zero data loss) === */
+    /* === myFeed v174 Unified Safe SWR Local Cache (keeps v164 keys intact for zero data loss) === */
     (function () {
       'use strict';
       if (window.__mfSwrCache) return;
