@@ -4071,8 +4071,11 @@
       pointer-events: none;
     }
 
-    /* v104: Hide News top filter bar (خبر فوری · دیده نشده · refresh) inside Radar tab */
-    body.is-watchlist-tab #floatingFilterBar {
+    /* v176: Hide News top filter bar (منابع · خبر فوری · دیده نشده) on Markets & ALL non-news tabs */
+    body.is-watchlist-tab #floatingFilterBar,
+    body.is-markets-tab #floatingFilterBar,
+    body.is-liqmap-tab #floatingFilterBar,
+    body.is-inline-tool-tab #floatingFilterBar {
       display: none !important;
     }
     html[data-theme="light"] body.is-watchlist-tab {
@@ -24712,7 +24715,14 @@ function normalizePersianGlossaryTerms(rawText) {
 
         if (bookmarkCountBadge) bookmarkCountBadge.textContent = toPersianDigits(state.bookmarks.size);
         liveCountBadge.textContent = `${toPersianDigits(state.items.length)} خبر`;
-        document.body.classList.toggle('is-watchlist-tab', !state.onlyBookmarks && state.activeTab === 'watchlist');
+        const _hasInlineTabNow = Boolean(window.__mfActiveInlineSection);
+        const _isWlTabNow = !_hasInlineTabNow && !state.onlyBookmarks && state.activeTab === 'watchlist';
+        const _isMkTabNow = !_hasInlineTabNow && !state.onlyBookmarks && state.activeTab === 'markets';
+        const _isLqTabNow = !_hasInlineTabNow && !state.onlyBookmarks && state.activeTab === 'liqmap';
+        document.body.classList.toggle('is-watchlist-tab', _isWlTabNow);
+        document.body.classList.toggle('is-markets-tab', _isMkTabNow);
+        document.body.classList.toggle('is-liqmap-tab', _isLqTabNow);
+        document.body.classList.toggle('is-inline-tool-tab', _hasInlineTabNow);
         const _isDesktopV4Tabs = (typeof window !== 'undefined') && window.innerWidth >= 1024;
         if ((_isDesktopV4Tabs && state.activeTab !== 'watchlist') || (!state.onlyBookmarks && state.activeTab === 'analysts')) {
           if (typeof window.ensureMarketPulseLoaded === 'function') window.ensureMarketPulseLoaded(false);
@@ -27862,7 +27872,8 @@ function normalizePersianGlossaryTerms(rawText) {
           const liqTabEl = document.getElementById('liqMapTabSection');
           if (liqTabEl) liqTabEl.classList.add('hidden');
           const ffbEl = document.getElementById('floatingFilterBar');
-          if (ffbEl) ffbEl.classList.remove('hidden');
+          const _hideFfbNonNews = Boolean(window.__mfActiveInlineSection) || (!state.onlyBookmarks && (state.activeTab === 'watchlist' || state.activeTab === 'markets' || state.activeTab === 'liqmap'));
+          if (ffbEl) ffbEl.classList.toggle('hidden', _hideFfbNonNews);
         }
       }
 
@@ -28014,7 +28025,7 @@ function normalizePersianGlossaryTerms(rawText) {
           if (!nextTab) return;
           const hadInline = Boolean(window.__mfActiveInlineSection);
           if (hadInline) {
-            window.__mfActiveInlineSection = null;
+            window.__mfActiveInlineSection = null; document.body.classList.remove('is-inline-tool-tab');
             const inlineEl = document.getElementById('inlineToolSection');
             if (inlineEl) inlineEl.classList.add('hidden');
           }
@@ -28063,7 +28074,7 @@ function normalizePersianGlossaryTerms(rawText) {
       window.switchToTab = function(nextTab) {
         if (typeof window.__v120CloseLmSettings === "function") window.__v120CloseLmSettings();
         if (!nextTab) return;
-        window.__mfActiveInlineSection = null;
+        window.__mfActiveInlineSection = null; document.body.classList.remove('is-inline-tool-tab');
         window.__mfCurrentActiveTab = nextTab;
         const _inlineEl = document.getElementById('inlineToolSection');
         if (_inlineEl) _inlineEl.classList.add('hidden');
@@ -41635,7 +41646,7 @@ ${JSON.stringify(compactPayload)}`;
             else if (act === 'tool-rr') openInlineSection('tools', 'rr');
             else if (act === 'tool-mcap') openInlineSection('tools', 'mcap');
             else if (act === 'tool-dca') openInlineSection('tools', 'dca');
-            else if (act === 'saved') { if (typeof exitInlineSection === 'function' && window.__mfActiveInlineSection) window.__mfActiveInlineSection = null; window.__mfV86Bridge && window.__mfV86Bridge.openSaved(); }
+            else if (act === 'saved') { if (typeof exitInlineSection === 'function' && window.__mfActiveInlineSection) window.__mfActiveInlineSection = null; document.body.classList.remove('is-inline-tool-tab'); window.__mfV86Bridge && window.__mfV86Bridge.openSaved(); }
             else if (act === 'alerts') window.__mfV86Bridge && window.__mfV86Bridge.openAlerts();
             else if (act === 'sources') window.__mfV86Bridge && window.__mfV86Bridge.openSources();
             else if (act === 'about') openInlineSection('about');
@@ -41676,7 +41687,7 @@ ${JSON.stringify(compactPayload)}`;
     // =========================================================================
     // v94 UNIFIED IN-FRAME SECTION SWAPPING (Glossary, Treemap, Calculators, About)
     // =========================================================================
-    window.__mfActiveInlineSection = null;
+    window.__mfActiveInlineSection = null; document.body.classList.remove('is-inline-tool-tab');
     const __mfInlineMounted = {};
     let __mfPrevTabBeforeInline = 'crypto';
 
@@ -41734,8 +41745,10 @@ ${JSON.stringify(compactPayload)}`;
       });
 
       window.__mfActiveInlineSection = kind;
+      document.body.classList.add('is-inline-tool-tab');
       if (typeof window.__mfSyncCollapsedDockIcon === 'function') window.__mfSyncCollapsedDockIcon();
 
+      document.body.classList.add('is-inline-tool-tab');
       // Hide other middle-frame views
       ['floatingFilterBar', 'feedContainer', 'feedSentinel', 'cryptoWatchlistSection', 'macroBriefingSection', 'liqMapTabSection', 'marketsTabSection', 'v156NewsSegOuter', 'onchainMetricsSection'].forEach(id => {
         const el = document.getElementById(id);
@@ -41787,7 +41800,7 @@ ${JSON.stringify(compactPayload)}`;
     window.openInlineSection = openInlineSection;
 
     function exitInlineSection(targetTab) {
-      window.__mfActiveInlineSection = null;
+      window.__mfActiveInlineSection = null; document.body.classList.remove('is-inline-tool-tab');
       const host = document.getElementById('inlineToolSection');
       if (host) {
         Array.from(host.children).forEach(ch => {
@@ -48208,7 +48221,6 @@ ${JSON.stringify(compactPayload)}`;
         <div class="mp-slim-pill mp-slim-pill-compact" style="padding:8px 12px;">
           <div class="text-[10.5px] font-bold min-w-0 truncate" style="display:inline-flex;align-items:center;gap:14px;font-variant-numeric:tabular-nums;">
             <span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;"><span class="inline-block w-1.5 h-1.5 rounded-full pdx-dot-hl shrink-0"></span><span>HL ${hlOk ? Number(hl.marketCount || 0) : '—'}</span></span>
-            <span aria-hidden="true" style="opacity:0.35;margin:0 -6px;line-height:1;">·</span>
             <span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;"><span class="inline-block w-1.5 h-1.5 rounded-full pdx-dot-as shrink-0"></span><span>Aster ${asOk ? Number(as.marketCount || 0) : '—'}</span></span>
           </div>
           <span class="text-[10px] pdx-muted font-bold shrink-0">Active Markets</span>
@@ -48482,7 +48494,7 @@ ${JSON.stringify(compactPayload)}`;
         <div class="v156-mk-card">
           <div class="v156-mk-sec-label">
             <span>TRACKED PUBLIC WALLETS</span>
-            <span>HL (${_hlCount}) · LIGHTER (${_ltCount})</span>
+            <span>HL &amp; LIGHTER (${wallets.length})</span>
           </div>
           <div class="v175-filter-bar">
             <button type="button" class="v175-filter-pill ${_wFilter === 'all' ? 'active' : ''}" data-v175-wf="all">همه <span class="v175-filter-count">${wallets.length}</span></button>
@@ -48939,8 +48951,14 @@ ${JSON.stringify(compactPayload)}`;
     const xp = document.getElementById('v156MkPerpPanel');
     if (pp) pp.classList.toggle('hidden', isPerp);
     if (xp) xp.classList.toggle('hidden', !isPerp);
+    const _stSw = window.__mfState;
+    if (!_stSw || (!_stSw.onlyBookmarks && _stSw.activeTab === 'markets')) {
+      document.body.classList.add('is-markets-tab');
+      const _ffbMk = document.getElementById('floatingFilterBar');
+      if (_ffbMk) _ffbMk.classList.add('hidden');
+    }
     const ocSw = document.getElementById('onchainMetricsSection');
-    const _stSw = window.__mfState; if (ocSw && (!_stSw || (!_stSw.onlyBookmarks && _stSw.activeTab === 'markets'))) {
+    if (ocSw && (!_stSw || (!_stSw.onlyBookmarks && _stSw.activeTab === 'markets'))) {
       if (!isPerp) {
         const pulseHost = document.getElementById('v158OriginalPulseHost');
         if (pulseHost && ocSw.parentElement !== pulseHost) pulseHost.appendChild(ocSw);
