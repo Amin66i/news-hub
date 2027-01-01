@@ -1393,15 +1393,15 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
       overscroll-behavior: contain;
     }
 
-    /* Custom Exchange Mark Tints */
-    .v179-ex-ico-var { color: #6366f1; }
-    .v179-ex-ico-edgex { color: #0ea5e9; }
+    /* Custom Exchange Mark Tints (v187 official brand marks) */
+    .v179-ex-ico-var { color: #4C9AF8; }
+    .v179-ex-ico-edgex { color: #28fc70; }
     html[data-theme="dark"] .v179-ex-ico-var,
     html.dark .v179-ex-ico-var,
-    body.dark .v179-ex-ico-var { color: #a5b4fc; }
+    body.dark .v179-ex-ico-var { color: #4C9AF8; }
     html[data-theme="dark"] .v179-ex-ico-edgex,
     html.dark .v179-ex-ico-edgex,
-    body.dark .v179-ex-ico-edgex { color: #38bdf8; }
+    body.dark .v179-ex-ico-edgex { color: #28fc70; }
 
     /* Redesigned PERP DEX COMPARISON — Cool Liquid Glass Pill Cards */
     .v182-pdx-cmp-list {
@@ -2834,6 +2834,44 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
       font-size: 11px !important;
       font-weight: 700 !important;
     }
+    /* v188: Cool pure-white Liquid Glass active pills, Retry & Search button (fixes Light-mode submit button white-on-white contrast bug) */
+    #scrSearchSheet .mf-v90-chip.is-active,
+    #scrSearchSheet #scrSearchSubmitBtn,
+    #scrSearchSheet #scrSearchRetryBtn {
+      opacity: 1 !important;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(248, 250, 252, 0.78)) !important;
+      border: 1px solid rgba(15, 23, 42, 0.12) !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      color: #0f172a !important;
+    }
+    html[data-theme="dark"] #scrSearchSheet .mf-v90-chip.is-active,
+    html.dark #scrSearchSheet .mf-v90-chip.is-active,
+    body.dark #scrSearchSheet .mf-v90-chip.is-active,
+    html[data-theme="dark"] #scrSearchSheet #scrSearchSubmitBtn,
+    html.dark #scrSearchSheet #scrSearchSubmitBtn,
+    body.dark #scrSearchSheet #scrSearchSubmitBtn,
+    html[data-theme="dark"] #scrSearchSheet #scrSearchRetryBtn,
+    html.dark #scrSearchSheet #scrSearchRetryBtn,
+    body.dark #scrSearchSheet #scrSearchRetryBtn {
+      background: rgba(255, 255, 255, 0.14) !important;
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+      color: #f8fafc !important;
+    }
+    #scrSearchCloseBtn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 0 !important;
+      line-height: 0 !important;
+    }
+    #scrSearchCloseBtn svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
     #scrSearchResults {
       padding-top: 8px !important;
       padding-bottom: 24px !important;
@@ -3551,46 +3589,254 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
     html[data-theme="light"] .v156-side-pill.is-long { color: #047857; }
     .v156-side-pill.is-short { background: rgba(244, 63, 94, 0.18); color: #fb7185; }
     html[data-theme="light"] .v156-side-pill.is-short { color: #be123c; }
+    /* === v187: Liquid Glass Hyperliquid Wallet Tracer (Cool white glass card + ultra-subtle warm-white glass Trace button) === */
+    .v187-tracer-card {
+      position: relative;
+      border-radius: 24px;
+      padding: 15px 15px 14px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.045), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      margin-top: 12px;
+    }
+    html[data-theme="dark"] .v187-tracer-card,
+    html.dark .v187-tracer-card,
+    body.dark .v187-tracer-card {
+      background: rgba(255, 255, 255, 0.048);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+    .v187-tracer-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .v187-tracer-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: rgba(14, 165, 233, 0.06);
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      color: #0e3b34;
+    }
+    .v187-tracer-mark .v178-ex-ico,
+    .v187-tracer-mark .v178-ex-ico svg {
+      width: 20px;
+      height: 16px;
+    }
+    html[data-theme="dark"] .v187-tracer-mark,
+    html.dark .v187-tracer-mark,
+    body.dark .v187-tracer-mark {
+      background: rgba(151, 252, 228, 0.10);
+      border-color: rgba(151, 252, 228, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      color: #97fce4;
+    }
+    .v187-tracer-titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .v187-tracer-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+    html[data-theme="dark"] .v187-tracer-title,
+    html.dark .v187-tracer-title,
+    body.dark .v187-tracer-title {
+      color: #f8fafc;
+    }
+    .v187-tracer-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: rgba(15, 23, 42, 0.56);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+    html[data-theme="dark"] .v187-tracer-sub,
+    html.dark .v187-tracer-sub,
+    body.dark .v187-tracer-sub {
+      color: rgba(248, 250, 252, 0.58);
+    }
     .v156-tracer-row {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       align-items: center;
+      direction: ltr;
+    }
+    .v187-tracer-input-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      height: 40px;
+      border-radius: 9999px;
+      padding: 0 6px 0 12px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(15, 23, 42, 0.085);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04), inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .v187-tracer-input-wrap:focus-within {
+      border-color: rgba(16, 185, 129, 0.45);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12), inset 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    html[data-theme="dark"] .v187-tracer-input-wrap,
+    html.dark .v187-tracer-input-wrap,
+    body.dark .v187-tracer-input-wrap {
+      background: rgba(15, 23, 42, 0.58);
+      border-color: rgba(255, 255, 255, 0.11);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+    html[data-theme="dark"] .v187-tracer-input-wrap:focus-within,
+    html.dark .v187-tracer-input-wrap:focus-within,
+    body.dark .v187-tracer-input-wrap:focus-within {
+      border-color: rgba(52, 211, 153, 0.48);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16), inset 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+    .v187-tracer-icon {
+      width: 15px;
+      height: 15px;
+      color: rgba(15, 23, 42, 0.42);
+      flex-shrink: 0;
+      margin-right: 7px;
+    }
+    html[data-theme="dark"] .v187-tracer-icon,
+    html.dark .v187-tracer-icon,
+    body.dark .v187-tracer-icon {
+      color: rgba(248, 250, 252, 0.45);
     }
     .v156-tracer-input {
       flex: 1 1 auto;
       min-width: 0;
-      height: 36px;
-      border-radius: 12px;
-      padding: 0 11px;
+      height: 100%;
+      border: 0 !important;
+      background: transparent !important;
+      padding: 0 4px 0 0;
       font-size: 11.5px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      color: #f8fafc;
-      direction: ltr;
-      outline: none;
-    }
-    .v156-tracer-input:focus { border-color: rgba(56, 189, 248, 0.65); }
-    html[data-theme="light"] .v156-tracer-input {
-      background: rgba(255, 255, 255, 0.92);
-      border-color: rgba(15, 23, 42, 0.16);
       color: #0f172a;
+      direction: ltr;
+      text-align: left;
+      outline: none;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "ss01" 0, "locl" 0;
     }
+    .v156-tracer-input::placeholder {
+      color: rgba(15, 23, 42, 0.38);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    }
+    html[data-theme="dark"] .v156-tracer-input,
+    html.dark .v156-tracer-input,
+    body.dark .v156-tracer-input {
+      color: #f8fafc;
+    }
+    html[data-theme="dark"] .v156-tracer-input::placeholder,
+    html.dark .v156-tracer-input::placeholder,
+    body.dark .v156-tracer-input::placeholder {
+      color: rgba(248, 250, 252, 0.38);
+    }
+    .v187-tracer-mini-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.055);
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-left: 4px;
+      transition: background 0.16s ease, transform 0.14s ease;
+    }
+    .v187-tracer-mini-btn:active { transform: scale(0.95); }
+    .v187-tracer-mini-btn.is-clear {
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      margin-left: 2px;
+      color: rgba(15, 23, 42, 0.5);
+      background: transparent;
+      border-color: transparent;
+    }
+    html[data-theme="dark"] .v187-tracer-mini-btn,
+    html.dark .v187-tracer-mini-btn,
+    body.dark .v187-tracer-mini-btn {
+      color: rgba(248, 250, 252, 0.8);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    html[data-theme="dark"] .v187-tracer-mini-btn.is-clear,
+    html.dark .v187-tracer-mini-btn.is-clear,
+    body.dark .v187-tracer-mini-btn.is-clear {
+      color: rgba(248, 250, 252, 0.52);
+      background: transparent;
+      border-color: transparent;
+    }
+    /* Exact user-specified translucent Liquid Glass white Trace button with ultra-subtle warmth */
     .v156-tracer-btn {
-      height: 36px;
-      padding: 0 14px;
-      border-radius: 12px;
-      font-size: 11.5px;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      font-size: 12px;
       font-weight: 800;
-      background: rgba(14, 165, 233, 0.22);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #38bdf8;
+      letter-spacing: -0.01em;
+      background: linear-gradient(180deg, rgba(255, 253, 249, 0.78), rgba(252, 249, 244, 0.64));
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      color: #0f172a;
       white-space: nowrap;
       cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
-    html[data-theme="light"] .v156-tracer-btn {
-      background: rgba(14, 165, 233, 0.14);
-      color: #0369a1;
+    .v156-tracer-btn:hover {
+      background: linear-gradient(180deg, rgba(255, 254, 251, 0.88), rgba(253, 250, 246, 0.74));
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+    .v156-tracer-btn:active {
+      transform: scale(0.96);
+    }
+    html[data-theme="dark"] .v156-tracer-btn,
+    html.dark .v156-tracer-btn,
+    body.dark .v156-tracer-btn {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.07));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
+    }
+    html[data-theme="dark"] .v156-tracer-btn:focus-visible,
+    html.dark .v156-tracer-btn:focus-visible,
+    body.dark .v156-tracer-btn:focus-visible,
+    html[data-theme="dark"] .v156-tracer-btn:active,
+    html.dark .v156-tracer-btn:active,
+    body.dark .v156-tracer-btn:active {
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22), 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    .v187-latin-num {
+      direction: ltr;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "ss01" 0, "locl" 0;
     }
     .brand-badge-glass[data-badge-tab="markets"] {
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(99, 102, 241, 0.20));
@@ -10915,6 +11161,27 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
     html[data-theme="dark"] .mf-scr-early-meme-pill svg {
       color: #f8fafc;
     }
+    .mf-scr-meme-doge-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 20px;
+      padding: 0 3px;
+      border-radius: 7px;
+      background: rgba(15, 23, 42, 0.06);
+      border: 1px solid rgba(15, 23, 42, 0.11);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      color: #0f172a;
+      flex-shrink: 0;
+    }
+    html[data-theme="dark"] .mf-scr-meme-doge-ico {
+      background: rgba(248, 250, 252, 0.10);
+      border-color: rgba(248, 250, 252, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+    }
+    .mf-scr-meme-doge-ico svg { width: 16px; height: 16px; display: block; }
 
     /* v185: Liquid Glass Screener Live Viewer Modal */
     .v185-slv-bd {
@@ -18965,7 +19232,7 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
           <h3 id="scrSearchTitle" class="text-[15.5px] font-black truncate">Screener Token Search</h3>
           <p class="text-[11px] opacity-65 mt-0.5 truncate" style="margin-bottom:4px;">Anti-fake filter with real on-chain liquidity &amp; 24h volume</p>
         </div>
-        <button type="button" id="scrSearchCloseBtn" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-base leading-none shrink-0" aria-label="Close">×</button>
+        <button type="button" id="scrSearchCloseBtn" class="ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center shrink-0" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
       <form id="scrSearchForm" class="mf-v90-search-box" style="margin-top:10px;margin-bottom:14px;" dir="ltr" autocomplete="off">
         <svg class="w-4 h-4 opacity-60 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -21855,6 +22122,8 @@ function normalizePersianGlossaryTerms(rawText) {
       const _scrInitData = (_scrInitCache && _scrInitCache.data && Array.isArray(_scrInitCache.data.rows)) ? _scrInitCache.data : null;
       let scrPreset = 'top'; // 'top' | 'hotcoin' | 'meme' | 'inflow' | 'outflow'
       let scrRows = _scrInitData ? _scrInitData.rows : [];
+      window.__v188GetScreenerRows = function () { return scrRows; };
+      window.__v188GetScreenerTabsCache = function () { return typeof scrTabsCache !== 'undefined' ? scrTabsCache : null; };
       let scrLoading = false;
       let scrError = '';
       let scrUpdatedAt = _scrInitData ? (Number(_scrInitData.updatedAt) || Number(_scrInitCache.ts) || 0) : 0;
@@ -23847,6 +24116,7 @@ function normalizePersianGlossaryTerms(rawText) {
                 const peakMult = rxFiniteOrNull(it.peakMultiple);
                 const isRealGemRow = window.mfIsRealGemCandidate ? window.mfIsRealGemCandidate(it) : false;
                 const isEarlyMemeRow = !isRealGemRow && window.mfIsEarlyMemeCandidate ? window.mfIsEarlyMemeCandidate(it) : false;
+                const isMemeRow = !isRealGemRow && (it.isMeme === true || scrClassifyTokenCategory(it) === 'Meme');
                 const logoItem = Object.assign({}, it, { imageUrl: it.logo || it.imageUrl || '' });
                 const dpText = rxFmtPrice(it.discoveredPrice);
                 const cpText = rxFmtPrice(it.currentPrice);
@@ -23856,7 +24126,7 @@ function normalizePersianGlossaryTerms(rawText) {
                     <div class="min-w-0 flex-1">
                       <div class="flex items-center gap-1.5 min-w-0">
                         <span class="text-[12.5px] font-black truncate mf-scr-sym-trigger" dir="ltr" data-scr-open-chart="1" data-ch-chain="${escapeHtml(scrShortChain(it.chain).toLowerCase())}" data-ch-addr="${escapeHtml(it.address || '')}" data-ch-sym="${escapeHtml(it.symbol || '')}" data-ch-name="${escapeHtml(it.name || it.symbol || '')}" data-ch-logo="${escapeHtml(it.logo || it.imageUrl || '')}" data-ch-price="${escapeHtml(String(it.currentPrice ?? ''))}" data-ch-pct="${escapeHtml(String(it.gainPct ?? ''))}" data-ch-liq="${escapeHtml(String(it.liquidityUsd ?? ''))}" data-ch-mc="${escapeHtml(String(it.marketCapUsd ?? ''))}" data-ch-vol="${escapeHtml(String(it.volumeH24 ?? ''))}">${escapeHtml(it.symbol || '')}</span>
-                        ${isRealGemRow ? `<span class="mf-gem-diamond-ico" title="جم واقعی" aria-label="جم واقعی">${window.mfGemDiamondSvgHtml ? window.mfGemDiamondSvgHtml(16) : ''}</span>` : (isEarlyMemeRow ? `<span class="mf-scr-early-meme-pill" title="موج تازه میم" aria-label="موج تازه میم">${window.mfEarlyMemeDogeSvgHtml ? window.mfEarlyMemeDogeSvgHtml(16) : ''}<span>موج تازه میم</span></span>` : '')}
+                        ${isRealGemRow ? `<span class="mf-gem-diamond-ico" title="جم واقعی" aria-label="جم واقعی">${window.mfGemDiamondSvgHtml ? window.mfGemDiamondSvgHtml(16) : ''}</span>` : (isEarlyMemeRow ? `<span class="mf-scr-early-meme-pill" title="موج تازه میم" aria-label="موج تازه میم">${window.mfEarlyMemeDogeSvgHtml ? window.mfEarlyMemeDogeSvgHtml(16) : ''}<span>موج تازه میم</span></span>` : (isMemeRow ? `<span class="mf-scr-meme-doge-ico" title="میم" aria-label="میم">${window.mfEarlyMemeDogeSvgHtml ? window.mfEarlyMemeDogeSvgHtml(16) : ''}</span>` : ''))}
                         <span class="mf-gem-chain-pill" dir="ltr">${escapeHtml(scrShortChain(it.chain))}</span>
                         <span class="text-[9.5px] opacity-60 truncate">${escapeHtml(scrHistRelTimeFa(it.discoveredAtMs || it.discoveredAt))}</span>
                       </div>
@@ -23906,6 +24176,9 @@ function normalizePersianGlossaryTerms(rawText) {
                   : (Math.abs(ch) < 0.005 ? '0.0%' : (Math.abs(ch) < 0.05 ? ((pos ? '+' : '') + ch.toFixed(2) + '%') : ((pos ? '+' : '') + ch.toFixed(1) + '%')));
                 const chCls = (ch === null || Math.abs(ch) < 0.005) ? 'is-flat' : (pos ? 'is-pos' : 'is-neg');
                 const catLabel = scrClassifyTokenCategory(r);
+                const isRealGemLive = window.mfIsRealGemCandidate ? window.mfIsRealGemCandidate(r) : false;
+                const isEarlyMemeLive = !isRealGemLive && window.mfIsEarlyMemeCandidate ? window.mfIsEarlyMemeCandidate(r) : false;
+                const isMemeLive = !isRealGemLive && (r.isMeme === true || catLabel === 'Meme');
                 const liq = Number(r.liquidityUsd) || 0;
                 const mc = (Number(r.marketCapUsd) > 0) ? Number(r.marketCapUsd) : (Number(r.fdvUsd) || 0);
                 const br = (r.buyRatio !== null && r.buyRatio !== undefined) ? Number(r.buyRatio) : rxBuyRatioVal(r);
@@ -23922,21 +24195,21 @@ function normalizePersianGlossaryTerms(rawText) {
                     <div class="min-w-0 flex-1">
                       <div class="flex items-center gap-1.5 min-w-0">
                         <span class="text-[12.5px] font-black truncate mf-scr-sym-trigger" dir="ltr" data-scr-open-chart="1" data-ch-chain="${escapeHtml(scrShortChain(r.chain).toLowerCase())}" data-ch-addr="${escapeHtml(r.address || '')}" data-ch-sym="${escapeHtml(r.symbol || '')}" data-ch-name="${escapeHtml(r.name || r.symbol || '')}" data-ch-logo="${escapeHtml(r.imageUrl || '')}" data-ch-price="${escapeHtml(String(r.priceUsd ?? ''))}" data-ch-pct="${ch !== null ? escapeHtml(String(ch)) : ''}" data-ch-liq="${escapeHtml(String(liq))}" data-ch-mc="${escapeHtml(String(mc))}" data-ch-vol="${escapeHtml(String(r.volumeH24 ?? ''))}">${escapeHtml(r.symbol)}</span>
-                        ${(window.mfIsRealGemCandidate && window.mfIsRealGemCandidate(r)) ? `<span class="mf-gem-diamond-ico" title="جم واقعی" aria-label="جم واقعی">${window.mfGemDiamondSvgHtml ? window.mfGemDiamondSvgHtml(16) : ''}</span>` : ((window.mfIsEarlyMemeCandidate && window.mfIsEarlyMemeCandidate(r)) ? `<span class="mf-scr-early-meme-pill" title="موج تازه میم" aria-label="موج تازه میم">${window.mfEarlyMemeDogeSvgHtml ? window.mfEarlyMemeDogeSvgHtml(16) : ''}<span>موج تازه میم</span></span>` : '')}
+                        ${isRealGemLive ? `<span class="mf-gem-diamond-ico" title="جم واقعی" aria-label="جم واقعی">${window.mfGemDiamondSvgHtml ? window.mfGemDiamondSvgHtml(16) : ''}</span>` : (isEarlyMemeLive ? `<span class="mf-scr-early-meme-pill" title="موج تازه میم" aria-label="موج تازه میم">${window.mfEarlyMemeDogeSvgHtml ? window.mfEarlyMemeDogeSvgHtml(16) : ''}<span>موج تازه میم</span></span>` : (isMemeLive ? `<span class="mf-scr-meme-doge-ico" title="میم" aria-label="میم">${window.mfEarlyMemeDogeSvgHtml ? window.mfEarlyMemeDogeSvgHtml(16) : ''}</span>` : ''))}
                         <span class="mf-gem-chain-pill" dir="ltr">${escapeHtml(scrShortChain(r.chain))}</span>
                         <span class="mf-gem-cat-pill" dir="ltr" lang="en">${escapeHtml(catLabel)}</span>
                         ${topSig ? `<span class="mf-scr-sig-badge ${topSig.cls}">${escapeHtml(topSig.label)}</span>` : ''}
                       </div>
-                      <div class="mf-gem-stats mt-0.5" dir="ltr">${escapeHtml(statParts.join(' · '))}</div>
+                      <div class="mf-gem-stats mt-0.5" data-v188-scr-stats="${escapeHtml(r.address)}" dir="ltr">${escapeHtml(statParts.join(' · '))}</div>
                     </div>
                   </div>
                   <div class="flex flex-col items-end justify-center gap-1 shrink-0" dir="ltr">
-                    <span class="text-[12px] font-black tabular-nums">${escapeHtml(rxFmtPrice(r.priceUsd))}</span>
+                    <span class="text-[12px] font-black tabular-nums v182-num-flash" data-v188-scr-price="${escapeHtml(r.address)}">${escapeHtml(rxFmtPrice(r.priceUsd))}</span>
                     <div class="flex items-center gap-1">
-                      <span class="mf-scr-pct-pill ${chCls}" style="padding:1px 6px;font-size:9.5px;">${escapeHtml(chText)}</span>
+                      <span class="mf-scr-pct-pill ${chCls}" data-v188-scr-pct="${escapeHtml(r.address)}" style="padding:1px 6px;font-size:9.5px;">${escapeHtml(chText)}</span>
                       <button type="button" class="mf-scr-star-btn ios-press" data-scr-star-btn="1" data-st-chain="${escapeHtml(scrShortChain(r.chain).toLowerCase())}" data-st-addr="${escapeHtml(r.address || '')}" data-st-sym="${escapeHtml(r.symbol || '')}" data-st-name="${escapeHtml(r.name || r.symbol || '')}" data-st-logo="${escapeHtml(r.imageUrl || '')}" data-st-price="${escapeHtml(String(r.priceUsd ?? ''))}" data-st-pct="${ch !== null ? escapeHtml(String(ch)) : ''}" data-st-liq="${escapeHtml(String(liq))}" data-st-mc="${escapeHtml(String(mc))}" data-st-vol="${escapeHtml(String(r.volumeH24 ?? ''))}" aria-label="ستاره واچ‌لیست اسکرینر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
                     </div>
-                    ${bPct !== null ? `<span class="mf-gem-microbar" title="خرید ${bPct}%"><span style="width:${Math.max(0, Math.min(100, bPct))}%"></span></span>` : ''}
+                    ${bPct !== null ? `<span class="mf-gem-microbar" data-v188-scr-bar="${escapeHtml(r.address)}" title="خرید ${bPct}%"><span style="width:${Math.max(0, Math.min(100, bPct))}%"></span></span>` : ''}
                   </div>
                 </div>`;
               }).join('')}</div>`;
@@ -41985,7 +42258,7 @@ ${JSON.stringify(compactPayload)}`;
 <script id="myfeed-sw-anticache">
   (function () {
     if (!('serviceWorker' in navigator)) return;
-    var SW_URL = './sw.js?v=30-swr-instant-20270101';
+    var SW_URL = './sw.js?v=32-swr-instant-20270101';
     var SW_GUARD_KEY = 'myfeed_sw_reloaded_v18';
     var swRegPromise = null;
     var hasTriggeredReload = false;
@@ -48035,22 +48308,92 @@ ${JSON.stringify(compactPayload)}`;
         const reqSeq = ++_scrSearchReqSeq;
         box.innerHTML = '<div class="py-12 flex flex-col items-center gap-2.5"><span class="w-6 h-6 border-2 rounded-full animate-spin mf-v90-spin"></span><span class="text-[11.5px] font-bold opacity-70">Searching…</span></div>';
         const url = `${API_BASE}/api/screener/search?q=${encodeURIComponent(q)}&chain=${encodeURIComponent(state.searchChain)}&minLiq=${encodeURIComponent(state.searchMinLiq)}&minVol=${encodeURIComponent(state.searchMinVol)}`;
-        const retryDelays = [900, 1600];
+        const retryDelays = [700, 1300];
+        const REQ_TIMEOUT_MS = 6500;
         let finalData = null;
         let lastFailed = false;
+        let workerErrMsg = '';
+        let directErrMsg = '';
+
+        function normalizeDsChainShort(raw) {
+          const s = String(raw || '').trim().toLowerCase();
+          if (s === 'solana' || s === 'sol') return 'sol';
+          if (s === 'ethereum' || s === 'eth') return 'eth';
+          if (s === 'bsc' || s === 'bnb') return 'bsc';
+          if (s === 'base') return 'base';
+          return '';
+        }
+
+        async function fetchDirectDexScreenerSearch(queryStr) {
+          const dsUrl = `https://api.dexscreener.com/latest/dex/search?q=${encodeURIComponent(queryStr)}`;
+          const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+          const tId = ctrl ? setTimeout(() => ctrl.abort(), REQ_TIMEOUT_MS) : null;
+          try {
+            const resp = await fetch(dsUrl, { signal: ctrl ? ctrl.signal : undefined });
+            if (!resp.ok) {
+              directErrMsg = `DexScreener HTTP ${resp.status}`;
+              return null;
+            }
+            const json = await resp.json().catch(() => null);
+            const pairs = json && Array.isArray(json.pairs) ? json.pairs : [];
+            const wantChain = String(state.searchChain || 'all').toLowerCase();
+            const minLiqNum = Number(state.searchMinLiq) || 0;
+            const minVolNum = Number(state.searchMinVol) || 0;
+            const dedup = new Map();
+            for (let i = 0; i < pairs.length; i++) {
+              const p = pairs[i];
+              if (!p || typeof p !== 'object') continue;
+              const ch = normalizeDsChainShort(p.chainId);
+              if (!ch) continue;
+              if (wantChain !== 'all' && ch !== wantChain) continue;
+              const base = p.baseToken && typeof p.baseToken === 'object' ? p.baseToken : null;
+              const addr = base && base.address ? String(base.address).trim() : '';
+              if (!addr) continue;
+              const liq = Number(p.liquidity && p.liquidity.usd) || 0;
+              const vol = Number(p.volume && p.volume.h24) || 0;
+              if (liq < minLiqNum || vol < minVolNum) continue;
+              const key = `${ch}:${addr.toLowerCase()}`;
+              const prev = dedup.get(key);
+              if (!prev || liq > prev.liquidityUsd) {
+                const mc = Number(p.marketCap) > 0 ? Number(p.marketCap) : (Number(p.fdv) || 0);
+                const ch24 = p.priceChange && p.priceChange.h24 != null ? Number(p.priceChange.h24) : null;
+                dedup.set(key, {
+                  chain: ch,
+                  address: addr,
+                  symbol: String(base.symbol || '').trim(),
+                  name: String(base.name || base.symbol || '').trim(),
+                  logo: String((p.info && p.info.imageUrl) || '').trim(),
+                  priceUsd: p.priceUsd != null ? Number(p.priceUsd) : null,
+                  change24h: Number.isFinite(ch24) ? ch24 : null,
+                  changeH24: Number.isFinite(ch24) ? ch24 : null,
+                  liquidityUsd: liq,
+                  mcapUsd: mc,
+                  volume24hUsd: vol
+                });
+              }
+            }
+            const sorted = Array.from(dedup.values()).sort((a, b) => (b.liquidityUsd - a.liquidityUsd) || (b.volume24hUsd - a.volume24hUsd)).slice(0, 30);
+            return { ok: true, items: sorted, source: 'direct-dexscreener' };
+          } catch (dErr) {
+            directErrMsg = dErr && dErr.name === 'AbortError' ? 'DexScreener request timed out' : String((dErr && dErr.message) || 'DexScreener unreachable');
+            return null;
+          } finally {
+            if (tId) clearTimeout(tId);
+          }
+        }
+
         for (let attempt = 0; attempt <= retryDelays.length; attempt++) {
           if (reqSeq !== _scrSearchReqSeq) return;
+          const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+          const tId = ctrl ? setTimeout(() => ctrl.abort(), REQ_TIMEOUT_MS) : null;
           try {
-            const res = await fetch(url);
+            const res = await fetch(url, { signal: ctrl ? ctrl.signal : undefined });
             if (reqSeq !== _scrSearchReqSeq) return;
             const isTransient = res.status === 429 || (res.status >= 500 && res.status <= 599);
-            if (isTransient && attempt < retryDelays.length) {
-              await new Promise(r => setTimeout(r, retryDelays[attempt]));
-              continue;
-            }
             const data = await res.json().catch(() => null);
             if (reqSeq !== _scrSearchReqSeq) return;
             if (!res.ok || !data || !data.ok) {
+              workerErrMsg = (data && data.error) ? String(data.error) : `Worker HTTP ${res.status}`;
               if (attempt < retryDelays.length && isTransient) {
                 await new Promise(r => setTimeout(r, retryDelays[attempt]));
                 continue;
@@ -48061,18 +48404,33 @@ ${JSON.stringify(compactPayload)}`;
             finalData = data;
             lastFailed = false;
             break;
-          } catch (_err) {
+          } catch (err) {
             if (reqSeq !== _scrSearchReqSeq) return;
+            workerErrMsg = err && err.name === 'AbortError' ? 'Worker request timed out' : String((err && err.message) || 'Network error');
             if (attempt < retryDelays.length) {
               await new Promise(r => setTimeout(r, retryDelays[attempt]));
               continue;
             }
             lastFailed = true;
+          } finally {
+            if (tId) clearTimeout(tId);
           }
         }
+
         if (reqSeq !== _scrSearchReqSeq) return;
+        // Automatic client-side direct DexScreener fallback if Worker failed or rate-limited
         if (lastFailed || !finalData) {
-          box.innerHTML = '<div class="text-center py-10 px-4 space-y-3"><div class="text-[12px] font-bold opacity-80">Search is temporarily busy. Please try again in a moment.</div><button type="button" id="scrSearchRetryBtn" class="mf-v90-chip is-active ios-press px-4 py-1.5">Retry</button></div>';
+          const directFallback = await fetchDirectDexScreenerSearch(q);
+          if (reqSeq !== _scrSearchReqSeq) return;
+          if (directFallback && directFallback.ok) {
+            finalData = directFallback;
+            lastFailed = false;
+          }
+        }
+
+        if (lastFailed || !finalData) {
+          const displayErr = directErrMsg || workerErrMsg || 'Search is temporarily busy. Please try again in a moment.';
+          box.innerHTML = `<div class="text-center py-10 px-4 space-y-3"><div class="text-[12px] font-bold opacity-80">${esc(displayErr)}</div><button type="button" id="scrSearchRetryBtn" class="mf-v90-chip is-active ios-press px-4 py-1.5">Retry</button></div>`;
           const rb = document.getElementById('scrSearchRetryBtn');
           if (rb) rb.addEventListener('click', () => runSearch(true));
           return;
@@ -49842,24 +50200,24 @@ ${JSON.stringify(compactPayload)}`;
   var svg = '';
   if (k.indexOf('hyperliquid') !== -1 || k === 'hl') {
     if (tinted) cls += ' v179-ex-ico-hl';
-    /* Official smooth asymmetric Hyperliquid silhouette: smaller rounded left lobe, sleek smooth waist, larger taller rounded right lobe */
-    svg = '<svg viewBox="0 0 36 24" fill="currentColor" aria-hidden="true"><path d="M25.8 2.2C21.2 2.2 18.6 5.8 16.5 8.5C15.1 10.3 13.9 10.6 12.6 10.6C11.1 10.6 10.1 9.5 8.8 7.8C7.6 6.2 6.3 5.2 4.6 5.2C1.9 5.2 0.8 7.9 0.8 12.1C0.8 16.3 2.3 18.9 5.1 18.9C7.3 18.9 8.7 17.3 10.0 15.6C11.2 14.0 12.4 13.6 13.8 13.6C15.3 13.6 16.4 14.3 17.9 16.3C19.8 18.9 22.0 21.8 26.2 21.8C31.6 21.8 35.2 17.9 35.2 12.0C35.2 6.0 31.4 2.2 25.8 2.2Z"/></svg>';
+    /* IMG_7353: Official smooth asymmetric Hyperliquid dumbbell/peanut blob (smaller left lobe, slim pinched waist, taller wider rounded right lobe) */
+    svg = '<svg viewBox="0 0 36 26" fill="currentColor" aria-hidden="true"><path d="M26.6 2.1c-4.6 0-7.2 4.3-9.3 7.6-1.2 1.9-2.2 2.4-3.6 2.4-1.6 0-2.6-1.1-3.9-2.9-1.2-1.7-2.6-2.9-4.5-2.9-2.8 0-4.3 3.2-4.3 7.6 0 4.6 1.7 7.8 4.6 7.8 2.3 0 3.7-1.7 5-3.4 1.3-1.6 2.4-2.1 3.9-2.1 1.6 0 2.7.7 4.2 3.1 2 3.2 4.3 6.2 8.4 6.2 5.3 0 8.5-4.3 8.5-11.2 0-6.8-3.4-12.2-9-12.2z"/></svg>';
   } else if (k.indexOf('lighter') !== -1 || k === 'lt') {
     if (tinted) cls += ' v179-ex-ico-lt';
-    /* Lighter crisp geometric diamond-lightning mark */
-    svg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.2 2L4.5 13.1h5.8L9.6 22l9.9-11.6h-6.1L13.2 2z"/></svg>';
+    /* IMG_7371: Official Lighter two slanted vertical parallelogram bars (tall left bar, shorter right bar) */
+    svg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.2 6.8L10.2 2v14.8l-5 4.8V6.8z"/><path d="M13.3 13.8l5-4.8v8.2l-5 4.8v-8.2z"/></svg>';
   } else if (k.indexOf('aster') !== -1) {
     if (tinted) cls += ' v179-ex-ico-aster';
-    /* Aster crisp 6-point prism star mark */
-    svg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8l2.1 6.7 6.9-1.5-4.7 5 4.7 5-6.9-1.5L12 22.2l-2.1-6.7-6.9 1.5 4.7-5-4.7-5 6.9 1.5L12 1.8z"/></svg>';
+    /* IMG_7366: Official Aster black circle with 4 warm champagne-gold rounded quadrants cut by an off-center tilted 4-point sparkle */
+    svg = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#0d0e0d"/><path d="M11.6 4.1A8 8 0 0 0 4.05 12.6H5.7c3.1 0 4.9-1.9 5.5-5.3l.4-3.2z" fill="#f3cf9d"/><path d="M12.9 4.1l-.9 5.1c-.4 2.2.7 3.4 3 3.4h4.95A8 8 0 0 0 12.9 4.1z" fill="#f3cf9d"/><path d="M4.25 14a8 8 0 0 0 4.85 5.45l.65-2.6c.45-1.8-.35-2.85-2.25-2.85H4.25z" fill="#f3cf9d"/><path d="M10.4 19.85a8 8 0 0 0 9.35-5.85H14.5c-2.6 0-3.7 1.3-4.1 3.7l0 2.15z" fill="#f3cf9d"/></svg>';
   } else if (k.indexOf('variational') !== -1 || k.indexOf('omni') !== -1) {
     if (tinted) cls += ' v179-ex-ico-var';
-    /* Variational Omni sleek geometric orbital V-ring mark */
-    svg = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.5" ry="5.5" transform="rotate(-24 12 12)" stroke="currentColor" stroke-width="1.9" stroke-opacity="0.85"/><path d="M6.8 6.8L12 18.6L17.2 6.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="18.6" r="1.5" fill="currentColor"/></svg>';
+    /* IMG_7368: Official Variational Omni blue (#4C9AF8) curved triple-arch/wave ribbon rising from a flat baseline */
+    svg = '<svg viewBox="0 0 32 24" fill="none" stroke="#4C9AF8" stroke-width="2.3" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19.2h5.2c1.8 0 2.5-1.1 3.3-2.9l2.9-7.1c1.1-2.7 2.8-4.4 5.2-4.4s4.1 1.7 5.2 4.4l2.1 5.2c1 2.5 1.8 4.8 4.1 4.8h1.5"/><path d="M8.8 19.2l2.9-6.6c1-2.2 2.4-3.4 4.4-3.4 1.5 0 2.8.8 3.6 2.1"/><path d="M14.2 19.2l1.4-2.8c.7-1.4 1.7-2.2 3.1-2.2 1.2 0 2.2.7 2.9 1.9"/></svg>';
   } else if (k.indexOf('edgex') !== -1 || k.indexOf('edge') !== -1) {
     if (tinted) cls += ' v179-ex-ico-edgex';
-    /* edgeX crisp angular X/prism mark */
-    svg = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.2 4.2h4.4l4.4 5.9 4.4-5.9h4.4l-6.6 7.8 6.6 7.8h-4.4L12 13.9l-4.4 5.9H3.2L9.8 12 3.2 4.2z"/></svg>';
+    /* IMG_7367: Official edgeX hollow folded 3-facet black triangle ribbon on bright neon green circle */
+    svg = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#28fc70"/><path d="M12 3.8L6.5 14.1L13.5 6.9Z" fill="#060807"/><path d="M13.5 6.9L19.6 17.2L15.4 17.2Z" fill="#060807"/><path d="M4.4 17.2L15.4 17.2L6.5 14.1Z" fill="#060807"/></svg>';
   } else {
     if (tinted) cls += ' v179-ex-ico-other';
     /* Minimal globe fallback */
@@ -50022,7 +50380,7 @@ ${JSON.stringify(compactPayload)}`;
       const _openCnt = w.openPositionCount != null ? Number(w.openPositionCount) : _posArr.length;
       const _shortTag = _makeShortTag(w.label, _ex, w.accountIndex);
       return `
-      <article class="v175-wallet-card" data-mk-filter="${esc(w.label)} ${esc(w.address || '')} ${esc(_exLabel)} whale perp">
+      <article class="v175-wallet-card" data-v187-wallet-idx="${_origIdx}" data-v187-wallet-ex="${_ex}" data-v187-wallet-addr="${esc(w.address || '')}" data-mk-filter="${esc(w.label)} ${esc(w.address || '')} ${esc(_exLabel)} whale perp">
         <div class="v175-wallet-head">
           <div class="v175-wallet-id">
             <div class="v175-wallet-meta">
@@ -50041,14 +50399,14 @@ ${JSON.stringify(compactPayload)}`;
               </div>
               <div class="v175-wallet-stats-row">
                 <span class="v175-wallet-stat-chip"><span>ارزش:</span><strong class="v175-num" dir="ltr">${w.accountValueUsd != null ? fmtUsdCompact(w.accountValueUsd) : '—'}</strong></span>
-                ${_totPnl != null ? `<span class="v175-wallet-stat-chip"><span>uPnL:</span><strong class="v175-num ${_totPnl >= 0 ? 'pos' : 'neg'}" dir="ltr">${_fmtSignedUsdCompact(_totPnl)}</strong></span>` : ''}
+                ${_totPnl != null ? `<span class="v175-wallet-stat-chip"><span>uPnL:</span><strong class="v175-num v182-num-flash v187-latin-num ${_totPnl >= 0 ? 'pos' : 'neg'}" data-v187-wupnl-chip="${_origIdx}" dir="ltr">${_fmtSignedUsdCompact(_totPnl)}</strong></span>` : ''}
                 <span class="v175-wallet-stat-chip"><span>باز:</span><strong class="v175-num" dir="ltr">${_openCnt}</strong></span>
               </div>
             </div>
           </div>
           <div class="v175-wallet-right">
             <div class="v175-wallet-avatar ${_exCls}">${esc(_shortTag)}</div>
-            ${_totPnl != null ? `<span class="v175-wallet-pnl ${_totPnl >= 0 ? 'pos' : 'neg'}" dir="ltr">${_fmtSignedUsdCompact(_totPnl)}</span>` : ''}
+            ${_totPnl != null ? `<span class="v175-wallet-pnl v182-num-flash v187-latin-num ${_totPnl >= 0 ? 'pos' : 'neg'}" data-v187-wupnl-main="${_origIdx}" dir="ltr">${_fmtSignedUsdCompact(_totPnl)}</span>` : ''}
             <a href="${esc(_expUrl)}" target="_blank" rel="noopener noreferrer" class="v175-wallet-link">اکسپلورر ↗</a>
           </div>
         </div>
@@ -50062,18 +50420,18 @@ ${JSON.stringify(compactPayload)}`;
               const _roeNum = _roe != null ? Number(_roe) : null;
               const _roeStr = _roeNum != null ? ((_roeNum >= 0 ? '+' : '-') + Math.abs(_roeNum).toFixed(1) + '%') : '';
               return `
-              <div class="v175-pos-row">
+              <div class="v175-pos-row" data-v187-prow="${_origIdx}:${_pi}">
                 <div class="v175-pos-coin-col">
                   <div class="v175-pos-coin-top">
                     <span class="v175-coin-sym" dir="ltr">${esc(p.coin)}</span>
                     <span class="v175-side-pill ${_isLong ? 'long' : 'short'}" dir="ltr">${_isLong ? 'LONG' : 'SHORT'}</span>
                     ${p.leverage ? `<span class="v175-lev-pill" dir="ltr">${Number(p.leverage)}x</span>` : ''}
                   </div>
-                  <div class="v175-pos-entry"><span>ورود:</span><span class="v175-num" dir="ltr">$${fmtPrice(p.entryPx)}</span></div>
+                  <div class="v175-pos-entry"><span>ورود:</span><span class="v175-num v187-latin-num" dir="ltr">$${fmtPrice(p.entryPx)}</span></div>
                 </div>
                 <div class="v175-pos-pnl-col">
-                  <div class="v175-pos-upnl ${_upNum != null && _upNum >= 0 ? 'pos' : 'neg'}" dir="ltr">${_upNum != null ? _fmtSignedUsdCompact(_upNum) : '—'}</div>
-                  ${_roeStr ? `<div class="v175-pos-roe ${_roeNum >= 0 ? 'pos' : 'neg'}" dir="ltr">${_roeStr}</div>` : ''}
+                  <div class="v175-pos-upnl v182-num-flash v187-latin-num ${_upNum != null && _upNum >= 0 ? 'pos' : 'neg'}" data-v187-pupnl="${_origIdx}:${_pi}" dir="ltr">${_upNum != null ? _fmtSignedUsdCompact(_upNum) : '—'}</div>
+                  ${_roeStr ? `<div class="v175-pos-roe v182-num-flash v187-latin-num ${_roeNum >= 0 ? 'pos' : 'neg'}" data-v187-proe="${_origIdx}:${_pi}" dir="ltr">${_roeStr}</div>` : ''}
                 </div>
                 <button type="button" class="v175-view-btn" data-v175-wallet-idx="${_origIdx}" data-v175-pos-idx="${_pi}">${window.__v178ExMarkSvg(_ex)}<span>مشاهده</span></button>
               </div>`;
@@ -50091,40 +50449,82 @@ ${JSON.stringify(compactPayload)}`;
         <div class="v182-pdx-cmp-list">${venueRows || `<div style="font-size:11.5px;color:#94a3b8;">Loading venue volumes...</div>`}</div>
       </div>
 
-      <div class="v156-mk-card">
-        <div class="v156-mk-sec-label">
-          <span>HYPERLIQUID WALLET TRACER</span>
-          <span>0x...</span>
-        </div>
-        <div class="v156-tracer-row">
-          <input id="v156HlTracerInput" class="v156-tracer-input" type="text" placeholder="Paste Hyperliquid 0x... address" value="${esc(_traceResult ? _traceResult.address : '')}" autocomplete="off" spellcheck="false" />
-          <button type="button" id="v156HlTracerBtn" class="v156-tracer-btn ios-press">Trace</button>
-        </div>
-        ${traceHtml}
-      </div>
-
       ${wallets.length ? `
         <div class="v156-mk-card">
           <div class="v156-mk-sec-label">
             <span>TRACKED PUBLIC WALLETS</span>
-            <span class="v175-num" dir="ltr">${wallets.length} LIVE</span>
+            <span class="v175-num v187-latin-num" dir="ltr">${wallets.length} LIVE</span>
           </div>
           <div class="v175-filter-bar" role="tablist" aria-label="فیلتر صرافی">
-            <button type="button" class="v175-filter-pill ${_wFilter === 'all' ? 'active' : ''}" data-v175-wf="all"><span>همه</span><span class="v175-filter-count" dir="ltr">${wallets.length}</span></button>
-            <button type="button" class="v175-filter-pill ${_wFilter === 'hyperliquid' ? 'active' : ''}" data-v175-wf="hyperliquid">${window.__v179ExMarkSvg('hyperliquid', true)}<span>Hyperliquid</span><span class="v175-filter-count" dir="ltr">${_hlCount}</span></button>
-            <button type="button" class="v175-filter-pill ${_wFilter === 'lighter' ? 'active' : ''}" data-v175-wf="lighter">${window.__v179ExMarkSvg('lighter', true)}<span>Lighter</span><span class="v175-filter-count" dir="ltr">${_ltCount}</span></button>
+            <button type="button" class="v175-filter-pill ${_wFilter === 'all' ? 'active' : ''}" data-v175-wf="all"><span>همه</span><span class="v175-filter-count v187-latin-num" dir="ltr">${wallets.length}</span></button>
+            <button type="button" class="v175-filter-pill ${_wFilter === 'hyperliquid' ? 'active' : ''}" data-v175-wf="hyperliquid">${window.__v179ExMarkSvg('hyperliquid', true)}<span>Hyperliquid</span><span class="v175-filter-count v187-latin-num" dir="ltr">${_hlCount}</span></button>
+            <button type="button" class="v175-filter-pill ${_wFilter === 'lighter' ? 'active' : ''}" data-v175-wf="lighter">${window.__v179ExMarkSvg('lighter', true)}<span>Lighter</span><span class="v175-filter-count v187-latin-num" dir="ltr">${_ltCount}</span></button>
           </div>
           <div class="v175-wallets-stack">${whaleCards || `<div style="font-size:11px;color:var(--lpv-text-tertiary);padding:8px 0;">کیف پولی در این فیلتر یافت نشد.</div>`}</div>
         </div>
       ` : ''}
+
+      <div class="v187-tracer-card" id="v187HlTracerCard">
+        <div class="v187-tracer-head">
+          <div class="v187-tracer-mark">${window.__v179ExMarkSvg('hyperliquid', false)}</div>
+          <div class="v187-tracer-titles">
+            <div class="v187-tracer-title" dir="ltr">Hyperliquid Wallet Tracer</div>
+            <div class="v187-tracer-sub">ردیابی آنی هر کیف‌پول عمومی</div>
+          </div>
+        </div>
+        <div class="v156-tracer-row">
+          <div class="v187-tracer-input-wrap">
+            <svg class="v187-tracer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="v156HlTracerInput" class="v156-tracer-input" type="text" dir="ltr" placeholder="Paste 0x... wallet address" value="${esc(_traceResult ? _traceResult.address : '')}" autocomplete="off" spellcheck="false" />
+            <button type="button" id="v187HlTracerClearBtn" class="v187-tracer-mini-btn is-clear" aria-label="پاک کردن آدرس" style="display:${_traceResult && _traceResult.address ? 'inline-flex' : 'none'};">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+            <button type="button" id="v187HlTracerPasteBtn" class="v187-tracer-mini-btn" aria-label="Paste wallet address">Paste</button>
+          </div>
+          <button type="button" id="v156HlTracerBtn" class="v156-tracer-btn ios-press">Trace</button>
+        </div>
+        ${traceHtml}
+      </div>
     `;
 
     const tb = document.getElementById('v156HlTracerBtn');
     const ti = document.getElementById('v156HlTracerInput');
+    const tPaste = document.getElementById('v187HlTracerPasteBtn');
+    const tClear = document.getElementById('v187HlTracerClearBtn');
+    const syncClearBtn = () => {
+      if (tClear && ti) tClear.style.display = ti.value.trim() ? 'inline-flex' : 'none';
+    };
     if (tb && ti) {
       const doTrace = () => traceHlWallet(ti.value);
       tb.addEventListener('click', doTrace);
       ti.addEventListener('keydown', (e) => { if (e.key === 'Enter') doTrace(); });
+      ti.addEventListener('input', syncClearBtn);
+      syncClearBtn();
+    }
+    if (tClear && ti) {
+      tClear.addEventListener('click', () => {
+        ti.value = '';
+        syncClearBtn();
+        ti.focus();
+      });
+    }
+    if (tPaste && ti) {
+      tPaste.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.readText === 'function') {
+            const clip = (await navigator.clipboard.readText() || '').trim();
+            if (clip) {
+              ti.value = clip;
+              syncClearBtn();
+              ti.focus();
+              return;
+            }
+          }
+          ti.focus();
+        } catch (_clipErr) {
+          ti.focus();
+        }
+      });
     }
     expHost.querySelectorAll('[data-v175-wf]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -50475,6 +50875,186 @@ ${JSON.stringify(compactPayload)}`;
   }
   window.loadPerpData = loadPerpData;
   window.renderPerpPanel = renderPerpPanel;
+
+  // === v187: Live ~3s Irregular/Staggered Hyperliquid allMids Price & PnL Ticks (0 KV writes) ===
+  (function initV187LiveWalletTicks() {
+    if (window.__v187LiveWalletTicksBound) return;
+    window.__v187LiveWalletTicksBound = true;
+
+    const HL_INFO_URL = 'https://api.hyperliquid.xyz/info';
+    const ALL_MIDS_MS = 3000;
+    const FETCH_TIMEOUT_MS = 5000;
+    const STAGGER_MAX_MS = 1800;
+
+    let midsTimer = null;
+    let midsInFlight = false;
+    let midsAbort = null;
+    const flashTimers = [];
+
+    function fmtSignedCompactTick(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return '—';
+      const sign = n >= 0 ? '+$' : '-$';
+      const abs = Math.abs(n);
+      if (abs >= 1e9) return sign + (abs / 1e9).toFixed(2) + 'B';
+      if (abs >= 1e6) return sign + (abs / 1e6).toFixed(2) + 'M';
+      if (abs >= 1e3) return sign + (abs / 1e3).toFixed(1) + 'K';
+      return sign + abs.toFixed(abs >= 100 ? 0 : 2);
+    }
+
+    function isPerpTabActive() {
+      if (document.hidden) return false;
+      const panel = document.getElementById('v156MkPerpPanel');
+      if (!panel || panel.classList.contains('hidden')) return false;
+      return panel.offsetParent !== null;
+    }
+
+    function clearPendingFlashes() {
+      while (flashTimers.length) {
+        clearTimeout(flashTimers.pop());
+      }
+    }
+
+    function applyDelayedTickFlash(el, dir, nextText, isPosClass) {
+      if (!el) return;
+      const delay = Math.floor(Math.random() * STAGGER_MAX_MS);
+      const tId = setTimeout(() => {
+        if (nextText != null) el.textContent = nextText;
+        if (typeof isPosClass === 'boolean') {
+          el.classList.toggle('pos', isPosClass);
+          el.classList.toggle('neg', !isPosClass);
+        }
+        el.classList.remove('v182-tick-up', 'v182-tick-down');
+        void el.offsetWidth;
+        el.classList.add(dir > 0 ? 'v182-tick-up' : 'v182-tick-down');
+      }, delay);
+      flashTimers.push(tId);
+    }
+
+    function applyMidsToWallets(mids) {
+      if (!mids || typeof mids !== 'object') return;
+      const wallets = _perpData && Array.isArray(_perpData.trackedWallets) ? _perpData.trackedWallets : [];
+      if (!wallets.length) return;
+
+      wallets.forEach((w, wi) => {
+        if (!w || String(w.exchange || 'hyperliquid').toLowerCase() !== 'hyperliquid') return;
+        const posArr = Array.isArray(w.positions) ? w.positions : [];
+        if (!posArr.length) return;
+
+        let walletDelta = 0;
+        let walletChanged = false;
+
+        posArr.forEach((p, pi) => {
+          const coinKey = String(p.coin || '').toUpperCase().replace(/-PERP$/i, '');
+          const midRaw = mids[coinKey];
+          const midPx = midRaw != null ? Number(midRaw) : NaN;
+          if (!Number.isFinite(midPx) || midPx <= 0) return;
+
+          const entryPx = Number(p.entryPx);
+          const rawSize = Number(p.size ?? p.szi ?? p.qty ?? 0);
+          if (!Number.isFinite(entryPx) || entryPx <= 0 || !Number.isFinite(rawSize) || rawSize === 0) return;
+
+          const isLong = String(p.side || '').toUpperCase() === 'LONG';
+          const absSize = Math.abs(rawSize);
+          const nextUpnl = isLong ? (midPx - entryPx) * absSize : (entryPx - midPx) * absSize;
+          const prevUpnl = p.unrealizedPnlUsd != null ? Number(p.unrealizedPnlUsd) : (p.unrealizedPnl != null ? Number(p.unrealizedPnl) : NaN);
+
+          if (Number.isFinite(prevUpnl) && Math.abs(nextUpnl - prevUpnl) >= 0.01) {
+            const diff = nextUpnl - prevUpnl;
+            walletDelta += diff;
+            walletChanged = true;
+            p.unrealizedPnlUsd = nextUpnl;
+            p.unrealizedPnl = nextUpnl;
+            p.markPx = midPx;
+
+            const lev = Number(p.leverage) || 1;
+            const margin = Number(p.marginUsed) || ((entryPx * absSize) / Math.max(1, lev));
+            const nextRoe = margin > 0 ? (nextUpnl / margin) * 100 : null;
+            if (nextRoe != null && Number.isFinite(nextRoe)) {
+              p.roe = nextRoe;
+              p.roePct = nextRoe;
+            }
+
+            const upnlEl = document.querySelector(`[data-v187-pupnl="${wi}:${pi}"]`);
+            if (upnlEl) {
+              applyDelayedTickFlash(upnlEl, diff > 0 ? 1 : -1, fmtSignedCompactTick(nextUpnl), nextUpnl >= 0);
+            }
+            const roeEl = document.querySelector(`[data-v187-proe="${wi}:${pi}"]`);
+            if (roeEl && nextRoe != null && Number.isFinite(nextRoe)) {
+              const roeStr = (nextRoe >= 0 ? '+' : '-') + Math.abs(nextRoe).toFixed(1) + '%';
+              applyDelayedTickFlash(roeEl, diff > 0 ? 1 : -1, roeStr, nextRoe >= 0);
+            }
+          }
+        });
+
+        if (walletChanged && w.totalUnrealizedPnl != null && Number.isFinite(Number(w.totalUnrealizedPnl))) {
+          const nextTot = Number(w.totalUnrealizedPnl) + walletDelta;
+          w.totalUnrealizedPnl = nextTot;
+          const totText = fmtSignedCompactTick(nextTot);
+          const totDir = walletDelta > 0 ? 1 : -1;
+          const totMainEl = document.querySelector(`[data-v187-wupnl-main="${wi}"]`);
+          const totChipEl = document.querySelector(`[data-v187-wupnl-chip="${wi}"]`);
+          if (totMainEl) applyDelayedTickFlash(totMainEl, totDir, totText, nextTot >= 0);
+          if (totChipEl) applyDelayedTickFlash(totChipEl, totDir, totText, nextTot >= 0);
+        }
+      });
+    }
+
+    async function pollAllMids() {
+      if (midsInFlight || !isPerpTabActive()) return;
+      midsInFlight = true;
+      const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      midsAbort = ctrl;
+      const timeoutId = ctrl ? setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS) : null;
+      try {
+        const res = await fetch(HL_INFO_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type: 'allMids' }),
+          signal: ctrl ? ctrl.signal : undefined
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data === 'object' && isPerpTabActive()) {
+          applyMidsToWallets(data);
+        }
+      } catch (_midsErr) {
+        // Ignore transient timeouts or background aborts
+      } finally {
+        if (timeoutId) clearTimeout(timeoutId);
+        if (midsAbort === ctrl) midsAbort = null;
+        midsInFlight = false;
+      }
+    }
+
+    function stopPolling() {
+      if (midsTimer) {
+        clearInterval(midsTimer);
+        midsTimer = null;
+      }
+      if (midsAbort) {
+        midsAbort.abort();
+        midsAbort = null;
+      }
+      clearPendingFlashes();
+    }
+
+    function syncPollingState() {
+      if (isPerpTabActive()) {
+        if (!midsTimer) {
+          midsTimer = setInterval(pollAllMids, ALL_MIDS_MS);
+        }
+      } else {
+        stopPolling();
+      }
+    }
+
+    window.__v187SyncWalletTicks = syncPollingState;
+    window.__v187PollAllMidsNow = pollAllMids;
+    document.addEventListener('visibilitychange', syncPollingState);
+    // Keep polling synced across tab/subview switches without tight overhead
+    setInterval(syncPollingState, 2000);
+  })();
 
   async function traceHlWallet(rawAddr) {
     const addr = String(rawAddr || '').trim();
@@ -51945,6 +52525,243 @@ ${JSON.stringify(compactPayload)}`;
     if (bdEl) bdEl.addEventListener('click', window.closeScreenerLiveViewer);
   })();
   </script>
+
+
+<script id="myfeed-v188-screener-list-live">
+  (function initV188ScreenerListLive() {
+    if (window.__v188ScrListLiveBound) return;
+    window.__v188ScrListLiveBound = true;
+
+    const POLL_MS = 10000;
+    const FETCH_TIMEOUT_MS = 6000;
+    const STAGGER_MAX_MS = 1200;
+    const MAX_ADDRS = 30;
+
+    let pollTimer = null;
+    let inFlight = false;
+    let activeAbort = null;
+    const flashTimers = [];
+
+    function fmtUsdCompact(v) {
+      const n = Number(v);
+      if (!Number.isFinite(n) || n <= 0) return '—';
+      if (n >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B';
+      if (n >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M';
+      if (n >= 1e3) return '$' + (n / 1e3).toFixed(1) + 'K';
+      return '$' + Math.round(n);
+    }
+
+    function fmtPrice(p) {
+      const n = Number(p);
+      if (!Number.isFinite(n) || n <= 0) return '$—';
+      if (n >= 1000) return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      if (n >= 1) return '$' + n.toFixed(4);
+      if (n >= 0.01) return '$' + n.toFixed(5);
+      if (n >= 0.0001) return '$' + n.toFixed(6);
+      return '$' + n.toPrecision(4);
+    }
+
+    function getVisibleAddresses() {
+      if (document.hidden) return [];
+      const nodes = document.querySelectorAll('[data-v188-scr-price]');
+      const out = [];
+      const seen = new Set();
+      for (let i = 0; i < nodes.length && out.length < MAX_ADDRS; i++) {
+        const node = nodes[i];
+        if (!node || node.offsetParent === null) continue;
+        const addr = String(node.getAttribute('data-v188-scr-price') || '').trim();
+        if (!addr || seen.has(addr.toLowerCase())) continue;
+        seen.add(addr.toLowerCase());
+        out.push(addr);
+      }
+      return out;
+    }
+
+    function clearPendingFlashes() {
+      while (flashTimers.length) clearTimeout(flashTimers.pop());
+    }
+
+    function scheduleTickFlash(el, dir, nextText) {
+      if (!el) return;
+      const delay = Math.floor(Math.random() * STAGGER_MAX_MS);
+      const tId = setTimeout(() => {
+        if (nextText != null) el.textContent = nextText;
+        el.classList.remove('v182-tick-up', 'v182-tick-down');
+        void el.offsetWidth;
+        el.classList.add(dir > 0 ? 'v182-tick-up' : 'v182-tick-down');
+      }, delay);
+      flashTimers.push(tId);
+    }
+
+    function pickBestPairsByAddress(pairs) {
+      const best = new Map();
+      if (!Array.isArray(pairs)) return best;
+      for (let i = 0; i < pairs.length; i++) {
+        const p = pairs[i];
+        if (!p || !p.baseToken || !p.baseToken.address) continue;
+        const key = String(p.baseToken.address).toLowerCase();
+        const liq = Number(p.liquidity && p.liquidity.usd) || 0;
+        const prev = best.get(key);
+        if (!prev || liq > (Number(prev.liquidity && prev.liquidity.usd) || 0)) {
+          best.set(key, p);
+        }
+      }
+      return best;
+    }
+
+    function syncCachedRow(row, pair) {
+      if (!row || !pair) return;
+      const px = Number(pair.priceUsd);
+      const liq = Number(pair.liquidity && pair.liquidity.usd) || 0;
+      const vol = Number(pair.volume && pair.volume.h24) || 0;
+      const mc = Number(pair.marketCap) > 0 ? Number(pair.marketCap) : (Number(pair.fdv) || 0);
+      const ch24 = pair.priceChange && pair.priceChange.h24 != null ? Number(pair.priceChange.h24) : NaN;
+      const buys = Number(pair.txns && pair.txns.h24 && pair.txns.h24.buys) || 0;
+      const sells = Number(pair.txns && pair.txns.h24 && pair.txns.h24.sells) || 0;
+      if (Number.isFinite(px) && px > 0) row.priceUsd = px;
+      if (liq > 0) row.liquidityUsd = liq;
+      if (vol > 0) row.volumeH24 = vol;
+      if (mc > 0) {
+        row.marketCapUsd = mc;
+        row.fdvUsd = mc;
+      }
+      if (Number.isFinite(ch24)) row.changeH24 = ch24;
+      if (buys + sells > 0) row.buyRatio = buys / (buys + sells);
+    }
+
+    function applyLivePairs(pairs) {
+      const bestMap = pickBestPairsByAddress(pairs);
+      if (!bestMap.size) return;
+
+      // Update in-memory Screener caches so opening Live Viewer gets fresh price immediately
+      const rows = typeof window.__v188GetScreenerRows === 'function' ? window.__v188GetScreenerRows() : [];
+      if (Array.isArray(rows)) {
+        rows.forEach((r) => {
+          if (!r || !r.address) return;
+          const pair = bestMap.get(String(r.address).toLowerCase());
+          if (pair) syncCachedRow(r, pair);
+        });
+      }
+      const tabsCache = typeof window.__v188GetScreenerTabsCache === 'function' ? window.__v188GetScreenerTabsCache() : null;
+      if (tabsCache && typeof tabsCache === 'object') {
+        Object.keys(tabsCache).forEach((k) => {
+          if (Array.isArray(tabsCache[k])) {
+            tabsCache[k].forEach((r) => {
+              if (!r || !r.address) return;
+              const pair = bestMap.get(String(r.address).toLowerCase());
+              if (pair) syncCachedRow(r, pair);
+            });
+          }
+        });
+      }
+
+      // Update visible card DOM nodes with subtle staggered tick flash
+      const priceNodes = document.querySelectorAll('[data-v188-scr-price]');
+      priceNodes.forEach((pxEl) => {
+        if (!pxEl || pxEl.offsetParent === null) return;
+        const addr = String(pxEl.getAttribute('data-v188-scr-price') || '').trim();
+        const pair = bestMap.get(addr.toLowerCase());
+        if (!pair) return;
+
+        const nextPx = Number(pair.priceUsd);
+        const liq = Number(pair.liquidity && pair.liquidity.usd) || 0;
+        const vol = Number(pair.volume && pair.volume.h24) || 0;
+        const mc = Number(pair.marketCap) > 0 ? Number(pair.marketCap) : (Number(pair.fdv) || 0);
+        const ch24 = pair.priceChange && pair.priceChange.h24 != null ? Number(pair.priceChange.h24) : NaN;
+        const buys = Number(pair.txns && pair.txns.h24 && pair.txns.h24.buys) || 0;
+        const sells = Number(pair.txns && pair.txns.h24 && pair.txns.h24.sells) || 0;
+
+        if (Number.isFinite(nextPx) && nextPx > 0) {
+          const prevPxRaw = Number(pxEl.getAttribute('data-v188-last-px'));
+          const nextPxText = fmtPrice(nextPx);
+          if (Number.isFinite(prevPxRaw) && prevPxRaw > 0 && prevPxRaw !== nextPx) {
+            scheduleTickFlash(pxEl, nextPx > prevPxRaw ? 1 : -1, nextPxText);
+          } else {
+            pxEl.textContent = nextPxText;
+          }
+          pxEl.setAttribute('data-v188-last-px', String(nextPx));
+        }
+
+        const safeAttr = typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(addr) : addr.replace(/"/g, '');
+        const statsEl = document.querySelector(`[data-v188-scr-stats="${safeAttr}"]`);
+        if (statsEl) {
+          const parts = [];
+          if (mc > 0) parts.push(`MCap ${fmtUsdCompact(mc)}`);
+          if (vol > 0) parts.push(`Vol ${fmtUsdCompact(vol)}`);
+          if (liq > 0) parts.push(`Liq ${fmtUsdCompact(liq)}`);
+          if (parts.length) statsEl.textContent = parts.join(' · ');
+        }
+
+        const pctEl = document.querySelector(`[data-v188-scr-pct="${safeAttr}"]`);
+        if (pctEl && Number.isFinite(ch24)) {
+          const isPos = ch24 >= 0;
+          pctEl.textContent = Math.abs(ch24) < 0.005 ? '0.0%' : (Math.abs(ch24) < 0.05 ? ((isPos ? '+' : '') + ch24.toFixed(2) + '%') : ((isPos ? '+' : '') + ch24.toFixed(1) + '%'));
+          pctEl.classList.remove('is-pos', 'is-neg', 'is-flat');
+          pctEl.classList.add(Math.abs(ch24) < 0.005 ? 'is-flat' : (isPos ? 'is-pos' : 'is-neg'));
+        }
+
+        const barEl = document.querySelector(`[data-v188-scr-bar="${safeAttr}"]`);
+        if (barEl && buys + sells > 0) {
+          const bPct = Math.round((buys / (buys + sells)) * 100);
+          barEl.setAttribute('title', `خرید ${bPct}%`);
+          const inner = barEl.querySelector('span');
+          if (inner) inner.style.width = `${Math.max(0, Math.min(100, bPct))}%`;
+        }
+      });
+    }
+
+    async function pollScreenerList() {
+      if (inFlight || document.hidden) return;
+      const addrs = getVisibleAddresses();
+      if (!addrs.length) return;
+      inFlight = true;
+      const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      activeAbort = ctrl;
+      const tId = ctrl ? setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS) : null;
+      try {
+        const res = await fetch(`https://api.dexscreener.com/latest/dex/tokens/${addrs.map(encodeURIComponent).join(',')}`, {
+          signal: ctrl ? ctrl.signal : undefined
+        });
+        if (!res.ok) return;
+        const json = await res.json();
+        if (json && Array.isArray(json.pairs) && !document.hidden) {
+          applyLivePairs(json.pairs);
+        }
+      } catch (_err) {
+        // Ignore transient timeouts/aborts cleanly
+      } finally {
+        if (tId) clearTimeout(tId);
+        if (activeAbort === ctrl) activeAbort = null;
+        inFlight = false;
+      }
+    }
+
+    function stopPolling() {
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
+      if (activeAbort) {
+        activeAbort.abort();
+        activeAbort = null;
+      }
+      clearPendingFlashes();
+    }
+
+    function syncPolling() {
+      if (!document.hidden && getVisibleAddresses().length > 0) {
+        if (!pollTimer) pollTimer = setInterval(pollScreenerList, POLL_MS);
+      } else {
+        stopPolling();
+      }
+    }
+
+    window.__v188PollScreenerListNow = pollScreenerList;
+    window.__v188SyncScreenerListPolling = syncPolling;
+    document.addEventListener('visibilitychange', syncPolling);
+    setInterval(syncPolling, 2500);
+  })();
+</script>
 
 </body>
 </html>
