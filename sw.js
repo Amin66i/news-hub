@@ -1,6 +1,6 @@
-/* myFeed Service Worker v32 — SWR Instant Shell + Logo Cache + Cache Purge + Web Push (iOS 16.4+, Android, Desktop) */
-const CACHE_NAME = 'myfeed-v32-swr-instant-20270101';
-const LOGO_CACHE_NAME = 'myfeed-v32-logos-20270101';
+/* myFeed Service Worker v33 — True SWR Instant Shell + Logo Cache + Cache Purge + Web Push (iOS 16.4+, Android, Desktop) */
+const CACHE_NAME = 'myfeed-v33-swr-instant-20270101';
+const LOGO_CACHE_NAME = 'myfeed-v33-logos-20270101';
 const APP_URL = 'https://myfeed.agency/';
 const DEFAULT_ICON = 'https://myfeed.agency/icon.jpg';
 const API_HOST = 'myfeed-api.aminmhr87.workers.dev';
@@ -51,33 +51,40 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin HTML navigation requests: Network-First on fresh deploy/hard refresh with SWR fallback
+  // Same-origin HTML navigation requests: True Stale-While-Revalidate (instant cached shell + silent background refresh)
   if (url.origin !== self.location.origin) return;
   const accept = request.headers.get('accept') || '';
   const isHtmlNav = request.mode === 'navigate' || accept.includes('text/html') || url.pathname.endsWith('/') || url.pathname.endsWith('.html');
   if (!isHtmlNav) return;
 
   event.respondWith(
-    fetch(request, { cache: 'no-store' })
-      .then((networkResponse) => {
-        if (networkResponse && networkResponse.ok && networkResponse.type === 'basic') {
-          const responseClone = networkResponse.clone();
-          caches.open(CACHE_NAME)
-            .then((cache) => cache.put(request, responseClone))
-            .catch(() => {});
-        }
-        return networkResponse;
-      })
-      .catch(async () => {
-        const cached = await caches.match(request);
-        if (cached) return cached;
-        const rootCached = await caches.match('./');
-        if (rootCached) return rootCached;
-        return new Response('<!DOCTYPE html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>myFeed</title><body style="font-family:sans-serif;text-align:center;padding:3rem"><h3>اتصال اینترنت برقرار نیست</h3><p>لطفاً پس از اتصال دوباره تلاش کنید.</p></body></html>', {
-          status: 503,
-          headers: { 'Content-Type': 'text/html; charset=utf-8' }
-        });
-      })
+    caches.open(CACHE_NAME).then(async (cache) => {
+      const cached = (await cache.match(request)) || (await cache.match('./'));
+      const networkPromise = fetch(request, { cache: 'no-store' })
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.ok && networkResponse.type === 'basic') {
+            cache.put(request, networkResponse.clone()).catch(() => {});
+            if (url.pathname === '/' || url.pathname.endsWith('/index.html')) {
+              cache.put('./', networkResponse.clone()).catch(() => {});
+            }
+          }
+          return networkResponse;
+        })
+        .catch(() => null);
+
+      if (cached) {
+        event.waitUntil(networkPromise);
+        return cached;
+      }
+
+      const fresh = await networkPromise;
+      if (fresh) return fresh;
+
+      return new Response('<!DOCTYPE html><html lang="fa" dir="rtl"><meta charset="utf-8"><title>myFeed</title><body style="font-family:sans-serif;text-align:center;padding:3rem"><h3>اتصال اینترنت برقرار نیست</h3><p>لطفاً پس از اتصال دوباره تلاش کنید.</p></body></html>', {
+        status: 503,
+        headers: { 'Content-Type': 'text/html; charset=utf-8' }
+      });
+    })
   );
 });
 
