@@ -2180,6 +2180,80 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
       transform: translateX(-50%) translateY(0);
     }
 
+  
+    /* v191: Decluttered Perp DEX Wallet Card Header + 3-Column Stat Strip */
+    .v191-wallet-head-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .v191-wallet-row1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .v191-wallet-id-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .v191-ex-mini-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      opacity: 0.9;
+      flex-shrink: 0;
+    }
+    .v191-ex-mini-ico svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+    .v191-wallet-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.035);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+    html[data-theme="dark"] .v191-wallet-stat-grid {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.07);
+    }
+    .v191-wallet-stat-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-width: 0;
+    }
+    .v191-stat-lbl {
+      font-size: 9.5px;
+      font-weight: 700;
+      opacity: 0.62;
+      white-space: nowrap;
+    }
+    .v191-stat-val {
+      font-size: 12.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "ss01" 0, "locl" 0, "tnum" 1;
+      white-space: nowrap;
+    }
+    .v191-stat-val.pos { color: #059669; }
+    .v191-stat-val.neg { color: #e11d48; }
+    html[data-theme="dark"] .v191-stat-val.pos { color: #34d399; }
+    html[data-theme="dark"] .v191-stat-val.neg { color: #fb7185; }
+
   </style>
   <script id="mf-v164-swr-cache">
     /* === myFeed v174 Unified Safe SWR Local Cache (keeps v164 keys intact for zero data loss) === */
@@ -28580,20 +28654,55 @@ function normalizePersianGlossaryTerms(rawText) {
           if (sentinelEl0) sentinelEl0.classList.add('hidden');
           return;
         }
+        // v191: Strict synchronous mutual exclusion — hide ALL non-active tab panels BEFORE revealing target panel
         const _isNewsHubTab = !state.onlyBookmarks && (state.activeTab === 'crypto' || state.activeTab === 'analysts');
-        const _newsSegOuter = document.getElementById('v156NewsSegOuter');
-        if (_newsSegOuter) _newsSegOuter.classList.toggle('hidden', !_isNewsHubTab);
+        const isMarketsTab = !state.onlyBookmarks && state.activeTab === 'markets';
+        const isLiqTab = !state.onlyBookmarks && state.activeTab === 'liqmap';
+        const isWatchlistTab = !state.onlyBookmarks && state.activeTab === 'watchlist';
+        const _hidePanelSync = (id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.classList.add('hidden');
+          el.style.setProperty('display', 'none', 'important');
+        };
+        const _showPanelSync = (id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.classList.remove('hidden');
+          el.style.removeProperty('display');
+        };
+
+        // Immediately hide non-active panels synchronously before mounting/revealing target
+        if (!_isNewsHubTab) _hidePanelSync('v156NewsSegOuter');
+        if (!isMarketsTab) _hidePanelSync('marketsTabSection');
+        if (!isLiqTab) _hidePanelSync('liqMapTabSection');
+        if (!isWatchlistTab) {
+          _hidePanelSync('cryptoWatchlistSection');
+          _hidePanelSync('macroBriefingSection');
+        }
+        if (isLiqTab || isMarketsTab || isWatchlistTab) {
+          _hidePanelSync('floatingFilterBar');
+          _hidePanelSync('feedContainer');
+          _hidePanelSync('feedSentinel');
+        }
+        if (!isMarketsTab && !(_isNewsHubTab && state.activeTab === 'analysts')) {
+          _hidePanelSync('onchainMetricsSection');
+        }
+
+        // Reveal strictly the active panel(s)
+        if (_isNewsHubTab) _showPanelSync('v156NewsSegOuter');
         if (typeof window.__v156SyncNewsSegUI === 'function') window.__v156SyncNewsSegUI();
 
         const marketsTabEl = document.getElementById('marketsTabSection');
-        const isMarketsTab = !state.onlyBookmarks && state.activeTab === 'markets';
-        if (marketsTabEl) marketsTabEl.classList.toggle('hidden', !isMarketsTab);
+        if (isMarketsTab) _showPanelSync('marketsTabSection');
 
         const liqTabEl = document.getElementById('liqMapTabSection');
-        const isLiqTab = !state.onlyBookmarks && state.activeTab === 'liqmap';
-        if (liqTabEl) liqTabEl.classList.toggle('hidden', !isLiqTab);
+        if (isLiqTab) _showPanelSync('liqMapTabSection');
+
+        if (isWatchlistTab) _showPanelSync('cryptoWatchlistSection');
+
         const ffbEl = document.getElementById('floatingFilterBar');
-        if (ffbEl) ffbEl.classList.toggle('hidden', isLiqTab || isMarketsTab || (!state.onlyBookmarks && state.activeTab === 'watchlist'));
+        if (!isLiqTab && !isMarketsTab && !isWatchlistTab) _showPanelSync('floatingFilterBar');
         // Scope Breaking pill strictly to News (hide inside Analysis)
         const _brkBtnScope = document.getElementById('breakingToggleBtn');
         if (_brkBtnScope) _brkBtnScope.classList.toggle('hidden', !state.onlyBookmarks && state.activeTab === 'analysts');
@@ -28656,6 +28765,7 @@ function normalizePersianGlossaryTerms(rawText) {
           return;
         }
         feedContainer.classList.remove('hidden');
+        feedContainer.style.removeProperty('display');
         const list = getFilteredItems();
         const nextKey = getCurrentFeedFilterKey();
         if (nextKey !== _feedFilterKey) {
@@ -42349,7 +42459,7 @@ ${JSON.stringify(compactPayload)}`;
 <script id="myfeed-sw-anticache">
   (function () {
     if (!('serviceWorker' in navigator)) return;
-    var SW_URL = './sw.js?v=34-swr-instant-20270101';
+    var SW_URL = './sw.js?v=35-swr-instant-20270101';
     var swRegPromise = null;
 
     function ensureSW() {
@@ -50461,33 +50571,41 @@ ${JSON.stringify(compactPayload)}`;
       const _shortTag = _makeShortTag(w.label, _ex, w.accountIndex);
       return `
       <article class="v175-wallet-card" data-v187-wallet-idx="${_origIdx}" data-v187-wallet-ex="${_ex}" data-v187-wallet-addr="${esc(w.address || '')}" data-mk-filter="${esc(w.label)} ${esc(w.address || '')} ${esc(_exLabel)} whale perp">
-        <div class="v175-wallet-head">
-          <div class="v175-wallet-id">
-            <div class="v175-wallet-meta">
-              <div class="v175-wallet-name-row">
-                <span class="v175-wallet-name">${esc(w.label)}</span>
-                <span class="v175-ex-badge ${_exCls}">${window.__v179ExMarkSvg(_ex, false)}<span>${_exLabel}</span></span>
-                ${(w.pushEligible === true && w.isVault !== true && w.pnl90dVerified === true && w.pnl90dUsd != null && Number(w.pnl90dUsd) > 0)
-                  ? `<span class="v178-pnl90-badge v175-num" dir="ltr">90d ${_fmtSignedUsdCompact(Number(w.pnl90dUsd))}${w.roi90dPct != null && Number.isFinite(Number(w.roi90dPct)) ? ` (${Number(w.roi90dPct) >= 0 ? '+' : ''}${Number(w.roi90dPct).toFixed(0)}%)` : ''}</span>`
-                  : ((w.pushEligible === true && w.isVault !== true && w.pnl30dUsd != null && Number(w.pnl30dUsd) > 0)
-                    ? `<span class="v178-pnl90-badge v175-num" dir="ltr">30d ${_fmtSignedUsdCompact(Number(w.pnl30dUsd))}${w.roi30dPct != null && Number.isFinite(Number(w.roi30dPct)) ? ` (${Number(w.roi30dPct) >= 0 ? '+' : ''}${Number(w.roi30dPct).toFixed(0)}%)` : ''}</span>`
-                    : '')}
-              </div>
-              <div class="v175-wallet-addr-row">
-                ${_addrDisplay ? `<span class="v175-wallet-addr" dir="ltr">${esc(_addrDisplay)}</span>` : ''}
-                ${_addrRaw ? `<button type="button" class="v175-icon-mini-btn" data-v175-copy="${esc(_addrRaw)}" title="کپی آدرس" aria-label="کپی آدرس"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>` : ''}
-              </div>
-              <div class="v175-wallet-stats-row">
-                <span class="v175-wallet-stat-chip"><span>ارزش:</span><strong class="v175-num" dir="ltr">${w.accountValueUsd != null ? fmtUsdCompact(w.accountValueUsd) : '—'}</strong></span>
-                ${_totPnl != null ? `<span class="v175-wallet-stat-chip"><span>uPnL:</span><strong class="v175-num v182-num-flash v187-latin-num ${_totPnl >= 0 ? 'pos' : 'neg'}" data-v187-wupnl-chip="${_origIdx}" dir="ltr">${_fmtSignedUsdCompact(_totPnl)}</strong></span>` : ''}
-                <span class="v175-wallet-stat-chip"><span>باز:</span><strong class="v175-num" dir="ltr">${_openCnt}</strong></span>
+        <div class="v191-wallet-head-wrap">
+          <div class="v191-wallet-row1" dir="ltr">
+            <div class="v191-wallet-id-group">
+              <div class="v175-wallet-avatar ${_exCls} shrink-0">${esc(_shortTag)}</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="v175-wallet-name truncate">${esc(w.label)}</span>
+                  <span class="v191-ex-mini-ico" title="${_exLabel}" aria-label="${_exLabel}">${window.__v179ExMarkSvg(_ex, false)}</span>
+                  ${(w.pushEligible === true && w.isVault !== true && w.pnl90dVerified === true && w.pnl90dUsd != null && Number(w.pnl90dUsd) > 0)
+                    ? `<span class="v178-pnl90-badge v175-num" dir="ltr">90d ${_fmtSignedUsdCompact(Number(w.pnl90dUsd))}${w.roi90dPct != null && Number.isFinite(Number(w.roi90dPct)) ? ` (${Number(w.roi90dPct) >= 0 ? '+' : ''}${Number(w.roi90dPct).toFixed(0)}%)` : ''}</span>`
+                    : ((w.pushEligible === true && w.isVault !== true && w.pnl30dUsd != null && Number(w.pnl30dUsd) > 0)
+                      ? `<span class="v178-pnl90-badge v175-num" dir="ltr">30d ${_fmtSignedUsdCompact(Number(w.pnl30dUsd))}${w.roi30dPct != null && Number.isFinite(Number(w.roi30dPct)) ? ` (${Number(w.roi30dPct) >= 0 ? '+' : ''}${Number(w.roi30dPct).toFixed(0)}%)` : ''}</span>`
+                      : '')}
+                </div>
+                <div class="v175-wallet-addr-row mt-0.5">
+                  ${_addrDisplay ? `<span class="v175-wallet-addr" dir="ltr">${esc(_addrDisplay)}</span>` : ''}
+                  ${_addrRaw ? `<button type="button" class="v175-icon-mini-btn" data-v175-copy="${esc(_addrRaw)}" title="کپی آدرس" aria-label="کپی آدرس"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>` : ''}
+                </div>
               </div>
             </div>
+            <a href="${esc(_expUrl)}" target="_blank" rel="noopener noreferrer" class="v175-wallet-link shrink-0" dir="rtl">اکسپلورر ↗</a>
           </div>
-          <div class="v175-wallet-right">
-            <div class="v175-wallet-avatar ${_exCls}">${esc(_shortTag)}</div>
-            ${_totPnl != null ? `<span class="v175-wallet-pnl v182-num-flash v187-latin-num ${_totPnl >= 0 ? 'pos' : 'neg'}" data-v187-wupnl-main="${_origIdx}" dir="ltr">${_fmtSignedUsdCompact(_totPnl)}</span>` : ''}
-            <a href="${esc(_expUrl)}" target="_blank" rel="noopener noreferrer" class="v175-wallet-link">اکسپلورر ↗</a>
+          <div class="v191-wallet-stat-grid" dir="rtl">
+            <div class="v191-wallet-stat-cell">
+              <span class="v191-stat-lbl">ارزش حساب</span>
+              <strong class="v191-stat-val v175-num v187-latin-num" dir="ltr">${w.accountValueUsd != null ? fmtUsdCompact(w.accountValueUsd) : '—'}</strong>
+            </div>
+            <div class="v191-wallet-stat-cell">
+              <span class="v191-stat-lbl">uPnL</span>
+              <strong class="v191-stat-val v175-num v182-num-flash v187-latin-num ${_totPnl != null ? (_totPnl >= 0 ? 'pos' : 'neg') : ''}" data-v187-wupnl-main="${_origIdx}" dir="ltr">${_totPnl != null ? _fmtSignedUsdCompact(_totPnl) : '—'}</strong>
+            </div>
+            <div class="v191-wallet-stat-cell">
+              <span class="v191-stat-lbl">پوزیشن باز</span>
+              <strong class="v191-stat-val v175-num v187-latin-num" dir="ltr">${_openCnt}</strong>
+            </div>
           </div>
         </div>
         ${_posArr.length ? `
@@ -52108,8 +52226,8 @@ ${JSON.stringify(compactPayload)}`;
   (function () {
     'use strict';
 
-    var POLL_MS = 10000;
-    var FETCH_TIMEOUT_MS = 6000;
+    var POLL_MS = 2000;
+    var FETCH_TIMEOUT_MS = 3500;
     var slvTimer = null;
     var slvRafId = 0;
     var slvActiveRow = null;
@@ -52383,24 +52501,24 @@ ${JSON.stringify(compactPayload)}`;
         ? '<img src="' + esc(imgUrl) + '" alt="' + esc(sym) + '" class="w-9 h-9 rounded-full object-cover border border-slate-300/40 shrink-0" referrerpolicy="no-referrer"/>'
         : '<div class="mf-gem-logo" style="width:36px;height:36px;font-size:11px;">' + esc(sym.slice(0, 2)) + '</div>';
 
+      hdr.setAttribute('dir', 'ltr');
       hdr.innerHTML =
-        '<div class="flex items-center gap-2.5 min-w-0" dir="ltr">' +
-          logoHtml +
-          '<div class="min-w-0">' +
-            '<div class="flex items-center gap-1.5 flex-wrap">' +
-              '<h3 id="mfScrLiveTitle" class="text-[15.5px] font-black tracking-tight truncate">' + esc(sym) + '</h3>' +
-              '<span class="mf-gem-chain-pill">' + esc(chShort) + '</span>' +
-              (window.mfGtScoreBadgeHtml ? window.mfGtScoreBadgeHtml(row) : '') +
-              badgeHtml +
-            '</div>' +
-            '<div class="flex items-center gap-1.5 mt-0.5 text-[10.5px] opacity-70">' +
-              '<span class="v185-slv-live-dot"></span>' +
-              '<span class="v185-slv-num font-bold tracking-wider">LIVE</span>' +
-              '<span class="truncate">' + esc(row.name || sym) + '</span>' +
+        '<div class="flex items-center justify-between gap-2.5 w-full min-w-0" dir="ltr">' +
+          '<div class="flex items-center gap-2.5 min-w-0 flex-1">' +
+            logoHtml +
+            '<div class="min-w-0 text-left">' +
+              '<div class="flex items-center gap-1.5 flex-wrap">' +
+                '<h3 id="mfScrLiveTitle" class="text-[15.5px] font-black tracking-tight truncate">' + esc(sym) + '</h3>' +
+                '<span class="mf-gem-chain-pill">' + esc(chShort) + '</span>' +
+                '<span class="inline-flex items-center gap-1 text-[9.5px] font-bold tracking-wider opacity-75 v185-slv-num"><span class="v185-slv-live-dot"></span>LIVE</span>' +
+                (window.mfGtScoreBadgeHtml ? window.mfGtScoreBadgeHtml(row) : '') +
+                badgeHtml +
+              '</div>' +
+              '<div class="text-[10.5px] opacity-65 truncate mt-0.5">' + esc(row.name || sym) + '</div>' +
             '</div>' +
           '</div>' +
-        '</div>' +
-        '<button type="button" id="mfScrLiveCloseBtn" class="v189-svg-close-btn ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center text-base leading-none shrink-0" aria-label="بستن"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M18 6 6 18M6 6l12 12"/></svg></button>';
+          '<button type="button" id="mfScrLiveCloseBtn" class="v189-svg-close-btn ios-press glass-refresh-btn w-8 h-8 rounded-full flex items-center justify-center shrink-0" aria-label="بستن"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex-shrink:0;"><path d="M18 6 6 18M6 6l12 12"/></svg></button>' +
+        '</div>';
 
       var closeBtn = document.getElementById('mfScrLiveCloseBtn');
       if (closeBtn) closeBtn.addEventListener('click', window.closeScreenerLiveViewer);
@@ -52436,7 +52554,7 @@ ${JSON.stringify(compactPayload)}`;
         '<div id="mfScrLiveHero" class="v185-slv-hero space-y-2">' +
           '<div class="flex items-start justify-between gap-2" dir="ltr">' +
             '<div>' +
-              '<div class="text-[10px] font-bold uppercase tracking-wider opacity-55">Live Price (10s)</div>' +
+              '<div class="text-[10px] font-bold uppercase tracking-wider opacity-55">Live Price (2s)</div>' +
               '<div id="mfScrLivePrice" class="v185-slv-num v182-num-flash text-[28px] font-black leading-tight tracking-tight">' + esc(fmtPriceEn(px)) + '</div>' +
             '</div>' +
             '<div class="flex flex-col items-end gap-1 pt-0.5">' +
@@ -52458,10 +52576,11 @@ ${JSON.stringify(compactPayload)}`;
             '<span>فشار خرید / فروش</span>' +
             '<span class="v185-slv-num ' + (bPct >= 55 ? 'text-emerald-500' : (bPct <= 45 ? 'text-rose-500' : 'opacity-75')) + '">Buy ' + bPct + '%</span>' +
           '</div>' +
-          '<div class="w-full h-2.5 rounded-full overflow-hidden flex bg-rose-500/80">' +
-            '<div style="width:' + bPct + '%;" class="h-full bg-emerald-500 transition-all duration-300"></div>' +
+          '<div dir="ltr" class="w-full h-2.5 rounded-full overflow-hidden flex flex-row flex-nowrap">' +
+            '<div style="order:1;width:' + bPct + '%;" class="h-full bg-emerald-500 transition-all duration-300 shrink-0"></div>' +
+            '<div style="order:2;width:' + (100 - bPct) + '%;" class="h-full bg-rose-500/85 transition-all duration-300 shrink-0"></div>' +
           '</div>' +
-          '<div class="flex items-center justify-between text-[10px] font-bold v185-slv-num">' +
+          '<div dir="ltr" class="flex items-center justify-between text-[10px] font-bold v185-slv-num">' +
             '<span class="text-emerald-600 dark:text-emerald-400">Buys: ' + buys.toLocaleString('en-US') + '</span>' +
             '<span class="text-rose-600 dark:text-rose-400">Sells: ' + sells.toLocaleString('en-US') + '</span>' +
           '</div>' +
