@@ -1,6 +1,6 @@
-/* myFeed Service Worker v36 — True SWR Instant Shell (Cross-Version Fallback) + Logo Cache + Web Push */
-const CACHE_NAME = 'myfeed-v36-swr-instant-20270101';
-const LOGO_CACHE_NAME = 'myfeed-v36-logos-20270101';
+/* myFeed Service Worker v37 — True SWR Instant Shell (Strict Same-Version Cache) + Logo Cache + Web Push */
+const CACHE_NAME = 'myfeed-v37-swr-instant-20270101';
+const LOGO_CACHE_NAME = 'myfeed-v37-logos-20270101';
 const APP_URL = 'https://myfeed.agency/';
 const DEFAULT_ICON = 'https://myfeed.agency/icon.jpg';
 const API_HOST = 'myfeed-api.aminmhr87.workers.dev';
@@ -22,9 +22,12 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  // v36: Claim clients immediately; defer deleting prior HTML caches until new HTML is cached
-  // so cold-start immediately after deploy never hits an empty cache.
-  event.waitUntil(self.clients.claim());
+  // v37: Delete stale prior HTML caches immediately before claiming clients
+  // so old broken shells can never be served after a release deploy.
+  event.waitUntil((async () => {
+    await pruneOldHtmlCaches();
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener('fetch', (event) => {
@@ -67,13 +70,8 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
-      let cached = (await cache.match(request)) || (await cache.match('./'));
-      if (!cached) {
-        // Cross-version fallback to previous HTML cache so cold-start right after deploy stays instant
-        try {
-          cached = (await caches.match(request)) || (await caches.match('./'));
-        } catch (_e) {}
-      }
+      // v37: Match strictly current CACHE_NAME (no cross-version fallback to stale HTML caches)
+      const cached = (await cache.match(request)) || (await cache.match('./'));
 
       const networkPromise = fetch(request, { cache: 'no-store' })
         .then(async (networkResponse) => {
@@ -82,7 +80,7 @@ self.addEventListener('fetch', (event) => {
             if (url.pathname === '/' || url.pathname.endsWith('/index.html')) {
               await cache.put('./', networkResponse.clone()).catch(() => {});
             }
-            pruneOldHtmlCaches();
+            await pruneOldHtmlCaches();
           }
           return networkResponse;
         })
