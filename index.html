@@ -38088,13 +38088,34 @@ ${JSON.stringify(compactPayload)}`;
         if (!fetchedItems.length) return { added: 0, addedCards: [] };
         const _st = _b && _b.getState ? _b.getState() : null;
         const currentItems = (_st && Array.isArray(_st.items)) ? _st.items : [];
-        const existingSet = new Set(currentItems.map(it => String(it.id || '')));
+        const existingById = new Map();
+        const existingSet = new Set();
+        for (const it of currentItems) {
+          const eid = String((it && it.id) || '');
+          if (eid) {
+            existingSet.add(eid);
+            existingById.set(eid, it);
+          }
+        }
         const newTgCards = [];
+        let backfilledImagesCount = 0;
 
         for (const p of fetchedItems) {
-          if (!p || !p.id || existingSet.has(String(p.id))) continue;
+          if (!p || !p.id) continue;
+          const pid = String(p.id);
+          const freshImages = Array.isArray(p.images) ? p.images.filter(u => /^https:\/\//i.test(String(u || ''))) : [];
+          if (existingSet.has(pid)) {
+            const ex = existingById.get(pid);
+            const hasExistingImg = ex && ((typeof ex.image === 'string' && ex.image.trim()) || (Array.isArray(ex.images) && ex.images.length > 0));
+            if (ex && !hasExistingImg && freshImages.length > 0) {
+              ex.images = freshImages;
+              ex.image = freshImages[0];
+              backfilledImagesCount++;
+            }
+            continue;
+          }
           const text = String(p.text || '').trim();
-          const images = Array.isArray(p.images) ? p.images.filter(u => /^https:\/\//i.test(String(u || ''))) : [];
+          const images = freshImages;
           if (!text && !images.length) continue;
           if (shouldDropTelegramAsDuplicate({ title: text, text, externalUrl: p.externalUrl, images }, currentItems)) continue;
 
@@ -38132,10 +38153,12 @@ ${JSON.stringify(compactPayload)}`;
           newTgCards.push(card);
         }
 
-        if (newTgCards.length > 0 && _st && Array.isArray(_st.items)) {
-          if (_b && _b.applyLocalTranslationCache) _b.applyLocalTranslationCache(newTgCards);
-          newTgCards.slice().reverse().forEach(c => _st.items.unshift(c));
-          if (_b && _b.deduplicateItems) _st.items = _b.deduplicateItems(_st.items);
+        if ((newTgCards.length > 0 || backfilledImagesCount > 0) && _st && Array.isArray(_st.items)) {
+          if (newTgCards.length > 0) {
+            if (_b && _b.applyLocalTranslationCache) _b.applyLocalTranslationCache(newTgCards);
+            newTgCards.slice().reverse().forEach(c => _st.items.unshift(c));
+            if (_b && _b.deduplicateItems) _st.items = _b.deduplicateItems(_st.items);
+          }
           if (_b && _b.persistItems) _b.persistItems();
           if (_b && _b.renderAll) _b.renderAll();
         }
@@ -42536,7 +42559,7 @@ ${JSON.stringify(compactPayload)}`;
 <script id="myfeed-sw-anticache">
   (function () {
     if (!('serviceWorker' in navigator)) return;
-    var SW_URL = './sw.js?v=41-swr-instant-20270101';
+    var SW_URL = './sw.js?v=42-swr-instant-20270101';
     var swRegPromise = null;
 
     function ensureSW() {
@@ -48530,9 +48553,11 @@ ${JSON.stringify(compactPayload)}`;
         if (!body) return;
         const list = readWatchlist();
         if (sub) {
-          sub.textContent = list.length
-            ? `${list.length} توکن پین‌شده · مستقل از واچ‌لیست اصلی`
-            : 'مستقل از واچ‌لیست اصلی · ذخیره دائم تا حذف دستی';
+          if (list.length) {
+            sub.innerHTML = `<bdi dir="ltr">${list.length}</bdi> توکن پین‌شده · مستقل از واچ‌لیست اصلی`;
+          } else {
+            sub.textContent = 'مستقل از واچ‌لیست اصلی · ذخیره دائم تا حذف دستی';
+          }
         }
         if (!list.length) {
           body.innerHTML = '<div class="text-center py-9 px-4 space-y-1.5"><p class="text-[12.5px] font-extrabold">واچ‌لیست اسکرینر خالی است</p><p class="text-[10.5px] opacity-65 leading-relaxed">روی آیکون ستاره کنار هر توکن در اسکرینر، Hot Token یا جستجو بزنید تا اینجا پین شود.</p></div>';
@@ -52709,7 +52734,7 @@ ${JSON.stringify(compactPayload)}`;
               '<div class="flex items-center gap-1.5 flex-wrap">' +
                 '<h3 id="mfScrLiveTitle" class="text-[15.5px] font-black tracking-tight truncate leading-tight">' + esc(sym) + '</h3>' +
                 '<span class="mf-gem-chain-pill">' + esc(chShort) + '</span>' +
-                '<span class="inline-flex items-center gap-1 text-[9.5px] font-bold tracking-wider opacity-75 v185-slv-num"><span class="v185-slv-live-dot"></span>LIVE</span>' +
+                '<span id="mfScrLiveStatus" class="inline-flex items-center gap-1 text-[9.5px] font-bold tracking-wider opacity-75 v185-slv-num"><span class="v185-slv-live-dot"></span>LIVE</span>' +
                 (window.mfGtScoreBadgeHtml ? window.mfGtScoreBadgeHtml(row) : '') +
                 badgeHtml +
               '</div>' +
@@ -52773,15 +52798,15 @@ ${JSON.stringify(compactPayload)}`;
         '<div class="v185-slv-tile space-y-1.5">' +
           '<div class="flex items-center justify-between text-[10.5px] font-extrabold">' +
             '<span>فشار خرید / فروش</span>' +
-            '<span class="v185-slv-num ' + (bPct >= 55 ? 'text-emerald-500' : (bPct <= 45 ? 'text-rose-500' : 'opacity-75')) + '">Buy ' + bPct + '%</span>' +
+            '<span id="mfScrLiveBuyPct" class="v185-slv-num ' + (bPct >= 55 ? 'text-emerald-500' : (bPct <= 45 ? 'text-rose-500' : 'opacity-75')) + '">Buy ' + bPct + '%</span>' +
           '</div>' +
           '<div dir="ltr" class="w-full h-2.5 rounded-full overflow-hidden flex flex-row flex-nowrap" style="background:rgba(244,63,94,0.22);">' +
-            '<div style="order:1;width:' + bPct + '%;background:#10b981;" class="h-full transition-all duration-300 shrink-0"></div>' +
-            '<div style="order:2;width:' + (100 - bPct) + '%;background:#f43f5e;" class="h-full transition-all duration-300 shrink-0"></div>' +
+            '<div id="mfScrLiveBuyBar" style="order:1;width:' + bPct + '%;background:#10b981;" class="h-full transition-all duration-300 shrink-0"></div>' +
+            '<div id="mfScrLiveSellBar" style="order:2;width:' + (100 - bPct) + '%;background:#f43f5e;" class="h-full transition-all duration-300 shrink-0"></div>' +
           '</div>' +
           '<div dir="ltr" class="flex items-center justify-between text-[10px] font-bold v185-slv-num">' +
-            '<span class="text-emerald-600 dark:text-emerald-400">Buys: ' + buys.toLocaleString('en-US') + '</span>' +
-            '<span class="text-rose-600 dark:text-rose-400">Sells: ' + sells.toLocaleString('en-US') + '</span>' +
+            '<span id="mfScrLiveBuys" class="text-emerald-600 dark:text-emerald-400">Buys: ' + buys.toLocaleString('en-US') + '</span>' +
+            '<span id="mfScrLiveSells" class="text-rose-600 dark:text-rose-400">Sells: ' + sells.toLocaleString('en-US') + '</span>' +
           '</div>' +
         '</div>' +
 
@@ -52822,16 +52847,56 @@ ${JSON.stringify(compactPayload)}`;
       }
     }
 
-    async function pollDexScreenerLive(addr) {
-      if (!addr || !slvActiveRow) return;
+    var slvInFlight = false;
+    function setSlvLiveStatus(isOk) {
+      var stEl = document.getElementById('mfScrLiveStatus');
+      if (!stEl) return;
+      if (isOk) {
+        stEl.innerHTML = '<span class="v185-slv-live-dot"></span>LIVE';
+      } else {
+        stEl.innerHTML = '<span class="v185-slv-live-dot" style="background:#f59e0b;"></span>Reconnecting...';
+      }
+    }
+
+    async function fetchDexTokenJsonWithFallback(addr) {
       var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
       var tid = ctrl ? setTimeout(function () { ctrl.abort(); }, FETCH_TIMEOUT_MS) : null;
       try {
         var res = await fetch('https://api.dexscreener.com/latest/dex/tokens/' + encodeURIComponent(addr), ctrl ? { signal: ctrl.signal } : undefined);
-        if (!res || !res.ok) return;
-        var json = await res.json();
+        if (res && res.ok) {
+          return await res.json();
+        }
+      } catch (_e1) {
+        // Fall through to Worker proxy
+      } finally {
+        if (tid) clearTimeout(tid);
+      }
+      var wBase = (typeof WORKER_BASE !== 'undefined' && WORKER_BASE) ? WORKER_BASE : (window.WORKER_BASE || 'https://api.myfeed.agency');
+      var ctrl2 = typeof AbortController === 'function' ? new AbortController() : null;
+      var tid2 = ctrl2 ? setTimeout(function () { ctrl2.abort(); }, 4500) : null;
+      try {
+        var res2 = await fetch(wBase + '/api/dex-token?addr=' + encodeURIComponent(addr), ctrl2 ? { signal: ctrl2.signal } : undefined);
+        if (res2 && res2.ok) {
+          return await res2.json();
+        }
+      } catch (_e2) {
+        return null;
+      } finally {
+        if (tid2) clearTimeout(tid2);
+      }
+      return null;
+    }
+
+    async function pollDexScreenerLive(addr) {
+      if (!addr || !slvActiveRow || slvInFlight) return;
+      slvInFlight = true;
+      try {
+        var json = await fetchDexTokenJsonWithFallback(addr);
         var pairs = (json && Array.isArray(json.pairs)) ? json.pairs : [];
-        if (!pairs.length) return;
+        if (!pairs.length) {
+          setSlvLiveStatus(false);
+          return;
+        }
         pairs.sort(function (a, b) {
           var la = (a && a.liquidity && Number(a.liquidity.usd)) || 0;
           var lb = (b && b.liquidity && Number(b.liquidity.usd)) || 0;
@@ -52839,19 +52904,26 @@ ${JSON.stringify(compactPayload)}`;
         });
         var best = pairs[0];
         if (!best || !slvActiveRow) return;
+        setSlvLiveStatus(true);
         var nextPx = finiteOrNull(best.priceUsd);
         if (nextPx !== null && nextPx > 0) {
           var prevPx = slvLastPrice;
           slvLastPrice = nextPx;
           slvPriceHistory.push(nextPx);
           if (slvPriceHistory.length > 24) slvPriceHistory.shift();
+          var h24Tx = (best.txns && best.txns.h24) ? best.txns.h24 : null;
+          var nextBuys = h24Tx && finiteOrNull(h24Tx.buys) !== null ? Number(h24Tx.buys) : (Number(slvActiveRow.buysH24) || 0);
+          var nextSells = h24Tx && finiteOrNull(h24Tx.sells) !== null ? Number(h24Tx.sells) : (Number(slvActiveRow.sellsH24) || 0);
           slvActiveRow = Object.assign({}, slvActiveRow, {
             priceUsd: nextPx,
             changeH24: (best.priceChange && finiteOrNull(best.priceChange.h24) !== null) ? Number(best.priceChange.h24) : slvActiveRow.changeH24,
             changeH1: (best.priceChange && finiteOrNull(best.priceChange.h1) !== null) ? Number(best.priceChange.h1) : slvActiveRow.changeH1,
             liquidityUsd: (best.liquidity && finiteOrNull(best.liquidity.usd) !== null) ? Number(best.liquidity.usd) : slvActiveRow.liquidityUsd,
             volumeH24: (best.volume && finiteOrNull(best.volume.h24) !== null) ? Number(best.volume.h24) : slvActiveRow.volumeH24,
-            marketCapUsd: finiteOrNull(best.marketCap) !== null ? Number(best.marketCap) : slvActiveRow.marketCapUsd
+            marketCapUsd: finiteOrNull(best.marketCap) !== null ? Number(best.marketCap) : slvActiveRow.marketCapUsd,
+            buysH24: nextBuys,
+            sellsH24: nextSells,
+            buyRatio: (nextBuys + nextSells) > 0 ? nextBuys / (nextBuys + nextSells) : slvActiveRow.buyRatio
           });
           var pxEl = document.getElementById('mfScrLivePrice');
           if (pxEl) animatePriceValue(pxEl, prevPx, nextPx);
@@ -52875,14 +52947,40 @@ ${JSON.stringify(compactPayload)}`;
               c24El.textContent = '24h ' + fmtPctEn(nextH24);
             }
           }
+          var c1El = document.getElementById('mfScrLiveChg1');
+          if (c1El) {
+            var nextH1 = finiteOrNull(slvActiveRow.changeH1);
+            c1El.classList.toggle('hidden', nextH1 === null);
+            if (nextH1 !== null) {
+              c1El.className = 'mf-scr-pct-pill v185-slv-num ' + (nextH1 >= 0 ? 'is-pos' : 'is-neg');
+              c1El.textContent = '1h ' + fmtPctEn(nextH1);
+            }
+          }
+          var totalTx = nextBuys + nextSells;
+          if (totalTx > 0) {
+            var nextBPct = Math.max(0, Math.min(100, Math.round((nextBuys / totalTx) * 100)));
+            var buyPctEl = document.getElementById('mfScrLiveBuyPct');
+            var buyBarEl = document.getElementById('mfScrLiveBuyBar');
+            var sellBarEl = document.getElementById('mfScrLiveSellBar');
+            var buysEl = document.getElementById('mfScrLiveBuys');
+            var sellsEl = document.getElementById('mfScrLiveSells');
+            if (buyPctEl) {
+              buyPctEl.textContent = 'Buy ' + nextBPct + '%';
+              buyPctEl.className = 'v185-slv-num ' + (nextBPct >= 55 ? 'text-emerald-500' : (nextBPct <= 45 ? 'text-rose-500' : 'opacity-75'));
+            }
+            if (buyBarEl) buyBarEl.style.width = nextBPct + '%';
+            if (sellBarEl) sellBarEl.style.width = (100 - nextBPct) + '%';
+            if (buysEl) buysEl.textContent = 'Buys: ' + nextBuys.toLocaleString('en-US');
+            if (sellsEl) sellsEl.textContent = 'Sells: ' + nextSells.toLocaleString('en-US');
+          }
           if (prevPx !== null && nextPx !== prevPx) {
             triggerTickFlash(nextPx > prevPx ? 1 : -1);
           }
         }
       } catch (_e) {
-        // Silent fallback: keep last known values on timeout/network failure
+        setSlvLiveStatus(false);
       } finally {
-        if (tid) clearTimeout(tid);
+        slvInFlight = false;
       }
     }
 
@@ -52892,9 +52990,10 @@ ${JSON.stringify(compactPayload)}`;
       if (!sheet || !bd || !row) return;
 
       slvActiveRow = Object.assign({}, row);
+      slvInFlight = false;
       var initPx = finiteOrNull(row.priceUsd);
       slvLastPrice = initPx;
-      slvPriceHistory = (initPx !== null && initPx > 0) ? [initPx * 0.992, initPx * 0.997, initPx] : [];
+      slvPriceHistory = (initPx !== null && initPx > 0) ? [initPx] : [];
 
       renderSlvContent(slvActiveRow);
       bd.classList.add('open');
@@ -52907,10 +53006,12 @@ ${JSON.stringify(compactPayload)}`;
       }
 
       if (slvTimer) clearInterval(slvTimer);
-      var addr = String(row.address || '').trim();
+      var addr = String(row.address || row.tokenAddress || row.pairAddress || (row.baseToken && row.baseToken.address) || '').trim();
       if (addr) {
         pollDexScreenerLive(addr);
         slvTimer = setInterval(function () { pollDexScreenerLive(addr); }, POLL_MS);
+      } else {
+        setSlvLiveStatus(false);
       }
     };
 
