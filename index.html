@@ -18308,7 +18308,7 @@ body.dark .v179-ex-ico-aster { color: #fbbf24; }
             <label class="mf-set-divider pt-2.5 flex items-center justify-between gap-3 cursor-pointer select-none">
               <div class="min-w-0">
                 <div class="mf-label text-[11.5px] font-bold">فقط خبرهای بسیار مهم (Breaking)</div>
-                <div class="mf-sub text-[10px] mt-0.5">جلوگیری از شلوغی و حفظ سکوت در اخبار معمولی</div>
+                <div class="mf-sub text-[10px] mt-0.5">جلوگیری از شلوغی؛ اخبار هک و امنیتی همیشه فوری ارسال می‌شوند</div>
               </div>
               <span class="mf-ios-switch">
                 <input id="myfeedPushBreakingOnlyToggle" type="checkbox" checked />
@@ -41780,7 +41780,7 @@ ${JSON.stringify(compactPayload)}`;
 <script id="myfeed-sw-anticache">
   (function () {
     if (!('serviceWorker' in navigator)) return;
-    var SW_URL = './sw.js?v=27-swr-instant-20270101';
+    var SW_URL = './sw.js?v=28-swr-instant-20270101';
     var SW_GUARD_KEY = 'myfeed_sw_reloaded_v18';
     var swRegPromise = null;
     var hasTriggeredReload = false;
@@ -48465,7 +48465,7 @@ ${JSON.stringify(compactPayload)}`;
       {
         k: 'radar_gems', cls: 'mf-rc-gems',
         title: 'جم‌های تاییدشده',
-        desc: 'ارزهای کم‌ارزش با نقدینگی سالم و مومنتوم بالا',
+        desc: 'ارزهای زیر ۵ میلیون دلار (تازگی ۷۲ ساعت) با فیلتر امنیتی و اسمارت‌مانی',
         svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>'
       },
       {
